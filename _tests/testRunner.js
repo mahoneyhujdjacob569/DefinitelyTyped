@@ -551,7 +551,6 @@ function runTests(testFiles) {
     Exec.exec(cfg.tsc, [
         testFiles[testIndex]
     ], function (ExecResult) {
-        console.log(ExecResult.stderr);
         var lib = getLibDirectory(testFiles[testIndex]);
         cache_visited_libs[lib] = true;
         var testFile = new TestFile();

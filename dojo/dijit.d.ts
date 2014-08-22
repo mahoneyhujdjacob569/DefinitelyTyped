@@ -1767,7 +1767,7 @@ declare module dijit {
          * serialization.
          * 
          */
-        toString(): String;
+        toString(): string;
         /**
          * Deprecated. Override destroy() instead to implement custom widget tear-down
          * behavior.
@@ -2617,7 +2617,7 @@ declare module dijit {
          * serialization.
          * 
          */
-        toString(): String;
+        toString(): string;
         /**
          * Deprecated. Override destroy() instead to implement custom widget tear-down
          * behavior.
@@ -3331,7 +3331,7 @@ declare module dijit {
          * serialization.
          * 
          */
-        toString(): String;
+        toString(): string;
         /**
          * Deprecated. Override destroy() instead to implement custom widget tear-down
          * behavior.
@@ -4194,7 +4194,7 @@ declare module dijit {
          * serialization.
          * 
          */
-        toString(): String;
+        toString(): string;
         /**
          * Deprecated. Override destroy() instead to implement custom widget tear-down
          * behavior.
@@ -5076,7 +5076,7 @@ declare module dijit {
          * serialization.
          * 
          */
-        toString(): String;
+        toString(): string;
         /**
          * Deprecated. Override destroy() instead to implement custom widget tear-down
          * behavior.
@@ -5721,7 +5721,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -6396,7 +6396,7 @@ declare module dijit {
          * serialization.
          * 
          */
-        toString(): String;
+        toString(): string;
         /**
          * Deprecated. Override destroy() instead to implement custom widget tear-down
          * behavior.
@@ -7362,7 +7362,7 @@ declare module dijit {
          * serialization.
          * 
          */
-        toString(): String;
+        toString(): string;
         /**
          * Deprecated. Override destroy() instead to implement custom widget tear-down
          * behavior.
@@ -8187,7 +8187,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -9281,7 +9281,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -10233,7 +10233,7 @@ declare module dijit {
          * serialization.
          * 
          */
-        toString(): String;
+        toString(): string;
         /**
          * Deprecated. Override destroy() instead to implement custom widget tear-down
          * behavior.
@@ -11066,7 +11066,7 @@ declare module dijit {
          * serialization.
          * 
          */
-        toString(): String;
+        toString(): string;
         /**
          * Deprecated. Override destroy() instead to implement custom widget tear-down
          * behavior.
@@ -12254,7 +12254,7 @@ declare module dijit {
          * serialization.
          * 
          */
-        toString(): String;
+        toString(): string;
         /**
          * Deprecated. Override destroy() instead to implement custom widget tear-down
          * behavior.
@@ -13516,7 +13516,7 @@ declare module dijit {
          * serialization.
          * 
          */
-        toString(): String;
+        toString(): string;
         /**
          * Deprecated. Override destroy() instead to implement custom widget tear-down
          * behavior.
@@ -14734,7 +14734,7 @@ declare module dijit {
          * serialization.
          * 
          */
-        toString(): String;
+        toString(): string;
         /**
          * Deprecated. Override destroy() instead to implement custom widget tear-down
          * behavior.
@@ -15793,7 +15793,7 @@ declare module dijit {
          * serialization.
          * 
          */
-        toString(): String;
+        toString(): string;
         /**
          * Deprecated. Override destroy() instead to implement custom widget tear-down
          * behavior.
@@ -16943,7 +16943,7 @@ declare module dijit {
          * serialization.
          * 
          */
-        toString(): String;
+        toString(): string;
         /**
          * Deprecated. Override destroy() instead to implement custom widget tear-down
          * behavior.
@@ -17813,7 +17813,7 @@ declare module dijit {
          * serialization.
          * 
          */
-        toString(): String;
+        toString(): string;
         /**
          * Deprecated. Override destroy() instead to implement custom widget tear-down
          * behavior.
@@ -18639,7 +18639,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -19443,7 +19443,7 @@ declare module dijit {
          * serialization.
          * 
          */
-        toString(): String;
+        toString(): string;
         /**
          * Deprecated. Override destroy() instead to implement custom widget tear-down
          * behavior.
@@ -20350,7 +20350,7 @@ declare module dijit {
          * serialization.
          * 
          */
-        toString(): String;
+        toString(): string;
         /**
          * Deprecated. Override destroy() instead to implement custom widget tear-down
          * behavior.
@@ -21453,7 +21453,7 @@ declare module dijit {
          * serialization.
          * 
          */
-        toString(): String;
+        toString(): string;
         /**
          * Detach menu from given node
          * 
@@ -22410,7 +22410,7 @@ declare module dijit {
          * serialization.
          * 
          */
-        toString(): String;
+        toString(): string;
         /**
          * Deprecated. Override destroy() instead to implement custom widget tear-down
          * behavior.
@@ -23327,7 +23327,7 @@ declare module dijit {
          * serialization.
          * 
          */
-        toString(): String;
+        toString(): string;
         /**
          * Deprecated. Override destroy() instead to implement custom widget tear-down
          * behavior.
@@ -24249,7 +24249,7 @@ declare module dijit {
          * serialization.
          * 
          */
-        toString(): String;
+        toString(): string;
         /**
          * Deprecated. Override destroy() instead to implement custom widget tear-down
          * behavior.
@@ -25156,7 +25156,7 @@ declare module dijit {
          * serialization.
          * 
          */
-        toString(): String;
+        toString(): string;
         /**
          * Deprecated. Override destroy() instead to implement custom widget tear-down
          * behavior.
@@ -26023,7 +26023,7 @@ declare module dijit {
          * serialization.
          * 
          */
-        toString(): String;
+        toString(): string;
         /**
          * Deprecated. Override destroy() instead to implement custom widget tear-down
          * behavior.
@@ -26976,7 +26976,7 @@ declare module dijit {
          * serialization.
          * 
          */
-        toString(): String;
+        toString(): string;
         /**
          * Deprecated. Override destroy() instead to implement custom widget tear-down
          * behavior.
@@ -27896,7 +27896,7 @@ declare module dijit {
          * serialization.
          * 
          */
-        toString(): String;
+        toString(): string;
         /**
          * Deprecated. Override destroy() instead to implement custom widget tear-down
          * behavior.
@@ -28778,7 +28778,7 @@ declare module dijit {
          * serialization.
          * 
          */
-        toString(): String;
+        toString(): string;
         /**
          * Deprecated. Override destroy() instead to implement custom widget tear-down
          * behavior.
@@ -29621,7 +29621,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -30422,7 +30422,7 @@ declare module dijit {
          * serialization.
          * 
          */
-        toString(): String;
+        toString(): string;
         /**
          * Deprecated. Override destroy() instead to implement custom widget tear-down
          * behavior.
@@ -31527,7 +31527,7 @@ declare module dijit {
          * serialization.
          * 
          */
-        toString(): String;
+        toString(): string;
         /**
          * Deprecated. Override destroy() instead to implement custom widget tear-down
          * behavior.
@@ -32681,7 +32681,7 @@ declare module dijit {
          * serialization.
          * 
          */
-        toString(): String;
+        toString(): string;
         /**
          * Deprecated. Override destroy() instead to implement custom widget tear-down
          * behavior.
@@ -34051,7 +34051,7 @@ declare module dijit {
          * serialization.
          * 
          */
-        toString(): String;
+        toString(): string;
         /**
          * Deprecated. Override destroy() instead to implement custom widget tear-down
          * behavior.
@@ -35049,7 +35049,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -36491,7 +36491,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -37654,7 +37654,7 @@ declare module dijit {
                      * serialization.
                      * 
                      */
-                    toString(): String;
+                    toString(): string;
                     /**
                      * Deprecated. Override destroy() instead to implement custom widget tear-down
                      * behavior.
@@ -38525,7 +38525,7 @@ declare module dijit {
                      * serialization.
                      * 
                      */
-                    toString(): String;
+                    toString(): string;
                     /**
                      * Deprecated. Override destroy() instead to implement custom widget tear-down
                      * behavior.
@@ -39398,7 +39398,7 @@ declare module dijit {
                      * serialization.
                      * 
                      */
-                    toString(): String;
+                    toString(): string;
                     /**
                      * Deprecated. Override destroy() instead to implement custom widget tear-down
                      * behavior.
@@ -40267,7 +40267,7 @@ declare module dijit {
                      * serialization.
                      * 
                      */
-                    toString(): String;
+                    toString(): string;
                     /**
                      * Deprecated. Override destroy() instead to implement custom widget tear-down
                      * behavior.
@@ -43574,7 +43574,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -44919,7 +44919,7 @@ declare module dijit {
              * Returns widget as a printable string using the widget's value
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Restore the value to the last value passed to onChange
              * 
@@ -46129,7 +46129,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Restore the value to the last value passed to onChange
              * 
@@ -47157,7 +47157,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Restore the value to the last value passed to onChange
              * 
@@ -48115,7 +48115,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -49652,7 +49652,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -51016,7 +51016,7 @@ declare module dijit {
              * Returns widget as a printable string using the widget's value
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Restore the value to the last value passed to onChange
              * 
@@ -52058,7 +52058,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -53150,7 +53150,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -54606,7 +54606,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Restore the value to the last value passed to onChange
              * 
@@ -55877,7 +55877,7 @@ declare module dijit {
              * Returns widget as a printable string using the widget's value
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Restore the value to the last value passed to onChange
              * 
@@ -56843,7 +56843,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -57974,7 +57974,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -59283,7 +59283,7 @@ declare module dijit {
              * Returns widget as a printable string using the widget's value
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Restore the value to the last value passed to onChange
              * 
@@ -60137,7 +60137,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -61599,7 +61599,7 @@ declare module dijit {
              * Returns widget as a printable string using the widget's value
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * 
              */
@@ -62509,7 +62509,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -63702,7 +63702,7 @@ declare module dijit {
              * Returns widget as a printable string using the widget's value
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Restore the value to the last value passed to onChange
              * 
@@ -64716,7 +64716,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Restore the value to the last value passed to onChange
              * 
@@ -65746,7 +65746,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Restore the value to the last value passed to onChange
              * 
@@ -67036,7 +67036,7 @@ declare module dijit {
              * Returns widget as a printable string using the widget's value
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Restore the value to the last value passed to onChange
              * 
@@ -68463,7 +68463,7 @@ declare module dijit {
              * Returns widget as a printable string using the widget's value
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Restore the value to the last value passed to onChange
              * 
@@ -69493,7 +69493,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -70567,7 +70567,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Restore the value to the last value passed to onChange
              * 
@@ -71788,7 +71788,7 @@ declare module dijit {
              * Returns widget as a printable string using the widget's value
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Restore the value to the last value passed to onChange
              * 
@@ -72914,7 +72914,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Restore the value to the last value passed to onChange
              * 
@@ -74218,7 +74218,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Restore the value to the last value passed to onChange
              * 
@@ -75282,7 +75282,7 @@ declare module dijit {
                  * serialization.
                  * 
                  */
-                toString(): String;
+                toString(): string;
                 /**
                  * Deprecated. Override destroy() instead to implement custom widget tear-down
                  * behavior.
@@ -76385,7 +76385,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Restore the value to the last value passed to onChange
              * 
@@ -77713,7 +77713,7 @@ declare module dijit {
              * Returns widget as a printable string using the widget's value
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Restore the value to the last value passed to onChange
              * 
@@ -78734,7 +78734,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -79566,7 +79566,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -80440,7 +80440,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -81622,7 +81622,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Restore the value to the last value passed to onChange
              * 
@@ -82673,7 +82673,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Restore the value to the last value passed to onChange
              * 
@@ -83608,7 +83608,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -84460,7 +84460,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -85262,7 +85262,7 @@ declare module dijit {
                  * serialization.
                  * 
                  */
-                toString(): String;
+                toString(): string;
                 /**
                  * Deprecated. Override destroy() instead to implement custom widget tear-down
                  * behavior.
@@ -86101,7 +86101,7 @@ declare module dijit {
                  * serialization.
                  * 
                  */
-                toString(): String;
+                toString(): string;
                 /**
                  * Deprecated. Override destroy() instead to implement custom widget tear-down
                  * behavior.
@@ -87028,7 +87028,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -87898,7 +87898,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -88693,7 +88693,7 @@ declare module dijit {
                  * serialization.
                  * 
                  */
-                toString(): String;
+                toString(): string;
                 /**
                  * Deprecated. Override destroy() instead to implement custom widget tear-down
                  * behavior.
@@ -89513,7 +89513,7 @@ declare module dijit {
                  * serialization.
                  * 
                  */
-                toString(): String;
+                toString(): string;
                 /**
                  * Deprecated. Override destroy() instead to implement custom widget tear-down
                  * behavior.
@@ -90555,7 +90555,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -91494,7 +91494,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -92531,7 +92531,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -93610,7 +93610,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -94602,7 +94602,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -95520,7 +95520,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -96432,7 +96432,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -97326,7 +97326,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -98325,7 +98325,7 @@ declare module dijit {
                  * serialization.
                  * 
                  */
-                toString(): String;
+                toString(): string;
                 /**
                  * Deprecated. Override destroy() instead to implement custom widget tear-down
                  * behavior.
@@ -99286,7 +99286,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -100157,7 +100157,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -101132,7 +101132,7 @@ declare module dijit {
                  * serialization.
                  * 
                  */
-                toString(): String;
+                toString(): string;
                 /**
                  * Deprecated. Override destroy() instead to implement custom widget tear-down
                  * behavior.
@@ -104130,7 +104130,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.

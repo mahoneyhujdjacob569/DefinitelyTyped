@@ -104747,3 +104747,835 @@ declare module dijit {
     }
 }
 
+declare module "dijit/_BidiSupport" {
+    var exp: dijit._BidiSupport
+    export=exp;
+}
+declare module "dijit/BackgroundIframe" {
+    var exp: dijit.BackgroundIframe
+    export=exp;
+}
+declare module "dijit/hccss" {
+    var exp: dijit.hccss
+    export=exp;
+}
+declare module "dijit/_base" {
+    var exp: dijit._base
+    export=exp;
+}
+declare module "dijit/_base/popup" {
+    var exp: dijit._base.popup
+    export=exp;
+}
+declare module "dijit/_base/manager" {
+    var exp: dijit._base.manager
+    export=exp;
+}
+declare module "dijit/_base/place" {
+    var exp: dijit._base.place
+    export=exp;
+}
+declare module "dijit/_base/focus" {
+    var exp: dijit._base.focus
+    export=exp;
+}
+declare module "dijit/_base/scroll" {
+    var exp: dijit._base.scroll
+    export=exp;
+}
+declare module "dijit/_base/sniff" {
+    var exp: dijit._base.sniff
+    export=exp;
+}
+declare module "dijit/_base/typematic" {
+    var exp: dijit._base.typematic
+    export=exp;
+}
+declare module "dijit/_base/window" {
+    var exp: dijit._base.window
+    export=exp;
+}
+declare module "dijit/_base/wai" {
+    var exp: dijit._base.wai
+    export=exp;
+}
+declare module "dijit/_BidiMixin" {
+    var exp: dijit._BidiMixin
+    export=exp;
+}
+declare module "dijit/_Calendar" {
+    var exp: dijit._Calendar
+    export=exp;
+}
+declare module "dijit/a11y" {
+    var exp: dijit.a11y
+    export=exp;
+}
+declare module "dijit/a11yclick" {
+    var exp: dijit.a11yclick
+    export=exp;
+}
+declare module "dijit/dijit" {
+    var exp: dijit.dijit
+    export=exp;
+}
+declare module "dijit/dijit-all" {
+    var exp: dijit.dijit_all
+    export=exp;
+}
+declare module "dijit/main" {
+    var exp: dijit.main
+    export=exp;
+}
+declare module "dijit/main._Calendar" {
+    var exp: dijit.main._Calendar
+    export=exp;
+}
+declare module "dijit/main.place" {
+    var exp: dijit.main.place
+    export=exp;
+}
+declare module "dijit/main.typematic" {
+    var exp: dijit.main.typematic
+    export=exp;
+}
+declare module "dijit/main.registry" {
+    var exp: dijit.main.registry
+    export=exp;
+}
+declare module "dijit/place" {
+    var exp: dijit.place
+    export=exp;
+}
+declare module "dijit/place.__Rectangle" {
+    var exp: dijit.place.__Rectangle
+    export=exp;
+}
+declare module "dijit/place.__Position" {
+    var exp: dijit.place.__Position
+    export=exp;
+}
+declare module "dijit/registry" {
+    var exp: dijit.registry
+    export=exp;
+}
+declare module "dijit/registry._hash" {
+    var exp: dijit.registry._hash
+    export=exp;
+}
+declare module "dijit/typematic" {
+    var exp: dijit.typematic
+    export=exp;
+}
+declare module "dijit/Viewport" {
+    var exp: dijit.Viewport
+    export=exp;
+}
+declare module "dijit/_AttachMixin" {
+    var exp: dijit._AttachMixin
+    export=exp;
+}
+declare module "dijit/_Contained" {
+    var exp: dijit._Contained
+    export=exp;
+}
+declare module "dijit/_Container" {
+    var exp: dijit._Container
+    export=exp;
+}
+declare module "dijit/_DialogMixin" {
+    var exp: dijit._DialogMixin
+    export=exp;
+}
+declare module "dijit/_CssStateMixin" {
+    var exp: dijit._CssStateMixin
+    export=exp;
+}
+declare module "dijit/_FocusMixin" {
+    var exp: dijit._FocusMixin
+    export=exp;
+}
+declare module "dijit/_HasDropDown" {
+    var exp: dijit._HasDropDown
+    export=exp;
+}
+declare module "dijit/_KeyNavMixin" {
+    var exp: dijit._KeyNavMixin
+    export=exp;
+}
+declare module "dijit/_KeyNavContainer" {
+    var exp: dijit._KeyNavContainer
+    export=exp;
+}
+declare module "dijit/_OnDijitClickMixin" {
+    var exp: dijit._OnDijitClickMixin
+    export=exp;
+}
+declare module "dijit/_OnDijitClickMixin.a11yclick" {
+    var exp: dijit._OnDijitClickMixin.a11yclick
+    export=exp;
+}
+declare module "dijit/_Templated" {
+    var exp: dijit._Templated
+    export=exp;
+}
+declare module "dijit/_TemplatedMixin" {
+    var exp: dijit._TemplatedMixin
+    export=exp;
+}
+declare module "dijit/_TemplatedMixin._templateCache" {
+    var exp: dijit._TemplatedMixin._templateCache
+    export=exp;
+}
+declare module "dijit/_PaletteMixin" {
+    var exp: dijit._PaletteMixin
+    export=exp;
+}
+declare module "dijit/_PaletteMixin.__Dye" {
+    var exp: dijit._PaletteMixin.__Dye
+    export=exp;
+}
+declare module "dijit/_MenuBase" {
+    var exp: dijit._MenuBase
+    export=exp;
+}
+declare module "dijit/_TimePicker" {
+    var exp: dijit._TimePicker
+    export=exp;
+}
+declare module "dijit/_TimePicker.__Constraints" {
+    var exp: dijit._TimePicker.__Constraints
+    export=exp;
+}
+declare module "dijit/_WidgetsInTemplateMixin" {
+    var exp: dijit._WidgetsInTemplateMixin
+    export=exp;
+}
+declare module "dijit/_WidgetBase" {
+    var exp: dijit._WidgetBase
+    export=exp;
+}
+declare module "dijit/_Widget" {
+    var exp: dijit._Widget
+    export=exp;
+}
+declare module "dijit/Destroyable" {
+    var exp: dijit.Destroyable
+    export=exp;
+}
+declare module "dijit/Calendar" {
+    var exp: dijit.Calendar
+    export=exp;
+}
+declare module "dijit/Calendar._MonthDropDown" {
+    var exp: dijit.Calendar._MonthDropDown
+    export=exp;
+}
+declare module "dijit/Calendar._MonthDropDownButton" {
+    var exp: dijit.Calendar._MonthDropDownButton
+    export=exp;
+}
+declare module "dijit/CalendarLite" {
+    var exp: dijit.CalendarLite
+    export=exp;
+}
+declare module "dijit/CalendarLite._MonthWidget" {
+    var exp: dijit.CalendarLite._MonthWidget
+    export=exp;
+}
+declare module "dijit/CheckedMenuItem" {
+    var exp: dijit.CheckedMenuItem
+    export=exp;
+}
+declare module "dijit/ColorPalette" {
+    var exp: dijit.ColorPalette
+    export=exp;
+}
+declare module "dijit/ColorPalette._Color" {
+    var exp: dijit.ColorPalette._Color
+    export=exp;
+}
+declare module "dijit/Declaration" {
+    var exp: dijit.Declaration
+    export=exp;
+}
+declare module "dijit/DialogUnderlay" {
+    var exp: dijit.DialogUnderlay
+    export=exp;
+}
+declare module "dijit/DropDownMenu" {
+    var exp: dijit.DropDownMenu
+    export=exp;
+}
+declare module "dijit/Dialog" {
+    var exp: dijit.Dialog
+    export=exp;
+}
+declare module "dijit/Dialog._DialogBase" {
+    var exp: dijit.Dialog._DialogBase
+    export=exp;
+}
+declare module "dijit/Dialog._DialogLevelManager" {
+    var exp: dijit.Dialog._DialogLevelManager
+    export=exp;
+}
+declare module "dijit/Editor" {
+    var exp: dijit.Editor
+    export=exp;
+}
+declare module "dijit/Fieldset" {
+    var exp: dijit.Fieldset
+    export=exp;
+}
+declare module "dijit/InlineEditBox" {
+    var exp: dijit.InlineEditBox
+    export=exp;
+}
+declare module "dijit/InlineEditBox._InlineEditor" {
+    var exp: dijit.InlineEditBox._InlineEditor
+    export=exp;
+}
+declare module "dijit/Menu" {
+    var exp: dijit.Menu
+    export=exp;
+}
+declare module "dijit/MenuBarItem" {
+    var exp: dijit.MenuBarItem
+    export=exp;
+}
+declare module "dijit/MenuBarItem._MenuBarItemMixin" {
+    var exp: dijit.MenuBarItem._MenuBarItemMixin
+    export=exp;
+}
+declare module "dijit/MenuSeparator" {
+    var exp: dijit.MenuSeparator
+    export=exp;
+}
+declare module "dijit/MenuItem" {
+    var exp: dijit.MenuItem
+    export=exp;
+}
+declare module "dijit/MenuBar" {
+    var exp: dijit.MenuBar
+    export=exp;
+}
+declare module "dijit/PopupMenuBarItem" {
+    var exp: dijit.PopupMenuBarItem
+    export=exp;
+}
+declare module "dijit/ProgressBar" {
+    var exp: dijit.ProgressBar
+    export=exp;
+}
+declare module "dijit/RadioMenuItem" {
+    var exp: dijit.RadioMenuItem
+    export=exp;
+}
+declare module "dijit/PopupMenuItem" {
+    var exp: dijit.PopupMenuItem
+    export=exp;
+}
+declare module "dijit/TitlePane" {
+    var exp: dijit.TitlePane
+    export=exp;
+}
+declare module "dijit/Toolbar" {
+    var exp: dijit.Toolbar
+    export=exp;
+}
+declare module "dijit/Tooltip" {
+    var exp: dijit.Tooltip
+    export=exp;
+}
+declare module "dijit/Tooltip._MasterTooltip" {
+    var exp: dijit.Tooltip._MasterTooltip
+    export=exp;
+}
+declare module "dijit/ToolbarSeparator" {
+    var exp: dijit.ToolbarSeparator
+    export=exp;
+}
+declare module "dijit/WidgetSet" {
+    var exp: dijit.WidgetSet
+    export=exp;
+}
+declare module "dijit/TooltipDialog" {
+    var exp: dijit.TooltipDialog
+    export=exp;
+}
+declare module "dijit/Tree" {
+    var exp: dijit.Tree
+    export=exp;
+}
+declare module "dijit/Tree._TreeNode" {
+    var exp: dijit.Tree._TreeNode
+    export=exp;
+}
+declare module "dijit/_editor/html" {
+    var exp: dijit._editor.html
+    export=exp;
+}
+declare module "dijit/_editor/range" {
+    var exp: dijit._editor.range
+    export=exp;
+}
+declare module "dijit/_editor/range.W3CRange" {
+    var exp: dijit._editor.range.W3CRange
+    export=exp;
+}
+declare module "dijit/_editor/range.ie" {
+    var exp: dijit._editor.range.ie
+    export=exp;
+}
+declare module "dijit/_editor/selection" {
+    var exp: dijit._editor.selection
+    export=exp;
+}
+declare module "dijit/_editor/_Plugin" {
+    var exp: dijit._editor._Plugin
+    export=exp;
+}
+declare module "dijit/_editor/_Plugin.registry" {
+    var exp: dijit._editor._Plugin.registry
+    export=exp;
+}
+declare module "dijit/_editor/RichText" {
+    var exp: dijit._editor.RichText
+    export=exp;
+}
+declare module "dijit/_editor/plugins/AlwaysShowToolbar" {
+    var exp: dijit._editor.plugins.AlwaysShowToolbar
+    export=exp;
+}
+declare module "dijit/_editor/plugins/FontChoice" {
+    var exp: dijit._editor.plugins.FontChoice
+    export=exp;
+}
+declare module "dijit/_editor/plugins/FontChoice._FontDropDown" {
+    var exp: dijit._editor.plugins.FontChoice._FontDropDown
+    export=exp;
+}
+declare module "dijit/_editor/plugins/FontChoice._FontSizeDropDown" {
+    var exp: dijit._editor.plugins.FontChoice._FontSizeDropDown
+    export=exp;
+}
+declare module "dijit/_editor/plugins/FontChoice._FontNameDropDown" {
+    var exp: dijit._editor.plugins.FontChoice._FontNameDropDown
+    export=exp;
+}
+declare module "dijit/_editor/plugins/FontChoice._FormatBlockDropDown" {
+    var exp: dijit._editor.plugins.FontChoice._FormatBlockDropDown
+    export=exp;
+}
+declare module "dijit/_editor/plugins/EnterKeyHandling" {
+    var exp: dijit._editor.plugins.EnterKeyHandling
+    export=exp;
+}
+declare module "dijit/_editor/plugins/LinkDialog" {
+    var exp: dijit._editor.plugins.LinkDialog
+    export=exp;
+}
+declare module "dijit/_editor/plugins/LinkDialog.ImgLinkDialog" {
+    var exp: dijit._editor.plugins.LinkDialog.ImgLinkDialog
+    export=exp;
+}
+declare module "dijit/_editor/plugins/FullScreen" {
+    var exp: dijit._editor.plugins.FullScreen
+    export=exp;
+}
+declare module "dijit/_editor/plugins/NewPage" {
+    var exp: dijit._editor.plugins.NewPage
+    export=exp;
+}
+declare module "dijit/_editor/plugins/Print" {
+    var exp: dijit._editor.plugins.Print
+    export=exp;
+}
+declare module "dijit/_editor/plugins/TabIndent" {
+    var exp: dijit._editor.plugins.TabIndent
+    export=exp;
+}
+declare module "dijit/_editor/plugins/TextColor" {
+    var exp: dijit._editor.plugins.TextColor
+    export=exp;
+}
+declare module "dijit/_editor/plugins/ToggleDir" {
+    var exp: dijit._editor.plugins.ToggleDir
+    export=exp;
+}
+declare module "dijit/_editor/plugins/ViewSource" {
+    var exp: dijit._editor.plugins.ViewSource
+    export=exp;
+}
+declare module "dijit/_tree/dndSource" {
+    var exp: dijit._tree.dndSource
+    export=exp;
+}
+declare module "dijit/form/Slider" {
+    var exp: dijit.form.Slider
+    export=exp;
+}
+declare module "dijit/form/_ButtonMixin" {
+    var exp: dijit.form._ButtonMixin
+    export=exp;
+}
+declare module "dijit/form/_AutoCompleterMixin" {
+    var exp: dijit.form._AutoCompleterMixin
+    export=exp;
+}
+declare module "dijit/form/_CheckBoxMixin" {
+    var exp: dijit.form._CheckBoxMixin
+    export=exp;
+}
+declare module "dijit/form/_ComboBoxMenuMixin" {
+    var exp: dijit.form._ComboBoxMenuMixin
+    export=exp;
+}
+declare module "dijit/form/_ExpandingTextAreaMixin" {
+    var exp: dijit.form._ExpandingTextAreaMixin
+    export=exp;
+}
+declare module "dijit/form/_FormMixin" {
+    var exp: dijit.form._FormMixin
+    export=exp;
+}
+declare module "dijit/form/_FormValueMixin" {
+    var exp: dijit.form._FormValueMixin
+    export=exp;
+}
+declare module "dijit/form/_FormWidgetMixin" {
+    var exp: dijit.form._FormWidgetMixin
+    export=exp;
+}
+declare module "dijit/form/_ListBase" {
+    var exp: dijit.form._ListBase
+    export=exp;
+}
+declare module "dijit/form/_ComboBoxMenu" {
+    var exp: dijit.form._ComboBoxMenu
+    export=exp;
+}
+declare module "dijit/form/_RadioButtonMixin" {
+    var exp: dijit.form._RadioButtonMixin
+    export=exp;
+}
+declare module "dijit/form/_SearchMixin" {
+    var exp: dijit.form._SearchMixin
+    export=exp;
+}
+declare module "dijit/form/_ListMouseMixin" {
+    var exp: dijit.form._ListMouseMixin
+    export=exp;
+}
+declare module "dijit/form/_FormSelectWidget" {
+    var exp: dijit.form._FormSelectWidget
+    export=exp;
+}
+declare module "dijit/form/_FormSelectWidget.__SelectOption" {
+    var exp: dijit.form._FormSelectWidget.__SelectOption
+    export=exp;
+}
+declare module "dijit/form/_TextBoxMixin" {
+    var exp: dijit.form._TextBoxMixin
+    export=exp;
+}
+declare module "dijit/form/_FormWidget" {
+    var exp: dijit.form._FormWidget
+    export=exp;
+}
+declare module "dijit/form/_ToggleButtonMixin" {
+    var exp: dijit.form._ToggleButtonMixin
+    export=exp;
+}
+declare module "dijit/form/_FormValueWidget" {
+    var exp: dijit.form._FormValueWidget
+    export=exp;
+}
+declare module "dijit/form/_DateTimeTextBox" {
+    var exp: dijit.form._DateTimeTextBox
+    export=exp;
+}
+declare module "dijit/form/_DateTimeTextBox.__Constraints" {
+    var exp: dijit.form._DateTimeTextBox.__Constraints
+    export=exp;
+}
+declare module "dijit/form/ComboBoxMixin" {
+    var exp: dijit.form.ComboBoxMixin
+    export=exp;
+}
+declare module "dijit/form/_Spinner" {
+    var exp: dijit.form._Spinner
+    export=exp;
+}
+declare module "dijit/form/DataList" {
+    var exp: dijit.form.DataList
+    export=exp;
+}
+declare module "dijit/form/Button" {
+    var exp: dijit.form.Button
+    export=exp;
+}
+declare module "dijit/form/CheckBox" {
+    var exp: dijit.form.CheckBox
+    export=exp;
+}
+declare module "dijit/form/ComboButton" {
+    var exp: dijit.form.ComboButton
+    export=exp;
+}
+declare module "dijit/form/ComboBox" {
+    var exp: dijit.form.ComboBox
+    export=exp;
+}
+declare module "dijit/form/CurrencyTextBox" {
+    var exp: dijit.form.CurrencyTextBox
+    export=exp;
+}
+declare module "dijit/form/DropDownButton" {
+    var exp: dijit.form.DropDownButton
+    export=exp;
+}
+declare module "dijit/form/Form" {
+    var exp: dijit.form.Form
+    export=exp;
+}
+declare module "dijit/form/DateTextBox" {
+    var exp: dijit.form.DateTextBox
+    export=exp;
+}
+declare module "dijit/form/HorizontalRule" {
+    var exp: dijit.form.HorizontalRule
+    export=exp;
+}
+declare module "dijit/form/FilteringSelect" {
+    var exp: dijit.form.FilteringSelect
+    export=exp;
+}
+declare module "dijit/form/HorizontalRuleLabels" {
+    var exp: dijit.form.HorizontalRuleLabels
+    export=exp;
+}
+declare module "dijit/form/HorizontalSlider" {
+    var exp: dijit.form.HorizontalSlider
+    export=exp;
+}
+declare module "dijit/form/HorizontalSlider._Mover" {
+    var exp: dijit.form.HorizontalSlider._Mover
+    export=exp;
+}
+declare module "dijit/form/MultiSelect" {
+    var exp: dijit.form.MultiSelect
+    export=exp;
+}
+declare module "dijit/form/MappedTextBox" {
+    var exp: dijit.form.MappedTextBox
+    export=exp;
+}
+declare module "dijit/form/NumberSpinner" {
+    var exp: dijit.form.NumberSpinner
+    export=exp;
+}
+declare module "dijit/form/RangeBoundTextBox" {
+    var exp: dijit.form.RangeBoundTextBox
+    export=exp;
+}
+declare module "dijit/form/RangeBoundTextBox.__Constraints" {
+    var exp: dijit.form.RangeBoundTextBox.__Constraints
+    export=exp;
+}
+declare module "dijit/form/RadioButton" {
+    var exp: dijit.form.RadioButton
+    export=exp;
+}
+declare module "dijit/form/NumberTextBox" {
+    var exp: dijit.form.NumberTextBox
+    export=exp;
+}
+declare module "dijit/form/NumberTextBox.__Constraints" {
+    var exp: dijit.form.NumberTextBox.__Constraints
+    export=exp;
+}
+declare module "dijit/form/NumberTextBox.Mixin" {
+    var exp: dijit.form.NumberTextBox.Mixin
+    export=exp;
+}
+declare module "dijit/form/SimpleTextarea" {
+    var exp: dijit.form.SimpleTextarea
+    export=exp;
+}
+declare module "dijit/form/Textarea" {
+    var exp: dijit.form.Textarea
+    export=exp;
+}
+declare module "dijit/form/Select" {
+    var exp: dijit.form.Select
+    export=exp;
+}
+declare module "dijit/form/Select._Menu" {
+    var exp: dijit.form.Select._Menu
+    export=exp;
+}
+declare module "dijit/form/TextBox" {
+    var exp: dijit.form.TextBox
+    export=exp;
+}
+declare module "dijit/form/VerticalRule" {
+    var exp: dijit.form.VerticalRule
+    export=exp;
+}
+declare module "dijit/form/ToggleButton" {
+    var exp: dijit.form.ToggleButton
+    export=exp;
+}
+declare module "dijit/form/TimeTextBox" {
+    var exp: dijit.form.TimeTextBox
+    export=exp;
+}
+declare module "dijit/form/ValidationTextBox" {
+    var exp: dijit.form.ValidationTextBox
+    export=exp;
+}
+declare module "dijit/form/VerticalRuleLabels" {
+    var exp: dijit.form.VerticalRuleLabels
+    export=exp;
+}
+declare module "dijit/form/VerticalSlider" {
+    var exp: dijit.form.VerticalSlider
+    export=exp;
+}
+declare module "dijit/layout/utils" {
+    var exp: dijit.layout.utils
+    export=exp;
+}
+declare module "dijit/layout/_ContentPaneResizeMixin" {
+    var exp: dijit.layout._ContentPaneResizeMixin
+    export=exp;
+}
+declare module "dijit/layout/_LayoutWidget" {
+    var exp: dijit.layout._LayoutWidget
+    export=exp;
+}
+declare module "dijit/layout/AccordionContainer" {
+    var exp: dijit.layout.AccordionContainer
+    export=exp;
+}
+declare module "dijit/layout/AccordionContainer._Button" {
+    var exp: dijit.layout.AccordionContainer._Button
+    export=exp;
+}
+declare module "dijit/layout/AccordionContainer._InnerContainer" {
+    var exp: dijit.layout.AccordionContainer._InnerContainer
+    export=exp;
+}
+declare module "dijit/layout/_TabContainerBase" {
+    var exp: dijit.layout._TabContainerBase
+    export=exp;
+}
+declare module "dijit/layout/AccordionPane" {
+    var exp: dijit.layout.AccordionPane
+    export=exp;
+}
+declare module "dijit/layout/BorderContainer" {
+    var exp: dijit.layout.BorderContainer
+    export=exp;
+}
+declare module "dijit/layout/BorderContainer._Gutter" {
+    var exp: dijit.layout.BorderContainer._Gutter
+    export=exp;
+}
+declare module "dijit/layout/BorderContainer._Splitter" {
+    var exp: dijit.layout.BorderContainer._Splitter
+    export=exp;
+}
+declare module "dijit/layout/BorderContainer.ChildWidgetProperties" {
+    var exp: dijit.layout.BorderContainer.ChildWidgetProperties
+    export=exp;
+}
+declare module "dijit/layout/LayoutContainer" {
+    var exp: dijit.layout.LayoutContainer
+    export=exp;
+}
+declare module "dijit/layout/LayoutContainer.ChildWidgetProperties" {
+    var exp: dijit.layout.LayoutContainer.ChildWidgetProperties
+    export=exp;
+}
+declare module "dijit/layout/ContentPane" {
+    var exp: dijit.layout.ContentPane
+    export=exp;
+}
+declare module "dijit/layout/LinkPane" {
+    var exp: dijit.layout.LinkPane
+    export=exp;
+}
+declare module "dijit/layout/SplitContainer" {
+    var exp: dijit.layout.SplitContainer
+    export=exp;
+}
+declare module "dijit/layout/SplitContainer.ChildWidgetProperties" {
+    var exp: dijit.layout.SplitContainer.ChildWidgetProperties
+    export=exp;
+}
+declare module "dijit/layout/ScrollingTabController" {
+    var exp: dijit.layout.ScrollingTabController
+    export=exp;
+}
+declare module "dijit/layout/StackController" {
+    var exp: dijit.layout.StackController
+    export=exp;
+}
+declare module "dijit/layout/StackController.StackButton" {
+    var exp: dijit.layout.StackController.StackButton
+    export=exp;
+}
+declare module "dijit/layout/StackContainer" {
+    var exp: dijit.layout.StackContainer
+    export=exp;
+}
+declare module "dijit/layout/StackContainer.ChildWidgetProperties" {
+    var exp: dijit.layout.StackContainer.ChildWidgetProperties
+    export=exp;
+}
+declare module "dijit/layout/TabContainer" {
+    var exp: dijit.layout.TabContainer
+    export=exp;
+}
+declare module "dijit/layout/TabController" {
+    var exp: dijit.layout.TabController
+    export=exp;
+}
+declare module "dijit/layout/TabController.TabButton" {
+    var exp: dijit.layout.TabController.TabButton
+    export=exp;
+}
+declare module "dijit/tree/_dndContainer" {
+    var exp: dijit.tree._dndContainer
+    export=exp;
+}
+declare module "dijit/tree/ForestStoreModel" {
+    var exp: dijit.tree.ForestStoreModel
+    export=exp;
+}
+declare module "dijit/tree/dndSource" {
+    var exp: dijit.tree.dndSource
+    export=exp;
+}
+declare module "dijit/tree/dndSource.__Item" {
+    var exp: dijit.tree.dndSource.__Item
+    export=exp;
+}
+declare module "dijit/tree/model" {
+    var exp: dijit.tree.model
+    export=exp;
+}
+declare module "dijit/tree/_dndSelector" { 
+    var exp: dijit.tree._dndSelector
+    export=exp;
+}
+declare module "dijit/tree/ObjectStoreModel" {
+    var exp: dijit.tree.ObjectStoreModel
+    export=exp;
+}
+declare module "dijit/tree/TreeStoreModel" {
+    var exp: dijit.tree.TreeStoreModel
+    export=exp;
+}

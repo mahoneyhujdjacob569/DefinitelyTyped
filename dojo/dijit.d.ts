@@ -106,7 +106,7 @@ declare module dijit {
          * @param widget             
          * @param insertIndex               Optional            
          */
-        addChild(widget: dijit._WidgetBase, insertIndex: number): void;
+        addChild(widget: dijit._WidgetBase, insertIndex?: number): void;
         /**
          * 
          */
@@ -1767,7 +1767,7 @@ declare module dijit {
          * serialization.
          * 
          */
-        toString(): String;
+        toString(): string;
         /**
          * Deprecated. Override destroy() instead to implement custom widget tear-down
          * behavior.
@@ -2403,7 +2403,7 @@ declare module dijit {
          * @param eventObj               Optional            
          * @param callbackArgs               Optional            
          */
-        emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+        emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
         /**
          * Get a property from a widget.
          * Get a named property from a widget. The property may
@@ -2463,7 +2463,7 @@ declare module dijit {
          * @param type Name of event (ex: "click") or extension event like touch.press.             
          * @param func             
          */
-        on(type: String, func: Function): any;
+        on(type: String, func: Function): {remove:{():void}};
         /**
          * Call specified function when event occurs, ex: myWidget.on("click", function(){ ... }).
          * Call specified function when event type occurs, ex: myWidget.on("click", function(){ ... }).
@@ -2473,13 +2473,13 @@ declare module dijit {
          * @param type Name of event (ex: "click") or extension event like touch.press.             
          * @param func             
          */
-        on(type: Function, func: Function): any;
+        on(type: Function, func: Function): {remove:{():void}};
         /**
          * Track specified handles and remove/destroy them when this instance is destroyed, unless they were
          * already removed/destroyed manually.
          * 
          */
-        own(): any;
+        own(handle:any): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -2501,7 +2501,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: HTMLElement, position: String): any;
+        placeAt(reference: HTMLElement, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -2512,7 +2512,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: dijit._WidgetBase, position: String): any;
+        placeAt(reference: dijit._WidgetBase, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -2523,7 +2523,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: String, position: number): any;
+        placeAt(reference: String, position?: number): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -2534,7 +2534,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: HTMLElement, position: number): any;
+        placeAt(reference: HTMLElement, position?: number): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -2545,7 +2545,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: dijit._WidgetBase, position: number): any;
+        placeAt(reference: dijit._WidgetBase, position?: number): any;
         /**
          * Processing after the DOM fragment is created
          * Called after the DOM fragment has been created, but not necessarily
@@ -2617,7 +2617,7 @@ declare module dijit {
          * serialization.
          * 
          */
-        toString(): String;
+        toString(): string;
         /**
          * Deprecated. Override destroy() instead to implement custom widget tear-down
          * behavior.
@@ -3331,7 +3331,7 @@ declare module dijit {
          * serialization.
          * 
          */
-        toString(): String;
+        toString(): string;
         /**
          * Deprecated. Override destroy() instead to implement custom widget tear-down
          * behavior.
@@ -4194,7 +4194,7 @@ declare module dijit {
          * serialization.
          * 
          */
-        toString(): String;
+        toString(): string;
         /**
          * Deprecated. Override destroy() instead to implement custom widget tear-down
          * behavior.
@@ -4351,7 +4351,7 @@ declare module dijit {
          * already removed/destroyed manually.
          * 
          */
-        own(): any;
+        own(handle:any): any;
     }
     /**
      * Permalink: http://dojotoolkit.org/api/1.9/dijit/CalendarLite.html
@@ -5076,7 +5076,7 @@ declare module dijit {
          * serialization.
          * 
          */
-        toString(): String;
+        toString(): string;
         /**
          * Deprecated. Override destroy() instead to implement custom widget tear-down
          * behavior.
@@ -5721,7 +5721,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -6396,7 +6396,7 @@ declare module dijit {
          * serialization.
          * 
          */
-        toString(): String;
+        toString(): string;
         /**
          * Deprecated. Override destroy() instead to implement custom widget tear-down
          * behavior.
@@ -7362,7 +7362,7 @@ declare module dijit {
          * serialization.
          * 
          */
-        toString(): String;
+        toString(): string;
         /**
          * Deprecated. Override destroy() instead to implement custom widget tear-down
          * behavior.
@@ -8187,7 +8187,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -9281,7 +9281,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -10233,7 +10233,7 @@ declare module dijit {
          * serialization.
          * 
          */
-        toString(): String;
+        toString(): string;
         /**
          * Deprecated. Override destroy() instead to implement custom widget tear-down
          * behavior.
@@ -11066,7 +11066,7 @@ declare module dijit {
          * serialization.
          * 
          */
-        toString(): String;
+        toString(): string;
         /**
          * Deprecated. Override destroy() instead to implement custom widget tear-down
          * behavior.
@@ -11210,6 +11210,1360 @@ declare module dijit {
          */
         onShow(): void;
     }
+    /**
+     * Permalink: http://dojotoolkit.org/api/1.10/dijit/_ConfirmDialogMixin.html
+     *
+     * Mixin for Dialog/TooltipDialog with OK/Cancel buttons.
+     * 
+     */
+    class _ConfirmDialogMixin extends dijit._WidgetsInTemplateMixin {
+        constructor();
+        /**
+         * 
+         */
+        "actionBarTemplate": Object;
+        /**
+         * Label of cancel button
+         * 
+         */
+        "buttonCancel": string;
+        /**
+         * Label of OK button
+         * 
+         */
+        "buttonOk": string;
+        /**
+         * Used to provide a context require to the dojo/parser in order to be
+         * able to use relative MIDs (e.g. ./Widget) in the widget's template.
+         * 
+         */
+        "contextRequire": Function;
+        /**
+         * Should we parse the template to find widgets that might be
+         * declared in markup inside it?  (Remove for 2.0 and assume true)
+         * 
+         */
+        "widgetsInTemplate": boolean;
+        /**
+         * 
+         */
+        startup(): void;
+    }
+    /**
+     * Permalink: http://dojotoolkit.org/api/1.10/dijit/ConfirmDialog.html
+     *
+     * A Dialog with OK/Cancel buttons.
+     * 
+     * @param params Hash of initialization parameters for widget, including scalar values (like title, duration etc.)and functions, typically callbacks like onClick.The hash can contain any of the widget's properties, excluding read-only properties.     
+     * @param srcNodeRef       OptionalIf a srcNodeRef (DOM node) is specified:use srcNodeRef.innerHTML as my contentsif this is a behavioral widget then apply behavior to that srcNodeRefotherwise, replace srcNodeRef with my generated DOM tree     
+     */
+    class ConfirmDialog extends dijit.Dialog implements dijit._ConfirmDialogMixin {
+        constructor(params: Object, srcNodeRef?: HTMLElement);
+        okButton: dijit.form.Button;
+        cancelButon: dijit.form.Button;
+
+        /**
+         * HTML snippet to show the action bar (gray bar with OK/cancel buttons).
+         * Blank by default, but used by ConfirmDialog/ConfirmTooltipDialog subclasses.
+         * 
+         */
+        "actionBarTemplate": string;
+        set(property:"actionBarTemplate", value: string): void;
+        get(property:"actionBarTemplate"): string;
+        watch(property:"actionBarTemplate", callback:{(property?:string, oldValue?:string, newValue?: string):void}) :{unwatch():void}
+        /**
+         * True if mouse was pressed while over this widget, and hasn't been released yet
+         * 
+         */
+        "active": boolean;
+        set(property:"active", value: boolean): void;
+        get(property:"active"): boolean;
+        watch(property:"active", callback:{(property?:string, oldValue?:boolean, newValue?: boolean):void}) :{unwatch():void}
+        /**
+         * Object to which attach points and events will be scoped.  Defaults
+         * to 'this'.
+         * 
+         */
+        "attachScope": Object;
+        set(property:"attachScope", value: Object): void;
+        get(property:"attachScope"): Object;
+        watch(property:"attachScope", callback:{(property?:string, oldValue?:Object, newValue?: Object):void}) :{unwatch():void}
+        /**
+         * Deprecated. Instead of attributeMap, widget should have a _setXXXAttr attribute
+         * for each XXX attribute to be mapped to the DOM.
+         * 
+         * attributeMap sets up a "binding" between attributes (aka properties)
+         * of the widget and the widget's DOM.
+         * Changes to widget attributes listed in attributeMap will be
+         * reflected into the DOM.
+         * 
+         * For example, calling set('title', 'hello')
+         * on a TitlePane will automatically cause the TitlePane's DOM to update
+         * with the new title.
+         * 
+         * attributeMap is a hash where the key is an attribute of the widget,
+         * and the value reflects a binding to a:
+         * 
+         * DOM node attribute
+         *   focus: {node: "focusNode", type: "attribute"}
+         * Maps this.focus to this.focusNode.focus
+         * 
+         * DOM node innerHTML
+         *   title: { node: "titleNode", type: "innerHTML" }
+         * Maps this.title to this.titleNode.innerHTML
+         * 
+         * DOM node innerText
+         *   title: { node: "titleNode", type: "innerText" }
+         * Maps this.title to this.titleNode.innerText
+         * 
+         * DOM node CSS class
+         *   myClass: { node: "domNode", type: "class" }
+         * Maps this.myClass to this.domNode.className
+         * 
+         * If the value is an array, then each element in the array matches one of the
+         * formats of the above list.
+         * 
+         * There are also some shorthands for backwards compatibility:
+         * 
+         * string --> { node: string, type: "attribute" }, for example:
+         * "focusNode" ---> { node: "focusNode", type: "attribute" }
+         * "" --> { node: "domNode", type: "attribute" }
+         * 
+         */
+        "attributeMap": Object;
+        set(property:"attributeMap", value: Object): void;
+        get(property:"attributeMap"): Object;
+        watch(property:"attributeMap", callback:{(property?:string, oldValue?:Object, newValue?: Object):void}) :{unwatch():void}
+        /**
+         * A Toggle to modify the default focus behavior of a Dialog, which
+         * is to focus on the first dialog element after opening the dialog.
+         * False will disable autofocusing. Default: true
+         * 
+         */
+        "autofocus": boolean;
+        set(property:"autofocus", value: boolean): void;
+        get(property:"autofocus"): boolean;
+        watch(property:"autofocus", callback:{(property?:string, oldValue?:boolean, newValue?: boolean):void}) :{unwatch():void}
+        /**
+         * 
+         */
+        "baseClass": string;
+        set(property:"baseClass", value: string): void;
+        get(property:"baseClass"): string;
+        watch(property:"baseClass", callback:{(property?:string, oldValue?:string, newValue?: string):void}) :{unwatch():void}
+        /**
+         * Label of cancel button
+         * 
+         */
+        "buttonCancel": string;
+        set(property:"buttonCancel", value: string): void;
+        get(property:"buttonCancel"): string;
+        watch(property:"buttonCancel", callback:{(property?:string, oldValue?:string, newValue?: string):void}) :{unwatch():void}
+        /**
+         * Label of OK button
+         * 
+         */
+        "buttonOk": string;
+        set(property:"buttonOk", value: string): void;
+        get(property:"buttonOk"): string;
+        watch(property:"buttonOk", callback:{(property?:string, oldValue?:string, newValue?: string):void}) :{unwatch():void}
+        /**
+         * 
+         */
+        "class": string;
+        set(property:"class", value: string): void;
+        get(property:"class"): string;
+        watch(property:"class", callback:{(property?:string, oldValue?:string, newValue?: string):void}) :{unwatch():void}
+        /**
+         * Dialog show [x] icon to close itself, and ESC key will close the dialog.
+         * 
+         */
+        "closable": boolean;
+        set(property:"closable", value: boolean): void;
+        get(property:"closable"): boolean;
+        watch(property:"closable", callback:{(property?:string, oldValue?:boolean, newValue?: boolean):void}) :{unwatch():void}
+        /**
+         * Designates where children of the source DOM node will be placed.
+         * "Children" in this case refers to both DOM nodes and widgets.
+         * For example, for myWidget:
+         * 
+         * <div data-dojo-type=myWidget>
+         *     <b> here's a plain DOM node
+         *     <span data-dojo-type=subWidget>and a widget</span>
+         *     <i> and another plain DOM node </i>
+         * </div>
+         * containerNode would point to:
+         * 
+         * <b> here's a plain DOM node
+         * <span data-dojo-type=subWidget>and a widget</span>
+         * <i> and another plain DOM node </i>
+         * In templated widgets, "containerNode" is set via a
+         * data-dojo-attach-point assignment.
+         * 
+         * containerNode must be defined for any widget that accepts innerHTML
+         * (like ContentPane or BorderContainer or even Button), and conversely
+         * is null for widgets that don't, like TextBox.
+         * 
+         */
+        "containerNode": HTMLElement;
+        set(property:"containerNode", value: HTMLElement): void;
+        get(property:"containerNode"): HTMLElement;
+        watch(property:"containerNode", callback:{(property?:string, oldValue?:HTMLElement, newValue?: HTMLElement):void}) :{unwatch():void}
+        /**
+         * The innerHTML of the ContentPane.
+         * Note that the initialization parameter / argument to set("content", ...)
+         * can be a String, DomNode, Nodelist, or _Widget.
+         * 
+         */
+        "content": string;
+        set(property:"content", value: string): void;
+        get(property:"content"): string;
+        watch(property:"content", callback:{(property?:string, oldValue?:string, newValue?: string):void}) :{unwatch():void}
+        /**
+         * Used to provide a context require to the dojo/parser in order to be
+         * able to use relative MIDs (e.g. ./Widget) in the widget's template.
+         * 
+         */
+        "contextRequire": Function;
+        set(property:"contextRequire", value: Function): void;
+        get(property:"contextRequire"): Function;
+        watch(property:"contextRequire", callback:{(property?:string, oldValue?:Function, newValue?: Function):void}) :{unwatch():void}
+        /**
+         * 
+         */
+        "cssStateNodes": Object;
+        set(property:"cssStateNodes", value: Object): void;
+        get(property:"cssStateNodes"): Object;
+        watch(property:"cssStateNodes", callback:{(property?:string, oldValue?:Object, newValue?: Object):void}) :{unwatch():void}
+        /**
+         * Bi-directional support, as defined by the HTML DIR
+         * attribute. Either left-to-right "ltr" or right-to-left "rtl".  If undefined, widgets renders in page's
+         * default direction.
+         * 
+         */
+        "dir": string;
+        set(property:"dir", value: string): void;
+        get(property:"dir"): string;
+        watch(property:"dir", callback:{(property?:string, oldValue?:string, newValue?: string):void}) :{unwatch():void}
+        /**
+         * 
+         * false - don't adjust size of children
+         * true - if there is a single visible child widget, set it's size to however big the ContentPane is
+         * 
+         */
+        "doLayout": boolean;
+        set(property:"doLayout", value: boolean): void;
+        get(property:"doLayout"): boolean;
+        watch(property:"doLayout", callback:{(property?:string, oldValue?:boolean, newValue?: boolean):void}) :{unwatch():void}
+        /**
+         * This is our visible representation of the widget! Other DOM
+         * Nodes may by assigned to other properties, usually through the
+         * template system's data-dojo-attach-point syntax, but the domNode
+         * property is the canonical "top level" node in widget UI.
+         * 
+         */
+        "domNode": HTMLElement;
+        set(property:"domNode", value: HTMLElement): void;
+        get(property:"domNode"): HTMLElement;
+        watch(property:"domNode", callback:{(property?:string, oldValue?:HTMLElement, newValue?: HTMLElement):void}) :{unwatch():void}
+        /**
+         * Toggles the movable aspect of the Dialog. If true, Dialog
+         * can be dragged by it's title. If false it will remain centered
+         * in the viewport.
+         * 
+         */
+        "draggable": boolean;
+        set(property:"draggable", value: boolean): void;
+        get(property:"draggable"): boolean;
+        watch(property:"draggable", callback:{(property?:string, oldValue?:boolean, newValue?: boolean):void}) :{unwatch():void}
+        /**
+         * The time in milliseconds it takes the dialog to fade in and out
+         * 
+         */
+        "duration": number;
+        set(property:"duration", value: number): void;
+        get(property:"duration"): number;
+        watch(property:"duration", callback:{(property?:string, oldValue?:number, newValue?: number):void}) :{unwatch():void}
+        /**
+         * Message that shows if an error occurs
+         * 
+         */
+        "errorMessage": string;
+        set(property:"errorMessage", value: string): void;
+        get(property:"errorMessage"): string;
+        watch(property:"errorMessage", callback:{(property?:string, oldValue?:string, newValue?: string):void}) :{unwatch():void}
+        /**
+         * Extract visible content from inside of <body> .... </body>.
+         * I.e., strip <html> and <head> (and it's contents) from the href
+         * 
+         */
+        "extractContent": boolean;
+        set(property:"extractContent", value: boolean): void;
+        get(property:"extractContent"): boolean;
+        watch(property:"extractContent", callback:{(property?:string, oldValue?:boolean, newValue?: boolean):void}) :{unwatch():void}
+        /**
+         * This widget or a widget it contains has focus, or is "active" because
+         * it was recently clicked.
+         * 
+         */
+        "focused": boolean;
+        set(property:"focused", value: boolean): void;
+        get(property:"focused"): boolean;
+        watch(property:"focused", callback:{(property?:string, oldValue?:boolean, newValue?: boolean):void}) :{unwatch():void}
+        /**
+         * True if cursor is over this widget
+         * 
+         */
+        "hovering": boolean;
+        set(property:"hovering", value: boolean): void;
+        get(property:"hovering"): boolean;
+        watch(property:"hovering", callback:{(property?:string, oldValue?:boolean, newValue?: boolean):void}) :{unwatch():void}
+        /**
+         * The href of the content that displays now.
+         * Set this at construction if you want to load data externally when the
+         * pane is shown.  (Set preload=true to load it immediately.)
+         * Changing href after creation doesn't have any effect; Use set('href', ...);
+         * 
+         */
+        "href": string;
+        set(property:"href", value: string): void;
+        get(property:"href"): string;
+        watch(property:"href", callback:{(property?:string, oldValue?:string, newValue?: string):void}) :{unwatch():void}
+        /**
+         * A unique, opaque ID string that can be assigned by users or by the
+         * system. If the developer passes an ID which is known not to be
+         * unique, the specified ID is ignored and the system-generated ID is
+         * used instead.
+         * 
+         */
+        "id": string;
+        set(property:"id", value: string): void;
+        get(property:"id"): string;
+        watch(property:"id", callback:{(property?:string, oldValue?:string, newValue?: string):void}) :{unwatch():void}
+        /**
+         * Parameters to pass to xhrGet() request, for example:
+         * 
+         * <div data-dojo-type="dijit/layout/ContentPane" data-dojo-props="href: './bar', ioArgs: {timeout: 500}">
+         * 
+         */
+        "ioArgs": Object;
+        set(property:"ioArgs", value: Object): void;
+        get(property:"ioArgs"): Object;
+        watch(property:"ioArgs", callback:{(property?:string, oldValue?:Object, newValue?: Object):void}) :{unwatch():void}
+        /**
+         * Indicates that this widget will call resize() on it's child widgets
+         * when they become visible.
+         * 
+         */
+        "isLayoutContainer": boolean;
+        set(property:"isLayoutContainer", value: boolean): void;
+        get(property:"isLayoutContainer"): boolean;
+        watch(property:"isLayoutContainer", callback:{(property?:string, oldValue?:boolean, newValue?: boolean):void}) :{unwatch():void}
+        /**
+         * True if the ContentPane has data in it, either specified
+         * during initialization (via href or inline content), or set
+         * via set('content', ...) / set('href', ...)
+         * 
+         * False if it doesn't have any content, or if ContentPane is
+         * still in the process of downloading href.
+         * 
+         */
+        "isLoaded": boolean;
+        set(property:"isLoaded", value: boolean): void;
+        get(property:"isLoaded"): boolean;
+        watch(property:"isLoaded", callback:{(property?:string, oldValue?:boolean, newValue?: boolean):void}) :{unwatch():void}
+        /**
+         * Rarely used.  Overrides the default Dojo locale used to render this widget,
+         * as defined by the HTML LANG attribute.
+         * Value must be among the list of locales specified during by the Dojo bootstrap,
+         * formatted according to RFC 3066 (like en-us).
+         * 
+         */
+        "lang": string;
+        set(property:"lang", value: string): void;
+        get(property:"lang"): string;
+        watch(property:"lang", callback:{(property?:string, oldValue?:string, newValue?: string):void}) :{unwatch():void}
+        /**
+         * Message that shows while downloading
+         * 
+         */
+        "loadingMessage": string;
+        set(property:"loadingMessage", value: string): void;
+        get(property:"loadingMessage"): string;
+        watch(property:"loadingMessage", callback:{(property?:string, oldValue?:string, newValue?: string):void}) :{unwatch():void}
+        /**
+         * Maximum size to allow the dialog to expand to, relative to viewport size
+         * 
+         */
+        "maxRatio": number;
+        set(property:"maxRatio", value: number): void;
+        get(property:"maxRatio"): number;
+        watch(property:"maxRatio", callback:{(property?:string, oldValue?:number, newValue?: number):void}) :{unwatch():void}
+        /**
+         * This is the dojo.Deferred returned by set('href', ...) and refresh().
+         * Calling onLoadDeferred.then() registers your
+         * callback to be called only once, when the prior set('href', ...) call or
+         * the initial href parameter to the constructor finishes loading.
+         * 
+         * This is different than an onLoad() handler which gets called any time any href
+         * or content is loaded.
+         * 
+         */
+        "onLoadDeferred": Object;
+        set(property:"onLoadDeferred", value: Object): void;
+        get(property:"onLoadDeferred"): Object;
+        watch(property:"onLoadDeferred", callback:{(property?:string, oldValue?:Object, newValue?: Object):void}) :{unwatch():void}
+        /**
+         * True if Dialog is currently displayed on screen.
+         * 
+         */
+        "open": boolean;
+        set(property:"open", value: boolean): void;
+        get(property:"open"): boolean;
+        watch(property:"open", callback:{(property?:string, oldValue?:boolean, newValue?: boolean):void}) :{unwatch():void}
+        /**
+         * The document this widget belongs to.  If not specified to constructor, will default to
+         * srcNodeRef.ownerDocument, or if no sourceRef specified, then to the document global
+         * 
+         */
+        "ownerDocument": Object;
+        set(property:"ownerDocument", value: Object): void;
+        get(property:"ownerDocument"): Object;
+        watch(property:"ownerDocument", callback:{(property?:string, oldValue?:Object, newValue?: Object):void}) :{unwatch():void}
+        /**
+         * Parse content and create the widgets, if any.
+         * 
+         */
+        "parseOnLoad": boolean;
+        set(property:"parseOnLoad", value: boolean): void;
+        get(property:"parseOnLoad"): boolean;
+        watch(property:"parseOnLoad", callback:{(property?:string, oldValue?:boolean, newValue?: boolean):void}) :{unwatch():void}
+        /**
+         * Flag passed to parser.  Root for attribute names to search for.   If scopeName is dojo,
+         * will search for data-dojo-type (or dojoType).  For backwards compatibility
+         * reasons defaults to dojo._scopeName (which is "dojo" except when
+         * multi-version support is used, when it will be something like dojo16, dojo20, etc.)
+         * 
+         */
+        "parserScope": string;
+        set(property:"parserScope", value: string): void;
+        get(property:"parserScope"): string;
+        watch(property:"parserScope", callback:{(property?:string, oldValue?:string, newValue?: string):void}) :{unwatch():void}
+        /**
+         * Force load of data on initialization even if pane is hidden.
+         * 
+         */
+        "preload": boolean;
+        set(property:"preload", value: boolean): void;
+        get(property:"preload"): boolean;
+        watch(property:"preload", callback:{(property?:string, oldValue?:boolean, newValue?: boolean):void}) :{unwatch():void}
+        /**
+         * Prevent caching of data from href's by appending a timestamp to the href.
+         * 
+         */
+        "preventCache": boolean;
+        set(property:"preventCache", value: boolean): void;
+        get(property:"preventCache"): boolean;
+        watch(property:"preventCache", callback:{(property?:string, oldValue?:boolean, newValue?: boolean):void}) :{unwatch():void}
+        /**
+         * A Toggle to modify the default focus behavior of a Dialog, which
+         * is to re-focus the element which had focus before being opened.
+         * False will disable refocusing. Default: true
+         * 
+         */
+        "refocus": boolean;
+        set(property:"refocus", value: boolean): void;
+        get(property:"refocus"): boolean;
+        watch(property:"refocus", callback:{(property?:string, oldValue?:boolean, newValue?: boolean):void}) :{unwatch():void}
+        /**
+         * Refresh (re-download) content when pane goes from hidden to shown
+         * 
+         */
+        "refreshOnShow": boolean;
+        set(property:"refreshOnShow", value: boolean): void;
+        get(property:"refreshOnShow"): boolean;
+        watch(property:"refreshOnShow", callback:{(property?:string, oldValue?:boolean, newValue?: boolean):void}) :{unwatch():void}
+        /**
+         * 
+         */
+        "searchContainerNode": boolean;
+        set(property:"searchContainerNode", value: boolean): void;
+        get(property:"searchContainerNode"): boolean;
+        watch(property:"searchContainerNode", callback:{(property?:string, oldValue?:boolean, newValue?: boolean):void}) :{unwatch():void}
+        /**
+         * pointer to original DOM node
+         * 
+         */
+        "srcNodeRef": HTMLElement;
+        set(property:"srcNodeRef", value: HTMLElement): void;
+        get(property:"srcNodeRef"): HTMLElement;
+        watch(property:"srcNodeRef", callback:{(property?:string, oldValue?:HTMLElement, newValue?: HTMLElement):void}) :{unwatch():void}
+        /**
+         * Will be "Error" if one or more of the child widgets has an invalid value,
+         * "Incomplete" if not all of the required child widgets are filled in.  Otherwise, "",
+         * which indicates that the form is ready to be submitted.
+         * 
+         */
+        "state": string;
+        set(property:"state", value: string): void;
+        get(property:"state"): string;
+        watch(property:"state", callback:{(property?:string, oldValue?:string, newValue?: string):void}) :{unwatch():void}
+        /**
+         * 
+         */
+        "stopParser": boolean;
+        set(property:"stopParser", value: boolean): void;
+        get(property:"stopParser"): boolean;
+        watch(property:"stopParser", callback:{(property?:string, oldValue?:boolean, newValue?: boolean):void}) :{unwatch():void}
+        /**
+         * HTML style attributes as cssText string or name/value hash
+         * 
+         */
+        "style": string;
+        set(property:"style", value: string): void;
+        get(property:"style"): string;
+        watch(property:"style", callback:{(property?:string, oldValue?:string, newValue?: string):void}) :{unwatch():void}
+        /**
+         * Path to template (HTML file) for this widget relative to dojo.baseUrl.
+         * Deprecated: use templateString with require([... "dojo/text!..."], ...) instead
+         * 
+         */
+        "templatePath": string;
+        set(property:"templatePath", value: string): void;
+        get(property:"templatePath"): string;
+        watch(property:"templatePath", callback:{(property?:string, oldValue?:string, newValue?: string):void}) :{unwatch():void}
+        /**
+         * 
+         */
+        "templateString": string;
+        set(property:"templateString", value: string): void;
+        get(property:"templateString"): string;
+        watch(property:"templateString", callback:{(property?:string, oldValue?:string, newValue?: string):void}) :{unwatch():void}
+        /**
+         * HTML title attribute.
+         * 
+         * For form widgets this specifies a tooltip to display when hovering over
+         * the widget (just like the native HTML title attribute).
+         * 
+         * For TitlePane or for when this widget is a child of a TabContainer, AccordionContainer,
+         * etc., it's used to specify the tab label, accordion pane title, etc.  In this case it's
+         * interpreted as HTML.
+         * 
+         */
+        "title": string;
+        set(property:"title", value: string): void;
+        get(property:"title"): string;
+        watch(property:"title", callback:{(property?:string, oldValue?:string, newValue?: string):void}) :{unwatch():void}
+        /**
+         * When this widget's title attribute is used to for a tab label, accordion pane title, etc.,
+         * this specifies the tooltip to appear when the mouse is hovered over that text.
+         * 
+         */
+        "tooltip": string;
+        set(property:"tooltip", value: string): void;
+        get(property:"tooltip"): string;
+        watch(property:"tooltip", callback:{(property?:string, oldValue?:string, newValue?: string):void}) :{unwatch():void}
+        /**
+         * Should we parse the template to find widgets that might be
+         * declared in markup inside it?  (Remove for 2.0 and assume true)
+         * 
+         */
+        "widgetsInTemplate": boolean;
+        set(property:"widgetsInTemplate", value: boolean): void;
+        get(property:"widgetsInTemplate"): boolean;
+        watch(property:"widgetsInTemplate", callback:{(property?:string, oldValue?:boolean, newValue?: boolean):void}) :{unwatch():void}
+        /**
+         * Makes the given widget a child of this widget.
+         * Inserts specified child widget's dom node as a child of this widget's
+         * container node, and possibly does other processing (such as layout).
+         * 
+         * @param widget             
+         * @param insertIndex               Optional            
+         */
+        addChild(widget: dijit._WidgetBase, insertIndex: number): void;
+        /**
+         * This method is deprecated, use get() or set() directly.
+         * 
+         * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
+         * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
+         */
+        attr(name: String, value: Object): any;
+        /**
+         * This method is deprecated, use get() or set() directly.
+         * 
+         * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
+         * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
+         */
+        attr(name: Object, value: Object): any;
+        /**
+         * 
+         */
+        buildRendering(): void;
+        /**
+         * Cancels an in-flight download of content
+         * 
+         */
+        cancel(): void;
+        /**
+         * Deprecated, will be removed in 2.0, use this.own(on(...)) or this.own(aspect.after(...)) instead.
+         * 
+         * Connects specified obj/event to specified method of this object
+         * and registers for disconnect() on widget destroy.
+         * 
+         * Provide widget-specific analog to dojo.connect, except with the
+         * implicit use of this widget as the target object.
+         * Events connected with this.connect are disconnected upon
+         * destruction.
+         * 
+         * @param obj             
+         * @param event             
+         * @param method             
+         */
+        connect(obj: Object, event: String, method: String): any;
+        /**
+         * Deprecated, will be removed in 2.0, use this.own(on(...)) or this.own(aspect.after(...)) instead.
+         * 
+         * Connects specified obj/event to specified method of this object
+         * and registers for disconnect() on widget destroy.
+         * 
+         * Provide widget-specific analog to dojo.connect, except with the
+         * implicit use of this widget as the target object.
+         * Events connected with this.connect are disconnected upon
+         * destruction.
+         * 
+         * @param obj             
+         * @param event             
+         * @param method             
+         */
+        connect(obj: any, event: String, method: String): any;
+        /**
+         * Deprecated, will be removed in 2.0, use this.own(on(...)) or this.own(aspect.after(...)) instead.
+         * 
+         * Connects specified obj/event to specified method of this object
+         * and registers for disconnect() on widget destroy.
+         * 
+         * Provide widget-specific analog to dojo.connect, except with the
+         * implicit use of this widget as the target object.
+         * Events connected with this.connect are disconnected upon
+         * destruction.
+         * 
+         * @param obj             
+         * @param event             
+         * @param method             
+         */
+        connect(obj: Object, event: Function, method: String): any;
+        /**
+         * Deprecated, will be removed in 2.0, use this.own(on(...)) or this.own(aspect.after(...)) instead.
+         * 
+         * Connects specified obj/event to specified method of this object
+         * and registers for disconnect() on widget destroy.
+         * 
+         * Provide widget-specific analog to dojo.connect, except with the
+         * implicit use of this widget as the target object.
+         * Events connected with this.connect are disconnected upon
+         * destruction.
+         * 
+         * @param obj             
+         * @param event             
+         * @param method             
+         */
+        connect(obj: any, event: Function, method: String): any;
+        /**
+         * Deprecated, will be removed in 2.0, use this.own(on(...)) or this.own(aspect.after(...)) instead.
+         * 
+         * Connects specified obj/event to specified method of this object
+         * and registers for disconnect() on widget destroy.
+         * 
+         * Provide widget-specific analog to dojo.connect, except with the
+         * implicit use of this widget as the target object.
+         * Events connected with this.connect are disconnected upon
+         * destruction.
+         * 
+         * @param obj             
+         * @param event             
+         * @param method             
+         */
+        connect(obj: Object, event: String, method: Function): any;
+        /**
+         * Deprecated, will be removed in 2.0, use this.own(on(...)) or this.own(aspect.after(...)) instead.
+         * 
+         * Connects specified obj/event to specified method of this object
+         * and registers for disconnect() on widget destroy.
+         * 
+         * Provide widget-specific analog to dojo.connect, except with the
+         * implicit use of this widget as the target object.
+         * Events connected with this.connect are disconnected upon
+         * destruction.
+         * 
+         * @param obj             
+         * @param event             
+         * @param method             
+         */
+        connect(obj: any, event: String, method: Function): any;
+        /**
+         * Deprecated, will be removed in 2.0, use this.own(on(...)) or this.own(aspect.after(...)) instead.
+         * 
+         * Connects specified obj/event to specified method of this object
+         * and registers for disconnect() on widget destroy.
+         * 
+         * Provide widget-specific analog to dojo.connect, except with the
+         * implicit use of this widget as the target object.
+         * Events connected with this.connect are disconnected upon
+         * destruction.
+         * 
+         * @param obj             
+         * @param event             
+         * @param method             
+         */
+        connect(obj: Object, event: Function, method: Function): any;
+        /**
+         * Deprecated, will be removed in 2.0, use this.own(on(...)) or this.own(aspect.after(...)) instead.
+         * 
+         * Connects specified obj/event to specified method of this object
+         * and registers for disconnect() on widget destroy.
+         * 
+         * Provide widget-specific analog to dojo.connect, except with the
+         * implicit use of this widget as the target object.
+         * Events connected with this.connect are disconnected upon
+         * destruction.
+         * 
+         * @param obj             
+         * @param event             
+         * @param method             
+         */
+        connect(obj: any, event: Function, method: Function): any;
+        /**
+         * You can call this function directly, ex. in the event that you
+         * programmatically add a widget to the form after the form has been
+         * initialized.
+         * 
+         * @param inStartup             
+         */
+        connectChildren(inStartup: boolean): void;
+        /**
+         * 
+         * @param params             
+         * @param srcNodeRef             
+         */
+        create(params: any, srcNodeRef: any): void;
+        /**
+         * Wrapper to setTimeout to avoid deferred functions executing
+         * after the originating widget has been destroyed.
+         * Returns an object handle with a remove method (that returns null) (replaces clearTimeout).
+         * 
+         * @param fcn Function reference.             
+         * @param delay               OptionalDelay, defaults to 0.             
+         */
+        defer(fcn: Function, delay: number): Object;
+        /**
+         * 
+         */
+        destroy(): void;
+        /**
+         * Destroy all the widgets inside the ContentPane and empty containerNode
+         * 
+         * @param preserveDom             
+         */
+        destroyDescendants(preserveDom: boolean): void;
+        /**
+         * Destroy the ContentPane and its contents
+         * 
+         * @param preserveDom             
+         */
+        destroyRecursive(preserveDom: boolean): void;
+        /**
+         * Destroys the DOM nodes associated with this widget.
+         * 
+         * @param preserveDom               OptionalIf true, this method will leave the original DOM structure aloneduring tear-down. Note: this will not work with _Templatedwidgets yet.             
+         */
+        destroyRendering(preserveDom: boolean): void;
+        /**
+         * Deprecated, will be removed in 2.0, use handle.remove() instead.
+         * 
+         * Disconnects handle created by connect.
+         * 
+         * @param handle             
+         */
+        disconnect(handle: any): void;
+        /**
+         * Deprecated method.   Applications no longer need to call this.   Remove for 2.0.
+         * 
+         */
+        disconnectChildren(): void;
+        /**
+         * Used by widgets to signal that a synthetic event occurred, ex:
+         * 
+         * myWidget.emit("attrmodified-selectedChildWidget", {}).
+         * Emits an event on this.domNode named type.toLowerCase(), based on eventObj.
+         * Also calls onType() method, if present, and returns value from that method.
+         * By default passes eventObj to callback, but will pass callbackArgs instead, if specified.
+         * Modifies eventObj by adding missing parameters (bubbles, cancelable, widget).
+         * 
+         * @param type             
+         * @param eventObj               Optional            
+         * @param callbackArgs               Optional            
+         */
+        emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+        /**
+         * Callback when the user hits the submit button.
+         * Override this method to handle Dialog execution.
+         * After the user has pressed the submit button, the Dialog
+         * first calls onExecute() to notify the container to hide the
+         * dialog and restore focus to wherever it used to be.
+         * 
+         * Then this method is called.
+         * 
+         * @param formContents             
+         */
+        execute(formContents: Object): void;
+        /**
+         * 
+         */
+        focus(): void;
+        /**
+         * Get a property from a widget.
+         * Get a named property from a widget. The property may
+         * potentially be retrieved via a getter method. If no getter is defined, this
+         * just retrieves the object's property.
+         * 
+         * For example, if the widget has properties foo and bar
+         * and a method named _getFooAttr(), calling:
+         * myWidget.get("foo") would be equivalent to calling
+         * widget._getFooAttr() and myWidget.get("bar")
+         * would be equivalent to the expression
+         * widget.bar2
+         * 
+         * @param name The property to get.             
+         */
+        get(name: any): any;
+        /**
+         * Returns all direct children of this widget, i.e. all widgets underneath this.containerNode whose parent
+         * is this widget.   Note that it does not return all descendants, but rather just direct children.
+         * Analogous to Node.childNodes,
+         * except containing widgets rather than DOMNodes.
+         * 
+         * The result intentionally excludes internally created widgets (a.k.a. supporting widgets)
+         * outside of this.containerNode.
+         * 
+         * Note that the array returned is a simple array.  Application code should not assume
+         * existence of methods like forEach().
+         * 
+         */
+        getChildren(): any[];
+        /**
+         * Returns all the widgets contained by this, i.e., all widgets underneath this.containerNode.
+         * This method should generally be avoided as it returns widgets declared in templates, which are
+         * supposed to be internal/hidden, but it's left here for back-compat reasons.
+         * 
+         */
+        getDescendants(): any[];
+        /**
+         * Gets the index of the child in this container or -1 if not found
+         * 
+         * @param child             
+         */
+        getIndexOfChild(child: dijit._WidgetBase): any;
+        /**
+         * Returns the parent widget of this widget.
+         * 
+         */
+        getParent(): any;
+        /**
+         * 
+         */
+        getValues(): any;
+        /**
+         * Returns true if widget has child widgets, i.e. if this.containerNode contains widgets.
+         * 
+         */
+        hasChildren(): boolean;
+        /**
+         * Hide the dialog
+         * 
+         */
+        hide(): any;
+        /**
+         * Function that should grab the content specified via href.
+         * 
+         * @param args An object with the following properties:handleAs (String, optional): Acceptable values are: text (default), json, json-comment-optional,json-comment-filtered, javascript, xml. See dojo/_base/xhr.contentHandlerssync (Boolean, optional): false is default. Indicates whether the request shouldbe a synchronous (blocking) request.headers (Object, optional): Additional HTTP headers to send in the request.failOk (Boolean, optional): false is default. Indicates whether a request should beallowed to fail (and therefore no console error message inthe event of a failure)contentType (String|Boolean): "application/x-www-form-urlencoded" is default. Set to false toprevent a Content-Type header from being sent, or to a stringto send a different Content-Type.load: This function will becalled on a successful HTTP response code.error: This function willbe called when the request fails due to a network or server error, the urlis invalid, etc. It will also be called if the load or handle callback throws anexception, unless djConfig.debugAtAllCosts is true.  This allows deployed applicationsto continue to run even when a logic error happens in the callback, while makingit easier to troubleshoot while in debug mode.handle: This function willbe called at the end of every request, whether or not an error occurs.url (String): URL to server endpoint.content (Object, optional): Contains properties with string values. Theseproperties will be serialized as name1=value2 andpassed in the request.timeout (Integer, optional): Milliseconds to wait for the response. If this timepasses, the then error callbacks are called.form (DOMNode, optional): DOM node for a form. Used to extract the form valuesand send to the server.preventCache (Boolean, optional): Default is false. If true, then a"dojo.preventCache" parameter is sent in the requestwith a value that changes with each request(timestamp). Useful only with GET-type requests.rawBody (String, optional): Sets the raw body for an HTTP request. If this is used, then the contentproperty is ignored. This is mostly useful for HTTP methods that havea body to their requests, like PUT or POST. This property can be used insteadof postData and putData for dojo/_base/xhr.rawXhrPost and dojo/_base/xhr.rawXhrPut respectively.ioPublish (Boolean, optional): Set this explicitly to false to prevent publishing of topics related toIO operations. Otherwise, if djConfig.ioPublish is set to true, topicswill be published via dojo/topic.publish() for different phases of an IO operation.See dojo/main.__IoPublish for a list of topics that are published.            
+         */
+        ioMethod(args: Object): any;
+        /**
+         * Return true if this widget can currently be focused
+         * and false if not
+         * 
+         */
+        isFocusable(): any;
+        /**
+         * Return this widget's explicit or implicit orientation (true for LTR, false for RTL)
+         * 
+         */
+        isLeftToRight(): any;
+        /**
+         * Returns true if all of the widgets are valid.
+         * Deprecated, will be removed in 2.0.  Use get("state") instead.
+         * 
+         */
+        isValid: {(): boolean};
+        /**
+         * 
+         * @param params             
+         * @param node             
+         * @param ctor             
+         */
+        markupFactory(params: any, node: any, ctor: any): any;
+        /**
+         * 
+         * @param type protected             
+         * @param func             
+         */
+        on(type: String, func: Function): any;
+        /**
+         * 
+         * @param type protected             
+         * @param func             
+         */
+        on(type: Function, func: Function): any;
+        /**
+         * Track specified handles and remove/destroy them when this instance is destroyed, unless they were
+         * already removed/destroyed manually.
+         * 
+         */
+        own(): any;
+        /**
+         * Place this widget somewhere in the DOM based
+         * on standard domConstruct.place() conventions.
+         * A convenience function provided in all _Widgets, providing a simple
+         * shorthand mechanism to put an existing (or newly created) Widget
+         * somewhere in the dom, and allow chaining.
+         * 
+         * @param reference Widget, DOMNode, DocumentFragment, or id of widget or DOMNode             
+         * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
+         */
+        placeAt(reference: String, position: String): any;
+        /**
+         * Place this widget somewhere in the DOM based
+         * on standard domConstruct.place() conventions.
+         * A convenience function provided in all _Widgets, providing a simple
+         * shorthand mechanism to put an existing (or newly created) Widget
+         * somewhere in the dom, and allow chaining.
+         * 
+         * @param reference Widget, DOMNode, DocumentFragment, or id of widget or DOMNode             
+         * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
+         */
+        placeAt(reference: HTMLElement, position: String): any;
+        /**
+         * Place this widget somewhere in the DOM based
+         * on standard domConstruct.place() conventions.
+         * A convenience function provided in all _Widgets, providing a simple
+         * shorthand mechanism to put an existing (or newly created) Widget
+         * somewhere in the dom, and allow chaining.
+         * 
+         * @param reference Widget, DOMNode, DocumentFragment, or id of widget or DOMNode             
+         * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
+         */
+        placeAt(reference:  dijit._WidgetBase, position: String): any;
+        /**
+         * Place this widget somewhere in the DOM based
+         * on standard domConstruct.place() conventions.
+         * A convenience function provided in all _Widgets, providing a simple
+         * shorthand mechanism to put an existing (or newly created) Widget
+         * somewhere in the dom, and allow chaining.
+         * 
+         * @param reference Widget, DOMNode, DocumentFragment, or id of widget or DOMNode             
+         * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
+         */
+        placeAt(reference: String, position: number): any;
+        /**
+         * Place this widget somewhere in the DOM based
+         * on standard domConstruct.place() conventions.
+         * A convenience function provided in all _Widgets, providing a simple
+         * shorthand mechanism to put an existing (or newly created) Widget
+         * somewhere in the dom, and allow chaining.
+         * 
+         * @param reference Widget, DOMNode, DocumentFragment, or id of widget or DOMNode             
+         * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
+         */
+        placeAt(reference: HTMLElement, position: number): any;
+        /**
+         * Place this widget somewhere in the DOM based
+         * on standard domConstruct.place() conventions.
+         * A convenience function provided in all _Widgets, providing a simple
+         * shorthand mechanism to put an existing (or newly created) Widget
+         * somewhere in the dom, and allow chaining.
+         * 
+         * @param reference Widget, DOMNode, DocumentFragment, or id of widget or DOMNode             
+         * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
+         */
+        placeAt(reference:  dijit._WidgetBase, position: number): any;
+        /**
+         * 
+         */
+        postCreate(): void;
+        /**
+         * 
+         */
+        postMixInProperties(): void;
+        /**
+         * [Re]download contents of href and display
+         * cancels any currently in-flight requests
+         * posts "loading..." message
+         * sends XHR to download new data
+         * 
+         */
+        refresh(): any;
+        /**
+         * Removes the passed widget instance from this widget but does
+         * not destroy it.  You can also pass in an integer indicating
+         * the index within the container to remove (ie, removeChild(5) removes the sixth widget).
+         * 
+         * @param widget             
+         */
+        removeChild(widget: dijit._WidgetBase): void;
+        /**
+         * Removes the passed widget instance from this widget but does
+         * not destroy it.  You can also pass in an integer indicating
+         * the index within the container to remove (ie, removeChild(5) removes the sixth widget).
+         * 
+         * @param widget             
+         */
+        removeChild(widget: number): void;
+        /**
+         * 
+         */
+        reset(): void;
+        /**
+         * See dijit/layout/_LayoutWidget.resize() for description.
+         * Although ContentPane doesn't extend _LayoutWidget, it does implement
+         * the same API.
+         * 
+         * @param changeSize             
+         * @param resultSize             
+         */
+        resize(changeSize: any, resultSize: any): void;
+        /**
+         * Set a property on a widget
+         * Sets named properties on a widget which may potentially be handled by a
+         * setter in the widget.
+         * 
+         * For example, if the widget has properties foo and bar
+         * and a method named _setFooAttr(), calling
+         * myWidget.set("foo", "Howdy!") would be equivalent to calling
+         * widget._setFooAttr("Howdy!") and myWidget.set("bar", 3)
+         * would be equivalent to the statement widget.bar = 3;
+         * 
+         * set() may also be called with a hash of name/value pairs, ex:
+         * 
+         * myWidget.set({
+         *     foo: "Howdy",
+         *     bar: 3
+         * });
+         * This is equivalent to calling set(foo, "Howdy") and set(bar, 3)
+         * 
+         * @param name The property to set.             
+         * @param value The value to set in the property.             
+         */
+        set(name: any, value: any): any;
+        /**
+         * Deprecated.  Use set() instead.
+         * 
+         * @param attr             
+         * @param value             
+         */
+        setAttribute(attr: String, value: any): void;
+        /**
+         * Deprecated.   Use set('content', ...) instead.
+         * 
+         * @param data             
+         */
+        setContent(data: String): void;
+        /**
+         * Deprecated.   Use set('content', ...) instead.
+         * 
+         * @param data             
+         */
+        setContent(data: HTMLElement): void;
+        /**
+         * Deprecated.   Use set('content', ...) instead.
+         * 
+         * @param data             
+         */
+        setContent(data: NodeList): void;
+        /**
+         * Deprecated.   Use set('href', ...) instead.
+         * 
+         * @param href             
+         */
+        setHref(href: String): any;
+        /**
+         * Deprecated.   Use set('href', ...) instead.
+         * 
+         * @param href             
+         */
+        setHref(href: URL): any;
+        /**
+         * 
+         * @param val             
+         */
+        setValues(val: any): any;
+        /**
+         * Display the dialog
+         * 
+         */
+        show(): any;
+        /**
+         * Call startup() on all children including non _Widget ones like dojo/dnd/Source objects
+         * 
+         */
+        startup(): void;
+        /**
+         * Deprecated, will be removed in 2.0, use this.own(topic.subscribe()) instead.
+         * 
+         * Subscribes to the specified topic and calls the specified method
+         * of this object and registers for unsubscribe() on widget destroy.
+         * 
+         * Provide widget-specific analog to dojo.subscribe, except with the
+         * implicit use of this widget as the target object.
+         * 
+         * @param t The topic             
+         * @param method The callback             
+         */
+        subscribe(t: String, method: Function): any;
+        /**
+         * Returns a string that represents the widget.
+         * When a widget is cast to a string, this method will be used to generate the
+         * output. Currently, it does not implement any sort of reversible
+         * serialization.
+         * 
+         */
+        toString(): string;
+        /**
+         * Deprecated. Override destroy() instead to implement custom widget tear-down
+         * behavior.
+         * 
+         */
+        uninitialize(): boolean;
+        /**
+         * Deprecated, will be removed in 2.0, use handle.remove() instead.
+         * 
+         * Unsubscribes handle created by this.subscribe.
+         * Also removes handle from this widget's list of subscriptions
+         * 
+         * @param handle             
+         */
+        unsubscribe(handle: Object): void;
+        /**
+         * returns if the form is valid - same as isValid - but
+         * provides a few additional (ui-specific) features:
+         * 
+         * it will highlight any sub-widgets that are not valid
+         * it will call focus() on the first invalid sub-widget
+         * 
+         */
+        validate(): any;
+        /**
+         * Watches a property for changes
+         * 
+         * @param name               OptionalIndicates the property to watch. This is optional (the callback may be theonly parameter), and if omitted, all the properties will be watched             
+         * @param callback The function to execute when the property changes. This will be called afterthe property has been changed. The callback will be called with the |this|set to the instance, the first argument as the name of the property, thesecond argument as the old value and the third argument as the new value.             
+         */
+        watch(property: string, callback:{(property?:string, oldValue?:any, newValue?: any):void}) :{unwatch():void};
+        /**
+         * Static method to get a template based on the templatePath or
+         * templateString key
+         */
+        getCachedTemplate(): any;
+        /**
+         * Called when the widget stops being "active" because
+         * focus moved to something outside of it, or the user
+         * clicked somewhere outside of it, or the widget was
+         * hidden.
+         * 
+         */
+        onBlur(): void;
+        /**
+         * Called when user has pressed the Dialog's cancel button, to notify container.
+         * Developer shouldn't override or connect to this method;
+         * it's a private communication device between the TooltipDialog
+         * and the thing that opened it (ex: dijit/form/DropDownButton)
+         * 
+         */
+        onCancel(): void;
+        /**
+         * Connect to this function to receive notifications of mouse click events.
+         * 
+         * @param event mouse Event             
+         */
+        onClick(event: any): void;
+        /**
+         * Called when this widget is being displayed as a popup (ex: a Calendar popped
+         * up from a DateTextBox), and it is hidden.
+         * This is called from the dijit.popup code, and should not be called directly.
+         * 
+         * Also used as a parameter for children of dijit/layout/StackContainer or subclasses.
+         * Callback if a user tries to close the child.   Child will be closed if this function returns true.
+         * 
+         */
+        onClose(): boolean;
+        /**
+         * Called on DOM faults, require faults etc. in content.
+         * 
+         * In order to display an error message in the pane, return
+         * the error message from this method, as an HTML string.
+         * 
+         * By default (if this method is not overriden), it returns
+         * nothing, so the error message is just printed to the console.
+         * 
+         * @param error             
+         */
+        onContentError(error: Error): void;
+        /**
+         * Connect to this function to receive notifications of mouse double click events.
+         * 
+         * @param event mouse Event             
+         */
+        onDblClick(event: any): void;
+        /**
+         * Called when download is finished.
+         * 
+         */
+        onDownloadEnd(): void;
+        /**
+         * Called when download error occurs.
+         * 
+         * In order to display an error message in the pane, return
+         * the error message from this method, as an HTML string.
+         * 
+         * Default behavior (if this method is not overriden) is to display
+         * the error message inside the pane.
+         * 
+         * @param error             
+         */
+        onDownloadError(error: Error): any;
+        /**
+         * Called before download starts.
+         * The string returned by this function will be the html
+         * that tells the user we are loading something.
+         * Override with your own function if you want to change text.
+         * 
+         */
+        onDownloadStart(): any;
+        /**
+         * Called when user has pressed the dialog's OK button, to notify container.
+         * Developer shouldn't override or connect to this method;
+         * it's a private communication device between the TooltipDialog
+         * and the thing that opened it (ex: dijit/form/DropDownButton)
+         * 
+         */
+        onExecute(): void;
+        /**
+         * Called when the widget becomes "active" because
+         * it or a widget inside of it either has focus, or has recently
+         * been clicked.
+         * 
+         */
+        onFocus(): void;
+        /**
+         * Called when another widget becomes the selected pane in a
+         * dijit/layout/TabContainer, dijit/layout/StackContainer,
+         * dijit/layout/AccordionContainer, etc.
+         * 
+         * Also called to indicate hide of a dijit.Dialog, dijit.TooltipDialog, or dijit.TitlePane.
+         * 
+         */
+        onHide(): void;
+        /**
+         * Connect to this function to receive notifications of keys being pressed down.
+         * 
+         * @param event key Event             
+         */
+        onKeyDown(event: any): void;
+        /**
+         * Connect to this function to receive notifications of printable keys being typed.
+         * 
+         * @param event key Event             
+         */
+        onKeyPress(event: any): void;
+        /**
+         * Connect to this function to receive notifications of keys being released.
+         * 
+         * @param event key Event             
+         */
+        onKeyUp(event: any): void;
+        /**
+         * Event hook, is called after everything is loaded and widgetified
+         * 
+         * @param data             
+         */
+        onLoad(data: any): void;
+        /**
+         * Connect to this function to receive notifications of when the mouse button is pressed down.
+         * 
+         * @param event mouse Event             
+         */
+        onMouseDown(event: any): void;
+        /**
+         * Connect to this function to receive notifications of when the mouse moves onto this widget.
+         * 
+         * @param event mouse Event             
+         */
+        onMouseEnter(event: any): void;
+        /**
+         * Connect to this function to receive notifications of when the mouse moves off of this widget.
+         * 
+         * @param event mouse Event             
+         */
+        onMouseLeave(event: any): void;
+        /**
+         * Connect to this function to receive notifications of when the mouse moves over nodes contained within this widget.
+         * 
+         * @param event mouse Event             
+         */
+        onMouseMove(event: any): void;
+        /**
+         * Connect to this function to receive notifications of when the mouse moves off of nodes contained within this widget.
+         * 
+         * @param event mouse Event             
+         */
+        onMouseOut(event: any): void;
+        /**
+         * Connect to this function to receive notifications of when the mouse moves onto nodes contained within this widget.
+         * 
+         * @param event mouse Event             
+         */
+        onMouseOver(event: any): void;
+        /**
+         * Connect to this function to receive notifications of when the mouse button is released.
+         * 
+         * @param event mouse Event             
+         */
+        onMouseUp(event: any): void;
+        /**
+         * Called when this widget becomes the selected pane in a
+         * dijit/layout/TabContainer, dijit/layout/StackContainer,
+         * dijit/layout/AccordionContainer, etc.
+         * 
+         * Also called to indicate display of a dijit.Dialog, dijit.TooltipDialog, or dijit.TitlePane.
+         * 
+         */
+        onShow(): void;
+        /**
+         * Event hook, is called before old content is cleared
+         * 
+         */
+        onUnload(): void;
+        /**
+         * Stub function to connect to if you want to do something
+         * (like disable/enable a submit button) when the valid
+         * state changes on the form as a whole.
+         * 
+         * Deprecated.  Will be removed in 2.0.  Use watch("state", ...) instead.
+         * 
+         * @param isValid             
+         */
+        onValidStateChange(isValid: boolean): void;
+    }
+
     /**
      * Permalink: http://dojotoolkit.org/api/1.9/dijit/Dialog.html
      *
@@ -12254,7 +13608,7 @@ declare module dijit {
          * serialization.
          * 
          */
-        toString(): String;
+        toString(): string;
         /**
          * Deprecated. Override destroy() instead to implement custom widget tear-down
          * behavior.
@@ -13516,7 +14870,7 @@ declare module dijit {
          * serialization.
          * 
          */
-        toString(): String;
+        toString(): string;
         /**
          * Deprecated. Override destroy() instead to implement custom widget tear-down
          * behavior.
@@ -14734,7 +16088,7 @@ declare module dijit {
          * serialization.
          * 
          */
-        toString(): String;
+        toString(): string;
         /**
          * Deprecated. Override destroy() instead to implement custom widget tear-down
          * behavior.
@@ -15793,7 +17147,7 @@ declare module dijit {
          * serialization.
          * 
          */
-        toString(): String;
+        toString(): string;
         /**
          * Deprecated. Override destroy() instead to implement custom widget tear-down
          * behavior.
@@ -16943,7 +18297,7 @@ declare module dijit {
          * serialization.
          * 
          */
-        toString(): String;
+        toString(): string;
         /**
          * Deprecated. Override destroy() instead to implement custom widget tear-down
          * behavior.
@@ -17813,7 +19167,7 @@ declare module dijit {
          * serialization.
          * 
          */
-        toString(): String;
+        toString(): string;
         /**
          * Deprecated. Override destroy() instead to implement custom widget tear-down
          * behavior.
@@ -18639,7 +19993,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -19443,7 +20797,7 @@ declare module dijit {
          * serialization.
          * 
          */
-        toString(): String;
+        toString(): string;
         /**
          * Deprecated. Override destroy() instead to implement custom widget tear-down
          * behavior.
@@ -20350,7 +21704,7 @@ declare module dijit {
          * serialization.
          * 
          */
-        toString(): String;
+        toString(): string;
         /**
          * Deprecated. Override destroy() instead to implement custom widget tear-down
          * behavior.
@@ -21453,7 +22807,7 @@ declare module dijit {
          * serialization.
          * 
          */
-        toString(): String;
+        toString(): string;
         /**
          * Detach menu from given node
          * 
@@ -22410,7 +23764,7 @@ declare module dijit {
          * serialization.
          * 
          */
-        toString(): String;
+        toString(): string;
         /**
          * Deprecated. Override destroy() instead to implement custom widget tear-down
          * behavior.
@@ -23327,7 +24681,7 @@ declare module dijit {
          * serialization.
          * 
          */
-        toString(): String;
+        toString(): string;
         /**
          * Deprecated. Override destroy() instead to implement custom widget tear-down
          * behavior.
@@ -24249,7 +25603,7 @@ declare module dijit {
          * serialization.
          * 
          */
-        toString(): String;
+        toString(): string;
         /**
          * Deprecated. Override destroy() instead to implement custom widget tear-down
          * behavior.
@@ -25156,7 +26510,7 @@ declare module dijit {
          * serialization.
          * 
          */
-        toString(): String;
+        toString(): string;
         /**
          * Deprecated. Override destroy() instead to implement custom widget tear-down
          * behavior.
@@ -26023,7 +27377,7 @@ declare module dijit {
          * serialization.
          * 
          */
-        toString(): String;
+        toString(): string;
         /**
          * Deprecated. Override destroy() instead to implement custom widget tear-down
          * behavior.
@@ -26976,7 +28330,7 @@ declare module dijit {
          * serialization.
          * 
          */
-        toString(): String;
+        toString(): string;
         /**
          * Deprecated. Override destroy() instead to implement custom widget tear-down
          * behavior.
@@ -27896,7 +29250,7 @@ declare module dijit {
          * serialization.
          * 
          */
-        toString(): String;
+        toString(): string;
         /**
          * Deprecated. Override destroy() instead to implement custom widget tear-down
          * behavior.
@@ -28778,7 +30132,7 @@ declare module dijit {
          * serialization.
          * 
          */
-        toString(): String;
+        toString(): string;
         /**
          * Deprecated. Override destroy() instead to implement custom widget tear-down
          * behavior.
@@ -29621,7 +30975,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -30422,7 +31776,7 @@ declare module dijit {
          * serialization.
          * 
          */
-        toString(): String;
+        toString(): string;
         /**
          * Deprecated. Override destroy() instead to implement custom widget tear-down
          * behavior.
@@ -31527,7 +32881,7 @@ declare module dijit {
          * serialization.
          * 
          */
-        toString(): String;
+        toString(): string;
         /**
          * Deprecated. Override destroy() instead to implement custom widget tear-down
          * behavior.
@@ -32681,7 +34035,7 @@ declare module dijit {
          * serialization.
          * 
          */
-        toString(): String;
+        toString(): string;
         /**
          * Deprecated. Override destroy() instead to implement custom widget tear-down
          * behavior.
@@ -32937,7 +34291,7 @@ declare module dijit {
          * 
          * @param id             
          */
-        byId(id: String): any;
+        byId(id: String): dijit._WidgetBase;
         /**
          * A synthetic clone of array.every acting explicitly on this WidgetSet
          * 
@@ -34051,7 +35405,7 @@ declare module dijit {
          * serialization.
          * 
          */
-        toString(): String;
+        toString(): string;
         /**
          * Deprecated. Override destroy() instead to implement custom widget tear-down
          * behavior.
@@ -35049,7 +36403,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -36491,7 +37845,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -37654,7 +39008,7 @@ declare module dijit {
                      * serialization.
                      * 
                      */
-                    toString(): String;
+                    toString(): string;
                     /**
                      * Deprecated. Override destroy() instead to implement custom widget tear-down
                      * behavior.
@@ -38525,7 +39879,7 @@ declare module dijit {
                      * serialization.
                      * 
                      */
-                    toString(): String;
+                    toString(): string;
                     /**
                      * Deprecated. Override destroy() instead to implement custom widget tear-down
                      * behavior.
@@ -39398,7 +40752,7 @@ declare module dijit {
                      * serialization.
                      * 
                      */
-                    toString(): String;
+                    toString(): string;
                     /**
                      * Deprecated. Override destroy() instead to implement custom widget tear-down
                      * behavior.
@@ -40267,7 +41621,7 @@ declare module dijit {
                      * serialization.
                      * 
                      */
-                    toString(): String;
+                    toString(): string;
                     /**
                      * Deprecated. Override destroy() instead to implement custom widget tear-down
                      * behavior.
@@ -43574,7 +44928,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -44919,7 +46273,7 @@ declare module dijit {
              * Returns widget as a printable string using the widget's value
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Restore the value to the last value passed to onChange
              * 
@@ -46129,7 +47483,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Restore the value to the last value passed to onChange
              * 
@@ -46320,7 +47674,7 @@ declare module dijit {
                  * Whether or not this specific option is disabled
                  * 
                  */
-                disabled: boolean;
+                disabled?: boolean;
                 /**
                  * The label for our option.  It can contain html tags.
                  * 
@@ -46330,7 +47684,7 @@ declare module dijit {
                  * Whether or not we are a selected option
                  * 
                  */
-                selected: boolean;
+                selected?: boolean;
                 /**
                  * The value of the option.  Setting to empty (or missing) will
                  * place a separator at that location
@@ -47157,7 +48511,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Restore the value to the last value passed to onChange
              * 
@@ -48115,7 +49469,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -49652,7 +51006,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -51016,7 +52370,7 @@ declare module dijit {
              * Returns widget as a printable string using the widget's value
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Restore the value to the last value passed to onChange
              * 
@@ -52058,7 +53412,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -53150,7 +54504,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -54606,7 +55960,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Restore the value to the last value passed to onChange
              * 
@@ -55877,7 +57231,7 @@ declare module dijit {
              * Returns widget as a printable string using the widget's value
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Restore the value to the last value passed to onChange
              * 
@@ -56843,7 +58197,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -57974,7 +59328,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -59283,7 +60637,7 @@ declare module dijit {
              * Returns widget as a printable string using the widget's value
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Restore the value to the last value passed to onChange
              * 
@@ -60137,7 +61491,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -61599,7 +62953,7 @@ declare module dijit {
              * Returns widget as a printable string using the widget's value
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * 
              */
@@ -62509,7 +63863,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -63539,7 +64893,7 @@ declare module dijit {
              * @param value             
              * @param constraints             
              */
-            parse(value: String, constraints: Object): String;
+            parse(value: String, constraints?: Object): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -63702,7 +65056,7 @@ declare module dijit {
              * Returns widget as a printable string using the widget's value
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Restore the value to the last value passed to onChange
              * 
@@ -64716,7 +66070,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Restore the value to the last value passed to onChange
              * 
@@ -65746,7 +67100,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Restore the value to the last value passed to onChange
              * 
@@ -67036,7 +68390,7 @@ declare module dijit {
              * Returns widget as a printable string using the widget's value
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Restore the value to the last value passed to onChange
              * 
@@ -68463,7 +69817,7 @@ declare module dijit {
              * Returns widget as a printable string using the widget's value
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Restore the value to the last value passed to onChange
              * 
@@ -69493,7 +70847,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -70567,7 +71921,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Restore the value to the last value passed to onChange
              * 
@@ -71788,7 +73142,7 @@ declare module dijit {
              * Returns widget as a printable string using the widget's value
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Restore the value to the last value passed to onChange
              * 
@@ -72914,7 +74268,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Restore the value to the last value passed to onChange
              * 
@@ -74218,7 +75572,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Restore the value to the last value passed to onChange
              * 
@@ -75282,7 +76636,7 @@ declare module dijit {
                  * serialization.
                  * 
                  */
-                toString(): String;
+                toString(): string;
                 /**
                  * Deprecated. Override destroy() instead to implement custom widget tear-down
                  * behavior.
@@ -76385,7 +77739,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Restore the value to the last value passed to onChange
              * 
@@ -77713,7 +79067,7 @@ declare module dijit {
              * Returns widget as a printable string using the widget's value
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Restore the value to the last value passed to onChange
              * 
@@ -78734,7 +80088,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -79566,7 +80920,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -80440,7 +81794,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -81622,7 +82976,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Restore the value to the last value passed to onChange
              * 
@@ -82673,7 +84027,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Restore the value to the last value passed to onChange
              * 
@@ -83608,7 +84962,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -84460,7 +85814,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -85262,7 +86616,7 @@ declare module dijit {
                  * serialization.
                  * 
                  */
-                toString(): String;
+                toString(): string;
                 /**
                  * Deprecated. Override destroy() instead to implement custom widget tear-down
                  * behavior.
@@ -86101,7 +87455,7 @@ declare module dijit {
                  * serialization.
                  * 
                  */
-                toString(): String;
+                toString(): string;
                 /**
                  * Deprecated. Override destroy() instead to implement custom widget tear-down
                  * behavior.
@@ -87028,7 +88382,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -87898,7 +89252,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -88693,7 +90047,7 @@ declare module dijit {
                  * serialization.
                  * 
                  */
-                toString(): String;
+                toString(): string;
                 /**
                  * Deprecated. Override destroy() instead to implement custom widget tear-down
                  * behavior.
@@ -89513,7 +90867,7 @@ declare module dijit {
                  * serialization.
                  * 
                  */
-                toString(): String;
+                toString(): string;
                 /**
                  * Deprecated. Override destroy() instead to implement custom widget tear-down
                  * behavior.
@@ -90555,7 +91909,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -91494,7 +92848,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -92531,7 +93885,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -93610,7 +94964,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -94602,7 +95956,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -95520,7 +96874,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -96432,7 +97786,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -97326,7 +98680,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -98325,7 +99679,7 @@ declare module dijit {
                  * serialization.
                  * 
                  */
-                toString(): String;
+                toString(): string;
                 /**
                  * Deprecated. Override destroy() instead to implement custom widget tear-down
                  * behavior.
@@ -99286,7 +100640,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -100157,7 +101511,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -101132,7 +102486,7 @@ declare module dijit {
                  * serialization.
                  * 
                  */
-                toString(): String;
+                toString(): string;
                 /**
                  * Deprecated. Override destroy() instead to implement custom widget tear-down
                  * behavior.
@@ -104130,7 +105484,7 @@ declare module dijit {
              * serialization.
              * 
              */
-            toString(): String;
+            toString(): string;
             /**
              * Deprecated. Override destroy() instead to implement custom widget tear-down
              * behavior.
@@ -104360,14 +105714,14 @@ declare module dijit {
              * 
              * @param id             
              */
-            byId(id: String): String;
+            byId(id: String): dijit._WidgetBase;
             /**
              * Find a widget by it's id.
              * If passed a widget then just returns the widget.
              * 
              * @param id             
              */
-            byId(id: dijit._WidgetBase): String;
+            byId(id: dijit._WidgetBase): dijit._WidgetBase;
             /**
              * Returns the widget corresponding to the given DOMNode
              * 
@@ -104602,14 +105956,14 @@ declare module dijit {
          * 
          * @param id             
          */
-        byId(id: String): String;
+        byId(id: String): dijit._WidgetBase;
         /**
          * Find a widget by it's id.
          * If passed a widget then just returns the widget.
          * 
          * @param id             
          */
-        byId(id: dijit._WidgetBase): String;
+        byId(id: dijit._WidgetBase): dijit._WidgetBase;
         /**
          * Returns the widget corresponding to the given DOMNode
          * 
@@ -104747,3 +106101,844 @@ declare module dijit {
     }
 }
 
+declare module "dijit/_BidiSupport" {
+    var exp: dijit._BidiSupport
+    export=exp;
+}
+declare module "dijit/BackgroundIframe" {
+    var exp: dijit.BackgroundIframe
+    export=exp;
+}
+declare module "dijit/hccss" {
+    var exp: dijit.hccss
+    export=exp;
+}
+declare module "dijit/_base" {
+    var exp: dijit._base
+    export=exp;
+}
+declare module "dijit/_base/popup" {
+    var exp: dijit._base.popup
+    export=exp;
+}
+declare module "dijit/_base/manager" {
+    var exp: dijit._base.manager
+    export=exp;
+}
+declare module "dijit/_base/place" {
+    var exp: dijit._base.place
+    export=exp;
+}
+declare module "dijit/_base/focus" {
+    var exp: dijit._base.focus
+    export=exp;
+}
+declare module "dijit/_base/scroll" {
+    var exp: dijit._base.scroll
+    export=exp;
+}
+declare module "dijit/_base/sniff" {
+    var exp: dijit._base.sniff
+    export=exp;
+}
+declare module "dijit/_base/typematic" {
+    var exp: dijit._base.typematic
+    export=exp;
+}
+declare module "dijit/_base/window" {
+    var exp: dijit._base.window
+    export=exp;
+}
+declare module "dijit/_base/wai" {
+    var exp: dijit._base.wai
+    export=exp;
+}
+declare module "dijit/_BidiMixin" {
+    var exp: dijit._BidiMixin
+    export=exp;
+}
+declare module "dijit/_Calendar" {
+    var exp: dijit._Calendar
+    export=exp;
+}
+declare module "dijit/a11y" {
+    var exp: dijit.a11y
+    export=exp;
+}
+declare module "dijit/a11yclick" {
+    var exp: dijit.a11yclick
+    export=exp;
+}
+declare module "dijit/dijit" {
+    var exp: dijit.dijit
+    export=exp;
+}
+declare module "dijit/dijit-all" {
+    var exp: dijit.dijit_all
+    export=exp;
+}
+declare module "dijit/main" {
+    var exp: dijit.main
+    export=exp;
+}
+declare module "dijit/main._Calendar" {
+    var exp: dijit.main._Calendar
+    export=exp;
+}
+declare module "dijit/main.place" {
+    var exp: dijit.main.place
+    export=exp;
+}
+declare module "dijit/main.typematic" {
+    var exp: dijit.main.typematic
+    export=exp;
+}
+declare module "dijit/main.registry" {
+    var exp: dijit.main.registry
+    export=exp;
+}
+declare module "dijit/place" {
+    var exp: dijit.place
+    export=exp;
+}
+declare module "dijit/place.__Rectangle" {
+    var exp: dijit.place.__Rectangle
+    export=exp;
+}
+declare module "dijit/place.__Position" {
+    var exp: dijit.place.__Position
+    export=exp;
+}
+declare module "dijit/registry" {
+    var exp: dijit.registry
+    export=exp;
+}
+declare module "dijit/registry._hash" {
+    var exp: dijit.registry._hash
+    export=exp;
+}
+declare module "dijit/typematic" {
+    var exp: dijit.typematic
+    export=exp;
+}
+declare module "dijit/Viewport" {
+    var exp: dijit.Viewport
+    export=exp;
+}
+declare module "dijit/_AttachMixin" {
+    var exp: typeof dijit._AttachMixin
+    export=exp;
+}
+declare module "dijit/_Contained" {
+    var exp: typeof dijit._Contained
+    export=exp;
+}
+declare module "dijit/_Container" {
+    var exp: typeof dijit._Container
+    export=exp;
+}
+declare module "dijit/_DialogMixin" {
+    var exp: typeof dijit._DialogMixin
+    export=exp;
+}
+declare module "dijit/_CssStateMixin" {
+    var exp: typeof dijit._CssStateMixin
+    export=exp;
+}
+declare module "dijit/_FocusMixin" {
+    var exp: typeof dijit._FocusMixin
+    export=exp;
+}
+declare module "dijit/_HasDropDown" {
+    var exp: typeof dijit._HasDropDown
+    export=exp;
+}
+declare module "dijit/_KeyNavMixin" {
+    var exp: typeof dijit._KeyNavMixin
+    export=exp;
+}
+declare module "dijit/_KeyNavContainer" {
+    var exp: typeof dijit._KeyNavContainer
+    export=exp;
+}
+declare module "dijit/_OnDijitClickMixin" {
+    var exp: typeof dijit._OnDijitClickMixin
+    export=exp;
+}
+declare module "dijit/_OnDijitClickMixin.a11yclick" {
+    var exp: dijit._OnDijitClickMixin.a11yclick
+    export=exp;
+}
+declare module "dijit/_Templated" {
+    var exp: typeof dijit._Templated
+    export=exp;
+}
+declare module "dijit/_TemplatedMixin" {
+    var exp: typeof dijit._TemplatedMixin
+    export=exp;
+}
+declare module "dijit/_TemplatedMixin._templateCache" {
+    var exp: dijit._TemplatedMixin._templateCache
+    export=exp;
+}
+declare module "dijit/_PaletteMixin" {
+    var exp: typeof dijit._PaletteMixin
+    export=exp;
+}
+declare module "dijit/_PaletteMixin.__Dye" {
+    var exp: typeof dijit._PaletteMixin.__Dye
+    export=exp;
+}
+declare module "dijit/_MenuBase" {
+    var exp: typeof dijit._MenuBase
+    export=exp;
+}
+declare module "dijit/_TimePicker" {
+    var exp: typeof dijit._TimePicker
+    export=exp;
+}
+declare module "dijit/_TimePicker.__Constraints" {
+    var exp: typeof dijit._TimePicker.__Constraints
+    export=exp;
+}
+declare module "dijit/_WidgetsInTemplateMixin" {
+    var exp: typeof dijit._WidgetsInTemplateMixin
+    export=exp;
+}
+declare module "dijit/_WidgetBase" {
+    var exp: typeof dijit._WidgetBase
+    export=exp;
+}
+declare module "dijit/_Widget" {
+    var exp: typeof dijit._Widget
+    export=exp;
+}
+declare module "dijit/Destroyable" {
+    var exp: typeof dijit.Destroyable
+    export=exp;
+}
+declare module "dijit/Calendar" {
+    var exp: typeof dijit.Calendar
+    export=exp;
+}
+declare module "dijit/Calendar._MonthDropDown" {
+    var exp: typeof dijit.Calendar._MonthDropDown
+    export=exp;
+}
+declare module "dijit/Calendar._MonthDropDownButton" {
+    var exp: typeof dijit.Calendar._MonthDropDownButton
+    export=exp;
+}
+declare module "dijit/CalendarLite" {
+    var exp: typeof dijit.CalendarLite
+    export=exp;
+}
+declare module "dijit/CalendarLite._MonthWidget" {
+    var exp: typeof dijit.CalendarLite._MonthWidget
+    export=exp;
+}
+declare module "dijit/CheckedMenuItem" {
+    var exp: typeof dijit.CheckedMenuItem
+    export=exp;
+}
+declare module "dijit/ColorPalette" {
+    var exp:typeof  dijit.ColorPalette
+    export=exp;
+}
+declare module "dijit/ColorPalette._Color" {
+    var exp: typeof dijit.ColorPalette._Color
+    export=exp;
+}
+declare module "dijit/Declaration" {
+    var exp: typeof dijit.Declaration
+    export=exp;
+}
+declare module "dijit/DialogUnderlay" {
+    var exp: typeof dijit.DialogUnderlay
+    export=exp;
+}
+declare module "dijit/DropDownMenu" {
+    var exp: typeof dijit.DropDownMenu
+    export=exp;
+}
+declare module "dijit/Dialog" {
+    var exp: typeof dijit.Dialog
+    export=exp;
+}
+declare module "dijit/Dialog._DialogBase" {
+    var exp: typeof dijit.Dialog._DialogBase
+    export=exp;
+}
+declare module "dijit/Dialog._DialogLevelManager" {
+    var exp: dijit.Dialog._DialogLevelManager
+    export=exp;
+}
+declare module "dijit/Editor" {
+    var exp: typeof dijit.Editor
+    export=exp;
+}
+declare module "dijit/Fieldset" {
+    var exp: typeof dijit.Fieldset
+    export=exp;
+}
+declare module "dijit/InlineEditBox" {
+    var exp: typeof dijit.InlineEditBox
+    export=exp;
+}
+declare module "dijit/InlineEditBox._InlineEditor" {
+    var exp: typeof dijit.InlineEditBox._InlineEditor
+    export=exp;
+}
+declare module "dijit/Menu" {
+    var exp: typeof dijit.Menu
+    export=exp;
+}
+declare module "dijit/MenuBarItem" {
+    var exp: typeof dijit.MenuBarItem
+    export=exp;
+}
+declare module "dijit/MenuBarItem._MenuBarItemMixin" {
+    var exp: typeof dijit.MenuBarItem._MenuBarItemMixin
+    export=exp;
+}
+declare module "dijit/MenuSeparator" {
+    var exp: typeof dijit.MenuSeparator
+    export=exp;
+}
+declare module "dijit/MenuItem" {
+    var exp: typeof dijit.MenuItem
+    export=exp;
+}
+declare module "dijit/MenuBar" {
+    var exp:typeof  dijit.MenuBar
+    export=exp;
+}
+declare module "dijit/PopupMenuBarItem" {
+    var exp: typeof dijit.PopupMenuBarItem
+    export=exp;
+}
+declare module "dijit/ProgressBar" {
+    var exp: typeof dijit.ProgressBar
+    export=exp;
+}
+declare module "dijit/RadioMenuItem" {
+    var exp: typeof dijit.RadioMenuItem
+    export=exp;
+}
+declare module "dijit/PopupMenuItem" {
+    var exp: typeof dijit.PopupMenuItem
+    export=exp;
+}
+declare module "dijit/TitlePane" {
+    var exp: typeof dijit.TitlePane
+    export=exp;
+}
+declare module "dijit/Toolbar" {
+    var exp: typeof dijit.Toolbar
+    export=exp;
+}
+declare module "dijit/Tooltip" {
+    var exp: typeof dijit.Tooltip
+    export=exp;
+}
+declare module "dijit/Tooltip._MasterTooltip" {
+    var exp: typeof dijit.Tooltip._MasterTooltip
+    export=exp;
+}
+declare module "dijit/ToolbarSeparator" {
+    var exp: typeof dijit.ToolbarSeparator
+    export=exp;
+}
+declare module "dijit/WidgetSet" {
+    var exp: typeof dijit.WidgetSet
+    export=exp;
+}
+declare module "dijit/TooltipDialog" {
+    var exp:typeof  dijit.TooltipDialog
+    export=exp;
+}
+declare module "dijit/Tree" {
+    var exp: typeof dijit.Tree
+    export=exp;
+}
+declare module "dijit/Tree._TreeNode" {
+    var exp: typeof dijit.Tree._TreeNode
+    export=exp;
+}
+declare module "dijit/_editor/html" {
+    var exp: dijit._editor.html
+    export=exp;
+}
+declare module "dijit/_editor/range" {
+    var exp: dijit._editor.range
+    export=exp;
+}
+declare module "dijit/_editor/range.W3CRange" {
+    var exp: typeof dijit._editor.range.W3CRange
+    export=exp;
+}
+declare module "dijit/_editor/range.ie" {
+    var exp: dijit._editor.range.ie
+    export=exp;
+}
+declare module "dijit/_editor/selection" {
+    var exp: dijit._editor.selection
+    export=exp;
+}
+declare module "dijit/_editor/_Plugin" {
+    var exp: typeof dijit._editor._Plugin
+    export=exp;
+}
+declare module "dijit/_editor/_Plugin.registry" {
+    var exp: dijit._editor._Plugin.registry
+    export=exp;
+}
+declare module "dijit/_editor/RichText" {
+    var exp: typeof dijit._editor.RichText
+    export=exp;
+}
+declare module "dijit/_editor/plugins/AlwaysShowToolbar" {
+    var exp: typeof dijit._editor.plugins.AlwaysShowToolbar
+    export=exp;
+}
+declare module "dijit/_editor/plugins/FontChoice" {
+    var exp: typeof dijit._editor.plugins.FontChoice
+    export=exp;
+}
+declare module "dijit/_editor/plugins/FontChoice._FontDropDown" {
+    var exp: typeof dijit._editor.plugins.FontChoice._FontDropDown
+    export=exp;
+}
+declare module "dijit/_editor/plugins/FontChoice._FontSizeDropDown" {
+    var exp: typeof dijit._editor.plugins.FontChoice._FontSizeDropDown
+    export=exp;
+}
+declare module "dijit/_editor/plugins/FontChoice._FontNameDropDown" {
+    var exp: typeof dijit._editor.plugins.FontChoice._FontNameDropDown
+    export=exp;
+}
+declare module "dijit/_editor/plugins/FontChoice._FormatBlockDropDown" {
+    var exp: typeof dijit._editor.plugins.FontChoice._FormatBlockDropDown
+    export=exp;
+}
+declare module "dijit/_editor/plugins/EnterKeyHandling" {
+    var exp: typeof dijit._editor.plugins.EnterKeyHandling
+    export=exp;
+}
+declare module "dijit/_editor/plugins/LinkDialog" {
+    var exp: typeof dijit._editor.plugins.LinkDialog
+    export=exp;
+}
+declare module "dijit/_editor/plugins/LinkDialog.ImgLinkDialog" {
+    var exp: typeof dijit._editor.plugins.LinkDialog.ImgLinkDialog
+    export=exp;
+}
+declare module "dijit/_editor/plugins/FullScreen" {
+    var exp: typeof dijit._editor.plugins.FullScreen
+    export=exp;
+}
+declare module "dijit/_editor/plugins/NewPage" {
+    var exp: typeof dijit._editor.plugins.NewPage
+    export=exp;
+}
+declare module "dijit/_editor/plugins/Print" {
+    var exp: typeof dijit._editor.plugins.Print
+    export=exp;
+}
+declare module "dijit/_editor/plugins/TabIndent" {
+    var exp: typeof dijit._editor.plugins.TabIndent
+    export=exp;
+}
+declare module "dijit/_editor/plugins/TextColor" {
+    var exp: typeof dijit._editor.plugins.TextColor
+    export=exp;
+}
+declare module "dijit/_editor/plugins/ToggleDir" {
+    var exp: typeof dijit._editor.plugins.ToggleDir
+    export=exp;
+}
+declare module "dijit/_editor/plugins/ViewSource" {
+    var exp: typeof dijit._editor.plugins.ViewSource
+    export=exp;
+}
+declare module "dijit/_tree/dndSource" {
+    var exp: dijit._tree.dndSource
+    export=exp;
+}
+declare module "dijit/form/Slider" {
+    var exp: dijit.form.Slider
+    export=exp;
+}
+declare module "dijit/form/_ButtonMixin" {
+    var exp: typeof dijit.form._ButtonMixin
+    export=exp;
+}
+declare module "dijit/form/_AutoCompleterMixin" {
+    var exp: typeof dijit.form._AutoCompleterMixin
+    export=exp;
+}
+declare module "dijit/form/_CheckBoxMixin" {
+    var exp: typeof dijit.form._CheckBoxMixin
+    export=exp;
+}
+declare module "dijit/form/_ComboBoxMenuMixin" {
+    var exp: typeof dijit.form._ComboBoxMenuMixin
+    export=exp;
+}
+declare module "dijit/form/_ExpandingTextAreaMixin" {
+    var exp: typeof dijit.form._ExpandingTextAreaMixin
+    export=exp;
+}
+declare module "dijit/form/_FormMixin" {
+    var exp: typeof dijit.form._FormMixin
+    export=exp;
+}
+declare module "dijit/form/_FormValueMixin" {
+    var exp: typeof dijit.form._FormValueMixin
+    export=exp;
+}
+declare module "dijit/form/_FormWidgetMixin" {
+    var exp: typeof dijit.form._FormWidgetMixin
+    export=exp;
+}
+declare module "dijit/form/_ListBase" {
+    var exp: typeof dijit.form._ListBase
+    export=exp;
+}
+declare module "dijit/form/_ComboBoxMenu" {
+    var exp: typeof dijit.form._ComboBoxMenu
+    export=exp;
+}
+declare module "dijit/form/_RadioButtonMixin" {
+    var exp: typeof dijit.form._RadioButtonMixin
+    export=exp;
+}
+declare module "dijit/form/_SearchMixin" {
+    var exp: typeof dijit.form._SearchMixin
+    export=exp;
+}
+declare module "dijit/form/_ListMouseMixin" {
+    var exp: typeof dijit.form._ListMouseMixin
+    export=exp;
+}
+declare module "dijit/form/_FormSelectWidget" {
+    var exp:typeof  dijit.form._FormSelectWidget
+    export=exp;
+}
+declare module "dijit/form/_FormSelectWidget.__SelectOption" {
+    var exp: dijit.form._FormSelectWidget.__SelectOption
+    export=exp;
+}
+declare module "dijit/form/_TextBoxMixin" {
+    var exp: typeof dijit.form._TextBoxMixin
+    export=exp;
+}
+declare module "dijit/form/_FormWidget" {
+    var exp: typeof dijit.form._FormWidget
+    export=exp;
+}
+declare module "dijit/form/_ToggleButtonMixin" {
+    var exp: typeof dijit.form._ToggleButtonMixin
+    export=exp;
+}
+declare module "dijit/form/_FormValueWidget" {
+    var exp: typeof dijit.form._FormValueWidget
+    export=exp;
+}
+declare module "dijit/form/_DateTimeTextBox" {
+    var exp: typeof dijit.form._DateTimeTextBox
+    export=exp;
+}
+declare module "dijit/form/_DateTimeTextBox.__Constraints" {
+    var exp: typeof dijit.form._DateTimeTextBox.__Constraints
+    export=exp;
+}
+declare module "dijit/form/ComboBoxMixin" {
+    var exp: typeof dijit.form.ComboBoxMixin
+    export=exp;
+}
+declare module "dijit/form/_Spinner" {
+    var exp: typeof dijit.form._Spinner
+    export=exp;
+}
+declare module "dijit/form/DataList" {
+    var exp: typeof dijit.form.DataList
+    export=exp;
+}
+declare module "dijit/form/Button" {
+    var exp: typeof dijit.form.Button
+    export=exp;
+}
+declare module "dijit/form/CheckBox" {
+    var exp: typeof dijit.form.CheckBox
+    export=exp;
+}
+declare module "dijit/form/ComboButton" {
+    var exp: typeof dijit.form.ComboButton
+    export=exp;
+}
+declare module "dijit/form/ComboBox" {
+    var exp: typeof dijit.form.ComboBox
+    export=exp;
+}
+declare module "dijit/form/CurrencyTextBox" {
+    var exp: typeof dijit.form.CurrencyTextBox
+    export=exp;
+}
+declare module "dijit/form/DropDownButton" {
+    var exp: typeof dijit.form.DropDownButton
+    export=exp;
+}
+declare module "dijit/form/Form" {
+    var exp: typeof dijit.form.Form
+    export=exp;
+}
+declare module "dijit/form/DateTextBox" {
+    var exp: typeof dijit.form.DateTextBox
+    export=exp;
+}
+declare module "dijit/form/HorizontalRule" {
+    var exp: typeof dijit.form.HorizontalRule
+    export=exp;
+}
+declare module "dijit/form/FilteringSelect" {
+    var exp: typeof dijit.form.FilteringSelect
+    export=exp;
+}
+declare module "dijit/form/HorizontalRuleLabels" {
+    var exp: typeof dijit.form.HorizontalRuleLabels
+    export=exp;
+}
+declare module "dijit/form/HorizontalSlider" {
+    var exp: typeof dijit.form.HorizontalSlider
+    export=exp;
+}
+declare module "dijit/form/HorizontalSlider._Mover" {
+    var exp: typeof dijit.form.HorizontalSlider._Mover
+    export=exp;
+}
+declare module "dijit/form/MultiSelect" {
+    var exp: typeof dijit.form.MultiSelect
+    export=exp;
+}
+declare module "dijit/form/MappedTextBox" {
+    var exp: typeof dijit.form.MappedTextBox
+    export=exp;
+}
+declare module "dijit/form/NumberSpinner" {
+    var exp: typeof dijit.form.NumberSpinner
+    export=exp;
+}
+declare module "dijit/form/RangeBoundTextBox" {
+    var exp: typeof dijit.form.RangeBoundTextBox
+    export=exp;
+}
+declare module "dijit/form/RangeBoundTextBox.__Constraints" {
+    var exp: typeof dijit.form.RangeBoundTextBox.__Constraints
+    export=exp;
+}
+declare module "dijit/form/RadioButton" {
+    var exp: typeof dijit.form.RadioButton
+    export=exp;
+}
+declare module "dijit/form/NumberTextBox" {
+    var exp: typeof dijit.form.NumberTextBox
+    export=exp;
+}
+declare module "dijit/form/NumberTextBox.__Constraints" {
+    var exp: typeof dijit.form.NumberTextBox.__Constraints
+    export=exp;
+}
+declare module "dijit/form/NumberTextBox.Mixin" {
+    var exp: typeof dijit.form.NumberTextBox.Mixin
+    export=exp;
+}
+declare module "dijit/form/SimpleTextarea" {
+    var exp: typeof dijit.form.SimpleTextarea
+    export=exp;
+}
+declare module "dijit/form/Textarea" {
+    var exp: typeof dijit.form.Textarea
+    export=exp;
+}
+declare module "dijit/form/Select" {
+    var exp: typeof dijit.form.Select
+    export=exp;
+}
+declare module "dijit/form/Select._Menu" {
+    var exp: typeof dijit.form.Select._Menu
+    export=exp;
+}
+declare module "dijit/form/TextBox" {
+    var exp: typeof dijit.form.TextBox
+    export=exp;
+}
+declare module "dijit/form/VerticalRule" {
+    var exp: typeof dijit.form.VerticalRule
+    export=exp;
+}
+declare module "dijit/form/ToggleButton" {
+    var exp: typeof dijit.form.ToggleButton
+    export=exp;
+}
+declare module "dijit/form/TimeTextBox" {
+    var exp: typeof dijit.form.TimeTextBox
+    export=exp;
+}
+declare module "dijit/form/ValidationTextBox" {
+    var exp: typeof dijit.form.ValidationTextBox
+    export=exp;
+}
+declare module "dijit/form/VerticalRuleLabels" {
+    var exp: typeof dijit.form.VerticalRuleLabels
+    export=exp;
+}
+declare module "dijit/form/VerticalSlider" {
+    var exp: typeof dijit.form.VerticalSlider
+    export=exp;
+}
+declare module "dijit/layout/utils" {
+    var exp: dijit.layout.utils
+    export=exp;
+}
+declare module "dijit/layout/_ContentPaneResizeMixin" {
+    var exp: typeof dijit.layout._ContentPaneResizeMixin
+    export=exp;
+}
+declare module "dijit/layout/_LayoutWidget" {
+    var exp: typeof dijit.layout._LayoutWidget
+    export=exp;
+}
+declare module "dijit/layout/AccordionContainer" {
+    var exp: typeof dijit.layout.AccordionContainer
+    export=exp;
+}
+declare module "dijit/layout/AccordionContainer._Button" {
+    var exp: typeof dijit.layout.AccordionContainer._Button
+    export=exp;
+}
+declare module "dijit/layout/AccordionContainer._InnerContainer" {
+    var exp: typeof dijit.layout.AccordionContainer._InnerContainer
+    export=exp;
+}
+declare module "dijit/layout/_TabContainerBase" {
+    var exp: typeof dijit.layout._TabContainerBase
+    export=exp;
+}
+declare module "dijit/layout/AccordionPane" {
+    var exp: typeof dijit.layout.AccordionPane
+    export=exp;
+}
+declare module "dijit/layout/BorderContainer" {
+    var exp: typeof dijit.layout.BorderContainer
+    export=exp;
+}
+declare module "dijit/layout/BorderContainer._Gutter" {
+    var exp: typeof dijit.layout.BorderContainer._Gutter
+    export=exp;
+}
+declare module "dijit/layout/BorderContainer._Splitter" {
+    var exp: typeof dijit.layout.BorderContainer._Splitter
+    export=exp;
+}
+declare module "dijit/layout/BorderContainer.ChildWidgetProperties" {
+    var exp: dijit.layout.BorderContainer.ChildWidgetProperties
+    export=exp;
+}
+declare module "dijit/layout/LayoutContainer" {
+    var exp: typeof dijit.layout.LayoutContainer
+    export=exp;
+}
+declare module "dijit/layout/LayoutContainer.ChildWidgetProperties" {
+    var exp: dijit.layout.LayoutContainer.ChildWidgetProperties
+    export=exp;
+}
+declare module "dijit/layout/ContentPane" {
+    var exp: typeof dijit.layout.ContentPane
+    export=exp;
+}
+declare module "dijit/layout/LinkPane" {
+    var exp: typeof dijit.layout.LinkPane
+    export=exp;
+}
+declare module "dijit/layout/SplitContainer" {
+    var exp: typeof dijit.layout.SplitContainer
+    export=exp;
+}
+declare module "dijit/layout/SplitContainer.ChildWidgetProperties" {
+    var exp: dijit.layout.SplitContainer.ChildWidgetProperties
+    export=exp;
+}
+declare module "dijit/layout/ScrollingTabController" {
+    var exp: typeof dijit.layout.ScrollingTabController
+    export=exp;
+}
+declare module "dijit/layout/StackController" {
+    var exp: typeof dijit.layout.StackController
+    export=exp;
+}
+declare module "dijit/layout/StackController.StackButton" {
+    var exp: typeof dijit.layout.StackController.StackButton
+    export=exp;
+}
+declare module "dijit/layout/StackContainer" {
+    var exp: typeof dijit.layout.StackContainer
+    export=exp;
+}
+declare module "dijit/layout/StackContainer.ChildWidgetProperties" {
+    var exp: dijit.layout.StackContainer.ChildWidgetProperties
+    export=exp;
+}
+declare module "dijit/layout/TabContainer" {
+    var exp: typeof dijit.layout.TabContainer
+    export=exp;
+}
+declare module "dijit/layout/TabController" {
+    var exp: typeof dijit.layout.TabController
+    export=exp;
+}
+declare module "dijit/layout/TabController.TabButton" {
+    var exp: typeof dijit.layout.TabController.TabButton
+    export=exp;
+}
+declare module "dijit/tree/_dndContainer" {
+    var exp: dijit.tree._dndContainer
+    export=exp;
+}
+declare module "dijit/tree/ForestStoreModel" {
+    var exp: typeof dijit.tree.ForestStoreModel
+    export=exp;
+}
+declare module "dijit/tree/dndSource" {
+    var exp: dijit.tree.dndSource
+    export=exp;
+}
+declare module "dijit/tree/dndSource.__Item" {
+    var exp: dijit.tree.dndSource.__Item
+    export=exp;
+}
+declare module "dijit/tree/model" {
+    var exp: dijit.tree.model
+    export=exp;
+}
+declare module "dijit/tree/_dndSelector" { 
+    var exp: dijit.tree._dndSelector
+    export=exp;
+}
+declare module "dijit/tree/ObjectStoreModel" {
+    var exp: typeof dijit.tree.ObjectStoreModel
+    export=exp;
+}
+declare module "dijit/tree/TreeStoreModel" {
+    var exp: typeof dijit.tree.TreeStoreModel
+    export=exp;
+}
+
+declare module "dijit/ConfirmDialog" {
+    var exp: typeof dijit.ConfirmDialog;
+    export=exp;
+}
+declare module "dijit/_ConfirmDialogMixin" {
+    var exp: typeof dijit._ConfirmDialogMixin;
+    export=exp;
+}

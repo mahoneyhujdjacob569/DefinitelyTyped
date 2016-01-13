@@ -3941,12 +3941,6 @@ module TestFind {
     result = _(dictionary).find<{a: number}, TResult>({a: 42});
 }
 
-result = <number>_.findWhere([1, 2, 3, 4], function (num) {
-    return num % 2 == 0;
-});
-result = <IFoodCombined>_.findWhere(foodsCombined, { 'type': 'vegetable' });
-result = <IFoodCombined>_.findWhere(foodsCombined, 'organic');
-
 result = <number>_.findLast([1, 2, 3, 4], function (num) {
     return num % 2 == 0;
 });
@@ -4657,68 +4651,69 @@ result = <{a: number}[][]>_([{a: 1}, {a: 2}]).partition('a', 2).value();
 result = <{a: number}[][]>_({0: {a: 1}, 1: {a: 2}}).partition<{a: number}>('a').value();
 result = <{a: number}[][]>_({0: {a: 1}, 1: {a: 2}}).partition<{a: number}>('a', 2).value();
 
-// _.pluck
-module TestPluck {
-    interface SampleObject {
-        d: {b: TResult}[];
-    }
-
-    let array: SampleObject[];
-    let list: _.List<SampleObject>;
-    let dictionary: _.Dictionary<SampleObject>;
-
-    {
-        let result: any[];
-
-        result = _.pluck<SampleObject>(array, 'd.0.b');
-        result = _.pluck<SampleObject>(array, ['d', 0, 'b']);
-
-        result = _.pluck<SampleObject>(list, 'd.0.b');
-        result = _.pluck<SampleObject>(list, ['d', 0, 'b']);
-
-        result = _.pluck<SampleObject>(dictionary, 'd.0.b');
-        result = _.pluck<SampleObject>(dictionary, ['d', 0, 'b']);
-    }
-
-    {
-        let result: TResult[];
-
-        result = _.pluck<SampleObject, TResult>(array, 'd.0.b');
-        result = _.pluck<SampleObject, TResult>(array, ['d', 0, 'b']);
-
-        result = _.pluck<SampleObject, TResult>(list, 'd.0.b');
-        result = _.pluck<SampleObject, TResult>(list, ['d', 0, 'b']);
-
-        result = _.pluck<SampleObject, TResult>(dictionary, 'd.0.b');
-        result = _.pluck<SampleObject, TResult>(dictionary, ['d', 0, 'b']);
-    }
-
-    {
-        let result: _.LoDashImplicitArrayWrapper<TResult>;
-
-        result = _(array).pluck<TResult>('d.0.b');
-        result = _(array).pluck<TResult>(['d', 0, 'b']);
-
-        result = _(list).pluck<TResult>('d.0.b');
-        result = _(list).pluck<TResult>(['d', 0, 'b']);
-
-        result = _(dictionary).pluck<TResult>('d.0.b');
-        result = _(dictionary).pluck<TResult>(['d', 0, 'b']);
-    }
-
-    {
-        let result: _.LoDashExplicitArrayWrapper<TResult>;
-
-        result = _(array).chain().pluck<TResult>('d.0.b');
-        result = _(array).chain().pluck<TResult>(['d', 0, 'b']);
-
-        result = _(list).chain().pluck<TResult>('d.0.b');
-        result = _(list).chain().pluck<TResult>(['d', 0, 'b']);
-
-        result = _(dictionary).chain().pluck<TResult>('d.0.b');
-        result = _(dictionary).chain().pluck<TResult>(['d', 0, 'b']);
-    }
-}
+// TODO
+// _.map with iteratee shorthand
+// module TestMapInsteadOfPluck {
+//     interface SampleObject {
+//         d: {b: TResult}[];
+//     }
+//
+//     let array: SampleObject[];
+//     let list: _.List<SampleObject>;
+//     let dictionary: _.Dictionary<SampleObject>;
+//
+//     {
+//         let result: any[];
+//
+//         result = _.map<SampleObject>(array, 'd.0.b');
+//         result = _.map<SampleObject>(array, ['d', 0, 'b']);
+//
+//         result = _.map<SampleObject>(list, 'd.0.b');
+//         result = _.map<SampleObject>(list, ['d', 0, 'b']);
+//
+//         result = _.map<SampleObject>(dictionary, 'd.0.b');
+//         result = _.map<SampleObject>(dictionary, ['d', 0, 'b']);
+//     }
+//
+//     {
+//         let result: TResult[];
+//
+//         result = _.map<SampleObject, TResult>(array, 'd.0.b');
+//         result = _.map<SampleObject, TResult>(array, ['d', 0, 'b']);
+//
+//         result = _.map<SampleObject, TResult>(list, 'd.0.b');
+//         result = _.map<SampleObject, TResult>(list, ['d', 0, 'b']);
+//
+//         result = _.map<SampleObject, TResult>(dictionary, 'd.0.b');
+//         result = _.map<SampleObject, TResult>(dictionary, ['d', 0, 'b']);
+//     }
+//
+//     {
+//         let result: _.LoDashImplicitArrayWrapper<TResult>;
+//
+//         result = _(array).map<TResult>('d.0.b');
+//         result = _(array).map<TResult>(['d', 0, 'b']);
+//
+//         result = _(list).map<TResult>('d.0.b');
+//         result = _(list).map<TResult>(['d', 0, 'b']);
+//
+//         result = _(dictionary).map<TResult>('d.0.b');
+//         result = _(dictionary).map<TResult>(['d', 0, 'b']);
+//     }
+//
+//     {
+//         let result: _.LoDashExplicitArrayWrapper<TResult>;
+//
+//         result = _(array).chain().map<TResult>('d.0.b');
+//         result = _(array).chain().map<TResult>(['d', 0, 'b']);
+//
+//         result = _(list).chain().map<TResult>('d.0.b');
+//         result = _(list).chain().map<TResult>(['d', 0, 'b']);
+//
+//         result = _(dictionary).chain().map<TResult>('d.0.b');
+//         result = _(dictionary).chain().map<TResult>(['d', 0, 'b']);
+//     }
+// }
 
 interface ABC {
     [index: string]: number;
@@ -5385,12 +5380,6 @@ module TestSortByOrder {
         result = _(dictionary).chain().sortByOrder<SampleObject>(iteratees, orders);
     }
 }
-
-result = <IStoogesCombined[]>_.where(stoogesCombined, { 'age': 40 });
-result = <IStoogesCombined[]>_.where(stoogesCombined, { 'quotes': ['Poifect!'] });
-
-result = <IStoogesCombined[]>_(stoogesCombined).where({ 'age': 40 }).value();
-result = <IStoogesCombined[]>_(stoogesCombined).where({ 'quotes': ['Poifect!'] }).value();
 
 /********
  * Date *
@@ -9992,7 +9981,6 @@ module TestUniqueId {
 }
 
 result = <string>_.VERSION;
-result = <_.Support>_.support;
 result = <_.TemplateSettings>_.templateSettings;
 
 // _.partial & _.partialRight

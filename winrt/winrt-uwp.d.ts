@@ -34,7 +34,7 @@ declare namespace Windows.Foundation {
     type IPromiseWithIAsyncActionWithProgress<TProgress> = IPromiseWithOperation<void, IAsyncActionWithProgress<TProgress>>;
     type IPromiseWithIAsyncOperation<TResult> = IPromiseWithOperation<TResult, IAsyncOperation<TResult>>;
     type IPromiseWithIAsyncOperationWithProgress<TResult, TProgress> = IPromiseWithOperation<TResult, IAsyncOperationWithProgress<TResult, TProgress>>;
-    
+
     namespace Collections {
         interface IVector<T> extends Array<T> {
             indexOf(value: T, ...extra: any[]): { index: number; returnValue: boolean; } /* hack */
@@ -1015,7 +1015,7 @@ declare namespace Windows {
                  */
                 getAppointmentAsync(localId: string): Windows.Foundation.IPromiseWithIAsyncOperation<Windows.ApplicationModel.Appointments.Appointment>;
                 /**
-                 * 
+                 *
                  * @param localId The LocalId of the appointment to be retrieved.
                  * @param prefetchProperties A list of names of the properties for which data should be included when the appointment is retrieved.
                  * @return An asynchronous operation that returns Appointment on successful completion.
@@ -2794,19 +2794,19 @@ declare namespace Windows {
                 /**
                  * Deletes entries in the store.
                  * @param callHistoryEntries The entries to delete.
-                 * @return 
+                 * @return
                  */
                 deleteEntriesAsync(callHistoryEntries: Windows.Foundation.Collections.IIterable<Windows.ApplicationModel.Calls.PhoneCallHistoryEntry>): any; /* unmapped return type */
                 /**
                  * Delete an entry from the store.
                  * @param callHistoryEntry The entry to delete.
-                 * @return 
+                 * @return
                  */
                 deleteEntryAsync(callHistoryEntry: Windows.ApplicationModel.Calls.PhoneCallHistoryEntry): any; /* unmapped return type */
                 /**
                  * Gets an entry from the store based on the entry id.
                  * @param callHistoryEntryId The PhoneCallHistoryEntryt.Id of the relevant entry.
-                 * @return 
+                 * @return
                  */
                 getEntryAsync(callHistoryEntryId: string): any; /* unmapped return type */
                 /**
@@ -2833,31 +2833,31 @@ declare namespace Windows {
                 getUnseenCountAsync(): Windows.Foundation.IPromiseWithIAsyncOperation<number>;
                 /**
                  * Update all the entries to indicate they have all been seen by the user.
-                 * @return 
+                 * @return
                  */
                 markAllAsSeenAsync(): any; /* unmapped return type */
                 /**
                  * Updates entries to indicate they have been seen by the user.
                  * @param callHistoryEntries The entries to mark as seen. This updates the PhoneCallHistoryEntry.IsSeen property.
-                 * @return 
+                 * @return
                  */
                 markEntriesAsSeenAsync(callHistoryEntries: Windows.Foundation.Collections.IIterable<Windows.ApplicationModel.Calls.PhoneCallHistoryEntry>): any; /* unmapped return type */
                 /**
                  * Updates an entry to indicate it has been seen.
                  * @param callHistoryEntry The entry to update.
-                 * @return 
+                 * @return
                  */
                 markEntryAsSeenAsync(callHistoryEntry: Windows.ApplicationModel.Calls.PhoneCallHistoryEntry): any; /* unmapped return type */
                 /**
                  * Marks all entries from the specified sources as seen.
                  * @param sourceIds The list of source identifiers to mark as seen. Only entries that match PhoneCallHistoryEntry.SourceId will be updated.
-                 * @return 
+                 * @return
                  */
                 markSourcesAsSeenAsync(sourceIds: Windows.Foundation.Collections.IIterable<string>): any; /* unmapped return type */
                 /**
                  * Saves an entry to the store.
                  * @param callHistoryEntry The entry to save.
-                 * @return 
+                 * @return
                  */
                 saveEntryAsync(callHistoryEntry: Windows.ApplicationModel.Calls.PhoneCallHistoryEntry): any; /* unmapped return type */
             }
@@ -5373,7 +5373,7 @@ declare namespace Windows {
                 size: number;
                 /**
                  * Divides the object into two views
-                 * @return 
+                 * @return
                  */
                 split(): { /** The first half of the object. */ first: Windows.Foundation.Collections.IMapView<string, any>; /** The second half of the object. */ second: Windows.Foundation.Collections.IMapView<string, any>; };
                 /** Gets the source app's logo. */
@@ -7341,13 +7341,13 @@ declare namespace Windows {
                     /**
                      * Returns the ResourceCandidate objects that start at the specified index in the set.
                      * @param startIndex The zero-based index of the start of the ResourceCandidate objects in the set to return.
-                     * @return 
+                     * @return
                      */
                     getMany(startIndex: number): { /** The ResourceCandidate objects in the set that start at startIndex. */ items: Windows.ApplicationModel.Resources.Core.ResourceCandidate; /** The number of ResourceCandidate objects returned. */ returnValue: number; };
                     /**
                      * Returns the index of a specified ResourceCandidate in the set.
                      * @param value The ResourceCandidate to find in the set.
-                     * @return 
+                     * @return
                      */
                     indexOf(value: Windows.ApplicationModel.Resources.Core.ResourceCandidate): { /** The zero-based index of the ResourceCandidate , if the item is found. The method returns zero if the item is not found. */ index: number; /** A Boolean that is TRUE if the ResourceCandidate is found, otherwise FALSE if the item is not found. */ returnValue: boolean; };
                     /** Gets the number of ResourceCandidate objects in the set. */
@@ -7433,13 +7433,13 @@ declare namespace Windows {
                     /**
                      * Returns the ResourceContext language qualifiers that start at the specified index in the set.
                      * @param startIndex The zero-based index of the start of the ResourceContext language qualifiers in the set to return.
-                     * @return 
+                     * @return
                      */
                     getMany(startIndex: number): { /** The ResourceContext language qualifiers in the set that start at startIndex. */ items: string[]; /** The number of ResourceContext language qualifiers returned. */ returnValue: number; };
                     /**
                      * Returns the index of a specified ResourceContext language qualifier in the set.
                      * @param value The ResourceContext language qualifier to find in the set.
-                     * @return 
+                     * @return
                      */
                     indexOf(value: string): { /** The zero-based index of the ResourceContext language qualifier, if the item is found. The method returns zero if the item is not found. */ index: number; /** A Boolean that is TRUE if the ResourceContext language qualifier is found; otherwise, FALSE. */ returnValue: boolean; };
                     /** Gets the number of ResourceContext language qualifiers in the set. */
@@ -7530,7 +7530,7 @@ declare namespace Windows {
                     size: number;
                     /**
                      * Splits the map view into two views.
-                     * @return 
+                     * @return
                      */
                     split(): { /** One half of the original map. */ first: Windows.Foundation.Collections.IMapView<string, Windows.ApplicationModel.Resources.Core.NamedResource>; /** The second half of the original map. */ second: Windows.Foundation.Collections.IMapView<string, Windows.ApplicationModel.Resources.Core.NamedResource>; };
                     /** Gets a URI that can be used to refer to this ResourceMap . */
@@ -7542,7 +7542,7 @@ declare namespace Windows {
                     current: Windows.Foundation.Collections.IKeyValuePair<string, Windows.ApplicationModel.Resources.Core.NamedResource>;
                     /**
                      * Returns all the items in the ResourceMap .
-                     * @return 
+                     * @return
                      */
                     getMany(): { /** The items in the map. */ items: Windows.Foundation.Collections.IKeyValuePair<any /* unmapped */, any /* unmapped */>; /** The number of items in the map. */ returnValue: number; };
                     /** Gets a value that indicates whether there is a current item, or whether the iterator is at the end of the ResourceMap . */
@@ -7576,7 +7576,7 @@ declare namespace Windows {
                     size: number;
                     /**
                      * Splits the map view into two views.
-                     * @return 
+                     * @return
                      */
                     split(): { /** One half of the original map. */ first: Windows.Foundation.Collections.IMapView<string, Windows.ApplicationModel.Resources.Core.ResourceMap>; /** The second half of the original map. */ second: Windows.Foundation.Collections.IMapView<string, Windows.ApplicationModel.Resources.Core.ResourceMap>; };
                 }
@@ -7586,7 +7586,7 @@ declare namespace Windows {
                     current: Windows.Foundation.Collections.IKeyValuePair<string, Windows.ApplicationModel.Resources.Core.ResourceMap>;
                     /**
                      * Returns all the items in the ResourceMapMapView .
-                     * @return 
+                     * @return
                      */
                     getMany(): { /** The items in the map view. */ items: Windows.Foundation.Collections.IKeyValuePair<any /* unmapped */, any /* unmapped */>; /** The number of items in the map view. */ returnValue: number; };
                     /** Gets a value that indicates whether there is a current item, or whether the iterator is at the end of the ResourceMapMapView . */
@@ -7633,7 +7633,7 @@ declare namespace Windows {
                     size: number;
                     /**
                      * Splits the map view into two views.
-                     * @return 
+                     * @return
                      */
                     split(): { /** One half of the original map. */ first: Windows.Foundation.Collections.IMapView<string, string>; /** The second half of the original map. */ second: Windows.Foundation.Collections.IMapView<string, string>; };
                 }
@@ -7707,13 +7707,13 @@ declare namespace Windows {
                     /**
                      * Returns the ResourceQualifier objects that start at the specified index in the view.
                      * @param startIndex The zero-based index of the start of the objects in the view to return.
-                     * @return 
+                     * @return
                      */
                     getMany(startIndex: number): { /** The objects in the view that start at startIndex. */ items: Windows.ApplicationModel.Resources.Core.ResourceQualifier; /** The number of objects returned. */ returnValue: number; };
                     /**
                      * Returns the index of a specified ResourceQualifier in the view.
                      * @param value The ResourceQualifier to find in the set.
-                     * @return 
+                     * @return
                      */
                     indexOf(value: Windows.ApplicationModel.Resources.Core.ResourceQualifier): { /** The zero-based index of the object, if found. The method returns zero if the object is not found. */ index: number; /** A Boolean that is TRUE if the object is found, otherwise FALSE if the object is not found. */ returnValue: boolean; };
                     /** Gets the number of ResourceQualifier objects in the view. */
@@ -9963,7 +9963,7 @@ declare namespace Windows {
                 /**
                  * Returns the high and low surrogate pair values for the specified supplementary Unicode character.
                  * @param codepoint A Unicode character. This must be in the proper range: 0 <= codepoint <= 0x10FFFF.
-                 * @return 
+                 * @return
                  */
                 static getSurrogatePairFromCodepoint(codepoint: number): { /** The high surrogate value returned. */ highSurrogate: string; /** The low surrogate value returned. */ lowSurrogate: string; };
                 /**
@@ -11592,7 +11592,7 @@ declare namespace Windows {
                     /**
                      * Returns the items that start at the specified index of the vector view.
                      * @param startIndex The zero-based index of the start of the items in the vector to return.
-                     * @return 
+                     * @return
                      */
                     getMany(startIndex: number): { /** The items in the vector view that start at startIndex. */ items: Windows.Data.Xml.Dom.IXmlNode; /** The number of items returned. */ returnValue: number; };
                     /**
@@ -11611,7 +11611,7 @@ declare namespace Windows {
                     /**
                      * Returns the index of a specified item in the vector view.
                      * @param value The item to find in the vector view.
-                     * @return 
+                     * @return
                      */
                     indexOf(value: Windows.Data.Xml.Dom.IXmlNode): { /** The zero-based index of the item if found. Zero is returned if the item is not found. */ index: number; /** TRUE if the item is found; otherwise, FALSE if it is not found. */ returnValue: boolean; };
                     /**
@@ -11668,13 +11668,13 @@ declare namespace Windows {
                     /**
                      * Returns the items that start at the specified index of the vector view.
                      * @param startIndex The zero-based index of the start of the items in the vector to return.
-                     * @return 
+                     * @return
                      */
                     getMany(startIndex: number): { /** The items in the vector view that start at startIndex. */ items: Windows.Data.Xml.Dom.IXmlNode; /** The number of items returned. */ returnValue: number; };
                     /**
                      * Returns the index of a specified item in the vector.
                      * @param value The item to find in the vector.
-                     * @return 
+                     * @return
                      */
                     indexOf(value: Windows.Data.Xml.Dom.IXmlNode): { /** The zero-based index of the item if found. Zero is returned if the item is not found. */ index: number; /** TRUE if the item is found; otherwise, FALSE if the item is not found. */ returnValue: boolean; };
                     /**
@@ -13155,7 +13155,7 @@ declare namespace Windows {
             /** Provides functionality to determine the Bluetooth Low Energy (LE) Appearance information for a device. */
             abstract class BluetoothLEAppearance {
                 /**
-                 * 
+                 *
                  * @param appearanceCategory The Bluetooth LE appearance category. See BluetoothLEAppearanceSubcategories .
                  * @param appearanceSubCategory The Bluetooth LE appearance subcategory. See BluetoothLEAppearanceSubcategories .
                  * @return The Bluetooth LE appearance object that was created from the appearance category and subcategory.
@@ -14586,13 +14586,13 @@ declare namespace Windows {
                 /**
                  * Gets a range of DeviceInformation objects.
                  * @param startIndex The index at which to start retrieving DeviceInformation objects.
-                 * @return 
+                 * @return
                  */
                 getMany(startIndex: number): { /** The array of DeviceInformation objects starting at the index specified by startIndex. */ items: Windows.Devices.Enumeration.DeviceInformation; /** The number of DeviceInformation objects returned. */ returnValue: number; };
                 /**
                  * Returns the index of the specified DeviceInformation object in the collection.
                  * @param value The DeviceInformation object in the collection.
-                 * @return 
+                 * @return
                  */
                 indexOf(value: Windows.Devices.Enumeration.DeviceInformation): { /** The index. */ index: number; /** true if the method succeeded; otherwise, false. */ returnValue: boolean; };
                 /** The number of DeviceInformation objects in the collection. */
@@ -15136,13 +15136,13 @@ declare namespace Windows {
                     /**
                      * Retrieves multiple elements in a single pass through the iterator.
                      * @param startIndex The index from which to start retrieval.
-                     * @return 
+                     * @return
                      */
                     getMany(startIndex: number): { /** Provides the destination for the result. Size the initial array size as a "capacity" in order to specify how many results should be retrieved. */ items: Windows.Devices.Enumeration.Pnp.PnpObject; /** The number of items retrieved. */ returnValue: number; };
                     /**
                      * Retrieves the index of the specified item.
                      * @param value The value to find in the collection.
-                     * @return 
+                     * @return
                      */
                     indexOf(value: Windows.Devices.Enumeration.Pnp.PnpObject): { /** The index of the item to find, if found. */ index: number; /** True if an item with the specified value was found; otherwise, False. */ returnValue: boolean; };
                     /** Returns the number of items in the collection. */
@@ -15759,7 +15759,7 @@ declare namespace Windows {
                  * Opens the specified general-purpose I/O (GPIO) pin in the specified mode, and gets a status value that you can use to handle a failure to open the pin programmatically.
                  * @param pinNumber The pin number of the GPIO pin that you want to open. Some pins may not be available in user mode. For information about how the pin numbers correspond to physical pins, see the documentation for your circuit board.
                  * @param sharingMode The mode in which you want to open the GPIO pin, which determines whether other connections to the pin can be opened while you have the pin open.
-                 * @return 
+                 * @return
                  */
                 tryOpenPin(pinNumber: number, sharingMode: Windows.Devices.Gpio.GpioSharingMode): { /** The opened GPIO pin if the return value is true; otherwise null. */ pin: Windows.Devices.Gpio.GpioPin; /** An enumeration value that indicates either that the attempt to open the GPIO pin succeeded, or the reason that the attempt to open the GPIO pin failed. */ openStatus: Windows.Devices.Gpio.GpioOpenStatus; /** True if the method successfully opened the pin; otherwise false. */ returnValue: boolean; };
             }
@@ -17214,7 +17214,7 @@ declare namespace Windows {
                 /**
                  * This method returns the transform from the color frame source to the target entity and sets hasResult to true, if a correlation exists. If a correlation does not exist, hasResult is set to false and result is not modified.
                  * @param targetId The unique ID of the target entity.
-                 * @return 
+                 * @return
                  */
                 tryGetTransformTo(targetId: string): { /** If a correlation exists, this will be set to a 4x4 transform matrix that changes basis from the color frame source coordinate system to the target entity coordinate system. */ result: Windows.Foundation.Numerics.Matrix4x4; /** Returns true if a correlation exists, otherwise false. */ returnValue: boolean; };
                 /**
@@ -17289,7 +17289,7 @@ declare namespace Windows {
                 /**
                  * Unprojects all pixels in an image from camera image space out into the coordinate frame of the camera device, using the corresponding depth values from a correlated depth camera.
                  * @param depthFrame The depth frame containing the depth value to use when projecting the points into camera space. The coordinates of each pixel in the image will be mapped from camera image space to depth image space, and then used to look up the depth in this depth frame.
-                 * @return 
+                 * @return
                  */
                 unprojectAllPixelsAtCorrelatedDepthAsync(depthFrame: Windows.Devices.Perception.PerceptionDepthFrame): { /** Returns a set of coordinates, relative to the coordinate system of the camera device and with correlated depth values. */ results: Windows.Foundation.Numerics.Vector3; /** This method returns asynchronously. */ returnValue: Windows.Foundation.IPromiseWithIAsyncAction; };
                 /**
@@ -17310,7 +17310,7 @@ declare namespace Windows {
                  * Unprojects a region of pixels in an image from camera image space out into the coordinate frame of the camera device, using the corresponding depth values from a correlated depth camera.
                  * @param region The region of pixels to project from camera image space out into the coordinate frame of the camera device.
                  * @param depthFrame The depth frame containing the depth value to use when projecting the points into camera space. The pixelCoordinates will be mapped from camera image space to depth image space, and then used to look up the depth in depthFrame.
-                 * @return 
+                 * @return
                  */
                 unprojectRegionPixelsAtCorrelatedDepthAsync(region: Windows.Foundation.Rect, depthFrame: Windows.Devices.Perception.PerceptionDepthFrame): { /** A set of coordinates, relative to the coordinate system of the camera device and with correlated depth values. */ results: Windows.Foundation.Numerics.Vector3; /** This method returns asynchronously. */ returnValue: Windows.Foundation.IPromiseWithIAsyncAction; };
             }
@@ -17319,7 +17319,7 @@ declare namespace Windows {
                 /**
                  * Maps all pixels in an image from camera image space to depth image space.
                  * @param depthFrame The depth frame to map the pixels to.
-                 * @return 
+                 * @return
                  */
                 mapAllPixelsToTargetAsync(depthFrame: Windows.Devices.Perception.PerceptionDepthFrame): { /** Returns the pixel coordinates, mapped to depth image space. */ targetCoordinates: Windows.Foundation.Point; /** This function returns asynchronously. */ returnValue: Windows.Foundation.IPromiseWithIAsyncAction; };
                 /**
@@ -17340,7 +17340,7 @@ declare namespace Windows {
                  * Maps a region of pixels from camera image space to depth image space.
                  * @param region The region of pixels to map from camera image space to depth image space.
                  * @param depthFrame The depth frame to map the region of pixels to.
-                 * @return 
+                 * @return
                  */
                 mapRegionOfPixelsToTargetAsync(region: Windows.Foundation.Rect, depthFrame: Windows.Devices.Perception.PerceptionDepthFrame): { /** The pixel coordinates, mapped to depth image space. */ targetCoordinates: Windows.Foundation.Point; /** This function returns asynchronously. */ returnValue: Windows.Foundation.IPromiseWithIAsyncAction; };
             }
@@ -17483,7 +17483,7 @@ declare namespace Windows {
                 /**
                  * Gets the transform from the depth frame source to the target entity and sets hasResult to true, if a correlation exists. If a correlation does not exist, hasResult is set to false and result is not modified.
                  * @param targetId The unique ID of the target entity.
-                 * @return 
+                 * @return
                  */
                 tryGetTransformTo(targetId: string): { /** If a correlation exists, this will be set to a 4x4 transform matrix that changes basis from the depth frame source coordinate system to the target entity coordinate system. */ result: Windows.Foundation.Numerics.Matrix4x4; /** True if a correlation exists, otherwise false. */ returnValue: boolean; };
                 /**
@@ -17714,7 +17714,7 @@ declare namespace Windows {
                 /**
                  * Gets the transform from the infrared frame source to the target entity and sets hasResult to true, if a correlation exists. If a correlation does not exist, hasResult is set to false and result is not modified.
                  * @param targetId The unique ID of the target entity.
-                 * @return 
+                 * @return
                  */
                 tryGetTransformTo(targetId: string): { /** If a correlation exists, this will be set to a 4x4 transform matrix that changes basis from the infrared frame source coordinate system to the target entity coordinate system. */ result: Windows.Foundation.Numerics.Matrix4x4; /** True if a correlation exists, otherwise false. */ returnValue: boolean; };
                 /**
@@ -18646,7 +18646,7 @@ declare namespace Windows {
                 /**
                  * Puts the device into an authenticated state.
                  * @param responseToken A buffer containing the response token generated from the challenge token retrieved from a previous call to the RetrieveDeviceAuthenticationDataAsync method.
-                 * @return 
+                 * @return
                  */
                 authenticateDeviceAsync(responseToken: number[]): any; /* unmapped return type */
                 /** Releases the exclusive claim to the magnetic strip reader. */
@@ -18656,7 +18656,7 @@ declare namespace Windows {
                 /**
                  * Puts the device into an unauthenticated state.
                  * @param responseToken A buffer containing the response token generated from the challenge token retrieved from a previous call to the RetrieveDeviceAuthenticationDataAsync method.
-                 * @return 
+                 * @return
                  */
                 deAuthenticateDeviceAsync(responseToken: number[]): any; /* unmapped return type */
                 /** Gets the DeviceInformation.Id of the claimed magnetic stripe reader. */
@@ -18725,7 +18725,7 @@ declare namespace Windows {
                  * Provides a new encryption key to the device.
                  * @param key The HEX-ASCII or base64-encoded value for the new key.
                  * @param keyName The name used to identify the key.
-                 * @return 
+                 * @return
                  */
                 updateKeyAsync(key: string, keyName: string): any; /* unmapped return type */
                 /**
@@ -22978,7 +22978,7 @@ declare namespace Windows {
                 /**
                  * Retrieves the first 9 bytes of a USB configuration descriptor in a UsbConfigurationDescriptor object that is contained in a UsbDescriptor object.
                  * @param descriptor The UsbDescriptor object to parse.
-                 * @return 
+                 * @return
                  */
                 static tryParse(descriptor: Windows.Devices.Usb.UsbDescriptor): { /** Receives a UsbConfigurationDescriptor object. */ parsed: Windows.Devices.Usb.UsbConfigurationDescriptor; /** True, if a UsbConfigurationDescriptor object was found in the specified UsbDescriptor object. Otherwise, false. */ returnValue: boolean; };
                 /** Gets the bConfigurationValue field of a USB configuration descriptor. The value is the number that identifies the configuration. */
@@ -23165,7 +23165,7 @@ declare namespace Windows {
                 /**
                  * Retrieves the USB endpoint descriptor in a UsbEndpointDescriptor object that is contained in a UsbDescriptor object.
                  * @param descriptor The UsbDescriptor object to parse.
-                 * @return 
+                 * @return
                  */
                 static tryParse(descriptor: Windows.Devices.Usb.UsbDescriptor): { /** Receives a UsbEndpointDescriptor object. */ parsed: Windows.Devices.Usb.UsbEndpointDescriptor; /** True, if the specified UsbDescriptor object is a USB endpoint descriptor. Otherwise, false. */ returnValue: boolean; };
                 /** Gets an object that represents the endpoint descriptor for the USB bulk IN endpoint. */
@@ -23222,7 +23222,7 @@ declare namespace Windows {
                 /**
                  * Retrieves information about the alternate setting in a UsbInterfaceDescriptor object that is contained in a UsbDescriptor object.
                  * @param descriptor The UsbDescriptor object to parse.
-                 * @return 
+                 * @return
                  */
                 static tryParse(descriptor: Windows.Devices.Usb.UsbDescriptor): { /** Receives a UsbInterfaceDescriptor object. */ parsed: Windows.Devices.Usb.UsbInterfaceDescriptor; /** True, if the specified UsbDescriptor object is USB interface descriptor. Otherwise, false. */ returnValue: boolean; };
                 /** Gets the bAlternateSetting field of the USB interface descriptor. The value is a number that identifies the alternate setting defined by the interface. */
@@ -24238,13 +24238,13 @@ declare namespace Windows {
                 /**
                  * Retrieves the items that start at the specified index in the vector view.
                  * @param startIndex The zero-based index of the start of the items in the vector view.
-                 * @return 
+                 * @return
                  */
                 getMany(startIndex: number): { /** The items that start at startIndex in the vector view. */ items: T; /** The number of items retrieved. */ returnValue: number; };
                 /**
                  * Retrieves the index of a specified item in the vector view.
                  * @param value The item to find in the vector view.
-                 * @return 
+                 * @return
                  */
                 indexOf(value: T): { /** If the item is found, this is the zero-based index of the item; otherwise, this parameter is 0. */ index: number; /** true if the item is found; otherwise, false. */ returnValue: boolean; };
                 /** Gets the number of items in the vector view. */
@@ -24268,7 +24268,7 @@ declare namespace Windows {
                 /**
                  * Retrieves the items that start at the specified index in the vector.
                  * @param startIndex The zero-based index of the start of the items in the vector.
-                 * @return 
+                 * @return
                  */
                 getMany(startIndex: number): { /** The items that start at startIndex in the vector. */ items: T; /** The number of items retrieved. */ returnValue: number; };
                 /**
@@ -24279,7 +24279,7 @@ declare namespace Windows {
                 /**
                  * Retrieves the index of a specified item in the vector.
                  * @param value The item to find in the vector.
-                 * @return 
+                 * @return
                  */
                 indexOf(value: T): { /** If the item is found, this is the zero-based index of the item; otherwise, this parameter is 0. */ index: number; /** true if the item is found; otherwise, false. */ returnValue: boolean; };
                 /**
@@ -24333,7 +24333,7 @@ declare namespace Windows {
                 lookup(key: K): V;
                 /**
                  * Splits the map view into two views.
-                 * @return 
+                 * @return
                  */
                 split(): { /** One half of the original map. */ first: Windows.Foundation.Collections.IMapView<K, V>; /** The second half of the original map. */ second: Windows.Foundation.Collections.IMapView<K, V>; };
                 /** Gets the number of elements in the map. */
@@ -24381,7 +24381,7 @@ declare namespace Windows {
             interface IIterator<T> {
                 /**
                  * Retrieves all items in the collection.
-                 * @return 
+                 * @return
                  */
                 getMany(): { /** The items in the collection. */ items: T; /** The number of items in the collection. */ returnValue: number; };
                 /**
@@ -26400,13 +26400,13 @@ declare namespace Windows {
             /**
              * Gets name-value pairs starting at the specified index in the current URL query string.
              * @param startIndex The index to start getting name-value pairs at.
-             * @return 
+             * @return
              */
             getMany(startIndex: number): { /** The name-value pairs. */ items: Windows.Foundation.IWwwFormUrlDecoderEntry; /** The number of name-value pairs in items. */ returnValue: number; };
             /**
              * Gets a value indicating whether the specified IWwwFormUrlDecoderEntry is at the specified index in the current URL query string.
              * @param value The name-value pair to get the index of.
-             * @return 
+             * @return
              */
             indexOf(value: Windows.Foundation.IWwwFormUrlDecoderEntry): { /** The position in value. */ index: number; /** true if value is at the position specified by index; otherwise, false. */ returnValue: boolean; };
             /** Gets the number of the name-value pairs in the current URL query string. */
@@ -27377,13 +27377,13 @@ declare namespace Windows {
                 /**
                  * Returns the CharacterGrouping objects that start at the specified index in the set of character groups.
                  * @param startIndex The zero-based index of the start of the CharacterGrouping objects in the set to return.
-                 * @return 
+                 * @return
                  */
                 getMany(startIndex: number): { /** The CharacterGrouping objects in the set that start at startIndex. */ items: Windows.Globalization.Collation.CharacterGrouping; /** The number of objects returned. */ returnValue: number; };
                 /**
                  * Returns the index of a specified CharacterGrouping object in the set of character groups.
                  * @param value The CharacterGrouping object to find in the set.
-                 * @return 
+                 * @return
                  */
                 indexOf(value: Windows.Globalization.Collation.CharacterGrouping): { /** The zero-based index of the CharacterGrouping object, if found. The method returns zero if the object is not found. */ index: number; /** True if the object is found, otherwise false. */ returnValue: boolean; };
                 /**
@@ -28981,7 +28981,7 @@ declare namespace Windows {
                 static autoRotationPreferences: Windows.Graphics.Display.DisplayOrientations;
                 static currentOrientation: Windows.Graphics.Display.DisplayOrientations;
                 /**
-                 * 
+                 *
                  * @return Object that manages the asynchronous retrieval of the color profile.
                  */
                 static getColorProfileAsync(): Windows.Foundation.IPromiseWithIAsyncOperation<Windows.Storage.Streams.IRandomAccessStream>;
@@ -35911,12 +35911,12 @@ declare namespace Windows {
                 capabilities: Windows.Media.Devices.MediaDeviceControlCapabilities;
                 /**
                  * Indicates whether automatic adjustment of the camera setting is enabled.
-                 * @return 
+                 * @return
                  */
                 tryGetAuto(): { /** True if automatic adjustment is enabled; false otherwise. */ value: boolean; /** Returns true if the method succeeds, or false otherwise. */ returnValue: boolean; };
                 /**
                  * Gets the value of the camera setting.
-                 * @return 
+                 * @return
                  */
                 tryGetValue(): { /** The current value of the setting. The units depend on the setting. */ value: number; /** Returns true if the method succeeds, or false otherwise. */ returnValue: boolean; };
                 /**
@@ -36180,7 +36180,7 @@ declare namespace Windows {
                 torchControl: Windows.Media.Devices.TorchControl;
                 /**
                  * Gets the local power line frequency.
-                 * @return 
+                 * @return
                  */
                 tryGetPowerlineFrequency(): { /** The power line frequency. */ value: Windows.Media.Capture.PowerlineFrequency; /** Returns true if the method succeeded, or false otherwise. */ returnValue: boolean; };
                 /**
@@ -38634,13 +38634,13 @@ declare namespace Windows {
                 /**
                  * Retrieves the audio tracks that start at the specified index in the list.
                  * @param startIndex The zero-based index of the start of the audio tracks in the list.
-                 * @return 
+                 * @return
                  */
                 getMany(startIndex: number): { /** The audio tracks that start at startIndex in the list. */ items: Windows.Media.Core.AudioTrack; /** The number of audio tracks retrieved. */ returnValue: number; };
                 /**
                  * Retrieves the index of a specified audio track in the list.
                  * @param value The audio track to find in the vector view.
-                 * @return 
+                 * @return
                  */
                 indexOf(value: Windows.Media.Core.AudioTrack): { /** If the audio track is found, this is the zero-based index of the audio track; otherwise, this parameter is 0. */ index: number; /** True if the audio track is found; otherwise, false. */ returnValue: boolean; };
                 /** Occurs when the index of the currently selected audio track changes. */
@@ -38793,7 +38793,7 @@ declare namespace Windows {
                 /**
                  * Retrieves the timed metadata tracks that start at the specified index in the list.
                  * @param startIndex The zero-based index of the start of the timed metadata tracks in the list.
-                 * @return 
+                 * @return
                  */
                 getMany(startIndex: number): { /** The timed metadata tracks that start at startIndex in the list. */ items: Windows.Media.Core.TimedMetadataTrack; /** The number of timed metadata tracks retrieved. */ returnValue: number; };
                 /**
@@ -38805,7 +38805,7 @@ declare namespace Windows {
                 /**
                  * Retrieves the index of a specified timed metadata track in the list.
                  * @param value The timed metadata track to find in the vector view.
-                 * @return 
+                 * @return
                  */
                 indexOf(value: Windows.Media.Core.TimedMetadataTrack): { /** If the timed metadata track is found, this is the zero-based index of the audio track; otherwise, this parameter is 0. */ index: number; /** True if the timed metadata track is found; otherwise, false. */ returnValue: boolean; };
                 /** Occurs when the presentation mode of the MediaPlaybackTimedMetadataTrackList changes. */
@@ -38841,13 +38841,13 @@ declare namespace Windows {
                 /**
                  * Retrieves the video tracks that start at the specified index in the list.
                  * @param startIndex The zero-based index of the start of the video tracks in the list.
-                 * @return 
+                 * @return
                  */
                 getMany(startIndex: number): { /** The video tracks that start at startIndex in the list. */ items: Windows.Media.Core.VideoTrack; /** The number of video tracks retrieved. */ returnValue: number; };
                 /**
                  * Retrieves the index of a specified video track in the list.
                  * @param value The video track to find in the vector view.
-                 * @return 
+                 * @return
                  */
                 indexOf(value: Windows.Media.Core.VideoTrack): { /** If the video track is found, this is the zero-based index of the audio track; otherwise, this parameter is 0. */ index: number; /** True if the video track is found; otherwise, false. */ returnValue: boolean; };
                 /** Occurs when the index of the currently selected video track changes. */
@@ -39667,7 +39667,7 @@ declare namespace Windows {
                     current: Windows.Media.Protection.PlayReady.IPlayReadyDomain;
                     /**
                      * Retrieves all items in the PlayReady domain collection.
-                     * @return 
+                     * @return
                      */
                     getMany(): { /** The items in the collection. */ items: Windows.Media.Protection.PlayReady.IPlayReadyDomain; /** The number of items in the collection. */ returnValue: number; };
                     /** Gets a value that indicates whether there is a current item or the iterator is at the end of the PlayReady domain collection. */
@@ -39918,7 +39918,7 @@ declare namespace Windows {
                     current: Windows.Media.Protection.PlayReady.IPlayReadyLicense;
                     /**
                      * Retrieves all items in the PlayReady license collection.
-                     * @return 
+                     * @return
                      */
                     getMany(): { /** The items in the collection. */ items: Windows.Media.Protection.PlayReady.IPlayReadyLicense; /** The number of items in the collection. */ returnValue: number; };
                     /** Gets a value that indicates whether there is a current item or the iterator is at the end of the PlayReady license collection. */
@@ -40049,7 +40049,7 @@ declare namespace Windows {
                     current: Windows.Media.Protection.PlayReady.IPlayReadySecureStopServiceRequest;
                     /**
                      * Retrieves all items in the PlayReady secure stop collection.
-                     * @return 
+                     * @return
                      */
                     getMany(): { /** The items in the collection. */ items: Windows.Media.Protection.PlayReady.IPlayReadySecureStopServiceRequest; /** The number of items in the collection. */ returnValue: number; };
                     /** Gets a value that indicates whether there is a current item or the iterator is at the end of the PlayReady secure stop collection. */
@@ -40247,7 +40247,7 @@ declare namespace Windows {
                     /**
                      * Retrieves the stream type (audio or video) and stream identifier of the media stream descriptor.
                      * @param descriptor The media stream from which this method gets information.
-                     * @return 
+                     * @return
                      */
                     getStreamInformation(descriptor: Windows.Media.Core.IMediaStreamDescriptor): { /** The type of the media stream. This type can be either Audio or Video. */ streamType: Windows.Media.Protection.PlayReady.NDMediaStreamType; /** The stream identifier for the media stream. */ returnValue: number; };
                     /**
@@ -41615,7 +41615,7 @@ declare namespace Windows {
                  */
                 static getCurrentDownloadsForTransferGroupAsync(group: Windows.Networking.BackgroundTransfer.BackgroundTransferGroup): Windows.Foundation.IPromiseWithIAsyncOperation<Windows.Foundation.Collections.IVectorView<any /* unmapped */>>;
                 /**
-                 * 
+                 *
                  * @param operations The download operation to run unconstrained.
                  * @return Indicates if the operations will run unconstrained.
                  */
@@ -41815,7 +41815,7 @@ declare namespace Windows {
                  */
                 static getCurrentUploadsForTransferGroupAsync(group: Windows.Networking.BackgroundTransfer.BackgroundTransferGroup): Windows.Foundation.IPromiseWithIAsyncOperation<Windows.Foundation.Collections.IVectorView<any /* unmapped */>>;
                 /**
-                 * 
+                 *
                  * @param operations The upload operation to run unconstrained.
                  * @return Indicates if the operations will run unconstrained.
                  */
@@ -42740,7 +42740,7 @@ declare namespace Windows {
                 /**
                  * Gets the context of an authentication attempt.
                  * @param evenToken The event token retrieved from the network operator hotspot authentication event . The token is a GUID in string format.
-                 * @return 
+                 * @return
                  */
                 static tryGetAuthenticationContext(evenToken: string): { /** The network operator hotspot authentication context. */ context: Windows.Networking.NetworkOperators.HotspotAuthenticationContext; /** If true, the authentication context was retrieved. The authentication context can only be retrieved if the calling application matches the application ID specified in the hotspot profile of the underlying WLAN connection and if the authentication hasn’t be completed by the corresponding context already or timed out. */ returnValue: boolean; };
                 /**
@@ -44213,13 +44213,13 @@ declare namespace Windows {
                     /**
                      * Gets multiple DnssdServiceInstance objects from a DNS-SD service instance collection.
                      * @param startIndex Index of the first collection item to be retrieved.
-                     * @return 
+                     * @return
                      */
                     getMany(startIndex: number): { /** The retrieved DnssdServiceInstance objects. */ items: Windows.Networking.ServiceDiscovery.Dnssd.DnssdServiceInstance; /** The number of items in items. */ returnValue: number; };
                     /**
                      * Gets a value indicating whether a given DnssdServiceInstance is at the specified index in this service instance collection.
                      * @param value The DnssdServiceInstance to get the index of.
-                     * @return 
+                     * @return
                      */
                     indexOf(value: Windows.Networking.ServiceDiscovery.Dnssd.DnssdServiceInstance): { /** The index, if the DnssdServiceInstance is found. */ index: number; /** true if value is found at index, false otherwise. */ returnValue: boolean; };
                     /** Gets the number of items in the collection */
@@ -45215,7 +45215,7 @@ declare namespace Windows {
                 getSnapshotAsBuffer(): Windows.Storage.Streams.IBuffer;
                 /**
                  * This API is not available to all apps. Unless your developer account is specially provisioned by Microsoft, calls to these APIs will fail at runtime.
-                 * @return 
+                 * @return
                  */
                 getSnapshotAsBytes(): { /** This API is not available to all apps. Unless your developer account is specially provisioned by Microsoft, calls to these APIs will fail at runtime. */ buffer: number[]; /** This API is not available to all apps. Unless your developer account is specially provisioned by Microsoft, calls to these APIs will fail at runtime. */ bytesWritten: number; };
                 /** This API is not available to all apps. Unless your developer account is specially provisioned by Microsoft, calls to these APIs will fail at runtime. */
@@ -46574,31 +46574,31 @@ declare namespace Windows {
                 clear(): void;
                 /**
                  * This method is reserved for internal use and is not intended to be used in your code.
-                 * @return 
+                 * @return
                  */
                 first(): any; /* unmapped return type */
                 /**
                  * This method is reserved for internal use and is not intended to be used in your code.
-                 * @return 
+                 * @return
                  */
                 getView(): any; /* unmapped return type */
                 /**
                  * This method is reserved for internal use and is not intended to be used in your code.
                  * @param key Reserved.
-                 * @return 
+                 * @return
                  */
                 hasKey(key: string): any; /* unmapped return type */
                 /**
                  * This method is reserved for internal use and is not intended to be used in your code.
                  * @param key Reserved.
                  * @param value Reserved.
-                 * @return 
+                 * @return
                  */
                 insert(key: string, value: any): any; /* unmapped return type */
                 /**
                  * This method is reserved for internal use and is not intended to be used in your code.
                  * @param key Reserved.
-                 * @return 
+                 * @return
                  */
                 lookup(key: string): any; /* unmapped return type */
                 /** This method is reserved for internal use and is not intended to be used in your code. */
@@ -48977,13 +48977,13 @@ declare namespace Windows {
                 /**
                  * Retrieves the storage items that start at the specified index in the access list or most recently used (MRU) list.
                  * @param startIndex The zero-based index of the start of the items in the collection to retrieve.
-                 * @return 
+                 * @return
                  */
                 getMany(startIndex: number): { /** The items in the collection that start at startIndex. */ items: Windows.Storage.AccessCache.AccessListEntry; /** The number of items retrieved. */ returnValue: number; };
                 /**
                  * Retrieves the index of the specified storage item in the access list or most recently used (MRU) list.
                  * @param value The storage item.
-                 * @return 
+                 * @return
                  */
                 indexOf(value: Windows.Storage.AccessCache.AccessListEntry): { /** The zero-based index of the storage item. */ index: number; /** True if the specified storage item exists in the list; otherwise false. */ returnValue: boolean; };
                 /** Gets the number of storage items in the access list or most recently used (MRU) list. */
@@ -50948,7 +50948,7 @@ declare namespace Windows {
                 /**
                  * Retrieves the file name extensions that start at the specified index in the collection.
                  * @param startIndex The zero-based index of the start of the file name extensions in the collection to retrieve.
-                 * @return 
+                 * @return
                  */
                 getMany(startIndex: number): { /** The file name extensions in the collection that start at startIndex. */ items: string[]; /** The number of items retrieved. */ returnValue: number; };
                 /**
@@ -50959,7 +50959,7 @@ declare namespace Windows {
                 /**
                  * Retrieves the index of a specified file name extension in the collection.
                  * @param value The file name extension to find in the collection.
-                 * @return 
+                 * @return
                  */
                 indexOf(value: string): { /** The zero-based index of the file name extension if found. This parameter is set to zero if the file name extension is not found. */ index: number; /** True if the file name extension is found; otherwise FALSE. */ returnValue: boolean; };
                 /**
@@ -51086,13 +51086,13 @@ declare namespace Windows {
                 /**
                  * Retrieves the StorageFile objects that start at the specified index in the collection.
                  * @param startIndex The zero-based index of the start of the objects in the collection to return.
-                 * @return 
+                 * @return
                  */
                 getMany(startIndex: number): { /** The items in the collection that start at startIndex. */ items: Windows.Storage.StorageFile; /** The number of items returned. */ returnValue: number; };
                 /**
                  * Retrieves the index of a specified StorageFile object in the collection.
                  * @param value The object to find in the collection.
-                 * @return 
+                 * @return
                  */
                 indexOf(value: Windows.Storage.StorageFile): { /** The zero-based index of the object if found. Zero is returned if the object is not found. */ index: number; /** True if the object is found; otherwise false. */ returnValue: boolean; };
                 /** Gets the number of StorageFile objects in the collection. */
@@ -51528,7 +51528,7 @@ declare namespace Windows {
                 /**
                  * Adds app-defined items with properties and content to the system index.
                  * @param indexableContent The content properties to index.
-                 * @return 
+                 * @return
                  */
                 addAsync(indexableContent: Windows.Storage.Search.IIndexableContent): any; /* unmapped return type */
                 /**
@@ -51557,19 +51557,19 @@ declare namespace Windows {
                 createQuery(searchFilter: string, propertiesToRetrieve: Windows.Foundation.Collections.IIterable<string>): Windows.Storage.Search.ContentIndexerQuery;
                 /**
                  * Removes all app-defined items from the ContentIndexer .
-                 * @return 
+                 * @return
                  */
                 deleteAllAsync(): any; /* unmapped return type */
                 /**
                  * Removes the specified app-defined item from the ContentIndexer .
                  * @param contentId The identifier of the item to remove.
-                 * @return 
+                 * @return
                  */
                 deleteAsync(contentId: string): any; /* unmapped return type */
                 /**
                  * Removes the specified app-defined items from the ContentIndexer .
                  * @param contentIds The identifier of the item to remove.
-                 * @return 
+                 * @return
                  */
                 deleteMultipleAsync(contentIds: Windows.Foundation.Collections.IIterable<string>): any; /* unmapped return type */
                 /**
@@ -51584,7 +51584,7 @@ declare namespace Windows {
                 /**
                  * Updates app content and properties in the ContentIndexer .
                  * @param indexableContent The content properties to update.
-                 * @return 
+                 * @return
                  */
                 updateAsync(indexableContent: Windows.Storage.Search.IIndexableContent): any; /* unmapped return type */
             }
@@ -51753,7 +51753,7 @@ declare namespace Windows {
                 /**
                  * Retrieves the sort entries that start at the specified index in the collection.
                  * @param startIndex The zero-based index of the start of the sort entries in the collection to retrieve.
-                 * @return 
+                 * @return
                  */
                 getMany(startIndex: number): { /** The sort entries in the collection that start at startIndex. */ items: Windows.Storage.Search.SortEntry; /** The number of items retrieved. */ returnValue: number; };
                 /**
@@ -51764,7 +51764,7 @@ declare namespace Windows {
                 /**
                  * Retrieves the index of a specified sort entry in the collection.
                  * @param value The sort entry to find in the collection.
-                 * @return 
+                 * @return
                  */
                 indexOf(value: Windows.Storage.Search.SortEntry): { /** The zero-based index of the sort entry, if found. This parameter is set to zero if the sort entry is not found. */ index: number; /** True if the sort entry is found; otherwise false. */ returnValue: boolean; };
                 /**
@@ -54528,7 +54528,7 @@ declare namespace Windows {
                 size: number;
                 /**
                  * Splits the map view into two views.
-                 * @return 
+                 * @return
                  */
                 split(): { /** The first part of the original map. */ first: Windows.Foundation.Collections.IMapView<string, any>; /** The second part of the original map. */ second: Windows.Foundation.Collections.IMapView<string, any>; };
             }
@@ -56944,7 +56944,7 @@ declare namespace Windows {
                 /**
                  * Attempts to perform the transformation on the specified input point.
                  * @param inPoint The original input point.
-                 * @return 
+                 * @return
                  */
                 tryTransform(inPoint: Windows.Foundation.Point): { /** The transformed input point. */ outPoint: Windows.Foundation.Point; /** True if inPoint was transformed successfully; otherwise, false. */ returnValue: boolean; };
                 /** Gets the inverse of the specified transformation. */
@@ -60914,7 +60914,7 @@ declare namespace Windows {
                     /**
                      * Retrieves the HttpNameValueHeaderValue items that start at the specified index in the collection.
                      * @param startIndex The zero-based index of the start of the HttpNameValueHeaderValue items in the HttpCacheDirectiveHeaderValueCollection .
-                     * @return 
+                     * @return
                      */
                     getMany(startIndex: number): { /** An array of HttpNameValueHeaderValue items that start at startIndex in the HttpCacheDirectiveHeaderValueCollection . */ items: Windows.Web.Http.Headers.HttpNameValueHeaderValue; /** The number of HttpNameValueHeaderValue items retrieved. */ returnValue: number; };
                     /**
@@ -60925,7 +60925,7 @@ declare namespace Windows {
                     /**
                      * Retrieves the index of an HttpNameValueHeaderValue in the collection.
                      * @param value The HttpNameValueHeaderValue to find in the HttpCacheDirectiveHeaderValueCollection .
-                     * @return 
+                     * @return
                      */
                     indexOf(value: Windows.Web.Http.Headers.HttpNameValueHeaderValue): { /** The index of the HttpNameValueHeaderValue in the HttpCacheDirectiveHeaderValueCollection . */ index: number; /** Indicates whether the item is found. */ returnValue: boolean; };
                     /**
@@ -60998,7 +60998,7 @@ declare namespace Windows {
                     /**
                      * Determines whether a string is valid HttpChallengeHeaderValue information.
                      * @param input The string to validate.
-                     * @return 
+                     * @return
                      */
                     static tryParse(input: string): { /** The HttpChallengeHeaderValue version of the string. */ challengeHeaderValue: Windows.Web.Http.Headers.HttpChallengeHeaderValue; /** true if input is valid HttpChallengeHeaderValue information; otherwise, false. */ returnValue: boolean; };
                     /**
@@ -61042,7 +61042,7 @@ declare namespace Windows {
                     /**
                      * Retrieves the HttpChallengeHeaderValue items that start at the specified index in the collection.
                      * @param startIndex The zero-based index of the start of the HttpChallengeHeaderValue items in the HttpChallengeHeaderValueCollection .
-                     * @return 
+                     * @return
                      */
                     getMany(startIndex: number): { /** An array of HttpChallengeHeaderValue items that start at startIndex in the HttpChallengeHeaderValueCollection . */ items: Windows.Web.Http.Headers.HttpChallengeHeaderValue; /** The number of HttpChallengeHeaderValue items retrieved. */ returnValue: number; };
                     /**
@@ -61053,7 +61053,7 @@ declare namespace Windows {
                     /**
                      * Retrieves the index of an HttpChallengeHeaderValue in the collection.
                      * @param value The HttpChallengeHeaderValue to find in the HttpChallengeHeaderValueCollection .
-                     * @return 
+                     * @return
                      */
                     indexOf(value: Windows.Web.Http.Headers.HttpChallengeHeaderValue): { /** The index of the HttpChallengeHeaderValue in the HttpChallengeHeaderValueCollection . */ index: number; /** Indicates whether the item is found. */ returnValue: boolean; };
                     /**
@@ -61118,7 +61118,7 @@ declare namespace Windows {
                     /**
                      * Determines whether a string is valid HttpConnectionOptionHeaderValue information.
                      * @param input The string to validate.
-                     * @return 
+                     * @return
                      */
                     static tryParse(input: string): { /** The HttpConnectionOptionHeaderValue version of the string. */ connectionOptionHeaderValue: Windows.Web.Http.Headers.HttpConnectionOptionHeaderValue; /** true if input is valid HttpConnectionOptionHeaderValue information; otherwise, false. */ returnValue: boolean; };
                     /**
@@ -61152,7 +61152,7 @@ declare namespace Windows {
                     /**
                      * Retrieves the HttpConnectionOptionHeaderValue items that start at the specified index in the collection.
                      * @param startIndex The zero-based index of the start of the HttpConnectionOptionHeaderValue items in the HttpConnectionOptionHeaderValueCollection .
-                     * @return 
+                     * @return
                      */
                     getMany(startIndex: number): { /** An array of HttpConnectionOptionHeaderValue items that start at startIndex in the HttpConnectionOptionHeaderValueCollection . */ items: Windows.Web.Http.Headers.HttpConnectionOptionHeaderValue; /** The number of HttpConnectionOptionHeaderValue items retrieved. */ returnValue: number; };
                     /**
@@ -61163,7 +61163,7 @@ declare namespace Windows {
                     /**
                      * Retrieves the index of an HttpConnectionOptionHeaderValue in the collection.
                      * @param value The HttpConnectionOptionHeaderValue to find in the HttpConnectionOptionHeaderValueCollection .
-                     * @return 
+                     * @return
                      */
                     indexOf(value: Windows.Web.Http.Headers.HttpConnectionOptionHeaderValue): { /** The index of the HttpConnectionOptionHeaderValue in the HttpConnectionOptionHeaderValueCollection . */ index: number; /** Indicates whether the item is found. */ returnValue: boolean; };
                     /**
@@ -61228,7 +61228,7 @@ declare namespace Windows {
                     /**
                      * Determines whether a string is valid HttpContentCodingHeaderValue information.
                      * @param input The string to validate.
-                     * @return 
+                     * @return
                      */
                     static tryParse(input: string): { /** The HttpContentCodingHeaderValue version of the string. */ contentCodingHeaderValue: Windows.Web.Http.Headers.HttpContentCodingHeaderValue; /** true if input is valid HttpContentCodingHeaderValue information; otherwise, false. */ returnValue: boolean; };
                     /**
@@ -61262,7 +61262,7 @@ declare namespace Windows {
                     /**
                      * Retrieves the HttpContentCodingHeaderValue items that start at the specified index in the collection.
                      * @param startIndex The zero-based index of the start of the HttpContentCodingHeaderValue items in the HttpContentCodingHeaderValueCollection .
-                     * @return 
+                     * @return
                      */
                     getMany(startIndex: number): { /** An array of HttpContentCodingHeaderValue items that start at startIndex in the HttpContentCodingHeaderValueCollection . */ items: Windows.Web.Http.Headers.HttpContentCodingHeaderValue; /** The number of HttpContentCodingHeaderValue items retrieved. */ returnValue: number; };
                     /**
@@ -61273,7 +61273,7 @@ declare namespace Windows {
                     /**
                      * Retrieves the index of an HttpContentCodingHeaderValue in the collection.
                      * @param value The HttpContentCodingHeaderValue to find in the HttpContentCodingHeaderValueCollection .
-                     * @return 
+                     * @return
                      */
                     indexOf(value: Windows.Web.Http.Headers.HttpContentCodingHeaderValue): { /** The index of the HttpContentCodingHeaderValue in the HttpContentCodingHeaderValueCollection . */ index: number; /** Indicates whether the item is found. */ returnValue: boolean; };
                     /**
@@ -61338,7 +61338,7 @@ declare namespace Windows {
                     /**
                      * Determines whether a string is valid HttpContentCodingWithQualityHeaderValue information.
                      * @param input The string to validate.
-                     * @return 
+                     * @return
                      */
                     static tryParse(input: string): { /** The HttpContentCodingWithQualityHeaderValue version of the string. */ contentCodingWithQualityHeaderValue: Windows.Web.Http.Headers.HttpContentCodingWithQualityHeaderValue; /** true if input is valid HttpContentCodingWithQualityHeaderValue information; otherwise, false. */ returnValue: boolean; };
                     /**
@@ -61380,7 +61380,7 @@ declare namespace Windows {
                     /**
                      * Retrieves the HttpContentCodingWithQualityHeaderValue items that start at the specified index in the collection.
                      * @param startIndex The zero-based index of the start of the HttpContentCodingWithQualityHeaderValue items in the HttpContentCodingWithQualityHeaderValueCollection .
-                     * @return 
+                     * @return
                      */
                     getMany(startIndex: number): { /** An array of HttpContentCodingWithQualityHeaderValue items that start at startIndex in the HttpContentCodingWithQualityHeaderValueCollection . */ items: Windows.Web.Http.Headers.HttpContentCodingWithQualityHeaderValue; /** The number of HttpContentCodingWithQualityHeaderValue items retrieved. */ returnValue: number; };
                     /**
@@ -61391,7 +61391,7 @@ declare namespace Windows {
                     /**
                      * Retrieves the index of an HttpContentCodingWithQualityHeaderValue in the collection.
                      * @param value The HttpContentCodingWithQualityHeaderValue to find in the HttpContentCodingWithQualityHeaderValueCollection .
-                     * @return 
+                     * @return
                      */
                     indexOf(value: Windows.Web.Http.Headers.HttpContentCodingWithQualityHeaderValue): { /** The index of the HttpContentCodingWithQualityHeaderValue in the HttpContentCodingWithQualityHeaderValueCollection . */ index: number; /** Indicates whether the item is found. */ returnValue: boolean; };
                     /**
@@ -61456,7 +61456,7 @@ declare namespace Windows {
                     /**
                      * Determines whether a string is valid HttpContentDispositionHeaderValue information.
                      * @param input The string to validate.
-                     * @return 
+                     * @return
                      */
                     static tryParse(input: string): { /** The HttpContentDispositionHeaderValue version of the string. */ contentDispositionHeaderValue: Windows.Web.Http.Headers.HttpContentDispositionHeaderValue; /** true if input is valid HttpContentDispositionHeaderValue information; otherwise, false. */ returnValue: boolean; };
                     /**
@@ -61570,7 +61570,7 @@ declare namespace Windows {
                     /**
                      * Determines whether a string is valid HttpContentRangeHeaderValue information.
                      * @param input The string to validate.
-                     * @return 
+                     * @return
                      */
                     static tryParse(input: string): { /** The HttpContentRangeHeaderValue version of the string. */ contentRangeHeaderValue: Windows.Web.Http.Headers.HttpContentRangeHeaderValue; /** true if input is valid HttpContentRangeHeaderValue information; otherwise, false. */ returnValue: boolean; };
                     /**
@@ -61611,7 +61611,7 @@ declare namespace Windows {
                     /**
                      * Determines whether a string is valid HttpCookiePairHeaderValue information.
                      * @param input The string to validate.
-                     * @return 
+                     * @return
                      */
                     static tryParse(input: string): { /** The HttpCookiePairHeaderValue version of the string. */ cookiePairHeaderValue: Windows.Web.Http.Headers.HttpCookiePairHeaderValue; /** true if input is valid HttpCookiePairHeaderValue information; otherwise, false. */ returnValue: boolean; };
                     /**
@@ -61653,7 +61653,7 @@ declare namespace Windows {
                     /**
                      * Retrieves the HttpCookiePairHeaderValue items that start at the specified index in the collection.
                      * @param startIndex The zero-based index of the start of the HttpCookiePairHeaderValue items in the HttpCookiePairHeaderValueCollection .
-                     * @return 
+                     * @return
                      */
                     getMany(startIndex: number): { /** An array of HttpCookiePairHeaderValue items that start at startIndex in the HttpCookiePairHeaderValueCollection . */ items: Windows.Web.Http.Headers.HttpCookiePairHeaderValue; /** The number of HttpCookiePairHeaderValue items retrieved. */ returnValue: number; };
                     /**
@@ -61664,7 +61664,7 @@ declare namespace Windows {
                     /**
                      * Retrieves the index of an HttpCookiePairHeaderValue in the collection.
                      * @param value The HttpCookiePairHeaderValue to find in the HttpCookiePairHeaderValueCollection .
-                     * @return 
+                     * @return
                      */
                     indexOf(value: Windows.Web.Http.Headers.HttpCookiePairHeaderValue): { /** The index of the HttpCookiePairHeaderValue in the HttpCookiePairHeaderValueCollection . */ index: number; /** Indicates whether the item is found. */ returnValue: boolean; };
                     /**
@@ -61729,7 +61729,7 @@ declare namespace Windows {
                     /**
                      * Determines whether a string is valid HttpCredentialsHeaderValue information.
                      * @param input The string to validate.
-                     * @return 
+                     * @return
                      */
                     static tryParse(input: string): { /** The HttpCredentialsHeaderValue version of the string. */ credentialsHeaderValue: Windows.Web.Http.Headers.HttpCredentialsHeaderValue; /** true if input is valid HttpCredentialsHeaderValue information; otherwise, false. */ returnValue: boolean; };
                     /**
@@ -61761,7 +61761,7 @@ declare namespace Windows {
                     /**
                      * Determines whether a string is valid HttpDateOrDeltaHeaderValue information.
                      * @param input The string to validate.
-                     * @return 
+                     * @return
                      */
                     static tryParse(input: string): { /** The HttpDateOrDeltaHeaderValue version of the string. */ dateOrDeltaHeaderValue: Windows.Web.Http.Headers.HttpDateOrDeltaHeaderValue; /** true if input is valid HttpDateOrDeltaHeaderValue information; otherwise, false. */ returnValue: boolean; };
                     /** Gets the value of the HTTP-date information used in the Retry-After HTTP header. */
@@ -61780,7 +61780,7 @@ declare namespace Windows {
                     /**
                      * Determines whether a string is valid HttpCredentialsHeaderValue information.
                      * @param input The string to validate.
-                     * @return 
+                     * @return
                      */
                     static tryParse(input: string): { /** The HttpExpectationHeaderValue version of the string. */ expectationHeaderValue: Windows.Web.Http.Headers.HttpExpectationHeaderValue; /** true if input is valid HttpExpectationHeaderValue information; otherwise, false. */ returnValue: boolean; };
                     /**
@@ -61824,7 +61824,7 @@ declare namespace Windows {
                     /**
                      * Retrieves the HttpExpectationHeaderValue items that start at the specified index in the collection.
                      * @param startIndex The zero-based index of the start of the HttpExpectationHeaderValue items in the HttpExpectationHeaderValueCollection .
-                     * @return 
+                     * @return
                      */
                     getMany(startIndex: number): { /** An array of HttpExpectationHeaderValue items that start at startIndex in the HttpExpectationHeaderValueCollection . */ items: Windows.Web.Http.Headers.HttpExpectationHeaderValue; /** The number of items retrieved. */ returnValue: number; };
                     /**
@@ -61835,7 +61835,7 @@ declare namespace Windows {
                     /**
                      * Retrieves the index of an HttpExpectationHeaderValue in the collection.
                      * @param value The HttpExpectationHeaderValue to find in the HttpExpectationHeaderValueCollection .
-                     * @return 
+                     * @return
                      */
                     indexOf(value: Windows.Web.Http.Headers.HttpExpectationHeaderValue): { /** The index of the HttpExpectationHeaderValue in the HttpExpectationHeaderValueCollection . */ index: number; /** Indicates whether the item is found. */ returnValue: boolean; };
                     /**
@@ -61912,7 +61912,7 @@ declare namespace Windows {
                     /**
                      * Retrieves the Language items that start at the specified index in the collection.
                      * @param startIndex The zero-based index of the start of the Language items in the HttpLanguageHeaderValueCollection .
-                     * @return 
+                     * @return
                      */
                     getMany(startIndex: number): { /** An array of Language items that start at startIndex in the HttpLanguageHeaderValueCollection . */ items: Windows.Globalization.Language; /** The number of items retrieved. */ returnValue: number; };
                     /**
@@ -61923,7 +61923,7 @@ declare namespace Windows {
                     /**
                      * Retrieves the index of a Language in the collection.
                      * @param value The item to find in the HttpLanguageHeaderValueCollection .
-                     * @return 
+                     * @return
                      */
                     indexOf(value: Windows.Globalization.Language): { /** The index of the Language item in the HttpLanguageHeaderValueCollection . */ index: number; /** Indicates whether the item is found. */ returnValue: boolean; };
                     /**
@@ -61988,7 +61988,7 @@ declare namespace Windows {
                     /**
                      * Determines whether a string is valid HttpLanguageRangeWithQualityHeaderValue information.
                      * @param input The string to validate.
-                     * @return 
+                     * @return
                      */
                     static tryParse(input: string): { /** The HttpLanguageRangeWithQualityHeaderValue version of the string. */ languageRangeWithQualityHeaderValue: Windows.Web.Http.Headers.HttpLanguageRangeWithQualityHeaderValue; /** true if input is valid HttpLanguageRangeWithQualityHeaderValue information; otherwise, false. */ returnValue: boolean; };
                     /**
@@ -62030,7 +62030,7 @@ declare namespace Windows {
                     /**
                      * Retrieves the HttpLanguageRangeWithQualityHeaderValue items that start at the specified index in the collection.
                      * @param startIndex The zero-based index of the start of the HttpLanguageRangeWithQualityHeaderValue items in the HttpLanguageRangeWithQualityHeaderValueCollection .
-                     * @return 
+                     * @return
                      */
                     getMany(startIndex: number): { /** An array of HttpLanguageRangeWithQualityHeaderValue items that start at startIndex in the HttpLanguageRangeWithQualityHeaderValueCollection . */ items: Windows.Web.Http.Headers.HttpLanguageRangeWithQualityHeaderValue; /** The number of items retrieved. */ returnValue: number; };
                     /**
@@ -62041,7 +62041,7 @@ declare namespace Windows {
                     /**
                      * Retrieves the index of an HttpLanguageRangeWithQualityHeaderValue in the collection.
                      * @param value The HttpLanguageRangeWithQualityHeaderValue to find in the HttpLanguageRangeWithQualityHeaderValueCollection .
-                     * @return 
+                     * @return
                      */
                     indexOf(value: Windows.Web.Http.Headers.HttpLanguageRangeWithQualityHeaderValue): { /** The index of the HttpLanguageRangeWithQualityHeaderValue in the HttpLanguageRangeWithQualityHeaderValueCollection . */ index: number; /** Indicates whether the item is found. */ returnValue: boolean; };
                     /**
@@ -62106,7 +62106,7 @@ declare namespace Windows {
                     /**
                      * Determines whether a string is valid HttpMediaTypeHeaderValue information.
                      * @param input The string to validate.
-                     * @return 
+                     * @return
                      */
                     static tryParse(input: string): { /** The HttpMediaTypeHeaderValue version of the string. */ mediaTypeHeaderValue: Windows.Web.Http.Headers.HttpMediaTypeHeaderValue; /** true if input is valid HttpMediaTypeHeaderValue information; otherwise, false. */ returnValue: boolean; };
                     /**
@@ -62132,7 +62132,7 @@ declare namespace Windows {
                     /**
                      * Determines whether a string is valid HttpMediaTypeWithQualityHeaderValue information.
                      * @param input The string to validate.
-                     * @return 
+                     * @return
                      */
                     static tryParse(input: string): { /** The HttpMediaTypeWithQualityHeaderValue version of the string. */ mediaTypeWithQualityHeaderValue: Windows.Web.Http.Headers.HttpMediaTypeWithQualityHeaderValue; /** true if input is valid HttpMediaTypeWithQualityHeaderValue information; otherwise, false. */ returnValue: boolean; };
                     /**
@@ -62178,7 +62178,7 @@ declare namespace Windows {
                     /**
                      * Retrieves the HttpMediaTypeWithQualityHeaderValue items that start at the specified index in the collection.
                      * @param startIndex The zero-based index of the start of the HttpMediaTypeWithQualityHeaderValue items in the HttpMediaTypeWithQualityHeaderValueCollection .
-                     * @return 
+                     * @return
                      */
                     getMany(startIndex: number): { /** An array of HttpMediaTypeWithQualityHeaderValue items that start at startIndex in the HttpMediaTypeWithQualityHeaderValueCollection . */ items: Windows.Web.Http.Headers.HttpMediaTypeWithQualityHeaderValue; /** The number of items retrieved. */ returnValue: number; };
                     /**
@@ -62189,7 +62189,7 @@ declare namespace Windows {
                     /**
                      * Retrieves the index of an HttpMediaTypeWithQualityHeaderValue in the collection.
                      * @param value The HttpMediaTypeWithQualityHeaderValue to find in the HttpMediaTypeWithQualityHeaderValueCollection .
-                     * @return 
+                     * @return
                      */
                     indexOf(value: Windows.Web.Http.Headers.HttpMediaTypeWithQualityHeaderValue): { /** The index of the HttpMediaTypeWithQualityHeaderValue in the HttpMediaTypeWithQualityHeaderValueCollection . */ index: number; /** Indicates whether the item is found. */ returnValue: boolean; };
                     /**
@@ -62266,7 +62266,7 @@ declare namespace Windows {
                     /**
                      * Retrieves the HttpMethod items that start at the specified index in the collection.
                      * @param startIndex The zero-based index of the start of the HttpMethod items in the HttpMethodHeaderValueCollection .
-                     * @return 
+                     * @return
                      */
                     getMany(startIndex: number): { /** An array of HttpMethod items that start at startIndex in the HttpMethodHeaderValueCollection . */ items: Windows.Web.Http.HttpMethod; /** The number of items retrieved. */ returnValue: number; };
                     /**
@@ -62277,7 +62277,7 @@ declare namespace Windows {
                     /**
                      * Retrieves the index of an HttpMethod in the collection.
                      * @param value The HttpMethod to find in the HttpMethodHeaderValueCollection .
-                     * @return 
+                     * @return
                      */
                     indexOf(value: Windows.Web.Http.HttpMethod): { /** The index of the HttpMethod in the HttpMethodHeaderValueCollection . */ index: number; /** Indicates whether the item is found. */ returnValue: boolean; };
                     /**
@@ -62342,7 +62342,7 @@ declare namespace Windows {
                     /**
                      * Determines whether a string is valid HttpNameValueHeaderValue information.
                      * @param input The string to validate.
-                     * @return 
+                     * @return
                      */
                     static tryParse(input: string): { /** The HttpNameValueHeaderValue version of the string. */ nameValueHeaderValue: Windows.Web.Http.Headers.HttpNameValueHeaderValue; /** true if input is valid HttpNameValueHeaderValue information; otherwise, false. */ returnValue: boolean; };
                     /**
@@ -62372,7 +62372,7 @@ declare namespace Windows {
                     /**
                      * Determines whether a string is valid HttpProductHeaderValue information.
                      * @param input The string to validate.
-                     * @return 
+                     * @return
                      */
                     static tryParse(input: string): { /** The HttpProductHeaderValue version of the string. */ productHeaderValue: Windows.Web.Http.Headers.HttpProductHeaderValue; /** true if input is valid HttpProductHeaderValue information; otherwise, false. */ returnValue: boolean; };
                     /**
@@ -62402,7 +62402,7 @@ declare namespace Windows {
                     /**
                      * Determines whether a string is valid HttpProductInfoHeaderValue information.
                      * @param input The string to validate.
-                     * @return 
+                     * @return
                      */
                     static tryParse(input: string): { /** The HttpProductInfoHeaderValue version of the string. */ productInfoHeaderValue: Windows.Web.Http.Headers.HttpProductInfoHeaderValue; /** true if input is valid HttpProductInfoHeaderValue information; otherwise, false. */ returnValue: boolean; };
                     /**
@@ -62444,7 +62444,7 @@ declare namespace Windows {
                     /**
                      * Retrieves the HttpProductInfoHeaderValue items that start at the specified index in the collection.
                      * @param startIndex The zero-based index of the start of the HttpProductInfoHeaderValue items in the HttpProductInfoHeaderValueCollection .
-                     * @return 
+                     * @return
                      */
                     getMany(startIndex: number): { /** An array of HttpProductInfoHeaderValue items that start at startIndex in the HttpProductInfoHeaderValueCollection . */ items: Windows.Web.Http.Headers.HttpProductInfoHeaderValue; /** The number of items retrieved. */ returnValue: number; };
                     /**
@@ -62461,7 +62461,7 @@ declare namespace Windows {
                     /**
                      * Retrieves the index of an HttpProductInfoHeaderValue in the collection.
                      * @param value The HttpProductInfoHeaderValue to find in the HttpProductInfoHeaderValueCollection .
-                     * @return 
+                     * @return
                      */
                     indexOf(value: Windows.Web.Http.Headers.HttpProductInfoHeaderValue): { /** The index of the HttpProductInfoHeaderValue in the HttpProductInfoHeaderValueCollection . */ index: number; /** Indicates whether the item is found. */ returnValue: boolean; };
                     /**
@@ -62696,7 +62696,7 @@ declare namespace Windows {
                     /**
                      * Determines whether a string is valid HttpTransferCodingHeaderValue information.
                      * @param input The string to validate.
-                     * @return 
+                     * @return
                      */
                     static tryParse(input: string): { /** The HttpTransferCodingHeaderValue version of the string. */ transferCodingHeaderValue: Windows.Web.Http.Headers.HttpTransferCodingHeaderValue; /** true if input is valid HttpTransferCodingHeaderValue information; otherwise, false. */ returnValue: boolean; };
                     /**
@@ -62732,7 +62732,7 @@ declare namespace Windows {
                     /**
                      * Retrieves the HttpTransferCodingHeaderValue items that start at the specified index in the collection.
                      * @param startIndex The zero-based index of the start of the HttpTransferCodingHeaderValue items in the HttpTransferCodingHeaderValueCollection .
-                     * @return 
+                     * @return
                      */
                     getMany(startIndex: number): { /** An array of HttpTransferCodingHeaderValue items that start at startIndex in the HttpTransferCodingHeaderValueCollection . */ items: Windows.Web.Http.Headers.HttpTransferCodingHeaderValue; /** The number of items retrieved. */ returnValue: number; };
                     /**
@@ -62755,7 +62755,7 @@ declare namespace Windows {
                     /**
                      * Retrieves the index of an HttpTransferCodingHeaderValue in the collection.
                      * @param value The HttpTransferCodingHeaderValue to find in the HttpTransferCodingHeaderValueCollection .
-                     * @return 
+                     * @return
                      */
                     indexOf(value: Windows.Web.Http.Headers.HttpTransferCodingHeaderValue): { /** The index of the HttpTransferCodingHeaderValue in the HttpTransferCodingHeaderValueCollection . */ index: number; /** Indicates whether the item is found. */ returnValue: boolean; };
                     /**
@@ -62844,7 +62844,7 @@ declare namespace Windows {
                 readAsStringAsync(): Windows.Foundation.IPromiseWithIAsyncOperationWithProgress<string, number>;
                 /**
                  * Computes the HttpBufferContent length in bytes.
-                 * @return 
+                 * @return
                  */
                 tryComputeLength(): { /** The length in bytes of the HttpBufferContent . */ length: number; /** true if length is a valid length; otherwise, false. */ returnValue: boolean; };
                 /**
@@ -62979,13 +62979,13 @@ declare namespace Windows {
                 /**
                  * Retrieves the HttpCookie items that start at the specified index in the HttpCookieCollection .
                  * @param startIndex The zero-based index of the start of the HttpCookie items in the HttpCookieCollection .
-                 * @return 
+                 * @return
                  */
                 getMany(startIndex: number): { /** The HttpCookie items that start at startIndex in the HttpCookieCollection . */ items: Windows.Web.Http.HttpCookie; /** The number of HttpCookie items retrieved. */ returnValue: number; };
                 /**
                  * Retrieves the index of an HttpCookie in the HttpCookieCollection .
                  * @param value The HttpCookie to find in the HttpCookieCollection .
-                 * @return 
+                 * @return
                  */
                 indexOf(value: Windows.Web.Http.HttpCookie): { /** The index of the HttpCookie in the HttpCookieCollection . */ index: number; /** Indicates whether the item is found. */ returnValue: boolean; };
                 /** Gets the number of cookies in the HttpCookieCollection . */
@@ -63053,7 +63053,7 @@ declare namespace Windows {
                 readAsStringAsync(): Windows.Foundation.IPromiseWithIAsyncOperationWithProgress<string, number>;
                 /**
                  * Computes the HttpFormUrlEncodedContent length in bytes.
-                 * @return 
+                 * @return
                  */
                 tryComputeLength(): { /** The length in bytes of the HttpFormUrlEncodedContent . */ length: number; /** true if length is a valid length; otherwise, false. */ returnValue: boolean; };
                 /**
@@ -63138,7 +63138,7 @@ declare namespace Windows {
                 readAsStringAsync(): Windows.Foundation.IPromiseWithIAsyncOperationWithProgress<string, number>;
                 /**
                  * Determines whether the HttpMultipartContent has a valid length in bytes.
-                 * @return 
+                 * @return
                  */
                 tryComputeLength(): { /** The length in bytes of the HttpMultipartContent . */ length: number; /** true if length is a valid length; otherwise, false. */ returnValue: boolean; };
                 /**
@@ -63206,7 +63206,7 @@ declare namespace Windows {
                 readAsStringAsync(): Windows.Foundation.IPromiseWithIAsyncOperationWithProgress<string, number>;
                 /**
                  * Determines whether the HttpMultipartFormDataContent has a valid length in bytes.
-                 * @return 
+                 * @return
                  */
                 tryComputeLength(): { /** The length in bytes of the HttpMultipartFormDataContent . */ length: number; /** true if length is a valid length; otherwise, false. */ returnValue: boolean; };
                 /**
@@ -63458,7 +63458,7 @@ declare namespace Windows {
                 readAsStringAsync(): Windows.Foundation.IPromiseWithIAsyncOperationWithProgress<string, number>;
                 /**
                  * Determines whether the HttpStreamContent has a valid length in bytes.
-                 * @return 
+                 * @return
                  */
                 tryComputeLength(): { /** The length in bytes of the HttpStreamContent . */ length: number; /** true if length is a valid length; otherwise, false. */ returnValue: boolean; };
                 /**
@@ -63514,7 +63514,7 @@ declare namespace Windows {
                 readAsStringAsync(): Windows.Foundation.IPromiseWithIAsyncOperationWithProgress<string, number>;
                 /**
                  * Compute the HttpStringContent length in bytes.
-                 * @return 
+                 * @return
                  */
                 tryComputeLength(): { /** The length in bytes of the HttpStringContent . */ length: number; /** true if length is a valid length; otherwise, false. */ returnValue: boolean; };
                 /**
@@ -63585,7 +63585,7 @@ declare namespace Windows {
                 readAsStringAsync(): Windows.Foundation.IAsyncOperationWithProgress<string, number>;
                 /**
                  * Determines whether the HTTP content has a valid length in bytes.
-                 * @return 
+                 * @return
                  */
                 tryComputeLength(): { /** The length in bytes of the HTTP content. */ length: number; /** true if length is a valid length; otherwise, false. */ returnValue: boolean; };
                 /**

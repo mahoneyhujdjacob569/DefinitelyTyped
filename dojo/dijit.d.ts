@@ -1,7 +1,7 @@
 // Type definitions for Dojo v1.9
 // Project: http://dojotoolkit.org
 // Definitions by: Michael Van Sickle <https://github.com/vansimke>
-// Definitions: https://github.com/borisyankov/DefinitelyTyped
+// Definitions: https://github.com/DefinitelyTyped/DefinitelyTyped
 
 /// <reference path="./dojo.d.ts" />
 
@@ -490,7 +490,7 @@ declare module dijit {
          * @param widget             
          * @param insertIndex               Optional            
          */
-        addChild(widget: dijit._WidgetBase, insertIndex: number): void;
+        addChild(widget: dijit._WidgetBase, insertIndex?: number): void;
         /**
          * 
          */
@@ -821,7 +821,7 @@ declare module dijit {
          * @param alwaysUseString Don't cache the DOM tree for this template, even if it doesn't have any variables             
          * @param doc               OptionalThe target document.   Defaults to document global if unspecified.             
          */
-        getCachedTemplate(templateString: String, alwaysUseString: boolean, doc: HTMLDocument): any;
+        getCachedTemplate(templateString: String, alwaysUseString: boolean, doc?: HTMLDocument): any;
     }
     module _TemplatedMixin {
         /**
@@ -1260,21 +1260,21 @@ declare module dijit {
          * @param widget             
          * @param insertIndex               Optional            
          */
-        addChild(widget: dijit._WidgetBase, insertIndex: number): void;
+        addChild(widget: dijit._WidgetBase, insertIndex?: number): void;
         /**
          * This method is deprecated, use get() or set() directly.
          * 
          * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
          * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
          */
-        attr(name: String, value: Object): any;
+        attr(name: String, value?: Object): any;
         /**
          * This method is deprecated, use get() or set() directly.
          * 
          * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
          * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
          */
-        attr(name: Object, value: Object): any;
+        attr(name: Object, value?: Object): any;
         /**
          * Construct the UI for this widget, setting this.domNode.
          * Most widgets will mixin dijit._TemplatedMixin, which implements this method.
@@ -1433,7 +1433,7 @@ declare module dijit {
          * @param fcn Function reference.             
          * @param delay               OptionalDelay, defaults to 0.             
          */
-        defer(fcn: Function, delay: number): Object;
+        defer(fcn: Function, delay?: number): Object;
         /**
          * Destroy this widget, but not its descendants.  Descendants means widgets inside of
          * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -1491,7 +1491,7 @@ declare module dijit {
          * @param eventObj               Optional            
          * @param callbackArgs               Optional            
          */
-        emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+        emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
         /**
          * Default focus() implementation: focus the first child.
          * 
@@ -1617,7 +1617,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: String, position: String): any;
+        placeAt(reference: String, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -1628,7 +1628,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: HTMLElement, position: String): any;
+        placeAt(reference: HTMLElement, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -1639,7 +1639,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: dijit._WidgetBase, position: String): any;
+        placeAt(reference: dijit._WidgetBase, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -1650,7 +1650,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: String, position: number): any;
+        placeAt(reference: String, position?: number): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -1661,7 +1661,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: HTMLElement, position: number): any;
+        placeAt(reference: HTMLElement, position?: number): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -1672,7 +1672,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: dijit._WidgetBase, position: number): any;
+        placeAt(reference: dijit._WidgetBase, position?: number): any;
         /**
          * 
          */
@@ -2345,7 +2345,7 @@ declare module dijit {
          * @param fcn Function reference.             
          * @param delay               OptionalDelay, defaults to 0.             
          */
-        defer(fcn: Function, delay: number): Object;
+        defer(fcn: Function, delay?: number): Object;
         /**
          * Destroy this widget, but not its descendants.  Descendants means widgets inside of
          * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -2490,7 +2490,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: String, position: String): any;
+        placeAt(reference: String, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -2911,14 +2911,14 @@ declare module dijit {
          * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
          * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
          */
-        attr(name: String, value: Object): any;
+        attr(name: String, value?: Object): any;
         /**
          * This method is deprecated, use get() or set() directly.
          * 
          * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
          * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
          */
-        attr(name: Object, value: Object): any;
+        attr(name: Object, value?: Object): any;
         /**
          * Construct the UI for this widget, setting this.domNode.
          * Most widgets will mixin dijit._TemplatedMixin, which implements this method.
@@ -3061,7 +3061,7 @@ declare module dijit {
          * @param fcn Function reference.             
          * @param delay               OptionalDelay, defaults to 0.             
          */
-        defer(fcn: Function, delay: number): Object;
+        defer(fcn: Function, delay?: number): Object;
         /**
          * Destroy this widget, but not its descendants.  Descendants means widgets inside of
          * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -3119,7 +3119,7 @@ declare module dijit {
          * @param eventObj               Optional            
          * @param callbackArgs               Optional            
          */
-        emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+        emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
         /**
          * Get a property from a widget.
          * Get a named property from a widget. The property may
@@ -3201,7 +3201,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: String, position: String): any;
+        placeAt(reference: String, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -3212,7 +3212,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: HTMLElement, position: String): any;
+        placeAt(reference: HTMLElement, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -3223,7 +3223,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: dijit._WidgetBase, position: String): any;
+        placeAt(reference: dijit._WidgetBase, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -3234,7 +3234,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: String, position: number): any;
+        placeAt(reference: String, position?: number): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -3245,7 +3245,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: HTMLElement, position: number): any;
+        placeAt(reference: HTMLElement, position?: number): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -3256,7 +3256,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: dijit._WidgetBase, position: number): any;
+        placeAt(reference: dijit._WidgetBase, position?: number): any;
         /**
          * 
          */
@@ -3877,7 +3877,7 @@ declare module dijit {
          * @param fcn Function reference.             
          * @param delay               OptionalDelay, defaults to 0.             
          */
-        defer(fcn: Function, delay: number): Object;
+        defer(fcn: Function, delay?: number): Object;
         /**
          * Destroy this widget, but not its descendants.  Descendants means widgets inside of
          * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -3935,7 +3935,7 @@ declare module dijit {
          * @param eventObj               Optional            
          * @param callbackArgs               Optional            
          */
-        emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+        emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
         /**
          * Get a property from a widget.
          * Get a named property from a widget. The property may
@@ -3984,7 +3984,7 @@ declare module dijit {
          * @param dateObject             
          * @param locale               Optional            
          */
-        isDisabledDate(dateObject: Date, locale: String): boolean;
+        isDisabledDate(dateObject: Date, locale?: String): boolean;
         /**
          * Return true if this widget can currently be focused
          * and false if not
@@ -4032,7 +4032,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: String, position: String): any;
+        placeAt(reference: String, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -4043,7 +4043,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: HTMLElement, position: String): any;
+        placeAt(reference: HTMLElement, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -4054,7 +4054,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: dijit._WidgetBase, position: String): any;
+        placeAt(reference: dijit._WidgetBase, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -4065,7 +4065,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: String, position: number): any;
+        placeAt(reference: String, position?: number): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -4076,7 +4076,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: HTMLElement, position: number): any;
+        placeAt(reference: HTMLElement, position?: number): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -4087,7 +4087,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: dijit._WidgetBase, position: number): any;
+        placeAt(reference: dijit._WidgetBase, position?: number): any;
         /**
          * Processing after the DOM fragment is created
          * Called after the DOM fragment has been created, but not necessarily
@@ -4132,7 +4132,7 @@ declare module dijit {
          * @param dateObject A Date object             
          * @param options               OptionalAn object with the following properties:selector (String): "date" or "time" for partial formatting of the Date object.Both date and time will be formatted by default.zulu (Boolean): if true, UTC/GMT is used for a timezonemilliseconds (Boolean): if true, output milliseconds            
          */
-        serialize(dateObject: Date, options: Object): any;
+        serialize(dateObject: Date, options?: Object): any;
         /**
          * Set a property on a widget
          * Sets named properties on a widget which may potentially be handled by a
@@ -4787,7 +4787,7 @@ declare module dijit {
          * @param fcn Function reference.             
          * @param delay               OptionalDelay, defaults to 0.             
          */
-        defer(fcn: Function, delay: number): Object;
+        defer(fcn: Function, delay?: number): Object;
         /**
          * Destroy this widget, but not its descendants.  Descendants means widgets inside of
          * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -4845,7 +4845,7 @@ declare module dijit {
          * @param eventObj               Optional            
          * @param callbackArgs               Optional            
          */
-        emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+        emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
         /**
          * Focus the calendar by focusing one of the calendar cells
          * 
@@ -4888,7 +4888,7 @@ declare module dijit {
          * @param dateObject             
          * @param locale               Optional            
          */
-        getClassForDate(dateObject: Date, locale: String): String;
+        getClassForDate(dateObject: Date, locale?: String): String;
         /**
          * Returns the parent widget of this widget.
          * 
@@ -4905,7 +4905,7 @@ declare module dijit {
          * @param dateObject             
          * @param locale               Optional            
          */
-        isDisabledDate(dateObject: Date, locale: String): boolean;
+        isDisabledDate(dateObject: Date, locale?: String): boolean;
         /**
          * Return true if this widget can currently be focused
          * and false if not
@@ -4953,7 +4953,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: String, position: String): any;
+        placeAt(reference: String, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -4964,7 +4964,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: HTMLElement, position: String): any;
+        placeAt(reference: HTMLElement, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -4975,7 +4975,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: dijit._WidgetBase, position: String): any;
+        placeAt(reference: dijit._WidgetBase, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -4986,7 +4986,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: String, position: number): any;
+        placeAt(reference: String, position?: number): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -4997,7 +4997,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: HTMLElement, position: number): any;
+        placeAt(reference: HTMLElement, position?: number): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -5008,7 +5008,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: dijit._WidgetBase, position: number): any;
+        placeAt(reference: dijit._WidgetBase, position?: number): any;
         /**
          * 
          */
@@ -5453,7 +5453,7 @@ declare module dijit {
              * @param fcn Function reference.             
              * @param delay               OptionalDelay, defaults to 0.             
              */
-            defer(fcn: Function, delay: number): Object;
+            defer(fcn: Function, delay?: number): Object;
             /**
              * Destroy this widget, but not its descendants.  Descendants means widgets inside of
              * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -5511,7 +5511,7 @@ declare module dijit {
              * @param eventObj               Optional            
              * @param callbackArgs               Optional            
              */
-            emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+            emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
             /**
              * Get a property from a widget.
              * Get a named property from a widget. The property may
@@ -5594,7 +5594,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: String): any;
+            placeAt(reference: String, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -5605,7 +5605,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: String): any;
+            placeAt(reference: HTMLElement, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -5616,7 +5616,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: String): any;
+            placeAt(reference: dijit._WidgetBase, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -5627,7 +5627,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: number): any;
+            placeAt(reference: String, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -5638,7 +5638,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: number): any;
+            placeAt(reference: HTMLElement, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -5649,7 +5649,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: number): any;
+            placeAt(reference: dijit._WidgetBase, position?: number): any;
             /**
              * Processing after the DOM fragment is created
              * Called after the DOM fragment has been created, but not necessarily
@@ -5978,14 +5978,14 @@ declare module dijit {
          * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
          * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
          */
-        attr(name: String, value: Object): any;
+        attr(name: String, value?: Object): any;
         /**
          * This method is deprecated, use get() or set() directly.
          * 
          * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
          * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
          */
-        attr(name: Object, value: Object): any;
+        attr(name: Object, value?: Object): any;
         /**
          * 
          */
@@ -6126,7 +6126,7 @@ declare module dijit {
          * @param fcn Function reference.             
          * @param delay               OptionalDelay, defaults to 0.             
          */
-        defer(fcn: Function, delay: number): Object;
+        defer(fcn: Function, delay?: number): Object;
         /**
          * Destroy this widget, but not its descendants.  Descendants means widgets inside of
          * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -6184,7 +6184,7 @@ declare module dijit {
          * @param eventObj               Optional            
          * @param callbackArgs               Optional            
          */
-        emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+        emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
         /**
          * Get a property from a widget.
          * Get a named property from a widget. The property may
@@ -6266,7 +6266,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: String, position: String): any;
+        placeAt(reference: String, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -6277,7 +6277,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: HTMLElement, position: String): any;
+        placeAt(reference: HTMLElement, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -6288,7 +6288,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: dijit._WidgetBase, position: String): any;
+        placeAt(reference: dijit._WidgetBase, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -6299,7 +6299,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: String, position: number): any;
+        placeAt(reference: String, position?: number): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -6310,7 +6310,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: HTMLElement, position: number): any;
+        placeAt(reference: HTMLElement, position?: number): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -6321,7 +6321,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: dijit._WidgetBase, position: number): any;
+        placeAt(reference: dijit._WidgetBase, position?: number): any;
         /**
          * 
          */
@@ -6896,14 +6896,14 @@ declare module dijit {
          * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
          * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
          */
-        attr(name: String, value: Object): any;
+        attr(name: String, value?: Object): any;
         /**
          * This method is deprecated, use get() or set() directly.
          * 
          * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
          * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
          */
-        attr(name: Object, value: Object): any;
+        attr(name: Object, value?: Object): any;
         /**
          * 
          */
@@ -7044,7 +7044,7 @@ declare module dijit {
          * @param fcn Function reference.             
          * @param delay               OptionalDelay, defaults to 0.             
          */
-        defer(fcn: Function, delay: number): Object;
+        defer(fcn: Function, delay?: number): Object;
         /**
          * Destroy this widget, but not its descendants.  Descendants means widgets inside of
          * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -7102,7 +7102,7 @@ declare module dijit {
          * @param eventObj               Optional            
          * @param callbackArgs               Optional            
          */
-        emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+        emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
         /**
          * Focus the calendar by focusing one of the calendar cells
          * 
@@ -7178,7 +7178,7 @@ declare module dijit {
          * @param dateObject             
          * @param locale               Optional            
          */
-        isDisabledDate(dateObject: Date, locale: String): boolean;
+        isDisabledDate(dateObject: Date, locale?: String): boolean;
         /**
          * Return true if this widget can currently be focused
          * and false if not
@@ -7226,7 +7226,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: String, position: String): any;
+        placeAt(reference: String, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -7237,7 +7237,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: HTMLElement, position: String): any;
+        placeAt(reference: HTMLElement, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -7248,7 +7248,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: dijit._WidgetBase, position: String): any;
+        placeAt(reference: dijit._WidgetBase, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -7259,7 +7259,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: String, position: number): any;
+        placeAt(reference: String, position?: number): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -7270,7 +7270,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: HTMLElement, position: number): any;
+        placeAt(reference: HTMLElement, position?: number): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -7281,7 +7281,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: dijit._WidgetBase, position: number): any;
+        placeAt(reference: dijit._WidgetBase, position?: number): any;
         /**
          * 
          */
@@ -7767,14 +7767,14 @@ declare module dijit {
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: String, value: Object): any;
+            attr(name: String, value?: Object): any;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: Object, value: Object): any;
+            attr(name: Object, value?: Object): any;
             /**
              * Construct the UI for this widget, setting this.domNode.
              * Most widgets will mixin dijit._TemplatedMixin, which implements this method.
@@ -7917,7 +7917,7 @@ declare module dijit {
              * @param fcn Function reference.             
              * @param delay               OptionalDelay, defaults to 0.             
              */
-            defer(fcn: Function, delay: number): Object;
+            defer(fcn: Function, delay?: number): Object;
             /**
              * Destroy this widget, but not its descendants.  Descendants means widgets inside of
              * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -7975,7 +7975,7 @@ declare module dijit {
              * @param eventObj               Optional            
              * @param callbackArgs               Optional            
              */
-            emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+            emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
             /**
              * Get a property from a widget.
              * Get a named property from a widget. The property may
@@ -8057,7 +8057,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: String): any;
+            placeAt(reference: String, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -8068,7 +8068,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: String): any;
+            placeAt(reference: HTMLElement, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -8079,7 +8079,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: String): any;
+            placeAt(reference: dijit._WidgetBase, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -8090,7 +8090,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: number): any;
+            placeAt(reference: String, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -8101,7 +8101,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: number): any;
+            placeAt(reference: HTMLElement, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -8112,7 +8112,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: number): any;
+            placeAt(reference: dijit._WidgetBase, position?: number): any;
             /**
              * 
              */
@@ -8770,21 +8770,21 @@ declare module dijit {
              * @param widget             
              * @param insertIndex               Optional            
              */
-            addChild(widget: dijit._WidgetBase, insertIndex: number): void;
+            addChild(widget: dijit._WidgetBase, insertIndex?: number): void;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: String, value: Object): any;
+            attr(name: String, value?: Object): any;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: Object, value: Object): any;
+            attr(name: Object, value?: Object): any;
             /**
              * Construct the UI for this widget, setting this.domNode.
              * Most widgets will mixin dijit._TemplatedMixin, which implements this method.
@@ -8940,7 +8940,7 @@ declare module dijit {
              * @param fcn Function reference.             
              * @param delay               OptionalDelay, defaults to 0.             
              */
-            defer(fcn: Function, delay: number): Object;
+            defer(fcn: Function, delay?: number): Object;
             /**
              * Destroy this widget, but not its descendants.  Descendants means widgets inside of
              * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -8998,7 +8998,7 @@ declare module dijit {
              * @param eventObj               Optional            
              * @param callbackArgs               Optional            
              */
-            emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+            emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
             /**
              * Put focus on this widget
              * 
@@ -9122,7 +9122,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: String): any;
+            placeAt(reference: String, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -9133,7 +9133,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: String): any;
+            placeAt(reference: HTMLElement, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -9144,7 +9144,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: String): any;
+            placeAt(reference: dijit._WidgetBase, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -9155,7 +9155,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: number): any;
+            placeAt(reference: String, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -9166,7 +9166,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: number): any;
+            placeAt(reference: HTMLElement, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -9177,7 +9177,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: number): any;
+            placeAt(reference: dijit._WidgetBase, position?: number): any;
             /**
              * 
              */
@@ -9779,14 +9779,14 @@ declare module dijit {
          * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
          * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
          */
-        attr(name: String, value: Object): any;
+        attr(name: String, value?: Object): any;
         /**
          * This method is deprecated, use get() or set() directly.
          * 
          * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
          * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
          */
-        attr(name: Object, value: Object): any;
+        attr(name: Object, value?: Object): any;
         /**
          * 
          */
@@ -9927,7 +9927,7 @@ declare module dijit {
          * @param fcn Function reference.             
          * @param delay               OptionalDelay, defaults to 0.             
          */
-        defer(fcn: Function, delay: number): Object;
+        defer(fcn: Function, delay?: number): Object;
         /**
          * Destroy this widget, but not its descendants.  Descendants means widgets inside of
          * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -9985,7 +9985,7 @@ declare module dijit {
          * @param eventObj               Optional            
          * @param callbackArgs               Optional            
          */
-        emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+        emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
         /**
          * Focus on this MenuItem
          * 
@@ -10091,7 +10091,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: String, position: String): any;
+        placeAt(reference: String, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -10102,7 +10102,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: HTMLElement, position: String): any;
+        placeAt(reference: HTMLElement, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -10113,7 +10113,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: dijit._WidgetBase, position: String): any;
+        placeAt(reference: dijit._WidgetBase, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -10124,7 +10124,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: String, position: number): any;
+        placeAt(reference: String, position?: number): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -10135,7 +10135,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: HTMLElement, position: number): any;
+        placeAt(reference: HTMLElement, position?: number): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -10146,7 +10146,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: dijit._WidgetBase, position: number): any;
+        placeAt(reference: dijit._WidgetBase, position?: number): any;
         /**
          * 
          */
@@ -10638,14 +10638,14 @@ declare module dijit {
          * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
          * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
          */
-        attr(name: String, value: Object): any;
+        attr(name: String, value?: Object): any;
         /**
          * This method is deprecated, use get() or set() directly.
          * 
          * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
          * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
          */
-        attr(name: Object, value: Object): any;
+        attr(name: Object, value?: Object): any;
         /**
          * Construct the UI for this widget, setting this.domNode.
          * Most widgets will mixin dijit._TemplatedMixin, which implements this method.
@@ -10788,7 +10788,7 @@ declare module dijit {
          * @param fcn Function reference.             
          * @param delay               OptionalDelay, defaults to 0.             
          */
-        defer(fcn: Function, delay: number): Object;
+        defer(fcn: Function, delay?: number): Object;
         /**
          * 
          */
@@ -10836,7 +10836,7 @@ declare module dijit {
          * @param eventObj               Optional            
          * @param callbackArgs               Optional            
          */
-        emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+        emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
         /**
          * Get a property from a widget.
          * Get a named property from a widget. The property may
@@ -10923,7 +10923,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: String, position: String): any;
+        placeAt(reference: String, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -10934,7 +10934,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: HTMLElement, position: String): any;
+        placeAt(reference: HTMLElement, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -10945,7 +10945,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: dijit._WidgetBase, position: String): any;
+        placeAt(reference: dijit._WidgetBase, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -10956,7 +10956,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: String, position: number): any;
+        placeAt(reference: String, position?: number): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -10967,7 +10967,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: HTMLElement, position: number): any;
+        placeAt(reference: HTMLElement, position?: number): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -10978,7 +10978,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: dijit._WidgetBase, position: number): any;
+        placeAt(reference: dijit._WidgetBase, position?: number): any;
         /**
          * 
          */
@@ -11780,21 +11780,21 @@ declare module dijit {
          * @param widget             
          * @param insertIndex               Optional            
          */
-        addChild(widget: dijit._WidgetBase, insertIndex: number): void;
+        addChild(widget: dijit._WidgetBase, insertIndex?: number): void;
         /**
          * This method is deprecated, use get() or set() directly.
          * 
          * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
          * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
          */
-        attr(name: String, value: Object): any;
+        attr(name: String, value?: Object): any;
         /**
          * This method is deprecated, use get() or set() directly.
          * 
          * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
          * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
          */
-        attr(name: Object, value: Object): any;
+        attr(name: Object, value?: Object): any;
         /**
          * 
          */
@@ -11954,7 +11954,7 @@ declare module dijit {
          * @param fcn Function reference.             
          * @param delay               OptionalDelay, defaults to 0.             
          */
-        defer(fcn: Function, delay: number): Object;
+        defer(fcn: Function, delay?: number): Object;
         /**
          * 
          */
@@ -11976,7 +11976,7 @@ declare module dijit {
          * 
          * @param preserveDom               OptionalIf true, this method will leave the original DOM structure aloneduring tear-down. Note: this will not work with _Templatedwidgets yet.             
          */
-        destroyRendering(preserveDom: boolean): void;
+        destroyRendering(preserveDom?: boolean): void;
         /**
          * Deprecated, will be removed in 2.0, use handle.remove() instead.
          * 
@@ -12003,7 +12003,7 @@ declare module dijit {
          * @param eventObj               Optional            
          * @param callbackArgs               Optional            
          */
-        emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+        emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
         /**
          * Callback when the user hits the submit button.
          * Override this method to handle Dialog execution.
@@ -12140,7 +12140,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, DocumentFragment, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: String, position: String): any;
+        placeAt(reference: String, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -12151,7 +12151,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, DocumentFragment, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: HTMLElement, position: String): any;
+        placeAt(reference: HTMLElement, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -12173,7 +12173,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, DocumentFragment, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: String, position: number): any;
+        placeAt(reference: String, position?: number): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -12184,7 +12184,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, DocumentFragment, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: HTMLElement, position: number): any;
+        placeAt(reference: HTMLElement, position?: number): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -12195,7 +12195,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, DocumentFragment, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference:  dijit._WidgetBase, position: number): any;
+        placeAt(reference:  dijit._WidgetBase, position?: number): any;
         /**
          * 
          */
@@ -13052,21 +13052,21 @@ declare module dijit {
          * @param widget             
          * @param insertIndex               Optional            
          */
-        addChild(widget: dijit._WidgetBase, insertIndex: number): void;
+        addChild(widget: dijit._WidgetBase, insertIndex?: number): void;
         /**
          * This method is deprecated, use get() or set() directly.
          * 
          * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
          * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
          */
-        attr(name: String, value: Object): any;
+        attr(name: String, value?: Object): any;
         /**
          * This method is deprecated, use get() or set() directly.
          * 
          * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
          * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
          */
-        attr(name: Object, value: Object): any;
+        attr(name: Object, value?: Object): any;
         /**
          * 
          */
@@ -13226,7 +13226,7 @@ declare module dijit {
          * @param fcn Function reference.             
          * @param delay               OptionalDelay, defaults to 0.             
          */
-        defer(fcn: Function, delay: number): Object;
+        defer(fcn: Function, delay?: number): Object;
         /**
          * 
          */
@@ -13275,7 +13275,7 @@ declare module dijit {
          * @param eventObj               Optional            
          * @param callbackArgs               Optional            
          */
-        emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+        emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
         /**
          * Callback when the user hits the submit button.
          * Override this method to handle Dialog execution.
@@ -13412,7 +13412,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: String, position: String): any;
+        placeAt(reference: String, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -13423,7 +13423,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: HTMLElement, position: String): any;
+        placeAt(reference: HTMLElement, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -13434,7 +13434,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: dijit._WidgetBase, position: String): any;
+        placeAt(reference: dijit._WidgetBase, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -13445,7 +13445,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: String, position: number): any;
+        placeAt(reference: String, position?: number): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -13456,7 +13456,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: HTMLElement, position: number): any;
+        placeAt(reference: HTMLElement, position?: number): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -13467,7 +13467,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: dijit._WidgetBase, position: number): any;
+        placeAt(reference: dijit._WidgetBase, position?: number): any;
         /**
          * 
          */
@@ -14447,14 +14447,14 @@ declare module dijit {
          * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
          * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
          */
-        attr(name: String, value: Object): any;
+        attr(name: String, value?: Object): any;
         /**
          * This method is deprecated, use get() or set() directly.
          * 
          * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
          * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
          */
-        attr(name: Object, value: Object): any;
+        attr(name: Object, value?: Object): any;
         /**
          * 
          */
@@ -14595,7 +14595,7 @@ declare module dijit {
          * @param fcn Function reference.             
          * @param delay               OptionalDelay, defaults to 0.             
          */
-        defer(fcn: Function, delay: number): Object;
+        defer(fcn: Function, delay?: number): Object;
         /**
          * Destroy this widget, but not its descendants.  Descendants means widgets inside of
          * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -14653,7 +14653,7 @@ declare module dijit {
          * @param eventObj               Optional            
          * @param callbackArgs               Optional            
          */
-        emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+        emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
         /**
          * Focus this widget.  Puts focus on the most recently focused cell.
          * 
@@ -14740,7 +14740,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: String, position: String): any;
+        placeAt(reference: String, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -14751,7 +14751,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: HTMLElement, position: String): any;
+        placeAt(reference: HTMLElement, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -14762,7 +14762,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: dijit._WidgetBase, position: String): any;
+        placeAt(reference: dijit._WidgetBase, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -14773,7 +14773,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: String, position: number): any;
+        placeAt(reference: String, position?: number): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -14784,7 +14784,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: HTMLElement, position: number): any;
+        placeAt(reference: HTMLElement, position?: number): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -14795,7 +14795,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: dijit._WidgetBase, position: number): any;
+        placeAt(reference: dijit._WidgetBase, position?: number): any;
         /**
          * 
          */
@@ -15584,21 +15584,21 @@ declare module dijit {
          * @param widget             
          * @param insertIndex               Optional            
          */
-        addChild(widget: dijit._WidgetBase, insertIndex: number): void;
+        addChild(widget: dijit._WidgetBase, insertIndex?: number): void;
         /**
          * This method is deprecated, use get() or set() directly.
          * 
          * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
          * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
          */
-        attr(name: String, value: Object): any;
+        attr(name: String, value?: Object): any;
         /**
          * This method is deprecated, use get() or set() directly.
          * 
          * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
          * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
          */
-        attr(name: Object, value: Object): any;
+        attr(name: Object, value?: Object): any;
         /**
          * 
          */
@@ -15750,7 +15750,7 @@ declare module dijit {
          * @param fcn Function reference.             
          * @param delay               OptionalDelay, defaults to 0.             
          */
-        defer(fcn: Function, delay: number): Object;
+        defer(fcn: Function, delay?: number): Object;
         /**
          * 
          */
@@ -15794,7 +15794,7 @@ declare module dijit {
          * @param eventObj               Optional            
          * @param callbackArgs               Optional            
          */
-        emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+        emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
         /**
          * Get a property from a widget.
          * Get a named property from a widget. The property may
@@ -15900,7 +15900,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: String, position: String): any;
+        placeAt(reference: String, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -15911,7 +15911,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: HTMLElement, position: String): any;
+        placeAt(reference: HTMLElement, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -15922,7 +15922,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: dijit._WidgetBase, position: String): any;
+        placeAt(reference: dijit._WidgetBase, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -15933,7 +15933,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: String, position: number): any;
+        placeAt(reference: String, position?: number): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -15944,7 +15944,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: HTMLElement, position: number): any;
+        placeAt(reference: HTMLElement, position?: number): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -15955,7 +15955,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: dijit._WidgetBase, position: number): any;
+        placeAt(reference: dijit._WidgetBase, position?: number): any;
         /**
          * 
          */
@@ -16640,21 +16640,21 @@ declare module dijit {
          * @param widget             
          * @param insertIndex               Optional            
          */
-        addChild(widget: dijit._WidgetBase, insertIndex: number): void;
+        addChild(widget: dijit._WidgetBase, insertIndex?: number): void;
         /**
          * This method is deprecated, use get() or set() directly.
          * 
          * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
          * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
          */
-        attr(name: String, value: Object): any;
+        attr(name: String, value?: Object): any;
         /**
          * This method is deprecated, use get() or set() directly.
          * 
          * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
          * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
          */
-        attr(name: Object, value: Object): any;
+        attr(name: Object, value?: Object): any;
         /**
          * Construct the UI for this widget, setting this.domNode.
          * Most widgets will mixin dijit._TemplatedMixin, which implements this method.
@@ -16813,7 +16813,7 @@ declare module dijit {
          * @param fcn Function reference.             
          * @param delay               OptionalDelay, defaults to 0.             
          */
-        defer(fcn: Function, delay: number): Object;
+        defer(fcn: Function, delay?: number): Object;
         /**
          * Destroy this widget, but not its descendants.  Descendants means widgets inside of
          * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -16871,7 +16871,7 @@ declare module dijit {
          * @param eventObj               Optional            
          * @param callbackArgs               Optional            
          */
-        emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+        emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
         /**
          * Default focus() implementation: focus the first child.
          * 
@@ -16997,7 +16997,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: String, position: String): any;
+        placeAt(reference: String, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -17008,7 +17008,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: HTMLElement, position: String): any;
+        placeAt(reference: HTMLElement, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -17019,7 +17019,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: dijit._WidgetBase, position: String): any;
+        placeAt(reference: dijit._WidgetBase, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -17030,7 +17030,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: String, position: number): any;
+        placeAt(reference: String, position?: number): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -17041,7 +17041,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: HTMLElement, position: number): any;
+        placeAt(reference: HTMLElement, position?: number): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -17052,7 +17052,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: dijit._WidgetBase, position: number): any;
+        placeAt(reference: dijit._WidgetBase, position?: number): any;
         /**
          * 
          */
@@ -17756,7 +17756,7 @@ declare module dijit {
          * @param plugin String, args object, plugin instance, or plugin constructor             
          * @param index               OptionalUsed when creating an instance fromsomething already in this.plugins. Ensures that the newinstance is assigned to this.plugins at that index.             
          */
-        addPlugin(plugin: String, index: number): void;
+        addPlugin(plugin: String, index?: number): void;
         /**
          * takes a plugin name as a string or a plugin instance and
          * adds it to the toolbar and associates it with this editor
@@ -17768,7 +17768,7 @@ declare module dijit {
          * @param plugin String, args object, plugin instance, or plugin constructor             
          * @param index               OptionalUsed when creating an instance fromsomething already in this.plugins. Ensures that the newinstance is assigned to this.plugins at that index.             
          */
-        addPlugin(plugin: Object, index: number): void;
+        addPlugin(plugin: Object, index?: number): void;
         /**
          * takes a plugin name as a string or a plugin instance and
          * adds it to the toolbar and associates it with this editor
@@ -17780,7 +17780,7 @@ declare module dijit {
          * @param plugin String, args object, plugin instance, or plugin constructor             
          * @param index               OptionalUsed when creating an instance fromsomething already in this.plugins. Ensures that the newinstance is assigned to this.plugins at that index.             
          */
-        addPlugin(plugin: Function, index: number): void;
+        addPlugin(plugin: Function, index?: number): void;
         /**
          * add an external stylesheet for the editing area
          * 
@@ -17793,14 +17793,14 @@ declare module dijit {
          * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
          * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
          */
-        attr(name: String, value: Object): any;
+        attr(name: String, value?: Object): any;
         /**
          * This method is deprecated, use get() or set() directly.
          * 
          * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
          * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
          */
-        attr(name: Object, value: Object): any;
+        attr(name: Object, value?: Object): any;
         /**
          * Remove focus from this instance.
          * 
@@ -17948,7 +17948,7 @@ declare module dijit {
          * @param fcn Function reference.             
          * @param delay               OptionalDelay, defaults to 0.             
          */
-        defer(fcn: Function, delay: number): Object;
+        defer(fcn: Function, delay?: number): Object;
         /**
          * 
          */
@@ -17996,7 +17996,7 @@ declare module dijit {
          * @param eventObj               Optional            
          * @param callbackArgs               Optional            
          */
-        emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+        emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
         /**
          * Main handler for executing any commands to the editor, like paste, bold, etc.
          * Called by plugins, but not meant to be called by end users.
@@ -18117,7 +18117,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: String, position: String): any;
+        placeAt(reference: String, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -18128,7 +18128,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: HTMLElement, position: String): any;
+        placeAt(reference: HTMLElement, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -18139,7 +18139,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: dijit._WidgetBase, position: String): any;
+        placeAt(reference: dijit._WidgetBase, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -18150,7 +18150,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: String, position: number): any;
+        placeAt(reference: String, position?: number): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -18161,7 +18161,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: HTMLElement, position: number): any;
+        placeAt(reference: HTMLElement, position?: number): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -18172,7 +18172,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: dijit._WidgetBase, position: number): any;
+        placeAt(reference: dijit._WidgetBase, position?: number): any;
         /**
          * 
          */
@@ -18733,14 +18733,14 @@ declare module dijit {
          * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
          * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
          */
-        attr(name: String, value: Object): any;
+        attr(name: String, value?: Object): any;
         /**
          * This method is deprecated, use get() or set() directly.
          * 
          * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
          * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
          */
-        attr(name: Object, value: Object): any;
+        attr(name: Object, value?: Object): any;
         /**
          * Construct the UI for this widget, setting this.domNode.
          * Most widgets will mixin dijit._TemplatedMixin, which implements this method.
@@ -18883,7 +18883,7 @@ declare module dijit {
          * @param fcn Function reference.             
          * @param delay               OptionalDelay, defaults to 0.             
          */
-        defer(fcn: Function, delay: number): Object;
+        defer(fcn: Function, delay?: number): Object;
         /**
          * 
          */
@@ -18942,7 +18942,7 @@ declare module dijit {
          * @param eventObj               Optional            
          * @param callbackArgs               Optional            
          */
-        emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+        emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
         /**
          * Get a property from a widget.
          * Get a named property from a widget. The property may
@@ -19029,7 +19029,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: String, position: String): any;
+        placeAt(reference: String, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -19040,7 +19040,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: HTMLElement, position: String): any;
+        placeAt(reference: HTMLElement, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -19051,7 +19051,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: dijit._WidgetBase, position: String): any;
+        placeAt(reference: dijit._WidgetBase, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -19062,7 +19062,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: String, position: number): any;
+        placeAt(reference: String, position?: number): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -19073,7 +19073,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: HTMLElement, position: number): any;
+        placeAt(reference: HTMLElement, position?: number): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -19084,7 +19084,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: dijit._WidgetBase, position: number): any;
+        placeAt(reference: dijit._WidgetBase, position?: number): any;
         /**
          * 
          */
@@ -19577,14 +19577,14 @@ declare module dijit {
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: String, value: Object): any;
+            attr(name: String, value?: Object): any;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: Object, value: Object): any;
+            attr(name: Object, value?: Object): any;
             /**
              * 
              */
@@ -19729,7 +19729,7 @@ declare module dijit {
              * @param fcn Function reference.             
              * @param delay               OptionalDelay, defaults to 0.             
              */
-            defer(fcn: Function, delay: number): Object;
+            defer(fcn: Function, delay?: number): Object;
             /**
              * 
              */
@@ -19777,7 +19777,7 @@ declare module dijit {
              * @param eventObj               Optional            
              * @param callbackArgs               Optional            
              */
-            emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+            emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
             /**
              * User overridable function returning a Boolean to indicate
              * if the Save button should be enabled or not - usually due to invalid conditions
@@ -19875,7 +19875,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: String): any;
+            placeAt(reference: String, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -19886,7 +19886,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: String): any;
+            placeAt(reference: HTMLElement, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -19897,7 +19897,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: String): any;
+            placeAt(reference: dijit._WidgetBase, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -19908,7 +19908,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: number): any;
+            placeAt(reference: String, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -19919,7 +19919,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: number): any;
+            placeAt(reference: HTMLElement, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -19930,7 +19930,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: number): any;
+            placeAt(reference: dijit._WidgetBase, position?: number): any;
             /**
              * 
              */
@@ -20511,7 +20511,7 @@ declare module dijit {
          * @param fcn Function reference.             
          * @param delay               OptionalDelay, defaults to 0.             
          */
-        defer(fcn: Function, delay: number): Object;
+        defer(fcn: Function, delay?: number): Object;
         /**
          * Destroy this widget, but not its descendants.  Descendants means widgets inside of
          * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -20569,7 +20569,7 @@ declare module dijit {
          * @param eventObj               Optional            
          * @param callbackArgs               Optional            
          */
-        emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+        emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
         /**
          * Get a property from a widget.
          * Get a named property from a widget. The property may
@@ -20670,7 +20670,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: String, position: String): any;
+        placeAt(reference: String, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -20681,7 +20681,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: HTMLElement, position: String): any;
+        placeAt(reference: HTMLElement, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -20692,7 +20692,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: dijit._WidgetBase, position: String): any;
+        placeAt(reference: dijit._WidgetBase, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -20703,7 +20703,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: String, position: number): any;
+        placeAt(reference: String, position?: number): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -20714,7 +20714,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: HTMLElement, position: number): any;
+        placeAt(reference: HTMLElement, position?: number): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -20725,7 +20725,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: dijit._WidgetBase, position: number): any;
+        placeAt(reference: dijit._WidgetBase, position?: number): any;
         /**
          * Processing after the DOM fragment is created
          * Called after the DOM fragment has been created, but not necessarily
@@ -21199,21 +21199,21 @@ declare module dijit {
          * @param widget             
          * @param insertIndex               Optional            
          */
-        addChild(widget: dijit._WidgetBase, insertIndex: number): void;
+        addChild(widget: dijit._WidgetBase, insertIndex?: number): void;
         /**
          * This method is deprecated, use get() or set() directly.
          * 
          * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
          * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
          */
-        attr(name: String, value: Object): any;
+        attr(name: String, value?: Object): any;
         /**
          * This method is deprecated, use get() or set() directly.
          * 
          * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
          * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
          */
-        attr(name: Object, value: Object): any;
+        attr(name: Object, value?: Object): any;
         /**
          * Construct the UI for this widget, setting this.domNode.
          * Most widgets will mixin dijit._TemplatedMixin, which implements this method.
@@ -21372,7 +21372,7 @@ declare module dijit {
          * @param fcn Function reference.             
          * @param delay               OptionalDelay, defaults to 0.             
          */
-        defer(fcn: Function, delay: number): Object;
+        defer(fcn: Function, delay?: number): Object;
         /**
          * Destroy this widget, but not its descendants.  Descendants means widgets inside of
          * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -21430,7 +21430,7 @@ declare module dijit {
          * @param eventObj               Optional            
          * @param callbackArgs               Optional            
          */
-        emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+        emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
         /**
          * Default focus() implementation: focus the first child.
          * 
@@ -21554,7 +21554,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: String, position: String): any;
+        placeAt(reference: String, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -21565,7 +21565,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: HTMLElement, position: String): any;
+        placeAt(reference: HTMLElement, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -21576,7 +21576,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: dijit._WidgetBase, position: String): any;
+        placeAt(reference: dijit._WidgetBase, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -21587,7 +21587,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: String, position: number): any;
+        placeAt(reference: String, position?: number): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -21598,7 +21598,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: HTMLElement, position: number): any;
+        placeAt(reference: HTMLElement, position?: number): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -21609,7 +21609,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: dijit._WidgetBase, position: number): any;
+        placeAt(reference: dijit._WidgetBase, position?: number): any;
         /**
          * 
          */
@@ -22291,21 +22291,21 @@ declare module dijit {
          * @param widget             
          * @param insertIndex               Optional            
          */
-        addChild(widget: dijit._WidgetBase, insertIndex: number): void;
+        addChild(widget: dijit._WidgetBase, insertIndex?: number): void;
         /**
          * This method is deprecated, use get() or set() directly.
          * 
          * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
          * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
          */
-        attr(name: String, value: Object): any;
+        attr(name: String, value?: Object): any;
         /**
          * This method is deprecated, use get() or set() directly.
          * 
          * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
          * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
          */
-        attr(name: Object, value: Object): any;
+        attr(name: Object, value?: Object): any;
         /**
          * Attach menu to given node
          * 
@@ -22476,7 +22476,7 @@ declare module dijit {
          * @param fcn Function reference.             
          * @param delay               OptionalDelay, defaults to 0.             
          */
-        defer(fcn: Function, delay: number): Object;
+        defer(fcn: Function, delay?: number): Object;
         /**
          * 
          */
@@ -22524,7 +22524,7 @@ declare module dijit {
          * @param eventObj               Optional            
          * @param callbackArgs               Optional            
          */
-        emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+        emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
         /**
          * Default focus() implementation: focus the first child.
          * 
@@ -22657,7 +22657,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: String, position: String): any;
+        placeAt(reference: String, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -22668,7 +22668,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: HTMLElement, position: String): any;
+        placeAt(reference: HTMLElement, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -22679,7 +22679,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: dijit._WidgetBase, position: String): any;
+        placeAt(reference: dijit._WidgetBase, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -22690,7 +22690,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: String, position: number): any;
+        placeAt(reference: String, position?: number): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -22701,7 +22701,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: HTMLElement, position: number): any;
+        placeAt(reference: HTMLElement, position?: number): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -22712,7 +22712,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: dijit._WidgetBase, position: number): any;
+        placeAt(reference: dijit._WidgetBase, position?: number): any;
         /**
          * 
          */
@@ -23310,14 +23310,14 @@ declare module dijit {
          * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
          * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
          */
-        attr(name: String, value: Object): any;
+        attr(name: String, value?: Object): any;
         /**
          * This method is deprecated, use get() or set() directly.
          * 
          * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
          * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
          */
-        attr(name: Object, value: Object): any;
+        attr(name: Object, value?: Object): any;
         /**
          * 
          */
@@ -23458,7 +23458,7 @@ declare module dijit {
          * @param fcn Function reference.             
          * @param delay               OptionalDelay, defaults to 0.             
          */
-        defer(fcn: Function, delay: number): Object;
+        defer(fcn: Function, delay?: number): Object;
         /**
          * Destroy this widget, but not its descendants.  Descendants means widgets inside of
          * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -23516,7 +23516,7 @@ declare module dijit {
          * @param eventObj               Optional            
          * @param callbackArgs               Optional            
          */
-        emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+        emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
         /**
          * Focus on this MenuItem
          * 
@@ -23622,7 +23622,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: String, position: String): any;
+        placeAt(reference: String, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -23633,7 +23633,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: HTMLElement, position: String): any;
+        placeAt(reference: HTMLElement, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -23644,7 +23644,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: dijit._WidgetBase, position: String): any;
+        placeAt(reference: dijit._WidgetBase, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -23655,7 +23655,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: String, position: number): any;
+        placeAt(reference: String, position?: number): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -23666,7 +23666,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: HTMLElement, position: number): any;
+        placeAt(reference: HTMLElement, position?: number): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -23677,7 +23677,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: dijit._WidgetBase, position: number): any;
+        placeAt(reference: dijit._WidgetBase, position?: number): any;
         /**
          * 
          */
@@ -24227,14 +24227,14 @@ declare module dijit {
          * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
          * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
          */
-        attr(name: String, value: Object): any;
+        attr(name: String, value?: Object): any;
         /**
          * This method is deprecated, use get() or set() directly.
          * 
          * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
          * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
          */
-        attr(name: Object, value: Object): any;
+        attr(name: Object, value?: Object): any;
         /**
          * 
          */
@@ -24375,7 +24375,7 @@ declare module dijit {
          * @param fcn Function reference.             
          * @param delay               OptionalDelay, defaults to 0.             
          */
-        defer(fcn: Function, delay: number): Object;
+        defer(fcn: Function, delay?: number): Object;
         /**
          * Destroy this widget, but not its descendants.  Descendants means widgets inside of
          * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -24433,7 +24433,7 @@ declare module dijit {
          * @param eventObj               Optional            
          * @param callbackArgs               Optional            
          */
-        emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+        emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
         /**
          * Focus on this MenuItem
          * 
@@ -24539,7 +24539,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: String, position: String): any;
+        placeAt(reference: String, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -24550,7 +24550,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: HTMLElement, position: String): any;
+        placeAt(reference: HTMLElement, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -24561,7 +24561,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: dijit._WidgetBase, position: String): any;
+        placeAt(reference: dijit._WidgetBase, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -24572,7 +24572,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: String, position: number): any;
+        placeAt(reference: String, position?: number): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -24583,7 +24583,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: HTMLElement, position: number): any;
+        placeAt(reference: HTMLElement, position?: number): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -24594,7 +24594,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: dijit._WidgetBase, position: number): any;
+        placeAt(reference: dijit._WidgetBase, position?: number): any;
         /**
          * 
          */
@@ -25159,14 +25159,14 @@ declare module dijit {
          * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
          * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
          */
-        attr(name: String, value: Object): any;
+        attr(name: String, value?: Object): any;
         /**
          * This method is deprecated, use get() or set() directly.
          * 
          * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
          * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
          */
-        attr(name: Object, value: Object): any;
+        attr(name: Object, value?: Object): any;
         /**
          * 
          */
@@ -25307,7 +25307,7 @@ declare module dijit {
          * @param fcn Function reference.             
          * @param delay               OptionalDelay, defaults to 0.             
          */
-        defer(fcn: Function, delay: number): Object;
+        defer(fcn: Function, delay?: number): Object;
         /**
          * Destroy this widget, but not its descendants.  Descendants means widgets inside of
          * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -25363,7 +25363,7 @@ declare module dijit {
          * @param eventObj               Optional            
          * @param callbackArgs               Optional            
          */
-        emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+        emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
         /**
          * Focus on this MenuItem
          * 
@@ -25469,7 +25469,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: String, position: String): any;
+        placeAt(reference: String, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -25480,7 +25480,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: HTMLElement, position: String): any;
+        placeAt(reference: HTMLElement, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -25491,7 +25491,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: dijit._WidgetBase, position: String): any;
+        placeAt(reference: dijit._WidgetBase, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -25502,7 +25502,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: String, position: number): any;
+        placeAt(reference: String, position?: number): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -25513,7 +25513,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: HTMLElement, position: number): any;
+        placeAt(reference: HTMLElement, position?: number): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -25524,7 +25524,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: dijit._WidgetBase, position: number): any;
+        placeAt(reference: dijit._WidgetBase, position?: number): any;
         /**
          * 
          */
@@ -26066,14 +26066,14 @@ declare module dijit {
          * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
          * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
          */
-        attr(name: String, value: Object): any;
+        attr(name: String, value?: Object): any;
         /**
          * This method is deprecated, use get() or set() directly.
          * 
          * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
          * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
          */
-        attr(name: Object, value: Object): any;
+        attr(name: Object, value?: Object): any;
         /**
          * 
          */
@@ -26214,7 +26214,7 @@ declare module dijit {
          * @param fcn Function reference.             
          * @param delay               OptionalDelay, defaults to 0.             
          */
-        defer(fcn: Function, delay: number): Object;
+        defer(fcn: Function, delay?: number): Object;
         /**
          * Destroy this widget, but not its descendants.  Descendants means widgets inside of
          * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -26270,7 +26270,7 @@ declare module dijit {
          * @param eventObj               Optional            
          * @param callbackArgs               Optional            
          */
-        emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+        emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
         /**
          * Focus on this MenuItem
          * 
@@ -26376,7 +26376,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: String, position: String): any;
+        placeAt(reference: String, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -26387,7 +26387,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: HTMLElement, position: String): any;
+        placeAt(reference: HTMLElement, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -26398,7 +26398,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: dijit._WidgetBase, position: String): any;
+        placeAt(reference: dijit._WidgetBase, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -26409,7 +26409,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: String, position: number): any;
+        placeAt(reference: String, position?: number): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -26420,7 +26420,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: HTMLElement, position: number): any;
+        placeAt(reference: HTMLElement, position?: number): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -26431,7 +26431,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: dijit._WidgetBase, position: number): any;
+        placeAt(reference: dijit._WidgetBase, position?: number): any;
         /**
          * 
          */
@@ -26956,14 +26956,14 @@ declare module dijit {
          * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
          * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
          */
-        attr(name: String, value: Object): any;
+        attr(name: String, value?: Object): any;
         /**
          * This method is deprecated, use get() or set() directly.
          * 
          * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
          * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
          */
-        attr(name: Object, value: Object): any;
+        attr(name: Object, value?: Object): any;
         /**
          * 
          */
@@ -27104,7 +27104,7 @@ declare module dijit {
          * @param fcn Function reference.             
          * @param delay               OptionalDelay, defaults to 0.             
          */
-        defer(fcn: Function, delay: number): Object;
+        defer(fcn: Function, delay?: number): Object;
         /**
          * Destroy this widget, but not its descendants.  Descendants means widgets inside of
          * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -27162,7 +27162,7 @@ declare module dijit {
          * @param eventObj               Optional            
          * @param callbackArgs               Optional            
          */
-        emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+        emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
         /**
          * Get a property from a widget.
          * Get a named property from a widget. The property may
@@ -27244,7 +27244,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: String, position: String): any;
+        placeAt(reference: String, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -27255,7 +27255,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: HTMLElement, position: String): any;
+        placeAt(reference: HTMLElement, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -27266,7 +27266,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: dijit._WidgetBase, position: String): any;
+        placeAt(reference: dijit._WidgetBase, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -27277,7 +27277,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: String, position: number): any;
+        placeAt(reference: String, position?: number): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -27288,7 +27288,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: HTMLElement, position: number): any;
+        placeAt(reference: HTMLElement, position?: number): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -27299,7 +27299,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: dijit._WidgetBase, position: number): any;
+        placeAt(reference: dijit._WidgetBase, position?: number): any;
         /**
          * 
          */
@@ -27876,14 +27876,14 @@ declare module dijit {
          * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
          * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
          */
-        attr(name: String, value: Object): any;
+        attr(name: String, value?: Object): any;
         /**
          * This method is deprecated, use get() or set() directly.
          * 
          * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
          * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
          */
-        attr(name: Object, value: Object): any;
+        attr(name: Object, value?: Object): any;
         /**
          * 
          */
@@ -28024,7 +28024,7 @@ declare module dijit {
          * @param fcn Function reference.             
          * @param delay               OptionalDelay, defaults to 0.             
          */
-        defer(fcn: Function, delay: number): Object;
+        defer(fcn: Function, delay?: number): Object;
         /**
          * Destroy this widget, but not its descendants.  Descendants means widgets inside of
          * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -28082,7 +28082,7 @@ declare module dijit {
          * @param eventObj               Optional            
          * @param callbackArgs               Optional            
          */
-        emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+        emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
         /**
          * Focus on this MenuItem
          * 
@@ -28188,7 +28188,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: String, position: String): any;
+        placeAt(reference: String, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -28199,7 +28199,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: HTMLElement, position: String): any;
+        placeAt(reference: HTMLElement, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -28210,7 +28210,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: dijit._WidgetBase, position: String): any;
+        placeAt(reference: dijit._WidgetBase, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -28221,7 +28221,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: String, position: number): any;
+        placeAt(reference: String, position?: number): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -28232,7 +28232,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: HTMLElement, position: number): any;
+        placeAt(reference: HTMLElement, position?: number): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -28243,7 +28243,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: dijit._WidgetBase, position: number): any;
+        placeAt(reference: dijit._WidgetBase, position?: number): any;
         /**
          * 
          */
@@ -28745,21 +28745,21 @@ declare module dijit {
          * @param widget             
          * @param insertIndex               Optional            
          */
-        addChild(widget: dijit._WidgetBase, insertIndex: number): void;
+        addChild(widget: dijit._WidgetBase, insertIndex?: number): void;
         /**
          * This method is deprecated, use get() or set() directly.
          * 
          * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
          * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
          */
-        attr(name: String, value: Object): any;
+        attr(name: String, value?: Object): any;
         /**
          * This method is deprecated, use get() or set() directly.
          * 
          * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
          * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
          */
-        attr(name: Object, value: Object): any;
+        attr(name: Object, value?: Object): any;
         /**
          * Construct the UI for this widget, setting this.domNode.
          * Most widgets will mixin dijit._TemplatedMixin, which implements this method.
@@ -28916,7 +28916,7 @@ declare module dijit {
          * @param fcn Function reference.             
          * @param delay               OptionalDelay, defaults to 0.             
          */
-        defer(fcn: Function, delay: number): Object;
+        defer(fcn: Function, delay?: number): Object;
         /**
          * Destroy this widget, but not its descendants.  Descendants means widgets inside of
          * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -28974,7 +28974,7 @@ declare module dijit {
          * @param eventObj               Optional            
          * @param callbackArgs               Optional            
          */
-        emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+        emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
         /**
          * Default focus() implementation: focus the first child.
          * 
@@ -29100,7 +29100,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: String, position: String): any;
+        placeAt(reference: String, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -29111,7 +29111,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: HTMLElement, position: String): any;
+        placeAt(reference: HTMLElement, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -29122,7 +29122,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: dijit._WidgetBase, position: String): any;
+        placeAt(reference: dijit._WidgetBase, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -29133,7 +29133,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: String, position: number): any;
+        placeAt(reference: String, position?: number): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -29144,7 +29144,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: HTMLElement, position: number): any;
+        placeAt(reference: HTMLElement, position?: number): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -29155,7 +29155,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: dijit._WidgetBase, position: number): any;
+        placeAt(reference: dijit._WidgetBase, position?: number): any;
         /**
          * 
          */
@@ -29696,14 +29696,14 @@ declare module dijit {
          * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
          * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
          */
-        attr(name: String, value: Object): any;
+        attr(name: String, value?: Object): any;
         /**
          * This method is deprecated, use get() or set() directly.
          * 
          * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
          * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
          */
-        attr(name: Object, value: Object): any;
+        attr(name: Object, value?: Object): any;
         /**
          * 
          */
@@ -29844,7 +29844,7 @@ declare module dijit {
          * @param fcn Function reference.             
          * @param delay               OptionalDelay, defaults to 0.             
          */
-        defer(fcn: Function, delay: number): Object;
+        defer(fcn: Function, delay?: number): Object;
         /**
          * 
          */
@@ -29892,7 +29892,7 @@ declare module dijit {
          * @param eventObj               Optional            
          * @param callbackArgs               Optional            
          */
-        emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+        emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
         /**
          * Get a property from a widget.
          * Get a named property from a widget. The property may
@@ -29986,7 +29986,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: String, position: String): any;
+        placeAt(reference: String, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -29997,7 +29997,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: HTMLElement, position: String): any;
+        placeAt(reference: HTMLElement, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -30008,7 +30008,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: dijit._WidgetBase, position: String): any;
+        placeAt(reference: dijit._WidgetBase, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -30019,7 +30019,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: String, position: number): any;
+        placeAt(reference: String, position?: number): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -30030,7 +30030,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: HTMLElement, position: number): any;
+        placeAt(reference: HTMLElement, position?: number): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -30041,7 +30041,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: dijit._WidgetBase, position: number): any;
+        placeAt(reference: dijit._WidgetBase, position?: number): any;
         /**
          * 
          */
@@ -30515,14 +30515,14 @@ declare module dijit {
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: String, value: Object): any;
+            attr(name: String, value?: Object): any;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: Object, value: Object): any;
+            attr(name: Object, value?: Object): any;
             /**
              * Construct the UI for this widget, setting this.domNode.
              * Most widgets will mixin dijit._TemplatedMixin, which implements this method.
@@ -30665,7 +30665,7 @@ declare module dijit {
              * @param fcn Function reference.             
              * @param delay               OptionalDelay, defaults to 0.             
              */
-            defer(fcn: Function, delay: number): Object;
+            defer(fcn: Function, delay?: number): Object;
             /**
              * Destroy this widget, but not its descendants.  Descendants means widgets inside of
              * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -30723,7 +30723,7 @@ declare module dijit {
              * @param eventObj               Optional            
              * @param callbackArgs               Optional            
              */
-            emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+            emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
             /**
              * Get a property from a widget.
              * Get a named property from a widget. The property may
@@ -30823,7 +30823,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: String): any;
+            placeAt(reference: String, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -30834,7 +30834,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: String): any;
+            placeAt(reference: HTMLElement, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -30845,7 +30845,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: String): any;
+            placeAt(reference: dijit._WidgetBase, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -30856,7 +30856,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: number): any;
+            placeAt(reference: String, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -30867,7 +30867,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: number): any;
+            placeAt(reference: HTMLElement, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -30878,7 +30878,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: number): any;
+            placeAt(reference: dijit._WidgetBase, position?: number): any;
             /**
              * 
              */
@@ -31359,14 +31359,14 @@ declare module dijit {
          * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
          * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
          */
-        attr(name: String, value: Object): any;
+        attr(name: String, value?: Object): any;
         /**
          * This method is deprecated, use get() or set() directly.
          * 
          * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
          * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
          */
-        attr(name: Object, value: Object): any;
+        attr(name: Object, value?: Object): any;
         /**
          * 
          */
@@ -31507,7 +31507,7 @@ declare module dijit {
          * @param fcn Function reference.             
          * @param delay               OptionalDelay, defaults to 0.             
          */
-        defer(fcn: Function, delay: number): Object;
+        defer(fcn: Function, delay?: number): Object;
         /**
          * Destroy this widget, but not its descendants.  Descendants means widgets inside of
          * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -31565,7 +31565,7 @@ declare module dijit {
          * @param eventObj               Optional            
          * @param callbackArgs               Optional            
          */
-        emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+        emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
         /**
          * Get a property from a widget.
          * Get a named property from a widget. The property may
@@ -31646,7 +31646,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: String, position: String): any;
+        placeAt(reference: String, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -31657,7 +31657,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: HTMLElement, position: String): any;
+        placeAt(reference: HTMLElement, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -31668,7 +31668,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: dijit._WidgetBase, position: String): any;
+        placeAt(reference: dijit._WidgetBase, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -31679,7 +31679,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: String, position: number): any;
+        placeAt(reference: String, position?: number): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -31690,7 +31690,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: HTMLElement, position: number): any;
+        placeAt(reference: HTMLElement, position?: number): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -31701,7 +31701,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: dijit._WidgetBase, position: number): any;
+        placeAt(reference: dijit._WidgetBase, position?: number): any;
         /**
          * 
          */
@@ -32377,21 +32377,21 @@ declare module dijit {
          * @param widget             
          * @param insertIndex               Optional            
          */
-        addChild(widget: dijit._WidgetBase, insertIndex: number): void;
+        addChild(widget: dijit._WidgetBase, insertIndex?: number): void;
         /**
          * This method is deprecated, use get() or set() directly.
          * 
          * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
          * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
          */
-        attr(name: String, value: Object): any;
+        attr(name: String, value?: Object): any;
         /**
          * This method is deprecated, use get() or set() directly.
          * 
          * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
          * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
          */
-        attr(name: Object, value: Object): any;
+        attr(name: Object, value?: Object): any;
         /**
          * 
          */
@@ -32543,7 +32543,7 @@ declare module dijit {
          * @param fcn Function reference.             
          * @param delay               OptionalDelay, defaults to 0.             
          */
-        defer(fcn: Function, delay: number): Object;
+        defer(fcn: Function, delay?: number): Object;
         /**
          * 
          */
@@ -32587,7 +32587,7 @@ declare module dijit {
          * @param eventObj               Optional            
          * @param callbackArgs               Optional            
          */
-        emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+        emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
         /**
          * Get a property from a widget.
          * Get a named property from a widget. The property may
@@ -32693,7 +32693,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: String, position: String): any;
+        placeAt(reference: String, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -32704,7 +32704,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: HTMLElement, position: String): any;
+        placeAt(reference: HTMLElement, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -32715,7 +32715,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: dijit._WidgetBase, position: String): any;
+        placeAt(reference: dijit._WidgetBase, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -32726,7 +32726,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: String, position: number): any;
+        placeAt(reference: String, position?: number): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -32737,7 +32737,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: HTMLElement, position: number): any;
+        placeAt(reference: HTMLElement, position?: number): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -32748,7 +32748,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: dijit._WidgetBase, position: number): any;
+        placeAt(reference: dijit._WidgetBase, position?: number): any;
         /**
          * 
          */
@@ -33478,21 +33478,21 @@ declare module dijit {
          * @param widget             
          * @param insertIndex               Optional            
          */
-        addChild(widget: dijit._WidgetBase, insertIndex: number): void;
+        addChild(widget: dijit._WidgetBase, insertIndex?: number): void;
         /**
          * This method is deprecated, use get() or set() directly.
          * 
          * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
          * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
          */
-        attr(name: String, value: Object): any;
+        attr(name: String, value?: Object): any;
         /**
          * This method is deprecated, use get() or set() directly.
          * 
          * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
          * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
          */
-        attr(name: Object, value: Object): any;
+        attr(name: Object, value?: Object): any;
         /**
          * 
          */
@@ -33652,7 +33652,7 @@ declare module dijit {
          * @param fcn Function reference.             
          * @param delay               OptionalDelay, defaults to 0.             
          */
-        defer(fcn: Function, delay: number): Object;
+        defer(fcn: Function, delay?: number): Object;
         /**
          * 
          */
@@ -33701,7 +33701,7 @@ declare module dijit {
          * @param eventObj               Optional            
          * @param callbackArgs               Optional            
          */
-        emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+        emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
         /**
          * Callback when the user hits the submit button.
          * Override this method to handle Dialog execution.
@@ -33844,7 +33844,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: String, position: String): any;
+        placeAt(reference: String, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -33855,7 +33855,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: HTMLElement, position: String): any;
+        placeAt(reference: HTMLElement, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -33866,7 +33866,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: dijit._WidgetBase, position: String): any;
+        placeAt(reference: dijit._WidgetBase, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -33877,7 +33877,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: String, position: number): any;
+        placeAt(reference: String, position?: number): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -33888,7 +33888,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: HTMLElement, position: number): any;
+        placeAt(reference: HTMLElement, position?: number): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -33899,7 +33899,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: dijit._WidgetBase, position: number): any;
+        placeAt(reference: dijit._WidgetBase, position?: number): any;
         /**
          * 
          */
@@ -34845,14 +34845,14 @@ declare module dijit {
          * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
          * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
          */
-        attr(name: String, value: Object): any;
+        attr(name: String, value?: Object): any;
         /**
          * This method is deprecated, use get() or set() directly.
          * 
          * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
          * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
          */
-        attr(name: Object, value: Object): any;
+        attr(name: Object, value?: Object): any;
         /**
          * Construct the UI for this widget, setting this.domNode.
          * Most widgets will mixin dijit._TemplatedMixin, which implements this method.
@@ -35000,7 +35000,7 @@ declare module dijit {
          * @param fcn Function reference.             
          * @param delay               OptionalDelay, defaults to 0.             
          */
-        defer(fcn: Function, delay: number): Object;
+        defer(fcn: Function, delay?: number): Object;
         /**
          * 
          */
@@ -35050,7 +35050,7 @@ declare module dijit {
          * @param eventObj               Optional            
          * @param callbackArgs               Optional            
          */
-        emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+        emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
         /**
          * Expand all nodes in the tree
          * 
@@ -35274,7 +35274,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: String, position: String): any;
+        placeAt(reference: String, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -35285,7 +35285,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: HTMLElement, position: String): any;
+        placeAt(reference: HTMLElement, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -35296,7 +35296,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: dijit._WidgetBase, position: String): any;
+        placeAt(reference: dijit._WidgetBase, position?: String): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -35307,7 +35307,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: String, position: number): any;
+        placeAt(reference: String, position?: number): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -35318,7 +35318,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: HTMLElement, position: number): any;
+        placeAt(reference: HTMLElement, position?: number): any;
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.
@@ -35329,7 +35329,7 @@ declare module dijit {
          * @param reference Widget, DOMNode, or id of widget or DOMNode             
          * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
          */
-        placeAt(reference: dijit._WidgetBase, position: number): any;
+        placeAt(reference: dijit._WidgetBase, position?: number): any;
         /**
          * 
          */
@@ -35886,21 +35886,21 @@ declare module dijit {
              * @param widget             
              * @param insertIndex               Optional            
              */
-            addChild(widget: dijit._WidgetBase, insertIndex: number): void;
+            addChild(widget: dijit._WidgetBase, insertIndex?: number): void;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: String, value: Object): any;
+            attr(name: String, value?: Object): any;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: Object, value: Object): any;
+            attr(name: Object, value?: Object): any;
             /**
              * 
              */
@@ -36046,7 +36046,7 @@ declare module dijit {
              * @param fcn Function reference.             
              * @param delay               OptionalDelay, defaults to 0.             
              */
-            defer(fcn: Function, delay: number): Object;
+            defer(fcn: Function, delay?: number): Object;
             /**
              * Destroy this widget, but not its descendants.  Descendants means widgets inside of
              * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -36104,7 +36104,7 @@ declare module dijit {
              * @param eventObj               Optional            
              * @param callbackArgs               Optional            
              */
-            emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+            emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
             /**
              * Show my children
              * 
@@ -36239,7 +36239,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: String): any;
+            placeAt(reference: String, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -36250,7 +36250,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: String): any;
+            placeAt(reference: HTMLElement, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -36261,7 +36261,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: String): any;
+            placeAt(reference: dijit._WidgetBase, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -36272,7 +36272,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: number): any;
+            placeAt(reference: String, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -36283,7 +36283,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: number): any;
+            placeAt(reference: HTMLElement, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -36294,7 +36294,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: number): any;
+            placeAt(reference: dijit._WidgetBase, position?: number): any;
             /**
              * 
              */
@@ -37349,14 +37349,14 @@ declare module dijit {
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: String, value: Object): any;
+            attr(name: String, value?: Object): any;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: Object, value: Object): any;
+            attr(name: Object, value?: Object): any;
             /**
              * Remove focus from this instance.
              * 
@@ -37504,7 +37504,7 @@ declare module dijit {
              * @param fcn Function reference.             
              * @param delay               OptionalDelay, defaults to 0.             
              */
-            defer(fcn: Function, delay: number): Object;
+            defer(fcn: Function, delay?: number): Object;
             /**
              * 
              */
@@ -37552,7 +37552,7 @@ declare module dijit {
              * @param eventObj               Optional            
              * @param callbackArgs               Optional            
              */
-            emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+            emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
             /**
              * Executes a command in the Rich Text area
              * 
@@ -37668,7 +37668,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: String): any;
+            placeAt(reference: String, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -37679,7 +37679,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: String): any;
+            placeAt(reference: HTMLElement, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -37690,7 +37690,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: String): any;
+            placeAt(reference: dijit._WidgetBase, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -37701,7 +37701,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: number): any;
+            placeAt(reference: String, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -37712,7 +37712,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: number): any;
+            placeAt(reference: HTMLElement, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -37723,7 +37723,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: number): any;
+            placeAt(reference: dijit._WidgetBase, position?: number): any;
             /**
              * 
              */
@@ -38578,14 +38578,14 @@ declare module dijit {
                      * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
                      * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
                      */
-                    attr(name: String, value: Object): any;
+                    attr(name: String, value?: Object): any;
                     /**
                      * This method is deprecated, use get() or set() directly.
                      * 
                      * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
                      * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
                      */
-                    attr(name: Object, value: Object): any;
+                    attr(name: Object, value?: Object): any;
                     /**
                      * Construct the UI for this widget, setting this.domNode.
                      * Most widgets will mixin dijit._TemplatedMixin, which implements this method.
@@ -38733,7 +38733,7 @@ declare module dijit {
                      * @param fcn Function reference.             
                      * @param delay               OptionalDelay, defaults to 0.             
                      */
-                    defer(fcn: Function, delay: number): Object;
+                    defer(fcn: Function, delay?: number): Object;
                     /**
                      * Destroy this widget, but not its descendants.  Descendants means widgets inside of
                      * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -38791,7 +38791,7 @@ declare module dijit {
                      * @param eventObj               Optional            
                      * @param callbackArgs               Optional            
                      */
-                    emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+                    emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
                     /**
                      * Over-ride for focus control of this widget.  Delegates focus down to the
                      * filtering select.
@@ -38879,7 +38879,7 @@ declare module dijit {
                      * @param reference Widget, DOMNode, or id of widget or DOMNode             
                      * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                      */
-                    placeAt(reference: String, position: String): any;
+                    placeAt(reference: String, position?: String): any;
                     /**
                      * Place this widget somewhere in the DOM based
                      * on standard domConstruct.place() conventions.
@@ -38890,7 +38890,7 @@ declare module dijit {
                      * @param reference Widget, DOMNode, or id of widget or DOMNode             
                      * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                      */
-                    placeAt(reference: HTMLElement, position: String): any;
+                    placeAt(reference: HTMLElement, position?: String): any;
                     /**
                      * Place this widget somewhere in the DOM based
                      * on standard domConstruct.place() conventions.
@@ -38901,7 +38901,7 @@ declare module dijit {
                      * @param reference Widget, DOMNode, or id of widget or DOMNode             
                      * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                      */
-                    placeAt(reference: dijit._WidgetBase, position: String): any;
+                    placeAt(reference: dijit._WidgetBase, position?: String): any;
                     /**
                      * Place this widget somewhere in the DOM based
                      * on standard domConstruct.place() conventions.
@@ -38912,7 +38912,7 @@ declare module dijit {
                      * @param reference Widget, DOMNode, or id of widget or DOMNode             
                      * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                      */
-                    placeAt(reference: String, position: number): any;
+                    placeAt(reference: String, position?: number): any;
                     /**
                      * Place this widget somewhere in the DOM based
                      * on standard domConstruct.place() conventions.
@@ -38923,7 +38923,7 @@ declare module dijit {
                      * @param reference Widget, DOMNode, or id of widget or DOMNode             
                      * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                      */
-                    placeAt(reference: HTMLElement, position: number): any;
+                    placeAt(reference: HTMLElement, position?: number): any;
                     /**
                      * Place this widget somewhere in the DOM based
                      * on standard domConstruct.place() conventions.
@@ -38934,7 +38934,7 @@ declare module dijit {
                      * @param reference Widget, DOMNode, or id of widget or DOMNode             
                      * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                      */
-                    placeAt(reference: dijit._WidgetBase, position: number): any;
+                    placeAt(reference: dijit._WidgetBase, position?: number): any;
                     /**
                      * Over-ride for the default postCreate action
                      * This establishes the filtering selects and the like.
@@ -39440,14 +39440,14 @@ declare module dijit {
                      * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
                      * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
                      */
-                    attr(name: String, value: Object): any;
+                    attr(name: String, value?: Object): any;
                     /**
                      * This method is deprecated, use get() or set() directly.
                      * 
                      * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
                      * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
                      */
-                    attr(name: Object, value: Object): any;
+                    attr(name: Object, value?: Object): any;
                     /**
                      * Construct the UI for this widget, setting this.domNode.
                      * Most widgets will mixin dijit._TemplatedMixin, which implements this method.
@@ -39595,7 +39595,7 @@ declare module dijit {
                      * @param fcn Function reference.             
                      * @param delay               OptionalDelay, defaults to 0.             
                      */
-                    defer(fcn: Function, delay: number): Object;
+                    defer(fcn: Function, delay?: number): Object;
                     /**
                      * Destroy this widget, but not its descendants.  Descendants means widgets inside of
                      * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -39653,7 +39653,7 @@ declare module dijit {
                      * @param eventObj               Optional            
                      * @param callbackArgs               Optional            
                      */
-                    emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+                    emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
                     /**
                      * Over-ride for focus control of this widget.  Delegates focus down to the
                      * filtering select.
@@ -39750,7 +39750,7 @@ declare module dijit {
                      * @param reference Widget, DOMNode, or id of widget or DOMNode             
                      * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                      */
-                    placeAt(reference: String, position: String): any;
+                    placeAt(reference: String, position?: String): any;
                     /**
                      * Place this widget somewhere in the DOM based
                      * on standard domConstruct.place() conventions.
@@ -39761,7 +39761,7 @@ declare module dijit {
                      * @param reference Widget, DOMNode, or id of widget or DOMNode             
                      * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                      */
-                    placeAt(reference: HTMLElement, position: String): any;
+                    placeAt(reference: HTMLElement, position?: String): any;
                     /**
                      * Place this widget somewhere in the DOM based
                      * on standard domConstruct.place() conventions.
@@ -39772,7 +39772,7 @@ declare module dijit {
                      * @param reference Widget, DOMNode, or id of widget or DOMNode             
                      * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                      */
-                    placeAt(reference: dijit._WidgetBase, position: String): any;
+                    placeAt(reference: dijit._WidgetBase, position?: String): any;
                     /**
                      * Place this widget somewhere in the DOM based
                      * on standard domConstruct.place() conventions.
@@ -39783,7 +39783,7 @@ declare module dijit {
                      * @param reference Widget, DOMNode, or id of widget or DOMNode             
                      * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                      */
-                    placeAt(reference: String, position: number): any;
+                    placeAt(reference: String, position?: number): any;
                     /**
                      * Place this widget somewhere in the DOM based
                      * on standard domConstruct.place() conventions.
@@ -39794,7 +39794,7 @@ declare module dijit {
                      * @param reference Widget, DOMNode, or id of widget or DOMNode             
                      * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                      */
-                    placeAt(reference: HTMLElement, position: number): any;
+                    placeAt(reference: HTMLElement, position?: number): any;
                     /**
                      * Place this widget somewhere in the DOM based
                      * on standard domConstruct.place() conventions.
@@ -39805,7 +39805,7 @@ declare module dijit {
                      * @param reference Widget, DOMNode, or id of widget or DOMNode             
                      * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                      */
-                    placeAt(reference: dijit._WidgetBase, position: number): any;
+                    placeAt(reference: dijit._WidgetBase, position?: number): any;
                     /**
                      * Over-ride for the default postCreate action
                      * This establishes the filtering selects and the like.
@@ -40311,14 +40311,14 @@ declare module dijit {
                      * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
                      * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
                      */
-                    attr(name: String, value: Object): any;
+                    attr(name: String, value?: Object): any;
                     /**
                      * This method is deprecated, use get() or set() directly.
                      * 
                      * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
                      * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
                      */
-                    attr(name: Object, value: Object): any;
+                    attr(name: Object, value?: Object): any;
                     /**
                      * Construct the UI for this widget, setting this.domNode.
                      * Most widgets will mixin dijit._TemplatedMixin, which implements this method.
@@ -40466,7 +40466,7 @@ declare module dijit {
                      * @param fcn Function reference.             
                      * @param delay               OptionalDelay, defaults to 0.             
                      */
-                    defer(fcn: Function, delay: number): Object;
+                    defer(fcn: Function, delay?: number): Object;
                     /**
                      * Destroy this widget, but not its descendants.  Descendants means widgets inside of
                      * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -40524,7 +40524,7 @@ declare module dijit {
                      * @param eventObj               Optional            
                      * @param callbackArgs               Optional            
                      */
-                    emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+                    emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
                     /**
                      * Over-ride for focus control of this widget.  Delegates focus down to the
                      * filtering select.
@@ -40623,7 +40623,7 @@ declare module dijit {
                      * @param reference Widget, DOMNode, or id of widget or DOMNode             
                      * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                      */
-                    placeAt(reference: String, position: String): any;
+                    placeAt(reference: String, position?: String): any;
                     /**
                      * Place this widget somewhere in the DOM based
                      * on standard domConstruct.place() conventions.
@@ -40634,7 +40634,7 @@ declare module dijit {
                      * @param reference Widget, DOMNode, or id of widget or DOMNode             
                      * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                      */
-                    placeAt(reference: HTMLElement, position: String): any;
+                    placeAt(reference: HTMLElement, position?: String): any;
                     /**
                      * Place this widget somewhere in the DOM based
                      * on standard domConstruct.place() conventions.
@@ -40645,7 +40645,7 @@ declare module dijit {
                      * @param reference Widget, DOMNode, or id of widget or DOMNode             
                      * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                      */
-                    placeAt(reference: dijit._WidgetBase, position: String): any;
+                    placeAt(reference: dijit._WidgetBase, position?: String): any;
                     /**
                      * Place this widget somewhere in the DOM based
                      * on standard domConstruct.place() conventions.
@@ -40656,7 +40656,7 @@ declare module dijit {
                      * @param reference Widget, DOMNode, or id of widget or DOMNode             
                      * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                      */
-                    placeAt(reference: String, position: number): any;
+                    placeAt(reference: String, position?: number): any;
                     /**
                      * Place this widget somewhere in the DOM based
                      * on standard domConstruct.place() conventions.
@@ -40667,7 +40667,7 @@ declare module dijit {
                      * @param reference Widget, DOMNode, or id of widget or DOMNode             
                      * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                      */
-                    placeAt(reference: HTMLElement, position: number): any;
+                    placeAt(reference: HTMLElement, position?: number): any;
                     /**
                      * Place this widget somewhere in the DOM based
                      * on standard domConstruct.place() conventions.
@@ -40678,7 +40678,7 @@ declare module dijit {
                      * @param reference Widget, DOMNode, or id of widget or DOMNode             
                      * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                      */
-                    placeAt(reference: dijit._WidgetBase, position: number): any;
+                    placeAt(reference: dijit._WidgetBase, position?: number): any;
                     /**
                      * Over-ride for the default postCreate action
                      * This establishes the filtering selects and the like.
@@ -41184,14 +41184,14 @@ declare module dijit {
                      * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
                      * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
                      */
-                    attr(name: String, value: Object): any;
+                    attr(name: String, value?: Object): any;
                     /**
                      * This method is deprecated, use get() or set() directly.
                      * 
                      * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
                      * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
                      */
-                    attr(name: Object, value: Object): any;
+                    attr(name: Object, value?: Object): any;
                     /**
                      * Construct the UI for this widget, setting this.domNode.
                      * Most widgets will mixin dijit._TemplatedMixin, which implements this method.
@@ -41339,7 +41339,7 @@ declare module dijit {
                      * @param fcn Function reference.             
                      * @param delay               OptionalDelay, defaults to 0.             
                      */
-                    defer(fcn: Function, delay: number): Object;
+                    defer(fcn: Function, delay?: number): Object;
                     /**
                      * Destroy this widget, but not its descendants.  Descendants means widgets inside of
                      * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -41397,7 +41397,7 @@ declare module dijit {
                      * @param eventObj               Optional            
                      * @param callbackArgs               Optional            
                      */
-                    emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+                    emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
                     /**
                      * Over-ride for focus control of this widget.  Delegates focus down to the
                      * filtering select.
@@ -41494,7 +41494,7 @@ declare module dijit {
                      * @param reference Widget, DOMNode, or id of widget or DOMNode             
                      * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                      */
-                    placeAt(reference: String, position: String): any;
+                    placeAt(reference: String, position?: String): any;
                     /**
                      * Place this widget somewhere in the DOM based
                      * on standard domConstruct.place() conventions.
@@ -41505,7 +41505,7 @@ declare module dijit {
                      * @param reference Widget, DOMNode, or id of widget or DOMNode             
                      * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                      */
-                    placeAt(reference: HTMLElement, position: String): any;
+                    placeAt(reference: HTMLElement, position?: String): any;
                     /**
                      * Place this widget somewhere in the DOM based
                      * on standard domConstruct.place() conventions.
@@ -41516,7 +41516,7 @@ declare module dijit {
                      * @param reference Widget, DOMNode, or id of widget or DOMNode             
                      * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                      */
-                    placeAt(reference: dijit._WidgetBase, position: String): any;
+                    placeAt(reference: dijit._WidgetBase, position?: String): any;
                     /**
                      * Place this widget somewhere in the DOM based
                      * on standard domConstruct.place() conventions.
@@ -41527,7 +41527,7 @@ declare module dijit {
                      * @param reference Widget, DOMNode, or id of widget or DOMNode             
                      * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                      */
-                    placeAt(reference: String, position: number): any;
+                    placeAt(reference: String, position?: number): any;
                     /**
                      * Place this widget somewhere in the DOM based
                      * on standard domConstruct.place() conventions.
@@ -41538,7 +41538,7 @@ declare module dijit {
                      * @param reference Widget, DOMNode, or id of widget or DOMNode             
                      * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                      */
-                    placeAt(reference: HTMLElement, position: number): any;
+                    placeAt(reference: HTMLElement, position?: number): any;
                     /**
                      * Place this widget somewhere in the DOM based
                      * on standard domConstruct.place() conventions.
@@ -41549,7 +41549,7 @@ declare module dijit {
                      * @param reference Widget, DOMNode, or id of widget or DOMNode             
                      * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                      */
-                    placeAt(reference: dijit._WidgetBase, position: number): any;
+                    placeAt(reference: dijit._WidgetBase, position?: number): any;
                     /**
                      * 
                      */
@@ -44620,7 +44620,7 @@ declare module dijit {
              * @param fcn Function reference.             
              * @param delay               OptionalDelay, defaults to 0.             
              */
-            defer(fcn: Function, delay: number): Object;
+            defer(fcn: Function, delay?: number): Object;
             /**
              * Destroy this widget, but not its descendants.  Descendants means widgets inside of
              * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -44678,7 +44678,7 @@ declare module dijit {
              * @param eventObj               Optional            
              * @param callbackArgs               Optional            
              */
-            emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+            emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
             /**
              * Get a property from a widget.
              * Get a named property from a widget. The property may
@@ -44782,7 +44782,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: String): any;
+            placeAt(reference: String, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -44793,7 +44793,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: String): any;
+            placeAt(reference: HTMLElement, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -44804,7 +44804,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: String): any;
+            placeAt(reference: dijit._WidgetBase, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -44815,7 +44815,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: number): any;
+            placeAt(reference: String, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -44826,7 +44826,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: number): any;
+            placeAt(reference: HTMLElement, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -44837,7 +44837,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: number): any;
+            placeAt(reference: dijit._WidgetBase, position?: number): any;
             /**
              * 
              */
@@ -45701,14 +45701,14 @@ declare module dijit {
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: String, value: Object): any;
+            attr(name: String, value?: Object): any;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: Object, value: Object): any;
+            attr(name: Object, value?: Object): any;
             /**
              * 
              */
@@ -45861,7 +45861,7 @@ declare module dijit {
              * @param fcn Function reference.             
              * @param delay               OptionalDelay, defaults to 0.             
              */
-            defer(fcn: Function, delay: number): Object;
+            defer(fcn: Function, delay?: number): Object;
             /**
              * Destroy this widget, but not its descendants.  Descendants means widgets inside of
              * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -45926,7 +45926,7 @@ declare module dijit {
              * @param eventObj               Optional            
              * @param callbackArgs               Optional            
              */
-            emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+            emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
             /**
              * Auto-corrections (such as trimming) that are applied to textbox
              * value on blur or form submit.
@@ -46110,7 +46110,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: String): any;
+            placeAt(reference: String, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -46121,7 +46121,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: String): any;
+            placeAt(reference: HTMLElement, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -46132,7 +46132,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: String): any;
+            placeAt(reference: dijit._WidgetBase, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -46143,7 +46143,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: number): any;
+            placeAt(reference: String, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -46154,7 +46154,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: number): any;
+            placeAt(reference: HTMLElement, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -46165,7 +46165,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: number): any;
+            placeAt(reference: dijit._WidgetBase, position?: number): any;
             /**
              * 
              */
@@ -46985,14 +46985,14 @@ declare module dijit {
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: String, value: Object): any;
+            attr(name: String, value?: Object): any;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: Object, value: Object): any;
+            attr(name: Object, value?: Object): any;
             /**
              * 
              */
@@ -47140,7 +47140,7 @@ declare module dijit {
              * @param fcn Function reference.             
              * @param delay               OptionalDelay, defaults to 0.             
              */
-            defer(fcn: Function, delay: number): Object;
+            defer(fcn: Function, delay?: number): Object;
             /**
              * Clean up our connections
              * 
@@ -47189,7 +47189,7 @@ declare module dijit {
              * @param eventObj               Optional            
              * @param callbackArgs               Optional            
              */
-            emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+            emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
             /**
              * Put focus on this widget
              * 
@@ -47287,7 +47287,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: String): any;
+            placeAt(reference: String, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -47298,7 +47298,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: String): any;
+            placeAt(reference: HTMLElement, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -47309,7 +47309,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: String): any;
+            placeAt(reference: dijit._WidgetBase, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -47320,7 +47320,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: number): any;
+            placeAt(reference: String, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -47331,7 +47331,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: number): any;
+            placeAt(reference: HTMLElement, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -47342,7 +47342,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: number): any;
+            placeAt(reference: dijit._WidgetBase, position?: number): any;
             /**
              * sets up our event handling that we need for functioning
              * as a select
@@ -48057,14 +48057,14 @@ declare module dijit {
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: String, value: Object): any;
+            attr(name: String, value?: Object): any;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: Object, value: Object): any;
+            attr(name: Object, value?: Object): any;
             /**
              * Construct the UI for this widget, setting this.domNode.
              * Most widgets will mixin dijit._TemplatedMixin, which implements this method.
@@ -48218,7 +48218,7 @@ declare module dijit {
              * @param fcn Function reference.             
              * @param delay               OptionalDelay, defaults to 0.             
              */
-            defer(fcn: Function, delay: number): Object;
+            defer(fcn: Function, delay?: number): Object;
             /**
              * Destroy this widget, but not its descendants.  Descendants means widgets inside of
              * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -48276,7 +48276,7 @@ declare module dijit {
              * @param eventObj               Optional            
              * @param callbackArgs               Optional            
              */
-            emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+            emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
             /**
              * Put focus on this widget
              * 
@@ -48368,7 +48368,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: String): any;
+            placeAt(reference: String, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -48379,7 +48379,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: String): any;
+            placeAt(reference: HTMLElement, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -48390,7 +48390,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: String): any;
+            placeAt(reference: dijit._WidgetBase, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -48401,7 +48401,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: number): any;
+            placeAt(reference: String, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -48412,7 +48412,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: number): any;
+            placeAt(reference: HTMLElement, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -48423,7 +48423,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: number): any;
+            placeAt(reference: dijit._WidgetBase, position?: number): any;
             /**
              * 
              */
@@ -49020,14 +49020,14 @@ declare module dijit {
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: String, value: Object): any;
+            attr(name: String, value?: Object): any;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: Object, value: Object): any;
+            attr(name: Object, value?: Object): any;
             /**
              * Construct the UI for this widget, setting this.domNode.
              * Most widgets will mixin dijit._TemplatedMixin, which implements this method.
@@ -49181,7 +49181,7 @@ declare module dijit {
              * @param fcn Function reference.             
              * @param delay               OptionalDelay, defaults to 0.             
              */
-            defer(fcn: Function, delay: number): Object;
+            defer(fcn: Function, delay?: number): Object;
             /**
              * Destroy this widget, but not its descendants.  Descendants means widgets inside of
              * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -49239,7 +49239,7 @@ declare module dijit {
              * @param eventObj               Optional            
              * @param callbackArgs               Optional            
              */
-            emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+            emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
             /**
              * Put focus on this widget
              * 
@@ -49331,7 +49331,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: String): any;
+            placeAt(reference: String, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -49342,7 +49342,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: String): any;
+            placeAt(reference: HTMLElement, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -49353,7 +49353,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: String): any;
+            placeAt(reference: dijit._WidgetBase, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -49364,7 +49364,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: number): any;
+            placeAt(reference: String, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -49375,7 +49375,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: number): any;
+            placeAt(reference: HTMLElement, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -49386,7 +49386,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: number): any;
+            placeAt(reference: dijit._WidgetBase, position?: number): any;
             /**
              * 
              */
@@ -50555,14 +50555,14 @@ declare module dijit {
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: String, value: Object): any;
+            attr(name: String, value?: Object): any;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: Object, value: Object): any;
+            attr(name: Object, value?: Object): any;
             /**
              * Construct the UI for this widget, setting this.domNode.
              * Most widgets will mixin dijit._TemplatedMixin, which implements this method.
@@ -50712,7 +50712,7 @@ declare module dijit {
              * @param fcn Function reference.             
              * @param delay               OptionalDelay, defaults to 0.             
              */
-            defer(fcn: Function, delay: number): Object;
+            defer(fcn: Function, delay?: number): Object;
             /**
              * Destroy this widget, but not its descendants.  Descendants means widgets inside of
              * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -50770,7 +50770,7 @@ declare module dijit {
              * @param eventObj               Optional            
              * @param callbackArgs               Optional            
              */
-            emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+            emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
             /**
              * Put focus on this widget
              * 
@@ -50862,7 +50862,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: String): any;
+            placeAt(reference: String, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -50873,7 +50873,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: String): any;
+            placeAt(reference: HTMLElement, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -50884,7 +50884,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: String): any;
+            placeAt(reference: dijit._WidgetBase, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -50895,7 +50895,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: number): any;
+            placeAt(reference: String, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -50906,7 +50906,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: number): any;
+            placeAt(reference: HTMLElement, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -50917,7 +50917,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: number): any;
+            placeAt(reference: dijit._WidgetBase, position?: number): any;
             /**
              * 
              */
@@ -51840,14 +51840,14 @@ declare module dijit {
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: String, value: Object): any;
+            attr(name: String, value?: Object): any;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: Object, value: Object): any;
+            attr(name: Object, value?: Object): any;
             /**
              * 
              */
@@ -51995,7 +51995,7 @@ declare module dijit {
              * @param fcn Function reference.             
              * @param delay               OptionalDelay, defaults to 0.             
              */
-            defer(fcn: Function, delay: number): Object;
+            defer(fcn: Function, delay?: number): Object;
             /**
              * Destroy this widget, but not its descendants.  Descendants means widgets inside of
              * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -52060,7 +52060,7 @@ declare module dijit {
              * @param eventObj               Optional            
              * @param callbackArgs               Optional            
              */
-            emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+            emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
             /**
              * Auto-corrections (such as trimming) that are applied to textbox
              * value on blur or form submit.
@@ -52211,7 +52211,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: String): any;
+            placeAt(reference: String, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -52222,7 +52222,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: String): any;
+            placeAt(reference: HTMLElement, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -52233,7 +52233,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: String): any;
+            placeAt(reference: dijit._WidgetBase, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -52244,7 +52244,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: number): any;
+            placeAt(reference: String, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -52255,7 +52255,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: number): any;
+            placeAt(reference: HTMLElement, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -52266,7 +52266,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: number): any;
+            placeAt(reference: dijit._WidgetBase, position?: number): any;
             /**
              * 
              */
@@ -52950,14 +52950,14 @@ declare module dijit {
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: String, value: Object): any;
+            attr(name: String, value?: Object): any;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: Object, value: Object): any;
+            attr(name: Object, value?: Object): any;
             /**
              * Construct the UI for this widget, setting this.domNode.
              * Most widgets will mixin dijit._TemplatedMixin, which implements this method.
@@ -53107,7 +53107,7 @@ declare module dijit {
              * @param fcn Function reference.             
              * @param delay               OptionalDelay, defaults to 0.             
              */
-            defer(fcn: Function, delay: number): Object;
+            defer(fcn: Function, delay?: number): Object;
             /**
              * Destroy this widget, but not its descendants.  Descendants means widgets inside of
              * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -53165,7 +53165,7 @@ declare module dijit {
              * @param eventObj               Optional            
              * @param callbackArgs               Optional            
              */
-            emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+            emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
             /**
              * Put focus on this widget
              * 
@@ -53257,7 +53257,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: String): any;
+            placeAt(reference: String, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -53268,7 +53268,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: String): any;
+            placeAt(reference: HTMLElement, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -53279,7 +53279,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: String): any;
+            placeAt(reference: dijit._WidgetBase, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -53290,7 +53290,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: number): any;
+            placeAt(reference: String, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -53301,7 +53301,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: number): any;
+            placeAt(reference: HTMLElement, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -53312,7 +53312,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: number): any;
+            placeAt(reference: dijit._WidgetBase, position?: number): any;
             /**
              * 
              */
@@ -53991,21 +53991,21 @@ declare module dijit {
              * @param widget             
              * @param insertIndex               Optional            
              */
-            addChild(widget: dijit._WidgetBase, insertIndex: number): void;
+            addChild(widget: dijit._WidgetBase, insertIndex?: number): void;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: String, value: Object): any;
+            attr(name: String, value?: Object): any;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: Object, value: Object): any;
+            attr(name: Object, value?: Object): any;
             /**
              * Construct the UI for this widget, setting this.domNode.
              * Most widgets will mixin dijit._TemplatedMixin, which implements this method.
@@ -54161,7 +54161,7 @@ declare module dijit {
              * @param fcn Function reference.             
              * @param delay               OptionalDelay, defaults to 0.             
              */
-            defer(fcn: Function, delay: number): Object;
+            defer(fcn: Function, delay?: number): Object;
             /**
              * Destroy this widget, but not its descendants.  Descendants means widgets inside of
              * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -54219,7 +54219,7 @@ declare module dijit {
              * @param eventObj               Optional            
              * @param callbackArgs               Optional            
              */
-            emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+            emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
             /**
              * Focuses this widget to according to position, if specified,
              * otherwise on arrow node
@@ -54345,7 +54345,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: String): any;
+            placeAt(reference: String, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -54356,7 +54356,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: String): any;
+            placeAt(reference: HTMLElement, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -54367,7 +54367,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: String): any;
+            placeAt(reference: dijit._WidgetBase, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -54378,7 +54378,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: number): any;
+            placeAt(reference: String, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -54389,7 +54389,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: number): any;
+            placeAt(reference: HTMLElement, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -54400,7 +54400,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: number): any;
+            placeAt(reference: dijit._WidgetBase, position?: number): any;
             /**
              * 
              */
@@ -55388,14 +55388,14 @@ declare module dijit {
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: String, value: Object): any;
+            attr(name: String, value?: Object): any;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: Object, value: Object): any;
+            attr(name: Object, value?: Object): any;
             /**
              * Construct the UI for this widget, setting this.domNode.
              * Most widgets will mixin dijit._TemplatedMixin, which implements this method.
@@ -55551,7 +55551,7 @@ declare module dijit {
              * @param fcn Function reference.             
              * @param delay               OptionalDelay, defaults to 0.             
              */
-            defer(fcn: Function, delay: number): Object;
+            defer(fcn: Function, delay?: number): Object;
             /**
              * Destroy this widget, but not its descendants.  Descendants means widgets inside of
              * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -55631,7 +55631,7 @@ declare module dijit {
              * @param eventObj               Optional            
              * @param callbackArgs               Optional            
              */
-            emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+            emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
             /**
              * Auto-corrections (such as trimming) that are applied to textbox
              * value on blur or form submit.
@@ -55807,7 +55807,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: String): any;
+            placeAt(reference: String, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -55818,7 +55818,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: String): any;
+            placeAt(reference: HTMLElement, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -55829,7 +55829,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: String): any;
+            placeAt(reference: dijit._WidgetBase, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -55840,7 +55840,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: number): any;
+            placeAt(reference: String, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -55851,7 +55851,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: number): any;
+            placeAt(reference: HTMLElement, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -55862,7 +55862,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: number): any;
+            placeAt(reference: dijit._WidgetBase, position?: number): any;
             /**
              * 
              */
@@ -56701,14 +56701,14 @@ declare module dijit {
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: String, value: Object): any;
+            attr(name: String, value?: Object): any;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: Object, value: Object): any;
+            attr(name: Object, value?: Object): any;
             /**
              * 
              */
@@ -56856,7 +56856,7 @@ declare module dijit {
              * @param fcn Function reference.             
              * @param delay               OptionalDelay, defaults to 0.             
              */
-            defer(fcn: Function, delay: number): Object;
+            defer(fcn: Function, delay?: number): Object;
             /**
              * Destroy this widget, but not its descendants.  Descendants means widgets inside of
              * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -56921,7 +56921,7 @@ declare module dijit {
              * @param eventObj               Optional            
              * @param callbackArgs               Optional            
              */
-            emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+            emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
             /**
              * Auto-corrections (such as trimming) that are applied to textbox
              * value on blur or form submit.
@@ -57072,7 +57072,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: String): any;
+            placeAt(reference: String, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -57083,7 +57083,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: String): any;
+            placeAt(reference: HTMLElement, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -57094,7 +57094,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: String): any;
+            placeAt(reference: dijit._WidgetBase, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -57105,7 +57105,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: number): any;
+            placeAt(reference: String, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -57116,7 +57116,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: number): any;
+            placeAt(reference: HTMLElement, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -57127,7 +57127,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: number): any;
+            placeAt(reference: dijit._WidgetBase, position?: number): any;
             /**
              * 
              */
@@ -57726,14 +57726,14 @@ declare module dijit {
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: String, value: Object): any;
+            attr(name: String, value?: Object): any;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: Object, value: Object): any;
+            attr(name: Object, value?: Object): any;
             /**
              * Construct the UI for this widget, setting this.domNode.
              * Most widgets will mixin dijit._TemplatedMixin, which implements this method.
@@ -57884,7 +57884,7 @@ declare module dijit {
              * @param fcn Function reference.             
              * @param delay               OptionalDelay, defaults to 0.             
              */
-            defer(fcn: Function, delay: number): Object;
+            defer(fcn: Function, delay?: number): Object;
             /**
              * Destroy this widget, but not its descendants.  Descendants means widgets inside of
              * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -57947,7 +57947,7 @@ declare module dijit {
              * @param eventObj               Optional            
              * @param callbackArgs               Optional            
              */
-            emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+            emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
             /**
              * Deprecated: use submit()
              * 
@@ -58045,7 +58045,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: String): any;
+            placeAt(reference: String, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -58056,7 +58056,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: String): any;
+            placeAt(reference: HTMLElement, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -58067,7 +58067,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: String): any;
+            placeAt(reference: dijit._WidgetBase, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -58078,7 +58078,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: number): any;
+            placeAt(reference: String, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -58089,7 +58089,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: number): any;
+            placeAt(reference: HTMLElement, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -58100,7 +58100,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: number): any;
+            placeAt(reference: dijit._WidgetBase, position?: number): any;
             /**
              * 
              */
@@ -58817,21 +58817,21 @@ declare module dijit {
              * @param widget             
              * @param insertIndex               Optional            
              */
-            addChild(widget: dijit._WidgetBase, insertIndex: number): void;
+            addChild(widget: dijit._WidgetBase, insertIndex?: number): void;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: String, value: Object): any;
+            attr(name: String, value?: Object): any;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: Object, value: Object): any;
+            attr(name: Object, value?: Object): any;
             /**
              * Construct the UI for this widget, setting this.domNode.
              * Most widgets will mixin dijit._TemplatedMixin, which implements this method.
@@ -58987,7 +58987,7 @@ declare module dijit {
              * @param fcn Function reference.             
              * @param delay               OptionalDelay, defaults to 0.             
              */
-            defer(fcn: Function, delay: number): Object;
+            defer(fcn: Function, delay?: number): Object;
             /**
              * Destroy this widget, but not its descendants.  Descendants means widgets inside of
              * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -59045,7 +59045,7 @@ declare module dijit {
              * @param eventObj               Optional            
              * @param callbackArgs               Optional            
              */
-            emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+            emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
             /**
              * Put focus on this widget
              * 
@@ -59169,7 +59169,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: String): any;
+            placeAt(reference: String, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -59180,7 +59180,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: String): any;
+            placeAt(reference: HTMLElement, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -59191,7 +59191,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: String): any;
+            placeAt(reference: dijit._WidgetBase, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -59202,7 +59202,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: number): any;
+            placeAt(reference: String, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -59213,7 +59213,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: number): any;
+            placeAt(reference: HTMLElement, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -59224,7 +59224,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: number): any;
+            placeAt(reference: dijit._WidgetBase, position?: number): any;
             /**
              * 
              */
@@ -60064,14 +60064,14 @@ declare module dijit {
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: String, value: Object): any;
+            attr(name: String, value?: Object): any;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: Object, value: Object): any;
+            attr(name: Object, value?: Object): any;
             /**
              * 
              */
@@ -60224,7 +60224,7 @@ declare module dijit {
              * @param fcn Function reference.             
              * @param delay               OptionalDelay, defaults to 0.             
              */
-            defer(fcn: Function, delay: number): Object;
+            defer(fcn: Function, delay?: number): Object;
             /**
              * Destroy this widget, but not its descendants.  Descendants means widgets inside of
              * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -60289,7 +60289,7 @@ declare module dijit {
              * @param eventObj               Optional            
              * @param callbackArgs               Optional            
              */
-            emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+            emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
             /**
              * Auto-corrections (such as trimming) that are applied to textbox
              * value on blur or form submit.
@@ -60473,7 +60473,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: String): any;
+            placeAt(reference: String, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -60484,7 +60484,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: String): any;
+            placeAt(reference: HTMLElement, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -60495,7 +60495,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: String): any;
+            placeAt(reference: dijit._WidgetBase, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -60506,7 +60506,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: number): any;
+            placeAt(reference: String, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -60517,7 +60517,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: number): any;
+            placeAt(reference: HTMLElement, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -60528,7 +60528,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: number): any;
+            placeAt(reference: dijit._WidgetBase, position?: number): any;
 
             /**
              * 
@@ -61073,14 +61073,14 @@ declare module dijit {
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: String, value: Object): any;
+            attr(name: String, value?: Object): any;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: Object, value: Object): any;
+            attr(name: Object, value?: Object): any;
             /**
              * 
              */
@@ -61221,7 +61221,7 @@ declare module dijit {
              * @param fcn Function reference.             
              * @param delay               OptionalDelay, defaults to 0.             
              */
-            defer(fcn: Function, delay: number): Object;
+            defer(fcn: Function, delay?: number): Object;
             /**
              * Destroy this widget, but not its descendants.  Descendants means widgets inside of
              * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -61279,7 +61279,7 @@ declare module dijit {
              * @param eventObj               Optional            
              * @param callbackArgs               Optional            
              */
-            emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+            emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
             /**
              * Get a property from a widget.
              * Get a named property from a widget. The property may
@@ -61361,7 +61361,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: String): any;
+            placeAt(reference: String, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -61372,7 +61372,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: String): any;
+            placeAt(reference: HTMLElement, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -61383,7 +61383,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: String): any;
+            placeAt(reference: dijit._WidgetBase, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -61394,7 +61394,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: number): any;
+            placeAt(reference: String, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -61405,7 +61405,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: number): any;
+            placeAt(reference: HTMLElement, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -61416,7 +61416,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: number): any;
+            placeAt(reference: dijit._WidgetBase, position?: number): any;
             /**
              * 
              */
@@ -62380,14 +62380,14 @@ declare module dijit {
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: String, value: Object): any;
+            attr(name: String, value?: Object): any;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: Object, value: Object): any;
+            attr(name: Object, value?: Object): any;
             /**
              * 
              */
@@ -62541,7 +62541,7 @@ declare module dijit {
              * @param fcn Function reference.             
              * @param delay               OptionalDelay, defaults to 0.             
              */
-            defer(fcn: Function, delay: number): Object;
+            defer(fcn: Function, delay?: number): Object;
             /**
              * Destroy this widget, but not its descendants.  Descendants means widgets inside of
              * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -62621,7 +62621,7 @@ declare module dijit {
              * @param eventObj               Optional            
              * @param callbackArgs               Optional            
              */
-            emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+            emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
             /**
              * Auto-corrections (such as trimming) that are applied to textbox
              * value on blur or form submit.
@@ -62794,7 +62794,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: String): any;
+            placeAt(reference: String, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -62805,7 +62805,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: String): any;
+            placeAt(reference: HTMLElement, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -62816,7 +62816,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: String): any;
+            placeAt(reference: dijit._WidgetBase, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -62827,7 +62827,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: number): any;
+            placeAt(reference: String, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -62838,7 +62838,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: number): any;
+            placeAt(reference: HTMLElement, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -62849,7 +62849,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: number): any;
+            placeAt(reference: dijit._WidgetBase, position?: number): any;
             /**
              * 
              */
@@ -63443,14 +63443,14 @@ declare module dijit {
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: String, value: Object): any;
+            attr(name: String, value?: Object): any;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: Object, value: Object): any;
+            attr(name: Object, value?: Object): any;
             /**
              * 
              */
@@ -63591,7 +63591,7 @@ declare module dijit {
              * @param fcn Function reference.             
              * @param delay               OptionalDelay, defaults to 0.             
              */
-            defer(fcn: Function, delay: number): Object;
+            defer(fcn: Function, delay?: number): Object;
             /**
              * Destroy this widget, but not its descendants.  Descendants means widgets inside of
              * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -63649,7 +63649,7 @@ declare module dijit {
              * @param eventObj               Optional            
              * @param callbackArgs               Optional            
              */
-            emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+            emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
             /**
              * Get a property from a widget.
              * Get a named property from a widget. The property may
@@ -63737,7 +63737,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: String): any;
+            placeAt(reference: String, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -63748,7 +63748,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: String): any;
+            placeAt(reference: HTMLElement, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -63759,7 +63759,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: String): any;
+            placeAt(reference: dijit._WidgetBase, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -63770,7 +63770,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: number): any;
+            placeAt(reference: String, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -63781,7 +63781,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: number): any;
+            placeAt(reference: HTMLElement, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -63792,7 +63792,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: number): any;
+            placeAt(reference: dijit._WidgetBase, position?: number): any;
             /**
              * 
              */
@@ -64536,14 +64536,14 @@ declare module dijit {
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: String, value: Object): any;
+            attr(name: String, value?: Object): any;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: Object, value: Object): any;
+            attr(name: Object, value?: Object): any;
             /**
              * 
              */
@@ -64691,7 +64691,7 @@ declare module dijit {
              * @param fcn Function reference.             
              * @param delay               OptionalDelay, defaults to 0.             
              */
-            defer(fcn: Function, delay: number): Object;
+            defer(fcn: Function, delay?: number): Object;
             /**
              * Destroy this widget, but not its descendants.  Descendants means widgets inside of
              * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -64756,7 +64756,7 @@ declare module dijit {
              * @param eventObj               Optional            
              * @param callbackArgs               Optional            
              */
-            emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+            emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
             /**
              * Auto-corrections (such as trimming) that are applied to textbox
              * value on blur or form submit.
@@ -64904,7 +64904,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: String): any;
+            placeAt(reference: String, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -64915,7 +64915,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: String): any;
+            placeAt(reference: HTMLElement, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -64926,7 +64926,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: String): any;
+            placeAt(reference: dijit._WidgetBase, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -64937,7 +64937,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: number): any;
+            placeAt(reference: String, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -64948,7 +64948,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: number): any;
+            placeAt(reference: HTMLElement, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -64959,7 +64959,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: number): any;
+            placeAt(reference: dijit._WidgetBase, position?: number): any;
             /**
              * 
              */
@@ -65604,14 +65604,14 @@ declare module dijit {
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: String, value: Object): any;
+            attr(name: String, value?: Object): any;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: Object, value: Object): any;
+            attr(name: Object, value?: Object): any;
             /**
              * Construct the UI for this widget, setting this.domNode.
              * Most widgets will mixin dijit._TemplatedMixin, which implements this method.
@@ -65761,7 +65761,7 @@ declare module dijit {
              * @param fcn Function reference.             
              * @param delay               OptionalDelay, defaults to 0.             
              */
-            defer(fcn: Function, delay: number): Object;
+            defer(fcn: Function, delay?: number): Object;
             /**
              * Destroy this widget, but not its descendants.  Descendants means widgets inside of
              * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -65819,7 +65819,7 @@ declare module dijit {
              * @param eventObj               Optional            
              * @param callbackArgs               Optional            
              */
-            emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+            emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
             /**
              * Put focus on this widget
              * 
@@ -65922,7 +65922,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: String): any;
+            placeAt(reference: String, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -65933,7 +65933,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: String): any;
+            placeAt(reference: HTMLElement, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -65944,7 +65944,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: String): any;
+            placeAt(reference: dijit._WidgetBase, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -65955,7 +65955,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: number): any;
+            placeAt(reference: String, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -65966,7 +65966,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: number): any;
+            placeAt(reference: HTMLElement, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -65977,7 +65977,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: number): any;
+            placeAt(reference: dijit._WidgetBase, position?: number): any;
             /**
              * 
              */
@@ -66636,21 +66636,21 @@ declare module dijit {
              * @param widget             
              * @param insertIndex               Optional            
              */
-            addChild(widget: dijit._WidgetBase, insertIndex: number): void;
+            addChild(widget: dijit._WidgetBase, insertIndex?: number): void;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: String, value: Object): any;
+            attr(name: String, value?: Object): any;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: Object, value: Object): any;
+            attr(name: Object, value?: Object): any;
             /**
              * 
              */
@@ -66798,7 +66798,7 @@ declare module dijit {
              * @param fcn Function reference.             
              * @param delay               OptionalDelay, defaults to 0.             
              */
-            defer(fcn: Function, delay: number): Object;
+            defer(fcn: Function, delay?: number): Object;
             /**
              * 
              */
@@ -66846,7 +66846,7 @@ declare module dijit {
              * @param eventObj               Optional            
              * @param callbackArgs               Optional            
              */
-            emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+            emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
             /**
              * Put focus on this widget
              * 
@@ -66949,7 +66949,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: String): any;
+            placeAt(reference: String, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -66960,7 +66960,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: String): any;
+            placeAt(reference: HTMLElement, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -66971,7 +66971,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: String): any;
+            placeAt(reference: dijit._WidgetBase, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -66982,7 +66982,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: number): any;
+            placeAt(reference: String, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -66993,7 +66993,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: number): any;
+            placeAt(reference: HTMLElement, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -67004,7 +67004,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: number): any;
+            placeAt(reference: dijit._WidgetBase, position?: number): any;
             /**
              * 
              */
@@ -67861,14 +67861,14 @@ declare module dijit {
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: String, value: Object): any;
+            attr(name: String, value?: Object): any;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: Object, value: Object): any;
+            attr(name: Object, value?: Object): any;
             /**
              * 
              */
@@ -68016,7 +68016,7 @@ declare module dijit {
              * @param fcn Function reference.             
              * @param delay               OptionalDelay, defaults to 0.             
              */
-            defer(fcn: Function, delay: number): Object;
+            defer(fcn: Function, delay?: number): Object;
             /**
              * Destroy this widget, but not its descendants.  Descendants means widgets inside of
              * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -68081,7 +68081,7 @@ declare module dijit {
              * @param eventObj               Optional            
              * @param callbackArgs               Optional            
              */
-            emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+            emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
             /**
              * Auto-corrections (such as trimming) that are applied to textbox
              * value on blur or form submit.
@@ -68231,7 +68231,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: String): any;
+            placeAt(reference: String, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -68242,7 +68242,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: String): any;
+            placeAt(reference: HTMLElement, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -68253,7 +68253,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: String): any;
+            placeAt(reference: dijit._WidgetBase, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -68264,7 +68264,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: number): any;
+            placeAt(reference: String, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -68275,7 +68275,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: number): any;
+            placeAt(reference: HTMLElement, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -68286,7 +68286,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: number): any;
+            placeAt(reference: dijit._WidgetBase, position?: number): any;
             /**
              * 
              */
@@ -69287,14 +69287,14 @@ declare module dijit {
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: String, value: Object): any;
+            attr(name: String, value?: Object): any;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: Object, value: Object): any;
+            attr(name: Object, value?: Object): any;
             /**
              * 
              */
@@ -69442,7 +69442,7 @@ declare module dijit {
              * @param fcn Function reference.             
              * @param delay               OptionalDelay, defaults to 0.             
              */
-            defer(fcn: Function, delay: number): Object;
+            defer(fcn: Function, delay?: number): Object;
             /**
              * Destroy this widget, but not its descendants.  Descendants means widgets inside of
              * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -69507,7 +69507,7 @@ declare module dijit {
              * @param eventObj               Optional            
              * @param callbackArgs               Optional            
              */
-            emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+            emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
             /**
              * Auto-corrections (such as trimming) that are applied to textbox
              * value on blur or form submit.
@@ -69658,7 +69658,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: String): any;
+            placeAt(reference: String, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -69669,7 +69669,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: String): any;
+            placeAt(reference: HTMLElement, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -69680,7 +69680,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: String): any;
+            placeAt(reference: dijit._WidgetBase, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -69691,7 +69691,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: number): any;
+            placeAt(reference: String, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -69702,7 +69702,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: number): any;
+            placeAt(reference: HTMLElement, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -69713,7 +69713,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: number): any;
+            placeAt(reference: dijit._WidgetBase, position?: number): any;
             /**
              * 
              */
@@ -70385,14 +70385,14 @@ declare module dijit {
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: String, value: Object): any;
+            attr(name: String, value?: Object): any;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: Object, value: Object): any;
+            attr(name: Object, value?: Object): any;
             /**
              * Construct the UI for this widget, setting this.domNode.
              * Most widgets will mixin dijit._TemplatedMixin, which implements this method.
@@ -70542,7 +70542,7 @@ declare module dijit {
              * @param fcn Function reference.             
              * @param delay               OptionalDelay, defaults to 0.             
              */
-            defer(fcn: Function, delay: number): Object;
+            defer(fcn: Function, delay?: number): Object;
             /**
              * Destroy this widget, but not its descendants.  Descendants means widgets inside of
              * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -70600,7 +70600,7 @@ declare module dijit {
              * @param eventObj               Optional            
              * @param callbackArgs               Optional            
              */
-            emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+            emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
             /**
              * Put focus on this widget
              * 
@@ -70692,7 +70692,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: String): any;
+            placeAt(reference: String, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -70703,7 +70703,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: String): any;
+            placeAt(reference: HTMLElement, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -70714,7 +70714,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: String): any;
+            placeAt(reference: dijit._WidgetBase, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -70725,7 +70725,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: number): any;
+            placeAt(reference: String, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -70736,7 +70736,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: number): any;
+            placeAt(reference: HTMLElement, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -70747,7 +70747,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: number): any;
+            placeAt(reference: dijit._WidgetBase, position?: number): any;
             /**
              * 
              */
@@ -71443,14 +71443,14 @@ declare module dijit {
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: String, value: Object): any;
+            attr(name: String, value?: Object): any;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: Object, value: Object): any;
+            attr(name: Object, value?: Object): any;
             /**
              * 
              */
@@ -71598,7 +71598,7 @@ declare module dijit {
              * @param fcn Function reference.             
              * @param delay               OptionalDelay, defaults to 0.             
              */
-            defer(fcn: Function, delay: number): Object;
+            defer(fcn: Function, delay?: number): Object;
             /**
              * Destroy this widget, but not its descendants.  Descendants means widgets inside of
              * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -71656,7 +71656,7 @@ declare module dijit {
              * @param eventObj               Optional            
              * @param callbackArgs               Optional            
              */
-            emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+            emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
             /**
              * 
              * @param value             
@@ -71772,7 +71772,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: String): any;
+            placeAt(reference: String, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -71783,7 +71783,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: String): any;
+            placeAt(reference: HTMLElement, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -71794,7 +71794,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: String): any;
+            placeAt(reference: dijit._WidgetBase, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -71805,7 +71805,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: number): any;
+            placeAt(reference: String, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -71816,7 +71816,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: number): any;
+            placeAt(reference: HTMLElement, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -71827,7 +71827,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: number): any;
+            placeAt(reference: dijit._WidgetBase, position?: number): any;
             /**
              * 
              */
@@ -72612,14 +72612,14 @@ declare module dijit {
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: String, value: Object): any;
+            attr(name: String, value?: Object): any;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: Object, value: Object): any;
+            attr(name: Object, value?: Object): any;
             /**
              * 
              */
@@ -72767,7 +72767,7 @@ declare module dijit {
              * @param fcn Function reference.             
              * @param delay               OptionalDelay, defaults to 0.             
              */
-            defer(fcn: Function, delay: number): Object;
+            defer(fcn: Function, delay?: number): Object;
             /**
              * Destroy this widget, but not its descendants.  Descendants means widgets inside of
              * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -72832,7 +72832,7 @@ declare module dijit {
              * @param eventObj               Optional            
              * @param callbackArgs               Optional            
              */
-            emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+            emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
             /**
              * Auto-corrections (such as trimming) that are applied to textbox
              * value on blur or form submit.
@@ -72983,7 +72983,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: String): any;
+            placeAt(reference: String, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -72994,7 +72994,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: String): any;
+            placeAt(reference: HTMLElement, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -73005,7 +73005,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: String): any;
+            placeAt(reference: dijit._WidgetBase, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -73016,7 +73016,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: number): any;
+            placeAt(reference: String, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -73027,7 +73027,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: number): any;
+            placeAt(reference: HTMLElement, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -73038,7 +73038,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: number): any;
+            placeAt(reference: dijit._WidgetBase, position?: number): any;
             /**
              * 
              */
@@ -73785,14 +73785,14 @@ declare module dijit {
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: String, value: Object): any;
+            attr(name: String, value?: Object): any;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: Object, value: Object): any;
+            attr(name: Object, value?: Object): any;
             /**
              * 
              */
@@ -73940,7 +73940,7 @@ declare module dijit {
              * @param fcn Function reference.             
              * @param delay               OptionalDelay, defaults to 0.             
              */
-            defer(fcn: Function, delay: number): Object;
+            defer(fcn: Function, delay?: number): Object;
             /**
              * Destroy this widget, but not its descendants.  Descendants means widgets inside of
              * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -73998,7 +73998,7 @@ declare module dijit {
              * @param eventObj               Optional            
              * @param callbackArgs               Optional            
              */
-            emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+            emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
             /**
              * 
              * @param value             
@@ -74114,7 +74114,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: String): any;
+            placeAt(reference: String, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -74125,7 +74125,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: String): any;
+            placeAt(reference: HTMLElement, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -74136,7 +74136,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: String): any;
+            placeAt(reference: dijit._WidgetBase, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -74147,7 +74147,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: number): any;
+            placeAt(reference: String, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -74158,7 +74158,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: number): any;
+            placeAt(reference: HTMLElement, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -74169,7 +74169,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: number): any;
+            placeAt(reference: dijit._WidgetBase, position?: number): any;
             /**
              * 
              */
@@ -75010,14 +75010,14 @@ declare module dijit {
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: String, value: Object): any;
+            attr(name: String, value?: Object): any;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: Object, value: Object): any;
+            attr(name: Object, value?: Object): any;
             /**
              * 
              */
@@ -75176,7 +75176,7 @@ declare module dijit {
              * @param fcn Function reference.             
              * @param delay               OptionalDelay, defaults to 0.             
              */
-            defer(fcn: Function, delay: number): Object;
+            defer(fcn: Function, delay?: number): Object;
             /**
              * 
              * @param preserveDom             
@@ -75225,7 +75225,7 @@ declare module dijit {
              * @param eventObj               Optional            
              * @param callbackArgs               Optional            
              */
-            emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+            emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
             /**
              * 
              */
@@ -75369,7 +75369,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: String): any;
+            placeAt(reference: String, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -75380,7 +75380,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: String): any;
+            placeAt(reference: HTMLElement, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -75391,7 +75391,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: String): any;
+            placeAt(reference: dijit._WidgetBase, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -75402,7 +75402,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: number): any;
+            placeAt(reference: String, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -75413,7 +75413,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: number): any;
+            placeAt(reference: HTMLElement, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -75424,7 +75424,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: number): any;
+            placeAt(reference: dijit._WidgetBase, position?: number): any;
             /**
              * stop mousemove from selecting text on IE to be consistent with other browsers
              * 
@@ -76130,21 +76130,21 @@ declare module dijit {
                  * @param widget             
                  * @param insertIndex               Optional            
                  */
-                addChild(widget: dijit._WidgetBase, insertIndex: number): void;
+                addChild(widget: dijit._WidgetBase, insertIndex?: number): void;
                 /**
                  * This method is deprecated, use get() or set() directly.
                  * 
                  * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
                  * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
                  */
-                attr(name: String, value: Object): any;
+                attr(name: String, value?: Object): any;
                 /**
                  * This method is deprecated, use get() or set() directly.
                  * 
                  * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
                  * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
                  */
-                attr(name: Object, value: Object): any;
+                attr(name: Object, value?: Object): any;
                 /**
                  * 
                  */
@@ -76301,7 +76301,7 @@ declare module dijit {
                  * @param fcn Function reference.             
                  * @param delay               OptionalDelay, defaults to 0.             
                  */
-                defer(fcn: Function, delay: number): Object;
+                defer(fcn: Function, delay?: number): Object;
                 /**
                  * Destroy this widget, but not its descendants.  Descendants means widgets inside of
                  * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -76359,7 +76359,7 @@ declare module dijit {
                  * @param eventObj               Optional            
                  * @param callbackArgs               Optional            
                  */
-                emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+                emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
                 /**
                  * Overridden so that the previously selected value will be focused instead of only the first item
                  * 
@@ -76485,7 +76485,7 @@ declare module dijit {
                  * @param reference Widget, DOMNode, or id of widget or DOMNode             
                  * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                  */
-                placeAt(reference: String, position: String): any;
+                placeAt(reference: String, position?: String): any;
                 /**
                  * Place this widget somewhere in the DOM based
                  * on standard domConstruct.place() conventions.
@@ -76496,7 +76496,7 @@ declare module dijit {
                  * @param reference Widget, DOMNode, or id of widget or DOMNode             
                  * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                  */
-                placeAt(reference: HTMLElement, position: String): any;
+                placeAt(reference: HTMLElement, position?: String): any;
                 /**
                  * Place this widget somewhere in the DOM based
                  * on standard domConstruct.place() conventions.
@@ -76507,7 +76507,7 @@ declare module dijit {
                  * @param reference Widget, DOMNode, or id of widget or DOMNode             
                  * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                  */
-                placeAt(reference: dijit._WidgetBase, position: String): any;
+                placeAt(reference: dijit._WidgetBase, position?: String): any;
                 /**
                  * Place this widget somewhere in the DOM based
                  * on standard domConstruct.place() conventions.
@@ -76518,7 +76518,7 @@ declare module dijit {
                  * @param reference Widget, DOMNode, or id of widget or DOMNode             
                  * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                  */
-                placeAt(reference: String, position: number): any;
+                placeAt(reference: String, position?: number): any;
                 /**
                  * Place this widget somewhere in the DOM based
                  * on standard domConstruct.place() conventions.
@@ -76529,7 +76529,7 @@ declare module dijit {
                  * @param reference Widget, DOMNode, or id of widget or DOMNode             
                  * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                  */
-                placeAt(reference: HTMLElement, position: number): any;
+                placeAt(reference: HTMLElement, position?: number): any;
                 /**
                  * Place this widget somewhere in the DOM based
                  * on standard domConstruct.place() conventions.
@@ -76540,7 +76540,7 @@ declare module dijit {
                  * @param reference Widget, DOMNode, or id of widget or DOMNode             
                  * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                  */
-                placeAt(reference: dijit._WidgetBase, position: number): any;
+                placeAt(reference: dijit._WidgetBase, position?: number): any;
                 /**
                  * stop mousemove from selecting text on IE to be consistent with other browsers
                  * 
@@ -77238,14 +77238,14 @@ declare module dijit {
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: String, value: Object): any;
+            attr(name: String, value?: Object): any;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: Object, value: Object): any;
+            attr(name: Object, value?: Object): any;
             /**
              * Construct the UI for this widget, setting this.domNode.
              * Most widgets will mixin dijit._TemplatedMixin, which implements this method.
@@ -77395,7 +77395,7 @@ declare module dijit {
              * @param fcn Function reference.             
              * @param delay               OptionalDelay, defaults to 0.             
              */
-            defer(fcn: Function, delay: number): Object;
+            defer(fcn: Function, delay?: number): Object;
             /**
              * Destroy this widget, but not its descendants.  Descendants means widgets inside of
              * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -77453,7 +77453,7 @@ declare module dijit {
              * @param eventObj               Optional            
              * @param callbackArgs               Optional            
              */
-            emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+            emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
             /**
              * Auto-corrections (such as trimming) that are applied to textbox
              * value on blur or form submit.
@@ -77582,7 +77582,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: String): any;
+            placeAt(reference: String, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -77593,7 +77593,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: String): any;
+            placeAt(reference: HTMLElement, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -77604,7 +77604,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: String): any;
+            placeAt(reference: dijit._WidgetBase, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -77615,7 +77615,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: number): any;
+            placeAt(reference: String, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -77626,7 +77626,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: number): any;
+            placeAt(reference: HTMLElement, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -77637,7 +77637,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: number): any;
+            placeAt(reference: dijit._WidgetBase, position?: number): any;
             /**
              * 
              */
@@ -78491,14 +78491,14 @@ declare module dijit {
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: String, value: Object): any;
+            attr(name: String, value?: Object): any;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: Object, value: Object): any;
+            attr(name: Object, value?: Object): any;
             /**
              * 
              */
@@ -78651,7 +78651,7 @@ declare module dijit {
              * @param fcn Function reference.             
              * @param delay               OptionalDelay, defaults to 0.             
              */
-            defer(fcn: Function, delay: number): Object;
+            defer(fcn: Function, delay?: number): Object;
             /**
              * Destroy this widget, but not its descendants.  Descendants means widgets inside of
              * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -78716,7 +78716,7 @@ declare module dijit {
              * @param eventObj               Optional            
              * @param callbackArgs               Optional            
              */
-            emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+            emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
             /**
              * Auto-corrections (such as trimming) that are applied to textbox
              * value on blur or form submit.
@@ -78900,7 +78900,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: String): any;
+            placeAt(reference: String, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -78911,7 +78911,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: String): any;
+            placeAt(reference: HTMLElement, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -78922,7 +78922,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: String): any;
+            placeAt(reference: dijit._WidgetBase, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -78933,7 +78933,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: number): any;
+            placeAt(reference: String, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -78944,7 +78944,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: number): any;
+            placeAt(reference: HTMLElement, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -78955,7 +78955,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: number): any;
+            placeAt(reference: dijit._WidgetBase, position?: number): any;
             /**
              * 
              */
@@ -79626,14 +79626,14 @@ declare module dijit {
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: String, value: Object): any;
+            attr(name: String, value?: Object): any;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: Object, value: Object): any;
+            attr(name: Object, value?: Object): any;
             /**
              * Construct the UI for this widget, setting this.domNode.
              * Most widgets will mixin dijit._TemplatedMixin, which implements this method.
@@ -79783,7 +79783,7 @@ declare module dijit {
              * @param fcn Function reference.             
              * @param delay               OptionalDelay, defaults to 0.             
              */
-            defer(fcn: Function, delay: number): Object;
+            defer(fcn: Function, delay?: number): Object;
             /**
              * Destroy this widget, but not its descendants.  Descendants means widgets inside of
              * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -79841,7 +79841,7 @@ declare module dijit {
              * @param eventObj               Optional            
              * @param callbackArgs               Optional            
              */
-            emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+            emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
             /**
              * Put focus on this widget
              * 
@@ -79933,7 +79933,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: String): any;
+            placeAt(reference: String, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -79944,7 +79944,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: String): any;
+            placeAt(reference: HTMLElement, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -79955,7 +79955,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: String): any;
+            placeAt(reference: dijit._WidgetBase, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -79966,7 +79966,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: number): any;
+            placeAt(reference: String, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -79977,7 +79977,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: number): any;
+            placeAt(reference: HTMLElement, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -79988,7 +79988,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: number): any;
+            placeAt(reference: dijit._WidgetBase, position?: number): any;
             /**
              * 
              */
@@ -80502,14 +80502,14 @@ declare module dijit {
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: String, value: Object): any;
+            attr(name: String, value?: Object): any;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: Object, value: Object): any;
+            attr(name: Object, value?: Object): any;
             /**
              * 
              */
@@ -80650,7 +80650,7 @@ declare module dijit {
              * @param fcn Function reference.             
              * @param delay               OptionalDelay, defaults to 0.             
              */
-            defer(fcn: Function, delay: number): Object;
+            defer(fcn: Function, delay?: number): Object;
             /**
              * Destroy this widget, but not its descendants.  Descendants means widgets inside of
              * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -80708,7 +80708,7 @@ declare module dijit {
              * @param eventObj               Optional            
              * @param callbackArgs               Optional            
              */
-            emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+            emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
             /**
              * Get a property from a widget.
              * Get a named property from a widget. The property may
@@ -80790,7 +80790,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: String): any;
+            placeAt(reference: String, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -80801,7 +80801,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: String): any;
+            placeAt(reference: HTMLElement, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -80812,7 +80812,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: String): any;
+            placeAt(reference: dijit._WidgetBase, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -80823,7 +80823,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: number): any;
+            placeAt(reference: String, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -80834,7 +80834,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: number): any;
+            placeAt(reference: HTMLElement, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -80845,7 +80845,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: number): any;
+            placeAt(reference: dijit._WidgetBase, position?: number): any;
             /**
              * 
              */
@@ -81374,14 +81374,14 @@ declare module dijit {
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: String, value: Object): any;
+            attr(name: String, value?: Object): any;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: Object, value: Object): any;
+            attr(name: Object, value?: Object): any;
             /**
              * 
              */
@@ -81522,7 +81522,7 @@ declare module dijit {
              * @param fcn Function reference.             
              * @param delay               OptionalDelay, defaults to 0.             
              */
-            defer(fcn: Function, delay: number): Object;
+            defer(fcn: Function, delay?: number): Object;
             /**
              * Destroy this widget, but not its descendants.  Descendants means widgets inside of
              * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -81580,7 +81580,7 @@ declare module dijit {
              * @param eventObj               Optional            
              * @param callbackArgs               Optional            
              */
-            emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+            emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
             /**
              * Get a property from a widget.
              * Get a named property from a widget. The property may
@@ -81668,7 +81668,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: String): any;
+            placeAt(reference: String, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -81679,7 +81679,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: String): any;
+            placeAt(reference: HTMLElement, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -81690,7 +81690,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: String): any;
+            placeAt(reference: dijit._WidgetBase, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -81701,7 +81701,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: number): any;
+            placeAt(reference: String, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -81712,7 +81712,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: number): any;
+            placeAt(reference: HTMLElement, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -81723,7 +81723,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: number): any;
+            placeAt(reference: dijit._WidgetBase, position?: number): any;
             /**
              * 
              */
@@ -82467,14 +82467,14 @@ declare module dijit {
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: String, value: Object): any;
+            attr(name: String, value?: Object): any;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: Object, value: Object): any;
+            attr(name: Object, value?: Object): any;
             /**
              * Construct the UI for this widget, setting this.domNode.
              * Most widgets will mixin dijit._TemplatedMixin, which implements this method.
@@ -82624,7 +82624,7 @@ declare module dijit {
              * @param fcn Function reference.             
              * @param delay               OptionalDelay, defaults to 0.             
              */
-            defer(fcn: Function, delay: number): Object;
+            defer(fcn: Function, delay?: number): Object;
             /**
              * Destroy this widget, but not its descendants.  Descendants means widgets inside of
              * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -82689,7 +82689,7 @@ declare module dijit {
              * @param eventObj               Optional            
              * @param callbackArgs               Optional            
              */
-            emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+            emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
             /**
              * Auto-corrections (such as trimming) that are applied to textbox
              * value on blur or form submit.
@@ -82830,7 +82830,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: String): any;
+            placeAt(reference: String, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -82841,7 +82841,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: String): any;
+            placeAt(reference: HTMLElement, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -82852,7 +82852,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: String): any;
+            placeAt(reference: dijit._WidgetBase, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -82863,7 +82863,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: number): any;
+            placeAt(reference: String, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -82874,7 +82874,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: number): any;
+            placeAt(reference: HTMLElement, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -82885,7 +82885,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: number): any;
+            placeAt(reference: dijit._WidgetBase, position?: number): any;
             /**
              * 
              */
@@ -83563,21 +83563,21 @@ declare module dijit {
              * @param widget             
              * @param insertIndex               Optional            
              */
-            addChild(widget: dijit._WidgetBase, insertIndex: number): void;
+            addChild(widget: dijit._WidgetBase, insertIndex?: number): void;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: String, value: Object): any;
+            attr(name: String, value?: Object): any;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: Object, value: Object): any;
+            attr(name: Object, value?: Object): any;
             /**
              * 
              */
@@ -83725,7 +83725,7 @@ declare module dijit {
              * @param fcn Function reference.             
              * @param delay               OptionalDelay, defaults to 0.             
              */
-            defer(fcn: Function, delay: number): Object;
+            defer(fcn: Function, delay?: number): Object;
             /**
              * 
              */
@@ -83773,7 +83773,7 @@ declare module dijit {
              * @param eventObj               Optional            
              * @param callbackArgs               Optional            
              */
-            emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+            emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
             /**
              * Put focus on this widget
              * 
@@ -83876,7 +83876,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: String): any;
+            placeAt(reference: String, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -83887,7 +83887,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: String): any;
+            placeAt(reference: HTMLElement, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -83898,7 +83898,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: String): any;
+            placeAt(reference: dijit._WidgetBase, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -83909,7 +83909,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: number): any;
+            placeAt(reference: String, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -83920,7 +83920,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: number): any;
+            placeAt(reference: HTMLElement, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -83931,7 +83931,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: number): any;
+            placeAt(reference: dijit._WidgetBase, position?: number): any;
             /**
              * 
              */
@@ -84460,14 +84460,14 @@ declare module dijit {
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: String, value: Object): any;
+            attr(name: String, value?: Object): any;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: Object, value: Object): any;
+            attr(name: Object, value?: Object): any;
             /**
              * 
              */
@@ -84608,7 +84608,7 @@ declare module dijit {
              * @param fcn Function reference.             
              * @param delay               OptionalDelay, defaults to 0.             
              */
-            defer(fcn: Function, delay: number): Object;
+            defer(fcn: Function, delay?: number): Object;
             /**
              * Destroy this widget, but not its descendants.  Descendants means widgets inside of
              * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -84666,7 +84666,7 @@ declare module dijit {
              * @param eventObj               Optional            
              * @param callbackArgs               Optional            
              */
-            emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+            emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
             /**
              * Get a property from a widget.
              * Get a named property from a widget. The property may
@@ -84787,7 +84787,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: String): any;
+            placeAt(reference: String, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -84798,7 +84798,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: String): any;
+            placeAt(reference: HTMLElement, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -84809,7 +84809,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: String): any;
+            placeAt(reference: dijit._WidgetBase, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -84820,7 +84820,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: number): any;
+            placeAt(reference: String, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -84831,7 +84831,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: number): any;
+            placeAt(reference: HTMLElement, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -84842,7 +84842,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: number): any;
+            placeAt(reference: dijit._WidgetBase, position?: number): any;
             /**
              * 
              */
@@ -85354,14 +85354,14 @@ declare module dijit {
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: String, value: Object): any;
+            attr(name: String, value?: Object): any;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: Object, value: Object): any;
+            attr(name: Object, value?: Object): any;
             /**
              * Go back to previous page.
              * 
@@ -85512,7 +85512,7 @@ declare module dijit {
              * @param fcn Function reference.             
              * @param delay               OptionalDelay, defaults to 0.             
              */
-            defer(fcn: Function, delay: number): Object;
+            defer(fcn: Function, delay?: number): Object;
             /**
              * 
              */
@@ -85558,7 +85558,7 @@ declare module dijit {
              * @param eventObj               Optional            
              * @param callbackArgs               Optional            
              */
-            emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+            emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
             /**
              * Advance to next page.
              * 
@@ -85669,7 +85669,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: String): any;
+            placeAt(reference: String, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -85680,7 +85680,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: String): any;
+            placeAt(reference: HTMLElement, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -85691,7 +85691,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: String): any;
+            placeAt(reference: dijit._WidgetBase, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -85702,7 +85702,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: number): any;
+            placeAt(reference: String, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -85713,7 +85713,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: number): any;
+            placeAt(reference: HTMLElement, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -85724,7 +85724,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: number): any;
+            placeAt(reference: dijit._WidgetBase, position?: number): any;
             /**
              * 
              */
@@ -86218,14 +86218,14 @@ declare module dijit {
                  * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
                  * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
                  */
-                attr(name: String, value: Object): any;
+                attr(name: String, value?: Object): any;
                 /**
                  * This method is deprecated, use get() or set() directly.
                  * 
                  * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
                  * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
                  */
-                attr(name: Object, value: Object): any;
+                attr(name: Object, value?: Object): any;
                 /**
                  * 
                  */
@@ -86366,7 +86366,7 @@ declare module dijit {
                  * @param fcn Function reference.             
                  * @param delay               OptionalDelay, defaults to 0.             
                  */
-                defer(fcn: Function, delay: number): Object;
+                defer(fcn: Function, delay?: number): Object;
                 /**
                  * 
                  */
@@ -86412,7 +86412,7 @@ declare module dijit {
                  * @param eventObj               Optional            
                  * @param callbackArgs               Optional            
                  */
-                emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+                emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
                 /**
                  * Get a property from a widget.
                  * Get a named property from a widget. The property may
@@ -86494,7 +86494,7 @@ declare module dijit {
                  * @param reference Widget, DOMNode, or id of widget or DOMNode             
                  * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                  */
-                placeAt(reference: String, position: String): any;
+                placeAt(reference: String, position?: String): any;
                 /**
                  * Place this widget somewhere in the DOM based
                  * on standard domConstruct.place() conventions.
@@ -86505,7 +86505,7 @@ declare module dijit {
                  * @param reference Widget, DOMNode, or id of widget or DOMNode             
                  * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                  */
-                placeAt(reference: HTMLElement, position: String): any;
+                placeAt(reference: HTMLElement, position?: String): any;
                 /**
                  * Place this widget somewhere in the DOM based
                  * on standard domConstruct.place() conventions.
@@ -86516,7 +86516,7 @@ declare module dijit {
                  * @param reference Widget, DOMNode, or id of widget or DOMNode             
                  * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                  */
-                placeAt(reference: dijit._WidgetBase, position: String): any;
+                placeAt(reference: dijit._WidgetBase, position?: String): any;
                 /**
                  * Place this widget somewhere in the DOM based
                  * on standard domConstruct.place() conventions.
@@ -86527,7 +86527,7 @@ declare module dijit {
                  * @param reference Widget, DOMNode, or id of widget or DOMNode             
                  * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                  */
-                placeAt(reference: String, position: number): any;
+                placeAt(reference: String, position?: number): any;
                 /**
                  * Place this widget somewhere in the DOM based
                  * on standard domConstruct.place() conventions.
@@ -86538,7 +86538,7 @@ declare module dijit {
                  * @param reference Widget, DOMNode, or id of widget or DOMNode             
                  * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                  */
-                placeAt(reference: HTMLElement, position: number): any;
+                placeAt(reference: HTMLElement, position?: number): any;
                 /**
                  * Place this widget somewhere in the DOM based
                  * on standard domConstruct.place() conventions.
@@ -86549,7 +86549,7 @@ declare module dijit {
                  * @param reference Widget, DOMNode, or id of widget or DOMNode             
                  * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                  */
-                placeAt(reference: dijit._WidgetBase, position: number): any;
+                placeAt(reference: dijit._WidgetBase, position?: number): any;
                 /**
                  * 
                  */
@@ -87037,14 +87037,14 @@ declare module dijit {
                  * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
                  * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
                  */
-                attr(name: String, value: Object): any;
+                attr(name: String, value?: Object): any;
                 /**
                  * This method is deprecated, use get() or set() directly.
                  * 
                  * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
                  * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
                  */
-                attr(name: Object, value: Object): any;
+                attr(name: Object, value?: Object): any;
                 /**
                  * 
                  */
@@ -87185,7 +87185,7 @@ declare module dijit {
                  * @param fcn Function reference.             
                  * @param delay               OptionalDelay, defaults to 0.             
                  */
-                defer(fcn: Function, delay: number): Object;
+                defer(fcn: Function, delay?: number): Object;
                 /**
                  * Destroy this widget, but not its descendants.  Descendants means widgets inside of
                  * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -87243,7 +87243,7 @@ declare module dijit {
                  * @param eventObj               Optional            
                  * @param callbackArgs               Optional            
                  */
-                emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+                emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
                 /**
                  * Get a property from a widget.
                  * Get a named property from a widget. The property may
@@ -87325,7 +87325,7 @@ declare module dijit {
                  * @param reference Widget, DOMNode, or id of widget or DOMNode             
                  * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                  */
-                placeAt(reference: String, position: String): any;
+                placeAt(reference: String, position?: String): any;
                 /**
                  * Place this widget somewhere in the DOM based
                  * on standard domConstruct.place() conventions.
@@ -87336,7 +87336,7 @@ declare module dijit {
                  * @param reference Widget, DOMNode, or id of widget or DOMNode             
                  * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                  */
-                placeAt(reference: HTMLElement, position: String): any;
+                placeAt(reference: HTMLElement, position?: String): any;
                 /**
                  * Place this widget somewhere in the DOM based
                  * on standard domConstruct.place() conventions.
@@ -87347,7 +87347,7 @@ declare module dijit {
                  * @param reference Widget, DOMNode, or id of widget or DOMNode             
                  * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                  */
-                placeAt(reference: dijit._WidgetBase, position: String): any;
+                placeAt(reference: dijit._WidgetBase, position?: String): any;
                 /**
                  * Place this widget somewhere in the DOM based
                  * on standard domConstruct.place() conventions.
@@ -87358,7 +87358,7 @@ declare module dijit {
                  * @param reference Widget, DOMNode, or id of widget or DOMNode             
                  * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                  */
-                placeAt(reference: String, position: number): any;
+                placeAt(reference: String, position?: number): any;
                 /**
                  * Place this widget somewhere in the DOM based
                  * on standard domConstruct.place() conventions.
@@ -87369,7 +87369,7 @@ declare module dijit {
                  * @param reference Widget, DOMNode, or id of widget or DOMNode             
                  * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                  */
-                placeAt(reference: HTMLElement, position: number): any;
+                placeAt(reference: HTMLElement, position?: number): any;
                 /**
                  * Place this widget somewhere in the DOM based
                  * on standard domConstruct.place() conventions.
@@ -87380,7 +87380,7 @@ declare module dijit {
                  * @param reference Widget, DOMNode, or id of widget or DOMNode             
                  * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                  */
-                placeAt(reference: dijit._WidgetBase, position: number): any;
+                placeAt(reference: dijit._WidgetBase, position?: number): any;
                 /**
                  * 
                  */
@@ -87909,14 +87909,14 @@ declare module dijit {
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: String, value: Object): any;
+            attr(name: String, value?: Object): any;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: Object, value: Object): any;
+            attr(name: Object, value?: Object): any;
             /**
              * Go back to previous page.
              * 
@@ -88062,7 +88062,7 @@ declare module dijit {
              * @param fcn Function reference.             
              * @param delay               OptionalDelay, defaults to 0.             
              */
-            defer(fcn: Function, delay: number): Object;
+            defer(fcn: Function, delay?: number): Object;
             /**
              * 
              * @param preserveDom             
@@ -88109,7 +88109,7 @@ declare module dijit {
              * @param eventObj               Optional            
              * @param callbackArgs               Optional            
              */
-            emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+            emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
             /**
              * Advance to next page.
              * 
@@ -88230,7 +88230,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: String): any;
+            placeAt(reference: String, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -88241,7 +88241,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: String): any;
+            placeAt(reference: HTMLElement, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -88252,7 +88252,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: String): any;
+            placeAt(reference: dijit._WidgetBase, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -88263,7 +88263,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: number): any;
+            placeAt(reference: String, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -88274,7 +88274,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: number): any;
+            placeAt(reference: HTMLElement, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -88285,7 +88285,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: number): any;
+            placeAt(reference: dijit._WidgetBase, position?: number): any;
             /**
              * 
              */
@@ -88799,14 +88799,14 @@ declare module dijit {
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: String, value: Object): any;
+            attr(name: String, value?: Object): any;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: Object, value: Object): any;
+            attr(name: Object, value?: Object): any;
             /**
              * 
              */
@@ -88947,7 +88947,7 @@ declare module dijit {
              * @param fcn Function reference.             
              * @param delay               OptionalDelay, defaults to 0.             
              */
-            defer(fcn: Function, delay: number): Object;
+            defer(fcn: Function, delay?: number): Object;
             /**
              * Destroy this widget, but not its descendants.  Descendants means widgets inside of
              * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -89000,7 +89000,7 @@ declare module dijit {
              * @param eventObj               Optional            
              * @param callbackArgs               Optional            
              */
-            emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+            emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
             /**
              * Get a property from a widget.
              * Get a named property from a widget. The property may
@@ -89112,7 +89112,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: String): any;
+            placeAt(reference: String, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -89123,7 +89123,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: String): any;
+            placeAt(reference: HTMLElement, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -89134,7 +89134,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: String): any;
+            placeAt(reference: dijit._WidgetBase, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -89145,7 +89145,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: number): any;
+            placeAt(reference: String, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -89156,7 +89156,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: number): any;
+            placeAt(reference: HTMLElement, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -89167,7 +89167,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: number): any;
+            placeAt(reference: dijit._WidgetBase, position?: number): any;
             /**
              * 
              */
@@ -89633,14 +89633,14 @@ declare module dijit {
                  * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
                  * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
                  */
-                attr(name: String, value: Object): any;
+                attr(name: String, value?: Object): any;
                 /**
                  * This method is deprecated, use get() or set() directly.
                  * 
                  * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
                  * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
                  */
-                attr(name: Object, value: Object): any;
+                attr(name: Object, value?: Object): any;
                 /**
                  * 
                  */
@@ -89781,7 +89781,7 @@ declare module dijit {
                  * @param fcn Function reference.             
                  * @param delay               OptionalDelay, defaults to 0.             
                  */
-                defer(fcn: Function, delay: number): Object;
+                defer(fcn: Function, delay?: number): Object;
                 /**
                  * Destroy this widget, but not its descendants.  Descendants means widgets inside of
                  * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -89839,7 +89839,7 @@ declare module dijit {
                  * @param eventObj               Optional            
                  * @param callbackArgs               Optional            
                  */
-                emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+                emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
                 /**
                  * Get a property from a widget.
                  * Get a named property from a widget. The property may
@@ -89921,7 +89921,7 @@ declare module dijit {
                  * @param reference Widget, DOMNode, or id of widget or DOMNode             
                  * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                  */
-                placeAt(reference: String, position: String): any;
+                placeAt(reference: String, position?: String): any;
                 /**
                  * Place this widget somewhere in the DOM based
                  * on standard domConstruct.place() conventions.
@@ -89932,7 +89932,7 @@ declare module dijit {
                  * @param reference Widget, DOMNode, or id of widget or DOMNode             
                  * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                  */
-                placeAt(reference: HTMLElement, position: String): any;
+                placeAt(reference: HTMLElement, position?: String): any;
                 /**
                  * Place this widget somewhere in the DOM based
                  * on standard domConstruct.place() conventions.
@@ -89943,7 +89943,7 @@ declare module dijit {
                  * @param reference Widget, DOMNode, or id of widget or DOMNode             
                  * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                  */
-                placeAt(reference: dijit._WidgetBase, position: String): any;
+                placeAt(reference: dijit._WidgetBase, position?: String): any;
                 /**
                  * Place this widget somewhere in the DOM based
                  * on standard domConstruct.place() conventions.
@@ -89954,7 +89954,7 @@ declare module dijit {
                  * @param reference Widget, DOMNode, or id of widget or DOMNode             
                  * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                  */
-                placeAt(reference: String, position: number): any;
+                placeAt(reference: String, position?: number): any;
                 /**
                  * Place this widget somewhere in the DOM based
                  * on standard domConstruct.place() conventions.
@@ -89965,7 +89965,7 @@ declare module dijit {
                  * @param reference Widget, DOMNode, or id of widget or DOMNode             
                  * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                  */
-                placeAt(reference: HTMLElement, position: number): any;
+                placeAt(reference: HTMLElement, position?: number): any;
                 /**
                  * Place this widget somewhere in the DOM based
                  * on standard domConstruct.place() conventions.
@@ -89976,7 +89976,7 @@ declare module dijit {
                  * @param reference Widget, DOMNode, or id of widget or DOMNode             
                  * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                  */
-                placeAt(reference: dijit._WidgetBase, position: number): any;
+                placeAt(reference: dijit._WidgetBase, position?: number): any;
                 /**
                  * 
                  */
@@ -90463,14 +90463,14 @@ declare module dijit {
                  * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
                  * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
                  */
-                attr(name: String, value: Object): any;
+                attr(name: String, value?: Object): any;
                 /**
                  * This method is deprecated, use get() or set() directly.
                  * 
                  * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
                  * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
                  */
-                attr(name: Object, value: Object): any;
+                attr(name: Object, value?: Object): any;
                 /**
                  * 
                  */
@@ -90611,7 +90611,7 @@ declare module dijit {
                  * @param fcn Function reference.             
                  * @param delay               OptionalDelay, defaults to 0.             
                  */
-                defer(fcn: Function, delay: number): Object;
+                defer(fcn: Function, delay?: number): Object;
                 /**
                  * 
                  */
@@ -90659,7 +90659,7 @@ declare module dijit {
                  * @param eventObj               Optional            
                  * @param callbackArgs               Optional            
                  */
-                emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+                emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
                 /**
                  * Get a property from a widget.
                  * Get a named property from a widget. The property may
@@ -90741,7 +90741,7 @@ declare module dijit {
                  * @param reference Widget, DOMNode, or id of widget or DOMNode             
                  * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                  */
-                placeAt(reference: String, position: String): any;
+                placeAt(reference: String, position?: String): any;
                 /**
                  * Place this widget somewhere in the DOM based
                  * on standard domConstruct.place() conventions.
@@ -90752,7 +90752,7 @@ declare module dijit {
                  * @param reference Widget, DOMNode, or id of widget or DOMNode             
                  * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                  */
-                placeAt(reference: HTMLElement, position: String): any;
+                placeAt(reference: HTMLElement, position?: String): any;
                 /**
                  * Place this widget somewhere in the DOM based
                  * on standard domConstruct.place() conventions.
@@ -90763,7 +90763,7 @@ declare module dijit {
                  * @param reference Widget, DOMNode, or id of widget or DOMNode             
                  * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                  */
-                placeAt(reference: dijit._WidgetBase, position: String): any;
+                placeAt(reference: dijit._WidgetBase, position?: String): any;
                 /**
                  * Place this widget somewhere in the DOM based
                  * on standard domConstruct.place() conventions.
@@ -90774,7 +90774,7 @@ declare module dijit {
                  * @param reference Widget, DOMNode, or id of widget or DOMNode             
                  * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                  */
-                placeAt(reference: String, position: number): any;
+                placeAt(reference: String, position?: number): any;
                 /**
                  * Place this widget somewhere in the DOM based
                  * on standard domConstruct.place() conventions.
@@ -90785,7 +90785,7 @@ declare module dijit {
                  * @param reference Widget, DOMNode, or id of widget or DOMNode             
                  * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                  */
-                placeAt(reference: HTMLElement, position: number): any;
+                placeAt(reference: HTMLElement, position?: number): any;
                 /**
                  * Place this widget somewhere in the DOM based
                  * on standard domConstruct.place() conventions.
@@ -90796,7 +90796,7 @@ declare module dijit {
                  * @param reference Widget, DOMNode, or id of widget or DOMNode             
                  * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                  */
-                placeAt(reference: dijit._WidgetBase, position: number): any;
+                placeAt(reference: dijit._WidgetBase, position?: number): any;
                 /**
                  * 
                  */
@@ -91411,21 +91411,21 @@ declare module dijit {
              * @param widget             
              * @param insertIndex               Optional            
              */
-            addChild(widget: dijit._WidgetBase, insertIndex: number): void;
+            addChild(widget: dijit._WidgetBase, insertIndex?: number): void;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: String, value: Object): any;
+            attr(name: String, value?: Object): any;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: Object, value: Object): any;
+            attr(name: Object, value?: Object): any;
             /**
              * 
              */
@@ -91577,7 +91577,7 @@ declare module dijit {
              * @param fcn Function reference.             
              * @param delay               OptionalDelay, defaults to 0.             
              */
-            defer(fcn: Function, delay: number): Object;
+            defer(fcn: Function, delay?: number): Object;
             /**
              * 
              */
@@ -91621,7 +91621,7 @@ declare module dijit {
              * @param eventObj               Optional            
              * @param callbackArgs               Optional            
              */
-            emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+            emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
             /**
              * Get a property from a widget.
              * Get a named property from a widget. The property may
@@ -91727,7 +91727,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: String): any;
+            placeAt(reference: String, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -91738,7 +91738,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: String): any;
+            placeAt(reference: HTMLElement, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -91749,7 +91749,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: String): any;
+            placeAt(reference: dijit._WidgetBase, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -91760,7 +91760,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: number): any;
+            placeAt(reference: String, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -91771,7 +91771,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: number): any;
+            placeAt(reference: HTMLElement, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -91782,7 +91782,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: number): any;
+            placeAt(reference: dijit._WidgetBase, position?: number): any;
             /**
              * 
              */
@@ -92360,14 +92360,14 @@ declare module dijit {
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: String, value: Object): any;
+            attr(name: String, value?: Object): any;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: Object, value: Object): any;
+            attr(name: Object, value?: Object): any;
             /**
              * 
              */
@@ -92508,7 +92508,7 @@ declare module dijit {
              * @param fcn Function reference.             
              * @param delay               OptionalDelay, defaults to 0.             
              */
-            defer(fcn: Function, delay: number): Object;
+            defer(fcn: Function, delay?: number): Object;
             /**
              * Destroy this widget, but not its descendants.  Descendants means widgets inside of
              * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -92566,7 +92566,7 @@ declare module dijit {
              * @param eventObj               Optional            
              * @param callbackArgs               Optional            
              */
-            emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+            emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
             /**
              * Get a property from a widget.
              * Get a named property from a widget. The property may
@@ -92682,7 +92682,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: String): any;
+            placeAt(reference: String, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -92693,7 +92693,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: String): any;
+            placeAt(reference: HTMLElement, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -92704,7 +92704,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: String): any;
+            placeAt(reference: dijit._WidgetBase, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -92715,7 +92715,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: number): any;
+            placeAt(reference: String, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -92726,7 +92726,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: number): any;
+            placeAt(reference: HTMLElement, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -92737,7 +92737,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: number): any;
+            placeAt(reference: dijit._WidgetBase, position?: number): any;
             /**
              * 
              */
@@ -93387,21 +93387,21 @@ declare module dijit {
              * @param widget             
              * @param insertIndex               Optional            
              */
-            addChild(widget: dijit._WidgetBase, insertIndex: number): void;
+            addChild(widget: dijit._WidgetBase, insertIndex?: number): void;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: String, value: Object): any;
+            attr(name: String, value?: Object): any;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: Object, value: Object): any;
+            attr(name: Object, value?: Object): any;
             /**
              * 
              */
@@ -93553,7 +93553,7 @@ declare module dijit {
              * @param fcn Function reference.             
              * @param delay               OptionalDelay, defaults to 0.             
              */
-            defer(fcn: Function, delay: number): Object;
+            defer(fcn: Function, delay?: number): Object;
             /**
              * 
              */
@@ -93597,7 +93597,7 @@ declare module dijit {
              * @param eventObj               Optional            
              * @param callbackArgs               Optional            
              */
-            emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+            emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
             /**
              * Get a property from a widget.
              * Get a named property from a widget. The property may
@@ -93703,7 +93703,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: String): any;
+            placeAt(reference: String, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -93714,7 +93714,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: String): any;
+            placeAt(reference: HTMLElement, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -93725,7 +93725,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: String): any;
+            placeAt(reference: dijit._WidgetBase, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -93736,7 +93736,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: number): any;
+            placeAt(reference: String, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -93747,7 +93747,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: number): any;
+            placeAt(reference: HTMLElement, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -93758,7 +93758,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: number): any;
+            placeAt(reference: dijit._WidgetBase, position?: number): any;
             /**
              * 
              */
@@ -94466,21 +94466,21 @@ declare module dijit {
              * @param widget             
              * @param insertIndex               Optional            
              */
-            addChild(widget: dijit._WidgetBase, insertIndex: number): void;
+            addChild(widget: dijit._WidgetBase, insertIndex?: number): void;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: String, value: Object): any;
+            attr(name: String, value?: Object): any;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: Object, value: Object): any;
+            attr(name: Object, value?: Object): any;
             /**
              * 
              */
@@ -94632,7 +94632,7 @@ declare module dijit {
              * @param fcn Function reference.             
              * @param delay               OptionalDelay, defaults to 0.             
              */
-            defer(fcn: Function, delay: number): Object;
+            defer(fcn: Function, delay?: number): Object;
             /**
              * 
              */
@@ -94676,7 +94676,7 @@ declare module dijit {
              * @param eventObj               Optional            
              * @param callbackArgs               Optional            
              */
-            emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+            emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
             /**
              * Get a property from a widget.
              * Get a named property from a widget. The property may
@@ -94782,7 +94782,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: String): any;
+            placeAt(reference: String, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -94793,7 +94793,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: String): any;
+            placeAt(reference: HTMLElement, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -94804,7 +94804,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: String): any;
+            placeAt(reference: dijit._WidgetBase, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -94815,7 +94815,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: number): any;
+            placeAt(reference: String, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -94826,7 +94826,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: number): any;
+            placeAt(reference: HTMLElement, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -94837,7 +94837,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: number): any;
+            placeAt(reference: dijit._WidgetBase, position?: number): any;
             /**
              * 
              */
@@ -95466,21 +95466,21 @@ declare module dijit {
              * @param widget             
              * @param insertIndex               Optional            
              */
-            addChild(widget: dijit._WidgetBase, insertIndex: number): void;
+            addChild(widget: dijit._WidgetBase, insertIndex?: number): void;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: String, value: Object): any;
+            attr(name: String, value?: Object): any;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: Object, value: Object): any;
+            attr(name: Object, value?: Object): any;
             /**
              * 
              */
@@ -95636,7 +95636,7 @@ declare module dijit {
              * @param fcn Function reference.             
              * @param delay               OptionalDelay, defaults to 0.             
              */
-            defer(fcn: Function, delay: number): Object;
+            defer(fcn: Function, delay?: number): Object;
             /**
              * 
              * @param preserveDom             
@@ -95704,7 +95704,7 @@ declare module dijit {
              * @param eventObj               Optional            
              * @param callbackArgs               Optional            
              */
-            emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+            emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
             /**
              * Get a property from a widget.
              * Get a named property from a widget. The property may
@@ -95803,7 +95803,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: String): any;
+            placeAt(reference: String, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -95814,7 +95814,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: String): any;
+            placeAt(reference: HTMLElement, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -95825,7 +95825,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: String): any;
+            placeAt(reference: dijit._WidgetBase, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -95836,7 +95836,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: number): any;
+            placeAt(reference: String, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -95847,7 +95847,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: number): any;
+            placeAt(reference: HTMLElement, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -95858,7 +95858,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: number): any;
+            placeAt(reference: dijit._WidgetBase, position?: number): any;
             /**
              * 
              */
@@ -96391,14 +96391,14 @@ declare module dijit {
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: String, value: Object): any;
+            attr(name: String, value?: Object): any;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: Object, value: Object): any;
+            attr(name: Object, value?: Object): any;
             /**
              * Begin dragging the splitter between child[i] and child[i+1]
              * 
@@ -96552,7 +96552,7 @@ declare module dijit {
              * @param fcn Function reference.             
              * @param delay               OptionalDelay, defaults to 0.             
              */
-            defer(fcn: Function, delay: number): Object;
+            defer(fcn: Function, delay?: number): Object;
             /**
              * 
              */
@@ -96600,7 +96600,7 @@ declare module dijit {
              * @param eventObj               Optional            
              * @param callbackArgs               Optional            
              */
-            emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+            emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
             /**
              * 
              */
@@ -96721,7 +96721,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: String): any;
+            placeAt(reference: String, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -96732,7 +96732,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: String): any;
+            placeAt(reference: HTMLElement, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -96743,7 +96743,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: String): any;
+            placeAt(reference: dijit._WidgetBase, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -96754,7 +96754,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: number): any;
+            placeAt(reference: String, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -96765,7 +96765,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: number): any;
+            placeAt(reference: HTMLElement, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -96776,7 +96776,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: number): any;
+            placeAt(reference: dijit._WidgetBase, position?: number): any;
             /**
              * 
              */
@@ -97300,14 +97300,14 @@ declare module dijit {
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: String, value: Object): any;
+            attr(name: String, value?: Object): any;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: Object, value: Object): any;
+            attr(name: Object, value?: Object): any;
             /**
              * Go back to previous page.
              * 
@@ -97453,7 +97453,7 @@ declare module dijit {
              * @param fcn Function reference.             
              * @param delay               OptionalDelay, defaults to 0.             
              */
-            defer(fcn: Function, delay: number): Object;
+            defer(fcn: Function, delay?: number): Object;
             /**
              * Destroy this widget, but not its descendants.  Descendants means widgets inside of
              * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -97509,7 +97509,7 @@ declare module dijit {
              * @param eventObj               Optional            
              * @param callbackArgs               Optional            
              */
-            emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+            emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
             /**
              * Advance to next page.
              * 
@@ -97630,7 +97630,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: String): any;
+            placeAt(reference: String, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -97641,7 +97641,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: String): any;
+            placeAt(reference: HTMLElement, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -97652,7 +97652,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: String): any;
+            placeAt(reference: dijit._WidgetBase, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -97663,7 +97663,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: number): any;
+            placeAt(reference: String, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -97674,7 +97674,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: number): any;
+            placeAt(reference: HTMLElement, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -97685,7 +97685,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: number): any;
+            placeAt(reference: dijit._WidgetBase, position?: number): any;
             /**
              * 
              */
@@ -98220,21 +98220,21 @@ declare module dijit {
              * @param widget             
              * @param insertIndex               Optional            
              */
-            addChild(widget: dijit._WidgetBase, insertIndex: number): void;
+            addChild(widget: dijit._WidgetBase, insertIndex?: number): void;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: String, value: Object): any;
+            attr(name: String, value?: Object): any;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: Object, value: Object): any;
+            attr(name: Object, value?: Object): any;
             /**
              * Construct the UI for this widget, setting this.domNode.
              * Most widgets will mixin dijit._TemplatedMixin, which implements this method.
@@ -98382,7 +98382,7 @@ declare module dijit {
              * @param fcn Function reference.             
              * @param delay               OptionalDelay, defaults to 0.             
              */
-            defer(fcn: Function, delay: number): Object;
+            defer(fcn: Function, delay?: number): Object;
             /**
              * 
              * @param preserveDom             
@@ -98431,7 +98431,7 @@ declare module dijit {
              * @param eventObj               Optional            
              * @param callbackArgs               Optional            
              */
-            emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+            emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
             /**
              * Get a property from a widget.
              * Get a named property from a widget. The property may
@@ -98530,7 +98530,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: String): any;
+            placeAt(reference: String, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -98541,7 +98541,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: String): any;
+            placeAt(reference: HTMLElement, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -98552,7 +98552,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: String): any;
+            placeAt(reference: dijit._WidgetBase, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -98563,7 +98563,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: number): any;
+            placeAt(reference: String, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -98574,7 +98574,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: number): any;
+            placeAt(reference: HTMLElement, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -98585,7 +98585,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: number): any;
+            placeAt(reference: dijit._WidgetBase, position?: number): any;
             /**
              * 
              */
@@ -99218,14 +99218,14 @@ declare module dijit {
                  * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
                  * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
                  */
-                attr(name: String, value: Object): any;
+                attr(name: String, value?: Object): any;
                 /**
                  * This method is deprecated, use get() or set() directly.
                  * 
                  * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
                  * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
                  */
-                attr(name: Object, value: Object): any;
+                attr(name: Object, value?: Object): any;
                 /**
                  * 
                  * @param evt             
@@ -99374,7 +99374,7 @@ declare module dijit {
                  * @param fcn Function reference.             
                  * @param delay               OptionalDelay, defaults to 0.             
                  */
-                defer(fcn: Function, delay: number): Object;
+                defer(fcn: Function, delay?: number): Object;
                 /**
                  * Destroy this widget, but not its descendants.  Descendants means widgets inside of
                  * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -99432,7 +99432,7 @@ declare module dijit {
                  * @param eventObj               Optional            
                  * @param callbackArgs               Optional            
                  */
-                emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+                emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
                 /**
                  * Put focus on this widget
                  * 
@@ -99524,7 +99524,7 @@ declare module dijit {
                  * @param reference Widget, DOMNode, or id of widget or DOMNode             
                  * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                  */
-                placeAt(reference: String, position: String): any;
+                placeAt(reference: String, position?: String): any;
                 /**
                  * Place this widget somewhere in the DOM based
                  * on standard domConstruct.place() conventions.
@@ -99535,7 +99535,7 @@ declare module dijit {
                  * @param reference Widget, DOMNode, or id of widget or DOMNode             
                  * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                  */
-                placeAt(reference: HTMLElement, position: String): any;
+                placeAt(reference: HTMLElement, position?: String): any;
                 /**
                  * Place this widget somewhere in the DOM based
                  * on standard domConstruct.place() conventions.
@@ -99546,7 +99546,7 @@ declare module dijit {
                  * @param reference Widget, DOMNode, or id of widget or DOMNode             
                  * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                  */
-                placeAt(reference: dijit._WidgetBase, position: String): any;
+                placeAt(reference: dijit._WidgetBase, position?: String): any;
                 /**
                  * Place this widget somewhere in the DOM based
                  * on standard domConstruct.place() conventions.
@@ -99557,7 +99557,7 @@ declare module dijit {
                  * @param reference Widget, DOMNode, or id of widget or DOMNode             
                  * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                  */
-                placeAt(reference: String, position: number): any;
+                placeAt(reference: String, position?: number): any;
                 /**
                  * Place this widget somewhere in the DOM based
                  * on standard domConstruct.place() conventions.
@@ -99568,7 +99568,7 @@ declare module dijit {
                  * @param reference Widget, DOMNode, or id of widget or DOMNode             
                  * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                  */
-                placeAt(reference: HTMLElement, position: number): any;
+                placeAt(reference: HTMLElement, position?: number): any;
                 /**
                  * Place this widget somewhere in the DOM based
                  * on standard domConstruct.place() conventions.
@@ -99579,7 +99579,7 @@ declare module dijit {
                  * @param reference Widget, DOMNode, or id of widget or DOMNode             
                  * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                  */
-                placeAt(reference: dijit._WidgetBase, position: number): any;
+                placeAt(reference: dijit._WidgetBase, position?: number): any;
                 /**
                  * 
                  */
@@ -100167,14 +100167,14 @@ declare module dijit {
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: String, value: Object): any;
+            attr(name: String, value?: Object): any;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: Object, value: Object): any;
+            attr(name: Object, value?: Object): any;
             /**
              * Go back to previous page.
              * 
@@ -100320,7 +100320,7 @@ declare module dijit {
              * @param fcn Function reference.             
              * @param delay               OptionalDelay, defaults to 0.             
              */
-            defer(fcn: Function, delay: number): Object;
+            defer(fcn: Function, delay?: number): Object;
             /**
              * 
              * @param preserveDom             
@@ -100367,7 +100367,7 @@ declare module dijit {
              * @param eventObj               Optional            
              * @param callbackArgs               Optional            
              */
-            emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+            emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
             /**
              * Advance to next page.
              * 
@@ -100488,7 +100488,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: String): any;
+            placeAt(reference: String, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -100499,7 +100499,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: String): any;
+            placeAt(reference: HTMLElement, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -100510,7 +100510,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: String): any;
+            placeAt(reference: dijit._WidgetBase, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -100521,7 +100521,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: number): any;
+            placeAt(reference: String, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -100532,7 +100532,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: number): any;
+            placeAt(reference: HTMLElement, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -100543,7 +100543,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: number): any;
+            placeAt(reference: dijit._WidgetBase, position?: number): any;
             /**
              * 
              */
@@ -101051,21 +101051,21 @@ declare module dijit {
              * @param widget             
              * @param insertIndex               Optional            
              */
-            addChild(widget: dijit._WidgetBase, insertIndex: number): void;
+            addChild(widget: dijit._WidgetBase, insertIndex?: number): void;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: String, value: Object): any;
+            attr(name: String, value?: Object): any;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: Object, value: Object): any;
+            attr(name: Object, value?: Object): any;
             /**
              * Construct the UI for this widget, setting this.domNode.
              * Most widgets will mixin dijit._TemplatedMixin, which implements this method.
@@ -101213,7 +101213,7 @@ declare module dijit {
              * @param fcn Function reference.             
              * @param delay               OptionalDelay, defaults to 0.             
              */
-            defer(fcn: Function, delay: number): Object;
+            defer(fcn: Function, delay?: number): Object;
             /**
              * 
              * @param preserveDom             
@@ -101262,7 +101262,7 @@ declare module dijit {
              * @param eventObj               Optional            
              * @param callbackArgs               Optional            
              */
-            emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+            emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
             /**
              * Get a property from a widget.
              * Get a named property from a widget. The property may
@@ -101361,7 +101361,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: String): any;
+            placeAt(reference: String, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -101372,7 +101372,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: String): any;
+            placeAt(reference: HTMLElement, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -101383,7 +101383,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: String): any;
+            placeAt(reference: dijit._WidgetBase, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -101394,7 +101394,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: number): any;
+            placeAt(reference: String, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -101405,7 +101405,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: number): any;
+            placeAt(reference: HTMLElement, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -101416,7 +101416,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: number): any;
+            placeAt(reference: dijit._WidgetBase, position?: number): any;
             /**
              * 
              */
@@ -102034,14 +102034,14 @@ declare module dijit {
                  * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
                  * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
                  */
-                attr(name: String, value: Object): any;
+                attr(name: String, value?: Object): any;
                 /**
                  * This method is deprecated, use get() or set() directly.
                  * 
                  * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
                  * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
                  */
-                attr(name: Object, value: Object): any;
+                attr(name: Object, value?: Object): any;
                 /**
                  * 
                  */
@@ -102189,7 +102189,7 @@ declare module dijit {
                  * @param fcn Function reference.             
                  * @param delay               OptionalDelay, defaults to 0.             
                  */
-                defer(fcn: Function, delay: number): Object;
+                defer(fcn: Function, delay?: number): Object;
                 /**
                  * Destroy this widget, but not its descendants.  Descendants means widgets inside of
                  * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -102247,7 +102247,7 @@ declare module dijit {
                  * @param eventObj               Optional            
                  * @param callbackArgs               Optional            
                  */
-                emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+                emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
                 /**
                  * Put focus on this widget
                  * 
@@ -102339,7 +102339,7 @@ declare module dijit {
                  * @param reference Widget, DOMNode, or id of widget or DOMNode             
                  * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                  */
-                placeAt(reference: String, position: String): any;
+                placeAt(reference: String, position?: String): any;
                 /**
                  * Place this widget somewhere in the DOM based
                  * on standard domConstruct.place() conventions.
@@ -102350,7 +102350,7 @@ declare module dijit {
                  * @param reference Widget, DOMNode, or id of widget or DOMNode             
                  * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                  */
-                placeAt(reference: HTMLElement, position: String): any;
+                placeAt(reference: HTMLElement, position?: String): any;
                 /**
                  * Place this widget somewhere in the DOM based
                  * on standard domConstruct.place() conventions.
@@ -102361,7 +102361,7 @@ declare module dijit {
                  * @param reference Widget, DOMNode, or id of widget or DOMNode             
                  * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                  */
-                placeAt(reference: dijit._WidgetBase, position: String): any;
+                placeAt(reference: dijit._WidgetBase, position?: String): any;
                 /**
                  * Place this widget somewhere in the DOM based
                  * on standard domConstruct.place() conventions.
@@ -102372,7 +102372,7 @@ declare module dijit {
                  * @param reference Widget, DOMNode, or id of widget or DOMNode             
                  * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                  */
-                placeAt(reference: String, position: number): any;
+                placeAt(reference: String, position?: number): any;
                 /**
                  * Place this widget somewhere in the DOM based
                  * on standard domConstruct.place() conventions.
@@ -102383,7 +102383,7 @@ declare module dijit {
                  * @param reference Widget, DOMNode, or id of widget or DOMNode             
                  * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                  */
-                placeAt(reference: HTMLElement, position: number): any;
+                placeAt(reference: HTMLElement, position?: number): any;
                 /**
                  * Place this widget somewhere in the DOM based
                  * on standard domConstruct.place() conventions.
@@ -102394,7 +102394,7 @@ declare module dijit {
                  * @param reference Widget, DOMNode, or id of widget or DOMNode             
                  * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
                  */
-                placeAt(reference: dijit._WidgetBase, position: number): any;
+                placeAt(reference: dijit._WidgetBase, position?: number): any;
                 /**
                  * 
                  */
@@ -105018,14 +105018,14 @@ declare module dijit {
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: String, value: Object): any;
+            attr(name: String, value?: Object): any;
             /**
              * This method is deprecated, use get() or set() directly.
              * 
              * @param name The property to get or set. If an object is passed here and nota string, its keys are used as names of attributes to be setand the value of the object as values to set in the widget.             
              * @param value               OptionalOptional. If provided, attr() operates as a setter. If omitted,the current value of the named property is returned.             
              */
-            attr(name: Object, value: Object): any;
+            attr(name: Object, value?: Object): any;
             /**
              * 
              */
@@ -105166,7 +105166,7 @@ declare module dijit {
              * @param fcn Function reference.             
              * @param delay               OptionalDelay, defaults to 0.             
              */
-            defer(fcn: Function, delay: number): Object;
+            defer(fcn: Function, delay?: number): Object;
             /**
              * Destroy this widget, but not its descendants.  Descendants means widgets inside of
              * this.containerNode.   Will also destroy any resources (including widgets) registered via this.own().
@@ -105224,7 +105224,7 @@ declare module dijit {
              * @param eventObj               Optional            
              * @param callbackArgs               Optional            
              */
-            emit(type: String, eventObj: Object, callbackArgs: any[]): any;
+            emit(type: String, eventObj?: Object, callbackArgs?: any[]): any;
             /**
              * Focus the calendar by focusing one of the calendar cells
              * 
@@ -105348,7 +105348,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: String): any;
+            placeAt(reference: String, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -105359,7 +105359,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: String): any;
+            placeAt(reference: HTMLElement, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -105370,7 +105370,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: String): any;
+            placeAt(reference: dijit._WidgetBase, position?: String): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -105381,7 +105381,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: String, position: number): any;
+            placeAt(reference: String, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -105392,7 +105392,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: HTMLElement, position: number): any;
+            placeAt(reference: HTMLElement, position?: number): any;
             /**
              * Place this widget somewhere in the DOM based
              * on standard domConstruct.place() conventions.
@@ -105403,7 +105403,7 @@ declare module dijit {
              * @param reference Widget, DOMNode, or id of widget or DOMNode             
              * @param position               OptionalIf reference is a widget (or id of widget), and that widget has an ".addChild" method,it will be called passing this widget instance into that method, supplying the optionalposition index passed.  In this case position (if specified) should be an integer.If reference is a DOMNode (or id matching a DOMNode but not a widget),the position argument can be a numeric index or a string"first", "last", "before", or "after", same as dojo/dom-construct::place().             
              */
-            placeAt(reference: dijit._WidgetBase, position: number): any;
+            placeAt(reference: dijit._WidgetBase, position?: number): any;
             /**
              * 
              */

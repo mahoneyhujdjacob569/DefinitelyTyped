@@ -1,7 +1,7 @@
 {
     "files": [
         "index.d.ts",
-        "history-tests.ts"
+        "react-router-tests.tsx"
     ],
     "compilerOptions": {
         "module": "commonjs",

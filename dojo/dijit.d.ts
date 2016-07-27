@@ -1606,7 +1606,7 @@ declare module dijit {
          * already removed/destroyed manually.
          * 
          */
-        own(): any;
+        own(...args: any[]): any[];
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.

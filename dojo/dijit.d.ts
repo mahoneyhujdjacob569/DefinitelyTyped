@@ -1,7 +1,7 @@
 // Type definitions for Dojo v1.9
 // Project: http://dojotoolkit.org
 // Definitions by: Michael Van Sickle <https://github.com/vansimke>
-// Definitions: https://github.com/borisyankov/DefinitelyTyped
+// Definitions: https://github.com/DefinitelyTyped/DefinitelyTyped
 
 /// <reference path="./dojo.d.ts" />
 
@@ -1606,7 +1606,7 @@ declare module dijit {
          * already removed/destroyed manually.
          * 
          */
-        own(): any;
+        own(...args: any[]): any[];
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.

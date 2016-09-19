@@ -23,6 +23,6 @@ interface randomColorOptions {
 
 declare var randomColor: RandomColor.RandomColorStatic;
 
-declare module 'randomColor' {
+declare module 'randomcolor' {
     export = randomColor;
 }

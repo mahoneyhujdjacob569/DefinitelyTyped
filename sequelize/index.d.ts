@@ -1,4 +1,4 @@
-// Type definitions for Sequelize 3.4.1
+// Type definitions for Sequelize 4.0.0
 // Project: http://sequelizejs.com
 // Definitions by: samuelneff <https://github.com/samuelneff>, Peter Harris <https://github.com/codeanimal>, Ivan Drinchev <https://github.com/drinchev>
 // Definitions: https://github.com/DefinitelyTyped/DefinitelyTyped

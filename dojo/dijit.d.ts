@@ -3,7 +3,7 @@
 // Definitions by: Michael Van Sickle <https://github.com/vansimke>
 // Definitions: https://github.com/DefinitelyTyped/DefinitelyTyped
 
-/// <reference path="./dojo.d.ts" />
+/// <reference types="dojo" />
 
 declare module dijit {
     /**
@@ -1606,7 +1606,7 @@ declare module dijit {
          * already removed/destroyed manually.
          * 
          */
-        own(): any;
+        own(...args: any[]): any[];
         /**
          * Place this widget somewhere in the DOM based
          * on standard domConstruct.place() conventions.

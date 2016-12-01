@@ -1,4 +1,4 @@
-﻿// Type definitions for Universal Windows Platform
+// Type definitions for Universal Windows Platform
 // Project: http://msdn.microsoft.com/en-us/library/windows/apps/br211377.aspx
 // Definitions by: Kagami Sascha Rosylight <https://github.com/saschanaz>, Taylor Starfield <https://github.com/taylor224>
 // Definitions: https://github.com/DefinitelyTyped/DefinitelyTyped

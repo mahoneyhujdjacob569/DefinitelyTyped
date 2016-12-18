@@ -1,4 +1,4 @@
-// Type definitions for yFiles for HTML 1.3+
+// Type definitions for yFiles for HTML 1.3
 // Project: http://www.yworks.com/products/yfiles-for-html
 // Definitions by: yWorks GmbH <http://www.yworks.com>
 // Definitions: https://github.com/yWorks/DefinitelyTyped

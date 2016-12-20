@@ -1,4 +1,4 @@
-/// <reference path="./fhir.d.ts" />
+
 
 var example1: fhir.Account = {
     "id": "example",

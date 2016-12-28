@@ -15,7 +15,7 @@
  ***************************************************************************/
 
 declare namespace yfiles{
-  namespace lang{
+  namespace lang{ 
   interface ClassConstructor<T> {
       new ():T;
   }
@@ -154,15 +154,15 @@ declare namespace system{
      * var MyList = yfiles.lang.Class('MyList', {
      *     $extends: my.AbstractList,
      *     $with: [my.Iterable, my.Collection],
-     *
+     * 
      *     constructor: function() { // the constructor function
      *     },
-     *
+     * 
      *     add: function(obj) { ... },
      *     size: { // transformed into a property
      *      'get': function() { return ...; }
      *     },
-     *
+     * 
      *     $static: {
      *      create: function() { ... }
      *     }
@@ -172,7 +172,7 @@ declare namespace system{
      * list.add("hello");
      * list.size === 1; // true
      * </pre>
-     *
+     * 
      * <p>
      * The constructor property can be either a function (in case of a single constructor) or an object that is transformed
      * into named constructors.
@@ -193,7 +193,7 @@ declare namespace system{
      * myrect = new Rect.FromPoint({x: 10, y: 10}, 50, 50);
      * myrect instanceof Rect; // true
      * </pre>
-     *
+     * 
      * <p>
      * Named constructors can call other constructors and can be written like any other constructor, i.e. <code>this</code> will be a new
      * instance of the class that is being constructed.
@@ -207,7 +207,7 @@ declare namespace system{
      * <pre>
      * Rect.$super.toString.call(this);
      * </pre>
-     *
+     * 
      * <p>
      * If you do not specify the parent class of a new class, then {@link yfiles.lang.Object_Interface} will be used as its base type. The parent
      * class of {@link yfiles.lang.Object_Interface} is the standard JavaScript <code>Object.prototype</code>.
@@ -281,13 +281,13 @@ declare namespace system{
        * //yfiles.lang.Class.injectInterfaces(myHitTestable, [yfiles.drawing.IHitTestable.$class, yfiles.support.ILookup.$class]);
        * //As well as using a variable number of arguments, such as:
        * //yfiles.lang.Class.injectInterfaces(myHitTestable, yfiles.drawing.IHitTestable, yfiles.support.ILookup);
-       *
+       * 
        * //This is true now:
        * yfiles.drawing.IHitTestable.isInstance(myHitTestable);
        * //And the object can be used where an interface instance is expected:
        * graphEditorInputMode.clickInputMode.validClickHitTestable = myHitTestable;
        * </pre>
-       *
+       * 
        * <p>
        * It is also possible to modify an object prototype, e.g. in TypeScript: Class definition:
        * </p>
@@ -298,7 +298,7 @@ declare namespace system{
        *    }
        * }
        * </pre>
-       *
+       * 
        * <p>
        * Usage:
        * </p>
@@ -313,7 +313,7 @@ declare namespace system{
        * //And the object can be used where an interface instance is expected:
        * graphEditorInputMode.clickInputMode.validClickHitTestable = myHitTestable;
        * </pre>
-       *
+       * 
        * @param {Object} obj The object to modify.
        * @param {...Object} traits Array or variable number of {@link yfiles.lang.Trait}s, {@link yfiles.lang.Class} objects of traits or fully qualified string names of
        * traits.
@@ -431,7 +431,7 @@ declare namespace system{
       /**
        * This methods creates an instance of the struct in which all of its values are set to their default values without using
        * any of its constructors.
-       * @returns {Object}
+       * @returns {Object} 
        * @static
        */
       static createDefault():Object;
@@ -469,7 +469,7 @@ declare namespace system{
      *    });
      *    if(state === RequestState.FAILED) { ... }
      * </pre>
-     *
+     * 
      * @class yfiles.lang.Enum
      */
     export interface Enum extends Object{}
@@ -635,7 +635,7 @@ declare namespace system{
      * var attr = yfiles.lang.Attribute.getCustomAttribute(MyClass.$class, MyAttribute.$class);
      * console.log(attr.message + ' ' + attr.recipient); // 'hello world'
      * </pre>
-     *
+     * 
      * <p>
      * Even though MyAttribute is invoked at the definition of MyClass, no attribute is created until the reflection API is
      * used (in the above example: using getCustomAttribute).
@@ -849,7 +849,7 @@ declare namespace system{
       /**
        * Compares this object to the given object of the same type.
        * @param {Object} obj The object to compare this to.
-       * @returns {number}
+       * @returns {number} 
        * <ul>
        * <li>-1: this is less than <code>obj</code></li>
        * <li>0: this is equal to <code>obj</code></li>
@@ -904,9 +904,9 @@ declare namespace system{
        */
       constructor(ticks:number);
       /**
-       *
+       * 
        * @param {Object} obj
-       * @returns {number}
+       * @returns {number} 
        */
       compareTo(obj:Object):number;
       /**
@@ -960,20 +960,20 @@ declare namespace system{
      * yFiles includes the following specialized exception types indicated by the {@link yfiles.lang.Exception#name}:
      * </p>
      * <ul>
-     * <li><b>ArgumentError</b> � Indicates that the value of a parameter of the current method is illegal.</li>
-     * <li><b>ArgumentNullError</b> � Indicates that the value of a parameter of the current method is <code>null</code> but a non-<code>null</code> value was expected.</li>
-     * <li><b>ArgumentOutOfRangeError</b> � Indicates that the value of a parameter of the current method is not in the legal range of values.</li>
-     * <li><b>IndexOutOfRangeError</b> � Indicates that an array index is not in the legal range.</li>
-     * <li><b>NullReferenceError</b> � Indicates that a value is <code>null</code> when it shouldn't.</li>
-     * <li><b>InvalidOperationError</b> � Indicates that the current operation is not valid in the instances's current state.</li>
-     * <li><b>NotImplementedError</b> � Indicates that the called method is not implemented.</li>
-     * <li><b>NotSupportedError</b> � Indicates that the operation is not supported.</li>
-     * <li><b>ArithmeticError</b> � Indicates an error in an arithmetic operation.</li>
-     * <li><b>IOError</b> � Indicates an error during an IO operation.</li>
-     * <li><b>KeyNotFoundError</b> � Indicates that a mapping does not contain the given key.</li>
-     * <li><b>AlgorithmAbortedError</b> � Indicates that an immediate termination request was detected by an algorithm.</li>
+     * <li><b>ArgumentError</b> – Indicates that the value of a parameter of the current method is illegal.</li>
+     * <li><b>ArgumentNullError</b> – Indicates that the value of a parameter of the current method is <code>null</code> but a non-<code>null</code> value was expected.</li>
+     * <li><b>ArgumentOutOfRangeError</b> – Indicates that the value of a parameter of the current method is not in the legal range of values.</li>
+     * <li><b>IndexOutOfRangeError</b> – Indicates that an array index is not in the legal range.</li>
+     * <li><b>NullReferenceError</b> – Indicates that a value is <code>null</code> when it shouldn't.</li>
+     * <li><b>InvalidOperationError</b> – Indicates that the current operation is not valid in the instances's current state.</li>
+     * <li><b>NotImplementedError</b> – Indicates that the called method is not implemented.</li>
+     * <li><b>NotSupportedError</b> – Indicates that the operation is not supported.</li>
+     * <li><b>ArithmeticError</b> – Indicates an error in an arithmetic operation.</li>
+     * <li><b>IOError</b> – Indicates an error during an IO operation.</li>
+     * <li><b>KeyNotFoundError</b> – Indicates that a mapping does not contain the given key.</li>
+     * <li><b>AlgorithmAbortedError</b> – Indicates that an immediate termination request was detected by an algorithm.</li>
      * <li>
-     * <b>InvalidGraphStructureError</b> � Indicates that a graph cannot be used with a certain algorithm. Some graph algorithms require a specific graph
+     * <b>InvalidGraphStructureError</b> – Indicates that a graph cannot be used with a certain algorithm. Some graph algorithms require a specific graph
      * structure, for example trees or planar graph. These algorithms throw this error if a non-matching graph is used.
      * </li>
      * </ul>
@@ -1207,7 +1207,7 @@ declare namespace system{
        *    &lt;/PropertyTypeName>
        * &lt;/ParentObjectName.Name>
        * </pre>
-       *
+       * 
        * <p>
        * Default value is <code>true</code>.
        * </p>
@@ -2571,7 +2571,7 @@ declare namespace system{
       flushDocument():void;
       /**
        * Gets a text representation of all content that has been written so far.
-       * @returns {string}
+       * @returns {string} 
        * @abstract
        */
       getXmlString():string;
@@ -3789,7 +3789,7 @@ declare namespace system{
        * <p>
        * This method is called for each read or write process.
        * </p>
-       * @returns {yfiles.graphml.IXamlNameMapper}
+       * @returns {yfiles.graphml.IXamlNameMapper} 
        * @protected
        */
       createXamlNameMapper():yfiles.graphml.IXamlNameMapper;
@@ -3798,7 +3798,7 @@ declare namespace system{
        * <p>
        * This method is called for each write process.
        * </p>
-       * @returns {yfiles.graphml.IXamlPrefixMapper}
+       * @returns {yfiles.graphml.IXamlPrefixMapper} 
        * @protected
        */
       createXamlPrefixMapper():yfiles.graphml.IXamlPrefixMapper;
@@ -4159,7 +4159,7 @@ declare namespace system{
        * Read GraphML from an existing XML document.
        * @param {yfiles.graph.IGraph} graph The Graph object that is to be populated with nodes and edges as read from the document.
        * @param {Document} document
-       * @returns {Promise.<yfiles.graph.IGraph>}
+       * @returns {Promise.<yfiles.graph.IGraph>} 
        * @throws {Stubs.Exceptions.ArgumentError} <code>document</code> is null.
        * @throws {Stubs.Exceptions.ArgumentError} <code>graph</code> is null.
        */
@@ -4168,7 +4168,7 @@ declare namespace system{
        * Convenience method that imports the <code>graph</code> from an XML data provided in a string <code>data</code>.
        * @param {yfiles.graph.IGraph} graph The Graph object that is to be populated with nodes and edges as read from the GraphML data.
        * @param {string} data A string that contains GraphML data.
-       * @returns {Promise.<yfiles.graph.IGraph>}
+       * @returns {Promise.<yfiles.graph.IGraph>} 
        */
       readFromGraphMLText(graph:yfiles.graph.IGraph,data:string):Promise<yfiles.graph.IGraph>;
       /**
@@ -4179,7 +4179,7 @@ declare namespace system{
        * </p>
        * @param {yfiles.graph.IGraph} graph The Graph object that is to be populated with nodes and edges as read from the GraphML file.
        * @param {string} url The url of the file to be read.
-       * @returns {Promise.<yfiles.graph.IGraph>}
+       * @returns {Promise.<yfiles.graph.IGraph>} 
        * @throws {Stubs.Exceptions.ArgumentError} <code>url</code> is null.
        * @throws {Stubs.Exceptions.ArgumentError} <code>graph</code> is null.
        */
@@ -4825,7 +4825,7 @@ declare namespace system{
       isInstance(o:Object):boolean;
     };
     /**
-     *
+     * 
      * @class yfiles.graphml.GraphMLSupport
      */
     export interface GraphMLSupport extends Object{}
@@ -5041,33 +5041,33 @@ declare namespace system{
        */
       constructor(parentContext:yfiles.graphml.IParseContext);
       /**
-       *
+       * 
        * Type parameter <code>T</code>.
        * @param {yfiles.lang.Class} targetType
        * @param {yfiles.graphml.IParseContext} context
        * @param {Node} targetNode
-       * @returns {T}
+       * @returns {T} 
        * @template T
        */
       deserializeCore<T>(targetType:yfiles.lang.Class,context:yfiles.graphml.IParseContext,targetNode:Node):T;
       /**
-       *
+       * 
        * Type parameter <code>T</code>.
        * @param {yfiles.lang.Class} itemType
-       * @returns {T}
+       * @returns {T} 
        * @template T
        */
       getCurrent<T>(itemType:yfiles.lang.Class):T;
       /**
-       *
+       * 
        * @param {string} key
-       * @returns {Object}
+       * @returns {Object} 
        */
       getDeserializationProperty(key:string):Object;
       /**
-       *
+       * 
        * @param {yfiles.lang.Class} type
-       * @returns {Object}
+       * @returns {Object} 
        */
       lookup(type:yfiles.lang.Class):Object;
       /**
@@ -5103,17 +5103,17 @@ declare namespace system{
        */
       parentContext:yfiles.graphml.IParseContext;
       /**
-       *
+       * 
        * @type {yfiles.collections.IListEnumerable.<Object>}
        */
       objectStack:yfiles.collections.IListEnumerable<Object>;
       /**
-       *
+       * 
        * @type {yfiles.graphml.IParseEvents}
        */
       parseEvents:yfiles.graphml.IParseEvents;
       /**
-       *
+       * 
        * @type {yfiles.graph.IGraph}
        */
       graph:yfiles.graph.IGraph;
@@ -5282,7 +5282,7 @@ declare namespace system{
       /**
        * Retrieve a deserialization property that has been set by {@link yfiles.graphml.GraphMLParser#setDeserializationProperty}.
        * @param {string} key The key for the property.
-       * @returns {Object}
+       * @returns {Object} 
        * @see yfiles.graphml.IParseContext#getDeserializationProperty
        */
       getDeserializationProperty(key:string):Object;
@@ -5353,7 +5353,7 @@ declare namespace system{
        * and use the result. For further reference see {@link http://msdn.microsoft.com/en-us/library/ie/hh180177.aspx}.
        * @param {yfiles.graph.IGraph} graph The graph instance that is populated.
        * @param {yfiles.graphml.IGraphElementFactory} elementFactory The {@link yfiles.graphml.IGraphElementFactory} instance that is used to create the elements.
-       * @returns {Promise.<yfiles.graph.IGraph>}
+       * @returns {Promise.<yfiles.graph.IGraph>} 
        * @see yfiles.graphml.GraphMLIOHandler#readFromDocument
        */
       parseFromDocument(graph:yfiles.graph.IGraph,document:Document,elementFactory:yfiles.graphml.IGraphElementFactory):Promise<yfiles.graph.IGraph>;
@@ -5365,7 +5365,7 @@ declare namespace system{
        * @param {string} url The URL to the input to parse.
        * @param {yfiles.graph.IGraph} graph The graph instance that is populated.
        * @param {yfiles.graphml.IGraphElementFactory} elementFactory The {@link yfiles.graphml.IGraphElementFactory} instance that is used to create the elements.
-       * @returns {Promise.<yfiles.graph.IGraph>}
+       * @returns {Promise.<yfiles.graph.IGraph>} 
        * @see yfiles.graphml.GraphMLIOHandler#readFromGraphMLText
        */
       parseFromURL(graph:yfiles.graph.IGraph,url:string,elementFactory:yfiles.graphml.IGraphElementFactory):Promise<yfiles.graph.IGraph>;
@@ -5653,61 +5653,61 @@ declare namespace system{
        * Factory method to create a default implementation of {@link yfiles.graphml.IGraphElementIdProvider} that delegates to <code>fallback</code>
        * and uses the values stored by this {@link yfiles.graphml.GraphElementIdAcceptor} instance, if possible.
        * @param {yfiles.graphml.IGraphElementIdProvider} fallback The fallback.
-       * @returns {yfiles.graphml.IGraphElementIdProvider}
+       * @returns {yfiles.graphml.IGraphElementIdProvider} 
        */
       createIdProvider(fallback:yfiles.graphml.IGraphElementIdProvider):yfiles.graphml.IGraphElementIdProvider;
       /**
-       *
+       * 
        * @param {yfiles.graphml.IParseContext} context
        * @param {string} id
-       * @returns {yfiles.graph.IEdge}
+       * @returns {yfiles.graph.IEdge} 
        */
       resolveEdge(context:yfiles.graphml.IParseContext,id:string):yfiles.graph.IEdge;
       /**
-       *
+       * 
        * @param {yfiles.graphml.IParseContext} context
        * @param {string} id
-       * @returns {yfiles.graph.IGraph}
+       * @returns {yfiles.graph.IGraph} 
        */
       resolveGraph(context:yfiles.graphml.IParseContext,id:string):yfiles.graph.IGraph;
       /**
-       *
+       * 
        * @param {yfiles.graphml.IParseContext} context
        * @param {string} id
-       * @returns {yfiles.graph.INode}
+       * @returns {yfiles.graph.INode} 
        */
       resolveNode(context:yfiles.graphml.IParseContext,id:string):yfiles.graph.INode;
       /**
-       *
+       * 
        * @param {yfiles.graphml.IParseContext} context
        * @param {string} ownerId
        * @param {string} id
-       * @returns {yfiles.graph.IPort}
+       * @returns {yfiles.graph.IPort} 
        */
       resolvePort(context:yfiles.graphml.IParseContext,ownerId:string,id:string):yfiles.graph.IPort;
       /**
-       *
+       * 
        * @param {yfiles.graphml.IParseContext} context
        * @param {yfiles.graph.IEdge} edge
        * @param {string} id
        */
       storeEdgeId(context:yfiles.graphml.IParseContext,edge:yfiles.graph.IEdge,id:string):void;
       /**
-       *
+       * 
        * @param {yfiles.graphml.IParseContext} context
        * @param {yfiles.graph.IGraph} graph
        * @param {string} id
        */
       storeGraphId(context:yfiles.graphml.IParseContext,graph:yfiles.graph.IGraph,id:string):void;
       /**
-       *
+       * 
        * @param {yfiles.graphml.IParseContext} context
        * @param {yfiles.graph.INode} node
        * @param {string} id
        */
       storeNodeId(context:yfiles.graphml.IParseContext,node:yfiles.graph.INode,id:string):void;
       /**
-       *
+       * 
        * @param {yfiles.graphml.IParseContext} context
        * @param {yfiles.graph.IPort} port
        * @param {string} id
@@ -6124,23 +6124,23 @@ declare namespace system{
        */
       constructor(parentContext:yfiles.graphml.IWriteContext);
       /**
-       *
+       * 
        * Type parameter <code>T</code>.
        * @param {yfiles.lang.Class} itemType
-       * @returns {T}
+       * @returns {T} 
        * @template T
        */
       getCurrent<T>(itemType:yfiles.lang.Class):T;
       /**
-       *
+       * 
        * @param {string} key
-       * @returns {Object}
+       * @returns {Object} 
        */
       getSerializationProperty(key:string):Object;
       /**
-       *
+       * 
        * @param {yfiles.lang.Class} type
-       * @returns {Object}
+       * @returns {Object} 
        */
       lookup(type:yfiles.lang.Class):Object;
       /**
@@ -6156,7 +6156,7 @@ declare namespace system{
        */
       removeSerializationProperty(key:string):void;
       /**
-       *
+       * 
        * Type parameter <code>T</code>.
        * @param {yfiles.lang.Class} targetType
        * @param {yfiles.graphml.IWriteContext} context
@@ -6180,12 +6180,12 @@ declare namespace system{
        */
       setSerializationProperty(key:string,value:Object):void;
       /**
-       *
+       * 
        * @type {yfiles.collections.IListEnumerable.<Object>}
        */
       objectStack:yfiles.collections.IListEnumerable<Object>;
       /**
-       *
+       * 
        * @type {yfiles.graphml.IWriteEvents}
        */
       writeEvents:yfiles.graphml.IWriteEvents;
@@ -6203,7 +6203,7 @@ declare namespace system{
        */
       writer:yfiles.graphml.IXmlWriter;
       /**
-       *
+       * 
        * @type {yfiles.graph.IGraph}
        */
       graph:yfiles.graph.IGraph;
@@ -6245,7 +6245,7 @@ declare namespace system{
       /**
        * Retrieve a serialization property that has been set by {@link yfiles.graphml.GraphMLWriter#setSerializationProperty}.
        * @param {string} key The key for the property.
-       * @returns {Object}
+       * @returns {Object} 
        * @see yfiles.graphml.IWriteContext#getSerializationProperty
        */
       getSerializationProperty(key:string):Object;
@@ -6772,12 +6772,12 @@ declare namespace system{
        */
       precedence:yfiles.graphml.WritePrecedence;
       /**
-       *
+       * 
        * @type {yfiles.collections.IEnumerable.<yfiles.graphml.GraphMLXmlAttribute>}
        */
       keyDefinitionAttributes:yfiles.collections.IEnumerable<yfiles.graphml.GraphMLXmlAttribute>;
       /**
-       *
+       * 
        * @type {yfiles.collections.IEnumerable.<yfiles.graphml.GraphMLXmlAttribute>}
        */
       dataTagAttributes:yfiles.collections.IEnumerable<yfiles.graphml.GraphMLXmlAttribute>;
@@ -6848,7 +6848,7 @@ declare namespace system{
        */
       constructor();
       /**
-       *
+       * 
        * @param {boolean} addEndTag
        * @protected
        */
@@ -6860,81 +6860,81 @@ declare namespace system{
        */
       createNamespaceManager():yfiles.graphml.IXmlNamespaceManager;
       /**
-       *
+       * 
        */
       flushDocument():void;
       /**
-       *
-       * @returns {string}
+       * 
+       * @returns {string} 
        */
       getXmlString():string;
       /**
-       *
+       * 
        * @param {string} prefix
        * @param {string} localName
        * @param {string} ns
        * @param {string} value
-       * @returns {yfiles.graphml.IXmlWriter}
+       * @returns {yfiles.graphml.IXmlWriter} 
        */
       writeAttributeNS(prefix:string,localName:string,ns:string,value:string):yfiles.graphml.IXmlWriter;
       /**
-       *
+       * 
        * @param {string} content
-       * @returns {yfiles.graphml.IXmlWriter}
+       * @returns {yfiles.graphml.IXmlWriter} 
        */
       writeCData(content:string):yfiles.graphml.IXmlWriter;
       /**
-       *
+       * 
        * @param {string} comment
-       * @returns {yfiles.graphml.IXmlWriter}
+       * @returns {yfiles.graphml.IXmlWriter} 
        */
       writeComment(comment:string):yfiles.graphml.IXmlWriter;
       /**
-       *
+       * 
        * @param {Document} fragment
-       * @returns {yfiles.graphml.IXmlWriter}
+       * @returns {yfiles.graphml.IXmlWriter} 
        */
       writeDocumentFragment(fragment:Document):yfiles.graphml.IXmlWriter;
       /**
-       *
+       * 
        */
       writeEndDocument():void;
       /**
-       *
-       * @returns {yfiles.graphml.IXmlWriter}
+       * 
+       * @returns {yfiles.graphml.IXmlWriter} 
        */
       writeEndElement():yfiles.graphml.IXmlWriter;
       /**
-       *
+       * 
        * @param {string} target
        * @param {string} data
-       * @returns {yfiles.graphml.IXmlWriter}
+       * @returns {yfiles.graphml.IXmlWriter} 
        */
       writeProcessingInstruction(target:string,data:string):yfiles.graphml.IXmlWriter;
       /**
-       *
-       * @returns {yfiles.graphml.IXmlWriter}
+       * 
+       * @returns {yfiles.graphml.IXmlWriter} 
        */
       writeStartDocument():yfiles.graphml.IXmlWriter;
       /**
-       *
+       * 
        * @param {string} prefix
        * @param {string} localName
        * @param {string} ns
-       * @returns {yfiles.graphml.IXmlWriter}
+       * @returns {yfiles.graphml.IXmlWriter} 
        */
       writeStartElement(prefix:string,localName:string,ns:string):yfiles.graphml.IXmlWriter;
       /**
-       *
+       * 
        * @param {string} localName
        * @param {string} ns
-       * @returns {yfiles.graphml.IXmlWriter}
+       * @returns {yfiles.graphml.IXmlWriter} 
        */
       writeStartElement(localName:string,ns:string):yfiles.graphml.IXmlWriter;
       /**
-       *
+       * 
        * @param {string} s
-       * @returns {yfiles.graphml.IXmlWriter}
+       * @returns {yfiles.graphml.IXmlWriter} 
        */
       writeString(s:string):yfiles.graphml.IXmlWriter;
       /**
@@ -7195,15 +7195,15 @@ declare namespace system{
        */
       constructor(context:yfiles.graphml.IParseContext);
       /**
-       *
+       * 
        * @param {yfiles.graphml.Property} property
-       * @returns {yfiles.graphml.ValueSerializer}
+       * @returns {yfiles.graphml.ValueSerializer} 
        */
       getValueSerializerFor(property:yfiles.graphml.Property):yfiles.graphml.ValueSerializer;
       /**
-       *
+       * 
        * @param {yfiles.lang.Class} type
-       * @returns {yfiles.graphml.ValueSerializer}
+       * @returns {yfiles.graphml.ValueSerializer} 
        */
       getValueSerializerFor(type:yfiles.lang.Class):yfiles.graphml.ValueSerializer;
       /**
@@ -7233,15 +7233,15 @@ declare namespace system{
        */
       constructor(context:yfiles.graphml.IWriteContext);
       /**
-       *
+       * 
        * @param {yfiles.graphml.Property} property
-       * @returns {yfiles.graphml.ValueSerializer}
+       * @returns {yfiles.graphml.ValueSerializer} 
        */
       getValueSerializerFor(property:yfiles.graphml.Property):yfiles.graphml.ValueSerializer;
       /**
-       *
+       * 
        * @param {yfiles.lang.Class} type
-       * @returns {yfiles.graphml.ValueSerializer}
+       * @returns {yfiles.graphml.ValueSerializer} 
        */
       getValueSerializerFor(type:yfiles.lang.Class):yfiles.graphml.ValueSerializer;
       /**
@@ -7470,12 +7470,12 @@ declare namespace system{
        */
       constructor(options?:{entries?:Array<any>});
       /**
-       *
+       * 
        * @param {yfiles.collections.MapEntry.<TKey,TValue>} item
        */
       add(item:yfiles.collections.MapEntry<TKey,TValue>):void;
       /**
-       *
+       * 
        */
       clear():void;
       /**
@@ -7485,69 +7485,69 @@ declare namespace system{
        */
       containsValue(value:TValue):boolean;
       /**
-       *
+       * 
        * @param {Array.<yfiles.collections.MapEntry.<TKey,TValue>>} array
        * @param {number} arrayIndex
        */
       copyTo(array:yfiles.collections.MapEntry<TKey,TValue>[],arrayIndex:number):void;
       /**
-       *
+       * 
        * @param {TKey} key
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       delete(key:TKey):boolean;
       /**
-       *
+       * 
        * @param {TKey} key
-       * @returns {TValue}
+       * @returns {TValue} 
        */
       get(key:TKey):TValue;
       /**
-       *
-       * @returns {yfiles.collections.IEnumerator.<yfiles.collections.MapEntry.<TKey,TValue>>}
+       * 
+       * @returns {yfiles.collections.IEnumerator.<yfiles.collections.MapEntry.<TKey,TValue>>} 
        */
       getEnumerator():yfiles.collections.IEnumerator<yfiles.collections.MapEntry<TKey,TValue>>;
       /**
-       *
+       * 
        * @param {TKey} key
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       has(key:TKey):boolean;
       /**
-       *
+       * 
        * @param {yfiles.collections.MapEntry.<TKey,TValue>} item
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       includes(item:yfiles.collections.MapEntry<TKey,TValue>):boolean;
       /**
-       *
+       * 
        * @param {yfiles.collections.MapEntry.<TKey,TValue>} item
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       remove(item:yfiles.collections.MapEntry<TKey,TValue>):boolean;
       /**
-       *
+       * 
        * @param {TKey} key
        * @param {TValue} value
        */
       set(key:TKey,value:TValue):void;
       /**
-       *
+       * 
        * @type {number}
        */
       size:number;
       /**
-       *
+       * 
        * @type {boolean}
        */
       isReadOnly:boolean;
       /**
-       *
+       * 
        * @type {yfiles.collections.ICollection.<TKey>}
        */
       keys:yfiles.collections.ICollection<TKey>;
       /**
-       *
+       * 
        * @type {yfiles.collections.ICollection.<TValue>}
        */
       values:yfiles.collections.ICollection<TValue>;
@@ -7639,7 +7639,7 @@ declare namespace system{
        * Getter: if there is no key/value pair with the given key in this dictionary <code>null</code> will be returned.
        * </p>
        * @param {TKey} key
-       * @returns {TValue}
+       * @returns {TValue} 
        * @see yfiles.collections.IMap.<TKey,TValue>#set
        * @abstract
        */
@@ -7690,9 +7690,9 @@ declare namespace system{
      */
     export interface IEnumerable<T> extends Object{
       /**
-       *
+       * 
        * @param {yfiles.collections.IEnumerable.<T>} enumerable
-       * @returns {yfiles.collections.IEnumerable.<T>}
+       * @returns {yfiles.collections.IEnumerable.<T>} 
        */
       concat?(enumerable:yfiles.collections.IEnumerable<T>):yfiles.collections.IEnumerable<T>;
       /**
@@ -7902,7 +7902,7 @@ declare namespace system{
      *   var current = e.current;
      * }
      * </pre>
-     *
+     * 
      * @interface
      */
     export interface IEnumerator<T> extends Object{
@@ -8044,7 +8044,7 @@ declare namespace system{
        */
       constructor(options?:{items?:Array<any>});
       /**
-       *
+       * 
        * @param {T} item
        */
       add(item:T):void;
@@ -8065,11 +8065,11 @@ declare namespace system{
        */
       binarySearch(item:T,comparer:yfiles.collections.IComparer<T>):number;
       /**
-       *
+       * 
        */
       clear():void;
       /**
-       *
+       * 
        * @param {Array.<T>} array
        * @param {number} arrayIndex
        */
@@ -8099,38 +8099,38 @@ declare namespace system{
        */
       static fromArray<T>(array:T[]):yfiles.collections.List<T>;
       /**
-       *
+       * 
        * @param {number} index
-       * @returns {T}
+       * @returns {T} 
        */
       get(index:number):T;
       /**
-       *
-       * @returns {yfiles.collections.IEnumerator.<T>}
+       * 
+       * @returns {yfiles.collections.IEnumerator.<T>} 
        */
       getEnumerator():yfiles.collections.IEnumerator<T>;
       /**
-       *
+       * 
        * @param {T} item
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       includes(item:T):boolean;
       /**
-       *
+       * 
        * @param {T} item
-       * @returns {number}
+       * @returns {number} 
        */
       indexOf(item:T):number;
       /**
-       *
+       * 
        * @param {number} index
        * @param {T} item
        */
       insert(index:number,item:T):void;
       /**
-       *
+       * 
        * @param {T} item
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       remove(item:T):boolean;
       /**
@@ -8141,7 +8141,7 @@ declare namespace system{
        */
       removeAll(match:(obj:T)=>boolean):number;
       /**
-       *
+       * 
        * @param {number} index
        */
       removeAt(index:number):void;
@@ -8156,7 +8156,7 @@ declare namespace system{
        */
       reverse():void;
       /**
-       *
+       * 
        * @param {number} index
        * @param {T} value
        */
@@ -8181,12 +8181,12 @@ declare namespace system{
        */
       toArray():T[];
       /**
-       *
+       * 
        * @type {number}
        */
       size:number;
       /**
-       *
+       * 
        * @type {boolean}
        */
       isReadOnly:boolean;
@@ -8204,7 +8204,7 @@ declare namespace system{
        * Compares two objects of type T.
        * @param {T} x The first object.
        * @param {T} y The second object.
-       * @returns {number}
+       * @returns {number} 
        * <ul>
        * <li>-1: <code>x</code> is less than <code>y</code></li>
        * <li>0: <code>x</code> is equal to <code>y</code></li>
@@ -8254,7 +8254,7 @@ declare namespace system{
       copyTo(array:T[],arrayIndex:number):void;
       /**
        * Returns an enumerator over the elements in this collection.
-       * @returns {yfiles.collections.IEnumerator.<T>}
+       * @returns {yfiles.collections.IEnumerator.<T>} 
        */
       getEnumerator():yfiles.collections.IEnumerator<T>;
       /**
@@ -8406,18 +8406,18 @@ declare namespace system{
        */
       clear():void;
       /**
-       *
+       * 
        * @param {K} key
        */
       delete(key:K):void;
       /**
-       *
+       * 
        * @param {K} key
-       * @returns {V}
+       * @returns {V} 
        */
       get(key:K):V;
       /**
-       *
+       * 
        * @param {K} key
        * @param {V} value
        */
@@ -8560,14 +8560,14 @@ declare namespace system{
        */
       constructor();
       /**
-       *
+       * 
        * @param {number} i
-       * @returns {T}
+       * @returns {T} 
        */
       get(i:number):T;
       /**
-       *
-       * @returns {yfiles.collections.IEnumerator.<T>}
+       * 
+       * @returns {yfiles.collections.IEnumerator.<T>} 
        */
       getEnumerator():yfiles.collections.IEnumerator<T>;
       /**
@@ -8576,7 +8576,7 @@ declare namespace system{
        */
       backingEnumerable:yfiles.collections.IEnumerable<T>;
       /**
-       *
+       * 
        * @type {number}
        */
       size:number;
@@ -8852,7 +8852,7 @@ declare namespace system{
      * <li>{@link yfiles.input.ICommand#SCROLL_PAGE_UP}</li>
      * <li>{@link yfiles.input.ICommand#SCROLL_PAGE_LEFT}</li>
      * <li>{@link yfiles.input.ICommand#SCROLL_PAGE_RIGHT}</li>
-     * <li>{@link yfiles.input.ICommand#FIT_CONTENT_COMMAND}</li>
+     * <li>{@link yfiles.input.ICommand#FIT_CONTENT}</li>
      * </ul>
      * <p>
      * The handlers for {@link yfiles.input.ICommand#INCREASE_ZOOM} and {@link yfiles.input.ICommand#DECREASE_ZOOM} use the specified command
@@ -9056,7 +9056,7 @@ declare namespace system{
        * This will return the canvas object that is painted last at the given position.
        * </p>
        * @param {yfiles.geometry.Point} location the coordinates of the query in the world coordinate system
-       * @returns {yfiles.view.ICanvasObject}
+       * @returns {yfiles.view.ICanvasObject} 
        */
       getCanvasObject(location:yfiles.geometry.Point):yfiles.view.ICanvasObject;
       /**
@@ -9083,7 +9083,7 @@ declare namespace system{
       /**
        * Gets the {@link yfiles.view.CanvasComponent} instance that is associated with the given DOM element, or null.
        * @param {Element} element
-       * @returns {yfiles.view.CanvasComponent}
+       * @returns {yfiles.view.CanvasComponent} 
        * @static
        */
       static getComponent(element:Element):yfiles.view.CanvasComponent;
@@ -9215,9 +9215,9 @@ declare namespace system{
        */
       localToGlobal(localPoint:yfiles.geometry.Point):yfiles.geometry.Point;
       /**
-       *
+       * 
        * @param {yfiles.lang.Class} type
-       * @returns {Object}
+       * @returns {Object} 
        */
       lookup(type:yfiles.lang.Class):Object;
       /**
@@ -9504,9 +9504,8 @@ declare namespace system{
        */
       horizontalScrollBarPolicy:yfiles.view.ScrollBarVisibility;
       /**
-       * Gets or sets a value indicating whether
-       * {@link yfiles.input.ICommand}s for scrolling like for example ScrollPageDown, the scrolling should be performed in animated
-       * fashion.
+       * Gets or sets a value indicating whether {@link yfiles.input.ICommand}s for scrolling like for example
+       * {@link yfiles.input.ICommand#SCROLL_PAGE_DOWN}, the scrolling should be performed in animated fashion.
        * @default true
        * @type {boolean}
        */
@@ -10793,7 +10792,7 @@ declare namespace system{
        * controlled for each image individually by overwriting the predicate method {@link yfiles.view.SvgExport#shouldInlineSvgImage}.
        * </p>
        * @param {yfiles.view.CanvasComponent} canvas The canvas to be exported.
-       * @returns {Promise.<Element>}
+       * @returns {Promise.<Element>} 
        */
       exportSvgAsync(canvas:yfiles.view.CanvasComponent):Promise<Element>;
       /**
@@ -11071,7 +11070,7 @@ declare namespace system{
        * @param {yfiles.view.CanvasComponent} canvas the canvas
        * @param {number} [zoom=0] the zoom level
        * @param {number} [hitTestRadius=-1] the hit test radius
-       * @returns {yfiles.view.ICanvasContext}
+       * @returns {yfiles.view.ICanvasContext} 
        * @static
        */
       createCanvasContext?(canvas:yfiles.view.CanvasComponent,zoom?:number,hitTestRadius?:number):yfiles.view.ICanvasContext;
@@ -11084,7 +11083,7 @@ declare namespace system{
        * @param {yfiles.view.CanvasComponent} options.canvas the canvas
        * @param {number} [options.zoom=0] the zoom level
        * @param {number} [options.hitTestRadius=-1] the hit test radius
-       * @returns {yfiles.view.ICanvasContext}
+       * @returns {yfiles.view.ICanvasContext} 
        * @static
        */
       createCanvasContext?(options:{canvas:yfiles.view.CanvasComponent,zoom?:number,hitTestRadius?:number}):yfiles.view.ICanvasContext;
@@ -11587,14 +11586,14 @@ declare namespace system{
       /**
        * Animates the given animation instance and triggers the callback upon completion.
        * @param {yfiles.view.IAnimation} animation The animation to perform.
-       * @returns {Promise.<yfiles.view.IAnimation>}
+       * @returns {Promise.<yfiles.view.IAnimation>} 
        */
       animate(animation:yfiles.view.IAnimation):Promise<yfiles.view.IAnimation>;
       /**
        * Starts animating the given animation for the specified duration.
        * @param {function(number): void} callback The callback to use for the animation.
        * @param {yfiles.lang.TimeSpan} duration The duration in milliseconds that the animation should last.
-       * @returns {Promise.<yfiles.view.IAnimation>}
+       * @returns {Promise.<yfiles.view.IAnimation>} 
        */
       animate(callback:(time:number)=>void,duration:yfiles.lang.TimeSpan):Promise<yfiles.view.IAnimation>;
       /**
@@ -11680,13 +11679,13 @@ declare namespace system{
        * <code>easeOut</code>. Between those two points, the animation speed is constant.
        * </p>
        * <p>
-       * The duration of the ease in and ease out is determined by a mapping [0,1] ? [0,1]. The mapping has to be increasing to
+       * The duration of the ease in and ease out is determined by a mapping [0,1] → [0,1]. The mapping has to be increasing to
        * preserve the order of the frames in the decorated animation. In general, we consider continuously differentiable
-       * functions <i>f</i> where integral of <i>f</i>' equals 1 a suitable choice for the mapping.
+       * functions <i>f</i> where integral of <i>f</i>′ equals 1 a suitable choice for the mapping.
        * </p>
        * @param {number} [easeIn=0.5] The ratio for the ease-in time [0,1] where 0 is the start of the animation and 1 the end. <code>0.5</code> is the default value.
        * @param {number} [easeOut=0.5] The ratio for the ease-out time [0,1] where 0 is the start of the animation and 1 the end. <code>0.5</code> is the default value.
-       * @returns {yfiles.view.IAnimation}
+       * @returns {yfiles.view.IAnimation} 
        */
       createEasedAnimation?(easeIn?:number,easeOut?:number):yfiles.view.IAnimation;
       /**
@@ -11696,14 +11695,14 @@ declare namespace system{
        * <code>easeOut</code>. Between those two points, the animation speed is constant.
        * </p>
        * <p>
-       * The duration of the ease in and ease out is determined by a mapping [0,1] ? [0,1]. The mapping has to be increasing to
+       * The duration of the ease in and ease out is determined by a mapping [0,1] → [0,1]. The mapping has to be increasing to
        * preserve the order of the frames in the decorated animation. In general, we consider continuously differentiable
-       * functions <i>f</i> where integral of <i>f</i>' equals 1 a suitable choice for the mapping.
+       * functions <i>f</i> where integral of <i>f</i>′ equals 1 a suitable choice for the mapping.
        * </p>
        * @param {Object} options The parameters to pass.
        * @param {number} [options.easeIn=0.5] The ratio for the ease-in time [0,1] where 0 is the start of the animation and 1 the end. <code>0.5</code> is the default value.
        * @param {number} [options.easeOut=0.5] The ratio for the ease-out time [0,1] where 0 is the start of the animation and 1 the end. <code>0.5</code> is the default value.
-       * @returns {yfiles.view.IAnimation}
+       * @returns {yfiles.view.IAnimation} 
        */
       createEasedAnimation?(options:{easeIn?:number,easeOut?:number}):yfiles.view.IAnimation;
       /**
@@ -11743,7 +11742,7 @@ declare namespace system{
        * @param {yfiles.geometry.Point} endSourceLocation The absolute position of the source port after the animation.
        * @param {yfiles.geometry.Point} endTargetLocation The absolute position of the target port after the animation.
        * @param {yfiles.lang.TimeSpan} preferredDuration The preferred duration of the animation in milliseconds.
-       * @returns {yfiles.view.IAnimation}
+       * @returns {yfiles.view.IAnimation} 
        * @static
        */
       createEdgeSegmentAnimation?(graph:yfiles.graph.IGraph,edge:yfiles.graph.IEdge,endBends:yfiles.geometry.IPoint[],endSourceLocation:yfiles.geometry.Point,endTargetLocation:yfiles.geometry.Point,preferredDuration:yfiles.lang.TimeSpan):yfiles.view.IAnimation;
@@ -11756,7 +11755,7 @@ declare namespace system{
        * @param {yfiles.collections.IMapper.<yfiles.graph.ILabel,yfiles.graph.ILabelModelParameter>} targetLayoutParameters The label model parameters for each label after the animation.
        * @param {yfiles.collections.IMapper.<yfiles.graph.IPort,yfiles.graph.IPortLocationModelParameter>} targetPortLocations The {@link yfiles.graph.IPortLocationModelParameter}s for each {@link yfiles.graph.IPort} in the graph that will be morphed.
        * @param {yfiles.lang.TimeSpan} preferredDuration The preferred duration of the animation in milliseconds.
-       * @returns {yfiles.view.IAnimation}
+       * @returns {yfiles.view.IAnimation} 
        * @static
        */
       createGraphAnimation?(graph:yfiles.graph.IGraph,targetNodeLayouts:yfiles.collections.IMapper<yfiles.graph.INode,yfiles.geometry.IRectangle>,targetBendLocations:yfiles.collections.IMapper<yfiles.graph.IEdge,yfiles.geometry.IPoint[]>,targetPortLocations:yfiles.collections.IMapper<yfiles.graph.IPort,yfiles.graph.IPortLocationModelParameter>,targetLayoutParameters:yfiles.collections.IMapper<yfiles.graph.ILabel,yfiles.graph.ILabelModelParameter>,preferredDuration:yfiles.lang.TimeSpan):yfiles.view.IAnimation;
@@ -11788,7 +11787,7 @@ declare namespace system{
        * @param {yfiles.graph.IGraph} graph the graph for which the layout should be animated
        * @param {yfiles.layout.CopiedLayoutGraph} layoutGraph the {@link yfiles.layout.CopiedLayoutGraph} that contains all target layout information
        * @param {yfiles.lang.TimeSpan} preferredDuration the preferred duration of the animation
-       * @returns {yfiles.view.IAnimation}
+       * @returns {yfiles.view.IAnimation} 
        * @static
        */
       createLayoutAnimation?(graph:yfiles.graph.IGraph,layoutGraph:yfiles.layout.CopiedLayoutGraph,preferredDuration:yfiles.lang.TimeSpan):yfiles.view.IAnimation;
@@ -11820,7 +11819,7 @@ declare namespace system{
        * @param {yfiles.geometry.GeneralPath} path The path to animate the point along.
        * @param {yfiles.geometry.IMutablePoint} animationPoint The mutable point instance that will be manipulated by the animation.
        * @param {yfiles.lang.TimeSpan} preferredDuration The preferred duration of the animation.
-       * @returns {yfiles.view.IAnimation}
+       * @returns {yfiles.view.IAnimation} 
        * @static
        */
       createPathAnimation?(path:yfiles.geometry.GeneralPath,animationPoint:yfiles.geometry.IMutablePoint,preferredDuration:yfiles.lang.TimeSpan):yfiles.view.IAnimation;
@@ -11852,7 +11851,7 @@ declare namespace system{
        * @param {yfiles.graph.ITable} table The table to animate.
        * @param {Array.<number>} columnLayout The sizes of the <b>leaf</b> columns, in natural order.
        * @param {Array.<number>} rowLayout The sizes of the <b>leaf</b> rows, in natural order.
-       * @returns {yfiles.view.IAnimation}
+       * @returns {yfiles.view.IAnimation} 
        * @static
        */
       createTableAnimation?(table:yfiles.graph.ITable,columnLayout:number[],rowLayout:number[]):yfiles.view.IAnimation;
@@ -11892,7 +11891,7 @@ declare namespace system{
        */
       constructor(options:{canvas:yfiles.view.CanvasComponent,targetBounds:yfiles.geometry.Rect,preferredDuration?:yfiles.lang.TimeSpan,considerViewportLimiter?:boolean,maximumTargetZoom?:number});
       /**
-       *
+       * 
        * @param {number} time
        */
       animate(time:number):void;
@@ -12319,7 +12318,7 @@ declare namespace system{
        */
       zoomThreshold:number;
       /**
-       * Gets or sets the {@link yfiles.view.BridgeManager#bridgeCrossingPolicy} mode that is used by this instance.
+       * Gets or sets the {@link yfiles.view.BridgeCrossingPolicy} mode that is used by this instance.
        * <p>
        * By default the {@link yfiles.view.BridgeCrossingPolicy#HORIZONTAL_BRIDGES_VERTICAL} mode is set.
        * </p>
@@ -12551,7 +12550,7 @@ declare namespace system{
     export interface ItemModelManager<T> extends Object{}
     export class ItemModelManager<T> {
       /**
-       *
+       * 
        * @param {yfiles.lang.Class} itemType1 The type of managed items.
        */
       constructor(itemType1:yfiles.lang.Class);
@@ -12712,12 +12711,12 @@ declare namespace system{
        */
       constructor();
       /**
-       *
+       * 
        */
       clear():void;
       /**
-       *
-       * @returns {yfiles.collections.IEnumerator.<T>}
+       * 
+       * @returns {yfiles.collections.IEnumerator.<T>} 
        */
       getEnumerator():yfiles.collections.IEnumerator<T>;
       /**
@@ -12770,17 +12769,17 @@ declare namespace system{
        */
       selection:yfiles.collections.IObservableCollection<T>;
       /**
-       *
+       * 
        * @type {number}
        */
       size:number;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.view.ItemSelectionChangedEventArgs.<T>): void} listener
        */
       addItemSelectionChangedListener(listener:(sender:Object,evt:yfiles.view.ItemSelectionChangedEventArgs<T>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.view.ItemSelectionChangedEventArgs.<T>): void} listener
        */
       removeItemSelectionChangedListener(listener:(sender:Object,evt:yfiles.view.ItemSelectionChangedEventArgs<T>)=>void):void;
@@ -13168,7 +13167,7 @@ declare namespace system{
       /**
        * Adds an item to the current selection.
        * @param {T} item The item whose selection decorator will added.
-       * @returns {yfiles.view.ICanvasObject}
+       * @returns {yfiles.view.ICanvasObject} 
        */
       addSelection(item:T):yfiles.view.ICanvasObject;
       /**
@@ -13228,16 +13227,16 @@ declare namespace system{
        */
       constructor();
       /**
-       *
+       * 
        * @param {yfiles.view.IRenderContext} context
-       * @returns {yfiles.view.Visual}
+       * @returns {yfiles.view.Visual} 
        */
       createVisual(context:yfiles.view.IRenderContext):yfiles.view.Visual;
       /**
-       *
+       * 
        * @param {yfiles.view.IRenderContext} context
        * @param {yfiles.view.Visual} oldVisual
-       * @returns {yfiles.view.Visual}
+       * @returns {yfiles.view.Visual} 
        */
       updateVisual(context:yfiles.view.IRenderContext,oldVisual:yfiles.view.Visual):yfiles.view.Visual;
       /**
@@ -13321,7 +13320,7 @@ declare namespace system{
       /**
        * Creates an instance that returns the given model as the bounds.
        * @param {yfiles.geometry.IRectangle} bounds the rectangle
-       * @returns {yfiles.view.IBoundsProvider}
+       * @returns {yfiles.view.IBoundsProvider} 
        * @static
        */
       fromRectangle?(bounds:yfiles.geometry.IRectangle):yfiles.view.IBoundsProvider;
@@ -13571,14 +13570,14 @@ declare namespace system{
       /**
        * Returns <code>null</code>.
        * @param {yfiles.view.IRenderContext} context
-       * @returns {yfiles.view.Visual}
+       * @returns {yfiles.view.Visual} 
        */
       createVisual(context:yfiles.view.IRenderContext):yfiles.view.Visual;
       /**
        * Returns <code>null</code>.
        * @param {yfiles.view.IRenderContext} context
        * @param {yfiles.view.Visual} oldVisual
-       * @returns {yfiles.view.Visual}
+       * @returns {yfiles.view.Visual} 
        */
       updateVisual(context:yfiles.view.IRenderContext,oldVisual:yfiles.view.Visual):yfiles.view.Visual;
       /**
@@ -13630,11 +13629,11 @@ declare namespace system{
        */
       constructor();
       /**
-       *
+       * 
        * @param {yfiles.view.ICanvasContext} context
        * @param {yfiles.view.ICanvasObjectGroup} group
        * @param {Object} item
-       * @returns {yfiles.view.ICanvasObject}
+       * @returns {yfiles.view.ICanvasObject} 
        */
       addCanvasObject(context:yfiles.view.ICanvasContext,group:yfiles.view.ICanvasObjectGroup,item:Object):yfiles.view.ICanvasObject;
       /**
@@ -13699,11 +13698,11 @@ declare namespace system{
        */
       constructor(point:yfiles.geometry.IPoint);
       /**
-       *
+       * 
        * @param {yfiles.view.ICanvasContext} context
        * @param {yfiles.view.ICanvasObjectGroup} group
        * @param {Object} item
-       * @returns {yfiles.view.ICanvasObject}
+       * @returns {yfiles.view.ICanvasObject} 
        */
       addCanvasObject(context:yfiles.view.ICanvasContext,group:yfiles.view.ICanvasObjectGroup,item:Object):yfiles.view.ICanvasObject;
       /**
@@ -13712,7 +13711,7 @@ declare namespace system{
        * This implementation simply returns the value provided to the constructor.
        * </p>
        * @param {Object} userObject
-       * @returns {yfiles.geometry.IPoint}
+       * @returns {yfiles.geometry.IPoint} 
        * @protected
        */
       getCenterPoint(userObject:Object):yfiles.geometry.IPoint;
@@ -13768,11 +13767,11 @@ declare namespace system{
        */
       constructor();
       /**
-       *
+       * 
        * @param {yfiles.view.ICanvasContext} context
        * @param {yfiles.view.ICanvasObjectGroup} group
        * @param {Object} item
-       * @returns {yfiles.view.ICanvasObject}
+       * @returns {yfiles.view.ICanvasObject} 
        */
       addCanvasObject(context:yfiles.view.ICanvasContext,group:yfiles.view.ICanvasObjectGroup,item:Object):yfiles.view.ICanvasObject;
       /**
@@ -13822,6 +13821,1570 @@ declare namespace system{
       template:yfiles.view.IVisualTemplate;
       static $class:yfiles.lang.Class;
     }
+    export enum MouseEventTypes{
+      /**
+       * Not a mouse event.
+       */
+      NONE,
+      /**
+       * The mouse has been moved.
+       */
+      MOVE,
+      /**
+       * The mouse has been dragged, which means that it has been moved while at least one button has been pressed.
+       */
+      DRAG,
+      /**
+       * A button has been pressed.
+       */
+      DOWN,
+      /**
+       * A button has been released.
+       * <p>
+       * If there was no drag event since the last press event, this will result in a click.
+       * </p>
+       */
+      UP,
+      /**
+       * The mouse has entered the control's bounds.
+       */
+      ENTER,
+      /**
+       * The mouse has exited the control's bounds.
+       */
+      LEAVE,
+      /**
+       * The mouse wheel has been turned.
+       */
+      WHEEL,
+      /**
+       * A mouse click has been recognized.
+       * <p>
+       * This is the case if a press has directly been followed by a release.
+       * </p>
+       */
+      CLICK,
+      /**
+       * Mouse input capture has been lost.
+       * <p>
+       * This can happen during mouse drags, if any button is pressed and the focus is taken from the application or transferred
+       * to another component by other means then moving the mouse.
+       * </p>
+       */
+      LOST_CAPTURE
+    }
+    /**
+     * Complex event arguments that is used by the {@link yfiles.view.CanvasComponent} to indicate mouse events in world coordinates.
+     * @class yfiles.view.MouseEventArgs
+     * @extends {yfiles.lang.EventArgs}
+     */
+    export interface MouseEventArgs extends yfiles.lang.EventArgs{}
+    export class MouseEventArgs {
+      /**
+       * Constructs a new mouse event argument.
+       * @param {yfiles.view.MouseEventTypes} eventType The type of the event
+       * @param {yfiles.geometry.Point} location the position of the mouse in world coordinates at the time of the event
+       * @param {yfiles.view.MouseButtons} [changedButtons=yfiles.view.MouseButtons.NONE] the mouse buttons that have changed state if the type of event is {@link yfiles.view.MouseEventTypes#DOWN} or
+       * {@link yfiles.view.MouseEventTypes#UP}
+       * @param {yfiles.view.ModifierKeys} [changedModifiers=yfiles.view.ModifierKeys.NONE] the modifier Keys that have been changed
+       * @param {yfiles.view.MouseButtons} [buttons=yfiles.view.MouseButtons.NONE] the current state of the MouseButtons
+       * @param {yfiles.view.ModifierKeys} [modifiers=yfiles.view.ModifierKeys.NONE] the current state of the modifier Keys
+       * @param {number} [clickCount=0] the number of clicks this event represents, 2 for a double click
+       * @param {number} [mouseWheelDelta=0] the signed number of mouse wheel turn units
+       * @param {number} [scrollAmount=0] The number of lines to scroll, if <code>scrollType</code> is {@link yfiles.view.MouseWheelDeltaMode#LINES}.
+       * @param {yfiles.view.MouseWheelDeltaMode} [scrollType=yfiles.view.MouseWheelDeltaMode.LINES] The type of scrolling performed.
+       * @param {Event} originalEvent
+       * @constructor
+       */
+      constructor(originalEvent:Event,eventType:yfiles.view.MouseEventTypes,location:yfiles.geometry.Point,changedButtons?:yfiles.view.MouseButtons,changedModifiers?:yfiles.view.ModifierKeys,buttons?:yfiles.view.MouseButtons,modifiers?:yfiles.view.ModifierKeys,clickCount?:number,mouseWheelDelta?:number,scrollAmount?:number,scrollType?:yfiles.view.MouseWheelDeltaMode);
+      /**
+       * Constructs a new mouse event argument.
+       * @param {Object} options The parameters to pass.
+       * @param {yfiles.view.MouseEventTypes} options.eventType The type of the event
+       * @param {yfiles.geometry.Point} options.location the position of the mouse in world coordinates at the time of the event
+       * @param {yfiles.view.MouseButtons} [options.changedButtons=yfiles.view.MouseButtons.NONE] the mouse buttons that have changed state if the type of event is {@link yfiles.view.MouseEventTypes#DOWN} or
+       * {@link yfiles.view.MouseEventTypes#UP}
+       * @param {yfiles.view.ModifierKeys} [options.changedModifiers=yfiles.view.ModifierKeys.NONE] the modifier Keys that have been changed
+       * @param {yfiles.view.MouseButtons} [options.buttons=yfiles.view.MouseButtons.NONE] the current state of the MouseButtons
+       * @param {yfiles.view.ModifierKeys} [options.modifiers=yfiles.view.ModifierKeys.NONE] the current state of the modifier Keys
+       * @param {number} [options.clickCount=0] the number of clicks this event represents, 2 for a double click
+       * @param {number} [options.mouseWheelDelta=0] the signed number of mouse wheel turn units
+       * @param {number} [options.scrollAmount=0] The number of lines to scroll, if <code>scrollType</code> is {@link yfiles.view.MouseWheelDeltaMode#LINES}.
+       * @param {yfiles.view.MouseWheelDeltaMode} [options.scrollType=yfiles.view.MouseWheelDeltaMode.LINES] The type of scrolling performed.
+       * @param {Event} options.originalEvent
+       * @constructor
+       */
+      constructor(options:{originalEvent:Event,eventType:yfiles.view.MouseEventTypes,location:yfiles.geometry.Point,changedButtons?:yfiles.view.MouseButtons,changedModifiers?:yfiles.view.ModifierKeys,buttons?:yfiles.view.MouseButtons,modifiers?:yfiles.view.ModifierKeys,clickCount?:number,mouseWheelDelta?:number,scrollAmount?:number,scrollType?:yfiles.view.MouseWheelDeltaMode});
+      /**
+       * Sets this event's {@link yfiles.view.MouseEventArgs#defaultPrevented} property to <code>true</code> signalling that the event has been properly handled and any default behaviors should
+       * be prevented.
+       * <p>
+       * This will call the corresponding method on the {@link yfiles.view.MouseEventArgs#originalEvent original native event}.
+       * </p>
+       * @see yfiles.view.MouseEventArgs#defaultPrevented
+       */
+      preventDefault():void;
+      /**
+       * Gets the type of this event.
+       * @type {yfiles.view.MouseEventTypes}
+       */
+      eventType:yfiles.view.MouseEventTypes;
+      /**
+       * Returns the coordinates in the world coordinate space associated with this event.
+       * @type {yfiles.geometry.Point}
+       */
+      location:yfiles.geometry.Point;
+      /**
+       * Returns the number of clicks the current event represents if it is of type {@link yfiles.view.MouseEventTypes#CLICK}.
+       * @type {number}
+       */
+      clickCount:number;
+      /**
+       * Gets the signed number of mouse wheel turn units.
+       * <p>
+       * Note that this can, for high-precision mouse wheels, include fractional turns.
+       * </p>
+       * @type {number}
+       */
+      wheelDelta:number;
+      /**
+       * Gets the distance to scroll at once when {@link yfiles.view.MouseEventArgs#deltaMode} is {@link yfiles.view.MouseWheelDeltaMode#LINES}.
+       * <p>
+       * This is a system setting that only applies to scrolling (not zooming) and usually translates to the number of small
+       * scroll increments per scroll wheel notch.
+       * </p>
+       * <p>
+       * This property has a value of <code>1</code> if {@link yfiles.view.MouseEventArgs#deltaMode} is {@link yfiles.view.MouseWheelDeltaMode#PAGE}, as it is not applicable in that case.
+       * </p>
+       * @type {number}
+       */
+      scrollAmount:number;
+      /**
+       * Gets the scrolling behavior.
+       * <p>
+       * This is a system setting that only applies to scrolling (not zooming) and can be either
+       * {@link yfiles.view.MouseWheelDeltaMode#LINES}, in which case {@link yfiles.view.MouseEventArgs#scrollAmount} will contain the number of "lines" to scroll with each scroll
+       * wheel notch, or {@link yfiles.view.MouseWheelDeltaMode#PAGE} in which case a single scroll wheel notch should scroll a "page" at
+       * a time.
+       * </p>
+       * @type {yfiles.view.MouseWheelDeltaMode}
+       */
+      deltaMode:yfiles.view.MouseWheelDeltaMode;
+      /**
+       * Returns the modifier keys that have changed for this event.
+       * @see yfiles.view.MouseEventArgs#modifiers
+       * @type {yfiles.view.ModifierKeys}
+       */
+      changedModifiers:yfiles.view.ModifierKeys;
+      /**
+       * Returns the mouse buttons that have changed for this event.
+       * @see yfiles.view.MouseEventArgs#buttons
+       * @type {yfiles.view.MouseButtons}
+       */
+      changedButtons:yfiles.view.MouseButtons;
+      /**
+       * The state of the modifier keys at the time of the event creation.
+       * @type {yfiles.view.ModifierKeys}
+       */
+      modifiers:yfiles.view.ModifierKeys;
+      /**
+       * The state of the mouse buttons at the time of the event creation.
+       * @type {yfiles.view.MouseButtons}
+       */
+      buttons:yfiles.view.MouseButtons;
+      /**
+       * Gets the original DOM event associated with this event.
+       * @type {Event}
+       */
+      originalEvent:Event;
+      /**
+       * Gets a value indicating whether the default behaviors for this event have been prevented by a previous call to
+       * {@link yfiles.view.MouseEventArgs#preventDefault}.
+       * @type {boolean}
+       */
+      defaultPrevented:boolean;
+      static $class:yfiles.lang.Class;
+    }
+    export enum MouseWheelDeltaMode{
+      /**
+       * Scrolling should scroll a set number of lines per mouse wheel notch.
+       * @see yfiles.view.MouseEventArgs#scrollAmount
+       */
+      LINES,
+      /**
+       * Scrolling should scroll a single "page" per mouse wheel notch.
+       */
+      PAGE
+    }
+    export enum TouchEventTypes{
+      /**
+       * Not a touch event.
+       */
+      NONE,
+      /**
+       * A pointer has been moved.
+       */
+      MOVE,
+      /**
+       * A touch device went down.
+       */
+      DOWN,
+      /**
+       * A touch device went up.
+       */
+      UP,
+      /**
+       * A touch device has entered the control's bounds.
+       */
+      ENTER,
+      /**
+       * A touch device has exited the control's bounds.
+       */
+      LEAVE,
+      /**
+       * A touch tap has been recognized.
+       * <p>
+       * This is the case if a down has directly been followed by an up.
+       * </p>
+       */
+      TAP,
+      /**
+       * A long press has been recognized.
+       * <p>
+       * This is the case if a down has been held a certain amount of time without a move.
+       * </p>
+       */
+      LONG_PRESS,
+      /**
+       * Touch capture has been lost while the device was down. or sent to the background or similar actions.
+       * <p>
+       * This can be the case if the application or control is minimized
+       * </p>
+       */
+      LOST_CAPTURE
+    }
+    /**
+     * Complex event arguments that is used by the {@link yfiles.view.CanvasComponent} to indicate touch events in world coordinates.
+     * @class yfiles.view.TouchEventArgs
+     * @extends {yfiles.lang.EventArgs}
+     */
+    export interface TouchEventArgs extends yfiles.lang.EventArgs{}
+    export class TouchEventArgs {
+      /**
+       * Constructs a new touch event argument.
+       * @param {yfiles.view.TouchEventTypes} eventType The type of the event
+       * @param {yfiles.geometry.Point} location The position of the touch device in world coordinates at the time of the event
+       * @param {yfiles.view.TouchDevice} device The device the event was triggered by
+       * @param {Event} originalEvent
+       * @constructor
+       */
+      constructor(originalEvent:Event,eventType:yfiles.view.TouchEventTypes,location:yfiles.geometry.Point,device:yfiles.view.TouchDevice);
+      /**
+       * Constructs a new touch event argument.
+       * @param {yfiles.view.TouchEventTypes} eventType The type of the event
+       * @param {yfiles.geometry.Point} location The position of the touch device in world coordinates at the time of the event
+       * @param {yfiles.view.TouchDevice} device The device the event was triggered by
+       * @param {number} tapCount the number of taps this event represents, 2 for a double tap
+       * @param {Event} originalEvent
+       * @constructor
+       */
+      constructor(originalEvent:Event,eventType:yfiles.view.TouchEventTypes,location:yfiles.geometry.Point,device:yfiles.view.TouchDevice,tapCount:number);
+      /**
+       * Sets this event's {@link yfiles.view.TouchEventArgs#defaultPrevented} property to <code>true</code> signalling that the event has been properly handled and any default behaviors should
+       * be prevented.
+       * <p>
+       * This will call the corresponding method on the {@link yfiles.view.TouchEventArgs#originalEvent original native event}.
+       * </p>
+       * @see yfiles.view.TouchEventArgs#defaultPrevented
+       */
+      preventDefault():void;
+      /**
+       * Gets the type of this event.
+       * @type {yfiles.view.TouchEventTypes}
+       */
+      eventType:yfiles.view.TouchEventTypes;
+      /**
+       * Returns the location represented by this event in world coordinates.
+       * @type {yfiles.geometry.Point}
+       */
+      location:yfiles.geometry.Point;
+      /**
+       * Returns the touch device associated with this event.
+       * @type {yfiles.view.TouchDevice}
+       */
+      device:yfiles.view.TouchDevice;
+      /**
+       * Returns the number of taps the current event represents if it is of type {@link yfiles.view.TouchEventTypes#TAP}.
+       * @type {number}
+       */
+      tapCount:number;
+      /**
+       * Gets the original DOM event associated with this event.
+       * @type {Event}
+       */
+      originalEvent:Event;
+      /**
+       * Gets a value indicating whether the default behaviors for this event have been prevented by a previous call to
+       * {@link yfiles.view.TouchEventArgs#preventDefault}.
+       * @type {boolean}
+       */
+      defaultPrevented:boolean;
+      static $class:yfiles.lang.Class;
+    }
+    /**
+     * The representation of a touch point on the screen.
+     * @class yfiles.view.TouchDevice
+     */
+    export interface TouchDevice extends Object{}
+    export class TouchDevice {
+      /**
+       * Gets the device's index
+       * @type {number}
+       */
+      deviceIndex:number;
+      /**
+       * Gets a value indicating whether this device is the primary one.
+       * <p>
+       * If {@link yfiles.view.TouchDevice#deviceIndex} is <code>0</code> this property has the value <code>true</code>, otherwise <code>false</code>.
+       * </p>
+       * @type {boolean}
+       */
+      isPrimaryDevice:boolean;
+      /**
+       * Gets the last device coordinate in the view coordinate system.
+       * @type {yfiles.geometry.Point}
+       */
+      lastViewCoordinate:yfiles.geometry.Point;
+      /**
+       * Gets the time of the last {@link yfiles.view.TouchEventArgs event} that was raised by this device.
+       * @type {Date}
+       */
+      lastEventTimeJS:Date;
+      /**
+       * Indicates if this device is currently down or not.
+       * <p>
+       * Default is <code>true</code>.
+       * </p>
+       * @type {boolean}
+       */
+      isDown:boolean;
+      static $class:yfiles.lang.Class;
+    }
+    /**
+     * The event argument class that is used by {@link yfiles.view.DragSource#addQueryContinueDragListener QueryContinueDrag}
+     * during drags to query the drag source whether the drag should be continued.
+     * @class yfiles.view.QueryContinueDragEventArgs
+     * @extends {yfiles.lang.EventArgs}
+     * @final
+     */
+    export interface QueryContinueDragEventArgs extends yfiles.lang.EventArgs{}
+    export class QueryContinueDragEventArgs {
+      /**
+       * Gets or sets the action.
+       * @type {yfiles.view.DragAction}
+       */
+      action:yfiles.view.DragAction;
+      /**
+       * Gets a value indicating whether the escape key had been pressed.
+       * @type {boolean}
+       */
+      escapePressed:boolean;
+      /**
+       * Gets the current state of the keys.
+       * @type {yfiles.view.DragDropKeyStates}
+       */
+      keyStates:yfiles.view.DragDropKeyStates;
+      /**
+       * Gets or sets a value indicating whether this {@link yfiles.view.QueryContinueDragEventArgs} is handled.
+       * @type {boolean}
+       */
+      handled:boolean;
+      static $class:yfiles.lang.Class;
+    }
+    export enum DragAction{
+      /**
+       * Whether the drag should be continued.
+       */
+      CONTINUE,
+      /**
+       * Whether the drag should be finalized by an immediate drop.
+       */
+      DROP,
+      /**
+       * Whether the drag operation should be canceled.
+       */
+      CANCEL
+    }
+    /**
+     * Helper class for drag and drop support that is used for the source of drag and drop operations.
+     * @class yfiles.view.DragSource
+     */
+    export interface DragSource extends Object{}
+    export class DragSource {
+      /**
+       * Initializes a new instance of the {@link yfiles.view.DragSource} class setting the {@link yfiles.view.DragSource#source} property to the given element.
+       * @param {HTMLElement} source The source.
+       * @constructor
+       */
+      constructor(source:HTMLElement);
+      /**
+       * Cleans up by removing the association with the {@link yfiles.view.DragSource#source} element.
+       */
+      cleanUp():void;
+      /**
+       * Raises the {@link yfiles.view.DragSource#addQueryContinueDragListener QueryContinueDrag} event.
+       * <p>
+       * If the event is not {@link yfiles.view.QueryContinueDragEventArgs#handled handled}, a default logic will be applied: the drag operation is canceled if the left mouse button is
+       * released or escape has been pressed, otherwise the drag will be {@link yfiles.view.DragAction#CONTINUE continued}.
+       * </p>
+       * @param {yfiles.view.QueryContinueDragEventArgs} evt The {@link yfiles.view.QueryContinueDragEventArgs} instance containing the event data.
+       */
+      onQueryContinueDrag(evt:yfiles.view.QueryContinueDragEventArgs):void;
+      /**
+       * Initiates a new drag operation using the provided drag data and effects.
+       * <p>
+       * If <code>useCssCursors</code> is enabled, the following CSS classes are assigned to elements hovered during a drag operation,
+       * depending on the allowed drag-drop operations for these elements:
+       * </p>
+       * <ul>
+       * <li><code>yfiles-cursor-dragdrop-move</code></li>
+       * <li><code>yfiles-cursor-dragdrop-link</code></li>
+       * <li><code>yfiles-cursor-dragdrop-all</code></li>
+       * <li><code>yfiles-cursor-dragdrop-no-drop</code></li>
+       * </ul>
+       * @param {yfiles.view.DragDropItem} dragData The data to use for the drag.
+       * @param {yfiles.view.DragDropEffects} [dragDropEffects=yfiles.view.DragDropEffects.ALL] The allowed effects.
+       * @param {boolean} [useCssCursors=true] Whether to adjust the classes of elements being hovered over during the drag. The default is <code>true</code>.
+       */
+      startDrag(dragData:yfiles.view.DragDropItem,dragDropEffects?:yfiles.view.DragDropEffects,useCssCursors?:boolean):void;
+      /**
+       * Initiates a new drag operation using the provided drag data and effects.
+       * <p>
+       * If <code>useCssCursors</code> is enabled, the following CSS classes are assigned to elements hovered during a drag operation,
+       * depending on the allowed drag-drop operations for these elements:
+       * </p>
+       * <ul>
+       * <li><code>yfiles-cursor-dragdrop-move</code></li>
+       * <li><code>yfiles-cursor-dragdrop-link</code></li>
+       * <li><code>yfiles-cursor-dragdrop-all</code></li>
+       * <li><code>yfiles-cursor-dragdrop-no-drop</code></li>
+       * </ul>
+       * @param {Object} options The parameters to pass.
+       * @param {yfiles.view.DragDropItem} options.dragData The data to use for the drag.
+       * @param {yfiles.view.DragDropEffects} [options.dragDropEffects=yfiles.view.DragDropEffects.ALL] The allowed effects.
+       * @param {boolean} [options.useCssCursors=true] Whether to adjust the classes of elements being hovered over during the drag. The default is <code>true</code>.
+       */
+      startDrag(options:{dragData:yfiles.view.DragDropItem,dragDropEffects?:yfiles.view.DragDropEffects,useCssCursors?:boolean}):void;
+      /**
+       * Adds the given listener for the <code>QueryContinueDrag</code> event that occurs when the state of the {@link yfiles.view.DragDropKeyStates}
+       * has changed to query the source whether the drag operation should be continued.
+       * <p>
+       * Handlers should adjust the {@link yfiles.view.QueryContinueDragEventArgs#handled} and {@link yfiles.view.QueryContinueDragEventArgs#action} properties accordingly.
+       * </p>
+       * @param {function(Object, yfiles.view.QueryContinueDragEventArgs): void} listener The listener to add.
+       * @see yfiles.view.DragSource#removeQueryContinueDragListener
+       */
+      addQueryContinueDragListener(listener:(sender:Object,evt:yfiles.view.QueryContinueDragEventArgs)=>void):void;
+      /**
+       * Removes the given listener for the <code>QueryContinueDrag</code> event that occurs when the state of the {@link yfiles.view.DragDropKeyStates}
+       * has changed to query the source whether the drag operation should be continued.
+       * <p>
+       * Handlers should adjust the {@link yfiles.view.QueryContinueDragEventArgs#handled} and {@link yfiles.view.QueryContinueDragEventArgs#action} properties accordingly.
+       * </p>
+       * @param {function(Object, yfiles.view.QueryContinueDragEventArgs): void} listener The listener to remove.
+       * @see yfiles.view.DragSource#addQueryContinueDragListener
+       */
+      removeQueryContinueDragListener(listener:(sender:Object,evt:yfiles.view.QueryContinueDragEventArgs)=>void):void;
+      /**
+       * Gets or sets the source element from which drags can originate.
+       * <p>
+       * If the {@link yfiles.view.DragSource#allowDrag} property is enabled, this will automatically register mouse event handlers on the element that will recognize
+       * default drag gestures (press followed by drag) to {@link yfiles.view.DragSource#startDrag initiate a drag and drop operation}.
+       * </p>
+       * @default null
+       * @type {HTMLElement}
+       */
+      source:HTMLElement;
+      /**
+       * Gets or sets a value indicating whether default drag gestures should be automatically recognized on the {@link yfiles.view.DragSource#source}.
+       * @default false
+       * @type {boolean}
+       */
+      allowDrag:boolean;
+      /**
+       * Gets or sets the data that will be used for the {@link yfiles.view.DragSource#allowDrag automatic drag operation}.
+       * <p>
+       * If this data is not a {@link yfiles.view.DragDropItem}, the {@link yfiles.input.DropInputMode expected format} of the automatic drag operation will be <code>code</code>.
+       * </p>
+       * @default null
+       * @type {Object}
+       */
+      item:Object;
+      /**
+       * Gets or sets the {@link yfiles.view.DragSource#effectAllowed} that will be used for the {@link yfiles.view.DragSource#allowDrag automatic drag operation}.
+       * @default 7
+       * @type {yfiles.view.DragDropEffects}
+       */
+      effectAllowed:yfiles.view.DragDropEffects;
+      static $class:yfiles.lang.Class;
+    }
+    /**
+     * Helper class that plays the role of the target during a drag and drop operation that is initiated using {@link yfiles.view.DragSource#startDrag}
+     * in a {@link yfiles.view.DragSource}.
+     * @class yfiles.view.DropTarget
+     */
+    export interface DropTarget extends Object{}
+    export class DropTarget {
+      /**
+       * Initializes a new instance of the {@link yfiles.view.DropTarget} class.
+       * <p>
+       * In order to make the instance available to the drag and drop mechanisms, the {@link yfiles.view.DropTarget#setDropTarget} helper
+       * method should be used. If the optional <code>element</code> is passed in, it will automatically be registered.
+       * </p>
+       * @param {Element} [element=null] The element to optionally {@link yfiles.view.DropTarget#setDropTarget associate} with the new instance.
+       * @see yfiles.view.DropTarget#setDropTarget
+       * @see yfiles.view.DropTarget#getDropTarget
+       * @constructor
+       */
+      constructor(element?:Element);
+      /**
+       * Gets the {@link yfiles.view.DropTarget} instance associated with the given element.
+       * @param {Element} element The element to get the drop target instance of.
+       * @returns {yfiles.view.DropTarget} The associated instance or <code>null</code>.
+       * @see yfiles.view.DropTarget#setDropTarget
+       * @static
+       */
+      static getDropTarget(element:Element):yfiles.view.DropTarget;
+      /**
+       * Sets the drop target for the given element.
+       * @param {Element} element The element or <code>null</code> to register the drop target instance with.
+       * @param {yfiles.view.DropTarget} dropTarget The instance to attach to the element, <code>null</code> to remove the association from the element.
+       * @see yfiles.view.DropTarget#getDropTarget
+       * @static
+       */
+      static setDropTarget(element:Element,dropTarget:yfiles.view.DropTarget):void;
+      /**
+       * Adds the given listener for the <code>DragEnter</code> event that occurs when a drag enters the drop target.
+       * <p>
+       * The handler may adjust the {@link yfiles.view.DragEventArgs#dropEffect} and call {@link yfiles.view.DragEventArgs#handled}.
+       * </p>
+       * @param {function(Object, yfiles.view.DragEventArgs): void} listener The listener to add.
+       * @see yfiles.view.DropTarget#removeDragEnterListener
+       */
+      addDragEnterListener(listener:(sender:Object,evt:yfiles.view.DragEventArgs)=>void):void;
+      /**
+       * Removes the given listener for the <code>DragEnter</code> event that occurs when a drag enters the drop target.
+       * <p>
+       * The handler may adjust the {@link yfiles.view.DragEventArgs#dropEffect} and call {@link yfiles.view.DragEventArgs#handled}.
+       * </p>
+       * @param {function(Object, yfiles.view.DragEventArgs): void} listener The listener to remove.
+       * @see yfiles.view.DropTarget#addDragEnterListener
+       */
+      removeDragEnterListener(listener:(sender:Object,evt:yfiles.view.DragEventArgs)=>void):void;
+      /**
+       * Adds the given listener for the <code>DragLeave</code> event that occurs when a drag leaves the drop target.
+       * <p>
+       * The handler may adjust the {@link yfiles.view.DragEventArgs#dropEffect} and call {@link yfiles.view.DragEventArgs#handled}.
+       * </p>
+       * @param {function(Object, yfiles.view.DragEventArgs): void} listener The listener to add.
+       * @see yfiles.view.DropTarget#removeDragLeaveListener
+       */
+      addDragLeaveListener(listener:(sender:Object,evt:yfiles.view.DragEventArgs)=>void):void;
+      /**
+       * Removes the given listener for the <code>DragLeave</code> event that occurs when a drag leaves the drop target.
+       * <p>
+       * The handler may adjust the {@link yfiles.view.DragEventArgs#dropEffect} and call {@link yfiles.view.DragEventArgs#handled}.
+       * </p>
+       * @param {function(Object, yfiles.view.DragEventArgs): void} listener The listener to remove.
+       * @see yfiles.view.DropTarget#addDragLeaveListener
+       */
+      removeDragLeaveListener(listener:(sender:Object,evt:yfiles.view.DragEventArgs)=>void):void;
+      /**
+       * Adds the given listener for the <code>DragOver</code> event that occurs when a drag is being performed over the drop target.
+       * <p>
+       * The handler may adjust the {@link yfiles.view.DragEventArgs#dropEffect} and call {@link yfiles.view.DragEventArgs#handled}.
+       * </p>
+       * @param {function(Object, yfiles.view.DragEventArgs): void} listener The listener to add.
+       * @see yfiles.view.DropTarget#removeDragOverListener
+       */
+      addDragOverListener(listener:(sender:Object,evt:yfiles.view.DragEventArgs)=>void):void;
+      /**
+       * Removes the given listener for the <code>DragOver</code> event that occurs when a drag is being performed over the drop target.
+       * <p>
+       * The handler may adjust the {@link yfiles.view.DragEventArgs#dropEffect} and call {@link yfiles.view.DragEventArgs#handled}.
+       * </p>
+       * @param {function(Object, yfiles.view.DragEventArgs): void} listener The listener to remove.
+       * @see yfiles.view.DropTarget#addDragOverListener
+       */
+      removeDragOverListener(listener:(sender:Object,evt:yfiles.view.DragEventArgs)=>void):void;
+      /**
+       * Adds the given listener for the <code>Drop</code> event that occurs when the drop operation is performed on the drop target.
+       * <p>
+       * The handler may adjust the {@link yfiles.view.DragEventArgs#dropEffect} and call {@link yfiles.view.DragEventArgs#handled}.
+       * </p>
+       * @param {function(Object, yfiles.view.DragEventArgs): void} listener The listener to add.
+       * @see yfiles.view.DropTarget#removeDropListener
+       */
+      addDropListener(listener:(sender:Object,evt:yfiles.view.DragEventArgs)=>void):void;
+      /**
+       * Removes the given listener for the <code>Drop</code> event that occurs when the drop operation is performed on the drop target.
+       * <p>
+       * The handler may adjust the {@link yfiles.view.DragEventArgs#dropEffect} and call {@link yfiles.view.DragEventArgs#handled}.
+       * </p>
+       * @param {function(Object, yfiles.view.DragEventArgs): void} listener The listener to remove.
+       * @see yfiles.view.DropTarget#addDropListener
+       */
+      removeDropListener(listener:(sender:Object,evt:yfiles.view.DragEventArgs)=>void):void;
+      /**
+       * Gets or sets a value indicating whether dropping to this target is currently allowed.
+       * @type {boolean}
+       */
+      allowDrop:boolean;
+      static $class:yfiles.lang.Class;
+    }
+    /**
+     * A container for {@link yfiles.view.DashStyle#dashes} and an {@link yfiles.view.DashStyle#offset}.
+     * <p>
+     * All of these values are in terms of multiples of the the thickness of a
+     * {@link yfiles.view.Stroke}. This is different from the corresponding properties of a SVG stroke.
+     * </p>
+     * @class yfiles.view.DashStyle
+     */
+    export interface DashStyle extends Object{}
+    export class DashStyle {
+      /**
+       * Initializes a new instance of the {@link yfiles.view.DashStyle} class using the provided dashes and offset.
+       * @param {Array.<number>} dashes The dashes.
+       * @param {number} offset The offset.
+       * @constructor
+       */
+      constructor(dashes:number[],offset:number);
+      /**
+       * Initializes a new instance of the {@link yfiles.view.DashStyle} class using an empty {@link yfiles.view.DashStyle#dashes} and zero {@link yfiles.view.DashStyle#offset}.
+       * @constructor
+       */
+      constructor();
+      /**
+       * Clones this instance by returning a {@link Object#memberwiseClone} or this in case this instance is already {@link yfiles.view.DashStyle#isFrozen frozen}.
+       * @returns {Object} An instance of the same type as this instance.
+       */
+      clone():Object;
+      /**
+       * Freezes this instance.
+       * <p>
+       * Freezing an object makes it immutable, which can result in performance enhancements.
+       * </p>
+       */
+      freeze():void;
+      /**
+       * Determines if this instance is frozen.
+       * @returns {boolean} 
+       */
+      isFrozen():boolean;
+      /**
+       * Gets or sets the dashes.
+       * @type {yfiles.collections.List.<number>}
+       */
+      dashes:yfiles.collections.List<number>;
+      /**
+       * Gets or sets the offset.
+       * @type {number}
+       */
+      offset:number;
+      /**
+       * Gets the dash style with a single dash.
+       * <p>
+       * This style is designed for dash caps that extend into the 'gaps' like {@link yfiles.view.LineCap#SQUARE} and
+       * {@link yfiles.view.LineCap#ROUND}. A pen with this style doesn't look as expected if its dash cap is {@link yfiles.view.LineCap#FLAT}.
+       * Since {@link yfiles.view.LineCap#FLAT} is the default value, you should explicitly set another value.
+       * </p>
+       */
+      static DASH:yfiles.view.DashStyle;
+      /**
+       * Gets the dash style with a single dash and dot.
+       * <p>
+       * This style is designed for dash caps that extend into the 'gaps' like {@link yfiles.view.LineCap#SQUARE} and
+       * {@link yfiles.view.LineCap#ROUND}. A pen with this style doesn't contain visible dots if its dash cap is
+       * {@link yfiles.view.LineCap#FLAT}. Since {@link yfiles.view.LineCap#FLAT} is the default value, you should explicitly set another value.
+       * </p>
+       */
+      static DASH_DOT:yfiles.view.DashStyle;
+      /**
+       * Gets the dash style with a single dash and two dots.
+       * <p>
+       * This style is designed for dash caps that extend into the 'gaps' like {@link yfiles.view.LineCap#SQUARE} and
+       * {@link yfiles.view.LineCap#ROUND}. A pen with this style doesn't contain visible dots if its dash cap is
+       * {@link yfiles.view.LineCap#FLAT}. Since {@link yfiles.view.LineCap#FLAT} is the default value, you should explicitly set another value.
+       * </p>
+       */
+      static DASH_DOT_DOT:yfiles.view.DashStyle;
+      /**
+       * Gets the dash style with a single dot.
+       * <p>
+       * This style is designed for dash caps that extend into the 'gaps' like {@link yfiles.view.LineCap#SQUARE} and
+       * {@link yfiles.view.LineCap#ROUND}. A pen with this style doesn't contain visible dots if its dash cap is
+       * {@link yfiles.view.LineCap#FLAT}. Since {@link yfiles.view.LineCap#FLAT} is the default value, you should explicitly set another value.
+       * </p>
+       */
+      static DOT:yfiles.view.DashStyle;
+      /**
+       * Gets the solid dash style with no dashes.
+       */
+      static SOLID:yfiles.view.DashStyle;
+      static $class:yfiles.lang.Class;
+    }
+    /**
+     * The default implementation of a data object for the {@link yfiles.input.DropInputMode}.
+     * @class yfiles.view.DragDropItem
+     * @final
+     */
+    export interface DragDropItem extends Object{}
+    export class DragDropItem {
+      /**
+       * Initializes a new instance of the {@link yfiles.view.DragDropItem} class and sets the provided data item for the specified
+       * format.
+       * @param {string} [format=null] The format.
+       * @param {Object} [data=null] The data item.
+       * @see yfiles.view.DragDropItem#setData
+       * @constructor
+       */
+      constructor(format?:string,data?:Object);
+      /**
+       * Initializes a new instance of the {@link yfiles.view.DragDropItem} class and sets the provided data item for the specified
+       * format.
+       * @param {Object} options The parameters to pass.
+       * @param {string} [options.format=null] The format.
+       * @param {Object} [options.data=null] The data item.
+       * @see yfiles.view.DragDropItem#setData
+       * @constructor
+       */
+      constructor(options:{format?:string,data?:Object});
+      /**
+       * Gets the data item for the given format.
+       * @param {string} format The format.
+       * @returns {Object} The data item that is stored for this format, or <code>null</code> if no such item exists.
+       * @see yfiles.view.DragDropItem#setData
+       */
+      getData(format:string):Object;
+      /**
+       * Sets the data item for the given format.
+       * @param {string} format The format.
+       * @param {Object} data The data item.
+       * @see yfiles.view.DragDropItem#getData
+       */
+      setData(format:string,data:Object):void;
+      /**
+       * Gets the types of the data items stored in this instance.
+       * @type {Array.<string>}
+       */
+      types:string[];
+      static $class:yfiles.lang.Class;
+    }
+    /**
+     * A utility class that holds all properties of a {@link yfiles.view.Stroke}.
+     * @class yfiles.view.Stroke
+     * @implements {yfiles.lang.ICloneable}
+     * @final
+     */
+    export interface Stroke extends Object,yfiles.lang.ICloneable{}
+    export class Stroke {
+      /**
+       * Initializes a new instance of the {@link yfiles.view.Stroke} class using the given brush and thickness.
+       * @param {yfiles.view.Fill} [fill=null] The brush.
+       * @param {number} [thickness=1.0] The thickness.
+       * @constructor
+       */
+      constructor(fill?:yfiles.view.Fill,thickness?:number);
+      /**
+       * Initializes a new instance of the {@link yfiles.view.Stroke} class using the given brush and thickness.
+       * @param {Object} options The parameters to pass.
+       * @param {yfiles.view.Fill} [options.fill=null] The brush.
+       * @param {number} [options.thickness=1.0] The thickness.
+       * @param {yfiles.view.LineCap} options.lineCap The dash cap.
+       * <p>
+       * This option sets the {@link yfiles.view.Stroke#lineCap} property on the created object.
+       * </p>
+       * @param {yfiles.view.DashStyle} options.dashStyle The dash style for the {@link yfiles.view.Stroke}.
+       * <p>
+       * This option sets the {@link yfiles.view.Stroke#dashStyle} property on the created object.
+       * </p>
+       * @param {yfiles.view.LineJoin} options.lineJoin The line join property.
+       * <p>
+       * This option sets the {@link yfiles.view.Stroke#lineJoin} property on the created object.
+       * </p>
+       * @param {number} options.miterLimit The miter limit.
+       * <p>
+       * This option sets the {@link yfiles.view.Stroke#miterLimit} property on the created object.
+       * </p>
+       * @constructor
+       */
+      constructor(options:{fill?:yfiles.view.Fill,thickness?:number,lineCap?:yfiles.view.LineCap,dashStyle?:yfiles.view.DashStyle,lineJoin?:yfiles.view.LineJoin,miterLimit?:number});
+      /**
+       * Assigns the stroke defined by this instance to the given <code>element</code>.
+       * @param {SVGElement} element The element whose stroke should be set.
+       * @param {yfiles.view.ICanvasContext} context The context.
+       */
+      applyTo(element:SVGElement,context:yfiles.view.ICanvasContext):void;
+      /**
+       * Clones this instance by returning a {@link Object#memberwiseClone} or this in case this instance is already {@link yfiles.view.Stroke#isFrozen frozen}.
+       * @returns {Object} An instance of the same type as this instance.
+       */
+      clone():Object;
+      /**
+       * Clones the current value of this instance to a new unfrozen {@link yfiles.view.Stroke}.
+       * @returns {yfiles.view.Stroke} 
+       */
+      cloneCurrentValue():yfiles.view.Stroke;
+      /**
+       * Freezes this instance.
+       * <p>
+       * Freezing an object makes it immutable, which can result in performance enhancements.
+       * </p>
+       */
+      freeze():void;
+      /**
+       * Determines if this instance is frozen.
+       * @returns {boolean} 
+       */
+      isFrozen():boolean;
+      /**
+       * Gets or sets the brush for the {@link yfiles.view.Stroke}.
+       * @default 'Black'
+       * @type {yfiles.view.Fill}
+       */
+      fill:yfiles.view.Fill;
+      /**
+       * Gets or sets the dash cap.
+       * @default 1
+       * @type {yfiles.view.LineCap}
+       */
+      lineCap:yfiles.view.LineCap;
+      /**
+       * Gets or sets the line join property.
+       * @default 2
+       * @type {yfiles.view.LineJoin}
+       */
+      lineJoin:yfiles.view.LineJoin;
+      /**
+       * Gets or sets the dash style for the {@link yfiles.view.Stroke}.
+       * <p>
+       * The visual appearance of the 'dashes' and 'gaps' specified by this property depends on the value of the property {@link yfiles.view.Stroke#lineCap}, too.
+       * </p>
+       * <p>
+       * The predefined dash styles are designed for dash caps that extend into the 'gaps' like {@link yfiles.view.LineCap#SQUARE} and
+       * {@link yfiles.view.LineCap#ROUND}. With {@link yfiles.view.LineCap#FLAT}, the dashes might not look like expected, for example {@link yfiles.view.DashStyle#DOT} will not
+       * be visible at all. Since {@link yfiles.view.LineCap#FLAT} is the default value, you should explicitly set another value in this
+       * case.
+       * </p>
+       * @default 'Solid'
+       * @type {yfiles.view.DashStyle}
+       */
+      dashStyle:yfiles.view.DashStyle;
+      /**
+       * Gets or sets the miter limit.
+       * @default 10.0
+       * @type {number}
+       */
+      miterLimit:number;
+      /**
+       * Gets or sets the thickness of the stroke.
+       * @default 1.0
+       * @type {number}
+       */
+      thickness:number;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#ALICE_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static ALICE_BLUE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#ANTIQUE_WHITE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static ANTIQUE_WHITE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#AQUA} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static AQUA:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#AQUAMARINE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static AQUAMARINE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#AZURE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static AZURE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#BEIGE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static BEIGE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#BISQUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static BISQUE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#BLACK} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static BLACK:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#BLANCHED_ALMOND} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static BLANCHED_ALMOND:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static BLUE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#BLUE_VIOLET} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static BLUE_VIOLET:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#BROWN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static BROWN:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#BURLY_WOOD} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static BURLY_WOOD:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#CADET_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static CADET_BLUE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#CHARTREUSE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static CHARTREUSE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#CHOCOLATE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static CHOCOLATE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#CORAL} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static CORAL:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#CORNFLOWER_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static CORNFLOWER_BLUE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#CORNSILK} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static CORNSILK:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#CRIMSON} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static CRIMSON:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#CYAN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static CYAN:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static DARK_BLUE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_CYAN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static DARK_CYAN:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_GOLDENROD} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static DARK_GOLDENROD:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_GRAY} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static DARK_GRAY:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_GREEN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static DARK_GREEN:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_KHAKI} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static DARK_KHAKI:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_MAGENTA} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static DARK_MAGENTA:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_OLIVE_GREEN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static DARK_OLIVE_GREEN:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_ORANGE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static DARK_ORANGE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_ORCHID} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static DARK_ORCHID:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_RED} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static DARK_RED:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_SALMON} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static DARK_SALMON:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_SEA_GREEN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static DARK_SEA_GREEN:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_SLATE_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static DARK_SLATE_BLUE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_SLATE_GRAY} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static DARK_SLATE_GRAY:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_TURQUOISE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static DARK_TURQUOISE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_VIOLET} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static DARK_VIOLET:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DEEP_PINK} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static DEEP_PINK:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DEEP_SKY_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static DEEP_SKY_BLUE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DIM_GRAY} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static DIM_GRAY:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DODGER_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static DODGER_BLUE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#FIREBRICK} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static FIREBRICK:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#FLORAL_WHITE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static FLORAL_WHITE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#FOREST_GREEN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static FOREST_GREEN:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#FUCHSIA} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static FUCHSIA:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#GAINSBORO} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static GAINSBORO:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#GHOST_WHITE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static GHOST_WHITE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#GOLD} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static GOLD:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#GOLDENROD} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static GOLDENROD:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#GRAY} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static GRAY:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#GREEN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static GREEN:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#GREEN_YELLOW} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static GREEN_YELLOW:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#HONEYDEW} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static HONEYDEW:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#HOT_PINK} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static HOT_PINK:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#INDIAN_RED} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static INDIAN_RED:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#INDIGO} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static INDIGO:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#IVORY} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static IVORY:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#KHAKI} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static KHAKI:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LAVENDER} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static LAVENDER:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LAVENDER_BLUSH} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static LAVENDER_BLUSH:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LAWN_GREEN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static LAWN_GREEN:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LEMON_CHIFFON} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static LEMON_CHIFFON:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LIGHT_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static LIGHT_BLUE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LIGHT_CORAL} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static LIGHT_CORAL:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LIGHT_CYAN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static LIGHT_CYAN:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LIGHT_GOLDENROD_YELLOW} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static LIGHT_GOLDENROD_YELLOW:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LIGHT_GRAY} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static LIGHT_GRAY:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LIGHT_GREEN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static LIGHT_GREEN:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LIGHT_PINK} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static LIGHT_PINK:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LIGHT_SALMON} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static LIGHT_SALMON:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LIGHT_SEA_GREEN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static LIGHT_SEA_GREEN:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LIGHT_SKY_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static LIGHT_SKY_BLUE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LIGHT_SLATE_GRAY} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static LIGHT_SLATE_GRAY:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LIGHT_STEEL_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static LIGHT_STEEL_BLUE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LIGHT_YELLOW} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static LIGHT_YELLOW:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LIME} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static LIME:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LIME_GREEN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static LIME_GREEN:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LINEN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static LINEN:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#MAGENTA} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static MAGENTA:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#MAROON} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static MAROON:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#MEDIUM_AQUAMARINE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static MEDIUM_AQUAMARINE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#MEDIUM_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static MEDIUM_BLUE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#MEDIUM_ORCHID} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static MEDIUM_ORCHID:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#MEDIUM_PURPLE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static MEDIUM_PURPLE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#MEDIUM_SEA_GREEN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static MEDIUM_SEA_GREEN:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#MEDIUM_SLATE_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static MEDIUM_SLATE_BLUE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#MEDIUM_SPRING_GREEN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static MEDIUM_SPRING_GREEN:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#MEDIUM_TURQUOISE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static MEDIUM_TURQUOISE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#MEDIUM_VIOLET_RED} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static MEDIUM_VIOLET_RED:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#MIDNIGHT_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static MIDNIGHT_BLUE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#MINT_CREAM} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static MINT_CREAM:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#MISTY_ROSE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static MISTY_ROSE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#MOCCASIN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static MOCCASIN:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#NAVAJO_WHITE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static NAVAJO_WHITE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#NAVY} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static NAVY:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#OLD_LACE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static OLD_LACE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#OLIVE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static OLIVE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#OLIVE_DRAB} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static OLIVE_DRAB:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#ORANGE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static ORANGE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#ORANGE_RED} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static ORANGE_RED:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#ORCHID} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static ORCHID:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#PALE_GOLDENROD} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static PALE_GOLDENROD:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#PALE_GREEN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static PALE_GREEN:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#PALE_TURQUOISE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static PALE_TURQUOISE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#PALE_VIOLET_RED} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static PALE_VIOLET_RED:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#PAPAYA_WHIP} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static PAPAYA_WHIP:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#PEACH_PUFF} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static PEACH_PUFF:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#PERU} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static PERU:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#PINK} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static PINK:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#PLUM} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static PLUM:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#POWDER_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static POWDER_BLUE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#PURPLE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static PURPLE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#RED} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static RED:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#ROSY_BROWN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static ROSY_BROWN:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#ROYAL_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static ROYAL_BLUE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#SADDLE_BROWN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static SADDLE_BROWN:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#SALMON} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static SALMON:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#SANDY_BROWN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static SANDY_BROWN:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#SEA_GREEN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static SEA_GREEN:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#SEA_SHELL} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static SEA_SHELL:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#SIENNA} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static SIENNA:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#SILVER} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static SILVER:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#SKY_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static SKY_BLUE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#SLATE_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static SLATE_BLUE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#SLATE_GRAY} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static SLATE_GRAY:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#SNOW} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static SNOW:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#SPRING_GREEN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static SPRING_GREEN:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#STEEL_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static STEEL_BLUE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#TAN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static TAN:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#TEAL} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static TEAL:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#THISTLE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static THISTLE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#TOMATO} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static TOMATO:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#TRANSPARENT} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static TRANSPARENT:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#TURQUOISE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static TURQUOISE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#VIOLET} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static VIOLET:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#WHEAT} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static WHEAT:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#WHITE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static WHITE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#WHITE_SMOKE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static WHITE_SMOKE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#YELLOW} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static YELLOW:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#YELLOW_GREEN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static YELLOW_GREEN:yfiles.view.Stroke;
+      static $class:yfiles.lang.Class;
+    }
+    /**
+     * Describes a font, with size, family, style, weight and line spacing.
+     * @class yfiles.view.Font
+     */
+    export interface Font extends Object{}
+    export class Font {
+      /**
+       * Initializes a new instance of the {@link yfiles.view.Font} class with size 10, "Arial" family, normal weight and style and line
+       * spacing <code>0.5</code>, or the given values.
+       * @param {string} [fontFamily=null]
+       * @param {number} [fontSize=10]
+       * @param {yfiles.view.FontStyle} [fontStyle=null]
+       * @param {yfiles.view.FontWeight} [fontWeight=null]
+       * @param {number} [lineSpacing=0.5]
+       * @param {yfiles.view.TextDecoration} [textDecoration=null]
+       * @see yfiles.view.Font#createCopy
+       * @constructor
+       */
+      constructor(fontFamily?:string,fontSize?:number,fontStyle?:yfiles.view.FontStyle,fontWeight?:yfiles.view.FontWeight,lineSpacing?:number,textDecoration?:yfiles.view.TextDecoration);
+      /**
+       * Initializes a new instance of the {@link yfiles.view.Font} class with size 10, "Arial" family, normal weight and style and line
+       * spacing <code>0.5</code>, or the given values.
+       * @param {Object} options The parameters to pass.
+       * @param {string} [options.fontFamily=null]
+       * @param {number} [options.fontSize=10]
+       * @param {yfiles.view.FontStyle} [options.fontStyle=null]
+       * @param {yfiles.view.FontWeight} [options.fontWeight=null]
+       * @param {number} [options.lineSpacing=0.5]
+       * @param {yfiles.view.TextDecoration} [options.textDecoration=null]
+       * @see yfiles.view.Font#createCopy
+       * @constructor
+       */
+      constructor(options:{fontFamily?:string,fontSize?:number,fontStyle?:yfiles.view.FontStyle,fontWeight?:yfiles.view.FontWeight,lineSpacing?:number,textDecoration?:yfiles.view.TextDecoration});
+      /**
+       * Assigns the text properties of this instance to the given text element.
+       * @param {SVGTextElement} textElement The text element to assign set the {@link yfiles.view.Font} on.
+       */
+      applyTo(textElement:SVGTextElement):void;
+      /**
+       * Creates a copy with the values of this instance or optionally the explicitly specified values.
+       * @param {string} [fontFamily=null] The font family to use for the copy.
+       * @param {number} [fontSize=-1] The font size to use for the copy.
+       * @param {yfiles.view.FontStyle} [fontStyle=null] The font style to use for the copy.
+       * @param {yfiles.view.FontWeight} [fontWeight=null] The font weight to use for the copy.
+       * @param {number} [lineSpacing=-1] The line spacing to use for the copy.
+       * @param {yfiles.view.TextDecoration} [textDecoration=null] The text decoration to use for the copy.
+       * @returns {yfiles.view.Font} A new {@link yfiles.view.Font} instance.
+       */
+      createCopy(fontFamily?:string,fontSize?:number,fontStyle?:yfiles.view.FontStyle,fontWeight?:yfiles.view.FontWeight,lineSpacing?:number,textDecoration?:yfiles.view.TextDecoration):yfiles.view.Font;
+      /**
+       * Creates a copy with the values of this instance or optionally the explicitly specified values.
+       * @param {Object} options The parameters to pass.
+       * @param {string} [options.fontFamily=null] The font family to use for the copy.
+       * @param {number} [options.fontSize=-1] The font size to use for the copy.
+       * @param {yfiles.view.FontStyle} [options.fontStyle=null] The font style to use for the copy.
+       * @param {yfiles.view.FontWeight} [options.fontWeight=null] The font weight to use for the copy.
+       * @param {number} [options.lineSpacing=-1] The line spacing to use for the copy.
+       * @param {yfiles.view.TextDecoration} [options.textDecoration=null] The text decoration to use for the copy.
+       * @returns {yfiles.view.Font} A new {@link yfiles.view.Font} instance.
+       */
+      createCopy(options:{fontFamily?:string,fontSize?:number,fontStyle?:yfiles.view.FontStyle,fontWeight?:yfiles.view.FontWeight,lineSpacing?:number,textDecoration?:yfiles.view.TextDecoration}):yfiles.view.Font;
+      /**
+       * Gets the size of the font.
+       * <p>
+       * The font size is interpreted as px.
+       * </p>
+       * @default 10
+       * @type {number}
+       */
+      fontSize:number;
+      /**
+       * Gets or sets the font family.
+       * @default 'Arial'
+       * @type {string}
+       */
+      fontFamily:string;
+      /**
+       * Gets or sets the font style.
+       * @default 0
+       * @type {yfiles.view.FontStyle}
+       */
+      fontStyle:yfiles.view.FontStyle;
+      /**
+       * Gets or sets the font weight.
+       * @default 0
+       * @type {yfiles.view.FontWeight}
+       */
+      fontWeight:yfiles.view.FontWeight;
+      /**
+       * Gets or sets the line spacing.
+       * <p>
+       * The value is interpreted as parts of the line height.
+       * </p>
+       * @default 0.5
+       * @type {number}
+       */
+      lineSpacing:number;
+      /**
+       * Gets or sets the text decoration.
+       * @default 0
+       * @type {yfiles.view.TextDecoration}
+       */
+      textDecoration:yfiles.view.TextDecoration;
+      static $class:yfiles.lang.Class;
+    }
+    export enum FontStyle{
+      NORMAL,
+      ITALIC,
+      OBLIQUE,
+      INHERIT
+    }
+    export enum FontWeight{
+      NORMAL,
+      BOLD,
+      BOLDER,
+      LIGHTER,
+      ITEM100,
+      ITEM200,
+      ITEM300,
+      ITEM400,
+      ITEM500,
+      ITEM600,
+      ITEM700,
+      ITEM800,
+      ITEM900,
+      INHERIT
+    }
     /**
      * Represents any object which fills an area.
      * @class yfiles.view.Fill
@@ -13853,7 +15416,7 @@ declare namespace system{
       freeze():void;
       /**
        * Determines if this instance is frozen.
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       isFrozen():boolean;
       /**
@@ -15906,25 +17469,25 @@ declare namespace system{
       static $class:yfiles.lang.Class;
     }
     /**
-     *
+     * 
      * @class yfiles.view.ColorExtension
      * @extends {yfiles.graphml.MarkupExtension}
      */
     export interface ColorExtension extends yfiles.graphml.MarkupExtension{}
     export class ColorExtension {
       /**
-       *
+       * 
        * @param {yfiles.view.Color} color
        * @constructor
        */
       constructor(color:yfiles.view.Color);
       /**
-       *
+       * 
        * @constructor
        */
       constructor();
       /**
-       *
+       * 
        * @type {string}
        */
       value:string;
@@ -16411,7 +17974,7 @@ declare namespace system{
       freeze():void;
       /**
        * Determines if this instance is frozen.
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       isFrozen():boolean;
       /**
@@ -16728,11 +18291,11 @@ declare namespace system{
        */
       constructor(options?:{startPoint?:yfiles.geometry.Point,endPoint?:yfiles.geometry.Point,spreadMethod?:yfiles.view.GradientSpreadMethod,gradientStops?:Array<any>});
       /**
-       *
+       * 
        * @param {yfiles.view.ICanvasContext} context
        * @param {Node} item
        * @param {string} id
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       accept(context:yfiles.view.ICanvasContext,item:Node,id:string):boolean;
       /**
@@ -16816,21 +18379,21 @@ declare namespace system{
        */
       constructor();
       /**
-       *
+       * 
        * @param {yfiles.view.ICanvasContext} context
        * @param {Node} node
        * @param {string} id
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       accept(context:yfiles.view.ICanvasContext,node:Node,id:string):boolean;
       /**
-       *
+       * 
        * @param {yfiles.view.ICanvasContext} context
-       * @returns {SVGElement}
+       * @returns {SVGElement} 
        */
       createDefsElement(context:yfiles.view.ICanvasContext):SVGElement;
       /**
-       *
+       * 
        * @param {yfiles.view.ICanvasContext} context
        * @param {SVGElement} oldElement
        */
@@ -16921,11 +18484,11 @@ declare namespace system{
        */
       constructor(options?:{center?:yfiles.geometry.Point,radiusX?:number,radiusY?:number,spreadMethod?:yfiles.view.GradientSpreadMethod,gradientOrigin?:yfiles.geometry.Point,gradientStops?:Array<any>});
       /**
-       *
+       * 
        * @param {yfiles.view.ICanvasContext} context
        * @param {Node} item
        * @param {string} id
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       accept(context:yfiles.view.ICanvasContext,item:Node,id:string):boolean;
       /**
@@ -17242,1570 +18805,6 @@ declare namespace system{
     export class Visual {
       static $class:yfiles.lang.Class;
     }
-    export enum MouseEventTypes{
-      /**
-       * Not a mouse event.
-       */
-      NONE,
-      /**
-       * The mouse has been moved.
-       */
-      MOVE,
-      /**
-       * The mouse has been dragged, which means that it has been moved while at least one button has been pressed.
-       */
-      DRAG,
-      /**
-       * A button has been pressed.
-       */
-      DOWN,
-      /**
-       * A button has been released.
-       * <p>
-       * If there was no drag event since the last press event, this will result in a click.
-       * </p>
-       */
-      UP,
-      /**
-       * The mouse has entered the control's bounds.
-       */
-      ENTER,
-      /**
-       * The mouse has exited the control's bounds.
-       */
-      LEAVE,
-      /**
-       * The mouse wheel has been turned.
-       */
-      WHEEL,
-      /**
-       * A mouse click has been recognized.
-       * <p>
-       * This is the case if a press has directly been followed by a release.
-       * </p>
-       */
-      CLICK,
-      /**
-       * Mouse input capture has been lost.
-       * <p>
-       * This can happen during mouse drags, if any button is pressed and the focus is taken from the application or transferred
-       * to another component by other means then moving the mouse.
-       * </p>
-       */
-      LOST_CAPTURE
-    }
-    /**
-     * Complex event arguments that is used by the {@link yfiles.view.CanvasComponent} to indicate mouse events in world coordinates.
-     * @class yfiles.view.MouseEventArgs
-     * @extends {yfiles.lang.EventArgs}
-     */
-    export interface MouseEventArgs extends yfiles.lang.EventArgs{}
-    export class MouseEventArgs {
-      /**
-       * Constructs a new mouse event argument.
-       * @param {yfiles.view.MouseEventTypes} eventType The type of the event
-       * @param {yfiles.geometry.Point} location the position of the mouse in world coordinates at the time of the event
-       * @param {yfiles.view.MouseButtons} [changedButtons=yfiles.view.MouseButtons.NONE] the mouse buttons that have changed state if the type of event is {@link yfiles.view.MouseEventTypes#DOWN} or
-       * {@link yfiles.view.MouseEventTypes#UP}
-       * @param {yfiles.view.ModifierKeys} [changedModifiers=yfiles.view.ModifierKeys.NONE] the modifier Keys that have been changed
-       * @param {yfiles.view.MouseButtons} [buttons=yfiles.view.MouseButtons.NONE] the current state of the MouseButtons
-       * @param {yfiles.view.ModifierKeys} [modifiers=yfiles.view.ModifierKeys.NONE] the current state of the modifier Keys
-       * @param {number} [clickCount=0] the number of clicks this event represents, 2 for a double click
-       * @param {number} [mouseWheelDelta=0] the signed number of mouse wheel turn units
-       * @param {number} [scrollAmount=0] The number of lines to scroll, if <code>scrollType</code> is {@link yfiles.view.MouseWheelDeltaMode#LINES}.
-       * @param {yfiles.view.MouseWheelDeltaMode} [scrollType=yfiles.view.MouseWheelDeltaMode.LINES] The type of scrolling performed.
-       * @param {Event} originalEvent
-       * @constructor
-       */
-      constructor(originalEvent:Event,eventType:yfiles.view.MouseEventTypes,location:yfiles.geometry.Point,changedButtons?:yfiles.view.MouseButtons,changedModifiers?:yfiles.view.ModifierKeys,buttons?:yfiles.view.MouseButtons,modifiers?:yfiles.view.ModifierKeys,clickCount?:number,mouseWheelDelta?:number,scrollAmount?:number,scrollType?:yfiles.view.MouseWheelDeltaMode);
-      /**
-       * Constructs a new mouse event argument.
-       * @param {Object} options The parameters to pass.
-       * @param {yfiles.view.MouseEventTypes} options.eventType The type of the event
-       * @param {yfiles.geometry.Point} options.location the position of the mouse in world coordinates at the time of the event
-       * @param {yfiles.view.MouseButtons} [options.changedButtons=yfiles.view.MouseButtons.NONE] the mouse buttons that have changed state if the type of event is {@link yfiles.view.MouseEventTypes#DOWN} or
-       * {@link yfiles.view.MouseEventTypes#UP}
-       * @param {yfiles.view.ModifierKeys} [options.changedModifiers=yfiles.view.ModifierKeys.NONE] the modifier Keys that have been changed
-       * @param {yfiles.view.MouseButtons} [options.buttons=yfiles.view.MouseButtons.NONE] the current state of the MouseButtons
-       * @param {yfiles.view.ModifierKeys} [options.modifiers=yfiles.view.ModifierKeys.NONE] the current state of the modifier Keys
-       * @param {number} [options.clickCount=0] the number of clicks this event represents, 2 for a double click
-       * @param {number} [options.mouseWheelDelta=0] the signed number of mouse wheel turn units
-       * @param {number} [options.scrollAmount=0] The number of lines to scroll, if <code>scrollType</code> is {@link yfiles.view.MouseWheelDeltaMode#LINES}.
-       * @param {yfiles.view.MouseWheelDeltaMode} [options.scrollType=yfiles.view.MouseWheelDeltaMode.LINES] The type of scrolling performed.
-       * @param {Event} options.originalEvent
-       * @constructor
-       */
-      constructor(options:{originalEvent:Event,eventType:yfiles.view.MouseEventTypes,location:yfiles.geometry.Point,changedButtons?:yfiles.view.MouseButtons,changedModifiers?:yfiles.view.ModifierKeys,buttons?:yfiles.view.MouseButtons,modifiers?:yfiles.view.ModifierKeys,clickCount?:number,mouseWheelDelta?:number,scrollAmount?:number,scrollType?:yfiles.view.MouseWheelDeltaMode});
-      /**
-       * Sets this event's {@link yfiles.view.MouseEventArgs#defaultPrevented} property to <code>true</code> signalling that the event has been properly handled and any default behaviors should
-       * be prevented.
-       * <p>
-       * This will call the corresponding method on the {@link yfiles.view.MouseEventArgs#originalEvent original native event}.
-       * </p>
-       * @see yfiles.view.MouseEventArgs#defaultPrevented
-       */
-      preventDefault():void;
-      /**
-       * Gets the type of this event.
-       * @type {yfiles.view.MouseEventTypes}
-       */
-      eventType:yfiles.view.MouseEventTypes;
-      /**
-       * Returns the coordinates in the world coordinate space associated with this event.
-       * @type {yfiles.geometry.Point}
-       */
-      location:yfiles.geometry.Point;
-      /**
-       * Returns the number of clicks the current event represents if it is of type {@link yfiles.view.MouseEventTypes#CLICK}.
-       * @type {number}
-       */
-      clickCount:number;
-      /**
-       * Gets the signed number of mouse wheel turn units.
-       * <p>
-       * Note that this can, for high-precision mouse wheels, include fractional turns.
-       * </p>
-       * @type {number}
-       */
-      wheelDelta:number;
-      /**
-       * Gets the distance to scroll at once when {@link yfiles.view.MouseEventArgs#deltaMode} is {@link yfiles.view.MouseWheelDeltaMode#LINES}.
-       * <p>
-       * This is a system setting that only applies to scrolling (not zooming) and usually translates to the number of small
-       * scroll increments per scroll wheel notch.
-       * </p>
-       * <p>
-       * This property has a value of <code>1</code> if {@link yfiles.view.MouseEventArgs#deltaMode} is {@link yfiles.view.MouseWheelDeltaMode#PAGE}, as it is not applicable in that case.
-       * </p>
-       * @type {number}
-       */
-      scrollAmount:number;
-      /**
-       * Gets the scrolling behavior.
-       * <p>
-       * This is a system setting that only applies to scrolling (not zooming) and can be either
-       * {@link yfiles.view.MouseWheelDeltaMode#LINES}, in which case {@link yfiles.view.MouseEventArgs#scrollAmount} will contain the number of "lines" to scroll with each scroll
-       * wheel notch, or {@link yfiles.view.MouseWheelDeltaMode#PAGE} in which case a single scroll wheel notch should scroll a "page" at
-       * a time.
-       * </p>
-       * @type {yfiles.view.MouseWheelDeltaMode}
-       */
-      deltaMode:yfiles.view.MouseWheelDeltaMode;
-      /**
-       * Returns the modifier keys that have changed for this event.
-       * @see yfiles.view.MouseEventArgs#modifiers
-       * @type {yfiles.view.ModifierKeys}
-       */
-      changedModifiers:yfiles.view.ModifierKeys;
-      /**
-       * Returns the mouse buttons that have changed for this event.
-       * @see yfiles.view.MouseEventArgs#buttons
-       * @type {yfiles.view.MouseButtons}
-       */
-      changedButtons:yfiles.view.MouseButtons;
-      /**
-       * The state of the modifier keys at the time of the event creation.
-       * @type {yfiles.view.ModifierKeys}
-       */
-      modifiers:yfiles.view.ModifierKeys;
-      /**
-       * The state of the mouse buttons at the time of the event creation.
-       * @type {yfiles.view.MouseButtons}
-       */
-      buttons:yfiles.view.MouseButtons;
-      /**
-       * Gets the original DOM event associated with this event.
-       * @type {Event}
-       */
-      originalEvent:Event;
-      /**
-       * Gets a value indicating whether the default behaviors for this event have been prevented by a previous call to
-       * {@link yfiles.view.MouseEventArgs#preventDefault}.
-       * @type {boolean}
-       */
-      defaultPrevented:boolean;
-      static $class:yfiles.lang.Class;
-    }
-    export enum MouseWheelDeltaMode{
-      /**
-       * Scrolling should scroll a set number of lines per mouse wheel notch.
-       * @see yfiles.view.MouseEventArgs#scrollAmount
-       */
-      LINES,
-      /**
-       * Scrolling should scroll a single "page" per mouse wheel notch.
-       */
-      PAGE
-    }
-    export enum TouchEventTypes{
-      /**
-       * Not a touch event.
-       */
-      NONE,
-      /**
-       * A pointer has been moved.
-       */
-      MOVE,
-      /**
-       * A touch device went down.
-       */
-      DOWN,
-      /**
-       * A touch device went up.
-       */
-      UP,
-      /**
-       * A touch device has entered the control's bounds.
-       */
-      ENTER,
-      /**
-       * A touch device has exited the control's bounds.
-       */
-      LEAVE,
-      /**
-       * A touch tap has been recognized.
-       * <p>
-       * This is the case if a down has directly been followed by an up.
-       * </p>
-       */
-      TAP,
-      /**
-       * A long press has been recognized.
-       * <p>
-       * This is the case if a down has been held a certain amount of time without a move.
-       * </p>
-       */
-      LONG_PRESS,
-      /**
-       * Touch capture has been lost while the device was down. or sent to the background or similar actions.
-       * <p>
-       * This can be the case if the application or control is minimized
-       * </p>
-       */
-      LOST_CAPTURE
-    }
-    /**
-     * Complex event arguments that is used by the {@link yfiles.view.CanvasComponent} to indicate touch events in world coordinates.
-     * @class yfiles.view.TouchEventArgs
-     * @extends {yfiles.lang.EventArgs}
-     */
-    export interface TouchEventArgs extends yfiles.lang.EventArgs{}
-    export class TouchEventArgs {
-      /**
-       * Constructs a new touch event argument.
-       * @param {yfiles.view.TouchEventTypes} eventType The type of the event
-       * @param {yfiles.geometry.Point} location The position of the touch device in world coordinates at the time of the event
-       * @param {yfiles.view.TouchDevice} device The device the event was triggered by
-       * @param {Event} originalEvent
-       * @constructor
-       */
-      constructor(originalEvent:Event,eventType:yfiles.view.TouchEventTypes,location:yfiles.geometry.Point,device:yfiles.view.TouchDevice);
-      /**
-       * Constructs a new touch event argument.
-       * @param {yfiles.view.TouchEventTypes} eventType The type of the event
-       * @param {yfiles.geometry.Point} location The position of the touch device in world coordinates at the time of the event
-       * @param {yfiles.view.TouchDevice} device The device the event was triggered by
-       * @param {number} tapCount the number of taps this event represents, 2 for a double tap
-       * @param {Event} originalEvent
-       * @constructor
-       */
-      constructor(originalEvent:Event,eventType:yfiles.view.TouchEventTypes,location:yfiles.geometry.Point,device:yfiles.view.TouchDevice,tapCount:number);
-      /**
-       * Sets this event's {@link yfiles.view.TouchEventArgs#defaultPrevented} property to <code>true</code> signalling that the event has been properly handled and any default behaviors should
-       * be prevented.
-       * <p>
-       * This will call the corresponding method on the {@link yfiles.view.TouchEventArgs#originalEvent original native event}.
-       * </p>
-       * @see yfiles.view.TouchEventArgs#defaultPrevented
-       */
-      preventDefault():void;
-      /**
-       * Gets the type of this event.
-       * @type {yfiles.view.TouchEventTypes}
-       */
-      eventType:yfiles.view.TouchEventTypes;
-      /**
-       * Returns the location represented by this event in world coordinates.
-       * @type {yfiles.geometry.Point}
-       */
-      location:yfiles.geometry.Point;
-      /**
-       * Returns the touch device associated with this event.
-       * @type {yfiles.view.TouchDevice}
-       */
-      device:yfiles.view.TouchDevice;
-      /**
-       * Returns the number of taps the current event represents if it is of type {@link yfiles.view.TouchEventTypes#TAP}.
-       * @type {number}
-       */
-      tapCount:number;
-      /**
-       * Gets the original DOM event associated with this event.
-       * @type {Event}
-       */
-      originalEvent:Event;
-      /**
-       * Gets a value indicating whether the default behaviors for this event have been prevented by a previous call to
-       * {@link yfiles.view.TouchEventArgs#preventDefault}.
-       * @type {boolean}
-       */
-      defaultPrevented:boolean;
-      static $class:yfiles.lang.Class;
-    }
-    /**
-     * The representation of a touch point on the screen.
-     * @class yfiles.view.TouchDevice
-     */
-    export interface TouchDevice extends Object{}
-    export class TouchDevice {
-      /**
-       * Gets the device's index
-       * @type {number}
-       */
-      deviceIndex:number;
-      /**
-       * Gets a value indicating whether this device is the primary one.
-       * <p>
-       * If {@link yfiles.view.TouchDevice#deviceIndex} is <code>0</code> this property has the value <code>true</code>, otherwise <code>false</code>.
-       * </p>
-       * @type {boolean}
-       */
-      isPrimaryDevice:boolean;
-      /**
-       * Gets the last device coordinate in the view coordinate system.
-       * @type {yfiles.geometry.Point}
-       */
-      lastViewCoordinate:yfiles.geometry.Point;
-      /**
-       * Gets the time of the last {@link yfiles.view.TouchEventArgs event} that was raised by this device.
-       * @type {Date}
-       */
-      lastEventTimeJS:Date;
-      /**
-       * Indicates if this device is currently down or not.
-       * <p>
-       * Default is <code>true</code>.
-       * </p>
-       * @type {boolean}
-       */
-      isDown:boolean;
-      static $class:yfiles.lang.Class;
-    }
-    /**
-     * The event argument class that is used by {@link yfiles.view.DragSource#addQueryContinueDragListener QueryContinueDrag}
-     * during drags to query the drag source whether the drag should be continued.
-     * @class yfiles.view.QueryContinueDragEventArgs
-     * @extends {yfiles.lang.EventArgs}
-     * @final
-     */
-    export interface QueryContinueDragEventArgs extends yfiles.lang.EventArgs{}
-    export class QueryContinueDragEventArgs {
-      /**
-       * Gets or sets the action.
-       * @type {yfiles.view.DragAction}
-       */
-      action:yfiles.view.DragAction;
-      /**
-       * Gets a value indicating whether the escape key had been pressed.
-       * @type {boolean}
-       */
-      escapePressed:boolean;
-      /**
-       * Gets the current state of the keys.
-       * @type {yfiles.view.DragDropKeyStates}
-       */
-      keyStates:yfiles.view.DragDropKeyStates;
-      /**
-       * Gets or sets a value indicating whether this {@link yfiles.view.QueryContinueDragEventArgs} is handled.
-       * @type {boolean}
-       */
-      handled:boolean;
-      static $class:yfiles.lang.Class;
-    }
-    export enum DragAction{
-      /**
-       * Whether the drag should be continued.
-       */
-      CONTINUE,
-      /**
-       * Whether the drag should be finalized by an immediate drop.
-       */
-      DROP,
-      /**
-       * Whether the drag operation should be canceled.
-       */
-      CANCEL
-    }
-    /**
-     * Helper class for drag and drop support that is used for the source of drag and drop operations.
-     * @class yfiles.view.DragSource
-     */
-    export interface DragSource extends Object{}
-    export class DragSource {
-      /**
-       * Initializes a new instance of the {@link yfiles.view.DragSource} class setting the {@link yfiles.view.DragSource#source} property to the given element.
-       * @param {HTMLElement} source The source.
-       * @constructor
-       */
-      constructor(source:HTMLElement);
-      /**
-       * Cleans up by removing the association with the {@link yfiles.view.DragSource#source} element.
-       */
-      cleanUp():void;
-      /**
-       * Raises the {@link yfiles.view.DragSource#addQueryContinueDragListener QueryContinueDrag} event.
-       * <p>
-       * If the event is not {@link yfiles.view.QueryContinueDragEventArgs#handled handled}, a default logic will be applied: the drag operation is canceled if the left mouse button is
-       * released or escape has been pressed, otherwise the drag will be {@link yfiles.view.DragAction#CONTINUE continued}.
-       * </p>
-       * @param {yfiles.view.QueryContinueDragEventArgs} evt The {@link yfiles.view.QueryContinueDragEventArgs} instance containing the event data.
-       */
-      onQueryContinueDrag(evt:yfiles.view.QueryContinueDragEventArgs):void;
-      /**
-       * Initiates a new drag operation using the provided drag data and effects.
-       * <p>
-       * If <code>useCssCursors</code> is enabled, the following CSS classes are assigned to elements hovered during a drag operation,
-       * depending on the allowed drag-drop operations for these elements:
-       * </p>
-       * <ul>
-       * <li><code>yfiles-cursor-dragdrop-move</code></li>
-       * <li><code>yfiles-cursor-dragdrop-link</code></li>
-       * <li><code>yfiles-cursor-dragdrop-all</code></li>
-       * <li><code>yfiles-cursor-dragdrop-no-drop</code></li>
-       * </ul>
-       * @param {yfiles.view.DragDropItem} dragData The data to use for the drag.
-       * @param {yfiles.view.DragDropEffects} [dragDropEffects=yfiles.view.DragDropEffects.ALL] The allowed effects.
-       * @param {boolean} [useCssCursors=true] Whether to adjust the classes of elements being hovered over during the drag. The default is <code>true</code>.
-       */
-      startDrag(dragData:yfiles.view.DragDropItem,dragDropEffects?:yfiles.view.DragDropEffects,useCssCursors?:boolean):void;
-      /**
-       * Initiates a new drag operation using the provided drag data and effects.
-       * <p>
-       * If <code>useCssCursors</code> is enabled, the following CSS classes are assigned to elements hovered during a drag operation,
-       * depending on the allowed drag-drop operations for these elements:
-       * </p>
-       * <ul>
-       * <li><code>yfiles-cursor-dragdrop-move</code></li>
-       * <li><code>yfiles-cursor-dragdrop-link</code></li>
-       * <li><code>yfiles-cursor-dragdrop-all</code></li>
-       * <li><code>yfiles-cursor-dragdrop-no-drop</code></li>
-       * </ul>
-       * @param {Object} options The parameters to pass.
-       * @param {yfiles.view.DragDropItem} options.dragData The data to use for the drag.
-       * @param {yfiles.view.DragDropEffects} [options.dragDropEffects=yfiles.view.DragDropEffects.ALL] The allowed effects.
-       * @param {boolean} [options.useCssCursors=true] Whether to adjust the classes of elements being hovered over during the drag. The default is <code>true</code>.
-       */
-      startDrag(options:{dragData:yfiles.view.DragDropItem,dragDropEffects?:yfiles.view.DragDropEffects,useCssCursors?:boolean}):void;
-      /**
-       * Adds the given listener for the <code>QueryContinueDrag</code> event that occurs when the state of the {@link yfiles.view.DragDropKeyStates}
-       * has changed to query the source whether the drag operation should be continued.
-       * <p>
-       * Handlers should adjust the {@link yfiles.view.QueryContinueDragEventArgs#handled} and {@link yfiles.view.QueryContinueDragEventArgs#action} properties accordingly.
-       * </p>
-       * @param {function(Object, yfiles.view.QueryContinueDragEventArgs): void} listener The listener to add.
-       * @see yfiles.view.DragSource#removeQueryContinueDragListener
-       */
-      addQueryContinueDragListener(listener:(sender:Object,evt:yfiles.view.QueryContinueDragEventArgs)=>void):void;
-      /**
-       * Removes the given listener for the <code>QueryContinueDrag</code> event that occurs when the state of the {@link yfiles.view.DragDropKeyStates}
-       * has changed to query the source whether the drag operation should be continued.
-       * <p>
-       * Handlers should adjust the {@link yfiles.view.QueryContinueDragEventArgs#handled} and {@link yfiles.view.QueryContinueDragEventArgs#action} properties accordingly.
-       * </p>
-       * @param {function(Object, yfiles.view.QueryContinueDragEventArgs): void} listener The listener to remove.
-       * @see yfiles.view.DragSource#addQueryContinueDragListener
-       */
-      removeQueryContinueDragListener(listener:(sender:Object,evt:yfiles.view.QueryContinueDragEventArgs)=>void):void;
-      /**
-       * Gets or sets the source element from which drags can originate.
-       * <p>
-       * If the {@link yfiles.view.DragSource#allowDrag} property is enabled, this will automatically register mouse event handlers on the element that will recognize
-       * default drag gestures (press followed by drag) to {@link yfiles.view.DragSource#startDrag initiate a drag and drop operation}.
-       * </p>
-       * @default null
-       * @type {HTMLElement}
-       */
-      source:HTMLElement;
-      /**
-       * Gets or sets a value indicating whether default drag gestures should be automatically recognized on the {@link yfiles.view.DragSource#source}.
-       * @default false
-       * @type {boolean}
-       */
-      allowDrag:boolean;
-      /**
-       * Gets or sets the data that will be used for the {@link yfiles.view.DragSource#allowDrag automatic drag operation}.
-       * <p>
-       * If this data is not a {@link yfiles.view.DragDropItem}, the {@link yfiles.input.DropInputMode expected format} of the automatic drag operation will be <code>code</code>.
-       * </p>
-       * @default null
-       * @type {Object}
-       */
-      item:Object;
-      /**
-       * Gets or sets the {@link yfiles.view.DragSource#effectAllowed} that will be used for the {@link yfiles.view.DragSource#allowDrag automatic drag operation}.
-       * @default 7
-       * @type {yfiles.view.DragDropEffects}
-       */
-      effectAllowed:yfiles.view.DragDropEffects;
-      static $class:yfiles.lang.Class;
-    }
-    /**
-     * Helper class that plays the role of the target during a drag and drop operation that is initiated using {@link yfiles.view.DragSource#startDrag}
-     * in a {@link yfiles.view.DragSource}.
-     * @class yfiles.view.DropTarget
-     */
-    export interface DropTarget extends Object{}
-    export class DropTarget {
-      /**
-       * Initializes a new instance of the {@link yfiles.view.DropTarget} class.
-       * <p>
-       * In order to make the instance available to the drag and drop mechanisms, the {@link yfiles.view.DropTarget#setDropTarget} helper
-       * method should be used. If the optional <code>element</code> is passed in, it will automatically be registered.
-       * </p>
-       * @param {Element} [element=null] The element to optionally {@link yfiles.view.DropTarget#setDropTarget associate} with the new instance.
-       * @see yfiles.view.DropTarget#setDropTarget
-       * @see yfiles.view.DropTarget#getDropTarget
-       * @constructor
-       */
-      constructor(element?:Element);
-      /**
-       * Gets the {@link yfiles.view.DropTarget} instance associated with the given element.
-       * @param {Element} element The element to get the drop target instance of.
-       * @returns {yfiles.view.DropTarget} The associated instance or <code>null</code>.
-       * @see yfiles.view.DropTarget#setDropTarget
-       * @static
-       */
-      static getDropTarget(element:Element):yfiles.view.DropTarget;
-      /**
-       * Sets the drop target for the given element.
-       * @param {Element} element The element or <code>null</code> to register the drop target instance with.
-       * @param {yfiles.view.DropTarget} dropTarget The instance to attach to the element, <code>null</code> to remove the association from the element.
-       * @see yfiles.view.DropTarget#getDropTarget
-       * @static
-       */
-      static setDropTarget(element:Element,dropTarget:yfiles.view.DropTarget):void;
-      /**
-       * Adds the given listener for the <code>DragEnter</code> event that occurs when a drag enters the drop target.
-       * <p>
-       * The handler may adjust the {@link yfiles.view.DragEventArgs#dropEffect} and call {@link yfiles.view.DragEventArgs#handled}.
-       * </p>
-       * @param {function(Object, yfiles.view.DragEventArgs): void} listener The listener to add.
-       * @see yfiles.view.DropTarget#removeDragEnterListener
-       */
-      addDragEnterListener(listener:(sender:Object,evt:yfiles.view.DragEventArgs)=>void):void;
-      /**
-       * Removes the given listener for the <code>DragEnter</code> event that occurs when a drag enters the drop target.
-       * <p>
-       * The handler may adjust the {@link yfiles.view.DragEventArgs#dropEffect} and call {@link yfiles.view.DragEventArgs#handled}.
-       * </p>
-       * @param {function(Object, yfiles.view.DragEventArgs): void} listener The listener to remove.
-       * @see yfiles.view.DropTarget#addDragEnterListener
-       */
-      removeDragEnterListener(listener:(sender:Object,evt:yfiles.view.DragEventArgs)=>void):void;
-      /**
-       * Adds the given listener for the <code>DragLeave</code> event that occurs when a drag leaves the drop target.
-       * <p>
-       * The handler may adjust the {@link yfiles.view.DragEventArgs#dropEffect} and call {@link yfiles.view.DragEventArgs#handled}.
-       * </p>
-       * @param {function(Object, yfiles.view.DragEventArgs): void} listener The listener to add.
-       * @see yfiles.view.DropTarget#removeDragLeaveListener
-       */
-      addDragLeaveListener(listener:(sender:Object,evt:yfiles.view.DragEventArgs)=>void):void;
-      /**
-       * Removes the given listener for the <code>DragLeave</code> event that occurs when a drag leaves the drop target.
-       * <p>
-       * The handler may adjust the {@link yfiles.view.DragEventArgs#dropEffect} and call {@link yfiles.view.DragEventArgs#handled}.
-       * </p>
-       * @param {function(Object, yfiles.view.DragEventArgs): void} listener The listener to remove.
-       * @see yfiles.view.DropTarget#addDragLeaveListener
-       */
-      removeDragLeaveListener(listener:(sender:Object,evt:yfiles.view.DragEventArgs)=>void):void;
-      /**
-       * Adds the given listener for the <code>DragOver</code> event that occurs when a drag is being performed over the drop target.
-       * <p>
-       * The handler may adjust the {@link yfiles.view.DragEventArgs#dropEffect} and call {@link yfiles.view.DragEventArgs#handled}.
-       * </p>
-       * @param {function(Object, yfiles.view.DragEventArgs): void} listener The listener to add.
-       * @see yfiles.view.DropTarget#removeDragOverListener
-       */
-      addDragOverListener(listener:(sender:Object,evt:yfiles.view.DragEventArgs)=>void):void;
-      /**
-       * Removes the given listener for the <code>DragOver</code> event that occurs when a drag is being performed over the drop target.
-       * <p>
-       * The handler may adjust the {@link yfiles.view.DragEventArgs#dropEffect} and call {@link yfiles.view.DragEventArgs#handled}.
-       * </p>
-       * @param {function(Object, yfiles.view.DragEventArgs): void} listener The listener to remove.
-       * @see yfiles.view.DropTarget#addDragOverListener
-       */
-      removeDragOverListener(listener:(sender:Object,evt:yfiles.view.DragEventArgs)=>void):void;
-      /**
-       * Adds the given listener for the <code>Drop</code> event that occurs when the drop operation is performed on the drop target.
-       * <p>
-       * The handler may adjust the {@link yfiles.view.DragEventArgs#dropEffect} and call {@link yfiles.view.DragEventArgs#handled}.
-       * </p>
-       * @param {function(Object, yfiles.view.DragEventArgs): void} listener The listener to add.
-       * @see yfiles.view.DropTarget#removeDropListener
-       */
-      addDropListener(listener:(sender:Object,evt:yfiles.view.DragEventArgs)=>void):void;
-      /**
-       * Removes the given listener for the <code>Drop</code> event that occurs when the drop operation is performed on the drop target.
-       * <p>
-       * The handler may adjust the {@link yfiles.view.DragEventArgs#dropEffect} and call {@link yfiles.view.DragEventArgs#handled}.
-       * </p>
-       * @param {function(Object, yfiles.view.DragEventArgs): void} listener The listener to remove.
-       * @see yfiles.view.DropTarget#addDropListener
-       */
-      removeDropListener(listener:(sender:Object,evt:yfiles.view.DragEventArgs)=>void):void;
-      /**
-       * Gets or sets a value indicating whether dropping to this target is currently allowed.
-       * @type {boolean}
-       */
-      allowDrop:boolean;
-      static $class:yfiles.lang.Class;
-    }
-    /**
-     * A container for {@link yfiles.view.DashStyle#dashes} and an {@link yfiles.view.DashStyle#offset}.
-     * <p>
-     * All of these values are in terms of multiples of the the thickness of a
-     * {@link yfiles.view.Stroke}. This is different from the corresponding properties of a SVG stroke.
-     * </p>
-     * @class yfiles.view.DashStyle
-     */
-    export interface DashStyle extends Object{}
-    export class DashStyle {
-      /**
-       * Initializes a new instance of the {@link yfiles.view.DashStyle} class using the provided dashes and offset.
-       * @param {Array.<number>} dashes The dashes.
-       * @param {number} offset The offset.
-       * @constructor
-       */
-      constructor(dashes:number[],offset:number);
-      /**
-       * Initializes a new instance of the {@link yfiles.view.DashStyle} class using an empty {@link yfiles.view.DashStyle#dashes} and zero {@link yfiles.view.DashStyle#offset}.
-       * @constructor
-       */
-      constructor();
-      /**
-       * Clones this instance by returning a {@link Object#memberwiseClone} or this in case this instance is already {@link yfiles.view.DashStyle#isFrozen frozen}.
-       * @returns {Object} An instance of the same type as this instance.
-       */
-      clone():Object;
-      /**
-       * Freezes this instance.
-       * <p>
-       * Freezing an object makes it immutable, which can result in performance enhancements.
-       * </p>
-       */
-      freeze():void;
-      /**
-       * Determines if this instance is frozen.
-       * @returns {boolean}
-       */
-      isFrozen():boolean;
-      /**
-       * Gets or sets the dashes.
-       * @type {yfiles.collections.List.<number>}
-       */
-      dashes:yfiles.collections.List<number>;
-      /**
-       * Gets or sets the offset.
-       * @type {number}
-       */
-      offset:number;
-      /**
-       * Gets the dash style with a single dash.
-       * <p>
-       * This style is designed for dash caps that extend into the 'gaps' like {@link yfiles.view.LineCap#SQUARE} and
-       * {@link yfiles.view.LineCap#ROUND}. A pen with this style doesn't look as expected if its dash cap is {@link yfiles.view.LineCap#FLAT}.
-       * Since {@link yfiles.view.LineCap#FLAT} is the default value, you should explicitly set another value.
-       * </p>
-       */
-      static DASH:yfiles.view.DashStyle;
-      /**
-       * Gets the dash style with a single dash and dot.
-       * <p>
-       * This style is designed for dash caps that extend into the 'gaps' like {@link yfiles.view.LineCap#SQUARE} and
-       * {@link yfiles.view.LineCap#ROUND}. A pen with this style doesn't contain visible dots if its dash cap is
-       * {@link yfiles.view.LineCap#FLAT}. Since {@link yfiles.view.LineCap#FLAT} is the default value, you should explicitly set another value.
-       * </p>
-       */
-      static DASH_DOT:yfiles.view.DashStyle;
-      /**
-       * Gets the dash style with a single dash and two dots.
-       * <p>
-       * This style is designed for dash caps that extend into the 'gaps' like {@link yfiles.view.LineCap#SQUARE} and
-       * {@link yfiles.view.LineCap#ROUND}. A pen with this style doesn't contain visible dots if its dash cap is
-       * {@link yfiles.view.LineCap#FLAT}. Since {@link yfiles.view.LineCap#FLAT} is the default value, you should explicitly set another value.
-       * </p>
-       */
-      static DASH_DOT_DOT:yfiles.view.DashStyle;
-      /**
-       * Gets the dash style with a single dot.
-       * <p>
-       * This style is designed for dash caps that extend into the 'gaps' like {@link yfiles.view.LineCap#SQUARE} and
-       * {@link yfiles.view.LineCap#ROUND}. A pen with this style doesn't contain visible dots if its dash cap is
-       * {@link yfiles.view.LineCap#FLAT}. Since {@link yfiles.view.LineCap#FLAT} is the default value, you should explicitly set another value.
-       * </p>
-       */
-      static DOT:yfiles.view.DashStyle;
-      /**
-       * Gets the solid dash style with no dashes.
-       */
-      static SOLID:yfiles.view.DashStyle;
-      static $class:yfiles.lang.Class;
-    }
-    /**
-     * The default implementation of a data object for the {@link yfiles.input.DropInputMode}.
-     * @class yfiles.view.DragDropItem
-     * @final
-     */
-    export interface DragDropItem extends Object{}
-    export class DragDropItem {
-      /**
-       * Initializes a new instance of the {@link yfiles.view.DragDropItem} class and sets the provided data item for the specified
-       * format.
-       * @param {string} [format=null] The format.
-       * @param {Object} [data=null] The data item.
-       * @see yfiles.view.DragDropItem#setData
-       * @constructor
-       */
-      constructor(format?:string,data?:Object);
-      /**
-       * Initializes a new instance of the {@link yfiles.view.DragDropItem} class and sets the provided data item for the specified
-       * format.
-       * @param {Object} options The parameters to pass.
-       * @param {string} [options.format=null] The format.
-       * @param {Object} [options.data=null] The data item.
-       * @see yfiles.view.DragDropItem#setData
-       * @constructor
-       */
-      constructor(options:{format?:string,data?:Object});
-      /**
-       * Gets the data item for the given format.
-       * @param {string} format The format.
-       * @returns {Object} The data item that is stored for this format, or <code>null</code> if no such item exists.
-       * @see yfiles.view.DragDropItem#setData
-       */
-      getData(format:string):Object;
-      /**
-       * Sets the data item for the given format.
-       * @param {string} format The format.
-       * @param {Object} data The data item.
-       * @see yfiles.view.DragDropItem#getData
-       */
-      setData(format:string,data:Object):void;
-      /**
-       * Gets the types of the data items stored in this instance.
-       * @type {Array.<string>}
-       */
-      types:string[];
-      static $class:yfiles.lang.Class;
-    }
-    /**
-     * A utility class that holds all properties of a {@link yfiles.view.Stroke}.
-     * @class yfiles.view.Stroke
-     * @implements {yfiles.lang.ICloneable}
-     * @final
-     */
-    export interface Stroke extends Object,yfiles.lang.ICloneable{}
-    export class Stroke {
-      /**
-       * Initializes a new instance of the {@link yfiles.view.Stroke} class using the given brush and thickness.
-       * @param {yfiles.view.Fill} [fill=null] The brush.
-       * @param {number} [thickness=1.0] The thickness.
-       * @constructor
-       */
-      constructor(fill?:yfiles.view.Fill,thickness?:number);
-      /**
-       * Initializes a new instance of the {@link yfiles.view.Stroke} class using the given brush and thickness.
-       * @param {Object} options The parameters to pass.
-       * @param {yfiles.view.Fill} [options.fill=null] The brush.
-       * @param {number} [options.thickness=1.0] The thickness.
-       * @param {yfiles.view.LineCap} options.lineCap The dash cap.
-       * <p>
-       * This option sets the {@link yfiles.view.Stroke#lineCap} property on the created object.
-       * </p>
-       * @param {yfiles.view.DashStyle} options.dashStyle The dash style for the {@link yfiles.view.Stroke}.
-       * <p>
-       * This option sets the {@link yfiles.view.Stroke#dashStyle} property on the created object.
-       * </p>
-       * @param {yfiles.view.LineJoin} options.lineJoin The line join property.
-       * <p>
-       * This option sets the {@link yfiles.view.Stroke#lineJoin} property on the created object.
-       * </p>
-       * @param {number} options.miterLimit The miter limit.
-       * <p>
-       * This option sets the {@link yfiles.view.Stroke#miterLimit} property on the created object.
-       * </p>
-       * @constructor
-       */
-      constructor(options:{fill?:yfiles.view.Fill,thickness?:number,lineCap?:yfiles.view.LineCap,dashStyle?:yfiles.view.DashStyle,lineJoin?:yfiles.view.LineJoin,miterLimit?:number});
-      /**
-       * Assigns the stroke defined by this instance to the given <code>element</code>.
-       * @param {SVGElement} element The element whose stroke should be set.
-       * @param {yfiles.view.ICanvasContext} context The context.
-       */
-      applyTo(element:SVGElement,context:yfiles.view.ICanvasContext):void;
-      /**
-       * Clones this instance by returning a {@link Object#memberwiseClone} or this in case this instance is already {@link yfiles.view.Stroke#isFrozen frozen}.
-       * @returns {Object} An instance of the same type as this instance.
-       */
-      clone():Object;
-      /**
-       * Clones the current value of this instance to a new unfrozen {@link yfiles.view.Stroke}.
-       * @returns {yfiles.view.Stroke}
-       */
-      cloneCurrentValue():yfiles.view.Stroke;
-      /**
-       * Freezes this instance.
-       * <p>
-       * Freezing an object makes it immutable, which can result in performance enhancements.
-       * </p>
-       */
-      freeze():void;
-      /**
-       * Determines if this instance is frozen.
-       * @returns {boolean}
-       */
-      isFrozen():boolean;
-      /**
-       * Gets or sets the brush for the {@link yfiles.view.Stroke}.
-       * @default 'Black'
-       * @type {yfiles.view.Fill}
-       */
-      fill:yfiles.view.Fill;
-      /**
-       * Gets or sets the dash cap.
-       * @default 1
-       * @type {yfiles.view.LineCap}
-       */
-      lineCap:yfiles.view.LineCap;
-      /**
-       * Gets or sets the line join property.
-       * @default 2
-       * @type {yfiles.view.LineJoin}
-       */
-      lineJoin:yfiles.view.LineJoin;
-      /**
-       * Gets or sets the dash style for the {@link yfiles.view.Stroke}.
-       * <p>
-       * The visual appearance of the 'dashes' and 'gaps' specified by this property depends on the value of the property {@link yfiles.view.Stroke#lineCap}, too.
-       * </p>
-       * <p>
-       * The predefined dash styles are designed for dash caps that extend into the 'gaps' like {@link yfiles.view.LineCap#SQUARE} and
-       * {@link yfiles.view.LineCap#ROUND}. With {@link yfiles.view.LineCap#FLAT}, the dashes might not look like expected, for example {@link yfiles.view.DashStyle#DOT} will not
-       * be visible at all. Since {@link yfiles.view.LineCap#FLAT} is the default value, you should explicitly set another value in this
-       * case.
-       * </p>
-       * @default 'Solid'
-       * @type {yfiles.view.DashStyle}
-       */
-      dashStyle:yfiles.view.DashStyle;
-      /**
-       * Gets or sets the miter limit.
-       * @default 10.0
-       * @type {number}
-       */
-      miterLimit:number;
-      /**
-       * Gets or sets the thickness of the stroke.
-       * @default 1.0
-       * @type {number}
-       */
-      thickness:number;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#ALICE_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static ALICE_BLUE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#ANTIQUE_WHITE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static ANTIQUE_WHITE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#AQUA} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static AQUA:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#AQUAMARINE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static AQUAMARINE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#AZURE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static AZURE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#BEIGE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static BEIGE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#BISQUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static BISQUE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#BLACK} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static BLACK:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#BLANCHED_ALMOND} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static BLANCHED_ALMOND:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static BLUE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#BLUE_VIOLET} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static BLUE_VIOLET:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#BROWN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static BROWN:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#BURLY_WOOD} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static BURLY_WOOD:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#CADET_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static CADET_BLUE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#CHARTREUSE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static CHARTREUSE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#CHOCOLATE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static CHOCOLATE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#CORAL} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static CORAL:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#CORNFLOWER_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static CORNFLOWER_BLUE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#CORNSILK} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static CORNSILK:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#CRIMSON} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static CRIMSON:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#CYAN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static CYAN:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static DARK_BLUE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_CYAN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static DARK_CYAN:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_GOLDENROD} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static DARK_GOLDENROD:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_GRAY} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static DARK_GRAY:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_GREEN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static DARK_GREEN:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_KHAKI} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static DARK_KHAKI:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_MAGENTA} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static DARK_MAGENTA:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_OLIVE_GREEN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static DARK_OLIVE_GREEN:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_ORANGE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static DARK_ORANGE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_ORCHID} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static DARK_ORCHID:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_RED} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static DARK_RED:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_SALMON} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static DARK_SALMON:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_SEA_GREEN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static DARK_SEA_GREEN:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_SLATE_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static DARK_SLATE_BLUE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_SLATE_GRAY} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static DARK_SLATE_GRAY:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_TURQUOISE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static DARK_TURQUOISE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_VIOLET} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static DARK_VIOLET:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DEEP_PINK} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static DEEP_PINK:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DEEP_SKY_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static DEEP_SKY_BLUE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DIM_GRAY} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static DIM_GRAY:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DODGER_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static DODGER_BLUE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#FIREBRICK} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static FIREBRICK:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#FLORAL_WHITE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static FLORAL_WHITE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#FOREST_GREEN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static FOREST_GREEN:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#FUCHSIA} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static FUCHSIA:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#GAINSBORO} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static GAINSBORO:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#GHOST_WHITE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static GHOST_WHITE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#GOLD} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static GOLD:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#GOLDENROD} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static GOLDENROD:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#GRAY} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static GRAY:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#GREEN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static GREEN:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#GREEN_YELLOW} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static GREEN_YELLOW:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#HONEYDEW} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static HONEYDEW:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#HOT_PINK} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static HOT_PINK:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#INDIAN_RED} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static INDIAN_RED:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#INDIGO} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static INDIGO:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#IVORY} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static IVORY:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#KHAKI} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static KHAKI:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LAVENDER} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static LAVENDER:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LAVENDER_BLUSH} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static LAVENDER_BLUSH:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LAWN_GREEN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static LAWN_GREEN:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LEMON_CHIFFON} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static LEMON_CHIFFON:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LIGHT_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static LIGHT_BLUE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LIGHT_CORAL} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static LIGHT_CORAL:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LIGHT_CYAN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static LIGHT_CYAN:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LIGHT_GOLDENROD_YELLOW} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static LIGHT_GOLDENROD_YELLOW:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LIGHT_GRAY} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static LIGHT_GRAY:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LIGHT_GREEN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static LIGHT_GREEN:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LIGHT_PINK} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static LIGHT_PINK:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LIGHT_SALMON} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static LIGHT_SALMON:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LIGHT_SEA_GREEN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static LIGHT_SEA_GREEN:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LIGHT_SKY_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static LIGHT_SKY_BLUE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LIGHT_SLATE_GRAY} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static LIGHT_SLATE_GRAY:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LIGHT_STEEL_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static LIGHT_STEEL_BLUE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LIGHT_YELLOW} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static LIGHT_YELLOW:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LIME} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static LIME:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LIME_GREEN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static LIME_GREEN:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LINEN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static LINEN:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#MAGENTA} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static MAGENTA:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#MAROON} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static MAROON:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#MEDIUM_AQUAMARINE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static MEDIUM_AQUAMARINE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#MEDIUM_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static MEDIUM_BLUE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#MEDIUM_ORCHID} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static MEDIUM_ORCHID:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#MEDIUM_PURPLE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static MEDIUM_PURPLE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#MEDIUM_SEA_GREEN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static MEDIUM_SEA_GREEN:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#MEDIUM_SLATE_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static MEDIUM_SLATE_BLUE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#MEDIUM_SPRING_GREEN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static MEDIUM_SPRING_GREEN:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#MEDIUM_TURQUOISE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static MEDIUM_TURQUOISE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#MEDIUM_VIOLET_RED} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static MEDIUM_VIOLET_RED:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#MIDNIGHT_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static MIDNIGHT_BLUE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#MINT_CREAM} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static MINT_CREAM:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#MISTY_ROSE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static MISTY_ROSE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#MOCCASIN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static MOCCASIN:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#NAVAJO_WHITE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static NAVAJO_WHITE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#NAVY} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static NAVY:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#OLD_LACE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static OLD_LACE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#OLIVE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static OLIVE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#OLIVE_DRAB} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static OLIVE_DRAB:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#ORANGE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static ORANGE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#ORANGE_RED} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static ORANGE_RED:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#ORCHID} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static ORCHID:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#PALE_GOLDENROD} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static PALE_GOLDENROD:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#PALE_GREEN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static PALE_GREEN:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#PALE_TURQUOISE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static PALE_TURQUOISE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#PALE_VIOLET_RED} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static PALE_VIOLET_RED:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#PAPAYA_WHIP} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static PAPAYA_WHIP:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#PEACH_PUFF} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static PEACH_PUFF:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#PERU} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static PERU:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#PINK} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static PINK:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#PLUM} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static PLUM:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#POWDER_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static POWDER_BLUE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#PURPLE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static PURPLE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#RED} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static RED:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#ROSY_BROWN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static ROSY_BROWN:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#ROYAL_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static ROYAL_BLUE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#SADDLE_BROWN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static SADDLE_BROWN:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#SALMON} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static SALMON:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#SANDY_BROWN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static SANDY_BROWN:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#SEA_GREEN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static SEA_GREEN:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#SEA_SHELL} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static SEA_SHELL:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#SIENNA} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static SIENNA:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#SILVER} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static SILVER:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#SKY_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static SKY_BLUE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#SLATE_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static SLATE_BLUE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#SLATE_GRAY} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static SLATE_GRAY:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#SNOW} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static SNOW:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#SPRING_GREEN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static SPRING_GREEN:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#STEEL_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static STEEL_BLUE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#TAN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static TAN:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#TEAL} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static TEAL:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#THISTLE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static THISTLE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#TOMATO} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static TOMATO:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#TRANSPARENT} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static TRANSPARENT:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#TURQUOISE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static TURQUOISE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#VIOLET} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static VIOLET:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#WHEAT} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static WHEAT:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#WHITE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static WHITE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#WHITE_SMOKE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static WHITE_SMOKE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#YELLOW} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static YELLOW:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#YELLOW_GREEN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static YELLOW_GREEN:yfiles.view.Stroke;
-      static $class:yfiles.lang.Class;
-    }
-    /**
-     * Describes a font, with size, family, style, weight and line spacing.
-     * @class yfiles.view.Font
-     */
-    export interface Font extends Object{}
-    export class Font {
-      /**
-       * Initializes a new instance of the {@link yfiles.view.Font} class with size 10, "Arial" family, normal weight and style and line
-       * spacing <code>0.5</code>, or the given values.
-       * @param {string} [fontFamily=null]
-       * @param {number} [fontSize=10]
-       * @param {yfiles.view.FontStyle} [fontStyle=null]
-       * @param {yfiles.view.FontWeight} [fontWeight=null]
-       * @param {number} [lineSpacing=0.5]
-       * @param {yfiles.view.TextDecoration} [textDecoration=null]
-       * @see yfiles.view.Font#createCopy
-       * @constructor
-       */
-      constructor(fontFamily?:string,fontSize?:number,fontStyle?:yfiles.view.FontStyle,fontWeight?:yfiles.view.FontWeight,lineSpacing?:number,textDecoration?:yfiles.view.TextDecoration);
-      /**
-       * Initializes a new instance of the {@link yfiles.view.Font} class with size 10, "Arial" family, normal weight and style and line
-       * spacing <code>0.5</code>, or the given values.
-       * @param {Object} options The parameters to pass.
-       * @param {string} [options.fontFamily=null]
-       * @param {number} [options.fontSize=10]
-       * @param {yfiles.view.FontStyle} [options.fontStyle=null]
-       * @param {yfiles.view.FontWeight} [options.fontWeight=null]
-       * @param {number} [options.lineSpacing=0.5]
-       * @param {yfiles.view.TextDecoration} [options.textDecoration=null]
-       * @see yfiles.view.Font#createCopy
-       * @constructor
-       */
-      constructor(options:{fontFamily?:string,fontSize?:number,fontStyle?:yfiles.view.FontStyle,fontWeight?:yfiles.view.FontWeight,lineSpacing?:number,textDecoration?:yfiles.view.TextDecoration});
-      /**
-       * Assigns the text properties of this instance to the given text element.
-       * @param {SVGTextElement} textElement The text element to assign set the {@link yfiles.view.Font} on.
-       */
-      applyTo(textElement:SVGTextElement):void;
-      /**
-       * Creates a copy with the values of this instance or optionally the explicitly specified values.
-       * @param {string} [fontFamily=null] The font family to use for the copy.
-       * @param {number} [fontSize=-1] The font size to use for the copy.
-       * @param {yfiles.view.FontStyle} [fontStyle=null] The font style to use for the copy.
-       * @param {yfiles.view.FontWeight} [fontWeight=null] The font weight to use for the copy.
-       * @param {number} [lineSpacing=-1] The line spacing to use for the copy.
-       * @param {yfiles.view.TextDecoration} [textDecoration=null] The text decoration to use for the copy.
-       * @returns {yfiles.view.Font} A new {@link yfiles.view.Font} instance.
-       */
-      createCopy(fontFamily?:string,fontSize?:number,fontStyle?:yfiles.view.FontStyle,fontWeight?:yfiles.view.FontWeight,lineSpacing?:number,textDecoration?:yfiles.view.TextDecoration):yfiles.view.Font;
-      /**
-       * Creates a copy with the values of this instance or optionally the explicitly specified values.
-       * @param {Object} options The parameters to pass.
-       * @param {string} [options.fontFamily=null] The font family to use for the copy.
-       * @param {number} [options.fontSize=-1] The font size to use for the copy.
-       * @param {yfiles.view.FontStyle} [options.fontStyle=null] The font style to use for the copy.
-       * @param {yfiles.view.FontWeight} [options.fontWeight=null] The font weight to use for the copy.
-       * @param {number} [options.lineSpacing=-1] The line spacing to use for the copy.
-       * @param {yfiles.view.TextDecoration} [options.textDecoration=null] The text decoration to use for the copy.
-       * @returns {yfiles.view.Font} A new {@link yfiles.view.Font} instance.
-       */
-      createCopy(options:{fontFamily?:string,fontSize?:number,fontStyle?:yfiles.view.FontStyle,fontWeight?:yfiles.view.FontWeight,lineSpacing?:number,textDecoration?:yfiles.view.TextDecoration}):yfiles.view.Font;
-      /**
-       * Gets the size of the font.
-       * <p>
-       * The font size is interpreted as px.
-       * </p>
-       * @default 10
-       * @type {number}
-       */
-      fontSize:number;
-      /**
-       * Gets or sets the font family.
-       * @default 'Arial'
-       * @type {string}
-       */
-      fontFamily:string;
-      /**
-       * Gets or sets the font style.
-       * @default 0
-       * @type {yfiles.view.FontStyle}
-       */
-      fontStyle:yfiles.view.FontStyle;
-      /**
-       * Gets or sets the font weight.
-       * @default 0
-       * @type {yfiles.view.FontWeight}
-       */
-      fontWeight:yfiles.view.FontWeight;
-      /**
-       * Gets or sets the line spacing.
-       * <p>
-       * The value is interpreted as parts of the line height.
-       * </p>
-       * @default 0.5
-       * @type {number}
-       */
-      lineSpacing:number;
-      /**
-       * Gets or sets the text decoration.
-       * @default 0
-       * @type {yfiles.view.TextDecoration}
-       */
-      textDecoration:yfiles.view.TextDecoration;
-      static $class:yfiles.lang.Class;
-    }
-    export enum FontStyle{
-      NORMAL,
-      ITALIC,
-      OBLIQUE,
-      INHERIT
-    }
-    export enum FontWeight{
-      NORMAL,
-      BOLD,
-      BOLDER,
-      LIGHTER,
-      ITEM100,
-      ITEM200,
-      ITEM300,
-      ITEM400,
-      ITEM500,
-      ITEM600,
-      ITEM700,
-      ITEM800,
-      ITEM900,
-      INHERIT
-    }
     /**
      * A component for displaying and editing an {@link yfiles.graph.IGraph}.
      * <p>
@@ -18816,12 +18815,12 @@ declare namespace system{
      * This class has bindings for the following {@link yfiles.input.ICommand}s.
      * </p>
      * <ul>
-     * <li>{@link yfiles.input.ICommand#FIT_GRAPH_BOUNDS_COMMAND} that invokes FitGraphBounds()</li>
-     * <li>{@link yfiles.input.ICommand#SET_CURRENT_ITEM_COMMAND} for setting the {@link yfiles.view.GraphComponent#currentItem}</li>
-     * <li>{@link yfiles.input.ICommand#ZOOM_TO_CURRENT_ITEM_COMMAND} for adjusting the {@link yfiles.view.CanvasComponent#viewport} to the {@link yfiles.view.GraphComponent#currentItem}</li>
+     * <li>{@link yfiles.input.ICommand#FIT_GRAPH_BOUNDS} that invokes FitGraphBounds()</li>
+     * <li>{@link yfiles.input.ICommand#SET_CURRENT_ITEM} for setting the {@link yfiles.view.GraphComponent#currentItem}</li>
+     * <li>{@link yfiles.input.ICommand#ZOOM_TO_CURRENT_ITEM} for adjusting the {@link yfiles.view.CanvasComponent#viewport} to the {@link yfiles.view.GraphComponent#currentItem}</li>
      * </ul>
      * <p>
-     * The {@link yfiles.input.ICommand#ZOOM_TO_CURRENT_ITEM_COMMAND} is enabled, if {@link yfiles.view.CanvasComponent#navigationCommandsEnabled} is <code>true</code>.
+     * The {@link yfiles.input.ICommand#ZOOM_TO_CURRENT_ITEM} is enabled, if {@link yfiles.view.CanvasComponent#navigationCommandsEnabled} is <code>true</code>.
      * </p>
      * <p>
      * The components that can be used to display and edit a model are discussed in the section
@@ -19017,7 +19016,7 @@ declare namespace system{
        * @param {yfiles.layout.ILayoutAlgorithm} layout
        * @param {yfiles.lang.TimeSpan} [morphDuration=null]
        * @param {yfiles.layout.LayoutData} [layoutData=null]
-       * @returns {Promise.<Object>}
+       * @returns {Promise.<Object>} 
        */
       morphLayout(layout:yfiles.layout.ILayoutAlgorithm,morphDuration?:yfiles.lang.TimeSpan,layoutData?:yfiles.layout.LayoutData):Promise<Object>;
       /**
@@ -19034,7 +19033,7 @@ declare namespace system{
        * @param {yfiles.layout.ILayoutAlgorithm} options.layout
        * @param {yfiles.lang.TimeSpan} [options.morphDuration=null]
        * @param {yfiles.layout.LayoutData} [options.layoutData=null]
-       * @returns {Promise.<Object>}
+       * @returns {Promise.<Object>} 
        */
       morphLayout(options:{layout:yfiles.layout.ILayoutAlgorithm,morphDuration?:yfiles.lang.TimeSpan,layoutData?:yfiles.layout.LayoutData}):Promise<Object>;
       /**
@@ -19174,34 +19173,34 @@ declare namespace system{
        */
       constructor();
       /**
-       *
+       * 
        * @param {Object} forUserObject
-       * @returns {yfiles.view.IBoundsProvider}
+       * @returns {yfiles.view.IBoundsProvider} 
        */
       getBoundsProvider(forUserObject:Object):yfiles.view.IBoundsProvider;
       /**
-       *
+       * 
        * @param {Object} forUserObject
-       * @returns {yfiles.input.IHitTestable}
+       * @returns {yfiles.input.IHitTestable} 
        */
       getHitTestable(forUserObject:Object):yfiles.input.IHitTestable;
       /**
-       *
+       * 
        * @param {Object} forUserObject
-       * @returns {yfiles.view.IVisibilityTestable}
+       * @returns {yfiles.view.IVisibilityTestable} 
        */
       getVisibilityTestable(forUserObject:Object):yfiles.view.IVisibilityTestable;
       /**
-       *
+       * 
        * @param {Object} forUserObject
-       * @returns {yfiles.view.IVisualCreator}
+       * @returns {yfiles.view.IVisualCreator} 
        */
       getVisualCreator(forUserObject:Object):yfiles.view.IVisualCreator;
       /**
-       *
+       * 
        * @param {yfiles.view.ICanvasContext} context
        * @param {yfiles.view.ICanvasObject} canvasObject
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       isDirty(context:yfiles.view.ICanvasContext,canvasObject:yfiles.view.ICanvasObject):boolean;
       /**
@@ -19359,7 +19358,7 @@ declare namespace system{
        * </p>
        * Type parameter <code>T</code>.
        * @param {yfiles.lang.Class} itemType
-       * @returns {yfiles.input.IHitTester.<T>}
+       * @returns {yfiles.input.IHitTester.<T>} 
        * @template T
        */
       createHitTester<T extends yfiles.graph.IModelItem>(itemType:yfiles.lang.Class):yfiles.input.IHitTester<T>;
@@ -19752,36 +19751,36 @@ declare namespace system{
        */
       constructor();
       /**
-       *
+       * 
        */
       clear():void;
       /**
        * Factory method that creates the {@link yfiles.view.DefaultSelectionModel.<T>} to use for the bends.
-       * @returns {yfiles.view.DefaultSelectionModel.<yfiles.graph.IBend>}
+       * @returns {yfiles.view.DefaultSelectionModel.<yfiles.graph.IBend>} 
        * @protected
        */
       createBendSelectionModel():yfiles.view.DefaultSelectionModel<yfiles.graph.IBend>;
       /**
        * Factory method that creates the {@link yfiles.view.DefaultSelectionModel.<T>} to use for the edges.
-       * @returns {yfiles.view.DefaultSelectionModel.<yfiles.graph.IEdge>}
+       * @returns {yfiles.view.DefaultSelectionModel.<yfiles.graph.IEdge>} 
        * @protected
        */
       createEdgeSelectionModel():yfiles.view.DefaultSelectionModel<yfiles.graph.IEdge>;
       /**
        * Factory method that creates the {@link yfiles.view.DefaultSelectionModel.<T>} to use for the labels.
-       * @returns {yfiles.view.DefaultSelectionModel.<yfiles.graph.ILabel>}
+       * @returns {yfiles.view.DefaultSelectionModel.<yfiles.graph.ILabel>} 
        * @protected
        */
       createLabelSelectionModel():yfiles.view.DefaultSelectionModel<yfiles.graph.ILabel>;
       /**
        * Factory method that creates the {@link yfiles.view.DefaultSelectionModel.<T>} to use for the nodes.
-       * @returns {yfiles.view.DefaultSelectionModel.<yfiles.graph.INode>}
+       * @returns {yfiles.view.DefaultSelectionModel.<yfiles.graph.INode>} 
        * @protected
        */
       createNodeSelectionModel():yfiles.view.DefaultSelectionModel<yfiles.graph.INode>;
       /**
        * Factory method that creates the {@link yfiles.view.DefaultSelectionModel.<T>} to use for the ports.
-       * @returns {yfiles.view.DefaultSelectionModel.<yfiles.graph.IPort>}
+       * @returns {yfiles.view.DefaultSelectionModel.<yfiles.graph.IPort>} 
        * @protected
        */
       createPortSelectionModel():yfiles.view.DefaultSelectionModel<yfiles.graph.IPort>;
@@ -19791,9 +19790,9 @@ declare namespace system{
        */
       getEnumerator():yfiles.collections.IEnumerator<yfiles.graph.IModelItem>;
       /**
-       *
+       * 
        * @param {yfiles.graph.IModelItem} item
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       isSelected(item:yfiles.graph.IModelItem):boolean;
       /**
@@ -19803,38 +19802,38 @@ declare namespace system{
        */
       onItemSelectionChanged(evt:yfiles.view.ItemSelectionChangedEventArgs<yfiles.graph.IModelItem>):void;
       /**
-       *
+       * 
        * @param {yfiles.graph.IModelItem} item
        * @param {boolean} selected
        */
       setSelected(item:yfiles.graph.IModelItem,selected:boolean):void;
       /**
-       *
+       * 
        * @type {yfiles.view.ISelectionModel.<yfiles.graph.INode>}
        */
       selectedNodes:yfiles.view.ISelectionModel<yfiles.graph.INode>;
       /**
-       *
+       * 
        * @type {yfiles.view.ISelectionModel.<yfiles.graph.IEdge>}
        */
       selectedEdges:yfiles.view.ISelectionModel<yfiles.graph.IEdge>;
       /**
-       *
+       * 
        * @type {yfiles.view.ISelectionModel.<yfiles.graph.ILabel>}
        */
       selectedLabels:yfiles.view.ISelectionModel<yfiles.graph.ILabel>;
       /**
-       *
+       * 
        * @type {yfiles.view.ISelectionModel.<yfiles.graph.IPort>}
        */
       selectedPorts:yfiles.view.ISelectionModel<yfiles.graph.IPort>;
       /**
-       *
+       * 
        * @type {yfiles.view.ISelectionModel.<yfiles.graph.IBend>}
        */
       selectedBends:yfiles.view.ISelectionModel<yfiles.graph.IBend>;
       /**
-       *
+       * 
        * @type {number}
        */
       size:number;
@@ -19844,12 +19843,12 @@ declare namespace system{
        */
       graph:yfiles.graph.IGraph;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.view.ItemSelectionChangedEventArgs.<yfiles.graph.IModelItem>): void} listener
        */
       addItemSelectionChangedListener(listener:(sender:Object,evt:yfiles.view.ItemSelectionChangedEventArgs<yfiles.graph.IModelItem>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.view.ItemSelectionChangedEventArgs.<yfiles.graph.IModelItem>): void} listener
        */
       removeItemSelectionChangedListener(listener:(sender:Object,evt:yfiles.view.ItemSelectionChangedEventArgs<yfiles.graph.IModelItem>)=>void):void;
@@ -20441,12 +20440,12 @@ declare namespace system{
        */
       constructor(table:yfiles.graph.ITable,columnLayout:number[],rowLayout:number[]);
       /**
-       *
+       * 
        * @param {number} time
        */
       animate(time:number):void;
       /**
-       *
+       * 
        */
       cleanup():void;
       /**
@@ -20458,7 +20457,7 @@ declare namespace system{
        */
       createStripeAnimation(stripe:yfiles.graph.IStripe,targetSize:number):yfiles.view.IAnimation;
       /**
-       *
+       * 
        */
       initialize():void;
       /**
@@ -20530,12 +20529,12 @@ declare namespace system{
        */
       constructor();
       /**
-       *
+       * 
        */
       clear():void;
       /**
-       *
-       * @returns {yfiles.collections.IEnumerator.<yfiles.graph.IStripe>}
+       * 
+       * @returns {yfiles.collections.IEnumerator.<yfiles.graph.IStripe>} 
        */
       getEnumerator():yfiles.collections.IEnumerator<yfiles.graph.IStripe>;
       /**
@@ -20551,7 +20550,7 @@ declare namespace system{
        */
       onItemSelectionChanged(evt:yfiles.view.ItemSelectionChangedEventArgs<yfiles.graph.IStripe>):void;
       /**
-       *
+       * 
        * @param {yfiles.graph.IStripe} item
        * @param {boolean} selected
        */
@@ -20573,27 +20572,27 @@ declare namespace system{
        */
       allowCrossTableSelection:boolean;
       /**
-       *
+       * 
        * @type {yfiles.view.ISelectionModel.<yfiles.graph.IRow>}
        */
       selectedRows:yfiles.view.ISelectionModel<yfiles.graph.IRow>;
       /**
-       *
+       * 
        * @type {yfiles.view.ISelectionModel.<yfiles.graph.IColumn>}
        */
       selectedColumns:yfiles.view.ISelectionModel<yfiles.graph.IColumn>;
       /**
-       *
+       * 
        * @type {number}
        */
       size:number;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.view.ItemSelectionChangedEventArgs.<yfiles.graph.IStripe>): void} listener
        */
       addItemSelectionChangedListener(listener:(sender:Object,evt:yfiles.view.ItemSelectionChangedEventArgs<yfiles.graph.IStripe>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.view.ItemSelectionChangedEventArgs.<yfiles.graph.IStripe>): void} listener
        */
       removeItemSelectionChangedListener(listener:(sender:Object,evt:yfiles.view.ItemSelectionChangedEventArgs<yfiles.graph.IStripe>)=>void):void;
@@ -21118,7 +21117,7 @@ declare namespace system{
        */
       inputModeContext:yfiles.input.IInputModeContext;
       /**
-       *
+       * 
        * @type {number}
        */
       priority:number;
@@ -21273,19 +21272,19 @@ declare namespace system{
       cancel():void;
       /**
        * Creates the event recognizer that is used to recognize the clicks for this instance.
-       * @returns {function(Object, yfiles.lang.EventArgs): boolean}
+       * @returns {function(Object, yfiles.lang.EventArgs): boolean} 
        * @protected
        */
       createClickRecognizer():(eventSource:Object,evt:yfiles.lang.EventArgs)=>boolean;
       /**
        * Creates the event recognizer that is used to recognize the press event for this instance.
-       * @returns {function(Object, yfiles.lang.EventArgs): boolean}
+       * @returns {function(Object, yfiles.lang.EventArgs): boolean} 
        * @protected
        */
       createPressRecognizer():(eventSource:Object,evt:yfiles.lang.EventArgs)=>boolean;
       /**
        * Creates the event recognizer that is used to recognize the release event for this instance.
-       * @returns {function(Object, yfiles.lang.EventArgs): boolean}
+       * @returns {function(Object, yfiles.lang.EventArgs): boolean} 
        * @protected
        */
       createReleaseRecognizer():(eventSource:Object,evt:yfiles.lang.EventArgs)=>boolean;
@@ -21312,7 +21311,7 @@ declare namespace system{
        * Determines whether the given event is a press event that occurred at an invalid location.
        * @param {Object} eventSource
        * @param {yfiles.lang.EventArgs} evt
-       * @returns {boolean}
+       * @returns {boolean} 
        * @see yfiles.input.ClickInputMode#validClickHitTestable
        * @protected
        */
@@ -21321,7 +21320,7 @@ declare namespace system{
        * Determines whether the given event is a valid click event.
        * @param {Object} src
        * @param {yfiles.lang.EventArgs} evt
-       * @returns {boolean}
+       * @returns {boolean} 
        * @see yfiles.input.ClickInputMode#validClickHitTestable
        * @protected
        */
@@ -21330,7 +21329,7 @@ declare namespace system{
        * Determines whether the given event is a valid press event.
        * @param {Object} eventSource
        * @param {yfiles.lang.EventArgs} evt
-       * @returns {boolean}
+       * @returns {boolean} 
        * @protected
        */
       isValidPress(eventSource:Object,evt:yfiles.lang.EventArgs):boolean;
@@ -21338,7 +21337,7 @@ declare namespace system{
        * Determines whether the given event is a valid release event.
        * @param {Object} src
        * @param {yfiles.lang.EventArgs} evt
-       * @returns {boolean}
+       * @returns {boolean} 
        * @see yfiles.input.ClickInputMode#validClickHitTestable
        * @protected
        */
@@ -21463,13 +21462,13 @@ declare namespace system{
        * <p>
        * To ensure that the flag really acts just once, this method resets the flag and returns its value prior to the reset.
        * </p>
-       * @returns {boolean}
+       * @returns {boolean} 
        * @protected
        */
       queryAndResetPreventNextDoubleClick():boolean;
       /**
-       *
-       * @returns {boolean}
+       * 
+       * @returns {boolean} 
        */
       tryStop():boolean;
       /**
@@ -21486,7 +21485,7 @@ declare namespace system{
        */
       uninstall(context:yfiles.input.IInputModeContext):void;
       /**
-       *
+       * 
        * @type {number}
        */
       priority:number;
@@ -21512,7 +21511,7 @@ declare namespace system{
        */
       enabled:boolean;
       /**
-       *
+       * 
        * @type {yfiles.input.IInputModeContext}
        */
       inputModeContext:yfiles.input.IInputModeContext;
@@ -22136,14 +22135,14 @@ declare namespace system{
        * </p>
        * @param {yfiles.geometry.Point} [queryLocation=null] The optional location for which the context menu content should be queried. This value will be passed to {@link yfiles.input.ContextMenuInputMode#onPopulateMenu}
        * and will ultimately be available in {@link yfiles.input.PopulateMenuEventArgs#queryLocation}. If not specified, the last known mouse location will be used.
-       * @returns {boolean}
+       * @returns {boolean} 
        * @see yfiles.input.ContextMenuInputMode#menuClosed
        * @see yfiles.input.ContextMenuInputMode#addCloseMenuListener
        */
       shouldOpenMenu(queryLocation?:yfiles.geometry.Point):boolean;
       /**
        * Stops the display of the context menu and requests that the context menu is closed.
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       tryStop():boolean;
       /**
@@ -22152,7 +22151,7 @@ declare namespace system{
        */
       uninstall(context:yfiles.input.IInputModeContext):void;
       /**
-       *
+       * 
        * @type {number}
        */
       priority:number;
@@ -22178,7 +22177,7 @@ declare namespace system{
        */
       enabled:boolean;
       /**
-       *
+       * 
        * @type {yfiles.input.IInputModeContext}
        */
       inputModeContext:yfiles.input.IInputModeContext;
@@ -22303,7 +22302,7 @@ declare namespace system{
       /**
        * Callback that adjusts the effect accordingly.
        * @param {yfiles.view.DragEventArgs} evt
-       * @returns {boolean}
+       * @returns {boolean} 
        * @protected
        */
       adjustEffect(evt:yfiles.view.DragEventArgs):boolean;
@@ -22419,7 +22418,7 @@ declare namespace system{
        */
       uninstall(context:yfiles.input.IInputModeContext):void;
       /**
-       *
+       * 
        * @type {number}
        */
       priority:number;
@@ -22445,7 +22444,7 @@ declare namespace system{
        */
       enabled:boolean;
       /**
-       *
+       * 
        * @type {yfiles.input.IInputModeContext}
        */
       inputModeContext:yfiles.input.IInputModeContext;
@@ -22682,7 +22681,7 @@ declare namespace system{
        */
       constructor();
       /**
-       *
+       * 
        */
       cancel():void;
       /**
@@ -22749,8 +22748,8 @@ declare namespace system{
        */
       onStopped():void;
       /**
-       *
-       * @returns {boolean}
+       * 
+       * @returns {boolean} 
        */
       tryStop():boolean;
       /**
@@ -22767,7 +22766,7 @@ declare namespace system{
        */
       uninstall(context:yfiles.input.IInputModeContext):void;
       /**
-       *
+       * 
        * @type {number}
        */
       priority:number;
@@ -22781,7 +22780,7 @@ declare namespace system{
        */
       enabled:boolean;
       /**
-       *
+       * 
        * @type {yfiles.input.IInputModeContext}
        */
       inputModeContext:yfiles.input.IInputModeContext;
@@ -22868,7 +22867,7 @@ declare namespace system{
        */
       beginDragging(handle:yfiles.input.IHandle):void;
       /**
-       *
+       * 
        */
       cancel():void;
       /**
@@ -23070,8 +23069,8 @@ declare namespace system{
        */
       removeHandle(handle:yfiles.input.IHandle):void;
       /**
-       *
-       * @returns {boolean}
+       * 
+       * @returns {boolean} 
        */
       tryStop():boolean;
       /**
@@ -23080,7 +23079,7 @@ declare namespace system{
        */
       uninstall(context:yfiles.input.IInputModeContext):void;
       /**
-       *
+       * 
        * @type {number}
        */
       priority:number;
@@ -23109,7 +23108,7 @@ declare namespace system{
        */
       enabled:boolean;
       /**
-       *
+       * 
        * @type {yfiles.input.IInputModeContext}
        */
       inputModeContext:yfiles.input.IInputModeContext;
@@ -23817,13 +23816,13 @@ declare namespace system{
        */
       constructor(gridSize:number);
       /**
-       *
+       * 
        * @param {yfiles.input.IInputModeContext} context
        * @param {T} item
        * @param {yfiles.geometry.IMutablePoint} location
        * @param {yfiles.input.SnapPolicy} xSnapPolicy
        * @param {yfiles.input.SnapPolicy} ySnapPolicy
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       snapToGrid(context:yfiles.input.IInputModeContext,item:T,location:yfiles.geometry.IMutablePoint,xSnapPolicy:yfiles.input.SnapPolicy,ySnapPolicy:yfiles.input.SnapPolicy):boolean;
       /**
@@ -24275,7 +24274,7 @@ declare namespace system{
        * @param {yfiles.input.IInputMode} parent
        * @param {yfiles.input.IInputModeContext} parentContext
        * @param {function(Object, yfiles.lang.Class): Object} lookupCallback
-       * @returns {yfiles.input.IInputModeContext}
+       * @returns {yfiles.input.IInputModeContext} 
        * @static
        */
       createInputModeContext?(parent:yfiles.input.IInputMode,parentContext:yfiles.input.IInputModeContext,lookupCallback:(subject:Object,type:yfiles.lang.Class)=>Object):yfiles.input.IInputModeContext;
@@ -24283,7 +24282,7 @@ declare namespace system{
        * Factory method that creates an {@link yfiles.input.IInputModeContext} that uses the provided parent mode and lookup decoration.
        * @param {yfiles.input.IInputMode} parent
        * @param {function(Object, yfiles.lang.Class): Object} lookupCallback
-       * @returns {yfiles.input.IInputModeContext}
+       * @returns {yfiles.input.IInputModeContext} 
        * @static
        */
       createInputModeContext?(parent:yfiles.input.IInputMode,lookupCallback:(subject:Object,type:yfiles.lang.Class)=>Object):yfiles.input.IInputModeContext;
@@ -24292,7 +24291,7 @@ declare namespace system{
        * @param {yfiles.view.CanvasComponent} canvas The {@link yfiles.view.CanvasComponent} to use, may not be <code>null</code>.
        * @param {yfiles.input.IInputMode} [parent=null] The mode to set as the parent. This may be <code>null</code> for the canvas' context.
        * @param {yfiles.graph.ILookup} [lookup=null] The lookup to use.
-       * @returns {yfiles.input.IInputModeContext}
+       * @returns {yfiles.input.IInputModeContext} 
        * @static
        */
       createInputModeContext?(canvas:yfiles.view.CanvasComponent,parent?:yfiles.input.IInputMode,lookup?:yfiles.graph.ILookup):yfiles.input.IInputModeContext;
@@ -24302,7 +24301,7 @@ declare namespace system{
        * @param {yfiles.view.CanvasComponent} options.canvas The {@link yfiles.view.CanvasComponent} to use, may not be <code>null</code>.
        * @param {yfiles.input.IInputMode} [options.parent=null] The mode to set as the parent. This may be <code>null</code> for the canvas' context.
        * @param {yfiles.graph.ILookup} [options.lookup=null] The lookup to use.
-       * @returns {yfiles.input.IInputModeContext}
+       * @returns {yfiles.input.IInputModeContext} 
        * @static
        */
       createInputModeContext?(options:{canvas:yfiles.view.CanvasComponent,parent?:yfiles.input.IInputMode,lookup?:yfiles.graph.ILookup}):yfiles.input.IInputModeContext;
@@ -24312,7 +24311,7 @@ declare namespace system{
        * @param {yfiles.input.IInputMode} parent
        * @param {yfiles.input.IInputModeContext} parentContext
        * @param {yfiles.graph.ILookup} lookup
-       * @returns {yfiles.input.IInputModeContext}
+       * @returns {yfiles.input.IInputModeContext} 
        * @static
        */
       createInputModeContext?(parent:yfiles.input.IInputMode,parentContext:yfiles.input.IInputModeContext,lookup:yfiles.graph.ILookup):yfiles.input.IInputModeContext;
@@ -24320,7 +24319,7 @@ declare namespace system{
        * Factory method that creates an {@link yfiles.input.IInputModeContext} that uses the provided parent mode and lookup decoration.
        * @param {yfiles.input.IInputMode} parent
        * @param {yfiles.graph.ILookup} [lookup=null]
-       * @returns {yfiles.input.IInputModeContext}
+       * @returns {yfiles.input.IInputModeContext} 
        * @static
        */
       createInputModeContext?(parent:yfiles.input.IInputMode,lookup?:yfiles.graph.ILookup):yfiles.input.IInputModeContext;
@@ -24359,26 +24358,6 @@ declare namespace system{
       $class:yfiles.lang.Class;
       isInstance(o:Object):boolean;
     };
-    /**
-     * Event argument base class that is used by events that are triggered by {@link yfiles.input.IInputMode} implementations
-     * @class yfiles.input.InputModeEventArgs
-     * @extends {yfiles.lang.EventArgs}
-     */
-    export interface InputModeEventArgs extends yfiles.lang.EventArgs{}
-    export class InputModeEventArgs {
-      /**
-       * Initializes a new instance of the {@link yfiles.input.InputModeEventArgs} class.
-       * @param {yfiles.input.IInputModeContext} context The context to initialize the {@link yfiles.input.InputModeEventArgs#context} property with.
-       * @constructor
-       */
-      constructor(context:yfiles.input.IInputModeContext);
-      /**
-       * Gets the context for the current event.
-       * @type {yfiles.input.IInputModeContext}
-       */
-      context:yfiles.input.IInputModeContext;
-      static $class:yfiles.lang.Class;
-    }
     /**
      * Interface for an object that can handle the position of an item displayed in a {@link yfiles.view.CanvasComponent}
      * <p>
@@ -24488,6 +24467,26 @@ declare namespace system{
       isInstance(o:Object):boolean;
     };
     /**
+     * Event argument base class that is used by events that are triggered by {@link yfiles.input.IInputMode} implementations
+     * @class yfiles.input.InputModeEventArgs
+     * @extends {yfiles.lang.EventArgs}
+     */
+    export interface InputModeEventArgs extends yfiles.lang.EventArgs{}
+    export class InputModeEventArgs {
+      /**
+       * Initializes a new instance of the {@link yfiles.input.InputModeEventArgs} class.
+       * @param {yfiles.input.IInputModeContext} context The context to initialize the {@link yfiles.input.InputModeEventArgs#context} property with.
+       * @constructor
+       */
+      constructor(context:yfiles.input.IInputModeContext);
+      /**
+       * Gets the context for the current event.
+       * @type {yfiles.input.IInputModeContext}
+       */
+      context:yfiles.input.IInputModeContext;
+      static $class:yfiles.lang.Class;
+    }
+    /**
      * An {@link yfiles.input.IInputMode} that recognizes simple key events and invokes a registered handler.
      * <p>
      * This mode is {@link yfiles.input.KeyboardInputMode#exclusive} by default.
@@ -24544,7 +24543,7 @@ declare namespace system{
        */
       addRecognizerBinding(recognizer:(eventSource:Object,evt:yfiles.lang.EventArgs)=>boolean,command:yfiles.input.ICommand,commandParameter?:Object):yfiles.input.KeyboardInputModeBinding;
       /**
-       *
+       * 
        */
       cancel():void;
       /**
@@ -24641,7 +24640,7 @@ declare namespace system{
        */
       uninstall(context:yfiles.input.IInputModeContext):void;
       /**
-       *
+       * 
        * @type {number}
        */
       priority:number;
@@ -24667,7 +24666,7 @@ declare namespace system{
        */
       enabled:boolean;
       /**
-       *
+       * 
        * @type {yfiles.input.IInputModeContext}
        */
       inputModeContext:yfiles.input.IInputModeContext;
@@ -24866,8 +24865,8 @@ declare namespace system{
        */
       onStopped():void;
       /**
-       *
-       * @returns {boolean}
+       * 
+       * @returns {boolean} 
        */
       tryStop():boolean;
       /**
@@ -24884,7 +24883,7 @@ declare namespace system{
        */
       uninstall(context:yfiles.input.IInputModeContext):void;
       /**
-       *
+       * 
        * @type {number}
        */
       priority:number;
@@ -24910,7 +24909,7 @@ declare namespace system{
        */
       enabled:boolean;
       /**
-       *
+       * 
        * @type {yfiles.input.IInputModeContext}
        */
       inputModeContext:yfiles.input.IInputModeContext;
@@ -25108,7 +25107,7 @@ declare namespace system{
     export interface MarqueeSelectionEventArgs extends yfiles.input.InputModeEventArgs{}
     export class MarqueeSelectionEventArgs {
       /**
-       * Gets the current selection rectangle of the {@link yfiles.input.MarqueeSelectionInputMode}.
+       * Gets the current {@link yfiles.input.MarqueeSelectionInputMode#selectionRectangle selection rectangle} of the {@link yfiles.input.MarqueeSelectionInputMode}.
        * @type {yfiles.geometry.Rect}
        */
       rectangle:yfiles.geometry.Rect;
@@ -25194,7 +25193,7 @@ declare namespace system{
        */
       adjustTooltipPosition(originalPosition:yfiles.geometry.Point):yfiles.geometry.Point;
       /**
-       *
+       * 
        */
       cancel():void;
       /**
@@ -25342,7 +25341,7 @@ declare namespace system{
        */
       uninstall(context:yfiles.input.IInputModeContext):void;
       /**
-       *
+       * 
        * @type {number}
        */
       priority:number;
@@ -25368,7 +25367,7 @@ declare namespace system{
        */
       enabled:boolean;
       /**
-       *
+       * 
        * @type {yfiles.input.IInputModeContext}
        */
       inputModeContext:yfiles.input.IInputModeContext;
@@ -25662,8 +25661,8 @@ declare namespace system{
        */
       onStopped():void;
       /**
-       *
-       * @returns {boolean}
+       * 
+       * @returns {boolean} 
        */
       tryStop():boolean;
       /**
@@ -25689,7 +25688,7 @@ declare namespace system{
        */
       enabled:boolean;
       /**
-       *
+       * 
        * @type {yfiles.input.IInputModeContext}
        */
       inputModeContext:yfiles.input.IInputModeContext;
@@ -25700,7 +25699,7 @@ declare namespace system{
        */
       controller:yfiles.input.ConcurrencyController;
       /**
-       *
+       * 
        * @type {number}
        */
       priority:number;
@@ -26190,17 +26189,17 @@ declare namespace system{
        */
       onStopped():void;
       /**
-       *
-       * @returns {boolean}
+       * 
+       * @returns {boolean} 
        */
       tryStop():boolean;
       /**
-       *
+       * 
        * @param {yfiles.input.IInputModeContext} context
        */
       uninstall(context:yfiles.input.IInputModeContext):void;
       /**
-       *
+       * 
        * @type {number}
        */
       priority:number;
@@ -26226,7 +26225,7 @@ declare namespace system{
        */
       enabled:boolean;
       /**
-       *
+       * 
        * @type {yfiles.input.IInputModeContext}
        */
       inputModeContext:yfiles.input.IInputModeContext;
@@ -26451,8 +26450,9 @@ declare namespace system{
      * <p>
      * This class itself implements the {@link yfiles.input.IInputMode} interface so that hierarchies of instances of this class can
      * easily be built. This class will request the input mutex if one of its child modes requests the mutex. Also if the
-     * instance itself gets {@link yfiles.input.MultiplexingInputMode#enabled disabled}, it will stop or cancel the current owner of the mutex.
+     * instance itself gets {@link yfiles.input.MultiplexingInputMode#enabled disabled}, it will stop or cancel the current {@link yfiles.input.MultiplexingInputMode#mutexOwner owner of the mutex}.
      * </p>
+     * @see yfiles.input.MultiplexingInputMode#mutexOwner
      * @see yfiles.input.MultiplexingInputMode#add
      * @class yfiles.input.MultiplexingInputMode
      * @implements {yfiles.input.IInputMode}
@@ -26538,7 +26538,7 @@ declare namespace system{
        */
       initialize():void;
       /**
-       *
+       * 
        * @param {yfiles.input.IInputModeContext} context
        * @param {yfiles.input.ConcurrencyController} controller
        */
@@ -26580,11 +26580,11 @@ declare namespace system{
       subModePriorityChanged():void;
       /**
        * Tries to stop all modes.
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       tryStop():boolean;
       /**
-       *
+       * 
        * @param {yfiles.input.IInputModeContext} context
        */
       uninstall(context:yfiles.input.IInputModeContext):void;
@@ -26610,12 +26610,12 @@ declare namespace system{
        */
       enabled:boolean;
       /**
-       *
+       * 
        * @type {number}
        */
       priority:number;
       /**
-       *
+       * 
        * @type {yfiles.input.IInputModeContext}
        */
       inputModeContext:yfiles.input.IInputModeContext;
@@ -27364,7 +27364,7 @@ declare namespace system{
        * @param {yfiles.input.SnapLine} snapLine The snap line this class would snap to or <code>null</code> if it doesn't snap to a <code>SnapLine</code>.
        * @param {yfiles.geometry.Point} snappedCoordinates The coordinates at the moved item at which the drawn snap line should end.
        * @param {Object} movedObject The moved object for which this result is created.
-       * @returns {yfiles.input.SnapResult}
+       * @returns {yfiles.input.SnapResult} 
        * @static
        */
       static createLabelSnapResult(layoutParameter:yfiles.graph.ILabelModelParameter,weight:number,delta:yfiles.geometry.Point,tag:Object,snapLine:yfiles.input.SnapLine,snappedCoordinates:yfiles.geometry.Point,movedObject:Object):yfiles.input.SnapResult;
@@ -27391,7 +27391,7 @@ declare namespace system{
        * size and the object which is currently reshaped.
        * @param {number} size The target size to which the resized object will snap.
        * @param {boolean} horizontal Indicates whether width or height should snap. <code>true</code> if the width should snap.
-       * @returns {yfiles.input.SnapResult}
+       * @returns {yfiles.input.SnapResult} 
        * @static
        */
       static createResizeSnapResult(weight:number,delta:number,tag:Object,rectangles:yfiles.collections.IEnumerable<yfiles.geometry.IRectangle>,size:number,horizontal:boolean):yfiles.input.SnapResult;
@@ -27405,7 +27405,7 @@ declare namespace system{
        * @param {yfiles.input.SnapLine} snapLine The snap line this class would snap to or <code>null</code> if it doesn't snap to a <code>SnapLine</code>.
        * @param {yfiles.geometry.Point} snappedLocation The coordinates at the moved item at which the drawn snap line should end.
        * @param {Object} movedObject The moved object for which this result is created.
-       * @returns {yfiles.input.SnapResult}
+       * @returns {yfiles.input.SnapResult} 
        * @static
        */
       static createSnapLineSnapResult(weight:number,delta:yfiles.geometry.Point,tag:Object,snapLine:yfiles.input.SnapLine,snappedLocation:yfiles.geometry.Point,movedObject:Object):yfiles.input.SnapResult;
@@ -27628,19 +27628,19 @@ declare namespace system{
       cancel():void;
       /**
        * Creates the event recognizer that is used to recognize the press event for this instance.
-       * @returns {function(Object, yfiles.lang.EventArgs): boolean}
+       * @returns {function(Object, yfiles.lang.EventArgs): boolean} 
        * @protected
        */
       createPressRecognizer():(eventSource:Object,evt:yfiles.lang.EventArgs)=>boolean;
       /**
        * Creates the event recognizer that is used to recognize the release event for this instance.
-       * @returns {function(Object, yfiles.lang.EventArgs): boolean}
+       * @returns {function(Object, yfiles.lang.EventArgs): boolean} 
        * @protected
        */
       createReleaseRecognizer():(eventSource:Object,evt:yfiles.lang.EventArgs)=>boolean;
       /**
        * Creates the event recognizer that is used to recognize the taps for this instance.
-       * @returns {function(Object, yfiles.lang.EventArgs): boolean}
+       * @returns {function(Object, yfiles.lang.EventArgs): boolean} 
        * @protected
        */
       createTapRecognizer():(eventSource:Object,evt:yfiles.lang.EventArgs)=>boolean;
@@ -27667,7 +27667,7 @@ declare namespace system{
        * Determines whether the given event is a press event that occurred at an invalid location.
        * @param {Object} eventSource
        * @param {yfiles.lang.EventArgs} evt
-       * @returns {boolean}
+       * @returns {boolean} 
        * @see yfiles.input.TapInputMode#validTapHitTestable
        * @protected
        */
@@ -27676,7 +27676,7 @@ declare namespace system{
        * Determines whether the given event is a valid press event.
        * @param {Object} eventSource
        * @param {yfiles.lang.EventArgs} evt
-       * @returns {boolean}
+       * @returns {boolean} 
        * @protected
        */
       isValidPress(eventSource:Object,evt:yfiles.lang.EventArgs):boolean;
@@ -27684,7 +27684,7 @@ declare namespace system{
        * Determines whether the given event is a valid release event.
        * @param {Object} eventSource
        * @param {yfiles.lang.EventArgs} evt
-       * @returns {boolean}
+       * @returns {boolean} 
        * @protected
        */
       isValidRelease(eventSource:Object,evt:yfiles.lang.EventArgs):boolean;
@@ -27692,7 +27692,7 @@ declare namespace system{
        * Determines whether the given event is a valid tap event.
        * @param {Object} eventSource
        * @param {yfiles.lang.EventArgs} evt
-       * @returns {boolean}
+       * @returns {boolean} 
        * @protected
        */
       isValidTap(eventSource:Object,evt:yfiles.lang.EventArgs):boolean;
@@ -27778,13 +27778,13 @@ declare namespace system{
        * <p>
        * To ensure that the flag really acts just once, this method resets the flag and returns its value prior to the reset.
        * </p>
-       * @returns {boolean}
+       * @returns {boolean} 
        * @protected
        */
       queryAndResetPreventNextDoubleTap():boolean;
       /**
-       *
-       * @returns {boolean}
+       * 
+       * @returns {boolean} 
        */
       tryStop():boolean;
       /**
@@ -27801,7 +27801,7 @@ declare namespace system{
        */
       uninstall(context:yfiles.input.IInputModeContext):void;
       /**
-       *
+       * 
        * @type {number}
        */
       priority:number;
@@ -27827,7 +27827,7 @@ declare namespace system{
        */
       enabled:boolean;
       /**
-       *
+       * 
        * @type {yfiles.input.IInputModeContext}
        */
       inputModeContext:yfiles.input.IInputModeContext;
@@ -27978,7 +27978,7 @@ declare namespace system{
       ensureVisible():void;
       /**
        * Returns the bounds of the text area in world coordinates.
-       * @returns {yfiles.geometry.Rect}
+       * @returns {yfiles.geometry.Rect} 
        * @protected
        */
       getTextBoxBounds():yfiles.geometry.Rect;
@@ -28117,7 +28117,7 @@ declare namespace system{
        */
       uninstallTextBox():void;
       /**
-       *
+       * 
        * @type {number}
        */
       priority:number;
@@ -28143,7 +28143,7 @@ declare namespace system{
        */
       enabled:boolean;
       /**
-       *
+       * 
        * @type {yfiles.input.IInputModeContext}
        */
       inputModeContext:yfiles.input.IInputModeContext;
@@ -28358,7 +28358,7 @@ declare namespace system{
        */
       constructor();
       /**
-       *
+       * 
        */
       cancel():void;
       /**
@@ -28459,8 +28459,8 @@ declare namespace system{
        */
       startWaiting():void;
       /**
-       *
-       * @returns {boolean}
+       * 
+       * @returns {boolean} 
        */
       tryStop():boolean;
       /**
@@ -28477,7 +28477,7 @@ declare namespace system{
        */
       uninstall(context:yfiles.input.IInputModeContext):void;
       /**
-       *
+       * 
        * @type {number}
        */
       priority:number;
@@ -28491,7 +28491,7 @@ declare namespace system{
        */
       enabled:boolean;
       /**
-       *
+       * 
        * @type {yfiles.input.IInputModeContext}
        */
       inputModeContext:yfiles.input.IInputModeContext;
@@ -28830,7 +28830,7 @@ declare namespace system{
       /**
        * Wrap a handler into an interface.
        * @param {function(yfiles.input.IInputModeContext, yfiles.geometry.Point): boolean} handler
-       * @returns {yfiles.input.IHitTestable}
+       * @returns {yfiles.input.IHitTestable} 
        * @static
        */
       create?(handler:(context:yfiles.input.IInputModeContext,location:yfiles.geometry.Point)=>boolean):yfiles.input.IHitTestable;
@@ -29194,7 +29194,7 @@ declare namespace system{
        * @param {yfiles.view.KeyEventType} type The type of the event.
        * @param {yfiles.view.Key} value The key that is subject of the event.
        * @param {yfiles.view.ModifierKeys} [modifiers=yfiles.view.ModifierKeys.NONE] The state of the modifiers that must be set. This is {@link yfiles.view.ModifierKeys#NONE} if not set.
-       * @returns {function(Object, yfiles.lang.EventArgs): boolean}
+       * @returns {function(Object, yfiles.lang.EventArgs): boolean} 
        * @static
        */
       static create(type:yfiles.view.KeyEventType,value:yfiles.view.Key,modifiers?:yfiles.view.ModifierKeys):(eventSource:Object,evt:yfiles.lang.EventArgs)=>boolean;
@@ -29721,7 +29721,7 @@ declare namespace system{
        */
       createCommand?(name?:string):yfiles.input.ICommand;
       /**
-       * Suggests a requery of the {@link Root.NI#canExecute executability} of all routed commands that are known to the system to adjust the UI to properly
+       * Suggests a requery of the {@link Root.QH#canExecute executability} of all routed commands that are known to the system to adjust the UI to properly
        * reflect the state.
        * <p>
        * This will enqueue a delayed query into the event queue.
@@ -30123,7 +30123,7 @@ declare namespace system{
        * different amount.
        * </p>
        * <p>
-       * The default shortcut for this command is Page?.
+       * The default shortcut for this command is Page↑.
        * </p>
        * @see yfiles.input.ICommand#SCROLL_PAGE_DOWN
        * @see yfiles.input.ICommand#SCROLL_PAGE_LEFT
@@ -30141,7 +30141,7 @@ declare namespace system{
        * different amount.
        * </p>
        * <p>
-       * The default shortcut for this command is Page?.
+       * The default shortcut for this command is Page↓.
        * </p>
        * @see yfiles.input.ICommand#SCROLL_PAGE_UP
        * @see yfiles.input.ICommand#SCROLL_PAGE_LEFT
@@ -30193,7 +30193,7 @@ declare namespace system{
        * {@link yfiles.input.NavigationInputMode} handles this command to select the next item to the left.
        * </p>
        * <p>
-       * The default shortcut for this command is ?.
+       * The default shortcut for this command is ←.
        * </p>
        * @see yfiles.input.ICommand#MOVE_UP
        * @see yfiles.input.ICommand#MOVE_DOWN
@@ -30211,7 +30211,7 @@ declare namespace system{
        * {@link yfiles.input.NavigationInputMode} handles this command to select the next item to the right.
        * </p>
        * <p>
-       * The default shortcut for this command is ?.
+       * The default shortcut for this command is →.
        * </p>
        * @see yfiles.input.ICommand#MOVE_UP
        * @see yfiles.input.ICommand#MOVE_DOWN
@@ -30229,7 +30229,7 @@ declare namespace system{
        * {@link yfiles.input.NavigationInputMode} handles this command to select the next item above.
        * </p>
        * <p>
-       * The default shortcut for this command is ?.
+       * The default shortcut for this command is ↑.
        * </p>
        * @see yfiles.input.ICommand#MOVE_DOWN
        * @see yfiles.input.ICommand#MOVE_LEFT
@@ -30247,7 +30247,7 @@ declare namespace system{
        * {@link yfiles.input.NavigationInputMode} handles this command to select the next item below.
        * </p>
        * <p>
-       * The default shortcut for this command is ?.
+       * The default shortcut for this command is ↓.
        * </p>
        * @see yfiles.input.ICommand#MOVE_UP
        * @see yfiles.input.ICommand#MOVE_LEFT
@@ -30265,7 +30265,7 @@ declare namespace system{
        * {@link yfiles.input.NavigationInputMode} handles this command to select the parent node, if possible.
        * </p>
        * <p>
-       * The default shortcut for this command is Page?.
+       * The default shortcut for this command is Page↑.
        * </p>
        * @see yfiles.input.ICommand#MOVE_UP
        * @see yfiles.input.ICommand#MOVE_DOWN
@@ -30283,7 +30283,7 @@ declare namespace system{
        * {@link yfiles.input.NavigationInputMode} handles this command to select the first child node, if possible.
        * </p>
        * <p>
-       * The default shortcut for this command is Page?.
+       * The default shortcut for this command is Page↓.
        * </p>
        * @see yfiles.input.ICommand#MOVE_UP
        * @see yfiles.input.ICommand#MOVE_DOWN
@@ -30301,7 +30301,7 @@ declare namespace system{
        * {@link yfiles.input.NavigationInputMode} handles this command to focus the next item to the left.
        * </p>
        * <p>
-       * The default shortcut for this command is Ctrl+?.
+       * The default shortcut for this command is Ctrl+←.
        * </p>
        * @see yfiles.input.ICommand#MOVE_FOCUS_FORWARD
        * @see yfiles.input.ICommand#MOVE_FOCUS_UP
@@ -30319,7 +30319,7 @@ declare namespace system{
        * {@link yfiles.input.NavigationInputMode} handles this command to focus the next item to the right.
        * </p>
        * <p>
-       * The default shortcut for this command is Ctrl+?.
+       * The default shortcut for this command is Ctrl+→.
        * </p>
        * @see yfiles.input.ICommand#MOVE_FOCUS_BACK
        * @see yfiles.input.ICommand#MOVE_FOCUS_UP
@@ -30337,7 +30337,7 @@ declare namespace system{
        * {@link yfiles.input.NavigationInputMode} handles this command to focus the next item above.
        * </p>
        * <p>
-       * The default shortcut for this command is Ctrl+?.
+       * The default shortcut for this command is Ctrl+↑.
        * </p>
        * @see yfiles.input.ICommand#MOVE_FOCUS_BACK
        * @see yfiles.input.ICommand#MOVE_FOCUS_FORWARD
@@ -30355,7 +30355,7 @@ declare namespace system{
        * {@link yfiles.input.NavigationInputMode} handles this command to focus the next item below.
        * </p>
        * <p>
-       * The default shortcut for this command is Ctrl+?.
+       * The default shortcut for this command is Ctrl+↓.
        * </p>
        * @see yfiles.input.ICommand#MOVE_FOCUS_BACK
        * @see yfiles.input.ICommand#MOVE_FOCUS_FORWARD
@@ -30373,7 +30373,7 @@ declare namespace system{
        * {@link yfiles.input.NavigationInputMode} handles this command to focus the parent node, if possible.
        * </p>
        * <p>
-       * The default shortcut for this command is Ctrl+Page?.
+       * The default shortcut for this command is Ctrl+Page↑.
        * </p>
        * @see yfiles.input.ICommand#MOVE_FOCUS_BACK
        * @see yfiles.input.ICommand#MOVE_FOCUS_FORWARD
@@ -30391,7 +30391,7 @@ declare namespace system{
        * {@link yfiles.input.NavigationInputMode} handles this command to focus the first child node, if possible.
        * </p>
        * <p>
-       * The default shortcut for this command is Ctrl+Page?.
+       * The default shortcut for this command is Ctrl+Page↓.
        * </p>
        * @see yfiles.input.ICommand#MOVE_FOCUS_BACK
        * @see yfiles.input.ICommand#MOVE_FOCUS_FORWARD
@@ -30409,7 +30409,7 @@ declare namespace system{
        * {@link yfiles.input.NavigationInputMode} handles this command to extend the selection with the next item to the left.
        * </p>
        * <p>
-       * The default shortcut for this command is Shift+?.
+       * The default shortcut for this command is Shift+←.
        * </p>
        * @see yfiles.input.ICommand#EXTEND_SELECTION_UP
        * @see yfiles.input.ICommand#EXTEND_SELECTION_DOWN
@@ -30427,7 +30427,7 @@ declare namespace system{
        * {@link yfiles.input.NavigationInputMode} handles this command to extend the selection with the next item to the right.
        * </p>
        * <p>
-       * The default shortcut for this command is Shift+?.
+       * The default shortcut for this command is Shift+→.
        * </p>
        * @see yfiles.input.ICommand#EXTEND_SELECTION_UP
        * @see yfiles.input.ICommand#EXTEND_SELECTION_DOWN
@@ -30445,7 +30445,7 @@ declare namespace system{
        * {@link yfiles.input.NavigationInputMode} handles this command to extend the selection with the next item above.
        * </p>
        * <p>
-       * The default shortcut for this command is Shift+?.
+       * The default shortcut for this command is Shift+↑.
        * </p>
        * @see yfiles.input.ICommand#EXTEND_SELECTION_DOWN
        * @see yfiles.input.ICommand#EXTEND_SELECTION_LEFT
@@ -30463,7 +30463,7 @@ declare namespace system{
        * {@link yfiles.input.NavigationInputMode} handles this command to extend the selection with the next item below.
        * </p>
        * <p>
-       * The default shortcut for this command is Shift+?.
+       * The default shortcut for this command is Shift+↓.
        * </p>
        * @see yfiles.input.ICommand#EXTEND_SELECTION_UP
        * @see yfiles.input.ICommand#EXTEND_SELECTION_LEFT
@@ -30481,7 +30481,7 @@ declare namespace system{
        * {@link yfiles.input.NavigationInputMode} handles this command to extend the selection with the parent node, if possible.
        * </p>
        * <p>
-       * The default shortcut for this command is Shift+Page?.
+       * The default shortcut for this command is Shift+Page↑.
        * </p>
        * @see yfiles.input.ICommand#EXTEND_SELECTION_UP
        * @see yfiles.input.ICommand#EXTEND_SELECTION_DOWN
@@ -30499,7 +30499,7 @@ declare namespace system{
        * {@link yfiles.input.NavigationInputMode} handles this command to extend the selection with the first child node, if possible.
        * </p>
        * <p>
-       * The default shortcut for this command is Shift+Page?.
+       * The default shortcut for this command is Shift+Page↓.
        * </p>
        * @see yfiles.input.ICommand#EXTEND_SELECTION_UP
        * @see yfiles.input.ICommand#EXTEND_SELECTION_DOWN
@@ -30570,7 +30570,7 @@ declare namespace system{
        * @static
        * @type {yfiles.input.ICommand}
        */
-      SET_CURRENT_ITEM_COMMAND?:yfiles.input.ICommand;
+      SET_CURRENT_ITEM?:yfiles.input.ICommand;
       /**
        * The {@link yfiles.input.ICommand} that performs the FitGraphBounds(InsetsD) action.
        * <p>
@@ -30581,28 +30581,28 @@ declare namespace system{
        * @static
        * @type {yfiles.input.ICommand}
        */
-      FIT_GRAPH_BOUNDS_COMMAND?:yfiles.input.ICommand;
+      FIT_GRAPH_BOUNDS?:yfiles.input.ICommand;
       /**
        * A {@link yfiles.input.ICommand} that changes the {@link yfiles.view.CanvasComponent#zoom} and the {@link yfiles.view.CanvasComponent#viewPoint} in an animated fashion such that the {@link yfiles.view.GraphComponent#currentItem} becomes fully visible.
        * @const
        * @static
        * @type {yfiles.input.ICommand}
        */
-      ZOOM_TO_CURRENT_ITEM_COMMAND?:yfiles.input.ICommand;
+      ZOOM_TO_CURRENT_ITEM?:yfiles.input.ICommand;
       /**
        * A {@link yfiles.input.ICommand} that invokes FitContent if executed.
        * @const
        * @static
        * @type {yfiles.input.ICommand}
        */
-      FIT_CONTENT_COMMAND?:yfiles.input.ICommand;
+      FIT_CONTENT?:yfiles.input.ICommand;
       /**
        * A {@link yfiles.input.ICommand} that invokes {@link yfiles.view.CanvasComponent#updateContentRect} if executed.
        * @const
        * @static
        * @type {yfiles.input.ICommand}
        */
-      UPDATE_CONTENT_RECT_COMMAND?:yfiles.input.ICommand;
+      UPDATE_CONTENT_RECT?:yfiles.input.ICommand;
       $class:yfiles.lang.Class;
       isInstance(o:Object):boolean;
     };
@@ -30614,10 +30614,10 @@ declare namespace system{
      * lines for specific purposes:
      * </p>
      * <ul>
-     * <li><b>{@link yfiles.input.CollectGraphSnapLinesEventArgs#addFixedNodeSnapLine}</b> � Adds an orthogonal snap line for nodes.</li>
-     * <li><b>{@link yfiles.input.CollectGraphSnapLinesEventArgs#addFixedSegmentSnapLine}</b> � Adds an orthogonal snap line for edge segments and bends.</li>
-     * <li><b>{@link yfiles.input.CollectGraphSnapLinesEventArgs#addPortSnapLine}</b> � Adds an orthogonal snap line for ports.</li>
-     * <li><b>{@link yfiles.input.CollectGraphSnapLinesEventArgs#addAdditionalSnapLine}</b> � Adds an additional orthogonal snap line to which all element will snap.</li>
+     * <li><b>{@link yfiles.input.CollectGraphSnapLinesEventArgs#addFixedNodeSnapLine}</b> – Adds an orthogonal snap line for nodes.</li>
+     * <li><b>{@link yfiles.input.CollectGraphSnapLinesEventArgs#addFixedSegmentSnapLine}</b> – Adds an orthogonal snap line for edge segments and bends.</li>
+     * <li><b>{@link yfiles.input.CollectGraphSnapLinesEventArgs#addPortSnapLine}</b> – Adds an orthogonal snap line for ports.</li>
+     * <li><b>{@link yfiles.input.CollectGraphSnapLinesEventArgs#addAdditionalSnapLine}</b> – Adds an additional orthogonal snap line to which all element will snap.</li>
      * </ul>
      * @class yfiles.input.CollectGraphSnapLinesEventArgs
      * @extends {yfiles.input.InputModeEventArgs}
@@ -30742,7 +30742,7 @@ declare namespace system{
       createItemHoverInputMode():yfiles.input.ItemHoverInputMode;
       /**
        * Factory method that creates the {@link yfiles.input.GraphInputMode#keyboardInputMode} instance.
-       * @returns {yfiles.input.KeyboardInputMode}
+       * @returns {yfiles.input.KeyboardInputMode} 
        * @protected
        */
       createKeyboardInputMode():yfiles.input.KeyboardInputMode;
@@ -31881,16 +31881,16 @@ declare namespace system{
      * {@link yfiles.input.IInputMode#priority priorities}. Lower priorities come earlier when handing events.
      * </p>
      * <ul>
-     * <li><b>{@link yfiles.input.WaitInputMode} (-1)</b> � Disables this input mode when layouts or animations run.</li>
-     * <li><b>{@link yfiles.input.KeyboardInputMode} (0)</b> � Handles commands and arbitrary keyboard shortcuts.</li>
-     * <li><b>{@link yfiles.input.ClickInputMode} (10)</b> � Handles mouse clicks and double-clicks.</li>
-     * <li><b>{@link yfiles.input.TapInputMode} (20)</b> � Handles taps and double-tap.</li>
-     * <li><b>{@link yfiles.input.MarqueeSelectionInputMode} (30)</b> � Allows dragging a rectangle to select items within it.</li>
-     * <li><b>{@link yfiles.input.MoveViewportInputMode} (39)</b> � Allows panning the viewport.</li>
-     * <li><b>{@link yfiles.input.ItemHoverInputMode} (55)</b> � Provides events to indicate that the mouse pointer hovers over an item.</li>
-     * <li><b>{@link yfiles.input.NavigationInputMode} (55)</b> � Provides general navigation facilities, such as navigating from one item to another with the arrow keys.</li>
-     * <li><b>{@link yfiles.input.ContextMenuInputMode} (60)</b> � Handles querying the context menu contents based on a location as well as preparing the menu for display.</li>
-     * <li><b>{@link yfiles.input.MouseHoverInputMode} (100)</b> � Handles tool tips.</li>
+     * <li><b>{@link yfiles.input.WaitInputMode} (−1)</b> – Disables this input mode when layouts or animations run.</li>
+     * <li><b>{@link yfiles.input.KeyboardInputMode} (0)</b> – Handles commands and arbitrary keyboard shortcuts.</li>
+     * <li><b>{@link yfiles.input.ClickInputMode} (10)</b> – Handles mouse clicks and double-clicks.</li>
+     * <li><b>{@link yfiles.input.TapInputMode} (20)</b> – Handles taps and double-tap.</li>
+     * <li><b>{@link yfiles.input.MarqueeSelectionInputMode} (30)</b> – Allows dragging a rectangle to select items within it.</li>
+     * <li><b>{@link yfiles.input.MoveViewportInputMode} (39)</b> – Allows panning the viewport.</li>
+     * <li><b>{@link yfiles.input.ItemHoverInputMode} (55)</b> – Provides events to indicate that the mouse pointer hovers over an item.</li>
+     * <li><b>{@link yfiles.input.NavigationInputMode} (55)</b> – Provides general navigation facilities, such as navigating from one item to another with the arrow keys.</li>
+     * <li><b>{@link yfiles.input.ContextMenuInputMode} (60)</b> – Handles querying the context menu contents based on a location as well as preparing the menu for display.</li>
+     * <li><b>{@link yfiles.input.MouseHoverInputMode} (100)</b> – Handles tool tips.</li>
      * </ul>
      * @class yfiles.input.GraphViewerInputMode
      * @extends {yfiles.input.GraphInputMode}
@@ -32116,21 +32116,21 @@ declare namespace system{
        */
       constructor(minimumSize:yfiles.geometry.ISize,maximumSize:yfiles.geometry.ISize,minimumEnclosedArea?:yfiles.geometry.IRectangle);
       /**
-       *
+       * 
        * @param {yfiles.graph.INode} node
-       * @returns {yfiles.geometry.Size}
+       * @returns {yfiles.geometry.Size} 
        */
       getMaximumSize(node:yfiles.graph.INode):yfiles.geometry.Size;
       /**
-       *
+       * 
        * @param {yfiles.graph.INode} node
-       * @returns {yfiles.geometry.Rect}
+       * @returns {yfiles.geometry.Rect} 
        */
       getMinimumEnclosedArea(node:yfiles.graph.INode):yfiles.geometry.Rect;
       /**
-       *
+       * 
        * @param {yfiles.graph.INode} node
-       * @returns {yfiles.geometry.Size}
+       * @returns {yfiles.geometry.Size} 
        */
       getMinimumSize(node:yfiles.graph.INode):yfiles.geometry.Size;
       /**
@@ -32353,7 +32353,7 @@ declare namespace system{
        */
       constructor();
       /**
-       *
+       * 
        */
       cancel():void;
       /**
@@ -32472,7 +32472,7 @@ declare namespace system{
        */
       updateHover(location?:yfiles.geometry.Point):void;
       /**
-       *
+       * 
        * @type {number}
        */
       priority:number;
@@ -32498,7 +32498,7 @@ declare namespace system{
        */
       enabled:boolean;
       /**
-       *
+       * 
        * @type {yfiles.input.IInputModeContext}
        */
       inputModeContext:yfiles.input.IInputModeContext;
@@ -32940,7 +32940,7 @@ declare namespace system{
        */
       adjustGroupNodeLocation(collapse:boolean,groupNode:yfiles.graph.INode):void;
       /**
-       *
+       * 
        */
       cancel():void;
       /**
@@ -33271,7 +33271,7 @@ declare namespace system{
        */
       uninstall(context:yfiles.input.IInputModeContext):void;
       /**
-       *
+       * 
        * @type {number}
        */
       priority:number;
@@ -33297,7 +33297,7 @@ declare namespace system{
        */
       enabled:boolean;
       /**
-       *
+       * 
        * @type {yfiles.input.IInputModeContext}
        */
       inputModeContext:yfiles.input.IInputModeContext;
@@ -34955,7 +34955,7 @@ declare namespace system{
        * This implementation will delegate to the {@link yfiles.input.DefaultPortCandidate#createInstance} method.
        * </p>
        * @param {yfiles.input.IInputModeContext} context
-       * @returns {yfiles.graph.IPort}
+       * @returns {yfiles.graph.IPort} 
        */
       createPort(context:yfiles.input.IInputModeContext):yfiles.graph.IPort;
       /**
@@ -35497,7 +35497,7 @@ declare namespace system{
       /**
        * Creates a generic composite implementation for the {@link yfiles.input.IPortCandidateProvider} interface.
        * @param {yfiles.collections.IEnumerable.<yfiles.input.IPortCandidateProvider>} providers The providers to create the composite from.
-       * @returns {yfiles.input.IPortCandidateProvider}
+       * @returns {yfiles.input.IPortCandidateProvider} 
        * @static
        */
       combine?(providers:yfiles.collections.IEnumerable<yfiles.input.IPortCandidateProvider>):yfiles.input.IPortCandidateProvider;
@@ -35519,7 +35519,7 @@ declare namespace system{
        * Creates an implementation of the {@link yfiles.input.IPortCandidateProvider} interface that returns the ports that exist in the
        * given {@link yfiles.graph.IPortOwner#ports}'s {@link yfiles.graph.IPortOwner} collection.
        * @param {yfiles.graph.IPortOwner} owner The owner of the port collection.
-       * @returns {yfiles.input.IPortCandidateProvider}
+       * @returns {yfiles.input.IPortCandidateProvider} 
        * @static
        */
       fromExistingPorts?(owner:yfiles.graph.IPortOwner):yfiles.input.IPortCandidateProvider;
@@ -35527,7 +35527,7 @@ declare namespace system{
        * Creates a trivial implementation of an {@link yfiles.input.IPortCandidateProvider} that always returns exactly one candidate
        * that is centered at the node's {@link yfiles.graph.INode#layout}.
        * @param {yfiles.graph.INode} node The node to get the layout's center from.
-       * @returns {yfiles.input.PortCandidateProviderBase}
+       * @returns {yfiles.input.PortCandidateProviderBase} 
        * @static
        */
       fromNodeCenter?(node:yfiles.graph.INode):yfiles.input.PortCandidateProviderBase;
@@ -35535,7 +35535,7 @@ declare namespace system{
        * Creates a simple implementation of an {@link yfiles.input.IPortCandidateProvider} that always returns a candidate that uses the
        * default {@link yfiles.graph.IPortDefaults#locationParameter} for the corresponding {@link yfiles.graph.IPortDefaults}.
        * @param {yfiles.graph.IPortOwner} owner
-       * @returns {yfiles.input.IPortCandidateProvider}
+       * @returns {yfiles.input.IPortCandidateProvider} 
        * @static
        */
       fromPortDefaults?(owner:yfiles.graph.IPortOwner):yfiles.input.IPortCandidateProvider;
@@ -35547,7 +35547,7 @@ declare namespace system{
        * @param {...number} ratios A number of double values that are interpreted as ratio values between 0.0 and 1.0. If none are given, the provider
        * inserts a port candidate at the center of each straight line segment.
        * @param {boolean} addExistingPortsEnabled determines whether {@link yfiles.input.PortCandidateProviderBase#addExistingPorts existing ports should be added to the list of ports}.
-       * @returns {yfiles.input.PortCandidateProviderBase}
+       * @returns {yfiles.input.PortCandidateProviderBase} 
        * @static
        */
       fromShapeGeometry?(owner:yfiles.graph.IPortOwner,addExistingPortsEnabled:boolean,minimumSegmentLength:number,...ratios:number[]):yfiles.input.PortCandidateProviderBase;
@@ -35557,7 +35557,7 @@ declare namespace system{
        * @param {yfiles.graph.IPortOwner} owner The owner to receive the shape geometry from
        * @param {...number} ratios A number of double values that are interpreted as ratio values between 0.0 and 1.0. If none are given, the provider
        * inserts a port candidate at the center of each straight line segment.
-       * @returns {yfiles.input.PortCandidateProviderBase}
+       * @returns {yfiles.input.PortCandidateProviderBase} 
        * @static
        */
       fromShapeGeometry?(owner:yfiles.graph.IPortOwner,...ratios:number[]):yfiles.input.PortCandidateProviderBase;
@@ -35565,7 +35565,7 @@ declare namespace system{
        * Creates a simple implementation of an {@link yfiles.input.IPortCandidateProvider} that returns unoccupied ports at a given
        * entity.
        * @param {yfiles.graph.IPortOwner} owner The owner to query the ports from.
-       * @returns {yfiles.input.IPortCandidateProvider}
+       * @returns {yfiles.input.IPortCandidateProvider} 
        * @static
        */
       fromUnoccupiedPorts?(owner:yfiles.graph.IPortOwner):yfiles.input.IPortCandidateProvider;
@@ -35636,7 +35636,7 @@ declare namespace system{
        * This instance uses the lookup mechanism of the nodes to query the providers.
        * </p>
        * @param {yfiles.graph.IEdge} edge
-       * @returns {yfiles.input.IEdgeReconnectionPortCandidateProvider}
+       * @returns {yfiles.input.IEdgeReconnectionPortCandidateProvider} 
        * @static
        */
       fromSourceAndTarget?(edge:yfiles.graph.IEdge):yfiles.input.IEdgeReconnectionPortCandidateProvider;
@@ -35825,7 +35825,7 @@ declare namespace system{
        * Determines whether the current location is valid to begin a bend creation gesture.
        * @param {Object} source
        * @param {yfiles.lang.EventArgs} evt
-       * @returns {boolean}
+       * @returns {boolean} 
        * @protected
        */
       isValidBegin(source:Object,evt:yfiles.lang.EventArgs):boolean;
@@ -35904,8 +35904,8 @@ declare namespace system{
        */
       onStopped():void;
       /**
-       *
-       * @returns {boolean}
+       * 
+       * @returns {boolean} 
        */
       tryStop():boolean;
       /**
@@ -35922,7 +35922,7 @@ declare namespace system{
        */
       uninstall(context:yfiles.input.IInputModeContext):void;
       /**
-       *
+       * 
        * @type {number}
        */
       priority:number;
@@ -35948,7 +35948,7 @@ declare namespace system{
        */
       enabled:boolean;
       /**
-       *
+       * 
        * @type {yfiles.input.IInputModeContext}
        */
       inputModeContext:yfiles.input.IInputModeContext;
@@ -36328,7 +36328,7 @@ declare namespace system{
        * Retrieves the port owner at a given position in world coordinates.
        * <p>
        * If there is a {@link yfiles.input.IHitTester.<T>} for type {@link yfiles.graph.INode} in the lookup of this mode's {@link yfiles.input.CreateEdgeInputMode#inputModeContext} then this instance will be used for the query.
-       *
+       * 
        * <br />
        * Otherwise this implementation calls the {@link yfiles.styles.INodeStyleRenderer#getHitTestable} method of the nodes to find hit
        * nodes and uses the {@link system.collections.Comparer} to determine the first hit node.
@@ -36383,7 +36383,7 @@ declare namespace system{
        * {@link yfiles.input.CreateEdgeInputMode#getSourcePortCandidate}.
        * </p>
        * @param {yfiles.geometry.Point} location The location where the gesture was initiated.
-       * @returns {yfiles.input.IPortCandidate}
+       * @returns {yfiles.input.IPortCandidate} 
        * @see yfiles.input.CreateEdgeInputMode#getSource
        * @see yfiles.input.CreateEdgeInputMode#getSourcePortCandidateProvider
        * @see yfiles.input.CreateEdgeInputMode#getSourcePortCandidate
@@ -36634,8 +36634,8 @@ declare namespace system{
        */
       resolveCandidates(candidates:yfiles.collections.IEnumerable<yfiles.input.IPortCandidate>,location:yfiles.geometry.Point):yfiles.collections.IEnumerable<yfiles.input.IPortCandidate>;
       /**
-       *
-       * @returns {boolean}
+       * 
+       * @returns {boolean} 
        */
       tryStop():boolean;
       /**
@@ -36679,7 +36679,7 @@ declare namespace system{
        */
       updateTargetLocation(location:yfiles.geometry.Point):void;
       /**
-       *
+       * 
        * @type {number}
        */
       priority:number;
@@ -36705,7 +36705,7 @@ declare namespace system{
        */
       enabled:boolean;
       /**
-       *
+       * 
        * @type {yfiles.input.IInputModeContext}
        */
       inputModeContext:yfiles.input.IInputModeContext;
@@ -37393,81 +37393,81 @@ declare namespace system{
      * properties that influence the general behavior:
      * </p>
      * <ul>
-     * <li><b>{@link yfiles.input.GraphInputMode#selectableItems}</b> � Determines the types of items that can be selected at all.</li>
-     * <li><b>{@link yfiles.input.GraphInputMode#selectablePredicate}</b> � Allows to further constrain {@link yfiles.input.GraphInputMode#selectableItems} with a predicate.</li>
-     * <li><b>{@link yfiles.input.GraphInputMode#marqueeSelectableItems}</b> � Determines the types of items that can be selected with {@link yfiles.input.MarqueeSelectionInputMode marquee selection}.</li>
-     * <li><b>{@link yfiles.input.GraphInputMode#clickSelectableItems}</b> � Determines the types of items that can be selected by {@link yfiles.input.ClickInputMode clicking them}.</li>
+     * <li><b>{@link yfiles.input.GraphInputMode#selectableItems}</b> – Determines the types of items that can be selected at all.</li>
+     * <li><b>{@link yfiles.input.GraphInputMode#selectablePredicate}</b> – Allows to further constrain {@link yfiles.input.GraphInputMode#selectableItems} with a predicate.</li>
+     * <li><b>{@link yfiles.input.GraphInputMode#marqueeSelectableItems}</b> – Determines the types of items that can be selected with {@link yfiles.input.MarqueeSelectionInputMode marquee selection}.</li>
+     * <li><b>{@link yfiles.input.GraphInputMode#clickSelectableItems}</b> – Determines the types of items that can be selected by {@link yfiles.input.ClickInputMode clicking them}.</li>
      * <li>
-     * <b>{@link yfiles.input.GraphInputMode#detailSelectionRecognizer}</b> � Determines when to use a detail click selection mode, which allows for selecting the item that is directly under the
+     * <b>{@link yfiles.input.GraphInputMode#detailSelectionRecognizer}</b> – Determines when to use a detail click selection mode, which allows for selecting the item that is directly under the
      * mouse without taking into account the {@link yfiles.input.GraphInputMode#clickHitTestOrder}.
      * </li>
-     * <li><b>{@link yfiles.input.GraphInputMode#clickHitTestOrder}</b> � Determines the priorities for hit tests during mouse clicks to determine which items should get {@link yfiles.input.GraphInputMode#addItemClickedListener click events}.</li>
-     * <li><b>{@link yfiles.input.GraphInputMode#doubleClickHitTestOrder}</b> � Determines the priorities for hit tests when {@link yfiles.input.GraphInputMode#addItemDoubleClickedListener double-clicking items}.</li>
-     * <li><b>{@link yfiles.input.GraphEditorInputMode#movableItems}</b> � Determines the type of the items that can be {@link yfiles.input.GraphEditorInputMode#moveInputMode moved} with the mouse.</li>
-     * <li><b>{@link yfiles.input.GraphEditorInputMode#showHandleItems}</b> � Determines the type of the items whose {@link yfiles.input.IHandle}s should be shown and movable by the {@link yfiles.input.GraphEditorInputMode#handleInputMode}.</li>
-     * <li><b>{@link yfiles.input.GraphEditorInputMode#deletableItems}</b> � Determines the type of the items that can be deleted by {@link yfiles.input.GraphEditorInputMode#deleteSelection}.</li>
-     * <li><b>{@link yfiles.input.GraphEditorInputMode#deletablePredicate}</b> � Allows to further constrain {@link yfiles.input.GraphEditorInputMode#deletableItems} with a predicate.</li>
-     * <li><b>{@link yfiles.input.GraphEditorInputMode#labelEditableItems}</b> � Determines the type of the items that can have their labels edited.</li>
-     * <li><b>{@link yfiles.input.GraphEditorInputMode#allowGroupingOperations}</b> � Determines whether this input mode should allow grouping operations at all.</li>
-     * <li><b>{@link yfiles.input.GraphEditorInputMode#allowGroupSelection}</b> � Determines whether this input mode should allow {@link yfiles.input.GraphEditorInputMode#groupSelection grouping the current selection}.</li>
-     * <li><b>{@link yfiles.input.GraphEditorInputMode#allowUngroupSelection}</b> � Determines whether this input mode should allow {@link yfiles.input.GraphEditorInputMode#ungroupSelection ungrouping the current selection}.</li>
+     * <li><b>{@link yfiles.input.GraphInputMode#clickHitTestOrder}</b> – Determines the priorities for hit tests during mouse clicks to determine which items should get {@link yfiles.input.GraphInputMode#addItemClickedListener click events}.</li>
+     * <li><b>{@link yfiles.input.GraphInputMode#doubleClickHitTestOrder}</b> – Determines the priorities for hit tests when {@link yfiles.input.GraphInputMode#addItemDoubleClickedListener double-clicking items}.</li>
+     * <li><b>{@link yfiles.input.GraphEditorInputMode#movableItems}</b> – Determines the type of the items that can be {@link yfiles.input.GraphEditorInputMode#moveInputMode moved} with the mouse.</li>
+     * <li><b>{@link yfiles.input.GraphEditorInputMode#showHandleItems}</b> – Determines the type of the items whose {@link yfiles.input.IHandle}s should be shown and movable by the {@link yfiles.input.GraphEditorInputMode#handleInputMode}.</li>
+     * <li><b>{@link yfiles.input.GraphEditorInputMode#deletableItems}</b> – Determines the type of the items that can be deleted by {@link yfiles.input.GraphEditorInputMode#deleteSelection}.</li>
+     * <li><b>{@link yfiles.input.GraphEditorInputMode#deletablePredicate}</b> – Allows to further constrain {@link yfiles.input.GraphEditorInputMode#deletableItems} with a predicate.</li>
+     * <li><b>{@link yfiles.input.GraphEditorInputMode#labelEditableItems}</b> – Determines the type of the items that can have their labels edited.</li>
+     * <li><b>{@link yfiles.input.GraphEditorInputMode#allowGroupingOperations}</b> – Determines whether this input mode should allow grouping operations at all.</li>
+     * <li><b>{@link yfiles.input.GraphEditorInputMode#allowGroupSelection}</b> – Determines whether this input mode should allow {@link yfiles.input.GraphEditorInputMode#groupSelection grouping the current selection}.</li>
+     * <li><b>{@link yfiles.input.GraphEditorInputMode#allowUngroupSelection}</b> – Determines whether this input mode should allow {@link yfiles.input.GraphEditorInputMode#ungroupSelection ungrouping the current selection}.</li>
      * <li>
-     * <b>{@link yfiles.input.GraphEditorInputMode#allowClearSelection}</b> � Determines whether this input mode should allow {@link yfiles.input.GraphInputMode#clearSelection clearing the selection}. This has implications both for the {@link yfiles.input.ICommand#DESELECT_ALL}
+     * <b>{@link yfiles.input.GraphEditorInputMode#allowClearSelection}</b> – Determines whether this input mode should allow {@link yfiles.input.GraphInputMode#clearSelection clearing the selection}. This has implications both for the {@link yfiles.input.ICommand#DESELECT_ALL}
      * and for click/marquee selection which usually clear the selection unless the {@link yfiles.input.GraphInputMode#multiSelectionRecognizer} is pressed.
      * </li>
-     * <li><b>{@link yfiles.input.GraphInputMode#allowClipboardOperations}</b> � Determines whether this input mode should enable {@link yfiles.graph.GraphClipboard graph clipboard operations.}</li>
-     * <li><b>{@link yfiles.input.GraphEditorInputMode#allowDuplicate}</b> � Determines whether this input mode should enable {@link yfiles.graph.GraphClipboard graph clipboard's} {@link yfiles.graph.GraphClipboard#duplicate} operation.</li>
-     * <li><b>{@link yfiles.input.GraphEditorInputMode#allowEditLabel}</b> � Determines whether this input mode should allow editing labels.</li>
-     * <li><b>{@link yfiles.input.GraphEditorInputMode#allowReparentNodes}</b> � Determines whether this input mode should allow {@link yfiles.input.IReparentNodeHandler reparenting nodes to other groups.}</li>
-     * <li><b>{@link yfiles.input.GraphEditorInputMode#allowCreateNode}</b> � Determines whether this input mode should allow {@link yfiles.input.GraphEditorInputMode#nodeCreator creating new nodes} via simple mouse clicks.</li>
-     * <li><b>{@link yfiles.input.GraphEditorInputMode#allowCreateEdge}</b> � Determines whether {@link yfiles.input.GraphEditorInputMode#createEdgeInputMode} should be {@link yfiles.input.CreateEdgeInputMode#enabled} to allow for creating new edges.</li>
-     * <li><b>{@link yfiles.input.GraphEditorInputMode#allowEditLabelOnDoubleClick}</b> � Determines whether labels should be editable on otherwise unhandled double clicks.</li>
-     * <li><b>{@link yfiles.input.GraphEditorInputMode#allowReverseEdge}</b> � Determines whether edges can be reversed.</li>
-     * <li><b>{@link yfiles.input.GraphEditorInputMode#allowCreateBend}</b> � Determines whether the {@link yfiles.input.GraphEditorInputMode#createBendInputMode} should be {@link yfiles.input.CreateBendInputMode#enabled} to allow for creating new bends.</li>
-     * <li><b>{@link yfiles.input.NavigationInputMode#allowEnterGroup}</b> � Determines whether the mode allows for {@link yfiles.input.NavigationInputMode#enterGroup entering} group nodes in {@link yfiles.graph.IFoldingView}s.</li>
-     * <li><b>{@link yfiles.input.NavigationInputMode#allowExitGroup}</b> � Determines whether the mode allows for {@link yfiles.input.NavigationInputMode#exitGroup exiting} the current group node in {@link yfiles.graph.IFoldingView}s.</li>
-     * <li><b>{@link yfiles.input.NavigationInputMode#allowCollapseGroup}</b> � Determines whether the mode allows for {@link yfiles.input.NavigationInputMode#collapseGroup collapsing} group nodes in {@link yfiles.graph.IFoldingView}s.</li>
-     * <li><b>{@link yfiles.input.NavigationInputMode#allowExpandGroup}</b> � Determines whether the mode allows for {@link yfiles.input.NavigationInputMode#expandGroup expanding} group nodes in {@link yfiles.graph.IFoldingView}s.</li>
+     * <li><b>{@link yfiles.input.GraphInputMode#allowClipboardOperations}</b> – Determines whether this input mode should enable {@link yfiles.graph.GraphClipboard graph clipboard operations.}</li>
+     * <li><b>{@link yfiles.input.GraphEditorInputMode#allowDuplicate}</b> – Determines whether this input mode should enable {@link yfiles.graph.GraphClipboard graph clipboard's} {@link yfiles.graph.GraphClipboard#duplicate} operation.</li>
+     * <li><b>{@link yfiles.input.GraphEditorInputMode#allowEditLabel}</b> – Determines whether this input mode should allow editing labels.</li>
+     * <li><b>{@link yfiles.input.GraphEditorInputMode#allowReparentNodes}</b> – Determines whether this input mode should allow {@link yfiles.input.IReparentNodeHandler reparenting nodes to other groups.}</li>
+     * <li><b>{@link yfiles.input.GraphEditorInputMode#allowCreateNode}</b> – Determines whether this input mode should allow {@link yfiles.input.GraphEditorInputMode#nodeCreator creating new nodes} via simple mouse clicks.</li>
+     * <li><b>{@link yfiles.input.GraphEditorInputMode#allowCreateEdge}</b> – Determines whether {@link yfiles.input.GraphEditorInputMode#createEdgeInputMode} should be {@link yfiles.input.CreateEdgeInputMode#enabled} to allow for creating new edges.</li>
+     * <li><b>{@link yfiles.input.GraphEditorInputMode#allowEditLabelOnDoubleClick}</b> – Determines whether labels should be editable on otherwise unhandled double clicks.</li>
+     * <li><b>{@link yfiles.input.GraphEditorInputMode#allowReverseEdge}</b> – Determines whether edges can be reversed.</li>
+     * <li><b>{@link yfiles.input.GraphEditorInputMode#allowCreateBend}</b> – Determines whether the {@link yfiles.input.GraphEditorInputMode#createBendInputMode} should be {@link yfiles.input.CreateBendInputMode#enabled} to allow for creating new bends.</li>
+     * <li><b>{@link yfiles.input.NavigationInputMode#allowEnterGroup}</b> – Determines whether the mode allows for {@link yfiles.input.NavigationInputMode#enterGroup entering} group nodes in {@link yfiles.graph.IFoldingView}s.</li>
+     * <li><b>{@link yfiles.input.NavigationInputMode#allowExitGroup}</b> – Determines whether the mode allows for {@link yfiles.input.NavigationInputMode#exitGroup exiting} the current group node in {@link yfiles.graph.IFoldingView}s.</li>
+     * <li><b>{@link yfiles.input.NavigationInputMode#allowCollapseGroup}</b> – Determines whether the mode allows for {@link yfiles.input.NavigationInputMode#collapseGroup collapsing} group nodes in {@link yfiles.graph.IFoldingView}s.</li>
+     * <li><b>{@link yfiles.input.NavigationInputMode#allowExpandGroup}</b> – Determines whether the mode allows for {@link yfiles.input.NavigationInputMode#expandGroup expanding} group nodes in {@link yfiles.graph.IFoldingView}s.</li>
      * <li>
-     * <b>{@link yfiles.input.ItemHoverInputMode#hoverItems}</b> � Determines which items should be reported as being hovered through the {@link yfiles.input.ItemHoverInputMode#addHoveredItemChangedListener corresponding event} in this instance's
+     * <b>{@link yfiles.input.ItemHoverInputMode#hoverItems}</b> – Determines which items should be reported as being hovered through the {@link yfiles.input.ItemHoverInputMode#addHoveredItemChangedListener corresponding event} in this instance's
      * {@link yfiles.input.ItemHoverInputMode}.
      * </li>
-     * <li><b>{@link yfiles.input.GraphInputMode#shouldInstallCommand}</b> � Determines which of the built-in {@link yfiles.input.ICommand}s this input mode should provide and install.</li>
+     * <li><b>{@link yfiles.input.GraphInputMode#shouldInstallCommand}</b> – Determines which of the built-in {@link yfiles.input.ICommand}s this input mode should provide and install.</li>
      * </ul>
      * <p>
      * By default, {@link yfiles.input.GraphEditorInputMode} supports the following commands. Most of them have default keybindings:
      * </p>
      * <ul>
-     * <li><b>{@link yfiles.input.ICommand#UNDO} (Ctrl+Z)</b> � Undoes the last operation. Can be disabled with {@link yfiles.input.GraphEditorInputMode#allowUndoOperations}.</li>
-     * <li><b>{@link yfiles.input.ICommand#REDO} (Ctrl+Y)</b> � Redoes the last operation that was undone. Can be disabled with {@link yfiles.input.GraphEditorInputMode#allowUndoOperations}.</li>
-     * <li><b>{@link yfiles.input.ICommand#SELECT_ALL} (Ctrl+A)</b> � Selects all items. Can be configured with {@link yfiles.input.GraphInputMode#selectableItems} and {@link yfiles.input.GraphInputMode#selectablePredicate}.</li>
-     * <li><b>{@link yfiles.input.ICommand#DESELECT_ALL} (Ctrl+Shift+A)</b> � Clears the current selection. Can be disabled with {@link yfiles.input.GraphEditorInputMode#allowClearSelection}.</li>
-     * <li><b>{@link yfiles.input.ICommand#CUT} (Ctrl+X, Shift+Del)</b> � Cuts the current selection and places it in the clipboard. Can be disabled with {@link yfiles.input.GraphInputMode#allowClipboardOperations}.</li>
-     * <li><b>{@link yfiles.input.ICommand#COPY} (Ctrl+C, Ctrl+Ins)</b> � Copies the current selection to the clipboard. Can be disabled with {@link yfiles.input.GraphInputMode#allowClipboardOperations}.</li>
-     * <li><b>{@link yfiles.input.ICommand#PASTE} (Ctrl+V, Shift+Ins)</b> � Pastes the current clipboard contents into the graph. Can be disabled with {@link yfiles.input.GraphInputMode#allowClipboardOperations}.</li>
-     * <li><b>{@link yfiles.input.ICommand#DUPLICATE} (Ctrl+D)</b> � Duplicates the current selection. Can be disabled with {@link yfiles.input.GraphEditorInputMode#allowDuplicate}.</li>
-     * <li><b>{@link yfiles.input.ICommand#DELETE} (Del)</b> � Deletes the current selection. Can be configured with {@link yfiles.input.GraphEditorInputMode#deletablePredicate} and {@link yfiles.input.GraphEditorInputMode#deletableItems}.</li>
-     * <li><b>{@link yfiles.input.ICommand#ADD_LABEL} (Shift+F2)</b> � Adds a new label to the selected item. Can be configured with {@link yfiles.input.GraphEditorInputMode#labelEditableItems} and disabled with {@link yfiles.input.GraphEditorInputMode#allowAddLabel}.</li>
-     * <li><b>{@link yfiles.input.ICommand#EDIT_LABEL} (F2)</b> � Edits an existing label or adds a new one to the selected item. Can be configured with {@link yfiles.input.GraphEditorInputMode#labelEditableItems} and disabled with {@link yfiles.input.GraphEditorInputMode#allowEditLabel}.</li>
-     * <li><b>{@link yfiles.input.ICommand#REVERSE_EDGE} (Ctrl+R)</b> � Reverses the direction of the selected edges. Can be disabled with {@link yfiles.input.GraphEditorInputMode#allowReverseEdge}.</li>
-     * <li><b>{@link yfiles.input.ICommand#GROUP_SELECTION} (Ctrl+G)</b> � Creates a new group node and places the currently selected nodes into it. Can be disabled with {@link yfiles.input.GraphEditorInputMode#allowGroupingOperations} and {@link yfiles.input.GraphEditorInputMode#allowGroupSelection}.</li>
-     * <li><b>{@link yfiles.input.ICommand#UNGROUP_SELECTION} (Ctrl+U)</b> � Creates a new group node and places the currently selected nodes into it. Can be disabled with {@link yfiles.input.GraphEditorInputMode#allowGroupingOperations} and {@link yfiles.input.GraphEditorInputMode#allowUngroupSelection}.</li>
-     * <li><b>{@link yfiles.input.ICommand#ADJUST_GROUP_NODE_SIZE} (Ctrl+Shift+G)</b> � Adjusts the sizes of the selected group nodes to fit exactly around their contents. Can be disabled with {@link yfiles.input.GraphEditorInputMode#allowGroupingOperations} and {@link yfiles.input.GraphEditorInputMode#allowAdjustGroupNodeSize}.</li>
+     * <li><b>{@link yfiles.input.ICommand#UNDO} (Ctrl+Z)</b> – Undoes the last operation. Can be disabled with {@link yfiles.input.GraphEditorInputMode#allowUndoOperations}.</li>
+     * <li><b>{@link yfiles.input.ICommand#REDO} (Ctrl+Y)</b> – Redoes the last operation that was undone. Can be disabled with {@link yfiles.input.GraphEditorInputMode#allowUndoOperations}.</li>
+     * <li><b>{@link yfiles.input.ICommand#SELECT_ALL} (Ctrl+A)</b> – Selects all items. Can be configured with {@link yfiles.input.GraphInputMode#selectableItems} and {@link yfiles.input.GraphInputMode#selectablePredicate}.</li>
+     * <li><b>{@link yfiles.input.ICommand#DESELECT_ALL} (Ctrl+Shift+A)</b> – Clears the current selection. Can be disabled with {@link yfiles.input.GraphEditorInputMode#allowClearSelection}.</li>
+     * <li><b>{@link yfiles.input.ICommand#CUT} (Ctrl+X, Shift+Del)</b> – Cuts the current selection and places it in the clipboard. Can be disabled with {@link yfiles.input.GraphInputMode#allowClipboardOperations}.</li>
+     * <li><b>{@link yfiles.input.ICommand#COPY} (Ctrl+C, Ctrl+Ins)</b> – Copies the current selection to the clipboard. Can be disabled with {@link yfiles.input.GraphInputMode#allowClipboardOperations}.</li>
+     * <li><b>{@link yfiles.input.ICommand#PASTE} (Ctrl+V, Shift+Ins)</b> – Pastes the current clipboard contents into the graph. Can be disabled with {@link yfiles.input.GraphInputMode#allowClipboardOperations}.</li>
+     * <li><b>{@link yfiles.input.ICommand#DUPLICATE} (Ctrl+D)</b> – Duplicates the current selection. Can be disabled with {@link yfiles.input.GraphEditorInputMode#allowDuplicate}.</li>
+     * <li><b>{@link yfiles.input.ICommand#DELETE} (Del)</b> – Deletes the current selection. Can be configured with {@link yfiles.input.GraphEditorInputMode#deletablePredicate} and {@link yfiles.input.GraphEditorInputMode#deletableItems}.</li>
+     * <li><b>{@link yfiles.input.ICommand#ADD_LABEL} (Shift+F2)</b> – Adds a new label to the selected item. Can be configured with {@link yfiles.input.GraphEditorInputMode#labelEditableItems} and disabled with {@link yfiles.input.GraphEditorInputMode#allowAddLabel}.</li>
+     * <li><b>{@link yfiles.input.ICommand#EDIT_LABEL} (F2)</b> – Edits an existing label or adds a new one to the selected item. Can be configured with {@link yfiles.input.GraphEditorInputMode#labelEditableItems} and disabled with {@link yfiles.input.GraphEditorInputMode#allowEditLabel}.</li>
+     * <li><b>{@link yfiles.input.ICommand#REVERSE_EDGE} (Ctrl+R)</b> – Reverses the direction of the selected edges. Can be disabled with {@link yfiles.input.GraphEditorInputMode#allowReverseEdge}.</li>
+     * <li><b>{@link yfiles.input.ICommand#GROUP_SELECTION} (Ctrl+G)</b> – Creates a new group node and places the currently selected nodes into it. Can be disabled with {@link yfiles.input.GraphEditorInputMode#allowGroupingOperations} and {@link yfiles.input.GraphEditorInputMode#allowGroupSelection}.</li>
+     * <li><b>{@link yfiles.input.ICommand#UNGROUP_SELECTION} (Ctrl+U)</b> – Creates a new group node and places the currently selected nodes into it. Can be disabled with {@link yfiles.input.GraphEditorInputMode#allowGroupingOperations} and {@link yfiles.input.GraphEditorInputMode#allowUngroupSelection}.</li>
+     * <li><b>{@link yfiles.input.ICommand#ADJUST_GROUP_NODE_SIZE} (Ctrl+Shift+G)</b> – Adjusts the sizes of the selected group nodes to fit exactly around their contents. Can be disabled with {@link yfiles.input.GraphEditorInputMode#allowGroupingOperations} and {@link yfiles.input.GraphEditorInputMode#allowAdjustGroupNodeSize}.</li>
      * </ul>
      * <p>
      * All commands can also be selectively disabled by using the {@link yfiles.input.GraphInputMode#availableCommands} collection. Furthermore, there are a few commands provided
      * by {@link yfiles.input.GraphInputMode#navigationInputMode}:
      * </p>
      * <ul>
-     * <li><b>{@link yfiles.input.ICommand#COLLAPSE_GROUP} (Ctrl+Minus)</b> � Collapses the currently selected group nodes. Can be disabled with {@link yfiles.input.NavigationInputMode#allowCollapseGroup} of {@link yfiles.input.GraphInputMode#navigationInputMode}.</li>
-     * <li><b>{@link yfiles.input.ICommand#EXPAND_GROUP} (Ctrl+Plus)</b> � Expands the currently selected group nodes. Can be disabled with {@link yfiles.input.NavigationInputMode#allowExpandGroup} of {@link yfiles.input.GraphInputMode#navigationInputMode}.</li>
+     * <li><b>{@link yfiles.input.ICommand#COLLAPSE_GROUP} (Ctrl+Minus)</b> – Collapses the currently selected group nodes. Can be disabled with {@link yfiles.input.NavigationInputMode#allowCollapseGroup} of {@link yfiles.input.GraphInputMode#navigationInputMode}.</li>
+     * <li><b>{@link yfiles.input.ICommand#EXPAND_GROUP} (Ctrl+Plus)</b> – Expands the currently selected group nodes. Can be disabled with {@link yfiles.input.NavigationInputMode#allowExpandGroup} of {@link yfiles.input.GraphInputMode#navigationInputMode}.</li>
      * <li>
-     * <b>{@link yfiles.input.ICommand#TOGGLE_EXPANSION_STATE} (Ctrl+Multiply)</b> � Collapses expanded group nodes and expands collapsed group nodes in the current selection. Can be disabled with {@link yfiles.input.NavigationInputMode#allowCollapseGroup} and {@link yfiles.input.NavigationInputMode#allowExpandGroup} of
+     * <b>{@link yfiles.input.ICommand#TOGGLE_EXPANSION_STATE} (Ctrl+Multiply)</b> – Collapses expanded group nodes and expands collapsed group nodes in the current selection. Can be disabled with {@link yfiles.input.NavigationInputMode#allowCollapseGroup} and {@link yfiles.input.NavigationInputMode#allowExpandGroup} of
      * {@link yfiles.input.GraphInputMode#navigationInputMode}.
      * </li>
-     * <li><b>{@link yfiles.input.ICommand#ENTER_GROUP} (Ctrl+Enter)</b> � Replaces the currently displayed graph with the contents of the selected group node. Can be disabled with {@link yfiles.input.NavigationInputMode#allowEnterGroup} of {@link yfiles.input.GraphInputMode#navigationInputMode}.</li>
+     * <li><b>{@link yfiles.input.ICommand#ENTER_GROUP} (Ctrl+Enter)</b> – Replaces the currently displayed graph with the contents of the selected group node. Can be disabled with {@link yfiles.input.NavigationInputMode#allowEnterGroup} of {@link yfiles.input.GraphInputMode#navigationInputMode}.</li>
      * <li>
-     * <b>{@link yfiles.input.ICommand#EXIT_GROUP} (Ctrl+Backspace)</b> � Replaces the currently displayed graph with the contents of the parent of the group node whose contents are currently
+     * <b>{@link yfiles.input.ICommand#EXIT_GROUP} (Ctrl+Backspace)</b> – Replaces the currently displayed graph with the contents of the parent of the group node whose contents are currently
      * displayed. Can be disabled with {@link yfiles.input.NavigationInputMode#allowExitGroup} of {@link yfiles.input.GraphInputMode#navigationInputMode}.
      * </li>
      * </ul>
@@ -37487,26 +37487,26 @@ declare namespace system{
      * {@link yfiles.input.IInputMode#priority priorities}. Lower priorities come earlier when handling events.
      * </p>
      * <ul>
-     * <li><b>{@link yfiles.input.WaitInputMode} (-1)</b> � Disables this input mode when layouts or animations run.</li>
-     * <li><b>{@link yfiles.input.GraphEditorInputMode#handleInputMode} (0)</b> � Deals with displaying handles on or around items and interacting with them.</li>
-     * <li><b>{@link yfiles.input.KeyboardInputMode} (0)</b> � Handles commands and arbitrary keyboard shortcuts.</li>
-     * <li><b>{@link yfiles.input.ClickInputMode} (10)</b> � Handles mouse clicks and double-clicks.</li>
-     * <li><b>{@link yfiles.input.TapInputMode} (20)</b> � Handles taps and double-tap.</li>
-     * <li><b>{@link yfiles.input.MoveViewportInputMode} (39)</b> � Allows panning the viewport.</li>
-     * <li><b>{@link yfiles.input.GraphEditorInputMode#moveLabelInputMode} (39)</b> � Allows moving labels to new positions.</li>
-     * <li><b>{@link yfiles.input.GraphEditorInputMode#moveInputMode} (40)</b> � Allows moving items that are not labels.</li>
-     * <li><b>{@link yfiles.input.GraphEditorInputMode#createBendInputMode} (42)</b> � Allows creating bends on edges.</li>
-     * <li><b>{@link yfiles.input.GraphEditorInputMode#createEdgeInputMode} (45)</b> � Allows creating edges</li>
-     * <li><b>{@link yfiles.input.MarqueeSelectionInputMode} (50)</b> � Allows dragging a rectangle to select items within it.</li>
-     * <li><b>{@link yfiles.input.ItemHoverInputMode} (55)</b> � Provides events to indicate that the mouse pointer hovers over an item.</li>
+     * <li><b>{@link yfiles.input.WaitInputMode} (−1)</b> – Disables this input mode when layouts or animations run.</li>
+     * <li><b>{@link yfiles.input.GraphEditorInputMode#handleInputMode} (0)</b> – Deals with displaying handles on or around items and interacting with them.</li>
+     * <li><b>{@link yfiles.input.KeyboardInputMode} (0)</b> – Handles commands and arbitrary keyboard shortcuts.</li>
+     * <li><b>{@link yfiles.input.ClickInputMode} (10)</b> – Handles mouse clicks and double-clicks.</li>
+     * <li><b>{@link yfiles.input.TapInputMode} (20)</b> – Handles taps and double-tap.</li>
+     * <li><b>{@link yfiles.input.MoveViewportInputMode} (39)</b> – Allows panning the viewport.</li>
+     * <li><b>{@link yfiles.input.GraphEditorInputMode#moveLabelInputMode} (39)</b> – Allows moving labels to new positions.</li>
+     * <li><b>{@link yfiles.input.GraphEditorInputMode#moveInputMode} (40)</b> – Allows moving items that are not labels.</li>
+     * <li><b>{@link yfiles.input.GraphEditorInputMode#createBendInputMode} (42)</b> – Allows creating bends on edges.</li>
+     * <li><b>{@link yfiles.input.GraphEditorInputMode#createEdgeInputMode} (45)</b> – Allows creating edges</li>
+     * <li><b>{@link yfiles.input.MarqueeSelectionInputMode} (50)</b> – Allows dragging a rectangle to select items within it.</li>
+     * <li><b>{@link yfiles.input.ItemHoverInputMode} (55)</b> – Provides events to indicate that the mouse pointer hovers over an item.</li>
      * <li>
-     * <b>{@link yfiles.input.NavigationInputMode} (55)</b> � Provides general navigation facilities, such as navigating from one item to another with the arrow keys, collapsing,
+     * <b>{@link yfiles.input.NavigationInputMode} (55)</b> – Provides general navigation facilities, such as navigating from one item to another with the arrow keys, collapsing,
      * expanding, entering or exiting groups, as well as providing commands for those tasks.
      * </li>
-     * <li><b>{@link yfiles.input.ContextMenuInputMode} (60)</b> � Handles querying the context menu contents based on a location as well as preparing the menu for display.</li>
-     * <li><b>{@link yfiles.input.GraphEditorInputMode#nodeDropInputMode} (70)</b> � Allows dropping nodes on the {@link yfiles.input.GraphEditorInputMode#graphComponent}, e.g. for dragging items from a palette.</li>
-     * <li><b>{@link yfiles.input.MouseHoverInputMode} (100)</b> � Handles tool tips.</li>
-     * <li><b>{@link yfiles.input.GraphEditorInputMode#textEditorInputMode} (100)</b> � Handles editing labels.</li>
+     * <li><b>{@link yfiles.input.ContextMenuInputMode} (60)</b> – Handles querying the context menu contents based on a location as well as preparing the menu for display.</li>
+     * <li><b>{@link yfiles.input.GraphEditorInputMode#nodeDropInputMode} (70)</b> – Allows dropping nodes on the {@link yfiles.input.GraphEditorInputMode#graphComponent}, e.g. for dragging items from a palette.</li>
+     * <li><b>{@link yfiles.input.MouseHoverInputMode} (100)</b> – Handles tool tips.</li>
+     * <li><b>{@link yfiles.input.GraphEditorInputMode#textEditorInputMode} (100)</b> – Handles editing labels.</li>
      * </ul>
      * <p>
      * To enable single selection mode, disable {@link yfiles.input.MarqueeSelectionInputMode} and set {@link yfiles.input.GraphInputMode#multiSelectionRecognizer} to
@@ -37811,7 +37811,7 @@ declare namespace system{
        * <p>
        * This method determines the label owner to add to and delegates to {@link yfiles.input.GraphEditorInputMode#createLabel}.
        * </p>
-       * @returns {boolean}
+       * @returns {boolean} 
        * @protected
        */
       onAddLabel():boolean;
@@ -37876,7 +37876,7 @@ declare namespace system{
        * This method determines the label to edit and delegates to either {@link yfiles.input.GraphEditorInputMode#editLabel} or {@link yfiles.input.GraphEditorInputMode#createLabel}
        * if no label could be found.
        * </p>
-       * @returns {boolean}
+       * @returns {boolean} 
        * @protected
        */
       onEditLabel():boolean;
@@ -39191,7 +39191,7 @@ declare namespace system{
       /**
        * Initializes the item preview.
        * <p>
-       * This method is called by {@link yfiles.input.ItemDropInputMode.<T>#onDragEntered}. If a preview {@link yfiles.input.ItemDropInputMode.<T>#showPreview shall be displayed}, the preview graph is initialized and {@link yfiles.input.ItemDropInputMode.<T>#populatePreviewGraph}
+       * This method is called by {@link yfiles.input.ItemDropInputMode.<T>#onDragEntered}. If a preview {@link yfiles.input.ItemDropInputMode.<T>#showPreview shall be displayed}, the {@link yfiles.input.ItemDropInputMode.<T>#previewGraph preview graph} is initialized and {@link yfiles.input.ItemDropInputMode.<T>#populatePreviewGraph}
        * is called.
        * </p>
        * @protected
@@ -39227,7 +39227,7 @@ declare namespace system{
        */
       updateDropTarget(dragLocation:yfiles.geometry.Point):void;
       /**
-       * Subclasses shall update the preview graph so the dragged item is displayed at the specified <code>dragLocation</code>.
+       * Subclasses shall update the {@link yfiles.input.ItemDropInputMode.<T>#previewGraph preview graph} so the dragged item is displayed at the specified <code>dragLocation</code>.
        * @param {yfiles.graph.IGraph} previewGraph The preview graph to update.
        * @param {yfiles.geometry.Point} dragLocation The current drag location.
        * @protected
@@ -39330,7 +39330,7 @@ declare namespace system{
        */
       constructor(label:yfiles.graph.ILabel);
       /**
-       *
+       * 
        * @param {yfiles.input.IInputModeContext} context
        * @param {yfiles.geometry.Point} originalLocation
        */
@@ -39344,7 +39344,7 @@ declare namespace system{
        */
       createCandidateDescriptor(context:yfiles.input.IInputModeContext,highlight:boolean):yfiles.view.ICanvasObjectDescriptor;
       /**
-       *
+       * 
        * @param {yfiles.input.IInputModeContext} context
        * @param {yfiles.geometry.Point} originalLocation
        * @param {yfiles.geometry.Point} newLocation
@@ -39366,14 +39366,14 @@ declare namespace system{
        */
       getParameterCandidates(label:yfiles.graph.ILabel):yfiles.collections.IEnumerable<yfiles.graph.ILabelModelParameter>;
       /**
-       *
+       * 
        * @param {yfiles.input.IInputModeContext} context
        * @param {yfiles.geometry.Point} originalLocation
        * @param {yfiles.geometry.Point} newLocation
        */
       handleMove(context:yfiles.input.IInputModeContext,originalLocation:yfiles.geometry.Point,newLocation:yfiles.geometry.Point):void;
       /**
-       *
+       * 
        * @param {yfiles.input.IInputModeContext} context
        */
       initializeDrag(context:yfiles.input.IInputModeContext):void;
@@ -39385,7 +39385,7 @@ declare namespace system{
        */
       setLayoutParameter(label:yfiles.graph.ILabel,layoutParameter:yfiles.graph.ILabelModelParameter):void;
       /**
-       *
+       * 
        * @param {yfiles.geometry.Point} location
        */
       setPosition(location:yfiles.geometry.Point):void;
@@ -39395,7 +39395,7 @@ declare namespace system{
        * This implementation returns <code>true</code> if the {@link yfiles.input.LabelPositionHandler#useFinder} property is <code>true</code> and the control key is pressed.
        * </p>
        * @param {yfiles.input.IInputModeContext} context The context that is currently being used - may be <code>null</code> if the method is called without context.
-       * @returns {boolean}
+       * @returns {boolean} 
        * @protected
        */
       useParameterFinder(context:yfiles.input.IInputModeContext):boolean;
@@ -39437,7 +39437,7 @@ declare namespace system{
        */
       label:yfiles.graph.ILabel;
       /**
-       *
+       * 
        * @type {yfiles.geometry.IPoint}
        */
       location:yfiles.geometry.IPoint;
@@ -39525,7 +39525,7 @@ declare namespace system{
        */
       addSnapLines(snapContext:yfiles.input.LabelSnapContext,inputModeContext:yfiles.input.IInputModeContext,label:yfiles.graph.ILabel):void;
       /**
-       *
+       * 
        * @param {yfiles.input.LabelSnapContext} context
        * @param {yfiles.input.CollectSnapResultsEventArgs} evt
        * @param {yfiles.geometry.IOrientedRectangle} suggestedLayout
@@ -40298,7 +40298,7 @@ declare namespace system{
        * </p>
        * @param {yfiles.input.IInputModeContext} context The input mode context.
        * @param {yfiles.graph.IBend} bend The bend that is designated for removal.
-       * @returns {boolean}
+       * @returns {boolean} 
        * @protected
        */
       canRemoveBend(context:yfiles.input.IInputModeContext,bend:yfiles.graph.IBend):boolean;
@@ -40375,7 +40375,7 @@ declare namespace system{
        */
       constructor(port:yfiles.graph.IPort);
       /**
-       *
+       * 
        * @param {yfiles.input.IInputModeContext} context
        * @param {yfiles.geometry.Point} originalLocation
        */
@@ -40392,7 +40392,7 @@ declare namespace system{
        */
       collectSnapResults(source:Object,evt:yfiles.input.CollectSnapResultsEventArgs):void;
       /**
-       *
+       * 
        * @param {yfiles.input.IInputModeContext} context
        * @param {yfiles.geometry.Point} originalLocation
        * @param {yfiles.geometry.Point} newLocation
@@ -40428,14 +40428,14 @@ declare namespace system{
        */
       getNewParameter(port:yfiles.graph.IPort,model:yfiles.graph.IPortLocationModel,location:yfiles.geometry.Point):yfiles.graph.IPortLocationModelParameter;
       /**
-       *
+       * 
        * @param {yfiles.input.IInputModeContext} context
        * @param {yfiles.geometry.Point} originalLocation
        * @param {yfiles.geometry.Point} newLocation
        */
       handleMove(context:yfiles.input.IInputModeContext,originalLocation:yfiles.geometry.Point,newLocation:yfiles.geometry.Point):void;
       /**
-       *
+       * 
        * @param {yfiles.input.IInputModeContext} context
        */
       initializeDrag(context:yfiles.input.IInputModeContext):void;
@@ -40448,7 +40448,7 @@ declare namespace system{
        */
       setParameter(graph:yfiles.graph.IGraph,port:yfiles.graph.IPort,locationParameter:yfiles.graph.IPortLocationModelParameter):void;
       /**
-       *
+       * 
        * @type {yfiles.geometry.IPoint}
        */
       location:yfiles.geometry.IPoint;
@@ -40480,32 +40480,32 @@ declare namespace system{
     export class ReparentNodeHandler {
       constructor();
       /**
-       *
+       * 
        * @param {yfiles.input.IInputModeContext} context
        * @param {yfiles.graph.INode} node
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       isReparentGesture(context:yfiles.input.IInputModeContext,node:yfiles.graph.INode):boolean;
       /**
-       *
+       * 
        * @param {yfiles.input.IInputModeContext} context
        * @param {yfiles.graph.INode} node
        * @param {yfiles.graph.INode} newParent
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       isValidParent(context:yfiles.input.IInputModeContext,node:yfiles.graph.INode,newParent:yfiles.graph.INode):boolean;
       /**
-       *
+       * 
        * @param {yfiles.input.IInputModeContext} context
        * @param {yfiles.graph.INode} node
        * @param {yfiles.graph.INode} newParent
        */
       reparent(context:yfiles.input.IInputModeContext,node:yfiles.graph.INode,newParent:yfiles.graph.INode):void;
       /**
-       *
+       * 
        * @param {yfiles.input.IInputModeContext} context
        * @param {yfiles.graph.INode} node
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       shouldReparent(context:yfiles.input.IInputModeContext,node:yfiles.graph.INode):boolean;
       /**
@@ -40742,7 +40742,7 @@ declare namespace system{
        */
       collectSnapLineSnapResults(context:yfiles.input.GraphSnapContext,evt:yfiles.input.CollectSnapResultsEventArgs,suggestedLayout:yfiles.geometry.Rect,node:yfiles.graph.INode):void;
       /**
-       *
+       * 
        * @param {yfiles.input.GraphSnapContext} context
        * @param {yfiles.input.CollectSnapResultsEventArgs} evt
        * @param {yfiles.geometry.Rect} suggestedLayout
@@ -40907,7 +40907,7 @@ declare namespace system{
        * @param {yfiles.graph.INode} node The node that is being reshaped.
        * @param {yfiles.input.ReshapeRectangleContext} reshapeContext The reshape context that contains information about the nature of the resize.
        * @param {yfiles.geometry.Rect} suggestedLayout The layout of the node as it would be if the mouse location would not be snapped.
-       * @returns {yfiles.collections.IEnumerable.<yfiles.input.SnapLine>}
+       * @returns {yfiles.collections.IEnumerable.<yfiles.input.SnapLine>} 
        * @protected
        */
       getSnapLines(context:yfiles.input.GraphSnapContext,node:yfiles.graph.INode,reshapeContext:yfiles.input.ReshapeRectangleContext,suggestedLayout:yfiles.geometry.Rect):yfiles.collections.IEnumerable<yfiles.input.SnapLine>;
@@ -40931,12 +40931,12 @@ declare namespace system{
     export interface DefaultBendCreator extends Object,yfiles.input.IBendCreator{}
     export class DefaultBendCreator {
       /**
-       *
+       * 
        * @param {yfiles.input.IInputModeContext} context
        * @param {yfiles.graph.IGraph} graph
        * @param {yfiles.graph.IEdge} edge
        * @param {yfiles.geometry.Point} location
-       * @returns {number}
+       * @returns {number} 
        */
       createBend(context:yfiles.input.IInputModeContext,graph:yfiles.graph.IGraph,edge:yfiles.graph.IEdge,location:yfiles.geometry.Point):number;
       static $class:yfiles.lang.Class;
@@ -41007,26 +41007,26 @@ declare namespace system{
        * Convenience implementation that simply delegates to {@link yfiles.input.PortCandidateProviderBase#getPortCandidates}.
        * @param {yfiles.input.IInputModeContext} context
        * @param {yfiles.input.IPortCandidate} target
-       * @returns {yfiles.collections.IEnumerable.<yfiles.input.IPortCandidate>}
+       * @returns {yfiles.collections.IEnumerable.<yfiles.input.IPortCandidate>} 
        */
       getSourcePortCandidates(context:yfiles.input.IInputModeContext,target:yfiles.input.IPortCandidate):yfiles.collections.IEnumerable<yfiles.input.IPortCandidate>;
       /**
        * Convenience implementation that simply delegates to {@link yfiles.input.PortCandidateProviderBase#getPortCandidates}.
        * @param {yfiles.input.IInputModeContext} context
-       * @returns {yfiles.collections.IEnumerable.<yfiles.input.IPortCandidate>}
+       * @returns {yfiles.collections.IEnumerable.<yfiles.input.IPortCandidate>} 
        */
       getSourcePortCandidates(context:yfiles.input.IInputModeContext):yfiles.collections.IEnumerable<yfiles.input.IPortCandidate>;
       /**
        * Convenience implementation that simply delegates to {@link yfiles.input.PortCandidateProviderBase#getPortCandidates}.
        * @param {yfiles.input.IInputModeContext} context
        * @param {yfiles.input.IPortCandidate} source
-       * @returns {yfiles.collections.IEnumerable.<yfiles.input.IPortCandidate>}
+       * @returns {yfiles.collections.IEnumerable.<yfiles.input.IPortCandidate>} 
        */
       getTargetPortCandidates(context:yfiles.input.IInputModeContext,source:yfiles.input.IPortCandidate):yfiles.collections.IEnumerable<yfiles.input.IPortCandidate>;
       /**
        * Convenience implementation that simply delegates to {@link yfiles.input.PortCandidateProviderBase#getPortCandidates}.
        * @param {yfiles.input.IInputModeContext} context
-       * @returns {yfiles.collections.IEnumerable.<yfiles.input.IPortCandidate>}
+       * @returns {yfiles.collections.IEnumerable.<yfiles.input.IPortCandidate>} 
        */
       getTargetPortCandidates(context:yfiles.input.IInputModeContext):yfiles.collections.IEnumerable<yfiles.input.IPortCandidate>;
       /**
@@ -41070,7 +41070,7 @@ declare namespace system{
        */
       constructor(graph:yfiles.graph.IGraph,edge:yfiles.graph.IEdge,sourceEnd:boolean);
       /**
-       *
+       * 
        * @param {yfiles.input.IInputModeContext} context
        * @param {yfiles.geometry.Point} originalLocation
        */
@@ -41115,7 +41115,7 @@ declare namespace system{
        */
       createPortCandidateDescriptor():yfiles.view.ICanvasObjectDescriptor;
       /**
-       *
+       * 
        * @param {yfiles.input.IInputModeContext} context
        * @param {yfiles.geometry.Point} originalLocation
        * @param {yfiles.geometry.Point} newLocation
@@ -41166,7 +41166,7 @@ declare namespace system{
        */
       getPortCandidates(context:yfiles.input.IInputModeContext,edge:yfiles.graph.IEdge,sourcePort:boolean):yfiles.collections.IEnumerable<yfiles.input.IPortCandidate>;
       /**
-       *
+       * 
        * @param {yfiles.input.IInputModeContext} context
        * @param {yfiles.geometry.Point} originalLocation
        * @param {yfiles.geometry.Point} newLocation
@@ -41182,7 +41182,7 @@ declare namespace system{
        */
       hideOriginalEdge(context:yfiles.input.IInputModeContext,edge:yfiles.graph.IEdge):void;
       /**
-       *
+       * 
        * @param {yfiles.input.IInputModeContext} context
        */
       initializeDrag(context:yfiles.input.IInputModeContext):void;
@@ -41298,12 +41298,12 @@ declare namespace system{
        */
       addExistingPort:boolean;
       /**
-       *
+       * 
        * @type {yfiles.input.HandleTypes}
        */
       type:yfiles.input.HandleTypes;
       /**
-       *
+       * 
        * @type {yfiles.view.Cursor}
        */
       cursor:yfiles.view.Cursor;
@@ -41384,7 +41384,7 @@ declare namespace system{
      * recommended to decorate the {@link yfiles.input.IEdgePortHandleProvider} interface with edges in order to influence the handles
      * of the source and target port of the edge instead of directly decorating and implementing the {@link yfiles.input.IHandleProvider}
      * interface. The default implementation of the {@link yfiles.input.IHandleProvider} interface in the lookup of the
-     * {@link yfiles.graph.IEdge}s (see {@link yfiles.graph.DefaultGraph#defaultEdgeLookup}) will use the {@link yfiles.input.IEdgeReconnectionPortCandidateProvider} interface to collect the
+     * {@link yfiles.graph.IEdge}s (see {@link yfiles.graph.DefaultGraph#DEFAULT_EDGE_LOOKUP}) will use the {@link yfiles.input.IEdgeReconnectionPortCandidateProvider} interface to collect the
      * source and target port handles.
      * </p>
      * @class yfiles.input.PortRelocationHandleProvider
@@ -41411,9 +41411,9 @@ declare namespace system{
        */
       createPortRelocationHandle(graph:yfiles.graph.IGraph,edge:yfiles.graph.IEdge,sourcePort:boolean):yfiles.input.IHandle;
       /**
-       *
+       * 
        * @param {yfiles.input.IInputModeContext} context
-       * @returns {yfiles.collections.IEnumerable.<yfiles.input.IHandle>}
+       * @returns {yfiles.collections.IEnumerable.<yfiles.input.IHandle>} 
        */
       getHandles(context:yfiles.input.IInputModeContext):yfiles.collections.IEnumerable<yfiles.input.IHandle>;
       /**
@@ -41456,7 +41456,7 @@ declare namespace system{
       /**
        * Retrieves the handle implementation from the port's lookup.
        * @param {yfiles.graph.IPort} port
-       * @returns {yfiles.input.IHandle}
+       * @returns {yfiles.input.IHandle} 
        * @protected
        */
       getHandle(port:yfiles.graph.IPort):yfiles.input.IHandle;
@@ -41644,8 +41644,8 @@ declare namespace system{
        */
       onStopped():void;
       /**
-       *
-       * @returns {boolean}
+       * 
+       * @returns {boolean} 
        */
       tryStop():boolean;
       /**
@@ -41662,7 +41662,7 @@ declare namespace system{
        */
       uninstall(context:yfiles.input.IInputModeContext):void;
       /**
-       *
+       * 
        * @type {number}
        */
       priority:number;
@@ -41688,7 +41688,7 @@ declare namespace system{
        */
       enabled:boolean;
       /**
-       *
+       * 
        * @type {yfiles.input.IInputModeContext}
        */
       inputModeContext:yfiles.input.IInputModeContext;
@@ -42044,7 +42044,7 @@ declare namespace system{
       constructor();
       /**
        * Create a preview version of the table that is temporarily used to show the dragged stripe.
-       * @returns {yfiles.graph.ITable}
+       * @returns {yfiles.graph.ITable} 
        * @protected
        */
       createPreviewTable():yfiles.graph.ITable;
@@ -42170,7 +42170,7 @@ declare namespace system{
        */
       constructor(movedStripe:yfiles.graph.IStripe);
       /**
-       *
+       * 
        * @param {yfiles.input.IInputModeContext} context
        * @param {yfiles.geometry.Point} originalLocation
        */
@@ -42215,7 +42215,7 @@ declare namespace system{
        */
       determineGesture(context:yfiles.input.IInputModeContext,location:yfiles.geometry.IPoint,sourceStripe:yfiles.graph.IStripe,targetSubregion:yfiles.input.StripeSubregion,targetBounds:yfiles.geometry.Rect):yfiles.input.StripeReparentPolicy;
       /**
-       *
+       * 
        * @param {yfiles.input.IInputModeContext} context
        * @param {yfiles.geometry.Point} originalLocation
        * @param {yfiles.geometry.Point} newLocation
@@ -42229,14 +42229,14 @@ declare namespace system{
        */
       getTargetSubregion(location:yfiles.geometry.Point):yfiles.input.StripeSubregion;
       /**
-       *
+       * 
        * @param {yfiles.input.IInputModeContext} context
        * @param {yfiles.geometry.Point} originalLocation
        * @param {yfiles.geometry.Point} newLocation
        */
       handleMove(context:yfiles.input.IInputModeContext,originalLocation:yfiles.geometry.Point,newLocation:yfiles.geometry.Point):void;
       /**
-       *
+       * 
        * @param {yfiles.input.IInputModeContext} context
        */
       initializeDrag(context:yfiles.input.IInputModeContext):void;
@@ -42247,7 +42247,7 @@ declare namespace system{
        */
       onStripeChanged(evt:yfiles.graph.StripeEventArgs):void;
       /**
-       *
+       * 
        * @param {yfiles.geometry.Point} location
        */
       setPosition(location:yfiles.geometry.Point):void;
@@ -42260,7 +42260,7 @@ declare namespace system{
        * @param {yfiles.view.ICanvasObject} targetVisualization The canvas object for the target visualization
        * @param {yfiles.graph.IStripe} targetStripe The target for the reparent gesture
        * @param {yfiles.input.StripeReparentPolicy} reparentPosition Where to place the stripe after reparenting.
-       * @returns {yfiles.view.ICanvasObject}
+       * @returns {yfiles.view.ICanvasObject} 
        * @protected
        */
       updateSourceVisualization(context:yfiles.input.IInputModeContext,targetVisualization:yfiles.view.ICanvasObject,targetStripe:yfiles.graph.IStripe,reparentPosition:yfiles.input.StripeReparentPolicy):yfiles.view.ICanvasObject;
@@ -42276,7 +42276,7 @@ declare namespace system{
        * @param {yfiles.input.StripeReparentPolicy} reparentPosition The mode the describes the results of the reparent gesture.
        * @param {yfiles.geometry.Rect} targetBounds The current visualization bounds that have been computed with
        * {@link yfiles.input.ReparentStripePositionHandler#updateTargetVisualizationBounds}
-       * @returns {yfiles.view.ICanvasObject}
+       * @returns {yfiles.view.ICanvasObject} 
        * @protected
        */
       updateTargetVisualization(context:yfiles.input.IInputModeContext,targetVisualization:yfiles.view.ICanvasObject,targetStripe:yfiles.graph.IStripe,reparentPosition:yfiles.input.StripeReparentPolicy,targetBounds:yfiles.geometry.Rect):yfiles.view.ICanvasObject;
@@ -42290,7 +42290,7 @@ declare namespace system{
        */
       updateTargetVisualizationBounds(originalTargetBounds:yfiles.geometry.Rect,reparentPosition:yfiles.input.StripeReparentPolicy,targetStripe:yfiles.graph.IStripe):yfiles.geometry.Rect;
       /**
-       *
+       * 
        * @type {yfiles.geometry.IPoint}
        */
       location:yfiles.geometry.IPoint;
@@ -42354,7 +42354,7 @@ declare namespace system{
        * </p>
        * <p>
        * This method is similar to {@link yfiles.input.TableEditorInputMode#createLabel}. It differs only when either the {@link yfiles.input.TableEditorInputMode#addLabelAddingListener LabelAdding}
-       * event is handled or the stripe has an {@link yfiles.input.IEditLabelHelper} requests editing an existing label instead of
+       * event is handled or the <code>owner</code> has an {@link yfiles.input.IEditLabelHelper} requests editing an existing label instead of
        * creating a new one. In this case, this method will edit that label instead of adding a new one.
        * </p>
        * @param {yfiles.graph.ILabelOwner} owner The item.
@@ -42368,13 +42368,13 @@ declare namespace system{
       clearSelection():void;
       /**
        * Factory method that creates the {@link yfiles.input.TableEditorInputMode#keyboardInputMode} instance.
-       * @returns {yfiles.input.ClickInputMode}
+       * @returns {yfiles.input.ClickInputMode} 
        * @protected
        */
       createClickInputMode():yfiles.input.ClickInputMode;
       /**
        * Factory method that creates the {@link yfiles.input.TableEditorInputMode#keyboardInputMode} instance.
-       * @returns {yfiles.input.KeyboardInputMode}
+       * @returns {yfiles.input.KeyboardInputMode} 
        * @protected
        */
       createKeyboardInputMode():yfiles.input.KeyboardInputMode;
@@ -42474,7 +42474,7 @@ declare namespace system{
        * handlers or {@link yfiles.input.IEditLabelHelper}s.
        * </p>
        * @param {yfiles.graph.ILabel} label The label to edit.
-       * @returns {Promise.<yfiles.graph.ILabel>}
+       * @returns {Promise.<yfiles.graph.ILabel>} 
        * @see yfiles.input.TableEditorInputMode#onLabelTextEdited
        */
       editLabel(label:yfiles.graph.ILabel):Promise<yfiles.graph.ILabel>;
@@ -42514,7 +42514,7 @@ declare namespace system{
        * <p>
        * This method determines the label owner to add to and delegates to {@link yfiles.input.TableEditorInputMode#createLabel}.
        * </p>
-       * @returns {boolean}
+       * @returns {boolean} 
        * @protected
        */
       onAddLabel():boolean;
@@ -42565,7 +42565,7 @@ declare namespace system{
        * This method determines the label to edit and delegates to either {@link yfiles.input.TableEditorInputMode#editLabel} or {@link yfiles.input.TableEditorInputMode#createLabel}
        * if no label could be found.
        * </p>
-       * @returns {boolean}
+       * @returns {boolean} 
        * @protected
        */
       onEditLabel():boolean;
@@ -43163,25 +43163,25 @@ declare namespace system{
        */
       constructor(coreHandler:yfiles.input.IReshapeHandler,tableNode:yfiles.graph.INode,table:yfiles.graph.ITable);
       /**
-       *
+       * 
        * @param {yfiles.input.IInputModeContext} context
        * @param {yfiles.geometry.Rect} originalBounds
        */
       cancelReshape(context:yfiles.input.IInputModeContext,originalBounds:yfiles.geometry.Rect):void;
       /**
-       *
+       * 
        * @param {yfiles.input.IInputModeContext} context
        * @param {yfiles.geometry.Rect} originalBounds
        * @param {yfiles.geometry.Rect} newBounds
        */
       handleReshape(context:yfiles.input.IInputModeContext,originalBounds:yfiles.geometry.Rect,newBounds:yfiles.geometry.Rect):void;
       /**
-       *
+       * 
        * @param {yfiles.input.IInputModeContext} context
        */
       initializeReshape(context:yfiles.input.IInputModeContext):void;
       /**
-       *
+       * 
        * @param {yfiles.input.IInputModeContext} context
        * @param {yfiles.geometry.Rect} originalBounds
        * @param {yfiles.geometry.Rect} newBounds
@@ -43203,7 +43203,7 @@ declare namespace system{
        */
       table:yfiles.graph.ITable;
       /**
-       *
+       * 
        * @type {yfiles.geometry.IRectangle}
        */
       bounds:yfiles.geometry.IRectangle;
@@ -43670,12 +43670,12 @@ declare namespace system{
       add(unit:yfiles.graph.IUndoUnit):void;
       /**
        * Determines whether a call to {@link yfiles.graph.CompositeUndoUnit#redo} can be made.
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       canRedo():boolean;
       /**
        * Determines whether a call to {@link yfiles.graph.CompositeUndoUnit#undo} can be made.
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       canUndo():boolean;
       /**
@@ -44035,7 +44035,7 @@ declare namespace system{
       /**
        * Determines whether this instance can be used to decorate the lookup for a certain type.
        * @param {yfiles.lang.Class} t The type to decorate the lookup for.
-       * @returns {boolean}
+       * @returns {boolean} 
        * @abstract
        */
       canDecorate(t:yfiles.lang.Class):boolean;
@@ -44205,10 +44205,10 @@ declare namespace system{
      * <br /> <b>Customizing Undo/Redo</b>
      * <ul>
      *   <li>
-     *     In general, to be able to undo or redo certain work client code can <b>implement {@link yfiles.graph.IUndoUnit} or subclass
-     *     {@link yfiles.graph.UndoUnitBase UndoUnitBase}</b>. The client application needs to encapsulate
-     *     changes in this implementation and provide the logic to completely undo and redo these changes.
-     *     Instances of your custom {@link yfiles.graph.IUndoUnit} implementations need to be added to the {@link yfiles.graph.UndoEngine}
+     *     In general, to be able to undo or redo certain work client code can <b>implement {@link yfiles.graph.IUndoUnit} or subclass 
+     *     {@link yfiles.graph.UndoUnitBase UndoUnitBase}</b>. The client application needs to encapsulate 
+     *     changes in this implementation and provide the logic to completely undo and redo these changes. 
+     *     Instances of your custom {@link yfiles.graph.IUndoUnit} implementations need to be added to the {@link yfiles.graph.UndoEngine} 
      *     manually via {@link yfiles.graph.UndoEngine#addUnit}.
      *   </li>
      *   <li>
@@ -44222,7 +44222,7 @@ declare namespace system{
      *   </li>
      *   <li>
      *     <b>It is generally not necessary to subclass {@link yfiles.graph.UndoEngine}</b> unless you want to customize the internal
-     *     handling of the units, which is both complicated and prone to errors. In most use cases it is sufficient
+     *     handling of the units, which is both complicated and prone to errors. In most use cases it is sufficient 
      *     to provide custom {@link yfiles.graph.IUndoUnit}s or {@link yfiles.graph.IMementoSupport}.
      *   </li>
      * </ul>
@@ -44276,12 +44276,12 @@ declare namespace system{
       beginCompoundEdit(undoName:string,redoName:string):yfiles.graph.ICompoundEdit;
       /**
        * Determines whether a call to {@link yfiles.graph.UndoEngine#redo} can be made.
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       canRedo():boolean;
       /**
        * Determines whether a call to {@link yfiles.graph.UndoEngine#undo} can be made.
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       canUndo():boolean;
       /**
@@ -44690,38 +44690,38 @@ declare namespace system{
        */
       constructor(undoName:string,redoName?:string);
       /**
-       *
+       * 
        */
       dispose():void;
       /**
-       *
+       * 
        * @abstract
        */
       redo():void;
       /**
-       *
+       * 
        * @param {yfiles.graph.IUndoUnit} unit
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       tryMergeUnit(unit:yfiles.graph.IUndoUnit):boolean;
       /**
-       *
+       * 
        * @param {yfiles.graph.IUndoUnit} unit
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       tryReplaceUnit(unit:yfiles.graph.IUndoUnit):boolean;
       /**
-       *
+       * 
        * @abstract
        */
       undo():void;
       /**
-       *
+       * 
        * @type {string}
        */
       undoName:string;
       /**
-       *
+       * 
        * @type {string}
        */
       redoName:string;
@@ -44749,30 +44749,30 @@ declare namespace system{
        */
       createFromTarget(bendIndex:number):yfiles.graph.IPortLocationModelParameter;
       /**
-       *
+       * 
        * @param {yfiles.graph.IPortOwner} owner
        * @param {yfiles.geometry.Point} location
-       * @returns {yfiles.graph.IPortLocationModelParameter}
+       * @returns {yfiles.graph.IPortLocationModelParameter} 
        */
       createParameter(owner:yfiles.graph.IPortOwner,location:yfiles.geometry.Point):yfiles.graph.IPortLocationModelParameter;
       /**
-       *
+       * 
        * @param {yfiles.graph.IPort} port
        * @param {yfiles.graph.IPortLocationModelParameter} locationParameter
-       * @returns {yfiles.graph.ILookup}
+       * @returns {yfiles.graph.ILookup} 
        */
       getContext(port:yfiles.graph.IPort,locationParameter:yfiles.graph.IPortLocationModelParameter):yfiles.graph.ILookup;
       /**
-       *
+       * 
        * @param {yfiles.graph.IPort} port
        * @param {yfiles.graph.IPortLocationModelParameter} locationParameter
-       * @returns {yfiles.geometry.Point}
+       * @returns {yfiles.geometry.Point} 
        */
       getLocation(port:yfiles.graph.IPort,locationParameter:yfiles.graph.IPortLocationModelParameter):yfiles.geometry.Point;
       /**
        * This implementation has nothing in its lookup and will always yield <code>null</code>
        * @param {yfiles.lang.Class} type
-       * @returns {Object}
+       * @returns {Object} 
        */
       lookup(type:yfiles.lang.Class):Object;
       /**
@@ -44840,17 +44840,17 @@ declare namespace system{
        */
       findBestParameter(label:yfiles.graph.ILabel,model:yfiles.graph.ILabelModel,layout:yfiles.geometry.IOrientedRectangle):yfiles.graph.ILabelModelParameter;
       /**
-       *
+       * 
        * @param {yfiles.graph.ILabel} label
        * @param {yfiles.graph.ILabelModelParameter} layoutParameter
-       * @returns {yfiles.graph.ILookup}
+       * @returns {yfiles.graph.ILookup} 
        */
       getContext(label:yfiles.graph.ILabel,layoutParameter:yfiles.graph.ILabelModelParameter):yfiles.graph.ILookup;
       /**
-       *
+       * 
        * @param {yfiles.graph.ILabel} label
        * @param {yfiles.graph.ILabelModelParameter} layoutParameter
-       * @returns {yfiles.geometry.IOrientedRectangle}
+       * @returns {yfiles.geometry.IOrientedRectangle} 
        */
       getGeometry(label:yfiles.graph.ILabel,layoutParameter:yfiles.graph.ILabelModelParameter):yfiles.geometry.IOrientedRectangle;
       /**
@@ -44865,9 +44865,9 @@ declare namespace system{
        */
       getParameters(label:yfiles.graph.ILabel,model:yfiles.graph.ILabelModel):yfiles.collections.IEnumerable<yfiles.graph.ILabelModelParameter>;
       /**
-       *
+       * 
        * @param {yfiles.lang.Class} type
-       * @returns {Object}
+       * @returns {Object} 
        */
       lookup(type:yfiles.lang.Class):Object;
       /**
@@ -44900,13 +44900,13 @@ declare namespace system{
        */
       constructor(owner:yfiles.graph.IEdge,location:yfiles.geometry.IPoint);
       /**
-       *
+       * 
        * @param {yfiles.lang.Class} type
-       * @returns {Object}
+       * @returns {Object} 
        */
       lookup(type:yfiles.lang.Class):Object;
       /**
-       *
+       * 
        * @type {yfiles.graph.IEdge}
        */
       owner:yfiles.graph.IEdge;
@@ -44934,7 +44934,7 @@ declare namespace system{
        */
       y:number;
       /**
-       *
+       * 
        * @type {Object}
        */
       tag:Object;
@@ -44961,7 +44961,7 @@ declare namespace system{
     export interface SimpleEdge extends Object,yfiles.graph.IEdge{}
     export class SimpleEdge {
       /**
-       * Creates an edge with a {@link yfiles.graph.DefaultGraph#defaultEdgeLookup default lookup}, and the given source and target ports.
+       * Creates an edge with a {@link yfiles.graph.DefaultGraph#DEFAULT_EDGE_LOOKUP default lookup}, and the given source and target ports.
        * <p>
        * While technically the source and target port can be <code>null</code> here, this will cause all kinds of issues, e.g. with {@link yfiles.styles.IEdgeStyle styles} or
        * {@link yfiles.graph.ILabelModel label models} that require the ports to be non-<code>null</code> to work properly.
@@ -44972,33 +44972,33 @@ declare namespace system{
        */
       constructor(sourcePort:yfiles.graph.IPort,targetPort:yfiles.graph.IPort);
       /**
-       *
+       * 
        * @param {yfiles.lang.Class} type
-       * @returns {Object}
+       * @returns {Object} 
        */
       lookup(type:yfiles.lang.Class):Object;
       /**
-       *
+       * 
        * @type {yfiles.styles.IEdgeStyle}
        */
       style:yfiles.styles.IEdgeStyle;
       /**
-       *
+       * 
        * @type {yfiles.collections.IListEnumerable.<yfiles.graph.IBend>}
        */
       bends:yfiles.collections.IListEnumerable<yfiles.graph.IBend>;
       /**
-       *
+       * 
        * @type {yfiles.graph.IPort}
        */
       sourcePort:yfiles.graph.IPort;
       /**
-       *
+       * 
        * @type {yfiles.graph.IPort}
        */
       targetPort:yfiles.graph.IPort;
       /**
-       *
+       * 
        * @type {yfiles.collections.IListEnumerable.<yfiles.graph.IPort>}
        */
       ports:yfiles.collections.IListEnumerable<yfiles.graph.IPort>;
@@ -45008,7 +45008,7 @@ declare namespace system{
        */
       labels:yfiles.collections.IListEnumerable<yfiles.graph.ILabel>;
       /**
-       *
+       * 
        * @type {Object}
        */
       tag:Object;
@@ -45071,26 +45071,26 @@ declare namespace system{
        */
       constructor(options?:{edgeDefaults?:yfiles.graph.IEdgeDefaults,groupNodeDefaults?:yfiles.graph.INodeDefaults,mapperRegistry?:yfiles.graph.IMapperRegistry,nodeDefaults?:yfiles.graph.INodeDefaults,tag?:Object,undoEngineEnabled?:boolean,nodes?:Array<any>});
       /**
-       *
+       * 
        * @param {yfiles.graph.IEdge} edge
        * @param {yfiles.geometry.Point} location
        * @param {number} [index=-1]
-       * @returns {yfiles.graph.IBend}
+       * @returns {yfiles.graph.IBend} 
        */
       addBend(edge:yfiles.graph.IEdge,location:yfiles.geometry.Point,index?:number):yfiles.graph.IBend;
       /**
-       *
+       * 
        * @param {yfiles.graph.ILabelOwner} owner
        * @param {string} text
        * @param {yfiles.graph.ILabelModelParameter} [layoutParameter=null]
        * @param {yfiles.styles.ILabelStyle} [style=null]
        * @param {yfiles.geometry.Size} [preferredSize=null]
        * @param {Object} [tag=null]
-       * @returns {yfiles.graph.ILabel}
+       * @returns {yfiles.graph.ILabel} 
        */
       addLabel(owner:yfiles.graph.ILabelOwner,text:string,layoutParameter?:yfiles.graph.ILabelModelParameter,style?:yfiles.styles.ILabelStyle,preferredSize?:yfiles.geometry.Size,tag?:Object):yfiles.graph.ILabel;
       /**
-       *
+       * 
        * @param {Object} options The parameters to pass.
        * @param {yfiles.graph.ILabelOwner} options.owner
        * @param {string} options.text
@@ -45098,7 +45098,7 @@ declare namespace system{
        * @param {yfiles.styles.ILabelStyle} [options.style=null]
        * @param {yfiles.geometry.Size} [options.preferredSize=null]
        * @param {Object} [options.tag=null]
-       * @returns {yfiles.graph.ILabel}
+       * @returns {yfiles.graph.ILabel} 
        */
       addLabel(options:{owner:yfiles.graph.ILabelOwner,text:string,layoutParameter?:yfiles.graph.ILabelModelParameter,style?:yfiles.styles.ILabelStyle,preferredSize?:yfiles.geometry.Size,tag?:Object}):yfiles.graph.ILabel;
       /**
@@ -45136,22 +45136,22 @@ declare namespace system{
        */
       contains(item:yfiles.graph.IModelItem):boolean;
       /**
-       *
+       * 
        * @param {yfiles.graph.IPort} sourcePort
        * @param {yfiles.graph.IPort} targetPort
        * @param {yfiles.styles.IEdgeStyle} [style=null]
        * @param {Object} [tag=null]
-       * @returns {yfiles.graph.IEdge}
+       * @returns {yfiles.graph.IEdge} 
        */
       createEdge(sourcePort:yfiles.graph.IPort,targetPort:yfiles.graph.IPort,style?:yfiles.styles.IEdgeStyle,tag?:Object):yfiles.graph.IEdge;
       /**
-       *
+       * 
        * @param {Object} options The parameters to pass.
        * @param {yfiles.graph.IPort} options.sourcePort
        * @param {yfiles.graph.IPort} options.targetPort
        * @param {yfiles.styles.IEdgeStyle} [options.style=null]
        * @param {Object} [options.tag=null]
-       * @returns {yfiles.graph.IEdge}
+       * @returns {yfiles.graph.IEdge} 
        */
       createEdge(options:{sourcePort:yfiles.graph.IPort,targetPort:yfiles.graph.IPort,style?:yfiles.styles.IEdgeStyle,tag?:Object}):yfiles.graph.IEdge;
       /**
@@ -45198,58 +45198,58 @@ declare namespace system{
        */
       createEdge(options:{source:yfiles.graph.INode,target:yfiles.graph.INode,style?:yfiles.styles.IEdgeStyle,tag?:Object}):yfiles.graph.IEdge;
       /**
-       *
+       * 
        * @param {yfiles.graph.INode} [parent=null]
        * @param {yfiles.geometry.Rect} [layout=null]
        * @param {yfiles.styles.INodeStyle} [style=null]
        * @param {Object} [tag=null]
-       * @returns {yfiles.graph.INode}
+       * @returns {yfiles.graph.INode} 
        */
       createGroupNode(parent?:yfiles.graph.INode,layout?:yfiles.geometry.Rect,style?:yfiles.styles.INodeStyle,tag?:Object):yfiles.graph.INode;
       /**
-       *
+       * 
        * @param {Object} options The parameters to pass.
        * @param {yfiles.graph.INode} [options.parent=null]
        * @param {yfiles.geometry.Rect} [options.layout=null]
        * @param {yfiles.styles.INodeStyle} [options.style=null]
        * @param {Object} [options.tag=null]
-       * @returns {yfiles.graph.INode}
+       * @returns {yfiles.graph.INode} 
        */
       createGroupNode(options:{parent?:yfiles.graph.INode,layout?:yfiles.geometry.Rect,style?:yfiles.styles.INodeStyle,tag?:Object}):yfiles.graph.INode;
       /**
-       *
+       * 
        * @param {yfiles.geometry.Rect} layout
        * @param {yfiles.styles.INodeStyle} [style=null]
        * @param {Object} [tag=null]
-       * @returns {yfiles.graph.INode}
+       * @returns {yfiles.graph.INode} 
        */
       createNode(layout:yfiles.geometry.Rect,style?:yfiles.styles.INodeStyle,tag?:Object):yfiles.graph.INode;
       /**
-       *
+       * 
        * @param {Object} options The parameters to pass.
        * @param {yfiles.geometry.Rect} options.layout
        * @param {yfiles.styles.INodeStyle} [options.style=null]
        * @param {Object} [options.tag=null]
-       * @returns {yfiles.graph.INode}
+       * @returns {yfiles.graph.INode} 
        */
       createNode(options:{layout:yfiles.geometry.Rect,style?:yfiles.styles.INodeStyle,tag?:Object}):yfiles.graph.INode;
       /**
-       *
+       * 
        * @param {yfiles.graph.INode} [parent=null]
        * @param {yfiles.geometry.Rect} [layout=null]
        * @param {yfiles.styles.INodeStyle} [style=null]
        * @param {Object} [tag=null]
-       * @returns {yfiles.graph.INode}
+       * @returns {yfiles.graph.INode} 
        */
       createNode(parent?:yfiles.graph.INode,layout?:yfiles.geometry.Rect,style?:yfiles.styles.INodeStyle,tag?:Object):yfiles.graph.INode;
       /**
-       *
+       * 
        * @param {Object} options The parameters to pass.
        * @param {yfiles.graph.INode} [options.parent=null]
        * @param {yfiles.geometry.Rect} [options.layout=null]
        * @param {yfiles.styles.INodeStyle} [options.style=null]
        * @param {Object} [options.tag=null]
-       * @returns {yfiles.graph.INode}
+       * @returns {yfiles.graph.INode} 
        */
       createNode(options:{parent?:yfiles.graph.INode,layout?:yfiles.geometry.Rect,style?:yfiles.styles.INodeStyle,tag?:Object}):yfiles.graph.INode;
       /**
@@ -45359,23 +45359,23 @@ declare namespace system{
        */
       createUndoUnitForPortRemoval(port:yfiles.graph.IPort):yfiles.graph.IUndoUnit;
       /**
-       *
+       * 
        * @param {yfiles.graph.IPortOwner} owner
        * @param {yfiles.graph.AdjacencyTypes} [type=3]
-       * @returns {yfiles.collections.IListEnumerable.<yfiles.graph.IEdge>}
+       * @returns {yfiles.collections.IListEnumerable.<yfiles.graph.IEdge>} 
        */
       edgesAt(owner:yfiles.graph.IPortOwner,type?:yfiles.graph.AdjacencyTypes):yfiles.collections.IListEnumerable<yfiles.graph.IEdge>;
       /**
-       *
+       * 
        * @param {yfiles.graph.IPort} port
        * @param {yfiles.graph.AdjacencyTypes} [type=3]
-       * @returns {yfiles.collections.IListEnumerable.<yfiles.graph.IEdge>}
+       * @returns {yfiles.collections.IListEnumerable.<yfiles.graph.IEdge>} 
        */
       edgesAt(port:yfiles.graph.IPort,type?:yfiles.graph.AdjacencyTypes):yfiles.collections.IListEnumerable<yfiles.graph.IEdge>;
       /**
-       *
+       * 
        * @param {yfiles.graph.INode} node
-       * @returns {yfiles.collections.IListEnumerable.<yfiles.graph.INode>}
+       * @returns {yfiles.collections.IListEnumerable.<yfiles.graph.INode>} 
        */
       getChildren(node:yfiles.graph.INode):yfiles.collections.IListEnumerable<yfiles.graph.INode>;
       /**
@@ -45409,15 +45409,15 @@ declare namespace system{
        */
       getNewTargetPort(targetOwner:yfiles.graph.IPortOwner):yfiles.graph.IPort;
       /**
-       *
+       * 
        * @param {yfiles.graph.INode} node
-       * @returns {yfiles.graph.INode}
+       * @returns {yfiles.graph.INode} 
        */
       getParent(node:yfiles.graph.INode):yfiles.graph.INode;
       /**
        * The last element in the lookup chain is implemented by this method.
        * @param {yfiles.lang.Class} type
-       * @returns {Object}
+       * @returns {Object} 
        * @protected
        */
       innerLookup(type:yfiles.lang.Class):Object;
@@ -45430,9 +45430,9 @@ declare namespace system{
        */
       invalidateDisplays():void;
       /**
-       *
+       * 
        * @param {yfiles.graph.INode} node
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       isGroupNode(node:yfiles.graph.INode):boolean;
       /**
@@ -45881,7 +45881,7 @@ declare namespace system{
        */
       onRemovingPort(port:yfiles.graph.IPort):void;
       /**
-       *
+       * 
        * @param {yfiles.graph.IModelItem} item
        */
       remove(item:yfiles.graph.IModelItem):void;
@@ -45913,19 +45913,19 @@ declare namespace system{
        */
       setEdgePorts(edge:yfiles.graph.IEdge,sourcePort:yfiles.graph.IPort,targetPort:yfiles.graph.IPort):void;
       /**
-       *
+       * 
        * @param {yfiles.graph.INode} node
        * @param {boolean} isGroupNode
        */
       setIsGroupNode(node:yfiles.graph.INode,isGroupNode:boolean):void;
       /**
-       *
+       * 
        * @param {yfiles.graph.ILabel} label
        * @param {yfiles.graph.ILabelModelParameter} layoutParameter
        */
       setLabelLayoutParameter(label:yfiles.graph.ILabel,layoutParameter:yfiles.graph.ILabelModelParameter):void;
       /**
-       *
+       * 
        * @param {yfiles.graph.ILabel} label
        * @param {yfiles.geometry.Size} size
        */
@@ -45962,31 +45962,31 @@ declare namespace system{
        */
       setNodeLayout(node:yfiles.graph.INode,layout:yfiles.geometry.Rect):void;
       /**
-       *
+       * 
        * @param {yfiles.graph.INode} node
        * @param {yfiles.graph.INode} parent
        */
       setParent(node:yfiles.graph.INode,parent:yfiles.graph.INode):void;
       /**
-       *
+       * 
        * @param {yfiles.graph.IPort} port
        * @param {yfiles.graph.IPortLocationModelParameter} locationParameter
        */
       setPortLocationParameter(port:yfiles.graph.IPort,locationParameter:yfiles.graph.IPortLocationModelParameter):void;
       /**
-       *
+       * 
        * @param {yfiles.graph.IPort} port
        * @param {yfiles.styles.IPortStyle} style
        */
       setStyle(port:yfiles.graph.IPort,style:yfiles.styles.IPortStyle):void;
       /**
-       *
+       * 
        * @param {yfiles.graph.IEdge} edge
        * @param {yfiles.styles.IEdgeStyle} style
        */
       setStyle(edge:yfiles.graph.IEdge,style:yfiles.styles.IEdgeStyle):void;
       /**
-       *
+       * 
        * @param {yfiles.graph.ILabel} label
        * @param {yfiles.styles.ILabelStyle} style
        */
@@ -46012,7 +46012,7 @@ declare namespace system{
        * @static
        * @type {yfiles.graph.IContextLookup}
        */
-      static defaultNodeLookup:yfiles.graph.IContextLookup;
+      static DEFAULT_NODE_LOOKUP:yfiles.graph.IContextLookup;
       /**
        * Gets an {@link yfiles.graph.IContextLookup} that provides the default implementations returned by an
        * {@link yfiles.graph.IEdge}'s lookup.
@@ -46022,7 +46022,7 @@ declare namespace system{
        * @static
        * @type {yfiles.graph.IContextLookup}
        */
-      static defaultEdgeLookup:yfiles.graph.IContextLookup;
+      static DEFAULT_EDGE_LOOKUP:yfiles.graph.IContextLookup;
       /**
        * Gets an {@link yfiles.graph.IContextLookup} that provides the default implementations returned by an
        * {@link yfiles.graph.ILabel}'s lookup.
@@ -46032,7 +46032,7 @@ declare namespace system{
        * @static
        * @type {yfiles.graph.IContextLookup}
        */
-      static defaultLabelLookup:yfiles.graph.IContextLookup;
+      static DEFAULT_LABEL_LOOKUP:yfiles.graph.IContextLookup;
       /**
        * Gets an {@link yfiles.graph.IContextLookup} that provides the default implementations returned by an
        * {@link yfiles.graph.IPort}'s lookup.
@@ -46042,7 +46042,7 @@ declare namespace system{
        * @static
        * @type {yfiles.graph.IContextLookup}
        */
-      static defaultPortLookup:yfiles.graph.IContextLookup;
+      static DEFAULT_PORT_LOOKUP:yfiles.graph.IContextLookup;
       /**
        * Gets an {@link yfiles.graph.IContextLookup} that provides the default implementations returned by an
        * {@link yfiles.graph.IBend}'s lookup.
@@ -46052,7 +46052,7 @@ declare namespace system{
        * @static
        * @type {yfiles.graph.IContextLookup}
        */
-      static defaultBendLookup:yfiles.graph.IContextLookup;
+      static DEFAULT_BEND_LOOKUP:yfiles.graph.IContextLookup;
       /**
        * Gets the mapper registry that is associated with this graph instance.
        * <p>
@@ -46077,342 +46077,342 @@ declare namespace system{
        */
       undoEngineEnabled:boolean;
       /**
-       *
+       * 
        * @type {yfiles.graph.IEdgeDefaults}
        */
       edgeDefaults:yfiles.graph.IEdgeDefaults;
       /**
-       *
+       * 
        * @type {yfiles.graph.INodeDefaults}
        */
       nodeDefaults:yfiles.graph.INodeDefaults;
       /**
-       *
+       * 
        * @type {yfiles.collections.IListEnumerable.<yfiles.graph.INode>}
        */
       nodes:yfiles.collections.IListEnumerable<yfiles.graph.INode>;
       /**
-       *
+       * 
        * @type {yfiles.collections.IListEnumerable.<yfiles.graph.ILabel>}
        */
       labels:yfiles.collections.IListEnumerable<yfiles.graph.ILabel>;
       /**
-       *
+       * 
        * @type {yfiles.collections.IListEnumerable.<yfiles.graph.IPort>}
        */
       ports:yfiles.collections.IListEnumerable<yfiles.graph.IPort>;
       /**
-       *
+       * 
        * @type {yfiles.collections.IListEnumerable.<yfiles.graph.IEdge>}
        */
       edges:yfiles.collections.IListEnumerable<yfiles.graph.IEdge>;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.ItemChangedEventArgs.<yfiles.graph.IGraph,Object>): void} listener
        */
       addGraphTagChangedListener(listener:(sender:Object,evt:yfiles.graph.ItemChangedEventArgs<yfiles.graph.IGraph,Object>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.ItemChangedEventArgs.<yfiles.graph.IGraph,Object>): void} listener
        */
       removeGraphTagChangedListener(listener:(sender:Object,evt:yfiles.graph.ItemChangedEventArgs<yfiles.graph.IGraph,Object>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.collections.ItemEventArgs.<yfiles.graph.INode>): void} listener
        */
       addNodeCreatedListener(listener:(sender:Object,evt:yfiles.collections.ItemEventArgs<yfiles.graph.INode>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.collections.ItemEventArgs.<yfiles.graph.INode>): void} listener
        */
       removeNodeCreatedListener(listener:(sender:Object,evt:yfiles.collections.ItemEventArgs<yfiles.graph.INode>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.NodeEventArgs): void} listener
        */
       addNodeRemovedListener(listener:(sender:Object,evt:yfiles.graph.NodeEventArgs)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.NodeEventArgs): void} listener
        */
       removeNodeRemovedListener(listener:(sender:Object,evt:yfiles.graph.NodeEventArgs)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.ItemChangedEventArgs.<yfiles.graph.INode,yfiles.styles.INodeStyle>): void} listener
        */
       addNodeStyleChangedListener(listener:(sender:Object,evt:yfiles.graph.ItemChangedEventArgs<yfiles.graph.INode,yfiles.styles.INodeStyle>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.ItemChangedEventArgs.<yfiles.graph.INode,yfiles.styles.INodeStyle>): void} listener
        */
       removeNodeStyleChangedListener(listener:(sender:Object,evt:yfiles.graph.ItemChangedEventArgs<yfiles.graph.INode,yfiles.styles.INodeStyle>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.INode, yfiles.geometry.Rect): void} listener
        */
       addNodeLayoutChangedListener(listener:(source:Object,node:yfiles.graph.INode,oldLayout:yfiles.geometry.Rect)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.INode, yfiles.geometry.Rect): void} listener
        */
       removeNodeLayoutChangedListener(listener:(source:Object,node:yfiles.graph.INode,oldLayout:yfiles.geometry.Rect)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.ItemChangedEventArgs.<yfiles.graph.INode,Object>): void} listener
        */
       addNodeTagChangedListener(listener:(sender:Object,evt:yfiles.graph.ItemChangedEventArgs<yfiles.graph.INode,Object>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.ItemChangedEventArgs.<yfiles.graph.INode,Object>): void} listener
        */
       removeNodeTagChangedListener(listener:(sender:Object,evt:yfiles.graph.ItemChangedEventArgs<yfiles.graph.INode,Object>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.collections.ItemEventArgs.<yfiles.graph.IEdge>): void} listener
        */
       addEdgeCreatedListener(listener:(sender:Object,evt:yfiles.collections.ItemEventArgs<yfiles.graph.IEdge>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.collections.ItemEventArgs.<yfiles.graph.IEdge>): void} listener
        */
       removeEdgeCreatedListener(listener:(sender:Object,evt:yfiles.collections.ItemEventArgs<yfiles.graph.IEdge>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.EdgeEventArgs): void} listener
        */
       addEdgeRemovedListener(listener:(sender:Object,evt:yfiles.graph.EdgeEventArgs)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.EdgeEventArgs): void} listener
        */
       removeEdgeRemovedListener(listener:(sender:Object,evt:yfiles.graph.EdgeEventArgs)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.ItemChangedEventArgs.<yfiles.graph.IEdge,yfiles.styles.IEdgeStyle>): void} listener
        */
       addEdgeStyleChangedListener(listener:(sender:Object,evt:yfiles.graph.ItemChangedEventArgs<yfiles.graph.IEdge,yfiles.styles.IEdgeStyle>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.ItemChangedEventArgs.<yfiles.graph.IEdge,yfiles.styles.IEdgeStyle>): void} listener
        */
       removeEdgeStyleChangedListener(listener:(sender:Object,evt:yfiles.graph.ItemChangedEventArgs<yfiles.graph.IEdge,yfiles.styles.IEdgeStyle>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.EdgeEventArgs): void} listener
        */
       addEdgePortsChangedListener(listener:(sender:Object,evt:yfiles.graph.EdgeEventArgs)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.EdgeEventArgs): void} listener
        */
       removeEdgePortsChangedListener(listener:(sender:Object,evt:yfiles.graph.EdgeEventArgs)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.ItemChangedEventArgs.<yfiles.graph.IEdge,Object>): void} listener
        */
       addEdgeTagChangedListener(listener:(sender:Object,evt:yfiles.graph.ItemChangedEventArgs<yfiles.graph.IEdge,Object>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.ItemChangedEventArgs.<yfiles.graph.IEdge,Object>): void} listener
        */
       removeEdgeTagChangedListener(listener:(sender:Object,evt:yfiles.graph.ItemChangedEventArgs<yfiles.graph.IEdge,Object>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.collections.ItemEventArgs.<yfiles.graph.IBend>): void} listener
        */
       addBendAddedListener(listener:(sender:Object,evt:yfiles.collections.ItemEventArgs<yfiles.graph.IBend>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.collections.ItemEventArgs.<yfiles.graph.IBend>): void} listener
        */
       removeBendAddedListener(listener:(sender:Object,evt:yfiles.collections.ItemEventArgs<yfiles.graph.IBend>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.BendEventArgs): void} listener
        */
       addBendRemovedListener(listener:(sender:Object,evt:yfiles.graph.BendEventArgs)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.BendEventArgs): void} listener
        */
       removeBendRemovedListener(listener:(sender:Object,evt:yfiles.graph.BendEventArgs)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.IBend, yfiles.geometry.Point): void} listener
        */
       addBendLocationChangedListener(listener:(source:Object,bend:yfiles.graph.IBend,oldLocation:yfiles.geometry.Point)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.IBend, yfiles.geometry.Point): void} listener
        */
       removeBendLocationChangedListener(listener:(source:Object,bend:yfiles.graph.IBend,oldLocation:yfiles.geometry.Point)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.ItemChangedEventArgs.<yfiles.graph.IBend,Object>): void} listener
        */
       addBendTagChangedListener(listener:(sender:Object,evt:yfiles.graph.ItemChangedEventArgs<yfiles.graph.IBend,Object>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.ItemChangedEventArgs.<yfiles.graph.IBend,Object>): void} listener
        */
       removeBendTagChangedListener(listener:(sender:Object,evt:yfiles.graph.ItemChangedEventArgs<yfiles.graph.IBend,Object>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.collections.ItemEventArgs.<yfiles.graph.ILabel>): void} listener
        */
       addLabelAddedListener(listener:(sender:Object,evt:yfiles.collections.ItemEventArgs<yfiles.graph.ILabel>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.collections.ItemEventArgs.<yfiles.graph.ILabel>): void} listener
        */
       removeLabelAddedListener(listener:(sender:Object,evt:yfiles.collections.ItemEventArgs<yfiles.graph.ILabel>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.LabelEventArgs): void} listener
        */
       addLabelRemovedListener(listener:(sender:Object,evt:yfiles.graph.LabelEventArgs)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.LabelEventArgs): void} listener
        */
       removeLabelRemovedListener(listener:(sender:Object,evt:yfiles.graph.LabelEventArgs)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.ItemChangedEventArgs.<yfiles.graph.ILabel,yfiles.styles.ILabelStyle>): void} listener
        */
       addLabelStyleChangedListener(listener:(sender:Object,evt:yfiles.graph.ItemChangedEventArgs<yfiles.graph.ILabel,yfiles.styles.ILabelStyle>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.ItemChangedEventArgs.<yfiles.graph.ILabel,yfiles.styles.ILabelStyle>): void} listener
        */
       removeLabelStyleChangedListener(listener:(sender:Object,evt:yfiles.graph.ItemChangedEventArgs<yfiles.graph.ILabel,yfiles.styles.ILabelStyle>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.ItemChangedEventArgs.<yfiles.graph.ILabel,yfiles.geometry.Size>): void} listener
        */
       addLabelPreferredSizeChangedListener(listener:(sender:Object,evt:yfiles.graph.ItemChangedEventArgs<yfiles.graph.ILabel,yfiles.geometry.Size>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.ItemChangedEventArgs.<yfiles.graph.ILabel,yfiles.geometry.Size>): void} listener
        */
       removeLabelPreferredSizeChangedListener(listener:(sender:Object,evt:yfiles.graph.ItemChangedEventArgs<yfiles.graph.ILabel,yfiles.geometry.Size>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.ItemChangedEventArgs.<yfiles.graph.ILabel,string>): void} listener
        */
       addLabelTextChangedListener(listener:(sender:Object,evt:yfiles.graph.ItemChangedEventArgs<yfiles.graph.ILabel,string>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.ItemChangedEventArgs.<yfiles.graph.ILabel,string>): void} listener
        */
       removeLabelTextChangedListener(listener:(sender:Object,evt:yfiles.graph.ItemChangedEventArgs<yfiles.graph.ILabel,string>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.ItemChangedEventArgs.<yfiles.graph.ILabel,yfiles.graph.ILabelModelParameter>): void} listener
        */
       addLabelLayoutParameterChangedListener(listener:(sender:Object,evt:yfiles.graph.ItemChangedEventArgs<yfiles.graph.ILabel,yfiles.graph.ILabelModelParameter>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.ItemChangedEventArgs.<yfiles.graph.ILabel,yfiles.graph.ILabelModelParameter>): void} listener
        */
       removeLabelLayoutParameterChangedListener(listener:(sender:Object,evt:yfiles.graph.ItemChangedEventArgs<yfiles.graph.ILabel,yfiles.graph.ILabelModelParameter>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.ItemChangedEventArgs.<yfiles.graph.ILabel,Object>): void} listener
        */
       addLabelTagChangedListener(listener:(sender:Object,evt:yfiles.graph.ItemChangedEventArgs<yfiles.graph.ILabel,Object>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.ItemChangedEventArgs.<yfiles.graph.ILabel,Object>): void} listener
        */
       removeLabelTagChangedListener(listener:(sender:Object,evt:yfiles.graph.ItemChangedEventArgs<yfiles.graph.ILabel,Object>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.collections.ItemEventArgs.<yfiles.graph.IPort>): void} listener
        */
       addPortAddedListener(listener:(sender:Object,evt:yfiles.collections.ItemEventArgs<yfiles.graph.IPort>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.collections.ItemEventArgs.<yfiles.graph.IPort>): void} listener
        */
       removePortAddedListener(listener:(sender:Object,evt:yfiles.collections.ItemEventArgs<yfiles.graph.IPort>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.PortEventArgs): void} listener
        */
       addPortRemovedListener(listener:(sender:Object,evt:yfiles.graph.PortEventArgs)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.PortEventArgs): void} listener
        */
       removePortRemovedListener(listener:(sender:Object,evt:yfiles.graph.PortEventArgs)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.ItemChangedEventArgs.<yfiles.graph.IPort,yfiles.styles.IPortStyle>): void} listener
        */
       addPortStyleChangedListener(listener:(sender:Object,evt:yfiles.graph.ItemChangedEventArgs<yfiles.graph.IPort,yfiles.styles.IPortStyle>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.ItemChangedEventArgs.<yfiles.graph.IPort,yfiles.styles.IPortStyle>): void} listener
        */
       removePortStyleChangedListener(listener:(sender:Object,evt:yfiles.graph.ItemChangedEventArgs<yfiles.graph.IPort,yfiles.styles.IPortStyle>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.ItemChangedEventArgs.<yfiles.graph.IPort,yfiles.graph.IPortLocationModelParameter>): void} listener
        */
       addPortLocationParameterChangedListener(listener:(sender:Object,evt:yfiles.graph.ItemChangedEventArgs<yfiles.graph.IPort,yfiles.graph.IPortLocationModelParameter>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.ItemChangedEventArgs.<yfiles.graph.IPort,yfiles.graph.IPortLocationModelParameter>): void} listener
        */
       removePortLocationParameterChangedListener(listener:(sender:Object,evt:yfiles.graph.ItemChangedEventArgs<yfiles.graph.IPort,yfiles.graph.IPortLocationModelParameter>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.ItemChangedEventArgs.<yfiles.graph.IPort,Object>): void} listener
        */
       addPortTagChangedListener(listener:(sender:Object,evt:yfiles.graph.ItemChangedEventArgs<yfiles.graph.IPort,Object>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.ItemChangedEventArgs.<yfiles.graph.IPort,Object>): void} listener
        */
       removePortTagChangedListener(listener:(sender:Object,evt:yfiles.graph.ItemChangedEventArgs<yfiles.graph.IPort,Object>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.lang.EventArgs): void} listener
        */
       addDisplaysInvalidatedListener(listener:(sender:Object,evt:yfiles.lang.EventArgs)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.lang.EventArgs): void} listener
        */
       removeDisplaysInvalidatedListener(listener:(sender:Object,evt:yfiles.lang.EventArgs)=>void):void;
       /**
-       *
+       * 
        * @type {yfiles.graph.INodeDefaults}
        */
       groupNodeDefaults:yfiles.graph.INodeDefaults;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.NodeEventArgs): void} listener
        */
       addParentChangedListener(listener:(sender:Object,evt:yfiles.graph.NodeEventArgs)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.NodeEventArgs): void} listener
        */
       removeParentChangedListener(listener:(sender:Object,evt:yfiles.graph.NodeEventArgs)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.NodeEventArgs): void} listener
        */
       addIsGroupNodeChangedListener(listener:(sender:Object,evt:yfiles.graph.NodeEventArgs)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.NodeEventArgs): void} listener
        */
       removeIsGroupNodeChangedListener(listener:(sender:Object,evt:yfiles.graph.NodeEventArgs)=>void):void;
       /**
-       *
+       * 
        * @type {Object}
        */
       tag:Object;
@@ -46434,7 +46434,7 @@ declare namespace system{
     export interface SimpleLabel extends Object,yfiles.graph.ILabel{}
     export class SimpleLabel {
       /**
-       * Creates an instance of the {@link yfiles.graph.SimpleLabel} class with default {@link yfiles.graph.DefaultGraph#defaultLabelLookup lookup}, an instance of {@link yfiles.styles.VoidLabelStyle}
+       * Creates an instance of the {@link yfiles.graph.SimpleLabel} class with default {@link yfiles.graph.DefaultGraph#DEFAULT_LABEL_LOOKUP lookup}, an instance of {@link yfiles.styles.VoidLabelStyle}
        * and the given {@link yfiles.graph.ILabelModelParameter parameter}, text, and owner.
        * @param {yfiles.graph.ILabelModelParameter} layoutParameter The parameter that describes the label's layout.
        * @param {string} text The label's text.
@@ -46447,38 +46447,38 @@ declare namespace system{
        */
       adoptPreferredSizeFromStyle():void;
       /**
-       *
+       * 
        * @param {yfiles.lang.Class} type
-       * @returns {Object}
+       * @returns {Object} 
        */
       lookup(type:yfiles.lang.Class):Object;
       /**
-       *
+       * 
        * @type {yfiles.graph.ILabelModelParameter}
        */
       layoutParameter:yfiles.graph.ILabelModelParameter;
       /**
-       *
+       * 
        * @type {string}
        */
       text:string;
       /**
-       *
+       * 
        * @type {yfiles.styles.ILabelStyle}
        */
       style:yfiles.styles.ILabelStyle;
       /**
-       *
+       * 
        * @type {yfiles.graph.ILabelOwner}
        */
       owner:yfiles.graph.ILabelOwner;
       /**
-       *
+       * 
        * @type {yfiles.geometry.Size}
        */
       preferredSize:yfiles.geometry.Size;
       /**
-       *
+       * 
        * @type {Object}
        */
       tag:Object;
@@ -46508,7 +46508,7 @@ declare namespace system{
     export interface SimpleNode extends Object,yfiles.graph.INode{}
     export class SimpleNode {
       /**
-       * Creates a default node with default {@link yfiles.graph.DefaultGraph#defaultNodeLookup lookup}, an instance of {@link yfiles.styles.VoidNodeStyle}, empty {@link yfiles.graph.SimpleNode#layout} and no labels or ports.
+       * Creates a default node with default {@link yfiles.graph.DefaultGraph#DEFAULT_NODE_LOOKUP lookup}, an instance of {@link yfiles.styles.VoidNodeStyle}, empty {@link yfiles.graph.SimpleNode#layout} and no labels or ports.
        * <p>
        * The instances assigned to {@link yfiles.graph.SimpleNode#layout}, {@link yfiles.graph.SimpleNode#ports} and {@link yfiles.graph.SimpleNode#labels} are immutable by default. To modify the values of those properties, first assign an
        * instance of a mutable class.
@@ -46517,23 +46517,23 @@ declare namespace system{
        */
       constructor();
       /**
-       *
+       * 
        * @param {yfiles.lang.Class} type
-       * @returns {Object}
+       * @returns {Object} 
        */
       lookup(type:yfiles.lang.Class):Object;
       /**
-       *
+       * 
        * @type {yfiles.geometry.IRectangle}
        */
       layout:yfiles.geometry.IRectangle;
       /**
-       *
+       * 
        * @type {yfiles.styles.INodeStyle}
        */
       style:yfiles.styles.INodeStyle;
       /**
-       *
+       * 
        * @type {yfiles.collections.IListEnumerable.<yfiles.graph.IPort>}
        */
       ports:yfiles.collections.IListEnumerable<yfiles.graph.IPort>;
@@ -46543,7 +46543,7 @@ declare namespace system{
        */
       labels:yfiles.collections.IListEnumerable<yfiles.graph.ILabel>;
       /**
-       *
+       * 
        * @type {Object}
        */
       tag:Object;
@@ -46570,7 +46570,7 @@ declare namespace system{
     export interface SimplePort extends Object,yfiles.graph.IPort{}
     export class SimplePort {
       /**
-       * Creates a port with a {@link yfiles.graph.DefaultGraph#defaultPortLookup default lookup} using the given location and owner.
+       * Creates a port with a {@link yfiles.graph.DefaultGraph#DEFAULT_PORT_LOOKUP default lookup} using the given location and owner.
        * <p>
        * While technically the owner can be <code>null</code> here, this can cause issues, e.g. with {@link yfiles.graph.IPortLocationModel port location models} that position the
        * port relative to its owner.
@@ -46581,9 +46581,9 @@ declare namespace system{
        */
       constructor(owner:yfiles.graph.IPortOwner,locationParameter:yfiles.graph.IPortLocationModelParameter);
       /**
-       *
+       * 
        * @param {yfiles.lang.Class} type
-       * @returns {Object}
+       * @returns {Object} 
        */
       lookup(type:yfiles.lang.Class):Object;
       /**
@@ -46592,22 +46592,22 @@ declare namespace system{
        */
       setLocation(location:yfiles.geometry.Point):void;
       /**
-       *
+       * 
        * @type {yfiles.styles.IPortStyle}
        */
       style:yfiles.styles.IPortStyle;
       /**
-       *
+       * 
        * @type {yfiles.graph.IPortLocationModelParameter}
        */
       locationParameter:yfiles.graph.IPortLocationModelParameter;
       /**
-       *
+       * 
        * @type {yfiles.graph.IPortOwner}
        */
       owner:yfiles.graph.IPortOwner;
       /**
-       *
+       * 
        * @type {Object}
        */
       tag:Object;
@@ -46664,37 +46664,37 @@ declare namespace system{
        */
       createDefaultParameter():yfiles.graph.ILabelModelParameter;
       /**
-       *
+       * 
        * @param {yfiles.graph.ILabel} label
        * @param {yfiles.graph.ILabelModelParameter} layoutParameter
-       * @returns {yfiles.graph.ILookup}
+       * @returns {yfiles.graph.ILookup} 
        */
       getContext(label:yfiles.graph.ILabel,layoutParameter:yfiles.graph.ILabelModelParameter):yfiles.graph.ILookup;
       /**
-       *
+       * 
        * @param {yfiles.graph.ILabel} label
        * @param {yfiles.graph.ILabelModelParameter} layoutParameter
-       * @returns {yfiles.graph.ILabelCandidateDescriptor}
+       * @returns {yfiles.graph.ILabelCandidateDescriptor} 
        */
       getDescriptor(label:yfiles.graph.ILabel,layoutParameter:yfiles.graph.ILabelModelParameter):yfiles.graph.ILabelCandidateDescriptor;
       /**
-       *
+       * 
        * @param {yfiles.graph.ILabel} label
        * @param {yfiles.graph.ILabelModelParameter} layoutParameter
-       * @returns {yfiles.geometry.IOrientedRectangle}
+       * @returns {yfiles.geometry.IOrientedRectangle} 
        */
       getGeometry(label:yfiles.graph.ILabel,layoutParameter:yfiles.graph.ILabelModelParameter):yfiles.geometry.IOrientedRectangle;
       /**
-       *
+       * 
        * @param {yfiles.graph.ILabel} label
        * @param {yfiles.graph.ILabelModel} model
-       * @returns {yfiles.collections.IEnumerable.<yfiles.graph.ILabelModelParameter>}
+       * @returns {yfiles.collections.IEnumerable.<yfiles.graph.ILabelModelParameter>} 
        */
       getParameters(label:yfiles.graph.ILabel,model:yfiles.graph.ILabelModel):yfiles.collections.IEnumerable<yfiles.graph.ILabelModelParameter>;
       /**
-       *
+       * 
        * @param {yfiles.lang.Class} type
-       * @returns {Object}
+       * @returns {Object} 
        */
       lookup(type:yfiles.lang.Class):Object;
       /**
@@ -46861,7 +46861,7 @@ declare namespace system{
        * <p>
        * Returns a model parameter that encodes the default position of this model's allowed edge label positions.
        * </p>
-       * @returns {yfiles.graph.ILabelModelParameter}
+       * @returns {yfiles.graph.ILabelModelParameter} 
        */
       createDefaultParameter():yfiles.graph.ILabelModelParameter;
       /**
@@ -46880,9 +46880,9 @@ declare namespace system{
        */
       getContext(label:yfiles.graph.ILabel,layoutParameter:yfiles.graph.ILabelModelParameter):yfiles.graph.ILookup;
       /**
-       *
+       * 
        * @param {yfiles.lang.Class} type
-       * @returns {Object}
+       * @returns {Object} 
        */
       lookup(type:yfiles.lang.Class):Object;
       /**
@@ -47008,7 +47008,7 @@ declare namespace system{
        * <p>
        * Returns a model parameter that encodes the default position of this model's allowed edge label positions.
        * </p>
-       * @returns {yfiles.graph.ILabelModelParameter}
+       * @returns {yfiles.graph.ILabelModelParameter} 
        */
       createDefaultParameter():yfiles.graph.ILabelModelParameter;
       /**
@@ -47048,9 +47048,9 @@ declare namespace system{
        */
       getContext(label:yfiles.graph.ILabel,layoutParameter:yfiles.graph.ILabelModelParameter):yfiles.graph.ILookup;
       /**
-       *
+       * 
        * @param {yfiles.lang.Class} type
-       * @returns {Object}
+       * @returns {Object} 
        */
       lookup(type:yfiles.lang.Class):Object;
       /**
@@ -47205,8 +47205,8 @@ declare namespace system{
        */
       constructor(options?:{insets?:yfiles.geometry.Insets});
       /**
-       *
-       * @returns {yfiles.graph.ILabelModelParameter}
+       * 
+       * @returns {yfiles.graph.ILabelModelParameter} 
        */
       createDefaultParameter():yfiles.graph.ILabelModelParameter;
       /**
@@ -47216,30 +47216,30 @@ declare namespace system{
        */
       createParameter(position:yfiles.graph.ExteriorLabelModelPosition):yfiles.graph.ILabelModelParameter;
       /**
-       *
+       * 
        * @param {yfiles.graph.ILabel} label
        * @param {yfiles.graph.ILabelModelParameter} layoutParameter
-       * @returns {yfiles.graph.ILookup}
+       * @returns {yfiles.graph.ILookup} 
        */
       getContext(label:yfiles.graph.ILabel,layoutParameter:yfiles.graph.ILabelModelParameter):yfiles.graph.ILookup;
       /**
-       *
+       * 
        * @param {yfiles.graph.ILabel} label
        * @param {yfiles.graph.ILabelModelParameter} layoutParameter
-       * @returns {yfiles.geometry.IOrientedRectangle}
+       * @returns {yfiles.geometry.IOrientedRectangle} 
        */
       getGeometry(label:yfiles.graph.ILabel,layoutParameter:yfiles.graph.ILabelModelParameter):yfiles.geometry.IOrientedRectangle;
       /**
-       *
+       * 
        * @param {yfiles.graph.ILabel} label
        * @param {yfiles.graph.ILabelModel} model
-       * @returns {yfiles.collections.IEnumerable.<yfiles.graph.ILabelModelParameter>}
+       * @returns {yfiles.collections.IEnumerable.<yfiles.graph.ILabelModelParameter>} 
        */
       getParameters(label:yfiles.graph.ILabel,model:yfiles.graph.ILabelModel):yfiles.collections.IEnumerable<yfiles.graph.ILabelModelParameter>;
       /**
-       *
+       * 
        * @param {yfiles.lang.Class} type
-       * @returns {Object}
+       * @returns {Object} 
        */
       lookup(type:yfiles.lang.Class):Object;
       /**
@@ -47403,22 +47403,22 @@ declare namespace system{
        */
       edgePredicate:(obj:yfiles.graph.IEdge)=>boolean;
       /**
-       *
+       * 
        * @type {yfiles.collections.IListEnumerable.<yfiles.graph.INode>}
        */
       nodes:yfiles.collections.IListEnumerable<yfiles.graph.INode>;
       /**
-       *
+       * 
        * @type {yfiles.collections.IListEnumerable.<yfiles.graph.IEdge>}
        */
       edges:yfiles.collections.IListEnumerable<yfiles.graph.IEdge>;
       /**
-       *
+       * 
        * @type {yfiles.collections.IListEnumerable.<yfiles.graph.ILabel>}
        */
       labels:yfiles.collections.IListEnumerable<yfiles.graph.ILabel>;
       /**
-       *
+       * 
        * @type {yfiles.collections.IListEnumerable.<yfiles.graph.IPort>}
        */
       ports:yfiles.collections.IListEnumerable<yfiles.graph.IPort>;
@@ -47436,8 +47436,8 @@ declare namespace system{
     export interface FreeEdgeLabelModel extends Object,yfiles.graph.ILabelModelParameterFinder,yfiles.graph.ILabelModel{}
     export class FreeEdgeLabelModel {
       /**
-       *
-       * @returns {yfiles.graph.ILabelModelParameter}
+       * 
+       * @returns {yfiles.graph.ILabelModelParameter} 
        */
       createDefaultParameter():yfiles.graph.ILabelModelParameter;
       /**
@@ -47462,23 +47462,23 @@ declare namespace system{
        */
       findBestParameter(label:yfiles.graph.ILabel,model:yfiles.graph.ILabelModel,layout:yfiles.geometry.IOrientedRectangle):yfiles.graph.ILabelModelParameter;
       /**
-       *
+       * 
        * @param {yfiles.graph.ILabel} label
        * @param {yfiles.graph.ILabelModelParameter} layoutParameter
-       * @returns {yfiles.graph.ILookup}
+       * @returns {yfiles.graph.ILookup} 
        */
       getContext(label:yfiles.graph.ILabel,layoutParameter:yfiles.graph.ILabelModelParameter):yfiles.graph.ILookup;
       /**
-       *
+       * 
        * @param {yfiles.graph.ILabel} label
        * @param {yfiles.graph.ILabelModelParameter} layoutParameter
-       * @returns {yfiles.geometry.IOrientedRectangle}
+       * @returns {yfiles.geometry.IOrientedRectangle} 
        */
       getGeometry(label:yfiles.graph.ILabel,layoutParameter:yfiles.graph.ILabelModelParameter):yfiles.geometry.IOrientedRectangle;
       /**
-       *
+       * 
        * @param {yfiles.lang.Class} type
-       * @returns {Object}
+       * @returns {Object} 
        */
       lookup(type:yfiles.lang.Class):Object;
       /**
@@ -47527,8 +47527,8 @@ declare namespace system{
        */
       createAnchored(location:yfiles.geometry.IPoint,angle:number):yfiles.graph.ILabelModelParameter;
       /**
-       *
-       * @returns {yfiles.graph.ILabelModelParameter}
+       * 
+       * @returns {yfiles.graph.ILabelModelParameter} 
        */
       createDefaultParameter():yfiles.graph.ILabelModelParameter;
       /**
@@ -47538,23 +47538,23 @@ declare namespace system{
        */
       createDynamic(layout:yfiles.geometry.IOrientedRectangle):yfiles.graph.ILabelModelParameter;
       /**
-       *
+       * 
        * @param {yfiles.graph.ILabel} label
        * @param {yfiles.graph.ILabelModelParameter} layoutParameter
-       * @returns {yfiles.graph.ILookup}
+       * @returns {yfiles.graph.ILookup} 
        */
       getContext(label:yfiles.graph.ILabel,layoutParameter:yfiles.graph.ILabelModelParameter):yfiles.graph.ILookup;
       /**
-       *
+       * 
        * @param {yfiles.graph.ILabel} label
        * @param {yfiles.graph.ILabelModelParameter} layoutParameter
-       * @returns {yfiles.geometry.IOrientedRectangle}
+       * @returns {yfiles.geometry.IOrientedRectangle} 
        */
       getGeometry(label:yfiles.graph.ILabel,layoutParameter:yfiles.graph.ILabelModelParameter):yfiles.geometry.IOrientedRectangle;
       /**
-       *
+       * 
        * @param {yfiles.lang.Class} type
-       * @returns {Object}
+       * @returns {Object} 
        */
       lookup(type:yfiles.lang.Class):Object;
       /**
@@ -47636,10 +47636,10 @@ declare namespace system{
        */
       getContext(label:yfiles.graph.ILabel,layoutParameter:yfiles.graph.ILabelModelParameter):yfiles.graph.ILookup;
       /**
-       *
+       * 
        * @param {yfiles.graph.ILabel} label
        * @param {yfiles.graph.ILabelModelParameter} layoutParameter
-       * @returns {yfiles.geometry.IOrientedRectangle}
+       * @returns {yfiles.geometry.IOrientedRectangle} 
        */
       getGeometry(label:yfiles.graph.ILabel,layoutParameter:yfiles.graph.ILabelModelParameter):yfiles.geometry.IOrientedRectangle;
       /**
@@ -47671,10 +47671,10 @@ declare namespace system{
     export interface FreeNodePortLocationModel extends Object,yfiles.graph.IPortLocationModel{}
     export class FreeNodePortLocationModel {
       /**
-       *
+       * 
        * @param {yfiles.graph.IPortOwner} owner
        * @param {yfiles.geometry.Point} location
-       * @returns {yfiles.graph.IPortLocationModelParameter}
+       * @returns {yfiles.graph.IPortLocationModelParameter} 
        */
       createParameter(owner:yfiles.graph.IPortOwner,location:yfiles.geometry.Point):yfiles.graph.IPortLocationModelParameter;
       /**
@@ -47689,23 +47689,23 @@ declare namespace system{
        */
       createParameterForRatios(ratios:yfiles.geometry.Point,offset?:yfiles.geometry.Point):yfiles.graph.IPortLocationModelParameter;
       /**
-       *
+       * 
        * @param {yfiles.graph.IPort} port
        * @param {yfiles.graph.IPortLocationModelParameter} locationParameter
-       * @returns {yfiles.graph.ILookup}
+       * @returns {yfiles.graph.ILookup} 
        */
       getContext(port:yfiles.graph.IPort,locationParameter:yfiles.graph.IPortLocationModelParameter):yfiles.graph.ILookup;
       /**
-       *
+       * 
        * @param {yfiles.graph.IPort} port
        * @param {yfiles.graph.IPortLocationModelParameter} locationParameter
-       * @returns {yfiles.geometry.Point}
+       * @returns {yfiles.geometry.Point} 
        */
       getLocation(port:yfiles.graph.IPort,locationParameter:yfiles.graph.IPortLocationModelParameter):yfiles.geometry.Point;
       /**
-       *
+       * 
        * @param {yfiles.lang.Class} type
-       * @returns {Object}
+       * @returns {Object} 
        */
       lookup(type:yfiles.lang.Class):Object;
       /**
@@ -47856,15 +47856,15 @@ declare namespace system{
        */
       addParameter(layoutParameter:yfiles.graph.ILabelModelParameter,descriptor?:yfiles.graph.ILabelCandidateDescriptor):yfiles.graph.ILabelModelParameter;
       /**
-       *
-       * @returns {yfiles.graph.ILabelModelParameter}
+       * 
+       * @returns {yfiles.graph.ILabelModelParameter} 
        */
       createDefaultParameter():yfiles.graph.ILabelModelParameter;
       /**
-       *
+       * 
        * @param {yfiles.graph.ILabel} label
        * @param {yfiles.graph.ILabelModelParameter} layoutParameter
-       * @returns {yfiles.graph.ILookup}
+       * @returns {yfiles.graph.ILookup} 
        */
       getContext(label:yfiles.graph.ILabel,layoutParameter:yfiles.graph.ILabelModelParameter):yfiles.graph.ILookup;
       /**
@@ -47876,9 +47876,9 @@ declare namespace system{
        */
       getDescriptor(label:yfiles.graph.ILabel,layoutParameter:yfiles.graph.ILabelModelParameter):yfiles.graph.ILabelCandidateDescriptor;
       /**
-       *
+       * 
        * @param {yfiles.lang.Class} type
-       * @returns {Object}
+       * @returns {Object} 
        */
       lookup(type:yfiles.lang.Class):Object;
       static $class:yfiles.lang.Class;
@@ -47944,23 +47944,23 @@ declare namespace system{
        */
       createParameter(owner:yfiles.graph.IPortOwner,location:yfiles.geometry.Point):yfiles.graph.IPortLocationModelParameter;
       /**
-       *
+       * 
        * @param {yfiles.graph.IPort} port
        * @param {yfiles.graph.IPortLocationModelParameter} locationParameter
-       * @returns {yfiles.graph.ILookup}
+       * @returns {yfiles.graph.ILookup} 
        */
       getContext(port:yfiles.graph.IPort,locationParameter:yfiles.graph.IPortLocationModelParameter):yfiles.graph.ILookup;
       /**
-       *
+       * 
        * @param {yfiles.graph.IPort} port
        * @param {yfiles.graph.IPortLocationModelParameter} locationParameter
-       * @returns {yfiles.geometry.Point}
+       * @returns {yfiles.geometry.Point} 
        */
       getLocation(port:yfiles.graph.IPort,locationParameter:yfiles.graph.IPortLocationModelParameter):yfiles.geometry.Point;
       /**
-       *
+       * 
        * @param {yfiles.lang.Class} type
-       * @returns {Object}
+       * @returns {Object} 
        */
       lookup(type:yfiles.lang.Class):Object;
       /**
@@ -48341,7 +48341,7 @@ declare namespace system{
        * <p>
        * Custom ID can be used to map between elements in different graphs.
        * </p>
-       * @returns {yfiles.graph.IClipboardIdProvider}
+       * @returns {yfiles.graph.IClipboardIdProvider} 
        * @protected
        */
       createDefaultClipboardIdProvider():yfiles.graph.IClipboardIdProvider;
@@ -48444,7 +48444,7 @@ declare namespace system{
        * @param {function(yfiles.graph.IModelItem): boolean} coreFilter The core predicate for the base set of elements.
        * @param {yfiles.graph.IGraph} graph The graph to use for determining adjacency.
        * @param {boolean} restrictive Whether to create a restriction or extension for the <code>coreFilter</code> predicate
-       * @returns {function(yfiles.graph.IModelItem): boolean}
+       * @returns {function(yfiles.graph.IModelItem): boolean} 
        * @static
        */
       static createWrappedFilter(coreFilter:(obj:yfiles.graph.IModelItem)=>boolean,graph:yfiles.graph.IGraph,restrictive:boolean):(obj:yfiles.graph.IModelItem)=>boolean;
@@ -50687,7 +50687,7 @@ declare namespace system{
        * Gets a {@link yfiles.graph.LookupDecorator.<TDecoratedType,TInterface>} that decorates the {@link yfiles.graph.IGroupBoundsCalculator} type for the
        * {@link yfiles.graph.INode}s this instance has been created for.
        * <p>
-       * Custom {@link yfiles.graph.IGroupBoundsCalculator} implementations can be used to change the way the bounds of group nodes are
+       * Custom {@link yfiles.graph.IGroupBoundsCalculator} implementations can be used to change the way the bounds of {@link yfiles.graph.IGraph#createGroupNode group nodes} are
        * being calculated if the geometry of child nodes is changed by the user. This is a convenient alternative to the direct
        * usage of the {@link yfiles.graph.ILookupDecorator} that is provided by the {@link yfiles.graph.IGraph}'s {@link yfiles.graph.ILookup#lookup}.
        * </p>
@@ -50698,7 +50698,7 @@ declare namespace system{
        * Gets a {@link yfiles.graph.LookupDecorator.<TDecoratedType,TInterface>} that decorates the {@link yfiles.input.INodeInsetsProvider} (tied to the {@link yfiles.graph.INode} type parameter) for the
        * {@link yfiles.graph.INode}s this instance has been created for.
        * <p>
-       * Custom {@link yfiles.input.INodeInsetsProvider} implementations can be used to change the way the bounds of group nodes are
+       * Custom {@link yfiles.input.INodeInsetsProvider} implementations can be used to change the way the bounds of {@link yfiles.graph.IGraph#createGroupNode group nodes} are
        * being calculated if the geometry of child nodes is changed by the user. This interface will be used if there is no
        * custom {@link yfiles.graph.IGroupBoundsCalculator} associated with the nodes (see {@link yfiles.graph.NodeDecorator#groupBoundsCalculatorDecorator}). This is a convenient alternative to the
        * direct usage of the {@link yfiles.graph.ILookupDecorator} that is provided by the {@link yfiles.graph.IGraph}'s
@@ -51143,11 +51143,11 @@ declare namespace system{
        */
       constructor(graph:yfiles.graph.IGraph);
       /**
-       *
+       * 
        * @param {yfiles.graph.IEdge} edge
        * @param {yfiles.geometry.Point} location
        * @param {number} [index=-1]
-       * @returns {yfiles.graph.IBend}
+       * @returns {yfiles.graph.IBend} 
        */
       addBend(edge:yfiles.graph.IEdge,location:yfiles.geometry.Point,index?:number):yfiles.graph.IBend;
       /**
@@ -51157,18 +51157,18 @@ declare namespace system{
        */
       addEventHandlers(graph:yfiles.graph.IGraph):void;
       /**
-       *
+       * 
        * @param {yfiles.graph.ILabelOwner} owner
        * @param {string} text
        * @param {yfiles.graph.ILabelModelParameter} [layoutParameter=null]
        * @param {yfiles.styles.ILabelStyle} [style=null]
        * @param {yfiles.geometry.Size} [preferredSize=null]
        * @param {Object} [tag=null]
-       * @returns {yfiles.graph.ILabel}
+       * @returns {yfiles.graph.ILabel} 
        */
       addLabel(owner:yfiles.graph.ILabelOwner,text:string,layoutParameter?:yfiles.graph.ILabelModelParameter,style?:yfiles.styles.ILabelStyle,preferredSize?:yfiles.geometry.Size,tag?:Object):yfiles.graph.ILabel;
       /**
-       *
+       * 
        * @param {Object} options The parameters to pass.
        * @param {yfiles.graph.ILabelOwner} options.owner
        * @param {string} options.text
@@ -51176,125 +51176,125 @@ declare namespace system{
        * @param {yfiles.styles.ILabelStyle} [options.style=null]
        * @param {yfiles.geometry.Size} [options.preferredSize=null]
        * @param {Object} [options.tag=null]
-       * @returns {yfiles.graph.ILabel}
+       * @returns {yfiles.graph.ILabel} 
        */
       addLabel(options:{owner:yfiles.graph.ILabelOwner,text:string,layoutParameter?:yfiles.graph.ILabelModelParameter,style?:yfiles.styles.ILabelStyle,preferredSize?:yfiles.geometry.Size,tag?:Object}):yfiles.graph.ILabel;
       /**
-       *
+       * 
        * @param {yfiles.graph.IPortOwner} owner
        * @param {yfiles.graph.IPortLocationModelParameter} [locationParameter=null]
        * @param {yfiles.styles.IPortStyle} [style=null]
        * @param {Object} [tag=null]
-       * @returns {yfiles.graph.IPort}
+       * @returns {yfiles.graph.IPort} 
        */
       addPort(owner:yfiles.graph.IPortOwner,locationParameter?:yfiles.graph.IPortLocationModelParameter,style?:yfiles.styles.IPortStyle,tag?:Object):yfiles.graph.IPort;
       /**
-       *
+       * 
        * @param {Object} options The parameters to pass.
        * @param {yfiles.graph.IPortOwner} options.owner
        * @param {yfiles.graph.IPortLocationModelParameter} [options.locationParameter=null]
        * @param {yfiles.styles.IPortStyle} [options.style=null]
        * @param {Object} [options.tag=null]
-       * @returns {yfiles.graph.IPort}
+       * @returns {yfiles.graph.IPort} 
        */
       addPort(options:{owner:yfiles.graph.IPortOwner,locationParameter?:yfiles.graph.IPortLocationModelParameter,style?:yfiles.styles.IPortStyle,tag?:Object}):yfiles.graph.IPort;
       /**
-       *
+       * 
        * @param {yfiles.graph.IModelItem} item
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       contains(item:yfiles.graph.IModelItem):boolean;
       /**
-       *
+       * 
        * @param {yfiles.graph.INode} source
        * @param {yfiles.graph.INode} target
        * @param {yfiles.styles.IEdgeStyle} [style=null]
        * @param {Object} [tag=null]
-       * @returns {yfiles.graph.IEdge}
+       * @returns {yfiles.graph.IEdge} 
        */
       createEdge(source:yfiles.graph.INode,target:yfiles.graph.INode,style?:yfiles.styles.IEdgeStyle,tag?:Object):yfiles.graph.IEdge;
       /**
-       *
+       * 
        * @param {Object} options The parameters to pass.
        * @param {yfiles.graph.INode} options.source
        * @param {yfiles.graph.INode} options.target
        * @param {yfiles.styles.IEdgeStyle} [options.style=null]
        * @param {Object} [options.tag=null]
-       * @returns {yfiles.graph.IEdge}
+       * @returns {yfiles.graph.IEdge} 
        */
       createEdge(options:{source:yfiles.graph.INode,target:yfiles.graph.INode,style?:yfiles.styles.IEdgeStyle,tag?:Object}):yfiles.graph.IEdge;
       /**
-       *
+       * 
        * @param {yfiles.graph.IPort} sourcePort
        * @param {yfiles.graph.IPort} targetPort
        * @param {yfiles.styles.IEdgeStyle} [style=null]
        * @param {Object} [tag=null]
-       * @returns {yfiles.graph.IEdge}
+       * @returns {yfiles.graph.IEdge} 
        */
       createEdge(sourcePort:yfiles.graph.IPort,targetPort:yfiles.graph.IPort,style?:yfiles.styles.IEdgeStyle,tag?:Object):yfiles.graph.IEdge;
       /**
-       *
+       * 
        * @param {Object} options The parameters to pass.
        * @param {yfiles.graph.IPort} options.sourcePort
        * @param {yfiles.graph.IPort} options.targetPort
        * @param {yfiles.styles.IEdgeStyle} [options.style=null]
        * @param {Object} [options.tag=null]
-       * @returns {yfiles.graph.IEdge}
+       * @returns {yfiles.graph.IEdge} 
        */
       createEdge(options:{sourcePort:yfiles.graph.IPort,targetPort:yfiles.graph.IPort,style?:yfiles.styles.IEdgeStyle,tag?:Object}):yfiles.graph.IEdge;
       /**
-       *
+       * 
        * @param {yfiles.graph.INode} [parent=null]
        * @param {yfiles.geometry.Rect} [layout=null]
        * @param {yfiles.styles.INodeStyle} [style=null]
        * @param {Object} [tag=null]
-       * @returns {yfiles.graph.INode}
+       * @returns {yfiles.graph.INode} 
        */
       createGroupNode(parent?:yfiles.graph.INode,layout?:yfiles.geometry.Rect,style?:yfiles.styles.INodeStyle,tag?:Object):yfiles.graph.INode;
       /**
-       *
+       * 
        * @param {Object} options The parameters to pass.
        * @param {yfiles.graph.INode} [options.parent=null]
        * @param {yfiles.geometry.Rect} [options.layout=null]
        * @param {yfiles.styles.INodeStyle} [options.style=null]
        * @param {Object} [options.tag=null]
-       * @returns {yfiles.graph.INode}
+       * @returns {yfiles.graph.INode} 
        */
       createGroupNode(options:{parent?:yfiles.graph.INode,layout?:yfiles.geometry.Rect,style?:yfiles.styles.INodeStyle,tag?:Object}):yfiles.graph.INode;
       /**
-       *
+       * 
        * @param {yfiles.geometry.Rect} layout
        * @param {yfiles.styles.INodeStyle} [style=null]
        * @param {Object} [tag=null]
-       * @returns {yfiles.graph.INode}
+       * @returns {yfiles.graph.INode} 
        */
       createNode(layout:yfiles.geometry.Rect,style?:yfiles.styles.INodeStyle,tag?:Object):yfiles.graph.INode;
       /**
-       *
+       * 
        * @param {Object} options The parameters to pass.
        * @param {yfiles.geometry.Rect} options.layout
        * @param {yfiles.styles.INodeStyle} [options.style=null]
        * @param {Object} [options.tag=null]
-       * @returns {yfiles.graph.INode}
+       * @returns {yfiles.graph.INode} 
        */
       createNode(options:{layout:yfiles.geometry.Rect,style?:yfiles.styles.INodeStyle,tag?:Object}):yfiles.graph.INode;
       /**
-       *
+       * 
        * @param {yfiles.graph.INode} [parent=null]
        * @param {yfiles.geometry.Rect} [layout=null]
        * @param {yfiles.styles.INodeStyle} [style=null]
        * @param {Object} [tag=null]
-       * @returns {yfiles.graph.INode}
+       * @returns {yfiles.graph.INode} 
        */
       createNode(parent?:yfiles.graph.INode,layout?:yfiles.geometry.Rect,style?:yfiles.styles.INodeStyle,tag?:Object):yfiles.graph.INode;
       /**
-       *
+       * 
        * @param {Object} options The parameters to pass.
        * @param {yfiles.graph.INode} [options.parent=null]
        * @param {yfiles.geometry.Rect} [options.layout=null]
        * @param {yfiles.styles.INodeStyle} [options.style=null]
        * @param {Object} [options.tag=null]
-       * @returns {yfiles.graph.INode}
+       * @returns {yfiles.graph.INode} 
        */
       createNode(options:{parent?:yfiles.graph.INode,layout?:yfiles.geometry.Rect,style?:yfiles.styles.INodeStyle,tag?:Object}):yfiles.graph.INode;
       /**
@@ -51306,50 +51306,50 @@ declare namespace system{
        */
       dispose():void;
       /**
-       *
+       * 
        * @param {yfiles.graph.IPortOwner} owner
        * @param {yfiles.graph.AdjacencyTypes} [type=3]
-       * @returns {yfiles.collections.IListEnumerable.<yfiles.graph.IEdge>}
+       * @returns {yfiles.collections.IListEnumerable.<yfiles.graph.IEdge>} 
        */
       edgesAt(owner:yfiles.graph.IPortOwner,type?:yfiles.graph.AdjacencyTypes):yfiles.collections.IListEnumerable<yfiles.graph.IEdge>;
       /**
-       *
+       * 
        * @param {yfiles.graph.IPort} port
        * @param {yfiles.graph.AdjacencyTypes} [type=3]
-       * @returns {yfiles.collections.IListEnumerable.<yfiles.graph.IEdge>}
+       * @returns {yfiles.collections.IListEnumerable.<yfiles.graph.IEdge>} 
        */
       edgesAt(port:yfiles.graph.IPort,type?:yfiles.graph.AdjacencyTypes):yfiles.collections.IListEnumerable<yfiles.graph.IEdge>;
       /**
-       *
+       * 
        * @param {yfiles.graph.INode} node
-       * @returns {yfiles.collections.IListEnumerable.<yfiles.graph.INode>}
+       * @returns {yfiles.collections.IListEnumerable.<yfiles.graph.INode>} 
        */
       getChildren(node:yfiles.graph.INode):yfiles.collections.IListEnumerable<yfiles.graph.INode>;
       /**
        * Gets the lookup instance to use in {@link yfiles.graph.GraphWrapperBase#lookup}
-       * @returns {yfiles.graph.ILookup}
+       * @returns {yfiles.graph.ILookup} 
        */
       getLookup():yfiles.graph.ILookup;
       /**
-       *
+       * 
        * @param {yfiles.graph.INode} node
-       * @returns {yfiles.graph.INode}
+       * @returns {yfiles.graph.INode} 
        */
       getParent(node:yfiles.graph.INode):yfiles.graph.INode;
       /**
-       *
+       * 
        */
       invalidateDisplays():void;
       /**
-       *
+       * 
        * @param {yfiles.graph.INode} node
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       isGroupNode(node:yfiles.graph.INode):boolean;
       /**
-       *
+       * 
        * @param {yfiles.lang.Class} type
-       * @returns {Object}
+       * @returns {Object} 
        */
       lookup(type:yfiles.lang.Class):Object;
       /**
@@ -51546,7 +51546,7 @@ declare namespace system{
        */
       onPortTagChanged(evt:yfiles.graph.ItemChangedEventArgs<yfiles.graph.IPort,Object>):void;
       /**
-       *
+       * 
        * @param {yfiles.graph.IModelItem} item
        */
       remove(item:yfiles.graph.IModelItem):void;
@@ -51557,38 +51557,38 @@ declare namespace system{
        */
       removeEventHandlers(graph:yfiles.graph.IGraph):void;
       /**
-       *
+       * 
        * @param {yfiles.graph.IBend} bend
        * @param {yfiles.geometry.Point} location
        */
       setBendLocation(bend:yfiles.graph.IBend,location:yfiles.geometry.Point):void;
       /**
-       *
+       * 
        * @param {yfiles.graph.IEdge} edge
        * @param {yfiles.graph.IPort} sourcePort
        * @param {yfiles.graph.IPort} targetPort
        */
       setEdgePorts(edge:yfiles.graph.IEdge,sourcePort:yfiles.graph.IPort,targetPort:yfiles.graph.IPort):void;
       /**
-       *
+       * 
        * @param {yfiles.graph.INode} node
        * @param {boolean} isGroupNode
        */
       setIsGroupNode(node:yfiles.graph.INode,isGroupNode:boolean):void;
       /**
-       *
+       * 
        * @param {yfiles.graph.ILabel} label
        * @param {yfiles.graph.ILabelModelParameter} layoutParameter
        */
       setLabelLayoutParameter(label:yfiles.graph.ILabel,layoutParameter:yfiles.graph.ILabelModelParameter):void;
       /**
-       *
+       * 
        * @param {yfiles.graph.ILabel} label
        * @param {yfiles.geometry.Size} preferredSize
        */
       setLabelPreferredSize(label:yfiles.graph.ILabel,preferredSize:yfiles.geometry.Size):void;
       /**
-       *
+       * 
        * @param {yfiles.graph.ILabel} label
        * @param {string} text
        */
@@ -51599,43 +51599,43 @@ declare namespace system{
        */
       setLookup(lookup:yfiles.graph.ILookup):void;
       /**
-       *
+       * 
        * @param {yfiles.graph.INode} node
        * @param {yfiles.geometry.Rect} layout
        */
       setNodeLayout(node:yfiles.graph.INode,layout:yfiles.geometry.Rect):void;
       /**
-       *
+       * 
        * @param {yfiles.graph.INode} node
        * @param {yfiles.graph.INode} parent
        */
       setParent(node:yfiles.graph.INode,parent:yfiles.graph.INode):void;
       /**
-       *
+       * 
        * @param {yfiles.graph.IPort} port
        * @param {yfiles.graph.IPortLocationModelParameter} locationParameter
        */
       setPortLocationParameter(port:yfiles.graph.IPort,locationParameter:yfiles.graph.IPortLocationModelParameter):void;
       /**
-       *
+       * 
        * @param {yfiles.graph.IPort} port
        * @param {yfiles.styles.IPortStyle} style
        */
       setStyle(port:yfiles.graph.IPort,style:yfiles.styles.IPortStyle):void;
       /**
-       *
+       * 
        * @param {yfiles.graph.IEdge} edge
        * @param {yfiles.styles.IEdgeStyle} style
        */
       setStyle(edge:yfiles.graph.IEdge,style:yfiles.styles.IEdgeStyle):void;
       /**
-       *
+       * 
        * @param {yfiles.graph.ILabel} label
        * @param {yfiles.styles.ILabelStyle} style
        */
       setStyle(label:yfiles.graph.ILabel,style:yfiles.styles.ILabelStyle):void;
       /**
-       *
+       * 
        * @param {yfiles.graph.INode} node
        * @param {yfiles.styles.INodeStyle} style
        */
@@ -51646,347 +51646,347 @@ declare namespace system{
        */
       wrappedGraph:yfiles.graph.IGraph;
       /**
-       *
+       * 
        * @type {yfiles.collections.IListEnumerable.<yfiles.graph.INode>}
        */
       nodes:yfiles.collections.IListEnumerable<yfiles.graph.INode>;
       /**
-       *
+       * 
        * @type {yfiles.collections.IListEnumerable.<yfiles.graph.IEdge>}
        */
       edges:yfiles.collections.IListEnumerable<yfiles.graph.IEdge>;
       /**
-       *
+       * 
        * @type {yfiles.collections.IListEnumerable.<yfiles.graph.ILabel>}
        */
       labels:yfiles.collections.IListEnumerable<yfiles.graph.ILabel>;
       /**
-       *
+       * 
        * @type {yfiles.collections.IListEnumerable.<yfiles.graph.IPort>}
        */
       ports:yfiles.collections.IListEnumerable<yfiles.graph.IPort>;
       /**
-       *
+       * 
        * @type {yfiles.graph.IEdgeDefaults}
        */
       edgeDefaults:yfiles.graph.IEdgeDefaults;
       /**
-       *
+       * 
        * @type {yfiles.graph.INodeDefaults}
        */
       nodeDefaults:yfiles.graph.INodeDefaults;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.ItemChangedEventArgs.<yfiles.graph.IGraph,Object>): void} listener
        */
       addGraphTagChangedListener(listener:(sender:Object,evt:yfiles.graph.ItemChangedEventArgs<yfiles.graph.IGraph,Object>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.ItemChangedEventArgs.<yfiles.graph.IGraph,Object>): void} listener
        */
       removeGraphTagChangedListener(listener:(sender:Object,evt:yfiles.graph.ItemChangedEventArgs<yfiles.graph.IGraph,Object>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.collections.ItemEventArgs.<yfiles.graph.INode>): void} listener
        */
       addNodeCreatedListener(listener:(sender:Object,evt:yfiles.collections.ItemEventArgs<yfiles.graph.INode>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.collections.ItemEventArgs.<yfiles.graph.INode>): void} listener
        */
       removeNodeCreatedListener(listener:(sender:Object,evt:yfiles.collections.ItemEventArgs<yfiles.graph.INode>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.NodeEventArgs): void} listener
        */
       addNodeRemovedListener(listener:(sender:Object,evt:yfiles.graph.NodeEventArgs)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.NodeEventArgs): void} listener
        */
       removeNodeRemovedListener(listener:(sender:Object,evt:yfiles.graph.NodeEventArgs)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.ItemChangedEventArgs.<yfiles.graph.INode,yfiles.styles.INodeStyle>): void} listener
        */
       addNodeStyleChangedListener(listener:(sender:Object,evt:yfiles.graph.ItemChangedEventArgs<yfiles.graph.INode,yfiles.styles.INodeStyle>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.ItemChangedEventArgs.<yfiles.graph.INode,yfiles.styles.INodeStyle>): void} listener
        */
       removeNodeStyleChangedListener(listener:(sender:Object,evt:yfiles.graph.ItemChangedEventArgs<yfiles.graph.INode,yfiles.styles.INodeStyle>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.INode, yfiles.geometry.Rect): void} listener
        */
       addNodeLayoutChangedListener(listener:(source:Object,node:yfiles.graph.INode,oldLayout:yfiles.geometry.Rect)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.INode, yfiles.geometry.Rect): void} listener
        */
       removeNodeLayoutChangedListener(listener:(source:Object,node:yfiles.graph.INode,oldLayout:yfiles.geometry.Rect)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.ItemChangedEventArgs.<yfiles.graph.INode,Object>): void} listener
        */
       addNodeTagChangedListener(listener:(sender:Object,evt:yfiles.graph.ItemChangedEventArgs<yfiles.graph.INode,Object>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.ItemChangedEventArgs.<yfiles.graph.INode,Object>): void} listener
        */
       removeNodeTagChangedListener(listener:(sender:Object,evt:yfiles.graph.ItemChangedEventArgs<yfiles.graph.INode,Object>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.collections.ItemEventArgs.<yfiles.graph.IEdge>): void} listener
        */
       addEdgeCreatedListener(listener:(sender:Object,evt:yfiles.collections.ItemEventArgs<yfiles.graph.IEdge>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.collections.ItemEventArgs.<yfiles.graph.IEdge>): void} listener
        */
       removeEdgeCreatedListener(listener:(sender:Object,evt:yfiles.collections.ItemEventArgs<yfiles.graph.IEdge>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.EdgeEventArgs): void} listener
        */
       addEdgeRemovedListener(listener:(sender:Object,evt:yfiles.graph.EdgeEventArgs)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.EdgeEventArgs): void} listener
        */
       removeEdgeRemovedListener(listener:(sender:Object,evt:yfiles.graph.EdgeEventArgs)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.ItemChangedEventArgs.<yfiles.graph.IEdge,yfiles.styles.IEdgeStyle>): void} listener
        */
       addEdgeStyleChangedListener(listener:(sender:Object,evt:yfiles.graph.ItemChangedEventArgs<yfiles.graph.IEdge,yfiles.styles.IEdgeStyle>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.ItemChangedEventArgs.<yfiles.graph.IEdge,yfiles.styles.IEdgeStyle>): void} listener
        */
       removeEdgeStyleChangedListener(listener:(sender:Object,evt:yfiles.graph.ItemChangedEventArgs<yfiles.graph.IEdge,yfiles.styles.IEdgeStyle>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.EdgeEventArgs): void} listener
        */
       addEdgePortsChangedListener(listener:(sender:Object,evt:yfiles.graph.EdgeEventArgs)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.EdgeEventArgs): void} listener
        */
       removeEdgePortsChangedListener(listener:(sender:Object,evt:yfiles.graph.EdgeEventArgs)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.ItemChangedEventArgs.<yfiles.graph.IEdge,Object>): void} listener
        */
       addEdgeTagChangedListener(listener:(sender:Object,evt:yfiles.graph.ItemChangedEventArgs<yfiles.graph.IEdge,Object>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.ItemChangedEventArgs.<yfiles.graph.IEdge,Object>): void} listener
        */
       removeEdgeTagChangedListener(listener:(sender:Object,evt:yfiles.graph.ItemChangedEventArgs<yfiles.graph.IEdge,Object>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.collections.ItemEventArgs.<yfiles.graph.IBend>): void} listener
        */
       addBendAddedListener(listener:(sender:Object,evt:yfiles.collections.ItemEventArgs<yfiles.graph.IBend>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.collections.ItemEventArgs.<yfiles.graph.IBend>): void} listener
        */
       removeBendAddedListener(listener:(sender:Object,evt:yfiles.collections.ItemEventArgs<yfiles.graph.IBend>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.BendEventArgs): void} listener
        */
       addBendRemovedListener(listener:(sender:Object,evt:yfiles.graph.BendEventArgs)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.BendEventArgs): void} listener
        */
       removeBendRemovedListener(listener:(sender:Object,evt:yfiles.graph.BendEventArgs)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.IBend, yfiles.geometry.Point): void} listener
        */
       addBendLocationChangedListener(listener:(source:Object,bend:yfiles.graph.IBend,oldLocation:yfiles.geometry.Point)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.IBend, yfiles.geometry.Point): void} listener
        */
       removeBendLocationChangedListener(listener:(source:Object,bend:yfiles.graph.IBend,oldLocation:yfiles.geometry.Point)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.ItemChangedEventArgs.<yfiles.graph.IBend,Object>): void} listener
        */
       addBendTagChangedListener(listener:(sender:Object,evt:yfiles.graph.ItemChangedEventArgs<yfiles.graph.IBend,Object>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.ItemChangedEventArgs.<yfiles.graph.IBend,Object>): void} listener
        */
       removeBendTagChangedListener(listener:(sender:Object,evt:yfiles.graph.ItemChangedEventArgs<yfiles.graph.IBend,Object>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.collections.ItemEventArgs.<yfiles.graph.ILabel>): void} listener
        */
       addLabelAddedListener(listener:(sender:Object,evt:yfiles.collections.ItemEventArgs<yfiles.graph.ILabel>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.collections.ItemEventArgs.<yfiles.graph.ILabel>): void} listener
        */
       removeLabelAddedListener(listener:(sender:Object,evt:yfiles.collections.ItemEventArgs<yfiles.graph.ILabel>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.LabelEventArgs): void} listener
        */
       addLabelRemovedListener(listener:(sender:Object,evt:yfiles.graph.LabelEventArgs)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.LabelEventArgs): void} listener
        */
       removeLabelRemovedListener(listener:(sender:Object,evt:yfiles.graph.LabelEventArgs)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.ItemChangedEventArgs.<yfiles.graph.ILabel,yfiles.styles.ILabelStyle>): void} listener
        */
       addLabelStyleChangedListener(listener:(sender:Object,evt:yfiles.graph.ItemChangedEventArgs<yfiles.graph.ILabel,yfiles.styles.ILabelStyle>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.ItemChangedEventArgs.<yfiles.graph.ILabel,yfiles.styles.ILabelStyle>): void} listener
        */
       removeLabelStyleChangedListener(listener:(sender:Object,evt:yfiles.graph.ItemChangedEventArgs<yfiles.graph.ILabel,yfiles.styles.ILabelStyle>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.ItemChangedEventArgs.<yfiles.graph.ILabel,yfiles.geometry.Size>): void} listener
        */
       addLabelPreferredSizeChangedListener(listener:(sender:Object,evt:yfiles.graph.ItemChangedEventArgs<yfiles.graph.ILabel,yfiles.geometry.Size>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.ItemChangedEventArgs.<yfiles.graph.ILabel,yfiles.geometry.Size>): void} listener
        */
       removeLabelPreferredSizeChangedListener(listener:(sender:Object,evt:yfiles.graph.ItemChangedEventArgs<yfiles.graph.ILabel,yfiles.geometry.Size>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.ItemChangedEventArgs.<yfiles.graph.ILabel,string>): void} listener
        */
       addLabelTextChangedListener(listener:(sender:Object,evt:yfiles.graph.ItemChangedEventArgs<yfiles.graph.ILabel,string>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.ItemChangedEventArgs.<yfiles.graph.ILabel,string>): void} listener
        */
       removeLabelTextChangedListener(listener:(sender:Object,evt:yfiles.graph.ItemChangedEventArgs<yfiles.graph.ILabel,string>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.ItemChangedEventArgs.<yfiles.graph.ILabel,yfiles.graph.ILabelModelParameter>): void} listener
        */
       addLabelLayoutParameterChangedListener(listener:(sender:Object,evt:yfiles.graph.ItemChangedEventArgs<yfiles.graph.ILabel,yfiles.graph.ILabelModelParameter>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.ItemChangedEventArgs.<yfiles.graph.ILabel,yfiles.graph.ILabelModelParameter>): void} listener
        */
       removeLabelLayoutParameterChangedListener(listener:(sender:Object,evt:yfiles.graph.ItemChangedEventArgs<yfiles.graph.ILabel,yfiles.graph.ILabelModelParameter>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.ItemChangedEventArgs.<yfiles.graph.ILabel,Object>): void} listener
        */
       addLabelTagChangedListener(listener:(sender:Object,evt:yfiles.graph.ItemChangedEventArgs<yfiles.graph.ILabel,Object>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.ItemChangedEventArgs.<yfiles.graph.ILabel,Object>): void} listener
        */
       removeLabelTagChangedListener(listener:(sender:Object,evt:yfiles.graph.ItemChangedEventArgs<yfiles.graph.ILabel,Object>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.collections.ItemEventArgs.<yfiles.graph.IPort>): void} listener
        */
       addPortAddedListener(listener:(sender:Object,evt:yfiles.collections.ItemEventArgs<yfiles.graph.IPort>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.collections.ItemEventArgs.<yfiles.graph.IPort>): void} listener
        */
       removePortAddedListener(listener:(sender:Object,evt:yfiles.collections.ItemEventArgs<yfiles.graph.IPort>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.PortEventArgs): void} listener
        */
       addPortRemovedListener(listener:(sender:Object,evt:yfiles.graph.PortEventArgs)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.PortEventArgs): void} listener
        */
       removePortRemovedListener(listener:(sender:Object,evt:yfiles.graph.PortEventArgs)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.ItemChangedEventArgs.<yfiles.graph.IPort,yfiles.styles.IPortStyle>): void} listener
        */
       addPortStyleChangedListener(listener:(sender:Object,evt:yfiles.graph.ItemChangedEventArgs<yfiles.graph.IPort,yfiles.styles.IPortStyle>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.ItemChangedEventArgs.<yfiles.graph.IPort,yfiles.styles.IPortStyle>): void} listener
        */
       removePortStyleChangedListener(listener:(sender:Object,evt:yfiles.graph.ItemChangedEventArgs<yfiles.graph.IPort,yfiles.styles.IPortStyle>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.ItemChangedEventArgs.<yfiles.graph.IPort,yfiles.graph.IPortLocationModelParameter>): void} listener
        */
       addPortLocationParameterChangedListener(listener:(sender:Object,evt:yfiles.graph.ItemChangedEventArgs<yfiles.graph.IPort,yfiles.graph.IPortLocationModelParameter>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.ItemChangedEventArgs.<yfiles.graph.IPort,yfiles.graph.IPortLocationModelParameter>): void} listener
        */
       removePortLocationParameterChangedListener(listener:(sender:Object,evt:yfiles.graph.ItemChangedEventArgs<yfiles.graph.IPort,yfiles.graph.IPortLocationModelParameter>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.ItemChangedEventArgs.<yfiles.graph.IPort,Object>): void} listener
        */
       addPortTagChangedListener(listener:(sender:Object,evt:yfiles.graph.ItemChangedEventArgs<yfiles.graph.IPort,Object>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.ItemChangedEventArgs.<yfiles.graph.IPort,Object>): void} listener
        */
       removePortTagChangedListener(listener:(sender:Object,evt:yfiles.graph.ItemChangedEventArgs<yfiles.graph.IPort,Object>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.lang.EventArgs): void} listener
        */
       addDisplaysInvalidatedListener(listener:(sender:Object,evt:yfiles.lang.EventArgs)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.lang.EventArgs): void} listener
        */
       removeDisplaysInvalidatedListener(listener:(sender:Object,evt:yfiles.lang.EventArgs)=>void):void;
       /**
-       *
+       * 
        * @type {yfiles.graph.IMapperRegistry}
        */
       mapperRegistry:yfiles.graph.IMapperRegistry;
       /**
-       *
+       * 
        * @type {yfiles.graph.INodeDefaults}
        */
       groupNodeDefaults:yfiles.graph.INodeDefaults;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.NodeEventArgs): void} listener
        */
       addParentChangedListener(listener:(sender:Object,evt:yfiles.graph.NodeEventArgs)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.NodeEventArgs): void} listener
        */
       removeParentChangedListener(listener:(sender:Object,evt:yfiles.graph.NodeEventArgs)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.NodeEventArgs): void} listener
        */
       addIsGroupNodeChangedListener(listener:(sender:Object,evt:yfiles.graph.NodeEventArgs)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.NodeEventArgs): void} listener
        */
       removeIsGroupNodeChangedListener(listener:(sender:Object,evt:yfiles.graph.NodeEventArgs)=>void):void;
       /**
-       *
+       * 
        * @type {Object}
        */
       tag:Object;
@@ -54583,7 +54583,7 @@ declare namespace system{
        * {@link yfiles.graph.GroupingSupport} provides less frequently used methods for grouped graphs, such as methods for analyzing and
        * walking the grouping hierarchy.
        * </p>
-       * @returns
+       * @returns 
        * @type {yfiles.graph.GroupingSupport}
        */
       groupingSupport?:yfiles.graph.GroupingSupport;
@@ -55189,7 +55189,7 @@ declare namespace system{
        * Always yields the parameter that has been passed to the constructor.
        * @param {yfiles.graph.ILabel} label
        * @param {yfiles.graph.ILabelModelParameter} layoutParameter
-       * @returns {yfiles.graph.ILabelCandidateDescriptor}
+       * @returns {yfiles.graph.ILabelCandidateDescriptor} 
        */
       getDescriptor(label:yfiles.graph.ILabel,layoutParameter:yfiles.graph.ILabelModelParameter):yfiles.graph.ILabelCandidateDescriptor;
       /**
@@ -55237,24 +55237,24 @@ declare namespace system{
        */
       static INTERNAL_DESCRIPTOR:yfiles.graph.ILabelCandidateDescriptor;
       /**
-       *
+       * 
        * @type {boolean}
        */
       externalCandidate:boolean;
       /**
-       *
+       * 
        * @default 1.0
        * @type {number}
        */
       edgeOverlapPenalty:number;
       /**
-       *
+       * 
        * @default 1.0
        * @type {number}
        */
       nodeOverlapPenalty:number;
       /**
-       *
+       * 
        * @default 1.0
        * @type {number}
        */
@@ -56164,28 +56164,28 @@ declare namespace system{
        */
       constructor(options?:{insets?:yfiles.geometry.Insets});
       /**
-       *
-       * @returns {yfiles.graph.ILabelModelParameter}
+       * 
+       * @returns {yfiles.graph.ILabelModelParameter} 
        */
       createDefaultParameter():yfiles.graph.ILabelModelParameter;
       /**
        * Creates the parameter for the given position.
        * @param {yfiles.graph.InteriorStretchLabelModelPosition} position The position.
-       * @returns {yfiles.graph.ILabelModelParameter}
+       * @returns {yfiles.graph.ILabelModelParameter} 
        */
       createParameter(position:yfiles.graph.InteriorStretchLabelModelPosition):yfiles.graph.ILabelModelParameter;
       /**
-       *
+       * 
        * @param {yfiles.graph.ILabel} label
        * @param {yfiles.graph.ILabelModelParameter} layoutParameter
-       * @returns {yfiles.graph.ILookup}
+       * @returns {yfiles.graph.ILookup} 
        */
       getContext(label:yfiles.graph.ILabel,layoutParameter:yfiles.graph.ILabelModelParameter):yfiles.graph.ILookup;
       /**
-       *
+       * 
        * @param {yfiles.graph.ILabel} label
        * @param {yfiles.graph.ILabelModelParameter} layoutParameter
-       * @returns {yfiles.geometry.IOrientedRectangle}
+       * @returns {yfiles.geometry.IOrientedRectangle} 
        */
       getGeometry(label:yfiles.graph.ILabel,layoutParameter:yfiles.graph.ILabelModelParameter):yfiles.geometry.IOrientedRectangle;
       /**
@@ -56205,16 +56205,16 @@ declare namespace system{
        */
       getNodeInsets(label:yfiles.graph.ILabel,layoutParameter:yfiles.graph.ILabelModelParameter):yfiles.geometry.Insets;
       /**
-       *
+       * 
        * @param {yfiles.graph.ILabel} label
        * @param {yfiles.graph.ILabelModel} model
-       * @returns {yfiles.collections.IEnumerable.<yfiles.graph.ILabelModelParameter>}
+       * @returns {yfiles.collections.IEnumerable.<yfiles.graph.ILabelModelParameter>} 
        */
       getParameters(label:yfiles.graph.ILabel,model:yfiles.graph.ILabelModel):yfiles.collections.IEnumerable<yfiles.graph.ILabelModelParameter>;
       /**
-       *
+       * 
        * @param {yfiles.lang.Class} type
-       * @returns {Object}
+       * @returns {Object} 
        */
       lookup(type:yfiles.lang.Class):Object;
       /**
@@ -56335,28 +56335,28 @@ declare namespace system{
        */
       constructor(options?:{insets?:yfiles.geometry.Insets});
       /**
-       *
-       * @returns {yfiles.graph.ILabelModelParameter}
+       * 
+       * @returns {yfiles.graph.ILabelModelParameter} 
        */
       createDefaultParameter():yfiles.graph.ILabelModelParameter;
       /**
        * Creates the parameter for the given position.
        * @param {yfiles.graph.InteriorLabelModelPosition} position The position.
-       * @returns {yfiles.graph.ILabelModelParameter}
+       * @returns {yfiles.graph.ILabelModelParameter} 
        */
       createParameter(position:yfiles.graph.InteriorLabelModelPosition):yfiles.graph.ILabelModelParameter;
       /**
-       *
+       * 
        * @param {yfiles.graph.ILabel} label
        * @param {yfiles.graph.ILabelModelParameter} layoutParameter
-       * @returns {yfiles.graph.ILookup}
+       * @returns {yfiles.graph.ILookup} 
        */
       getContext(label:yfiles.graph.ILabel,layoutParameter:yfiles.graph.ILabelModelParameter):yfiles.graph.ILookup;
       /**
-       *
+       * 
        * @param {yfiles.graph.ILabel} label
        * @param {yfiles.graph.ILabelModelParameter} layoutParameter
-       * @returns {yfiles.geometry.IOrientedRectangle}
+       * @returns {yfiles.geometry.IOrientedRectangle} 
        */
       getGeometry(label:yfiles.graph.ILabel,layoutParameter:yfiles.graph.ILabelModelParameter):yfiles.geometry.IOrientedRectangle;
       /**
@@ -56376,16 +56376,16 @@ declare namespace system{
        */
       getNodeInsets(label:yfiles.graph.ILabel,layoutParameter:yfiles.graph.ILabelModelParameter):yfiles.geometry.Insets;
       /**
-       *
+       * 
        * @param {yfiles.graph.ILabel} label
        * @param {yfiles.graph.ILabelModel} model
-       * @returns {yfiles.collections.IEnumerable.<yfiles.graph.ILabelModelParameter>}
+       * @returns {yfiles.collections.IEnumerable.<yfiles.graph.ILabelModelParameter>} 
        */
       getParameters(label:yfiles.graph.ILabel,model:yfiles.graph.ILabelModel):yfiles.collections.IEnumerable<yfiles.graph.ILabelModelParameter>;
       /**
-       *
+       * 
        * @param {yfiles.lang.Class} type
-       * @returns {Object}
+       * @returns {Object} 
        */
       lookup(type:yfiles.lang.Class):Object;
       /**
@@ -56521,12 +56521,12 @@ declare namespace system{
        */
       static create<TKey,TValue>(keyType:yfiles.lang.Class,valueType:yfiles.lang.Class,mapper:yfiles.collections.IMapper<TKey,TValue>):yfiles.graph.MapperMetadata;
       /**
-       *
+       * 
        * @type {yfiles.lang.Class}
        */
       keyType:yfiles.lang.Class;
       /**
-       *
+       * 
        * @type {yfiles.lang.Class}
        */
       valueType:yfiles.lang.Class;
@@ -56542,7 +56542,7 @@ declare namespace system{
     export class MapperRegistry {
       constructor();
       /**
-       *
+       * 
        * Type parameter <code>K</code>.
        * Type parameter <code>V</code>.
        * @param {yfiles.lang.Class} valueType
@@ -56553,33 +56553,33 @@ declare namespace system{
        */
       addMapper<K,V>(keyType:yfiles.lang.Class,valueType:yfiles.lang.Class,tag:Object,mapper:yfiles.collections.IMapper<K,V>):void;
       /**
-       *
+       * 
        * Type parameter <code>K</code>.
        * Type parameter <code>V</code>.
        * @param {Object} tag
-       * @returns {yfiles.collections.IMapper.<K,V>}
+       * @returns {yfiles.collections.IMapper.<K,V>} 
        * @template K,V
        */
       getMapper<K,V>(tag:Object):yfiles.collections.IMapper<K,V>;
       /**
-       *
+       * 
        * @param {Object} tag
-       * @returns {yfiles.graph.MapperMetadata}
+       * @returns {yfiles.graph.MapperMetadata} 
        */
       getMapperMetadata(tag:Object):yfiles.graph.MapperMetadata;
       /**
-       *
+       * 
        * @param {Object} tag
        */
       removeMapper(tag:Object):void;
       /**
-       *
+       * 
        * @param {Object} tag
        * @param {yfiles.graph.MapperMetadata} metadata
        */
       setMapperMetadata(tag:Object,metadata:yfiles.graph.MapperMetadata):void;
       /**
-       *
+       * 
        * @type {yfiles.collections.IEnumerable.<Object>}
        */
       registeredTags:yfiles.collections.IEnumerable<Object>;
@@ -56657,8 +56657,8 @@ declare namespace system{
        */
       constructor(options?:{angle?:number,distance?:number});
       /**
-       *
-       * @returns {yfiles.graph.ILabelModelParameter}
+       * 
+       * @returns {yfiles.graph.ILabelModelParameter} 
        */
       createDefaultParameter():yfiles.graph.ILabelModelParameter;
       /**
@@ -56668,30 +56668,30 @@ declare namespace system{
        */
       createParameter(position:yfiles.graph.NinePositionsEdgeLabelModelPosition):yfiles.graph.ILabelModelParameter;
       /**
-       *
+       * 
        * @param {yfiles.graph.ILabel} label
        * @param {yfiles.graph.ILabelModelParameter} layoutParameter
-       * @returns {yfiles.graph.ILookup}
+       * @returns {yfiles.graph.ILookup} 
        */
       getContext(label:yfiles.graph.ILabel,layoutParameter:yfiles.graph.ILabelModelParameter):yfiles.graph.ILookup;
       /**
-       *
+       * 
        * @param {yfiles.graph.ILabel} label
        * @param {yfiles.graph.ILabelModelParameter} layoutParameter
-       * @returns {yfiles.geometry.IOrientedRectangle}
+       * @returns {yfiles.geometry.IOrientedRectangle} 
        */
       getGeometry(label:yfiles.graph.ILabel,layoutParameter:yfiles.graph.ILabelModelParameter):yfiles.geometry.IOrientedRectangle;
       /**
-       *
+       * 
        * @param {yfiles.graph.ILabel} label
        * @param {yfiles.graph.ILabelModel} model
-       * @returns {yfiles.collections.IEnumerable.<yfiles.graph.ILabelModelParameter>}
+       * @returns {yfiles.collections.IEnumerable.<yfiles.graph.ILabelModelParameter>} 
        */
       getParameters(label:yfiles.graph.ILabel,model:yfiles.graph.ILabelModel):yfiles.collections.IEnumerable<yfiles.graph.ILabelModelParameter>;
       /**
-       *
+       * 
        * @param {yfiles.lang.Class} type
-       * @returns {Object}
+       * @returns {Object} 
        */
       lookup(type:yfiles.lang.Class):Object;
       /**
@@ -56823,45 +56823,45 @@ declare namespace system{
        */
       constructor(options?:{yOffset?:number});
       /**
-       *
-       * @returns {yfiles.graph.ILabelModelParameter}
+       * 
+       * @returns {yfiles.graph.ILabelModelParameter} 
        */
       createDefaultParameter():yfiles.graph.ILabelModelParameter;
       /**
        * Creates a parameter for the north side of the node.
-       * @returns {yfiles.graph.ILabelModelParameter}
+       * @returns {yfiles.graph.ILabelModelParameter} 
        */
       createNorthParameter():yfiles.graph.ILabelModelParameter;
       /**
        * Creates a parameter for the south side of the node.
-       * @returns {yfiles.graph.ILabelModelParameter}
+       * @returns {yfiles.graph.ILabelModelParameter} 
        */
       createSouthParameter():yfiles.graph.ILabelModelParameter;
       /**
-       *
+       * 
        * @param {yfiles.graph.ILabel} label
        * @param {yfiles.graph.ILabelModelParameter} layoutParameter
-       * @returns {yfiles.graph.ILookup}
+       * @returns {yfiles.graph.ILookup} 
        */
       getContext(label:yfiles.graph.ILabel,layoutParameter:yfiles.graph.ILabelModelParameter):yfiles.graph.ILookup;
       /**
-       *
+       * 
        * @param {yfiles.graph.ILabel} label
        * @param {yfiles.graph.ILabelModelParameter} layoutParameter
-       * @returns {yfiles.geometry.IOrientedRectangle}
+       * @returns {yfiles.geometry.IOrientedRectangle} 
        */
       getGeometry(label:yfiles.graph.ILabel,layoutParameter:yfiles.graph.ILabelModelParameter):yfiles.geometry.IOrientedRectangle;
       /**
-       *
+       * 
        * @param {yfiles.graph.ILabel} label
        * @param {yfiles.graph.ILabelModel} model
-       * @returns {yfiles.collections.IEnumerable.<yfiles.graph.ILabelModelParameter>}
+       * @returns {yfiles.collections.IEnumerable.<yfiles.graph.ILabelModelParameter>} 
        */
       getParameters(label:yfiles.graph.ILabel,model:yfiles.graph.ILabelModel):yfiles.collections.IEnumerable<yfiles.graph.ILabelModelParameter>;
       /**
-       *
+       * 
        * @param {yfiles.lang.Class} type
-       * @returns {Object}
+       * @returns {Object} 
        */
       lookup(type:yfiles.lang.Class):Object;
       /**
@@ -56916,30 +56916,30 @@ declare namespace system{
        */
       createFromTarget(ratio:number,segmentIndex:number):yfiles.graph.IPortLocationModelParameter;
       /**
-       *
+       * 
        * @param {yfiles.graph.IPortOwner} owner
        * @param {yfiles.geometry.Point} location
-       * @returns {yfiles.graph.IPortLocationModelParameter}
+       * @returns {yfiles.graph.IPortLocationModelParameter} 
        */
       createParameter(owner:yfiles.graph.IPortOwner,location:yfiles.geometry.Point):yfiles.graph.IPortLocationModelParameter;
       /**
-       *
+       * 
        * @param {yfiles.graph.IPort} port
        * @param {yfiles.graph.IPortLocationModelParameter} locationParameter
-       * @returns {yfiles.graph.ILookup}
+       * @returns {yfiles.graph.ILookup} 
        */
       getContext(port:yfiles.graph.IPort,locationParameter:yfiles.graph.IPortLocationModelParameter):yfiles.graph.ILookup;
       /**
-       *
+       * 
        * @param {yfiles.graph.IPort} port
        * @param {yfiles.graph.IPortLocationModelParameter} locationParameter
-       * @returns {yfiles.geometry.Point}
+       * @returns {yfiles.geometry.Point} 
        */
       getLocation(port:yfiles.graph.IPort,locationParameter:yfiles.graph.IPortLocationModelParameter):yfiles.geometry.Point;
       /**
-       *
+       * 
        * @param {yfiles.lang.Class} type
-       * @returns {Object}
+       * @returns {Object} 
        */
       lookup(type:yfiles.lang.Class):Object;
       /**
@@ -56993,8 +56993,8 @@ declare namespace system{
        */
       constructor(options?:{angle?:number,autoRotation?:boolean});
       /**
-       *
-       * @returns {yfiles.graph.ILabelModelParameter}
+       * 
+       * @returns {yfiles.graph.ILabelModelParameter} 
        */
       createDefaultParameter():yfiles.graph.ILabelModelParameter;
       /**
@@ -57018,18 +57018,18 @@ declare namespace system{
        */
       createParameterFromTarget(segmentIndex:number,distance:number,segmentRatio:number):yfiles.graph.ILabelModelParameter;
       /**
-       *
+       * 
        * @param {yfiles.graph.ILabel} label
        * @param {yfiles.graph.ILabelModel} model
        * @param {yfiles.geometry.IOrientedRectangle} layout
-       * @returns {yfiles.graph.ILabelModelParameter}
+       * @returns {yfiles.graph.ILabelModelParameter} 
        */
       findBestParameter(label:yfiles.graph.ILabel,model:yfiles.graph.ILabelModel,layout:yfiles.geometry.IOrientedRectangle):yfiles.graph.ILabelModelParameter;
       /**
-       *
+       * 
        * @param {yfiles.graph.ILabel} label
        * @param {yfiles.graph.ILabelModelParameter} layoutParameter
-       * @returns {yfiles.graph.ILookup}
+       * @returns {yfiles.graph.ILookup} 
        */
       getContext(label:yfiles.graph.ILabel,layoutParameter:yfiles.graph.ILabelModelParameter):yfiles.graph.ILookup;
       /**
@@ -57039,16 +57039,16 @@ declare namespace system{
        */
       getDistance(layoutParameter:yfiles.graph.ILabelModelParameter):number;
       /**
-       *
+       * 
        * @param {yfiles.graph.ILabel} label
        * @param {yfiles.graph.ILabelModelParameter} layoutParameter
-       * @returns {yfiles.geometry.IOrientedRectangle}
+       * @returns {yfiles.geometry.IOrientedRectangle} 
        */
       getGeometry(label:yfiles.graph.ILabel,layoutParameter:yfiles.graph.ILabelModelParameter):yfiles.geometry.IOrientedRectangle;
       /**
-       *
+       * 
        * @param {yfiles.lang.Class} type
-       * @returns {Object}
+       * @returns {Object} 
        */
       lookup(type:yfiles.lang.Class):Object;
       /**
@@ -57123,41 +57123,41 @@ declare namespace system{
        */
       GetDefaultStyleInstance():yfiles.styles.IPortStyle;
       /**
-       *
+       * 
        * @param {yfiles.graph.IPortOwner} owner
-       * @returns {yfiles.graph.IPortLocationModelParameter}
+       * @returns {yfiles.graph.IPortLocationModelParameter} 
        */
       getLocationParameterInstance(owner:yfiles.graph.IPortOwner):yfiles.graph.IPortLocationModelParameter;
       /**
-       *
+       * 
        * @param {yfiles.graph.IPortOwner} owner
-       * @returns {yfiles.styles.IPortStyle}
+       * @returns {yfiles.styles.IPortStyle} 
        */
       getStyleInstance(owner:yfiles.graph.IPortOwner):yfiles.styles.IPortStyle;
       /**
-       *
+       * 
        * @default true
        * @type {boolean}
        */
       autoCleanup:boolean;
       /**
-       *
+       * 
        * @type {yfiles.graph.IPortLocationModelParameter}
        */
       locationParameter:yfiles.graph.IPortLocationModelParameter;
       /**
-       *
+       * 
        * @default true
        * @type {boolean}
        */
       shareLocationParameterInstance:boolean;
       /**
-       *
+       * 
        * @type {yfiles.styles.IPortStyle}
        */
       style:yfiles.styles.IPortStyle;
       /**
-       *
+       * 
        * @default true
        * @type {boolean}
        */
@@ -57183,32 +57183,32 @@ declare namespace system{
        */
       constructor(options?:{size?:yfiles.geometry.Size,labels?:yfiles.graph.ILabelDefaults,ports?:yfiles.graph.IPortDefaults,style?:yfiles.styles.INodeStyle,shareStyleInstance?:boolean});
       /**
-       *
-       * @returns {yfiles.styles.INodeStyle}
+       * 
+       * @returns {yfiles.styles.INodeStyle} 
        */
       getStyleInstance():yfiles.styles.INodeStyle;
       /**
-       *
+       * 
        * @type {yfiles.geometry.Size}
        */
       size:yfiles.geometry.Size;
       /**
-       *
+       * 
        * @type {yfiles.graph.ILabelDefaults}
        */
       labels:yfiles.graph.ILabelDefaults;
       /**
-       *
+       * 
        * @type {yfiles.graph.IPortDefaults}
        */
       ports:yfiles.graph.IPortDefaults;
       /**
-       *
+       * 
        * @type {yfiles.styles.INodeStyle}
        */
       style:yfiles.styles.INodeStyle;
       /**
-       *
+       * 
        * @default true
        * @type {boolean}
        */
@@ -57233,27 +57233,27 @@ declare namespace system{
        */
       constructor(options?:{labels?:yfiles.graph.ILabelDefaults,ports?:yfiles.graph.IPortDefaults,style?:yfiles.styles.IEdgeStyle,shareStyleInstance?:boolean});
       /**
-       *
-       * @returns {yfiles.styles.IEdgeStyle}
+       * 
+       * @returns {yfiles.styles.IEdgeStyle} 
        */
       getStyleInstance():yfiles.styles.IEdgeStyle;
       /**
-       *
+       * 
        * @type {yfiles.graph.ILabelDefaults}
        */
       labels:yfiles.graph.ILabelDefaults;
       /**
-       *
+       * 
        * @type {yfiles.graph.IPortDefaults}
        */
       ports:yfiles.graph.IPortDefaults;
       /**
-       *
+       * 
        * @type {yfiles.styles.IEdgeStyle}
        */
       style:yfiles.styles.IEdgeStyle;
       /**
-       *
+       * 
        * @default true
        * @type {boolean}
        */
@@ -57279,39 +57279,39 @@ declare namespace system{
        */
       constructor(options?:{autoAdjustPreferredSize?:boolean,shareLayoutParameterInstance?:boolean,layoutParameter?:yfiles.graph.ILabelModelParameter,shareStyleInstance?:boolean,style?:yfiles.styles.ILabelStyle});
       /**
-       *
+       * 
        * @param {yfiles.graph.ILabelOwner} owner
-       * @returns {yfiles.graph.ILabelModelParameter}
+       * @returns {yfiles.graph.ILabelModelParameter} 
        */
       getLayoutParameterInstance(owner:yfiles.graph.ILabelOwner):yfiles.graph.ILabelModelParameter;
       /**
-       *
+       * 
        * @param {yfiles.graph.ILabelOwner} owner
-       * @returns {yfiles.styles.ILabelStyle}
+       * @returns {yfiles.styles.ILabelStyle} 
        */
       getStyleInstance(owner:yfiles.graph.ILabelOwner):yfiles.styles.ILabelStyle;
       /**
-       *
+       * 
        * @type {boolean}
        */
       autoAdjustPreferredSize:boolean;
       /**
-       *
+       * 
        * @type {boolean}
        */
       shareLayoutParameterInstance:boolean;
       /**
-       *
+       * 
        * @type {yfiles.graph.ILabelModelParameter}
        */
       layoutParameter:yfiles.graph.ILabelModelParameter;
       /**
-       *
+       * 
        * @type {yfiles.styles.ILabelStyle}
        */
       style:yfiles.styles.ILabelStyle;
       /**
-       *
+       * 
        * @type {boolean}
        */
       shareStyleInstance:boolean;
@@ -57423,13 +57423,13 @@ declare namespace system{
       /**
        * Determines the nearest common ancestor of the provided nodes in the graph.
        * @param {...yfiles.graph.INode} nodes The nodes to find the nearest common ancestor of.
-       * @returns {yfiles.graph.INode}
+       * @returns {yfiles.graph.INode} 
        */
       getNearestCommonAncestor(...nodes:yfiles.graph.INode[]):yfiles.graph.INode;
       /**
        * Determines the nearest common ancestor of the provided nodes in the graph.
        * @param {yfiles.collections.IEnumerable.<yfiles.graph.INode>} nodes The nodes to find the nearest common ancestor of.
-       * @returns {yfiles.graph.INode}
+       * @returns {yfiles.graph.INode} 
        */
       getNearestCommonAncestor(nodes:yfiles.collections.IEnumerable<yfiles.graph.INode>):yfiles.graph.INode;
       /**
@@ -57471,7 +57471,7 @@ declare namespace system{
     export interface FoldingEdgeConverterBase extends Object,yfiles.graph.IFoldingEdgeConverter{}
     export class FoldingEdgeConverterBase {
       /**
-       *
+       * 
        * @param {yfiles.graph.IFoldingEdgeFactory} factory
        * @param {yfiles.graph.IFoldingView} foldingView
        * @param {yfiles.graph.IEdge} masterEdge
@@ -57479,7 +57479,7 @@ declare namespace system{
        * @param {boolean} sourceIsCollapsed
        * @param {yfiles.graph.INode} target
        * @param {boolean} targetIsCollapsed
-       * @returns {yfiles.graph.IEdge}
+       * @returns {yfiles.graph.IEdge} 
        * @abstract
        */
       addFoldingEdge(factory:yfiles.graph.IFoldingEdgeFactory,foldingView:yfiles.graph.IFoldingView,masterEdge:yfiles.graph.IEdge,source:yfiles.graph.INode,sourceIsCollapsed:boolean,target:yfiles.graph.INode,targetIsCollapsed:boolean):yfiles.graph.IEdge;
@@ -58249,7 +58249,7 @@ declare namespace system{
        * @param {boolean} sourceIsCollapsed
        * @param {yfiles.graph.INode} target
        * @param {boolean} targetIsCollapsed
-       * @returns {yfiles.graph.IEdge}
+       * @returns {yfiles.graph.IEdge} 
        */
       addFoldingEdge(factory:yfiles.graph.IFoldingEdgeFactory,foldingView:yfiles.graph.IFoldingView,masterEdge:yfiles.graph.IEdge,source:yfiles.graph.INode,sourceIsCollapsed:boolean,target:yfiles.graph.INode,targetIsCollapsed:boolean):yfiles.graph.IEdge;
       /**
@@ -58297,7 +58297,7 @@ declare namespace system{
        * @param {boolean} sourceIsCollapsed
        * @param {yfiles.graph.INode} targetSourceNode
        * @param {boolean} targetIsCollapsed
-       * @returns {yfiles.graph.IEdge}
+       * @returns {yfiles.graph.IEdge} 
        * @protected
        */
       addFirstSeparateEdge(factory:yfiles.graph.IFoldingEdgeFactory,foldingView:yfiles.graph.IFoldingView,masterEdge:yfiles.graph.IEdge,viewSourceNode:yfiles.graph.INode,sourceIsCollapsed:boolean,targetSourceNode:yfiles.graph.INode,targetIsCollapsed:boolean):yfiles.graph.IEdge;
@@ -58644,7 +58644,7 @@ declare namespace system{
        */
       clearBends():void;
       /**
-       *
+       * 
        * @param {yfiles.graph.FoldingLabelState} label
        */
       remove(label:yfiles.graph.FoldingLabelState):void;
@@ -58842,7 +58842,7 @@ declare namespace system{
        */
       getFoldingPortState(masterPort:yfiles.graph.IPort):yfiles.graph.FoldingPortState;
       /**
-       *
+       * 
        * @param {yfiles.graph.FoldingLabelState} label
        */
       remove(label:yfiles.graph.FoldingLabelState):void;
@@ -59011,14 +59011,14 @@ declare namespace system{
      * </p>
      * <ul>
      * <li>
-     * <b>{@link yfiles.graph.IFoldingEdgeFactory#addAsSeparateEdge}</b> � Call this to add a separate folding edge for the given master edge to the view. Pass the return value of that method to
+     * <b>{@link yfiles.graph.IFoldingEdgeFactory#addAsSeparateEdge}</b> – Call this to add a separate folding edge for the given master edge to the view. Pass the return value of that method to
      * the caller.
      * </li>
      * <li>
-     * <b>{@link yfiles.graph.IFoldingEdgeFactory#addToExistingFoldingEdge}</b> � Call this to reuse a folding edge that is already part of the view as a representative for the master edge. Pass the
+     * <b>{@link yfiles.graph.IFoldingEdgeFactory#addToExistingFoldingEdge}</b> – Call this to reuse a folding edge that is already part of the view as a representative for the master edge. Pass the
      * return value of that method to the caller.
      * </li>
-     * <li><b>{@link yfiles.graph.IFoldingEdgeFactory#excludeFoldingEdge}</b> � Call this in order not to add a folding edge for the master edge to the view at all. Pass <code>null</code> to the caller.</li>
+     * <li><b>{@link yfiles.graph.IFoldingEdgeFactory#excludeFoldingEdge}</b> – Call this in order not to add a folding edge for the master edge to the view at all. Pass <code>null</code> to the caller.</li>
      * </ul>
      * @see yfiles.graph.IFoldingEdgeConverter#addFoldingEdge
      * @see yfiles.graph.IFoldingEdgeConverter
@@ -59146,21 +59146,21 @@ declare namespace system{
        */
       constructor(options?:{insets?:yfiles.geometry.Insets,useActualInsets?:boolean});
       /**
-       *
-       * @returns {yfiles.graph.ILabelModelParameter}
+       * 
+       * @returns {yfiles.graph.ILabelModelParameter} 
        */
       createDefaultParameter():yfiles.graph.ILabelModelParameter;
       /**
        * Creates the parameter for the given position.
        * @param {yfiles.graph.StretchStripeLabelModelPosition} position The position.
-       * @returns {yfiles.graph.ILabelModelParameter}
+       * @returns {yfiles.graph.ILabelModelParameter} 
        */
       createParameter(position:yfiles.graph.StretchStripeLabelModelPosition):yfiles.graph.ILabelModelParameter;
       /**
-       *
+       * 
        * @param {yfiles.graph.ILabel} label
        * @param {yfiles.graph.ILabelModelParameter} layoutParameter
-       * @returns {yfiles.graph.ILookup}
+       * @returns {yfiles.graph.ILookup} 
        */
       getContext(label:yfiles.graph.ILabel,layoutParameter:yfiles.graph.ILabelModelParameter):yfiles.graph.ILookup;
       /**
@@ -59177,16 +59177,16 @@ declare namespace system{
        */
       getGeometry(label:yfiles.graph.ILabel,layoutParameter:yfiles.graph.ILabelModelParameter):yfiles.geometry.IOrientedRectangle;
       /**
-       *
+       * 
        * @param {yfiles.graph.ILabel} label
        * @param {yfiles.graph.ILabelModel} model
-       * @returns {yfiles.collections.IEnumerable.<yfiles.graph.ILabelModelParameter>}
+       * @returns {yfiles.collections.IEnumerable.<yfiles.graph.ILabelModelParameter>} 
        */
       getParameters(label:yfiles.graph.ILabel,model:yfiles.graph.ILabelModel):yfiles.collections.IEnumerable<yfiles.graph.ILabelModelParameter>;
       /**
-       *
+       * 
        * @param {yfiles.lang.Class} type
-       * @returns {Object}
+       * @returns {Object} 
        */
       lookup(type:yfiles.lang.Class):Object;
       /**
@@ -59294,21 +59294,21 @@ declare namespace system{
        */
       constructor(options?:{ratio?:number,useActualInsets?:boolean});
       /**
-       *
-       * @returns {yfiles.graph.ILabelModelParameter}
+       * 
+       * @returns {yfiles.graph.ILabelModelParameter} 
        */
       createDefaultParameter():yfiles.graph.ILabelModelParameter;
       /**
        * Creates the parameter for the given position.
        * @param {yfiles.graph.StripeLabelModelPosition} position The position.
-       * @returns {yfiles.graph.ILabelModelParameter}
+       * @returns {yfiles.graph.ILabelModelParameter} 
        */
       createParameter(position:yfiles.graph.StripeLabelModelPosition):yfiles.graph.ILabelModelParameter;
       /**
-       *
+       * 
        * @param {yfiles.graph.ILabel} label
        * @param {yfiles.graph.ILabelModelParameter} layoutParameter
-       * @returns {yfiles.graph.ILookup}
+       * @returns {yfiles.graph.ILookup} 
        */
       getContext(label:yfiles.graph.ILabel,layoutParameter:yfiles.graph.ILabelModelParameter):yfiles.graph.ILookup;
       /**
@@ -59325,16 +59325,16 @@ declare namespace system{
        */
       getGeometry(label:yfiles.graph.ILabel,layoutParameter:yfiles.graph.ILabelModelParameter):yfiles.geometry.IOrientedRectangle;
       /**
-       *
+       * 
        * @param {yfiles.graph.ILabel} label
        * @param {yfiles.graph.ILabelModel} model
-       * @returns {yfiles.collections.IEnumerable.<yfiles.graph.ILabelModelParameter>}
+       * @returns {yfiles.collections.IEnumerable.<yfiles.graph.ILabelModelParameter>} 
        */
       getParameters(label:yfiles.graph.ILabel,model:yfiles.graph.ILabelModel):yfiles.collections.IEnumerable<yfiles.graph.ILabelModelParameter>;
       /**
-       *
+       * 
        * @param {yfiles.lang.Class} type
-       * @returns {Object}
+       * @returns {Object} 
        */
       lookup(type:yfiles.lang.Class):Object;
       /**
@@ -59424,18 +59424,18 @@ declare namespace system{
        */
       constructor(options?:{insets?:yfiles.geometry.Insets,relativeLocation?:yfiles.geometry.Point,rowDefaults?:yfiles.graph.IStripeDefaults,columnDefaults?:yfiles.graph.IStripeDefaults});
       /**
-       *
+       * 
        * @param {yfiles.graph.IStripe} owner
        * @param {string} text
        * @param {yfiles.graph.ILabelModelParameter} [layoutParameter=null]
        * @param {yfiles.styles.ILabelStyle} [style=null]
        * @param {yfiles.geometry.Size} [preferredSize=null]
        * @param {Object} [tag=null]
-       * @returns {yfiles.graph.ILabel}
+       * @returns {yfiles.graph.ILabel} 
        */
       addLabel(owner:yfiles.graph.IStripe,text:string,layoutParameter?:yfiles.graph.ILabelModelParameter,style?:yfiles.styles.ILabelStyle,preferredSize?:yfiles.geometry.Size,tag?:Object):yfiles.graph.ILabel;
       /**
-       *
+       * 
        * @param {Object} options The parameters to pass.
        * @param {yfiles.graph.IStripe} options.owner
        * @param {string} options.text
@@ -59443,12 +59443,12 @@ declare namespace system{
        * @param {yfiles.styles.ILabelStyle} [options.style=null]
        * @param {yfiles.geometry.Size} [options.preferredSize=null]
        * @param {Object} [options.tag=null]
-       * @returns {yfiles.graph.ILabel}
+       * @returns {yfiles.graph.ILabel} 
        */
       addLabel(options:{owner:yfiles.graph.IStripe,text:string,layoutParameter?:yfiles.graph.ILabelModelParameter,style?:yfiles.styles.ILabelStyle,preferredSize?:yfiles.geometry.Size,tag?:Object}):yfiles.graph.ILabel;
       /**
-       *
-       * @returns {Object}
+       * 
+       * @returns {Object} 
        */
       clone():Object;
       /**
@@ -59485,7 +59485,7 @@ declare namespace system{
        */
       copyRow(row:yfiles.graph.IRow):yfiles.graph.IRow;
       /**
-       *
+       * 
        * @param {yfiles.graph.IColumn} owner
        * @param {number} [width=null]
        * @param {number} [minWidth=null]
@@ -59493,11 +59493,11 @@ declare namespace system{
        * @param {yfiles.styles.IStripeStyle} [style=null]
        * @param {Object} [tag=null]
        * @param {number} [index=null]
-       * @returns {yfiles.graph.IColumn}
+       * @returns {yfiles.graph.IColumn} 
        */
       createChildColumn(owner:yfiles.graph.IColumn,width?:number,minWidth?:number,insets?:yfiles.geometry.Insets,style?:yfiles.styles.IStripeStyle,tag?:Object,index?:number):yfiles.graph.IColumn;
       /**
-       *
+       * 
        * @param {Object} options The parameters to pass.
        * @param {yfiles.graph.IColumn} options.owner
        * @param {number} [options.width=null]
@@ -59506,11 +59506,11 @@ declare namespace system{
        * @param {yfiles.styles.IStripeStyle} [options.style=null]
        * @param {Object} [options.tag=null]
        * @param {number} [options.index=null]
-       * @returns {yfiles.graph.IColumn}
+       * @returns {yfiles.graph.IColumn} 
        */
       createChildColumn(options:{owner:yfiles.graph.IColumn,width?:number,minWidth?:number,insets?:yfiles.geometry.Insets,style?:yfiles.styles.IStripeStyle,tag?:Object,index?:number}):yfiles.graph.IColumn;
       /**
-       *
+       * 
        * @param {yfiles.graph.IRow} owner
        * @param {number} [height=null]
        * @param {number} [minHeight=null]
@@ -59518,11 +59518,11 @@ declare namespace system{
        * @param {yfiles.styles.IStripeStyle} [style=null]
        * @param {Object} [tag=null]
        * @param {number} [index=null]
-       * @returns {yfiles.graph.IRow}
+       * @returns {yfiles.graph.IRow} 
        */
       createChildRow(owner:yfiles.graph.IRow,height?:number,minHeight?:number,insets?:yfiles.geometry.Insets,style?:yfiles.styles.IStripeStyle,tag?:Object,index?:number):yfiles.graph.IRow;
       /**
-       *
+       * 
        * @param {Object} options The parameters to pass.
        * @param {yfiles.graph.IRow} options.owner
        * @param {number} [options.height=null]
@@ -59531,7 +59531,7 @@ declare namespace system{
        * @param {yfiles.styles.IStripeStyle} [options.style=null]
        * @param {Object} [options.tag=null]
        * @param {number} [options.index=null]
-       * @returns {yfiles.graph.IRow}
+       * @returns {yfiles.graph.IRow} 
        */
       createChildRow(options:{owner:yfiles.graph.IRow,height?:number,minHeight?:number,insets?:yfiles.geometry.Insets,style?:yfiles.styles.IStripeStyle,tag?:Object,index?:number}):yfiles.graph.IRow;
       /**
@@ -59575,9 +59575,9 @@ declare namespace system{
        */
       static installStaticUndoSupport(graph:yfiles.graph.IGraph):void;
       /**
-       *
+       * 
        * @param {yfiles.lang.Class} type
-       * @returns {Object}
+       * @returns {Object} 
        */
       lookup(type:yfiles.lang.Class):Object;
       /**
@@ -59648,7 +59648,7 @@ declare namespace system{
        */
       remove(label:yfiles.graph.ILabel):void;
       /**
-       *
+       * 
        * @param {yfiles.graph.IStripe} stripe
        */
       remove(stripe:yfiles.graph.IStripe):void;
@@ -59676,33 +59676,33 @@ declare namespace system{
        */
       setLabelText(label:yfiles.graph.ILabel,text:string):void;
       /**
-       *
+       * 
        * @param {yfiles.graph.IStripe} stripe
        * @param {number} minimumSize
        */
       setMinimumSize(stripe:yfiles.graph.IStripe,minimumSize:number):void;
       /**
-       *
+       * 
        * @param {yfiles.graph.IColumn} owner
        * @param {yfiles.graph.IColumn} column
        * @param {number} [index=null]
        */
       setParent(owner:yfiles.graph.IColumn,column:yfiles.graph.IColumn,index?:number):void;
       /**
-       *
+       * 
        * @param {yfiles.graph.IRow} owner
        * @param {yfiles.graph.IRow} row
        * @param {number} [index=null]
        */
       setParent(owner:yfiles.graph.IRow,row:yfiles.graph.IRow,index?:number):void;
       /**
-       *
+       * 
        * @param {yfiles.graph.IStripe} stripe
        * @param {number} size
        */
       setSize(stripe:yfiles.graph.IStripe,size:number):void;
       /**
-       *
+       * 
        * @param {yfiles.graph.IStripe} stripe
        * @param {yfiles.geometry.Insets} insets
        */
@@ -59718,7 +59718,7 @@ declare namespace system{
        */
       setStyle(label:yfiles.graph.ILabel,style:yfiles.styles.ILabelStyle):void;
       /**
-       *
+       * 
        * @param {yfiles.graph.IStripe} stripe
        * @param {yfiles.styles.IStripeStyle} style
        */
@@ -59744,7 +59744,7 @@ declare namespace system{
        * @static
        * @type {yfiles.graph.IContextLookup}
        */
-      static defaultStripeLookup:yfiles.graph.IContextLookup;
+      static DEFAULT_STRIPE_LOOKUP:yfiles.graph.IContextLookup;
       /**
        * Gets an {@link yfiles.graph.IContextLookup} that provides the default implementations returned by an
        * {@link yfiles.graph.IColumn}'s lookup.
@@ -59754,7 +59754,7 @@ declare namespace system{
        * @static
        * @type {yfiles.graph.IContextLookup}
        */
-      static defaultColumnLookup:yfiles.graph.IContextLookup;
+      static DEFAULT_COLUMN_LOOKUP:yfiles.graph.IContextLookup;
       /**
        * Gets an {@link yfiles.graph.IContextLookup} that provides the default implementations returned by an
        * {@link yfiles.graph.IRow}'s lookup.
@@ -59764,7 +59764,7 @@ declare namespace system{
        * @static
        * @type {yfiles.graph.IContextLookup}
        */
-      static defaultRowLookup:yfiles.graph.IContextLookup;
+      static DEFAULT_ROW_LOOKUP:yfiles.graph.IContextLookup;
       /**
        * The toplevel {@link yfiles.graph.IRow}s in this table.
        * @type {yfiles.collections.IEnumerable.<yfiles.graph.IRow>}
@@ -59776,13 +59776,13 @@ declare namespace system{
        */
       columns:yfiles.collections.IEnumerable<yfiles.graph.IColumn>;
       /**
-       *
+       * 
        * @default '0'
        * @type {yfiles.geometry.Insets}
        */
       insets:yfiles.geometry.Insets;
       /**
-       *
+       * 
        * @default '0,0'
        * @type {yfiles.geometry.Point}
        */
@@ -59797,62 +59797,62 @@ declare namespace system{
        */
       layout:yfiles.geometry.IRectangle;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.collections.ItemEventArgs.<yfiles.graph.IStripe>): void} listener
        */
       addStripeCreatedListener(listener:(sender:Object,evt:yfiles.collections.ItemEventArgs<yfiles.graph.IStripe>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.collections.ItemEventArgs.<yfiles.graph.IStripe>): void} listener
        */
       removeStripeCreatedListener(listener:(sender:Object,evt:yfiles.collections.ItemEventArgs<yfiles.graph.IStripe>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.StripeEventArgs): void} listener
        */
       addStripeRemovedListener(listener:(sender:Object,evt:yfiles.graph.StripeEventArgs)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.StripeEventArgs): void} listener
        */
       removeStripeRemovedListener(listener:(sender:Object,evt:yfiles.graph.StripeEventArgs)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.StripeEventArgs): void} listener
        */
       addStripeChangedListener(listener:(sender:Object,evt:yfiles.graph.StripeEventArgs)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.StripeEventArgs): void} listener
        */
       removeStripeChangedListener(listener:(sender:Object,evt:yfiles.graph.StripeEventArgs)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.collections.ItemEventArgs.<yfiles.graph.ILabel>): void} listener
        */
       addLabelAddedListener(listener:(sender:Object,evt:yfiles.collections.ItemEventArgs<yfiles.graph.ILabel>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.collections.ItemEventArgs.<yfiles.graph.ILabel>): void} listener
        */
       removeLabelAddedListener(listener:(sender:Object,evt:yfiles.collections.ItemEventArgs<yfiles.graph.ILabel>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.LabelEventArgs): void} listener
        */
       addLabelRemovedListener(listener:(sender:Object,evt:yfiles.graph.LabelEventArgs)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.graph.LabelEventArgs): void} listener
        */
       removeLabelRemovedListener(listener:(sender:Object,evt:yfiles.graph.LabelEventArgs)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.collections.ItemEventArgs.<yfiles.graph.ILabel>): void} listener
        */
       addLabelChangedListener(listener:(sender:Object,evt:yfiles.collections.ItemEventArgs<yfiles.graph.ILabel>)=>void):void;
       /**
-       *
+       * 
        * @param {function(Object, yfiles.collections.ItemEventArgs.<yfiles.graph.ILabel>): void} listener
        */
       removeLabelChangedListener(listener:(sender:Object,evt:yfiles.collections.ItemEventArgs<yfiles.graph.ILabel>)=>void):void;
@@ -59883,12 +59883,12 @@ declare namespace system{
        */
       columnDefaults:yfiles.graph.IStripeDefaults;
       /**
-       *
+       * 
        * @type {yfiles.graph.IRow}
        */
       rootRow:yfiles.graph.IRow;
       /**
-       *
+       * 
        * @type {yfiles.graph.IColumn}
        */
       rootColumn:yfiles.graph.IColumn;
@@ -59907,7 +59907,7 @@ declare namespace system{
        * </p>
        * @param {yfiles.graph.INode} node The node relative to which the stripe layout is calculated. This should be the same node where {@link yfiles.graph.IStripe#table} for <code>stripe</code> is associated
        * to.
-       * @returns {yfiles.geometry.Rect}
+       * @returns {yfiles.geometry.Rect} 
        */
       getAbsoluteBounds?(node:yfiles.graph.INode):yfiles.geometry.Rect;
       /**
@@ -60346,7 +60346,7 @@ declare namespace system{
       findStripes?(node:yfiles.graph.INode,location:yfiles.geometry.Point,stripeTypes:yfiles.graph.StripeTypes,filter:(obj:yfiles.graph.IStripe)=>boolean):yfiles.collections.IEnumerable<yfiles.graph.IStripe>;
       /**
        * Return the accumulated insets for the table.
-       * @returns {yfiles.geometry.Insets}
+       * @returns {yfiles.geometry.Insets} 
        */
       getAccumulatedInsets?():yfiles.geometry.Insets;
       /**
@@ -60989,8 +60989,8 @@ declare namespace system{
        */
       constructor(options?:{size?:number,minimumSize?:number,labels?:yfiles.graph.ILabelDefaults,style?:yfiles.styles.IStripeStyle,shareStyleInstance?:boolean});
       /**
-       *
-       * @returns {yfiles.styles.IStripeStyle}
+       * 
+       * @returns {yfiles.styles.IStripeStyle} 
        */
       getStyleInstance():yfiles.styles.IStripeStyle;
       /**
@@ -61014,17 +61014,17 @@ declare namespace system{
        */
       minimumSize:number;
       /**
-       *
+       * 
        * @type {yfiles.graph.ILabelDefaults}
        */
       labels:yfiles.graph.ILabelDefaults;
       /**
-       *
+       * 
        * @type {yfiles.styles.IStripeStyle}
        */
       style:yfiles.styles.IStripeStyle;
       /**
-       *
+       * 
        * @default true
        * @type {boolean}
        */
@@ -61048,7 +61048,7 @@ declare namespace system{
        */
       LINE_TO,
       /**
-       * The type that is used to add a quadratic B�zier curve from the current position to the next position using one control
+       * The type that is used to add a quadratic Bézier curve from the current position to the next position using one control
        * point.
        * <p>
        * This type uses two coordinate pairs.
@@ -61056,7 +61056,7 @@ declare namespace system{
        */
       QUAD_TO,
       /**
-       * The type that is used to add a cubic B�zier curve from the current position to the next position using two intermediate
+       * The type that is used to add a cubic Bézier curve from the current position to the next position using two intermediate
        * control points.
        * <p>
        * This type uses three coordinate pairs.
@@ -61142,10 +61142,10 @@ declare namespace system{
       static $class:yfiles.lang.Class;
     }
     /**
-     * Models a path that consists of lines and B�zier curves.
+     * Models a path that consists of lines and Bézier curves.
      * <p>
      * This class uses double precision coordinates to model a virtual pen that can be moved across the world coordinate system
-     * and which can be used to draw lines and B�zier curves. This class provides many geometric utility methods, such as
+     * and which can be used to draw lines and Bézier curves. This class provides many geometric utility methods, such as
      * calculating the bounds, hit tests, containment tests, curve flattening, path transformation, path modification, and path
      * iteration.
      * </p>
@@ -61204,11 +61204,11 @@ declare namespace system{
       /**
        * Checks whether the point lies inside the area that is described by this path instance.
        * <p>
-       * Note that this will only work as expected for closed paths. The epsilon is used for internally flattening B�zier
+       * Note that this will only work as expected for closed paths. The epsilon is used for internally flattening Bézier
        * curves.
        * </p>
        * @param {yfiles.geometry.IPoint} point The coordinates of the point to test.
-       * @param {number} [eps=0.5] The value to use for flattening B�zier curves during the test. <code>0.5</code> is the default value.
+       * @param {number} [eps=0.5] The value to use for flattening Bézier curves during the test. <code>0.5</code> is the default value.
        * @returns {boolean} Whether the point lies within the area described by this path.
        */
       areaContains(point:yfiles.geometry.IPoint,eps?:number):boolean;
@@ -61245,7 +61245,7 @@ declare namespace system{
        */
       createCursor():yfiles.geometry.GeneralPathCursor;
       /**
-       * Creates a new path based on this one where corners are smoothed with a quadratic B�zier arc starting at <code>smoothingLength</code>
+       * Creates a new path based on this one where corners are smoothed with a quadratic Bézier arc starting at <code>smoothingLength</code>
        * away from the corner.
        * @param {number} smoothingLength Distance from the corner where the arc begins.
        * @returns {yfiles.geometry.GeneralPath} A new path, with its corners smoothed.
@@ -61287,25 +61287,25 @@ declare namespace system{
        */
       cropBefore(cursor:yfiles.geometry.GeneralPathCursor):void;
       /**
-       * Appends a {@link yfiles.geometry.PathType#CUBIC_TO cubic B�zier curve} to the path elements.
+       * Appends a {@link yfiles.geometry.PathType#CUBIC_TO cubic Bézier curve} to the path elements.
        * <p>
-       * This draws a cubic B�zier curve from the current end point to the given position using the two given control points.
+       * This draws a cubic Bézier curve from the current end point to the given position using the two given control points.
        * </p>
-       * @param {number} c1x The x coordinate of the first B�zier control point.
-       * @param {number} c1y The y coordinate of the first B�zier control point.
-       * @param {number} c2x The x coordinate of the second B�zier control point.
-       * @param {number} c2y The y coordinate of the second B�zier control point.
+       * @param {number} c1x The x coordinate of the first Bézier control point.
+       * @param {number} c1y The y coordinate of the first Bézier control point.
+       * @param {number} c2x The x coordinate of the second Bézier control point.
+       * @param {number} c2y The y coordinate of the second Bézier control point.
        * @param {number} x The x coordinate of the curve's end point.
        * @param {number} y The y coordinate of the curve's end point.
        */
       cubicTo(c1x:number,c1y:number,c2x:number,c2y:number,x:number,y:number):void;
       /**
-       * Appends a {@link yfiles.geometry.PathType#CUBIC_TO cubic B�zier curve} to the path elements.
+       * Appends a {@link yfiles.geometry.PathType#CUBIC_TO cubic Bézier curve} to the path elements.
        * <p>
-       * This draws a cubic B�zier curve from the current end point to the given position using the two given control points.
+       * This draws a cubic Bézier curve from the current end point to the given position using the two given control points.
        * </p>
-       * @param {yfiles.geometry.IPoint} c1 The coordinates of the first B�zier control point.
-       * @param {yfiles.geometry.IPoint} c2 The coordinates of the second B�zier control point.
+       * @param {yfiles.geometry.IPoint} c1 The coordinates of the first Bézier control point.
+       * @param {yfiles.geometry.IPoint} c2 The coordinates of the second Bézier control point.
        * @param {yfiles.geometry.IPoint} end The coordinates of the curve's end point.
        */
       cubicTo(c1:yfiles.geometry.IPoint,c2:yfiles.geometry.IPoint,end:yfiles.geometry.IPoint):void;
@@ -61317,12 +61317,12 @@ declare namespace system{
        * </p>
        * @param {yfiles.geometry.Point} start The coordinates of the first point of the line.
        * @param {yfiles.geometry.Point} end The coordinates of the second point of the line.
-       * @param {number} [eps=0.5] The value to use for interpolating B�zier curves.
+       * @param {number} [eps=0.5] The value to use for interpolating Bézier curves.
        * @returns {number} The factor to calculate the intersection point or <code>double.PositiveInfinity</code>.
        */
       findLineIntersection(start:yfiles.geometry.Point,end:yfiles.geometry.Point,eps?:number):number;
       /**
-       * Finds the first intersection of a ray with this {@link yfiles.geometry.GeneralPath} using a given epsilon for flattening B�zier
+       * Finds the first intersection of a ray with this {@link yfiles.geometry.GeneralPath} using a given epsilon for flattening Bézier
        * curves contained in the path.
        * <p>
        * The ray is treated like an infinite line starting at the given anchor point and continuing in the direction of rayX,
@@ -61332,19 +61332,19 @@ declare namespace system{
        * </p>
        * @param {yfiles.geometry.Point} anchor The coordinates of the anchor point of the ray.
        * @param {yfiles.geometry.Point} direction The coordinates of the direction vector of the ray.
-       * @param {number} [eps=0.5] The epsilon value that is used for the accuracy with which the implementation should test B�zier curves within the path
+       * @param {number} [eps=0.5] The epsilon value that is used for the accuracy with which the implementation should test Bézier curves within the path
        * for intersections.
        * @returns {number} The factor to calculate the intersection point or <code>double.PositiveInfinity</code>.
        */
       findRayIntersection(anchor:yfiles.geometry.Point,direction:yfiles.geometry.Point,eps?:number):number;
       /**
-       * Creates a new path from this instance flattening all B�zier curves using the given epsilon.
+       * Creates a new path from this instance flattening all Bézier curves using the given epsilon.
        * <p>
        * This will create a path that consists of {@link yfiles.geometry.PathType#MOVE_TO}, {@link yfiles.geometry.PathType#LINE_TO}, and {@link yfiles.geometry.PathType#CLOSE}
        * operations only.
        * </p>
-       * @param {number} eps The maximum value the flattened path may diverge from the original path for the B�zier curve line interpolations.
-       * @returns {yfiles.geometry.GeneralPath} A new path that does not contain B�zier curves.
+       * @param {number} eps The maximum value the flattened path may diverge from the original path for the Bézier curve line interpolations.
+       * @returns {yfiles.geometry.GeneralPath} A new path that does not contain Bézier curves.
        */
       flatten(eps:number):yfiles.geometry.GeneralPath;
       /**
@@ -61356,7 +61356,7 @@ declare namespace system{
       /**
        * Calculates the bounds of this path and returns it.
        * <p>
-       * This will not yield tight bounds if the path contains B�zier curves. The bounds are calculated using the union of all
+       * This will not yield tight bounds if the path contains Bézier curves. The bounds are calculated using the union of all
        * points and control points contained in this path.
        * </p>
        * @returns {yfiles.geometry.Rect} A rectangle that describes the geometric bounds of this path.
@@ -61366,7 +61366,7 @@ declare namespace system{
       /**
        * Returns the geometric length of this path.
        * <p>
-       * Note that B�zier curves are still treated as line segments.
+       * Note that Bézier curves are still treated as line segments.
        * </p>
        * @returns {number} The length of this path.
        */
@@ -61374,7 +61374,7 @@ declare namespace system{
       /**
        * Gets a point on this path instance at the given ratio.
        * <p>
-       * Note that this implementation still treats B�zier curves as linear segments.
+       * Note that this implementation still treats Bézier curves as linear segments.
        * </p>
        * @param {number} ratio A value between 0 and 1 inclusively that indicates a ratio from the beginning to the end of this path.
        * @returns {yfiles.geometry.Point} The coordinates of the point.
@@ -61389,7 +61389,7 @@ declare namespace system{
       /**
        * Gets the tangent on this path instance at the segment and segment ratio.
        * <p>
-       * Note that this implementation still treats B�zier curves as linear segments. Also note that the tangent vector may not
+       * Note that this implementation still treats Bézier curves as linear segments. Also note that the tangent vector may not
        * be normalized.
        * </p>
        * @param {number} ratio A value between 0 and 1 inclusively that indicates a ratio from the beginning to the end of the segment at segmentIndex
@@ -61401,7 +61401,7 @@ declare namespace system{
       /**
        * Gets the tangent on this path instance at the given ratio.
        * <p>
-       * Note that this implementation still treats B�zier curves as linear segments.
+       * Note that this implementation still treats Bézier curves as linear segments.
        * </p>
        * @param {number} ratio A value between 0 and 1 inclusively that indicates a ratio from the beginning to the end of this path.
        * @returns {yfiles.geometry.Tangent} The tangent, if any exists. The tangent vector may not be normalized.
@@ -61486,22 +61486,22 @@ declare namespace system{
        */
       prepend(other:yfiles.geometry.GeneralPath,connect:boolean):void;
       /**
-       * Appends a {@link yfiles.geometry.PathType#QUAD_TO quadratic B�zier curve} to the path elements.
+       * Appends a {@link yfiles.geometry.PathType#QUAD_TO quadratic Bézier curve} to the path elements.
        * <p>
-       * This draws a quadratic B�zier curve from the current end point to the given position using the given control point.
+       * This draws a quadratic Bézier curve from the current end point to the given position using the given control point.
        * </p>
-       * @param {number} cx The x coordinate of the B�zier control point.
-       * @param {number} cy The y coordinate of the B�zier control point.
+       * @param {number} cx The x coordinate of the Bézier control point.
+       * @param {number} cy The y coordinate of the Bézier control point.
        * @param {number} x The x coordinate of the curve's end point.
        * @param {number} y The y coordinate of the curve's end point.
        */
       quadTo(cx:number,cy:number,x:number,y:number):void;
       /**
-       * Appends a {@link yfiles.geometry.PathType#QUAD_TO quadratic B�zier curve} to the path elements.
+       * Appends a {@link yfiles.geometry.PathType#QUAD_TO quadratic Bézier curve} to the path elements.
        * <p>
-       * This draws a quadratic B�zier curve from the current end point to the given position using the given control point.
+       * This draws a quadratic Bézier curve from the current end point to the given position using the given control point.
        * </p>
-       * @param {yfiles.geometry.IPoint} center The coordinates of the B�zier control point.
+       * @param {yfiles.geometry.IPoint} center The coordinates of the Bézier control point.
        * @param {yfiles.geometry.IPoint} point The coordinates of the curve's end point.
        */
       quadTo(center:yfiles.geometry.IPoint,point:yfiles.geometry.IPoint):void;
@@ -61543,55 +61543,6 @@ declare namespace system{
       static $class:yfiles.lang.Class;
     }
     /**
-     * Utility class that performs all kind of geometric operations.
-     * <p>
-     * Also it serves as a factory for various implementations of geometric primitives.
-     * </p>
-     * @class yfiles.geometry.GeomUtilities
-     * @static
-     */
-    export interface GeomUtilities extends Object{}
-    export class GeomUtilities {
-      /**
-       * Checks whether an ellipse contains the given point.
-       * @param {yfiles.geometry.Rect} bounds The coordinates of the bounds of the ellipse's enclosing rectangle.
-       * @param {yfiles.geometry.Point} point The coordinates of the point to test.
-       * @param {number} eps A positive value allows for fuzzy hit testing. If the point lies outside the given object but it's distance is less than
-       * or equal to that value, it will be considered a hit.
-       * @returns {boolean} Whether the point lies within the ellipse
-       * @static
-       */
-      static ellipseContains(bounds:yfiles.geometry.Rect,point:yfiles.geometry.Point,eps:number):boolean;
-      /**
-       * Returns the ellipse/line intersection point for the given point pair.
-       * <p>
-       * This will always return the intersection point that lies in the direction from inner to outer.
-       * </p>
-       * @param {yfiles.geometry.Rect} bounds The coordinates of the bounds of the ellipse's enclosing rectangle.
-       * @param {yfiles.geometry.Point} inner The coordinates of a point lying inside the ellipse.
-       * @param {yfiles.geometry.Point} outer The coordinates of a point lying outside the ellipse.
-       * @returns {yfiles.geometry.Point} The intersection point iff the inner point lies inside the ellipse and an intersection point has been found, otherwise
-       * <code>null</code>.
-       * @static
-       */
-      static findEllipseLineIntersection(bounds:yfiles.geometry.Rect,inner:yfiles.geometry.Point,outer:yfiles.geometry.Point):yfiles.geometry.Point;
-      /**
-       * Finds the intersection between a line segment and an infinite ray.
-       * <p>
-       * The ray is described using an anchor point and a ray direction. The direction vector does not need to be normalized. In
-       * order to obtain the intersection point do the following:
-       * </p>
-       * @param {yfiles.geometry.Point} start The coordinates of the first end point of the line segment.
-       * @param {yfiles.geometry.Point} end The coordinates of the second end point of the line segment.
-       * @param {yfiles.geometry.Point} anchor The coordinates of the starting point of the ray.
-       * @param {yfiles.geometry.Point} rayDirection The direction vector of the ray.
-       * @returns {number} The distance factor or {@link number#POSITIVE_INFINITY} if the ray does not intersect the line.
-       * @static
-       */
-      static findRayIntersection(start:yfiles.geometry.Point,end:yfiles.geometry.Point,anchor:yfiles.geometry.Point,rayDirection:yfiles.geometry.Point):number;
-      static $class:yfiles.lang.Class;
-    }
-    /**
      * An immutable {@link yfiles.geometry.ISize} implementation to describe a size in two-dimensional space.
      * @class yfiles.geometry.Size
      * @implements {yfiles.geometry.ISize}
@@ -61607,8 +61558,8 @@ declare namespace system{
        */
       constructor(width:number,height:number);
       /**
-       *
-       * @returns {yfiles.geometry.Size}
+       * 
+       * @returns {yfiles.geometry.Size} 
        */
       clone():yfiles.geometry.Size;
       /**
@@ -61746,8 +61697,8 @@ declare namespace system{
        */
       add(otherPoint:yfiles.geometry.Point):yfiles.geometry.Point;
       /**
-       *
-       * @returns {yfiles.geometry.Point}
+       * 
+       * @returns {yfiles.geometry.Point} 
        */
       clone():yfiles.geometry.Point;
       /**
@@ -61760,7 +61711,7 @@ declare namespace system{
       /**
        * Performs an implicit conversion from {@link yfiles.geometry.Point} to {@link yfiles.geometry.MutablePoint}.
        * @param {yfiles.geometry.Point} point The point to convert.
-       * @returns {yfiles.geometry.MutablePoint}
+       * @returns {yfiles.geometry.MutablePoint} 
        * @static
        */
       static convertToMutablePoint(point:yfiles.geometry.Point):yfiles.geometry.MutablePoint;
@@ -61963,21 +61914,21 @@ declare namespace system{
        */
       constructor(inset:number);
       /**
-       *
-       * @returns {yfiles.geometry.Insets}
+       * 
+       * @returns {yfiles.geometry.Insets} 
        */
       clone():yfiles.geometry.Insets;
       /**
        * Calculates the union of this instance and the given inset which is done by performing {@link Math#max} on all four inset
        * values.
        * @param {yfiles.geometry.Insets} insets The insets to max with these insets.
-       * @returns {yfiles.geometry.Insets}
+       * @returns {yfiles.geometry.Insets} 
        */
       createUnion(insets:yfiles.geometry.Insets):yfiles.geometry.Insets;
       /**
        * Creates an enlarged instance by adding the insets of the specified insets to this instance and returning the result.
        * @param {yfiles.geometry.Insets} insets The insets to add to this instance.
-       * @returns {yfiles.geometry.Insets}
+       * @returns {yfiles.geometry.Insets} 
        */
       getEnlarged(insets:yfiles.geometry.Insets):yfiles.geometry.Insets;
       /**
@@ -62100,8 +62051,8 @@ declare namespace system{
        */
       static add(firstRectangle:yfiles.geometry.Rect,secondRectangle:yfiles.geometry.Rect):yfiles.geometry.Rect;
       /**
-       *
-       * @returns {yfiles.geometry.Rect}
+       * 
+       * @returns {yfiles.geometry.Rect} 
        */
       clone():yfiles.geometry.Rect;
       /**
@@ -62149,7 +62100,7 @@ declare namespace system{
        * If this instance {@link yfiles.geometry.Rect#isEmpty}, the result will be the same.
        * </p>
        * @param {number} size The inset to add to each of the sides to grow the new instance.
-       * @returns {yfiles.geometry.Rect}
+       * @returns {yfiles.geometry.Rect} 
        * @see yfiles.geometry.Rect#getEnlarged
        */
       getEnlarged(size:number):yfiles.geometry.Rect;
@@ -62159,19 +62110,19 @@ declare namespace system{
        * If this instance {@link yfiles.geometry.Rect#isEmpty}, the same will be returned.
        * </p>
        * @param {yfiles.geometry.Insets} insets The insets to use to add to the instance.
-       * @returns {yfiles.geometry.Rect}
+       * @returns {yfiles.geometry.Rect} 
        */
       getEnlarged(insets:yfiles.geometry.Insets):yfiles.geometry.Rect;
       /**
        * Transforms this instance using the specified matrix and returns the result.
        * @param {yfiles.geometry.Matrix} transform The transform matrix to apply to this instance.
-       * @returns {yfiles.geometry.Rect}
+       * @returns {yfiles.geometry.Rect} 
        */
       getTransformed(transform:yfiles.geometry.Matrix):yfiles.geometry.Rect;
       /**
        * Returns a translated instance of this which has modified {@link yfiles.geometry.Rect#x} and {@link yfiles.geometry.Rect#y} by the given amount.
        * @param {yfiles.geometry.Point} delta The delta to add to {@link yfiles.geometry.Rect#x} and {@link yfiles.geometry.Rect#y}.
-       * @returns {yfiles.geometry.Rect}
+       * @returns {yfiles.geometry.Rect} 
        */
       getTranslated(delta:yfiles.geometry.Point):yfiles.geometry.Rect;
       /**
@@ -62364,6 +62315,55 @@ declare namespace system{
        * @type {yfiles.geometry.Point}
        */
       vector:yfiles.geometry.Point;
+      static $class:yfiles.lang.Class;
+    }
+    /**
+     * Utility class that performs all kind of geometric operations.
+     * <p>
+     * Also it serves as a factory for various implementations of geometric primitives.
+     * </p>
+     * @class yfiles.geometry.GeomUtilities
+     * @static
+     */
+    export interface GeomUtilities extends Object{}
+    export class GeomUtilities {
+      /**
+       * Checks whether an ellipse contains the given point.
+       * @param {yfiles.geometry.Rect} bounds The coordinates of the bounds of the ellipse's enclosing rectangle.
+       * @param {yfiles.geometry.Point} point The coordinates of the point to test.
+       * @param {number} eps A positive value allows for fuzzy hit testing. If the point lies outside the given object but it's distance is less than
+       * or equal to that value, it will be considered a hit.
+       * @returns {boolean} Whether the point lies within the ellipse
+       * @static
+       */
+      static ellipseContains(bounds:yfiles.geometry.Rect,point:yfiles.geometry.Point,eps:number):boolean;
+      /**
+       * Returns the ellipse/line intersection point for the given point pair.
+       * <p>
+       * This will always return the intersection point that lies in the direction from inner to outer.
+       * </p>
+       * @param {yfiles.geometry.Rect} bounds The coordinates of the bounds of the ellipse's enclosing rectangle.
+       * @param {yfiles.geometry.Point} inner The coordinates of a point lying inside the ellipse.
+       * @param {yfiles.geometry.Point} outer The coordinates of a point lying outside the ellipse.
+       * @returns {yfiles.geometry.Point} The intersection point iff the inner point lies inside the ellipse and an intersection point has been found, otherwise
+       * <code>null</code>.
+       * @static
+       */
+      static findEllipseLineIntersection(bounds:yfiles.geometry.Rect,inner:yfiles.geometry.Point,outer:yfiles.geometry.Point):yfiles.geometry.Point;
+      /**
+       * Finds the intersection between a line segment and an infinite ray.
+       * <p>
+       * The ray is described using an anchor point and a ray direction. The direction vector does not need to be normalized. In
+       * order to obtain the intersection point do the following:
+       * </p>
+       * @param {yfiles.geometry.Point} start The coordinates of the first end point of the line segment.
+       * @param {yfiles.geometry.Point} end The coordinates of the second end point of the line segment.
+       * @param {yfiles.geometry.Point} anchor The coordinates of the starting point of the ray.
+       * @param {yfiles.geometry.Point} rayDirection The direction vector of the ray.
+       * @returns {number} The distance factor or {@link number#POSITIVE_INFINITY} if the ray does not intersect the line.
+       * @static
+       */
+      static findRayIntersection(start:yfiles.geometry.Point,end:yfiles.geometry.Point,anchor:yfiles.geometry.Point,rayDirection:yfiles.geometry.Point):number;
       static $class:yfiles.lang.Class;
     }
     /**
@@ -62932,16 +62932,16 @@ declare namespace system{
       /**
        * Constant that defines a prepend operation for matrix multiplications.
        * <p>
-       * Prepending a matrix <b>T</b> to another matrix <b>M</b> results in the operation <b>M</b>'&nbsp;=&nbsp;<b>M</b>&nbsp;<b>T</b>. Essentially, this means that <b>T</b> is applied before
-       * <b>M</b> when applying <b>M</b>' to a vector.
+       * Prepending a matrix <b>T</b> to another matrix <b>M</b> results in the operation <b>M</b>′&nbsp;=&nbsp;<b>M</b>&nbsp;<b>T</b>. Essentially, this means that <b>T</b> is applied before
+       * <b>M</b> when applying <b>M</b>′ to a vector.
        * </p>
        */
       PREPEND,
       /**
        * Constant that defines an append operation for matrix multiplications.
        * <p>
-       * Appending a matrix <b>T</b> to another matrix <b>M</b> results in the operation <b>M</b>'&nbsp;=&nbsp;<b>T</b>&nbsp;<b>M</b>. Essentially, this means that <b>T</b> is applied after <b>M</b>
-       * when applying <b>M</b>' to a vector.
+       * Appending a matrix <b>T</b> to another matrix <b>M</b> results in the operation <b>M</b>′&nbsp;=&nbsp;<b>T</b>&nbsp;<b>M</b>. Essentially, this means that <b>T</b> is applied after <b>M</b>
+       * when applying <b>M</b>′ to a vector.
        * </p>
        */
       APPEND
@@ -62956,8 +62956,8 @@ declare namespace system{
      * When transforming a vector <b>v</b> using this matrix, the multiplication is done in this order: <b>v</b>'&nbsp;=&nbsp;<b>M</b>&nbsp;<b>v</b>.
      * </p>
      * <p>
-     * {@link yfiles.geometry.MatrixOrder#PREPEND Prepending} a matrix <b>T</b> to this instance results in the operation <b>M</b>'&nbsp;=&nbsp;<b>M</b>&nbsp;<b>T</b>. In concept, this means that <b>T</b> is applied before <b>M</b>
-     * when applying <b>M</b>' to a vector. {@link yfiles.geometry.MatrixOrder#APPEND Appending} <b>T</b> to <b>M</b> results in <b>M</b>'&nbsp;=&nbsp;<b>T</b>&nbsp;<b>M</b>.
+     * {@link yfiles.geometry.MatrixOrder#PREPEND Prepending} a matrix <b>T</b> to this instance results in the operation <b>M</b>′&nbsp;=&nbsp;<b>M</b>&nbsp;<b>T</b>. In concept, this means that <b>T</b> is applied before <b>M</b>
+     * when applying <b>M</b>' to a vector. {@link yfiles.geometry.MatrixOrder#APPEND Appending} <b>T</b> to <b>M</b> results in <b>M</b>′&nbsp;=&nbsp;<b>T</b>&nbsp;<b>M</b>.
      * </p>
      * @class yfiles.geometry.Matrix
      * @implements {yfiles.lang.ICloneable}
@@ -63121,11 +63121,6 @@ declare namespace system{
        * @constructor
        */
       constructor();
-      /**
-       * A variant of {@link yfiles.geometry.MutablePoint#$m} that automatically casts to this type.
-       * @returns {yfiles.geometry.MutablePoint} A {@link yfiles.geometry.MutablePoint#$m} of this.
-       */
-      clonePoint():yfiles.geometry.MutablePoint;
       /**
        * Moves this instance by adding the provided offsets to the coordinates of this point.
        * @param {yfiles.geometry.Point} delta The offset to add to this point's x coordinate
@@ -63494,7 +63489,7 @@ declare namespace system{
        * @param {number} height
        * @param {number} upX
        * @param {number} upY
-       * @returns {yfiles.geometry.IOrientedRectangle}
+       * @returns {yfiles.geometry.IOrientedRectangle} 
        * @static
        */
       static createImmutable(anchorX:number,anchorY:number,width:number,height:number,upX:number,upY:number):yfiles.geometry.IOrientedRectangle;
@@ -63813,7 +63808,7 @@ declare namespace system{
        * @param {yfiles.graph.IEdge} edge
        * @param {yfiles.geometry.Point} inner
        * @param {yfiles.geometry.Point} outer
-       * @returns {yfiles.geometry.Point}
+       * @returns {yfiles.geometry.Point} 
        * @protected
        */
       getIntersection(node:yfiles.graph.INode,nodeShapeGeometry:yfiles.styles.IShapeGeometry,edge:yfiles.graph.IEdge,inner:yfiles.geometry.Point,outer:yfiles.geometry.Point):yfiles.geometry.Point;
@@ -63862,7 +63857,7 @@ declare namespace system{
        * @param {yfiles.graph.INode} node
        * @param {yfiles.styles.IShapeGeometry} nodeShapeGeometry
        * @param {yfiles.graph.IEdge} edge
-       * @returns {boolean}
+       * @returns {boolean} 
        * @protected
        */
       isInside(location:yfiles.geometry.Point,node:yfiles.graph.INode,nodeShapeGeometry:yfiles.styles.IShapeGeometry,edge:yfiles.graph.IEdge):boolean;
@@ -64062,28 +64057,28 @@ declare namespace system{
        * Yields the {@link yfiles.view.IBoundsProvider#EMPTY} that will return empty bounds.
        * @param {yfiles.graph.IEdge} edge
        * @param {yfiles.styles.IEdgeStyle} style
-       * @returns {yfiles.view.IBoundsProvider}
+       * @returns {yfiles.view.IBoundsProvider} 
        */
       getBoundsProvider(edge:yfiles.graph.IEdge,style:yfiles.styles.IEdgeStyle):yfiles.view.IBoundsProvider;
       /**
        * Yields the {@link yfiles.graph.ILookup#EMPTY} that will not yield anything.
        * @param {yfiles.graph.IEdge} edge
        * @param {yfiles.styles.IEdgeStyle} style
-       * @returns {yfiles.graph.ILookup}
+       * @returns {yfiles.graph.ILookup} 
        */
       getContext(edge:yfiles.graph.IEdge,style:yfiles.styles.IEdgeStyle):yfiles.graph.ILookup;
       /**
        * Yields the {@link yfiles.input.IHitTestable#NEVER} that will always report misses.
        * @param {yfiles.graph.IEdge} edge
        * @param {yfiles.styles.IEdgeStyle} style
-       * @returns {yfiles.input.IHitTestable}
+       * @returns {yfiles.input.IHitTestable} 
        */
       getHitTestable(edge:yfiles.graph.IEdge,style:yfiles.styles.IEdgeStyle):yfiles.input.IHitTestable;
       /**
        * Yields the {@link yfiles.input.IMarqueeTestable#NEVER} that will always report misses.
        * @param {yfiles.graph.IEdge} edge
        * @param {yfiles.styles.IEdgeStyle} style
-       * @returns {yfiles.input.IMarqueeTestable}
+       * @returns {yfiles.input.IMarqueeTestable} 
        */
       getMarqueeTestable(edge:yfiles.graph.IEdge,style:yfiles.styles.IEdgeStyle):yfiles.input.IMarqueeTestable;
       /**
@@ -64098,14 +64093,14 @@ declare namespace system{
        * Yields the {@link yfiles.view.IVisibilityTestable#NEVER} that will always claim invisibility.
        * @param {yfiles.graph.IEdge} edge
        * @param {yfiles.styles.IEdgeStyle} style
-       * @returns {yfiles.view.IVisibilityTestable}
+       * @returns {yfiles.view.IVisibilityTestable} 
        */
       getVisibilityTestable(edge:yfiles.graph.IEdge,style:yfiles.styles.IEdgeStyle):yfiles.view.IVisibilityTestable;
       /**
        * Yields the {@link yfiles.view.VoidVisualCreator#INSTANCE} that will do nothing.
        * @param {yfiles.graph.IEdge} edge
        * @param {yfiles.styles.IEdgeStyle} style
-       * @returns {yfiles.view.IVisualCreator}
+       * @returns {yfiles.view.IVisualCreator} 
        */
       getVisualCreator(edge:yfiles.graph.IEdge,style:yfiles.styles.IEdgeStyle):yfiles.view.IVisualCreator;
       /**
@@ -64406,49 +64401,49 @@ declare namespace system{
        * Yields the {@link yfiles.view.IBoundsProvider#EMPTY} that will return empty bounds.
        * @param {yfiles.graph.ILabel} label
        * @param {yfiles.styles.ILabelStyle} style
-       * @returns {yfiles.view.IBoundsProvider}
+       * @returns {yfiles.view.IBoundsProvider} 
        */
       getBoundsProvider(label:yfiles.graph.ILabel,style:yfiles.styles.ILabelStyle):yfiles.view.IBoundsProvider;
       /**
        * Yields the {@link yfiles.graph.ILookup#EMPTY} that will not yield anything.
        * @param {yfiles.graph.ILabel} label
        * @param {yfiles.styles.ILabelStyle} style
-       * @returns {yfiles.graph.ILookup}
+       * @returns {yfiles.graph.ILookup} 
        */
       getContext(label:yfiles.graph.ILabel,style:yfiles.styles.ILabelStyle):yfiles.graph.ILookup;
       /**
        * Yields the {@link yfiles.input.IHitTestable#NEVER} that will always report misses.
        * @param {yfiles.graph.ILabel} label
        * @param {yfiles.styles.ILabelStyle} style
-       * @returns {yfiles.input.IHitTestable}
+       * @returns {yfiles.input.IHitTestable} 
        */
       getHitTestable(label:yfiles.graph.ILabel,style:yfiles.styles.ILabelStyle):yfiles.input.IHitTestable;
       /**
        * Yields the {@link yfiles.input.IMarqueeTestable#NEVER} that will always report misses.
        * @param {yfiles.graph.ILabel} label
        * @param {yfiles.styles.ILabelStyle} style
-       * @returns {yfiles.input.IMarqueeTestable}
+       * @returns {yfiles.input.IMarqueeTestable} 
        */
       getMarqueeTestable(label:yfiles.graph.ILabel,style:yfiles.styles.ILabelStyle):yfiles.input.IMarqueeTestable;
       /**
        * Yields {@link yfiles.geometry.Size#EMPTY}.
        * @param {yfiles.graph.ILabel} label
        * @param {yfiles.styles.ILabelStyle} style
-       * @returns {yfiles.geometry.Size}
+       * @returns {yfiles.geometry.Size} 
        */
       getPreferredSize(label:yfiles.graph.ILabel,style:yfiles.styles.ILabelStyle):yfiles.geometry.Size;
       /**
        * Yields the {@link yfiles.view.IVisibilityTestable#NEVER} that will always claim invisibility.
        * @param {yfiles.graph.ILabel} label
        * @param {yfiles.styles.ILabelStyle} style
-       * @returns {yfiles.view.IVisibilityTestable}
+       * @returns {yfiles.view.IVisibilityTestable} 
        */
       getVisibilityTestable(label:yfiles.graph.ILabel,style:yfiles.styles.ILabelStyle):yfiles.view.IVisibilityTestable;
       /**
        * Yields the {@link yfiles.view.VoidVisualCreator#INSTANCE} that will do nothing.
        * @param {yfiles.graph.ILabel} label
        * @param {yfiles.styles.ILabelStyle} style
-       * @returns {yfiles.view.IVisualCreator}
+       * @returns {yfiles.view.IVisualCreator} 
        */
       getVisualCreator(label:yfiles.graph.ILabel,style:yfiles.styles.ILabelStyle):yfiles.view.IVisualCreator;
       /**
@@ -64706,28 +64701,28 @@ declare namespace system{
        * Yields the {@link yfiles.view.IBoundsProvider#EMPTY} that will return empty bounds.
        * @param {yfiles.graph.INode} node
        * @param {yfiles.styles.INodeStyle} style
-       * @returns {yfiles.view.IBoundsProvider}
+       * @returns {yfiles.view.IBoundsProvider} 
        */
       getBoundsProvider(node:yfiles.graph.INode,style:yfiles.styles.INodeStyle):yfiles.view.IBoundsProvider;
       /**
        * Yields the {@link yfiles.graph.ILookup#EMPTY} that will not yield anything.
        * @param {yfiles.graph.INode} node
        * @param {yfiles.styles.INodeStyle} style
-       * @returns {yfiles.graph.ILookup}
+       * @returns {yfiles.graph.ILookup} 
        */
       getContext(node:yfiles.graph.INode,style:yfiles.styles.INodeStyle):yfiles.graph.ILookup;
       /**
        * Yields the {@link yfiles.input.IHitTestable#NEVER} that will always report misses.
        * @param {yfiles.graph.INode} node
        * @param {yfiles.styles.INodeStyle} style
-       * @returns {yfiles.input.IHitTestable}
+       * @returns {yfiles.input.IHitTestable} 
        */
       getHitTestable(node:yfiles.graph.INode,style:yfiles.styles.INodeStyle):yfiles.input.IHitTestable;
       /**
        * Yields the {@link yfiles.input.IMarqueeTestable#NEVER} that will always report misses.
        * @param {yfiles.graph.INode} node
        * @param {yfiles.styles.INodeStyle} style
-       * @returns {yfiles.input.IMarqueeTestable}
+       * @returns {yfiles.input.IMarqueeTestable} 
        */
       getMarqueeTestable(node:yfiles.graph.INode,style:yfiles.styles.INodeStyle):yfiles.input.IMarqueeTestable;
       /**
@@ -64742,14 +64737,14 @@ declare namespace system{
        * Yields the {@link yfiles.view.IVisibilityTestable#NEVER} that will always claim invisibility.
        * @param {yfiles.graph.INode} node
        * @param {yfiles.styles.INodeStyle} style
-       * @returns {yfiles.view.IVisibilityTestable}
+       * @returns {yfiles.view.IVisibilityTestable} 
        */
       getVisibilityTestable(node:yfiles.graph.INode,style:yfiles.styles.INodeStyle):yfiles.view.IVisibilityTestable;
       /**
        * Yields the {@link yfiles.view.VoidVisualCreator#INSTANCE} that will do nothing.
        * @param {yfiles.graph.INode} node
        * @param {yfiles.styles.INodeStyle} style
-       * @returns {yfiles.view.IVisualCreator}
+       * @returns {yfiles.view.IVisualCreator} 
        */
       getVisualCreator(node:yfiles.graph.INode,style:yfiles.styles.INodeStyle):yfiles.view.IVisualCreator;
       /**
@@ -64974,42 +64969,42 @@ declare namespace system{
        * Yields the {@link yfiles.view.IBoundsProvider#EMPTY} that will return empty bounds.
        * @param {yfiles.graph.IPort} port
        * @param {yfiles.styles.IPortStyle} style
-       * @returns {yfiles.view.IBoundsProvider}
+       * @returns {yfiles.view.IBoundsProvider} 
        */
       getBoundsProvider(port:yfiles.graph.IPort,style:yfiles.styles.IPortStyle):yfiles.view.IBoundsProvider;
       /**
        * Yields the {@link yfiles.graph.ILookup#EMPTY} that will not yield anything.
        * @param {yfiles.graph.IPort} port
        * @param {yfiles.styles.IPortStyle} style
-       * @returns {yfiles.graph.ILookup}
+       * @returns {yfiles.graph.ILookup} 
        */
       getContext(port:yfiles.graph.IPort,style:yfiles.styles.IPortStyle):yfiles.graph.ILookup;
       /**
        * Yields the {@link yfiles.input.IHitTestable#NEVER} that will always report misses.
        * @param {yfiles.graph.IPort} port
        * @param {yfiles.styles.IPortStyle} style
-       * @returns {yfiles.input.IHitTestable}
+       * @returns {yfiles.input.IHitTestable} 
        */
       getHitTestable(port:yfiles.graph.IPort,style:yfiles.styles.IPortStyle):yfiles.input.IHitTestable;
       /**
        * Yields the {@link yfiles.input.IMarqueeTestable#NEVER} that will always report misses.
        * @param {yfiles.graph.IPort} port
        * @param {yfiles.styles.IPortStyle} style
-       * @returns {yfiles.input.IMarqueeTestable}
+       * @returns {yfiles.input.IMarqueeTestable} 
        */
       getMarqueeTestable(port:yfiles.graph.IPort,style:yfiles.styles.IPortStyle):yfiles.input.IMarqueeTestable;
       /**
        * Yields the {@link yfiles.view.IVisibilityTestable#NEVER} that will always claim invisibility.
        * @param {yfiles.graph.IPort} port
        * @param {yfiles.styles.IPortStyle} style
-       * @returns {yfiles.view.IVisibilityTestable}
+       * @returns {yfiles.view.IVisibilityTestable} 
        */
       getVisibilityTestable(port:yfiles.graph.IPort,style:yfiles.styles.IPortStyle):yfiles.view.IVisibilityTestable;
       /**
        * Yields the {@link yfiles.view.VoidVisualCreator#INSTANCE} that will do nothing.
        * @param {yfiles.graph.IPort} port
        * @param {yfiles.styles.IPortStyle} style
-       * @returns {yfiles.view.IVisualCreator}
+       * @returns {yfiles.view.IVisualCreator} 
        */
       getVisualCreator(port:yfiles.graph.IPort,style:yfiles.styles.IPortStyle):yfiles.view.IVisualCreator;
       /**
@@ -65621,8 +65616,8 @@ declare namespace system{
        */
       constructor(options?:{buttonPlacement?:yfiles.graph.ILabelModelParameter,insets?:yfiles.geometry.Insets});
       /**
-       *
-       * @returns {Object}
+       * 
+       * @returns {Object} 
        */
       clone():Object;
       /**
@@ -65648,7 +65643,7 @@ declare namespace system{
        */
       insets:yfiles.geometry.Insets;
       /**
-       *
+       * 
        * @type {yfiles.styles.INodeStyleRenderer}
        */
       renderer:yfiles.styles.INodeStyleRenderer;
@@ -65720,7 +65715,7 @@ declare namespace system{
        * @param {yfiles.view.IRenderContext} context The context.
        * @param {boolean} expanded Specifies whether the button visual is created for the expanded or the collapsed state.
        * @param {yfiles.geometry.Size} size The button size.
-       * @returns {yfiles.view.SvgVisual}
+       * @returns {yfiles.view.SvgVisual} 
        * @protected
        */
       createButton(context:yfiles.view.IRenderContext,expanded:boolean,size:yfiles.geometry.Size):yfiles.view.SvgVisual;
@@ -65740,13 +65735,13 @@ declare namespace system{
        * visual for the actual node.
        * </p>
        * @param {yfiles.view.IRenderContext} context
-       * @returns {yfiles.view.Visual}
+       * @returns {yfiles.view.Visual} 
        */
       createVisual(context:yfiles.view.IRenderContext):yfiles.view.Visual;
       /**
        * Delegates to the {@link yfiles.styles.CollapsibleNodeStyleDecoratorRenderer#getWrappedStyle} and takes the button into account.
        * @param {yfiles.view.ICanvasContext} context
-       * @returns {yfiles.geometry.Rect}
+       * @returns {yfiles.geometry.Rect} 
        */
       getBounds(context:yfiles.view.ICanvasContext):yfiles.geometry.Rect;
       /**
@@ -65760,7 +65755,7 @@ declare namespace system{
       getBoundsProvider(node:yfiles.graph.INode,style:yfiles.styles.INodeStyle):yfiles.view.IBoundsProvider;
       /**
        * Yields the {@link yfiles.styles.CollapsibleNodeStyleDecorator#buttonPlacement} for the current {@link yfiles.styles.CollapsibleNodeStyleDecoratorRenderer#style}
-       * @returns {yfiles.graph.ILabelModelParameter}
+       * @returns {yfiles.graph.ILabelModelParameter} 
        * @protected
        */
       getButtonLocationParameter():yfiles.graph.ILabelModelParameter;
@@ -65798,7 +65793,7 @@ declare namespace system{
        * Delegates to the {@link yfiles.styles.CollapsibleNodeStyleDecoratorRenderer#getWrappedStyle}.
        * @param {yfiles.geometry.Point} inner
        * @param {yfiles.geometry.Point} outer
-       * @returns {yfiles.geometry.Point}
+       * @returns {yfiles.geometry.Point} 
        */
       getIntersection(inner:yfiles.geometry.Point,outer:yfiles.geometry.Point):yfiles.geometry.Point;
       /**
@@ -65812,7 +65807,7 @@ declare namespace system{
       getMarqueeTestable(node:yfiles.graph.INode,style:yfiles.styles.INodeStyle):yfiles.input.IMarqueeTestable;
       /**
        * Delegates to the {@link yfiles.styles.CollapsibleNodeStyleDecoratorRenderer#getWrappedStyle}.
-       * @returns {yfiles.geometry.GeneralPath}
+       * @returns {yfiles.geometry.GeneralPath} 
        */
       getOutline():yfiles.geometry.GeneralPath;
       /**
@@ -65850,7 +65845,7 @@ declare namespace system{
       getVisualCreator(node:yfiles.graph.INode,style:yfiles.styles.INodeStyle):yfiles.view.IVisualCreator;
       /**
        * Yields the {@link yfiles.styles.CollapsibleNodeStyleDecorator#wrapped} property for the current {@link yfiles.styles.CollapsibleNodeStyleDecoratorRenderer#style}
-       * @returns {yfiles.styles.INodeStyle}
+       * @returns {yfiles.styles.INodeStyle} 
        * @protected
        */
       getWrappedStyle():yfiles.styles.INodeStyle;
@@ -65858,33 +65853,33 @@ declare namespace system{
        * Delegates to the {@link yfiles.styles.CollapsibleNodeStyleDecoratorRenderer#getWrappedStyle} and checks the button.
        * @param {yfiles.input.IInputModeContext} context
        * @param {yfiles.geometry.Point} location
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       isHit(context:yfiles.input.IInputModeContext,location:yfiles.geometry.Point):boolean;
       /**
        * Delegates to the {@link yfiles.styles.CollapsibleNodeStyleDecoratorRenderer#getWrappedStyle}.
        * @param {yfiles.input.IInputModeContext} context
        * @param {yfiles.geometry.Rect} rectangle
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       isInBox(context:yfiles.input.IInputModeContext,rectangle:yfiles.geometry.Rect):boolean;
       /**
        * Delegates to the {@link yfiles.styles.CollapsibleNodeStyleDecoratorRenderer#getWrappedStyle}.
        * @param {yfiles.geometry.Point} location
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       isInside(location:yfiles.geometry.Point):boolean;
       /**
        * Delegates to the {@link yfiles.styles.CollapsibleNodeStyleDecoratorRenderer#getWrappedStyle}.
        * @param {yfiles.view.ICanvasContext} context
        * @param {yfiles.geometry.Rect} rectangle
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       isVisible(context:yfiles.view.ICanvasContext,rectangle:yfiles.geometry.Rect):boolean;
       /**
-       *
+       * 
        * @param {yfiles.lang.Class} type
-       * @returns {Object}
+       * @returns {Object} 
        */
       lookup(type:yfiles.lang.Class):Object;
       /**
@@ -65897,15 +65892,15 @@ declare namespace system{
        * @param {boolean} expanded Specifies whether the button visual is updated for the expanded or the collapsed state.
        * @param {yfiles.geometry.Size} size The button size.
        * @param {yfiles.view.Visual} oldButton The old button visual.
-       * @returns {yfiles.view.SvgVisual}
+       * @returns {yfiles.view.SvgVisual} 
        * @protected
        */
       updateButton(context:yfiles.view.IRenderContext,expanded:boolean,size:yfiles.geometry.Size,oldButton:yfiles.view.Visual):yfiles.view.SvgVisual;
       /**
-       *
+       * 
        * @param {yfiles.view.IRenderContext} context
        * @param {yfiles.view.Visual} oldVisual
-       * @returns {yfiles.view.Visual}
+       * @returns {yfiles.view.Visual} 
        */
       updateVisual(context:yfiles.view.IRenderContext,oldVisual:yfiles.view.Visual):yfiles.view.Visual;
       /**
@@ -66375,12 +66370,12 @@ declare namespace system{
        */
       constructor(options?:{autoFlip?:boolean,labelStyle?:yfiles.styles.ILabelStyle,labelStyleInsets?:yfiles.geometry.Insets,nodeStyle?:yfiles.styles.INodeStyle});
       /**
-       *
-       * @returns {Object}
+       * 
+       * @returns {Object} 
        */
       clone():Object;
       /**
-       *
+       * 
        * @type {yfiles.styles.ILabelStyleRenderer}
        */
       renderer:yfiles.styles.ILabelStyleRenderer;
@@ -66459,12 +66454,12 @@ declare namespace system{
        */
       constructor(options?:{nodeStyle?:yfiles.styles.INodeStyle,renderSize?:yfiles.geometry.Size});
       /**
-       *
-       * @returns {Object}
+       * 
+       * @returns {Object} 
        */
       clone():Object;
       /**
-       *
+       * 
        * @type {yfiles.styles.IPortStyleRenderer}
        */
       renderer:yfiles.styles.IPortStyleRenderer;
@@ -66803,8 +66798,8 @@ declare namespace system{
        */
       constructor(options?:{autoFlip?:boolean,backgroundFill?:yfiles.view.Fill,backgroundStroke?:yfiles.view.Stroke,clipText?:boolean,horizontalTextAlignment?:yfiles.view.HorizontalTextAlignment,textFill?:yfiles.view.Fill,textSize?:number,wrapping?:yfiles.view.TextWrapping,font?:yfiles.view.Font,verticalTextAlignment?:yfiles.view.VerticalTextAlignment});
       /**
-       *
-       * @returns {Object}
+       * 
+       * @returns {Object} 
        */
       clone():Object;
       /**
@@ -66862,7 +66857,7 @@ declare namespace system{
        */
       backgroundStroke:yfiles.view.Stroke;
       /**
-       *
+       * 
        * @type {yfiles.styles.ILabelStyleRenderer}
        */
       renderer:yfiles.styles.ILabelStyleRenderer;
@@ -66985,8 +66980,8 @@ declare namespace system{
        */
       constructor(options?:{autoFlip?:boolean,icon?:string,iconPlacement?:yfiles.graph.ILabelModelParameter,iconSize?:yfiles.geometry.Size,wrapped?:yfiles.styles.ILabelStyle,wrappedInsets?:yfiles.geometry.Insets});
       /**
-       *
-       * @returns {Object}
+       * 
+       * @returns {Object} 
        */
       clone():Object;
       /**
@@ -67043,7 +67038,7 @@ declare namespace system{
        */
       wrappedInsets:yfiles.geometry.Insets;
       /**
-       *
+       * 
        * @type {yfiles.styles.ILabelStyleRenderer}
        */
       renderer:yfiles.styles.ILabelStyleRenderer;
@@ -67087,7 +67082,7 @@ declare namespace system{
        * @param {string} text The text content to add to the provided text element (may contain newline characters).
        * @param {yfiles.geometry.Size} maxSize The bounds that shouldn't be exceeded when placing the text; <code>null</code> or not provided means unbound.
        * @param {yfiles.view.TextWrapping} wrapping The {@link yfiles.view.TextWrapping} policy to apply when the text exceeds the provided <code>maxSize</code>.
-       * @returns {string}
+       * @returns {string} 
        * @protected
        */
       addTextElements(textElement:SVGTextElement,font:yfiles.view.Font,text:string,maxSize:yfiles.geometry.Size,wrapping:yfiles.view.TextWrapping):string;
@@ -67106,15 +67101,15 @@ declare namespace system{
        */
       configure():void;
       /**
-       *
+       * 
        * @param {yfiles.view.IRenderContext} context
-       * @returns {yfiles.view.Visual}
+       * @returns {yfiles.view.Visual} 
        */
       createVisual(context:yfiles.view.IRenderContext):yfiles.view.Visual;
       /**
-       *
+       * 
        * @param {yfiles.view.ICanvasContext} context
-       * @returns {yfiles.geometry.Rect}
+       * @returns {yfiles.geometry.Rect} 
        */
       getBounds(context:yfiles.view.ICanvasContext):yfiles.geometry.Rect;
       /**
@@ -67163,10 +67158,10 @@ declare namespace system{
        */
       getMarqueeTestable(label:yfiles.graph.ILabel,style:yfiles.styles.ILabelStyle):yfiles.input.IMarqueeTestable;
       /**
-       *
+       * 
        * @param {yfiles.graph.ILabel} label
        * @param {yfiles.styles.ILabelStyle} style
-       * @returns {yfiles.geometry.Size}
+       * @returns {yfiles.geometry.Size} 
        */
       getPreferredSize(label:yfiles.graph.ILabel,style:yfiles.styles.ILabelStyle):yfiles.geometry.Size;
       /**
@@ -67223,24 +67218,24 @@ declare namespace system{
        */
       isClippingText():boolean;
       /**
-       *
+       * 
        * @param {yfiles.input.IInputModeContext} context
        * @param {yfiles.geometry.Point} location
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       isHit(context:yfiles.input.IInputModeContext,location:yfiles.geometry.Point):boolean;
       /**
-       *
+       * 
        * @param {yfiles.input.IInputModeContext} context
        * @param {yfiles.geometry.Rect} rectangle
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       isInBox(context:yfiles.input.IInputModeContext,rectangle:yfiles.geometry.Rect):boolean;
       /**
        * Uses the {@link yfiles.graph.ILabel#layout} to determine whether the clip intersects.
        * @param {yfiles.view.ICanvasContext} context
        * @param {yfiles.geometry.Rect} rectangle
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       isVisible(context:yfiles.view.ICanvasContext,rectangle:yfiles.geometry.Rect):boolean;
       /**
@@ -67266,10 +67261,10 @@ declare namespace system{
        */
       measureText(text:string,font:yfiles.view.Font):yfiles.geometry.Size;
       /**
-       *
+       * 
        * @param {yfiles.view.IRenderContext} context
        * @param {yfiles.view.Visual} oldVisual
-       * @returns {yfiles.view.Visual}
+       * @returns {yfiles.view.Visual} 
        */
       updateVisual(context:yfiles.view.IRenderContext,oldVisual:yfiles.view.Visual):yfiles.view.Visual;
       /**
@@ -67314,20 +67309,20 @@ declare namespace system{
        */
       constructor();
       /**
-       *
+       * 
        * @protected
        */
       configure():void;
       /**
-       *
+       * 
        * @param {yfiles.view.IRenderContext} context
-       * @returns {yfiles.view.Visual}
+       * @returns {yfiles.view.Visual} 
        */
       createVisual(context:yfiles.view.IRenderContext):yfiles.view.Visual;
       /**
-       *
+       * 
        * @param {yfiles.view.ICanvasContext} context
-       * @returns {yfiles.geometry.Rect}
+       * @returns {yfiles.geometry.Rect} 
        */
       getBounds(context:yfiles.view.ICanvasContext):yfiles.geometry.Rect;
       /**
@@ -67392,10 +67387,10 @@ declare namespace system{
        */
       getMarqueeTestable(label:yfiles.graph.ILabel,style:yfiles.styles.ILabelStyle):yfiles.input.IMarqueeTestable;
       /**
-       *
+       * 
        * @param {yfiles.graph.ILabel} label
        * @param {yfiles.styles.ILabelStyle} style
-       * @returns {yfiles.geometry.Size}
+       * @returns {yfiles.geometry.Size} 
        */
       getPreferredSize(label:yfiles.graph.ILabel,style:yfiles.styles.ILabelStyle):yfiles.geometry.Size;
       /**
@@ -67439,24 +67434,24 @@ declare namespace system{
        */
       isAutoFlip():boolean;
       /**
-       *
+       * 
        * @param {yfiles.input.IInputModeContext} context
        * @param {yfiles.geometry.Point} location
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       isHit(context:yfiles.input.IInputModeContext,location:yfiles.geometry.Point):boolean;
       /**
-       *
+       * 
        * @param {yfiles.input.IInputModeContext} context
        * @param {yfiles.geometry.Rect} rectangle
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       isInBox(context:yfiles.input.IInputModeContext,rectangle:yfiles.geometry.Rect):boolean;
       /**
-       *
+       * 
        * @param {yfiles.view.ICanvasContext} context
        * @param {yfiles.geometry.Rect} rectangle
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       isVisible(context:yfiles.view.ICanvasContext,rectangle:yfiles.geometry.Rect):boolean;
       /**
@@ -67480,10 +67475,10 @@ declare namespace system{
        */
       shouldHitTestIcon():boolean;
       /**
-       *
+       * 
        * @param {yfiles.view.IRenderContext} context
        * @param {yfiles.view.Visual} oldVisual
-       * @returns {yfiles.view.Visual}
+       * @returns {yfiles.view.Visual} 
        */
       updateVisual(context:yfiles.view.IRenderContext,oldVisual:yfiles.view.Visual):yfiles.view.Visual;
       /**
@@ -67549,8 +67544,8 @@ declare namespace system{
        */
       constructor(options?:{fill?:yfiles.view.Fill,path?:yfiles.geometry.GeneralPath,stroke?:yfiles.view.Stroke});
       /**
-       *
-       * @returns {Object}
+       * 
+       * @returns {Object} 
        */
       clone():Object;
       /**
@@ -67566,7 +67561,7 @@ declare namespace system{
        */
       path:yfiles.geometry.GeneralPath;
       /**
-       *
+       * 
        * @type {yfiles.styles.INodeStyleRenderer}
        */
       renderer:yfiles.styles.INodeStyleRenderer;
@@ -67624,15 +67619,15 @@ declare namespace system{
        */
       configure():void;
       /**
-       *
+       * 
        * @param {yfiles.view.IRenderContext} context
-       * @returns {yfiles.view.Visual}
+       * @returns {yfiles.view.Visual} 
        */
       createVisual(context:yfiles.view.IRenderContext):yfiles.view.Visual;
       /**
-       *
+       * 
        * @param {yfiles.view.ICanvasContext} context
-       * @returns {yfiles.geometry.Rect}
+       * @returns {yfiles.geometry.Rect} 
        */
       getBounds(context:yfiles.view.ICanvasContext):yfiles.geometry.Rect;
       /**
@@ -67667,10 +67662,10 @@ declare namespace system{
        */
       getHitTestable(node:yfiles.graph.INode,style:yfiles.styles.INodeStyle):yfiles.input.IHitTestable;
       /**
-       *
+       * 
        * @param {yfiles.geometry.Point} inner
        * @param {yfiles.geometry.Point} outer
-       * @returns {yfiles.geometry.Point}
+       * @returns {yfiles.geometry.Point} 
        */
       getIntersection(inner:yfiles.geometry.Point,outer:yfiles.geometry.Point):yfiles.geometry.Point;
       /**
@@ -67682,8 +67677,8 @@ declare namespace system{
        */
       getMarqueeTestable(node:yfiles.graph.INode,style:yfiles.styles.INodeStyle):yfiles.input.IMarqueeTestable;
       /**
-       *
-       * @returns {yfiles.geometry.GeneralPath}
+       * 
+       * @returns {yfiles.geometry.GeneralPath} 
        */
       getOutline():yfiles.geometry.GeneralPath;
       /**
@@ -67719,23 +67714,23 @@ declare namespace system{
        */
       getVisualCreator(node:yfiles.graph.INode,style:yfiles.styles.INodeStyle):yfiles.view.IVisualCreator;
       /**
-       *
+       * 
        * @param {yfiles.input.IInputModeContext} context
        * @param {yfiles.geometry.Point} location
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       isHit(context:yfiles.input.IInputModeContext,location:yfiles.geometry.Point):boolean;
       /**
-       *
+       * 
        * @param {yfiles.input.IInputModeContext} context
        * @param {yfiles.geometry.Rect} rectangle
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       isInBox(context:yfiles.input.IInputModeContext,rectangle:yfiles.geometry.Rect):boolean;
       /**
-       *
+       * 
        * @param {yfiles.geometry.Point} location
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       isInside(location:yfiles.geometry.Point):boolean;
       /**
@@ -67760,10 +67755,10 @@ declare namespace system{
        */
       lookup(type:yfiles.lang.Class):Object;
       /**
-       *
+       * 
        * @param {yfiles.view.IRenderContext} context
        * @param {yfiles.view.Visual} oldVisual
-       * @returns {yfiles.view.Visual}
+       * @returns {yfiles.view.Visual} 
        */
       updateVisual(context:yfiles.view.IRenderContext,oldVisual:yfiles.view.Visual):yfiles.view.Visual;
       /**
@@ -67807,7 +67802,7 @@ declare namespace system{
     export interface PathBasedEdgeStyleRenderer<TStyle extends yfiles.styles.IEdgeStyle> extends Object,yfiles.styles.IEdgeStyleRenderer,yfiles.styles.IPathGeometry,yfiles.view.IBoundsProvider,yfiles.view.IVisibilityTestable,yfiles.input.IMarqueeTestable,yfiles.input.IHitTestable,yfiles.graph.ILookup,yfiles.view.IVisualCreator,yfiles.view.IObstacleProvider{}
     export class PathBasedEdgeStyleRenderer<TStyle extends yfiles.styles.IEdgeStyle> {
       /**
-       *
+       * 
        * @param {yfiles.lang.Class} edgeStyleType The exact type of style to use for this instance.
        */
       constructor(edgeStyleType:yfiles.lang.Class);
@@ -67861,14 +67856,14 @@ declare namespace system{
       /**
        * Special implementation that will create a self loop path.
        * @param {boolean} roundSelfLoop
-       * @returns {yfiles.geometry.GeneralPath}
+       * @returns {yfiles.geometry.GeneralPath} 
        * @protected
        */
       createSelfLoopPath(roundSelfLoop:boolean):yfiles.geometry.GeneralPath;
       /**
-       *
+       * 
        * @param {yfiles.view.IRenderContext} context
-       * @returns {yfiles.view.Visual}
+       * @returns {yfiles.view.Visual} 
        */
       createVisual(context:yfiles.view.IRenderContext):yfiles.view.Visual;
       /**
@@ -67883,9 +67878,9 @@ declare namespace system{
        */
       cropPath(path:yfiles.geometry.GeneralPath):yfiles.geometry.GeneralPath;
       /**
-       *
+       * 
        * @param {yfiles.view.ICanvasContext} context
-       * @returns {yfiles.geometry.Rect}
+       * @returns {yfiles.geometry.Rect} 
        */
       getBounds(context:yfiles.view.ICanvasContext):yfiles.geometry.Rect;
       /**
@@ -67927,7 +67922,7 @@ declare namespace system{
        * </p>
        * @param {yfiles.graph.IEdge} edge
        * @param {yfiles.styles.IEdgeStyle} style
-       * @returns {yfiles.input.IHitTestable}
+       * @returns {yfiles.input.IHitTestable} 
        * @see yfiles.styles.PathBasedEdgeStyleRenderer.<TStyle>#isHit
        * @see yfiles.styles.PathBasedEdgeStyleRenderer.<TStyle>#configure
        * @see yfiles.styles.IEdgeStyleRenderer#getHitTestable
@@ -67949,8 +67944,8 @@ declare namespace system{
        */
       getObstacles(context:yfiles.view.IRenderContext):yfiles.geometry.GeneralPath;
       /**
-       *
-       * @returns {yfiles.geometry.GeneralPath}
+       * 
+       * @returns {yfiles.geometry.GeneralPath} 
        */
       getPath():yfiles.geometry.GeneralPath;
       /**
@@ -68081,16 +68076,16 @@ declare namespace system{
        * </p>
        * @param {yfiles.input.IInputModeContext} context
        * @param {yfiles.geometry.Point} location
-       * @returns {boolean}
+       * @returns {boolean} 
        * @see yfiles.styles.PathBasedEdgeStyleRenderer.<TStyle>#getHitTestable
        * @see yfiles.styles.PathBasedEdgeStyleRenderer.<TStyle>#configure
        */
       isHit(context:yfiles.input.IInputModeContext,location:yfiles.geometry.Point):boolean;
       /**
-       *
+       * 
        * @param {yfiles.input.IInputModeContext} context
        * @param {yfiles.geometry.Rect} rectangle
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       isInBox(context:yfiles.input.IInputModeContext,rectangle:yfiles.geometry.Rect):boolean;
       /**
@@ -68106,16 +68101,16 @@ declare namespace system{
        */
       isVisible(context:yfiles.view.ICanvasContext,rectangle:yfiles.geometry.Rect):boolean;
       /**
-       *
+       * 
        * @param {yfiles.lang.Class} type
-       * @returns {Object}
+       * @returns {Object} 
        */
       lookup(type:yfiles.lang.Class):Object;
       /**
-       *
+       * 
        * @param {yfiles.view.IRenderContext} context
        * @param {yfiles.view.Visual} oldVisual
-       * @returns {yfiles.view.Visual}
+       * @returns {yfiles.view.Visual} 
        */
       updateVisual(context:yfiles.view.IRenderContext,oldVisual:yfiles.view.Visual):yfiles.view.Visual;
       /**
@@ -68220,7 +68215,7 @@ declare namespace system{
       constructor(options?:{stroke?:yfiles.view.Stroke,smoothingLength?:number,sourceArrow?:yfiles.styles.IArrow,targetArrow?:yfiles.styles.IArrow});
       /**
        * Performs a {@link Object#memberwiseClone}
-       * @returns {Object}
+       * @returns {Object} 
        */
       clone():Object;
       /**
@@ -68380,9 +68375,9 @@ declare namespace system{
        */
       configure():void;
       /**
-       *
+       * 
        * @param {yfiles.view.IRenderContext} context
-       * @returns {yfiles.view.Visual}
+       * @returns {yfiles.view.Visual} 
        */
       createVisual(context:yfiles.view.IRenderContext):yfiles.view.Visual;
       /**
@@ -68433,10 +68428,10 @@ declare namespace system{
        */
       getHitTestable(node:yfiles.graph.INode,style:yfiles.styles.INodeStyle):yfiles.input.IHitTestable;
       /**
-       *
+       * 
        * @param {yfiles.geometry.Point} inner
        * @param {yfiles.geometry.Point} outer
-       * @returns {yfiles.geometry.Point}
+       * @returns {yfiles.geometry.Point} 
        */
       getIntersection(inner:yfiles.geometry.Point,outer:yfiles.geometry.Point):yfiles.geometry.Point;
       /**
@@ -68448,8 +68443,8 @@ declare namespace system{
        */
       getMarqueeTestable(node:yfiles.graph.INode,style:yfiles.styles.INodeStyle):yfiles.input.IMarqueeTestable;
       /**
-       *
-       * @returns {yfiles.geometry.GeneralPath}
+       * 
+       * @returns {yfiles.geometry.GeneralPath} 
        */
       getOutline():yfiles.geometry.GeneralPath;
       /**
@@ -68502,10 +68497,10 @@ declare namespace system{
        */
       getVisualCreator(node:yfiles.graph.INode,style:yfiles.styles.INodeStyle):yfiles.view.IVisualCreator;
       /**
-       *
+       * 
        * @param {yfiles.input.IInputModeContext} context
        * @param {yfiles.geometry.Point} location
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       isHit(context:yfiles.input.IInputModeContext,location:yfiles.geometry.Point):boolean;
       /**
@@ -68519,9 +68514,9 @@ declare namespace system{
        */
       isInBox(context:yfiles.input.IInputModeContext,rectangle:yfiles.geometry.Rect):boolean;
       /**
-       *
+       * 
        * @param {yfiles.geometry.Point} location
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       isInside(location:yfiles.geometry.Point):boolean;
       /**
@@ -68546,10 +68541,10 @@ declare namespace system{
        */
       lookup(type:yfiles.lang.Class):Object;
       /**
-       *
+       * 
        * @param {yfiles.view.IRenderContext} context
        * @param {yfiles.view.Visual} oldVisual
-       * @returns {yfiles.view.Visual}
+       * @returns {yfiles.view.Visual} 
        */
       updateVisual(context:yfiles.view.IRenderContext,oldVisual:yfiles.view.Visual):yfiles.view.Visual;
       /**
@@ -68633,8 +68628,8 @@ declare namespace system{
        */
       constructor(options?:{fill?:yfiles.view.Fill,stroke?:yfiles.view.Stroke,shape?:yfiles.styles.ShapeNodeShape});
       /**
-       *
-       * @returns {Object}
+       * 
+       * @returns {Object} 
        */
       clone():Object;
       /**
@@ -68665,7 +68660,7 @@ declare namespace system{
        */
       shape:yfiles.styles.ShapeNodeShape;
       /**
-       *
+       * 
        * @type {yfiles.styles.INodeStyleRenderer}
        */
       renderer:yfiles.styles.INodeStyleRenderer;
@@ -68782,7 +68777,7 @@ declare namespace system{
       constructor(options?:{fixedHeight?:boolean,height?:number,stroke?:yfiles.view.Stroke,provideHeightHandle?:boolean,sourceArrow?:yfiles.styles.IArrow,targetArrow?:yfiles.styles.IArrow});
       /**
        * Performs a {@link Object#memberwiseClone}
-       * @returns {Object}
+       * @returns {Object} 
        */
       clone():Object;
       /**
@@ -68889,9 +68884,9 @@ declare namespace system{
        */
       configure():void;
       /**
-       *
+       * 
        * @param {yfiles.view.IRenderContext} context
-       * @returns {yfiles.view.Visual}
+       * @returns {yfiles.view.Visual} 
        */
       createVisual(context:yfiles.view.IRenderContext):yfiles.view.Visual;
       /**
@@ -68933,10 +68928,10 @@ declare namespace system{
        */
       getHitTestable(node:yfiles.graph.INode,style:yfiles.styles.INodeStyle):yfiles.input.IHitTestable;
       /**
-       *
+       * 
        * @param {yfiles.geometry.Point} inner
        * @param {yfiles.geometry.Point} outer
-       * @returns {yfiles.geometry.Point}
+       * @returns {yfiles.geometry.Point} 
        */
       getIntersection(inner:yfiles.geometry.Point,outer:yfiles.geometry.Point):yfiles.geometry.Point;
       /**
@@ -68948,8 +68943,8 @@ declare namespace system{
        */
       getMarqueeTestable(node:yfiles.graph.INode,style:yfiles.styles.INodeStyle):yfiles.input.IMarqueeTestable;
       /**
-       *
-       * @returns {yfiles.geometry.GeneralPath}
+       * 
+       * @returns {yfiles.geometry.GeneralPath} 
        */
       getOutline():yfiles.geometry.GeneralPath;
       /**
@@ -68984,10 +68979,10 @@ declare namespace system{
        */
       getVisualCreator(node:yfiles.graph.INode,style:yfiles.styles.INodeStyle):yfiles.view.IVisualCreator;
       /**
-       *
+       * 
        * @param {yfiles.input.IInputModeContext} context
        * @param {yfiles.geometry.Point} location
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       isHit(context:yfiles.input.IInputModeContext,location:yfiles.geometry.Point):boolean;
       /**
@@ -69001,9 +68996,9 @@ declare namespace system{
        */
       isInBox(context:yfiles.input.IInputModeContext,rectangle:yfiles.geometry.Rect):boolean;
       /**
-       *
+       * 
        * @param {yfiles.geometry.Point} location
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       isInside(location:yfiles.geometry.Point):boolean;
       /**
@@ -69014,16 +69009,16 @@ declare namespace system{
        */
       isVisible(context:yfiles.view.ICanvasContext,rectangle:yfiles.geometry.Rect):boolean;
       /**
-       *
+       * 
        * @param {yfiles.lang.Class} type
-       * @returns {Object}
+       * @returns {Object} 
        */
       lookup(type:yfiles.lang.Class):Object;
       /**
-       *
+       * 
        * @param {yfiles.view.IRenderContext} context
        * @param {yfiles.view.Visual} oldVisual
-       * @returns {yfiles.view.Visual}
+       * @returns {yfiles.view.Visual} 
        */
       updateVisual(context:yfiles.view.IRenderContext,oldVisual:yfiles.view.Visual):yfiles.view.Visual;
       /**
@@ -69144,8 +69139,8 @@ declare namespace system{
        */
       constructor(options?:{color?:yfiles.view.Color,drawShadow?:boolean,inset?:number,radius?:number});
       /**
-       *
-       * @returns {Object}
+       * 
+       * @returns {Object} 
        */
       clone():Object;
       /**
@@ -69174,7 +69169,7 @@ declare namespace system{
        */
       color:yfiles.view.Color;
       /**
-       *
+       * 
        * @type {yfiles.styles.INodeStyleRenderer}
        */
       renderer:yfiles.styles.INodeStyleRenderer;
@@ -69218,9 +69213,9 @@ declare namespace system{
        */
       configure():void;
       /**
-       *
+       * 
        * @param {yfiles.view.IRenderContext} context
-       * @returns {yfiles.view.Visual}
+       * @returns {yfiles.view.Visual} 
        */
       createVisual(context:yfiles.view.IRenderContext):yfiles.view.Visual;
       /**
@@ -69255,7 +69250,7 @@ declare namespace system{
       getContext(node:yfiles.graph.INode,style:yfiles.styles.INodeStyle):yfiles.graph.ILookup;
       /**
        * Get the style's fallback image.
-       * @returns {string}
+       * @returns {string} 
        * @protected
        */
       getFallbackImage():string;
@@ -69269,7 +69264,7 @@ declare namespace system{
       getHitTestable(node:yfiles.graph.INode,style:yfiles.styles.INodeStyle):yfiles.input.IHitTestable;
       /**
        * Get the image that is currently used to render the style.
-       * @returns {string}
+       * @returns {string} 
        * @protected
        */
       getImage():string;
@@ -69277,7 +69272,7 @@ declare namespace system{
        * Tries to use the {@link yfiles.styles.ImageNodeStyle#normalizedOutline} to perform the intersection calculation, otherwise reverts to default (rectangular) behavior.
        * @param {yfiles.geometry.Point} inner
        * @param {yfiles.geometry.Point} outer
-       * @returns {yfiles.geometry.Point}
+       * @returns {yfiles.geometry.Point} 
        */
       getIntersection(inner:yfiles.geometry.Point,outer:yfiles.geometry.Point):yfiles.geometry.Point;
       /**
@@ -69290,7 +69285,7 @@ declare namespace system{
       getMarqueeTestable(node:yfiles.graph.INode,style:yfiles.styles.INodeStyle):yfiles.input.IMarqueeTestable;
       /**
        * Tries to use the {@link yfiles.styles.ImageNodeStyle#normalizedOutline} to create the outline shape path, otherwise reverts to default (rectangular) behavior.
-       * @returns {yfiles.geometry.GeneralPath}
+       * @returns {yfiles.geometry.GeneralPath} 
        */
       getOutline():yfiles.geometry.GeneralPath;
       /**
@@ -69341,13 +69336,13 @@ declare namespace system{
        * Tries to use the {@link yfiles.styles.ImageNodeStyle#normalizedOutline} to perform the marquee intersection analysis, otherwise reverts to default (rectangular) behavior.
        * @param {yfiles.input.IInputModeContext} context
        * @param {yfiles.geometry.Rect} rectangle
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       isInBox(context:yfiles.input.IInputModeContext,rectangle:yfiles.geometry.Rect):boolean;
       /**
        * Tries to use the {@link yfiles.styles.ImageNodeStyle#normalizedOutline} to perform the contains test, otherwise reverts to default (rectangular) behavior.
        * @param {yfiles.geometry.Point} location
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       isInside(location:yfiles.geometry.Point):boolean;
       /**
@@ -69372,10 +69367,10 @@ declare namespace system{
        */
       lookup(type:yfiles.lang.Class):Object;
       /**
-       *
+       * 
        * @param {yfiles.view.IRenderContext} context
        * @param {yfiles.view.Visual} oldVisual
-       * @returns {yfiles.view.Visual}
+       * @returns {yfiles.view.Visual} 
        */
       updateVisual(context:yfiles.view.IRenderContext,oldVisual:yfiles.view.Visual):yfiles.view.Visual;
       /**
@@ -69463,7 +69458,7 @@ declare namespace system{
        */
       clone():Object;
       /**
-       *
+       * 
        * @type {yfiles.styles.INodeStyleRenderer}
        */
       renderer:yfiles.styles.INodeStyleRenderer;
@@ -69476,7 +69471,7 @@ declare namespace system{
        */
       image:string;
       /**
-       *
+       * 
        * @default null
        * @type {string}
        */
@@ -69556,8 +69551,8 @@ declare namespace system{
        */
       constructor(options?:{color?:yfiles.view.Color,insets?:yfiles.geometry.Insets,labelInsetsColor?:yfiles.view.Color});
       /**
-       *
-       * @returns {Object}
+       * 
+       * @returns {Object} 
        */
       clone():Object;
       /**
@@ -69596,7 +69591,7 @@ declare namespace system{
        */
       insets:yfiles.geometry.Insets;
       /**
-       *
+       * 
        * @type {yfiles.styles.INodeStyleRenderer}
        */
       renderer:yfiles.styles.INodeStyleRenderer;
@@ -69637,9 +69632,9 @@ declare namespace system{
        */
       configure():void;
       /**
-       *
+       * 
        * @param {yfiles.view.IRenderContext} context
-       * @returns {yfiles.view.Visual}
+       * @returns {yfiles.view.Visual} 
        */
       createVisual(context:yfiles.view.IRenderContext):yfiles.view.Visual;
       /**
@@ -69649,9 +69644,9 @@ declare namespace system{
        */
       drawShadow():boolean;
       /**
-       *
+       * 
        * @param {yfiles.view.ICanvasContext} context
-       * @returns {yfiles.geometry.Rect}
+       * @returns {yfiles.geometry.Rect} 
        */
       getBounds(context:yfiles.view.ICanvasContext):yfiles.geometry.Rect;
       /**
@@ -69768,23 +69763,23 @@ declare namespace system{
        */
       isInside(location:yfiles.geometry.Point):boolean;
       /**
-       *
+       * 
        * @param {yfiles.view.ICanvasContext} context
        * @param {yfiles.geometry.Rect} rectangle
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       isVisible(context:yfiles.view.ICanvasContext,rectangle:yfiles.geometry.Rect):boolean;
       /**
-       *
+       * 
        * @param {yfiles.lang.Class} type
-       * @returns {Object}
+       * @returns {Object} 
        */
       lookup(type:yfiles.lang.Class):Object;
       /**
-       *
+       * 
        * @param {yfiles.view.IRenderContext} context
        * @param {yfiles.view.Visual} oldVisual
-       * @returns {yfiles.view.Visual}
+       * @returns {yfiles.view.Visual} 
        */
       updateVisual(context:yfiles.view.IRenderContext,oldVisual:yfiles.view.Visual):yfiles.view.Visual;
       /**
@@ -69853,8 +69848,8 @@ declare namespace system{
        */
       constructor(options?:{wrapped?:yfiles.styles.INodeStyle});
       /**
-       *
-       * @returns {Object}
+       * 
+       * @returns {Object} 
        */
       clone():Object;
       /**
@@ -69863,7 +69858,7 @@ declare namespace system{
        */
       wrapped:yfiles.styles.INodeStyle;
       /**
-       *
+       * 
        * @type {yfiles.styles.INodeStyleRenderer}
        */
       renderer:yfiles.styles.INodeStyleRenderer;
@@ -69944,8 +69939,8 @@ declare namespace system{
        */
       constructor(options?:{fill?:yfiles.view.Fill,drawShadow?:boolean,insets?:yfiles.geometry.Insets,stroke?:yfiles.view.Stroke,radius?:number});
       /**
-       *
-       * @returns {Object}
+       * 
+       * @returns {Object} 
        */
       clone():Object;
       /**
@@ -69998,7 +69993,7 @@ declare namespace system{
        */
       insets:yfiles.geometry.Insets;
       /**
-       *
+       * 
        * @type {yfiles.styles.INodeStyleRenderer}
        */
       renderer:yfiles.styles.INodeStyleRenderer;
@@ -70035,9 +70030,9 @@ declare namespace system{
        */
       configure():void;
       /**
-       *
+       * 
        * @param {yfiles.view.IRenderContext} context
-       * @returns {yfiles.view.Visual}
+       * @returns {yfiles.view.Visual} 
        */
       createVisual(context:yfiles.view.IRenderContext):yfiles.view.Visual;
       /**
@@ -70047,9 +70042,9 @@ declare namespace system{
        */
       drawShadow():boolean;
       /**
-       *
+       * 
        * @param {yfiles.view.ICanvasContext} context
-       * @returns {yfiles.geometry.Rect}
+       * @returns {yfiles.geometry.Rect} 
        */
       getBounds(context:yfiles.view.ICanvasContext):yfiles.geometry.Rect;
       /**
@@ -70084,10 +70079,10 @@ declare namespace system{
        */
       getHitTestable(node:yfiles.graph.INode,style:yfiles.styles.INodeStyle):yfiles.input.IHitTestable;
       /**
-       *
+       * 
        * @param {yfiles.geometry.Point} inner
        * @param {yfiles.geometry.Point} outer
-       * @returns {yfiles.geometry.Point}
+       * @returns {yfiles.geometry.Point} 
        */
       getIntersection(inner:yfiles.geometry.Point,outer:yfiles.geometry.Point):yfiles.geometry.Point;
       /**
@@ -70099,8 +70094,8 @@ declare namespace system{
        */
       getMarqueeTestable(node:yfiles.graph.INode,style:yfiles.styles.INodeStyle):yfiles.input.IMarqueeTestable;
       /**
-       *
-       * @returns {yfiles.geometry.GeneralPath}
+       * 
+       * @returns {yfiles.geometry.GeneralPath} 
        */
       getOutline():yfiles.geometry.GeneralPath;
       /**
@@ -70136,10 +70131,10 @@ declare namespace system{
        */
       getVisualCreator(node:yfiles.graph.INode,style:yfiles.styles.INodeStyle):yfiles.view.IVisualCreator;
       /**
-       *
+       * 
        * @param {yfiles.input.IInputModeContext} context
        * @param {yfiles.geometry.Point} location
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       isHit(context:yfiles.input.IInputModeContext,location:yfiles.geometry.Point):boolean;
       /**
@@ -70153,29 +70148,29 @@ declare namespace system{
        */
       isInBox(context:yfiles.input.IInputModeContext,rectangle:yfiles.geometry.Rect):boolean;
       /**
-       *
+       * 
        * @param {yfiles.geometry.Point} location
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       isInside(location:yfiles.geometry.Point):boolean;
       /**
-       *
+       * 
        * @param {yfiles.view.ICanvasContext} context
        * @param {yfiles.geometry.Rect} rectangle
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       isVisible(context:yfiles.view.ICanvasContext,rectangle:yfiles.geometry.Rect):boolean;
       /**
-       *
+       * 
        * @param {yfiles.lang.Class} type
-       * @returns {Object}
+       * @returns {Object} 
        */
       lookup(type:yfiles.lang.Class):Object;
       /**
-       *
+       * 
        * @param {yfiles.view.IRenderContext} context
        * @param {yfiles.view.Visual} oldVisual
-       * @returns {yfiles.view.Visual}
+       * @returns {yfiles.view.Visual} 
        */
       updateVisual(context:yfiles.view.IRenderContext,oldVisual:yfiles.view.Visual):yfiles.view.Visual;
       /**
@@ -70272,8 +70267,8 @@ declare namespace system{
        */
       constructor(options?:{backgroundStyle?:yfiles.styles.INodeStyle,table?:yfiles.graph.ITable,tableRenderingOrder?:yfiles.styles.TableRenderingOrder});
       /**
-       *
-       * @returns {Object}
+       * 
+       * @returns {Object} 
        */
       clone():Object;
       /**
@@ -70330,7 +70325,7 @@ declare namespace system{
        */
       table:yfiles.graph.ITable;
       /**
-       *
+       * 
        * @type {yfiles.styles.INodeStyleRenderer}
        */
       renderer:yfiles.styles.INodeStyleRenderer;
@@ -70364,9 +70359,9 @@ declare namespace system{
        */
       configure():void;
       /**
-       *
+       * 
        * @param {yfiles.view.IRenderContext} context
-       * @returns {yfiles.view.Visual}
+       * @returns {yfiles.view.Visual} 
        */
       createVisual(context:yfiles.view.IRenderContext):yfiles.view.Visual;
       /**
@@ -70379,56 +70374,56 @@ declare namespace system{
        */
       getBackgroundStyle():yfiles.styles.INodeStyle;
       /**
-       *
+       * 
        * @param {yfiles.view.ICanvasContext} context
-       * @returns {yfiles.geometry.Rect}
+       * @returns {yfiles.geometry.Rect} 
        */
       getBounds(context:yfiles.view.ICanvasContext):yfiles.geometry.Rect;
       /**
-       *
+       * 
        * @param {yfiles.graph.INode} node
        * @param {yfiles.styles.INodeStyle} style
-       * @returns {yfiles.view.IBoundsProvider}
+       * @returns {yfiles.view.IBoundsProvider} 
        */
       getBoundsProvider(node:yfiles.graph.INode,style:yfiles.styles.INodeStyle):yfiles.view.IBoundsProvider;
       /**
-       *
+       * 
        * @param {yfiles.graph.INode} node
        * @param {yfiles.styles.INodeStyle} style
-       * @returns {yfiles.graph.ILookup}
+       * @returns {yfiles.graph.ILookup} 
        */
       getContext(node:yfiles.graph.INode,style:yfiles.styles.INodeStyle):yfiles.graph.ILookup;
       /**
-       *
+       * 
        * @param {yfiles.graph.INode} node
        * @param {yfiles.styles.INodeStyle} style
-       * @returns {yfiles.input.IHitTestable}
+       * @returns {yfiles.input.IHitTestable} 
        */
       getHitTestable(node:yfiles.graph.INode,style:yfiles.styles.INodeStyle):yfiles.input.IHitTestable;
       /**
-       *
+       * 
        * @param {yfiles.geometry.Point} inner
        * @param {yfiles.geometry.Point} outer
-       * @returns {yfiles.geometry.Point}
+       * @returns {yfiles.geometry.Point} 
        */
       getIntersection(inner:yfiles.geometry.Point,outer:yfiles.geometry.Point):yfiles.geometry.Point;
       /**
-       *
+       * 
        * @param {yfiles.graph.INode} node
        * @param {yfiles.styles.INodeStyle} style
-       * @returns {yfiles.input.IMarqueeTestable}
+       * @returns {yfiles.input.IMarqueeTestable} 
        */
       getMarqueeTestable(node:yfiles.graph.INode,style:yfiles.styles.INodeStyle):yfiles.input.IMarqueeTestable;
       /**
-       *
-       * @returns {yfiles.geometry.GeneralPath}
+       * 
+       * @returns {yfiles.geometry.GeneralPath} 
        */
       getOutline():yfiles.geometry.GeneralPath;
       /**
-       *
+       * 
        * @param {yfiles.graph.INode} node
        * @param {yfiles.styles.INodeStyle} style
-       * @returns {yfiles.styles.IShapeGeometry}
+       * @returns {yfiles.styles.IShapeGeometry} 
        */
       getShapeGeometry(node:yfiles.graph.INode,style:yfiles.styles.INodeStyle):yfiles.styles.IShapeGeometry;
       /**
@@ -70450,57 +70445,57 @@ declare namespace system{
        */
       getTableRenderingOrder():yfiles.styles.TableRenderingOrder;
       /**
-       *
+       * 
        * @param {yfiles.graph.INode} node
        * @param {yfiles.styles.INodeStyle} style
-       * @returns {yfiles.view.IVisibilityTestable}
+       * @returns {yfiles.view.IVisibilityTestable} 
        */
       getVisibilityTestable(node:yfiles.graph.INode,style:yfiles.styles.INodeStyle):yfiles.view.IVisibilityTestable;
       /**
-       *
+       * 
        * @param {yfiles.graph.INode} node
        * @param {yfiles.styles.INodeStyle} style
-       * @returns {yfiles.view.IVisualCreator}
+       * @returns {yfiles.view.IVisualCreator} 
        */
       getVisualCreator(node:yfiles.graph.INode,style:yfiles.styles.INodeStyle):yfiles.view.IVisualCreator;
       /**
-       *
+       * 
        * @param {yfiles.input.IInputModeContext} context
        * @param {yfiles.geometry.Point} location
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       isHit(context:yfiles.input.IInputModeContext,location:yfiles.geometry.Point):boolean;
       /**
-       *
+       * 
        * @param {yfiles.input.IInputModeContext} context
        * @param {yfiles.geometry.Rect} rectangle
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       isInBox(context:yfiles.input.IInputModeContext,rectangle:yfiles.geometry.Rect):boolean;
       /**
-       *
+       * 
        * @param {yfiles.geometry.Point} location
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       isInside(location:yfiles.geometry.Point):boolean;
       /**
-       *
+       * 
        * @param {yfiles.view.ICanvasContext} context
        * @param {yfiles.geometry.Rect} rectangle
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       isVisible(context:yfiles.view.ICanvasContext,rectangle:yfiles.geometry.Rect):boolean;
       /**
-       *
+       * 
        * @param {yfiles.lang.Class} type
-       * @returns {Object}
+       * @returns {Object} 
        */
       lookup(type:yfiles.lang.Class):Object;
       /**
-       *
+       * 
        * @param {yfiles.view.IRenderContext} context
        * @param {yfiles.view.Visual} oldVisual
-       * @returns {yfiles.view.Visual}
+       * @returns {yfiles.view.Visual} 
        */
       updateVisual(context:yfiles.view.IRenderContext,oldVisual:yfiles.view.Visual):yfiles.view.Visual;
       /**
@@ -70809,7 +70804,7 @@ declare namespace system{
       /**
        * Gets the context by delegating to {@link yfiles.styles.TemplateStripeStyleBase#contextLookup}.
        * @param {yfiles.styles.TemplateStripeStyle} style
-       * @returns {yfiles.graph.IContextLookup}
+       * @returns {yfiles.graph.IContextLookup} 
        * @protected
        */
       getContextLookup(style:yfiles.styles.TemplateStripeStyle):yfiles.graph.IContextLookup;
@@ -71060,7 +71055,7 @@ declare namespace system{
        */
       preferredSize:yfiles.geometry.Size;
       /**
-       *
+       * 
        * @type {yfiles.styles.ILabelStyleRenderer}
        */
       renderer:yfiles.styles.ILabelStyleRenderer;
@@ -71355,9 +71350,9 @@ declare namespace system{
        */
       createVisual(context:yfiles.view.IRenderContext):yfiles.view.Visual;
       /**
-       *
+       * 
        * @param {yfiles.view.ICanvasContext} context
-       * @returns {yfiles.geometry.Rect}
+       * @returns {yfiles.geometry.Rect} 
        */
       getBounds(context:yfiles.view.ICanvasContext):yfiles.geometry.Rect;
       /**
@@ -71401,7 +71396,7 @@ declare namespace system{
       /**
        * Gets the normalized outline by delegating to {@link yfiles.styles.TemplateLabelStyleBase#normalizedOutline}.
        * @param {yfiles.styles.TemplateLabelStyleBase} style
-       * @returns {yfiles.geometry.GeneralPath}
+       * @returns {yfiles.geometry.GeneralPath} 
        * @protected
        */
       getNormalizedOutline(style:yfiles.styles.TemplateLabelStyleBase):yfiles.geometry.GeneralPath;
@@ -71416,7 +71411,7 @@ declare namespace system{
       /**
        * Gets the size of the preferred for the current configuration using the provided context.
        * @param {yfiles.view.IRenderContext} context The context.
-       * @returns {yfiles.geometry.Size}
+       * @returns {yfiles.geometry.Size} 
        * @protected
        */
       getPreferredSizeCore(context:yfiles.view.IRenderContext):yfiles.geometry.Size;
@@ -71454,29 +71449,29 @@ declare namespace system{
       /**
        * Delegates to the {@link yfiles.styles.TemplateLabelStyleBase}'s {@link yfiles.styles.TemplateLabelStyleBase#autoFlip} property.
        * @param {yfiles.styles.TemplateLabelStyleBase} style
-       * @returns {boolean}
+       * @returns {boolean} 
        * @protected
        */
       isAutoFlip(style:yfiles.styles.TemplateLabelStyleBase):boolean;
       /**
-       *
+       * 
        * @param {yfiles.input.IInputModeContext} context
        * @param {yfiles.geometry.Point} location
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       isHit(context:yfiles.input.IInputModeContext,location:yfiles.geometry.Point):boolean;
       /**
-       *
+       * 
        * @param {yfiles.input.IInputModeContext} context
        * @param {yfiles.geometry.Rect} rectangle
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       isInBox(context:yfiles.input.IInputModeContext,rectangle:yfiles.geometry.Rect):boolean;
       /**
        * Uses the {@link yfiles.graph.ILabel#layout layout} to determine whether the clip intersects.
        * @param {yfiles.view.ICanvasContext} context
        * @param {yfiles.geometry.Rect} rectangle
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       isVisible(context:yfiles.view.ICanvasContext,rectangle:yfiles.geometry.Rect):boolean;
       /**
@@ -71628,7 +71623,7 @@ declare namespace system{
        * Gets or sets the insets the {@link yfiles.input.INodeInsetsProvider} implementation for {@link yfiles.graph.INode} should yield for this
        * instance.
        * <p>
-       * This is especially useful if this style is used for group nodes, as they require insets for the calculation of the
+       * This is especially useful if this style is used for {@link yfiles.graph.IGraph#createGroupNode group nodes}, as they require insets for the calculation of the
        * bounds. The insets can be used to make sure that child nodes do not cover visual elements of the style inside the
        * insets. The default value is an {@link yfiles.geometry.Insets} insets with <code>5</code> for all insets.
        * </p>
@@ -71666,7 +71661,7 @@ declare namespace system{
        */
       normalizedOutline:yfiles.geometry.GeneralPath;
       /**
-       *
+       * 
        * @type {yfiles.styles.INodeStyleRenderer}
        */
       renderer:yfiles.styles.INodeStyleRenderer;
@@ -72008,7 +72003,7 @@ declare namespace system{
       /**
        * Gets the context by delegating to {@link yfiles.styles.TemplateNodeStyleBase#contextLookup}.
        * @param {yfiles.styles.TemplateNodeStyleBase} style
-       * @returns {yfiles.graph.IContextLookup}
+       * @returns {yfiles.graph.IContextLookup} 
        * @protected
        */
       getContextLookup(style:yfiles.styles.TemplateNodeStyleBase):yfiles.graph.IContextLookup;
@@ -72027,7 +72022,7 @@ declare namespace system{
       /**
        * Gets the insets by delegating to {@link yfiles.styles.TemplateNodeStyleBase#insets}.
        * @param {yfiles.styles.TemplateNodeStyleBase} style
-       * @returns {yfiles.geometry.Insets}
+       * @returns {yfiles.geometry.Insets} 
        * @protected
        */
       getInsets(style:yfiles.styles.TemplateNodeStyleBase):yfiles.geometry.Insets;
@@ -72036,7 +72031,7 @@ declare namespace system{
        * behavior.
        * @param {yfiles.geometry.Point} inner
        * @param {yfiles.geometry.Point} outer
-       * @returns {yfiles.geometry.Point}
+       * @returns {yfiles.geometry.Point} 
        */
       getIntersection(inner:yfiles.geometry.Point,outer:yfiles.geometry.Point):yfiles.geometry.Point;
       /**
@@ -72055,20 +72050,20 @@ declare namespace system{
       /**
        * Gets the minimum size by delegating to {@link yfiles.styles.TemplateNodeStyleBase#minimumSize}.
        * @param {yfiles.styles.TemplateNodeStyleBase} style
-       * @returns {yfiles.geometry.Size}
+       * @returns {yfiles.geometry.Size} 
        * @protected
        */
       getMinimumSize(style:yfiles.styles.TemplateNodeStyleBase):yfiles.geometry.Size;
       /**
        * Gets the normalized outline by delegating to {@link yfiles.styles.TemplateNodeStyleBase#normalizedOutline}.
        * @param {yfiles.styles.TemplateNodeStyleBase} style
-       * @returns {yfiles.geometry.GeneralPath}
+       * @returns {yfiles.geometry.GeneralPath} 
        * @protected
        */
       getNormalizedOutline(style:yfiles.styles.TemplateNodeStyleBase):yfiles.geometry.GeneralPath;
       /**
        * Tries to use the {@link yfiles.styles.TemplateNodeStyleRenderer#getNormalizedOutline outline shape} to create the outline shape path, otherwise reverts to default (rectangular) behavior.
-       * @returns {yfiles.geometry.GeneralPath}
+       * @returns {yfiles.geometry.GeneralPath} 
        */
       getOutline():yfiles.geometry.GeneralPath;
       /**
@@ -72143,13 +72138,13 @@ declare namespace system{
        * behavior.
        * @param {yfiles.input.IInputModeContext} context
        * @param {yfiles.geometry.Rect} rectangle
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       isInBox(context:yfiles.input.IInputModeContext,rectangle:yfiles.geometry.Rect):boolean;
       /**
        * Tries to use the {@link yfiles.styles.TemplateNodeStyleRenderer#getNormalizedOutline outline shape} to perform the contains test, otherwise reverts to default (rectangular) behavior.
        * @param {yfiles.geometry.Point} location
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       isInside(location:yfiles.geometry.Point):boolean;
       /**
@@ -72321,7 +72316,7 @@ declare namespace system{
        */
       normalizedOutline:yfiles.geometry.GeneralPath;
       /**
-       *
+       * 
        * @type {yfiles.styles.IPortStyleRenderer}
        */
       renderer:yfiles.styles.IPortStyleRenderer;
@@ -72482,9 +72477,9 @@ declare namespace system{
        */
       createVisual(context:yfiles.view.IRenderContext):yfiles.view.Visual;
       /**
-       *
+       * 
        * @param {yfiles.view.ICanvasContext} context
-       * @returns {yfiles.geometry.Rect}
+       * @returns {yfiles.geometry.Rect} 
        */
       getBounds(context:yfiles.view.ICanvasContext):yfiles.geometry.Rect;
       /**
@@ -72529,7 +72524,7 @@ declare namespace system{
       /**
        * Gets the normalized outline by delegating to {@link yfiles.styles.TemplatePortStyleBase#normalizedOutline}.
        * @param {yfiles.styles.TemplatePortStyleBase} style
-       * @returns {yfiles.geometry.GeneralPath}
+       * @returns {yfiles.geometry.GeneralPath} 
        * @protected
        */
       getNormalizedOutline(style:yfiles.styles.TemplatePortStyleBase):yfiles.geometry.GeneralPath;
@@ -72579,17 +72574,17 @@ declare namespace system{
        */
       getVisualCreator(port:yfiles.graph.IPort,style:yfiles.styles.IPortStyle):yfiles.view.IVisualCreator;
       /**
-       *
+       * 
        * @param {yfiles.input.IInputModeContext} context
        * @param {yfiles.geometry.Point} location
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       isHit(context:yfiles.input.IInputModeContext,location:yfiles.geometry.Point):boolean;
       /**
-       *
+       * 
        * @param {yfiles.input.IInputModeContext} context
        * @param {yfiles.geometry.Rect} rectangle
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       isInBox(context:yfiles.input.IInputModeContext,rectangle:yfiles.geometry.Rect):boolean;
       /**
@@ -72625,7 +72620,7 @@ declare namespace system{
        * @param {yfiles.styles.TemplatePortStyleBase} style
        * @param {yfiles.graph.IPort} port
        * @param {yfiles.lang.Class} type
-       * @returns {Object}
+       * @returns {Object} 
        * @protected
        */
       lookupContext(style:yfiles.styles.TemplatePortStyleBase,port:yfiles.graph.IPort,type:yfiles.lang.Class):Object;
@@ -72998,14 +72993,14 @@ declare namespace system{
        * Yields the {@link yfiles.graph.ILookup#EMPTY} that will not yield anything.
        * @param {yfiles.graph.IStripe} stripe
        * @param {yfiles.styles.IStripeStyle} style
-       * @returns {yfiles.graph.ILookup}
+       * @returns {yfiles.graph.ILookup} 
        */
       getContext(stripe:yfiles.graph.IStripe,style:yfiles.styles.IStripeStyle):yfiles.graph.ILookup;
       /**
        * Yields the {@link yfiles.view.VoidVisualCreator#INSTANCE} that will do nothing.
        * @param {yfiles.graph.IStripe} stripe
        * @param {yfiles.styles.IStripeStyle} style
-       * @returns {yfiles.view.IVisualCreator}
+       * @returns {yfiles.view.IVisualCreator} 
        */
       getVisualCreator(stripe:yfiles.graph.IStripe,style:yfiles.styles.IStripeStyle):yfiles.view.IVisualCreator;
       /**
@@ -73049,12 +73044,12 @@ declare namespace system{
        */
       constructor(options?:{nodeStyle?:yfiles.styles.INodeStyle});
       /**
-       *
-       * @returns {Object}
+       * 
+       * @returns {Object} 
        */
       clone():Object;
       /**
-       *
+       * 
        * @type {yfiles.styles.IStripeStyleRenderer}
        */
       renderer:yfiles.styles.IStripeStyleRenderer;
@@ -73903,10 +73898,10 @@ declare namespace system{
      * </p>
      * <ul>
      * <li>
-     * <b>Stop</b> � The algorithm should terminate gracefully, delivering a consistent result. Although the termination will be early, it
+     * <b>Stop</b> – The algorithm should terminate gracefully, delivering a consistent result. Although the termination will be early, it
      * will usually not be immediate.
      * </li>
-     * <li><b>Cancel</b> � The algorithm should terminate immediately and all work done so far will be discarded.</li>
+     * <li><b>Cancel</b> – The algorithm should terminate immediately and all work done so far will be discarded.</li>
      * </ul>
      * <p>
      * If a graph with an attached handler is processed by multiple algorithms (or multiple times by the same algorithm), the
@@ -74982,7 +74977,7 @@ declare namespace system{
        * <p>
        * The new edge <code>e</code> has source node <code>v</code> and target node <code>w</code>.
        * <br />
-       *
+       * 
        * <br />
        * Edge <code>e</code> is inserted in such a way that an iteration over the edges at node <code>v</code> returns <code>e</code>
        * </p>
@@ -75027,7 +75022,7 @@ declare namespace system{
        * Note that self-loops have the same node at both edge ends.
        * </p>
        * @param {yfiles.algorithms.Node} v
-       * @returns {yfiles.algorithms.Node}
+       * @returns {yfiles.algorithms.Node} 
        */
       opposite(v:yfiles.algorithms.Node):yfiles.algorithms.Node;
       /**
@@ -75176,7 +75171,7 @@ declare namespace system{
       firstEdge():yfiles.algorithms.Edge;
       /**
        * Returns an enumerator for this collection.
-       * @returns {yfiles.collections.IEnumerator.<yfiles.algorithms.Edge>}
+       * @returns {yfiles.collections.IEnumerator.<yfiles.algorithms.Edge>} 
        */
       getEnumerator():yfiles.collections.IEnumerator<yfiles.algorithms.Edge>;
       /**
@@ -75191,7 +75186,7 @@ declare namespace system{
       popEdge():yfiles.algorithms.Edge;
       /**
        * Returns an edge array containing all elements of this list in the canonical order.
-       * @returns {Array.<yfiles.algorithms.Edge>}
+       * @returns {Array.<yfiles.algorithms.Edge>} 
        */
       toEdgeArray():yfiles.algorithms.Edge[];
       static $class:yfiles.lang.Class;
@@ -75437,7 +75432,7 @@ declare namespace system{
        * Edge <code>e</code> has source node <code>v := sourceReference.source()</code> or <code>v := newSource</code>, if <code>sourceReference == null</code> and target node <code>w := targetReference.target()</code>
        * or <code>w := newTarget</code>, if <code>targetReference == null</code>.
        * <br />
-       *
+       * 
        * <br />
        * Edge <code>e</code> is inserted in such a way that an iteration over the edges at <code>v</code> returns <code>e</code>
        * </p>
@@ -75468,7 +75463,7 @@ declare namespace system{
        * <p>
        * Edge <code>e</code> has source node <code>v := e1.source()</code> and target node <code>w := e2.target()</code>.
        * <br />
-       *
+       * 
        * <br />
        * Edge <code>e</code> is inserted in such a way that an iteration over the edges at <code>v</code> returns <code>e</code>
        * </p>
@@ -75510,20 +75505,20 @@ declare namespace system{
       /**
        * Whether or not this graph contains the given edge.
        * @param {yfiles.algorithms.Edge} e
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       contains(e:yfiles.algorithms.Edge):boolean;
       /**
        * Whether or not this graph contains the given node.
        * @param {yfiles.algorithms.Node} v
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       contains(v:yfiles.algorithms.Node):boolean;
       /**
        * Returns whether or not this graph contains an edge that connects the given nodes.
        * @param {yfiles.algorithms.Node} source The source node.
        * @param {yfiles.algorithms.Node} target The target node.
-       * @returns {boolean}
+       * @returns {boolean} 
        * @see yfiles.algorithms.Node#getEdgeTo
        * @see yfiles.algorithms.Node#getEdgeFrom
        * @see yfiles.algorithms.Node#getEdge
@@ -75543,7 +75538,7 @@ declare namespace system{
        * <p>
        * The new edge <code>e</code> has source node <code>v</code> and target node <code>w</code>, i.e., would be written as edge <code>e = (v, w)</code>.
        * <br />
-       *
+       * 
        * <br />
        * Edge <code>e</code> is inserted in such a way that an iteration over the edges at node <code>v</code> returns <code>e</code>
        * </p>
@@ -75594,7 +75589,7 @@ declare namespace system{
        * <p>
        * In order to release the resources held by this map, {@link yfiles.algorithms.Graph#disposeEdgeMap} has to be called.
        * </p>
-       * @returns {yfiles.algorithms.IEdgeMap}
+       * @returns {yfiles.algorithms.IEdgeMap} 
        */
       createEdgeMap():yfiles.algorithms.IEdgeMap;
       /**
@@ -75602,7 +75597,7 @@ declare namespace system{
        * <p>
        * Subclasses should override this method.
        * </p>
-       * @returns {yfiles.algorithms.Graph}
+       * @returns {yfiles.algorithms.Graph} 
        */
       createGraph():yfiles.algorithms.Graph;
       /**
@@ -75622,7 +75617,7 @@ declare namespace system{
        * <p>
        * In order to release the resources held by this map, {@link yfiles.algorithms.Graph#disposeNodeMap} has to be called.
        * </p>
-       * @returns {yfiles.algorithms.INodeMap}
+       * @returns {yfiles.algorithms.INodeMap} 
        */
       createNodeMap():yfiles.algorithms.INodeMap;
       /**
@@ -75654,7 +75649,7 @@ declare namespace system{
       /**
        * Low-level iteration support for adjacent edges.
        * @param {yfiles.algorithms.Node} v
-       * @returns {yfiles.algorithms.Edge}
+       * @returns {yfiles.algorithms.Edge} 
        * @protected
        * @static
        */
@@ -75666,12 +75661,12 @@ declare namespace system{
        * both.
        * </p>
        * @param {Object} providerKey
-       * @returns {yfiles.algorithms.IDataProvider}
+       * @returns {yfiles.algorithms.IDataProvider} 
        */
       getDataProvider(providerKey:Object):yfiles.algorithms.IDataProvider;
       /**
        * Returns an array containing all edges of this graph.
-       * @returns {Array.<yfiles.algorithms.Edge>}
+       * @returns {Array.<yfiles.algorithms.Edge>} 
        */
       getEdgeArray():yfiles.algorithms.Edge[];
       /**
@@ -75681,7 +75676,7 @@ declare namespace system{
       getEdgeCursor():yfiles.algorithms.IEdgeCursor;
       /**
        * Returns an array containing all nodes of this graph.
-       * @returns {Array.<yfiles.algorithms.Node>}
+       * @returns {Array.<yfiles.algorithms.Node>} 
        */
       getNodeArray():yfiles.algorithms.Node[];
       /**
@@ -76912,7 +76907,7 @@ declare namespace system{
        * This method may throw an UnsupportedOperationException.
        * </p>
        * @param {Object} dataHolder
-       * @returns {Object}
+       * @returns {Object} 
        * @abstract
        */
       get(dataHolder:Object):Object;
@@ -76922,7 +76917,7 @@ declare namespace system{
        * This method may throw an UnsupportedOperationException.
        * </p>
        * @param {Object} dataHolder
-       * @returns {boolean}
+       * @returns {boolean} 
        * @abstract
        */
       getBoolean(dataHolder:Object):boolean;
@@ -76932,7 +76927,7 @@ declare namespace system{
        * This method may throw an UnsupportedOperationException.
        * </p>
        * @param {Object} dataHolder
-       * @returns {number}
+       * @returns {number} 
        * @abstract
        */
       getInt(dataHolder:Object):number;
@@ -76942,7 +76937,7 @@ declare namespace system{
        * This method may throw an UnsupportedOperationException.
        * </p>
        * @param {Object} dataHolder
-       * @returns {number}
+       * @returns {number} 
        * @abstract
        */
       getNumber(dataHolder:Object):number;
@@ -77010,43 +77005,6 @@ declare namespace system{
       $class:yfiles.lang.Class;
       isInstance(o:Object):boolean;
     };
-    /**
-     * This class provides methods for calculating independent sets.
-     * <p>
-     * An <b>independent set</b> is a set of nodes in a graph, in which no two nodes are adjacent.
-     * </p>
-     * <p>
-     * {@graph {"ann":{"s":[30,30],"d":0, "c":0},"styles":{"6":{"s":[35,35],"c":1, "f":"#FF0000", "b":0}},"n":[[425,305,6],[645,305],[425,525],[645,525,6],[485,365],[585,365,6],[485,465,6],[585,465]],"e":[[0,4],[0,1],[1,3],[3,2],[2,0],[4,6],[6,2],[6,7],[7,5],[5,4],[5,1],[7,3]],"vp":[425.0,305.0,250.0,250.0]}} Circular nodes represent one of the independent sets of the given graph
-     * </p>
-     * @class yfiles.algorithms.IndependentSets
-     * @static
-     */
-    export interface IndependentSets extends Object{}
-    export class IndependentSets {
-      /**
-       * Calculates an independent set for a given graph.
-       * <p>
-       * A greedy heuristic is applied which tries to find a large independent set.
-       * </p>
-       * @param {yfiles.algorithms.Graph} conflictGraph the input graph
-       * @returns {yfiles.algorithms.NodeList} a {@link yfiles.algorithms.NodeList} containing an independent set of nodes
-       * @see yfiles.algorithms.IndependentSets#getIndependentSet
-       * @static
-       */
-      static getIndependentSet(conflictGraph:yfiles.algorithms.Graph):yfiles.algorithms.NodeList;
-      /**
-       * Partitions the set of nodes of the given graph into independent sets.
-       * <p>
-       * The method iteratively calls method {@link yfiles.algorithms.IndependentSets#getIndependentSet}.
-       * </p>
-       * @param {yfiles.algorithms.Graph} conflictGraph the input graph
-       * @returns {Array.<yfiles.algorithms.NodeList>} an array of {@link yfiles.algorithms.NodeList}s each of which contains an independent set of nodes
-       * @see yfiles.algorithms.IndependentSets#getIndependentSet
-       * @static
-       */
-      static getIndependentSets(conflictGraph:yfiles.algorithms.Graph):yfiles.algorithms.NodeList[];
-      static $class:yfiles.lang.Class;
-    }
     /**
      * A cursor interface for iterating over nodes.
      * @interface
@@ -77124,6 +77082,43 @@ declare namespace system{
       isInstance(o:Object):boolean;
     };
     /**
+     * This class provides methods for calculating independent sets.
+     * <p>
+     * An <b>independent set</b> is a set of nodes in a graph, in which no two nodes are adjacent.
+     * </p>
+     * <p>
+     * {@graph {"ann":{"s":[30,30],"d":0, "c":0},"styles":{"6":{"s":[35,35],"c":1, "f":"#FF0000", "b":0}},"n":[[425,305,6],[645,305],[425,525],[645,525,6],[485,365],[585,365,6],[485,465,6],[585,465]],"e":[[0,4],[0,1],[1,3],[3,2],[2,0],[4,6],[6,2],[6,7],[7,5],[5,4],[5,1],[7,3]],"vp":[425.0,305.0,250.0,250.0]}} Circular nodes represent one of the independent sets of the given graph
+     * </p>
+     * @class yfiles.algorithms.IndependentSets
+     * @static
+     */
+    export interface IndependentSets extends Object{}
+    export class IndependentSets {
+      /**
+       * Calculates an independent set for a given graph.
+       * <p>
+       * A greedy heuristic is applied which tries to find a large independent set.
+       * </p>
+       * @param {yfiles.algorithms.Graph} conflictGraph the input graph
+       * @returns {yfiles.algorithms.NodeList} a {@link yfiles.algorithms.NodeList} containing an independent set of nodes
+       * @see yfiles.algorithms.IndependentSets#getIndependentSet
+       * @static
+       */
+      static getIndependentSet(conflictGraph:yfiles.algorithms.Graph):yfiles.algorithms.NodeList;
+      /**
+       * Partitions the set of nodes of the given graph into independent sets.
+       * <p>
+       * The method iteratively calls method {@link yfiles.algorithms.IndependentSets#getIndependentSet}.
+       * </p>
+       * @param {yfiles.algorithms.Graph} conflictGraph the input graph
+       * @returns {Array.<yfiles.algorithms.NodeList>} an array of {@link yfiles.algorithms.NodeList}s each of which contains an independent set of nodes
+       * @see yfiles.algorithms.IndependentSets#getIndependentSet
+       * @static
+       */
+      static getIndependentSets(conflictGraph:yfiles.algorithms.Graph):yfiles.algorithms.NodeList[];
+      static $class:yfiles.lang.Class;
+    }
+    /**
      * Represents a so-called "cell" or "link" of the doubly linked list implementation {@link yfiles.algorithms.YList}.
      * <p>
      * It may be used to perform fast access and remove operations on that type of list.
@@ -77138,7 +77133,7 @@ declare namespace system{
        * <p>
        * If there is no predecessor, then <code>null</code> is returned.
        * </p>
-       * @returns {yfiles.algorithms.ListCell}
+       * @returns {yfiles.algorithms.ListCell} 
        */
       pred():yfiles.algorithms.ListCell;
       /**
@@ -77146,7 +77141,7 @@ declare namespace system{
        * <p>
        * If there is no successor, then <code>null</code> is returned.
        * </p>
-       * @returns {yfiles.algorithms.ListCell}
+       * @returns {yfiles.algorithms.ListCell} 
        */
       succ():yfiles.algorithms.ListCell;
       /**
@@ -77163,19 +77158,19 @@ declare namespace system{
      * </p>
      * <ul>
      * <li>
-     * <b><b>Maximum flow problem:</b></b> � Given a directed graph in which each edge has a capacity and given a source node <code>s</code> and a sink node <code>t</code>, find a flow of
+     * <b><b>Maximum flow problem:</b></b> – Given a directed graph in which each edge has a capacity and given a source node <code>s</code> and a sink node <code>t</code>, find a flow of
      * maximum value from <code>s</code> to <code>t</code>.
      * </li>
      * <li>
-     * <b><b>Minimum cut problem:</b></b> � Given a directed graph in which each edge has a capacity and given a source node <code>s</code> and a sink node <code>t</code>, find an <code>s-t</code> cut of
+     * <b><b>Minimum cut problem:</b></b> – Given a directed graph in which each edge has a capacity and given a source node <code>s</code> and a sink node <code>t</code>, find an <code>s-t</code> cut of
      * minimum capacity (i.e., a set of edges of minimum capacity whose removal would disconnect <code>t</code> from <code>s</code>).
      * </li>
      * <li>
-     * <b><b>Minimum cost flow problem:</b></b> � Given a directed graph in which each edge has a cost and a capacity and each node has a supply or demand, find a flow of
+     * <b><b>Minimum cost flow problem:</b></b> – Given a directed graph in which each edge has a cost and a capacity and each node has a supply or demand, find a flow of
      * minimum total cost that satisfies the edge capacities and the node balances.
      * </li>
      * <li>
-     * <b><b>Minimum cost maximum flow problem:</b></b> � Given a directed graph in which each edge has a cost and a capacity and given a source node <code>s</code> and a sink node <code>t</code>, find a
+     * <b><b>Minimum cost maximum flow problem:</b></b> – Given a directed graph in which each edge has a cost and a capacity and given a source node <code>s</code> and a sink node <code>t</code>, find a
      * flow of maximum value from <code>s</code> to <code>t</code> that has the minimum total cost.
      * </li>
      * </ul>
@@ -77334,14 +77329,14 @@ declare namespace system{
        * Note that the first matching edge is returned, and that outgoing edges are tested prior to incoming edges.
        * </p>
        * @param {yfiles.algorithms.Node} opposite
-       * @returns {yfiles.algorithms.Edge}
+       * @returns {yfiles.algorithms.Edge} 
        * @see yfiles.algorithms.Node#getEdgeFrom
        * @see yfiles.algorithms.Node#getEdgeTo
        */
       getEdge(opposite:yfiles.algorithms.Node):yfiles.algorithms.Edge;
       /**
        * Returns an edge cursor for all incoming and outgoing edges at this node.
-       * @returns {yfiles.algorithms.IEdgeCursor}
+       * @returns {yfiles.algorithms.IEdgeCursor} 
        */
       getEdgeCursor():yfiles.algorithms.IEdgeCursor;
       /**
@@ -77350,7 +77345,7 @@ declare namespace system{
        * Otherwise <code>null</code> is returned.
        * </p>
        * @param {yfiles.algorithms.Node} source
-       * @returns {yfiles.algorithms.Edge}
+       * @returns {yfiles.algorithms.Edge} 
        * @see yfiles.algorithms.Node#getEdge
        * @see yfiles.algorithms.Node#getEdgeTo
        */
@@ -77361,7 +77356,7 @@ declare namespace system{
        * Otherwise <code>null</code> is returned.
        * </p>
        * @param {yfiles.algorithms.Node} target
-       * @returns {yfiles.algorithms.Edge}
+       * @returns {yfiles.algorithms.Edge} 
        * @see yfiles.algorithms.Node#getEdge
        * @see yfiles.algorithms.Node#getEdgeFrom
        */
@@ -77373,7 +77368,7 @@ declare namespace system{
        * GetInEdgeCursor.
        * </p>
        * @param {yfiles.algorithms.Edge} [startEdge=null] The first edge being accessed by the returned cursor.
-       * @returns {yfiles.algorithms.IEdgeCursor}
+       * @returns {yfiles.algorithms.IEdgeCursor} 
        * @see yfiles.algorithms.Node#getOutEdgeCursor
        */
       getInEdgeCursor(startEdge?:yfiles.algorithms.Edge):yfiles.algorithms.IEdgeCursor;
@@ -77382,7 +77377,7 @@ declare namespace system{
        * <p>
        * Neighbor nodes are those at the opposite ends of both incoming and outgoing edges.
        * </p>
-       * @returns {yfiles.algorithms.INodeCursor}
+       * @returns {yfiles.algorithms.INodeCursor} 
        * @see yfiles.algorithms.Node#getPredecessorCursor
        * @see yfiles.algorithms.Node#getSuccessorCursor
        */
@@ -77394,7 +77389,7 @@ declare namespace system{
        * GetOutEdgeCursor.
        * </p>
        * @param {yfiles.algorithms.Edge} [startEdge=null] The first edge being accessed by the returned cursor.
-       * @returns {yfiles.algorithms.IEdgeCursor}
+       * @returns {yfiles.algorithms.IEdgeCursor} 
        * @see yfiles.algorithms.Node#getInEdgeCursor
        */
       getOutEdgeCursor(startEdge?:yfiles.algorithms.Edge):yfiles.algorithms.IEdgeCursor;
@@ -77403,7 +77398,7 @@ declare namespace system{
        * <p>
        * Predecessor nodes are those at the opposite ends of incoming edges.
        * </p>
-       * @returns {yfiles.algorithms.INodeCursor}
+       * @returns {yfiles.algorithms.INodeCursor} 
        * @see yfiles.algorithms.Node#getSuccessorCursor
        */
       getPredecessorCursor():yfiles.algorithms.INodeCursor;
@@ -77412,7 +77407,7 @@ declare namespace system{
        * <p>
        * Successor nodes are those at the opposite ends of outgoing edges.
        * </p>
-       * @returns {yfiles.algorithms.INodeCursor}
+       * @returns {yfiles.algorithms.INodeCursor} 
        * @see yfiles.algorithms.Node#getPredecessorCursor
        */
       getSuccessorCursor():yfiles.algorithms.INodeCursor;
@@ -77628,7 +77623,7 @@ declare namespace system{
       firstNode():yfiles.algorithms.Node;
       /**
        * Returns an enumerator for this collection.
-       * @returns {yfiles.collections.IEnumerator.<yfiles.algorithms.Node>}
+       * @returns {yfiles.collections.IEnumerator.<yfiles.algorithms.Node>} 
        */
       getEnumerator():yfiles.collections.IEnumerator<yfiles.algorithms.Node>;
       /**
@@ -77648,7 +77643,7 @@ declare namespace system{
       popNode():yfiles.algorithms.Node;
       /**
        * Returns a node array containing all elements of this list in the canonical order.
-       * @returns {Array.<yfiles.algorithms.Node>}
+       * @returns {Array.<yfiles.algorithms.Node>} 
        */
       toNodeArray():yfiles.algorithms.Node[];
       static $class:yfiles.lang.Class;
@@ -78028,7 +78023,7 @@ declare namespace system{
      * </p>
      * <ul>
      * <li><code>rank(v) - rank(w) >= length(v,w)</code>, for all <code>(v,w)</code> in <code>E</code> and,</li>
-     * <li>the sum <code>?(weight(v,w) * (rank(v) - rank(w)))</code> over all <code>(v,w)</code> in <code>E</code> is minimized.</li>
+     * <li>the sum <code>∑(weight(v,w) * (rank(v) - rank(w)))</code> over all <code>(v,w)</code> in <code>E</code> is minimized.</li>
      * </ul>
      * @class yfiles.algorithms.RankAssignments
      * @static
@@ -78067,7 +78062,7 @@ declare namespace system{
        * @param {yfiles.algorithms.INodeMap} rank the {@link yfiles.algorithms.INodeMap} that will be filled during the execution and returns the integer ranking of each node
        * @param {yfiles.algorithms.IEdgeMap} minLength the {@link yfiles.algorithms.IEdgeMap} that returns an integer value (minimum/tight length) of each edge
        * @param {number} [maximalDuration=0x7FFFFFFFFFFFFFFF] a preferred time limit for the algorithm (in milliseconds)
-       * @returns {number}
+       * @returns {number} 
        * @see yfiles.algorithms.RankAssignments#simple
        * @static
        */
@@ -78220,7 +78215,7 @@ declare namespace system{
        * from node <code>s</code> to all other nodes or {@link number#POSITIVE_INFINITY} if no such paths exist
        * @param {yfiles.algorithms.INodeMap} pred the {@link yfiles.algorithms.INodeMap} that will be filled during the execution and returns for each node <code>t</code> the last edge on the
        * shortest path from <code>s</code> to <code>t</code> or <code>null</code> if <code>t == s</code> or no shortest path from <code>s</code> to <code>t</code> exists
-       * @returns {boolean}
+       * @returns {boolean} 
        * @see yfiles.algorithms.ShortestPaths#bellmanFord
        * @static
        */
@@ -78245,7 +78240,7 @@ declare namespace system{
        * @param {Array.<yfiles.algorithms.Edge>} [pred=null] an array of {@link yfiles.algorithms.Edge}s that will be filled during the execution and returns for each node <code>t</code> the shortest
        * path edge <code>pred[t.index()]</code> which is the last edge on the shortest path from <code>s</code> to <code>t</code>. If <code>t == s</code> or if there is no shortest
        * path from <code>s</code> to <code>t</code>, then <code>pred[t.index()] == null</code>.
-       * @returns {boolean}
+       * @returns {boolean} 
        * @see yfiles.algorithms.ShortestPaths#constructNodePath
        * @see yfiles.algorithms.ShortestPaths#constructEdgePath
        * @see yfiles.algorithms.ShortestPaths#bellmanFord
@@ -79055,10 +79050,10 @@ declare namespace system{
        */
       addAll(collection:yfiles.collections.ICollection<Object>):boolean;
       /**
-       *
+       * 
        * @param {number} index
        * @param {yfiles.collections.ICollection.<Object>} c
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       addAll(index:number,c:yfiles.collections.ICollection<Object>):boolean;
       /**
@@ -79099,7 +79094,7 @@ declare namespace system{
        * Equality of elements is defined by the {@link Object#equals} method.
        * </p>
        * @param {yfiles.collections.ICollection.<Object>} collection
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       containsAll(collection:yfiles.collections.ICollection<Object>):boolean;
       /**
@@ -79115,7 +79110,7 @@ declare namespace system{
        * modified during the traversal as long as the current ListCell the cursor points at is this in this list or has been
        * removed from this list but has not been added to another instance since then.
        * </p>
-       * @returns {yfiles.algorithms.ICursor}
+       * @returns {yfiles.algorithms.ICursor} 
        */
       cursor():yfiles.algorithms.ICursor;
       /**
@@ -79124,7 +79119,7 @@ declare namespace system{
        * The last cell is returned as the cyclic predecessor of the first list cell.
        * </p>
        * @param {yfiles.algorithms.ListCell} c
-       * @returns {yfiles.algorithms.ListCell}
+       * @returns {yfiles.algorithms.ListCell} 
        */
       cyclicPred(c:yfiles.algorithms.ListCell):yfiles.algorithms.ListCell;
       /**
@@ -79133,13 +79128,13 @@ declare namespace system{
        * The first cell is returned as the cyclic successor of the last list cell.
        * </p>
        * @param {yfiles.algorithms.ListCell} c
-       * @returns {yfiles.algorithms.ListCell}
+       * @returns {yfiles.algorithms.ListCell} 
        */
       cyclicSucc(c:yfiles.algorithms.ListCell):yfiles.algorithms.ListCell;
       /**
        * Returns the i-th element of this list.
        * @param {number} i
-       * @returns {Object}
+       * @returns {Object} 
        */
       elementAt(i:number):Object;
       /**
@@ -79174,7 +79169,7 @@ declare namespace system{
       /**
        * Returns the element stored in the given list cell.
        * @param {yfiles.algorithms.ListCell} c
-       * @returns {Object}
+       * @returns {Object} 
        */
       getInfo(c:yfiles.algorithms.ListCell):Object;
       /**
@@ -79183,7 +79178,7 @@ declare namespace system{
        * Equality of elements is defined by the {@link Object#equals} method.
        * </p>
        * @param {Object} o
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       includes(o:Object):boolean;
       /**
@@ -79192,11 +79187,11 @@ declare namespace system{
        * If the given element is not in the list, -1 is returned.
        * </p>
        * @param {Object} obj
-       * @returns {number}
+       * @returns {number} 
        */
       indexOf(obj:Object):number;
       /**
-       *
+       * 
        * @param {number} index
        * @param {Object} element
        */
@@ -79253,40 +79248,40 @@ declare namespace system{
       insertCellBefore(cellToInsert:yfiles.algorithms.ListCell,refCell:yfiles.algorithms.ListCell):void;
       /**
        * Checks whether this list contains elements.
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       isEmpty():boolean;
       /**
-       *
+       * 
        * @param {Object} o
-       * @returns {number}
+       * @returns {number} 
        */
       lastIndexOf(o:Object):number;
       /**
        * Equivalent to {@link yfiles.algorithms.YList#firstObject}.
-       * @returns {Object}
+       * @returns {Object} 
        */
       peek():Object;
       /**
        * Removes the first element from this list and returns it.
-       * @returns {Object}
+       * @returns {Object} 
        */
       pop():Object;
       /**
        * Removes the last element from this list and returns it.
-       * @returns {Object}
+       * @returns {Object} 
        */
       popLast():Object;
       /**
        * Returns the predecessor cell of the given list cell.
        * @param {yfiles.algorithms.ListCell} c
-       * @returns {yfiles.algorithms.ListCell}
+       * @returns {yfiles.algorithms.ListCell} 
        */
       predCell(c:yfiles.algorithms.ListCell):yfiles.algorithms.ListCell;
       /**
        * Equivalent to {@link yfiles.algorithms.YList#addFirst}.
        * @param {Object} o
-       * @returns {yfiles.algorithms.ListCell}
+       * @returns {yfiles.algorithms.ListCell} 
        */
       push(o:Object):yfiles.algorithms.ListCell;
       /**
@@ -79295,7 +79290,7 @@ declare namespace system{
        * Only the first element for which equality to <code>o</code> holds gets removed.
        * </p>
        * @param {Object} o
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       remove(o:Object):boolean;
       /**
@@ -79305,7 +79300,7 @@ declare namespace system{
        */
       removeAll(collection:yfiles.collections.ICollection<Object>):boolean;
       /**
-       *
+       * 
        * @param {number} index
        */
       removeAt(index:number):void;
@@ -79377,21 +79372,21 @@ declare namespace system{
        */
       splice(list:yfiles.algorithms.YList):void;
       /**
-       *
+       * 
        * @param {number} fromIndex
        * @param {number} toIndex
-       * @returns {yfiles.collections.IList.<Object>}
+       * @returns {yfiles.collections.IList.<Object>} 
        */
       subList(fromIndex:number,toIndex:number):yfiles.collections.IList<Object>;
       /**
        * Returns the successor cell of the given list cell.
        * @param {yfiles.algorithms.ListCell} c
-       * @returns {yfiles.algorithms.ListCell}
+       * @returns {yfiles.algorithms.ListCell} 
        */
       succCell(c:yfiles.algorithms.ListCell):yfiles.algorithms.ListCell;
       /**
        * Returns an array representation of this list.
-       * @returns {Array.<Object>}
+       * @returns {Array.<Object>} 
        */
       toArray():Object[];
       /**
@@ -79451,20 +79446,20 @@ declare namespace system{
        * </p>
        * @param {yfiles.algorithms.AffineLine} l1
        * @param {yfiles.algorithms.AffineLine} l2
-       * @returns {yfiles.algorithms.YPoint}
+       * @returns {yfiles.algorithms.YPoint} 
        * @static
        */
       static getCrossing(l1:yfiles.algorithms.AffineLine,l2:yfiles.algorithms.AffineLine):yfiles.algorithms.YPoint;
       /**
        * Projects an point on the line in direction of the X-axis.
        * @param {yfiles.algorithms.YPoint} p
-       * @returns {yfiles.algorithms.YPoint}
+       * @returns {yfiles.algorithms.YPoint} 
        */
       getXProjection(p:yfiles.algorithms.YPoint):yfiles.algorithms.YPoint;
       /**
        * Projects an point on the line in direction of the Y-axis.
        * @param {yfiles.algorithms.YPoint} p
-       * @returns {yfiles.algorithms.YPoint}
+       * @returns {yfiles.algorithms.YPoint} 
        */
       getYProjection(p:yfiles.algorithms.YPoint):yfiles.algorithms.YPoint;
       /**
@@ -79502,12 +79497,12 @@ declare namespace system{
       getValueAt(position:number):number;
       /**
        * Returns the next segment or <code>null</code> if there is no such segment.
-       * @returns {yfiles.algorithms.BorderLineSegment}
+       * @returns {yfiles.algorithms.BorderLineSegment} 
        */
       next():yfiles.algorithms.BorderLineSegment;
       /**
        * Returns the previous segment or <code>null</code> if there is no such segment.
-       * @returns {yfiles.algorithms.BorderLineSegment}
+       * @returns {yfiles.algorithms.BorderLineSegment} 
        */
       prev():yfiles.algorithms.BorderLineSegment;
       /**
@@ -79603,7 +79598,7 @@ declare namespace system{
       createMin(other:yfiles.algorithms.BorderLine):yfiles.algorithms.BorderLine;
       /**
        * Returns the first segment or <code>null</code> if there is no such segment.
-       * @returns {yfiles.algorithms.BorderLineSegment}
+       * @returns {yfiles.algorithms.BorderLineSegment} 
        */
       firstSegment():yfiles.algorithms.BorderLineSegment;
       /**
@@ -79612,45 +79607,45 @@ declare namespace system{
        * The other one is treated as if the values were all greater.
        * </p>
        * @param {yfiles.algorithms.BorderLine} greater
-       * @returns {number}
+       * @returns {number} 
        */
       getDistanceTo(greater:yfiles.algorithms.BorderLine):number;
       /**
        * Returns the maximum position of the given segment.
        * @param {yfiles.algorithms.BorderLineSegment} s the segment
-       * @returns {number}
+       * @returns {number} 
        */
       getMax(s:yfiles.algorithms.BorderLineSegment):number;
       /**
        * Calculates the maximum value in the interval from->to.
        * @param {number} from
        * @param {number} to
-       * @returns {number}
+       * @returns {number} 
        */
       getMaxValue(from:number,to:number):number;
       /**
        * Returns the minimum position of the given segment.
        * @param {yfiles.algorithms.BorderLineSegment} s the segment
-       * @returns {number}
+       * @returns {number} 
        */
       getMin(s:yfiles.algorithms.BorderLineSegment):number;
       /**
        * Calculates the minimum value in the interval from->to.
        * @param {number} from
        * @param {number} to
-       * @returns {number}
+       * @returns {number} 
        */
       getMinValue(from:number,to:number):number;
       /**
        * Returns the segment at the given position.
        * @param {number} pos the position
-       * @returns {yfiles.algorithms.BorderLineSegment}
+       * @returns {yfiles.algorithms.BorderLineSegment} 
        */
       getSegmentAt(pos:number):yfiles.algorithms.BorderLineSegment;
       /**
        * Returns the slope of the given segment.
        * @param {yfiles.algorithms.BorderLineSegment} s the segment
-       * @returns {number}
+       * @returns {number} 
        */
       getSlope(s:yfiles.algorithms.BorderLineSegment):number;
       /**
@@ -79660,7 +79655,7 @@ declare namespace system{
        * the start of the slope.
        * </p>
        * @param {yfiles.algorithms.BorderLineSegment} s the segment
-       * @returns {number}
+       * @returns {number} 
        */
       getValue(s:yfiles.algorithms.BorderLineSegment):number;
       /**
@@ -79710,7 +79705,7 @@ declare namespace system{
       grow(toMin:number,toMax:number,positive:boolean):void;
       /**
        * Returns the last segment or <code>null</code> if there is no such segment.
-       * @returns {yfiles.algorithms.BorderLineSegment}
+       * @returns {yfiles.algorithms.BorderLineSegment} 
        */
       lastSegment():yfiles.algorithms.BorderLineSegment;
       /**
@@ -79726,13 +79721,13 @@ declare namespace system{
       /**
        * Returns the next segment or <code>null</code> if there is no such segment.
        * @param {yfiles.algorithms.BorderLineSegment} s
-       * @returns {yfiles.algorithms.BorderLineSegment}
+       * @returns {yfiles.algorithms.BorderLineSegment} 
        */
       next(s:yfiles.algorithms.BorderLineSegment):yfiles.algorithms.BorderLineSegment;
       /**
        * Returns the previous segment or <code>null</code> if there is no such segment.
        * @param {yfiles.algorithms.BorderLineSegment} s
-       * @returns {yfiles.algorithms.BorderLineSegment}
+       * @returns {yfiles.algorithms.BorderLineSegment} 
        */
       prev(s:yfiles.algorithms.BorderLineSegment):yfiles.algorithms.BorderLineSegment;
       /**
@@ -79857,7 +79852,7 @@ declare namespace system{
        * @param {yfiles.algorithms.Rectangle2D} r1 the first of a pair of <code>Rectangle2D</code> objects to be intersected with each other
        * @param {yfiles.algorithms.Rectangle2D} r2 the second of a pair of <code>Rectangle2D</code> objects to be intersected with each other
        * @param {yfiles.algorithms.Rectangle2D} dest the <code>Rectangle2D</code> that holds the results of the intersection of <code>r1</code> and <code>r2</code>
-       * @returns {yfiles.algorithms.Rectangle2D}
+       * @returns {yfiles.algorithms.Rectangle2D} 
        * @static
        */
       static calcIntersection(r1:yfiles.algorithms.Rectangle2D,r2:yfiles.algorithms.Rectangle2D,dest:yfiles.algorithms.Rectangle2D):yfiles.algorithms.Rectangle2D;
@@ -79872,7 +79867,7 @@ declare namespace system{
        * @param {yfiles.algorithms.Rectangle2D} r1 the first of a pair of <code>Rectangle2D</code> objects to be combined with each other
        * @param {yfiles.algorithms.Rectangle2D} r2 the second of a pair of <code>Rectangle2D</code> objects to be combined with each other
        * @param {yfiles.algorithms.Rectangle2D} dest the <code>Rectangle2D</code> that holds the results of the union of <code>r1</code> and <code>r2</code>
-       * @returns {yfiles.algorithms.Rectangle2D}
+       * @returns {yfiles.algorithms.Rectangle2D} 
        * @static
        */
       static calcUnion(r1:yfiles.algorithms.Rectangle2D,r2:yfiles.algorithms.Rectangle2D,dest:yfiles.algorithms.Rectangle2D):yfiles.algorithms.Rectangle2D;
@@ -79887,7 +79882,7 @@ declare namespace system{
        * @param {yfiles.algorithms.YPoint} p
        * @param {yfiles.algorithms.YPoint} q
        * @param {yfiles.algorithms.YPoint} r
-       * @returns {boolean}
+       * @returns {boolean} 
        * @static
        */
       static collinear(p:yfiles.algorithms.YPoint,q:yfiles.algorithms.YPoint,r:yfiles.algorithms.YPoint):boolean;
@@ -79899,7 +79894,7 @@ declare namespace system{
        * @param {number} lineY1 the y coordinate of l1
        * @param {number} lineX2 the x coordinate of l2
        * @param {number} lineY2 the y coordinate of l2
-       * @returns {number}
+       * @returns {number} 
        * @static
        */
       static distanceToLineSegment(pointX:number,pointY:number,lineX1:number,lineY1:number,lineX2:number,lineY2:number):number;
@@ -79908,7 +79903,7 @@ declare namespace system{
        * @param {yfiles.algorithms.YPoint} p
        * @param {yfiles.algorithms.YPoint} q
        * @param {yfiles.algorithms.YPoint} r
-       * @returns {boolean}
+       * @returns {boolean} 
        * @static
        */
       static leftTurn(p:yfiles.algorithms.YPoint,q:yfiles.algorithms.YPoint,r:yfiles.algorithms.YPoint):boolean;
@@ -79922,7 +79917,7 @@ declare namespace system{
        * @param {number} y3
        * @param {number} x4
        * @param {number} y4
-       * @returns {boolean}
+       * @returns {boolean} 
        * @static
        */
       static linesIntersect(x1:number,y1:number,x2:number,y2:number,x3:number,y3:number,x4:number,y4:number):boolean;
@@ -79934,7 +79929,7 @@ declare namespace system{
        * @param {number} qy
        * @param {number} rx
        * @param {number} ry
-       * @returns {number}
+       * @returns {number} 
        * @static
        */
       static orientation(px:number,py:number,qx:number,qy:number,rx:number,ry:number):number;
@@ -79970,7 +79965,7 @@ declare namespace system{
        * @param {number} lineY1 the y coordinate of l1
        * @param {number} lineX2 the x coordinate of l2
        * @param {number} lineY2 the y coordinate of l2
-       * @returns {yfiles.algorithms.YPoint}
+       * @returns {yfiles.algorithms.YPoint} 
        * @static
        */
       static projection(pointX:number,pointY:number,lineX1:number,lineY1:number,lineX2:number,lineY2:number):yfiles.algorithms.YPoint;
@@ -79979,7 +79974,7 @@ declare namespace system{
        * @param {yfiles.algorithms.YPoint} p
        * @param {yfiles.algorithms.YPoint} q
        * @param {yfiles.algorithms.YPoint} r
-       * @returns {boolean}
+       * @returns {boolean} 
        * @static
        */
       static rightTurn(p:yfiles.algorithms.YPoint,q:yfiles.algorithms.YPoint,r:yfiles.algorithms.YPoint):boolean;
@@ -79990,21 +79985,21 @@ declare namespace system{
        * @param {yfiles.algorithms.YPoint} b
        * @param {yfiles.algorithms.YPoint} c
        * @param {yfiles.algorithms.YPoint} d
-       * @returns {number}
+       * @returns {number} 
        * @static
        */
       static sideOfCircle(a:yfiles.algorithms.YPoint,b:yfiles.algorithms.YPoint,c:yfiles.algorithms.YPoint,d:yfiles.algorithms.YPoint):number;
       /**
        * Converts the given degree value from radian to angular
        * @param {number} angrad
-       * @returns {number}
+       * @returns {number} 
        * @static
        */
       static toDegrees(angrad:number):number;
       /**
        * Converts the given degree value from angular to radian.
        * @param {number} angdeg
-       * @returns {number}
+       * @returns {number} 
        * @static
        */
       static toRadians(angdeg:number):number;
@@ -80028,6 +80023,39 @@ declare namespace system{
       isInstance(o:Object):boolean;
     };
     /**
+     * This interface describes a 2-dimensional object which has a finite bounding box.
+     * @interface
+     */
+    export interface IPlaneObject extends Object{
+      /**
+       * Gets the smallest Rectangle which contains the object.
+       * @abstract
+       * @type {yfiles.algorithms.YRectangle}
+       */
+      boundingBox:yfiles.algorithms.YRectangle;
+    }
+    var IPlaneObject:{
+      $class:yfiles.lang.Class;
+      isInstance(o:Object):boolean;
+    };
+    /**
+     * This is an interface for a sequence of instances of YPoint.
+     * @interface
+     * @implements {yfiles.algorithms.ICursor}
+     */
+    export interface IPointCursor extends Object,yfiles.algorithms.ICursor{
+      /**
+       * Gets the instance of YPoint the cursor is currently pointing on.
+       * @abstract
+       * @type {yfiles.algorithms.YPoint}
+       */
+      point:yfiles.algorithms.YPoint;
+    }
+    var IPointCursor:{
+      $class:yfiles.lang.Class;
+      isInstance(o:Object):boolean;
+    };
+    /**
      * Double-precision immutable insets representation.
      * @class yfiles.algorithms.Insets
      * @implements {yfiles.lang.ICloneable}
@@ -80044,8 +80072,8 @@ declare namespace system{
        */
       constructor(top:number,left:number,bottom:number,right:number);
       /**
-       *
-       * @returns {Object}
+       * 
+       * @returns {Object} 
        */
       clone():Object;
       /**
@@ -80121,39 +80149,6 @@ declare namespace system{
       static $class:yfiles.lang.Class;
     }
     /**
-     * This interface describes a 2-dimensional object which has a finite bounding box.
-     * @interface
-     */
-    export interface IPlaneObject extends Object{
-      /**
-       * Gets the smallest Rectangle which contains the object.
-       * @abstract
-       * @type {yfiles.algorithms.YRectangle}
-       */
-      boundingBox:yfiles.algorithms.YRectangle;
-    }
-    var IPlaneObject:{
-      $class:yfiles.lang.Class;
-      isInstance(o:Object):boolean;
-    };
-    /**
-     * This is an interface for a sequence of instances of YPoint.
-     * @interface
-     * @implements {yfiles.algorithms.ICursor}
-     */
-    export interface IPointCursor extends Object,yfiles.algorithms.ICursor{
-      /**
-       * Gets the instance of YPoint the cursor is currently pointing on.
-       * @abstract
-       * @type {yfiles.algorithms.YPoint}
-       */
-      point:yfiles.algorithms.YPoint;
-    }
-    var IPointCursor:{
-      $class:yfiles.lang.Class;
-      isInstance(o:Object):boolean;
-    };
-    /**
      * This class represents a line segment in the plane.
      * <p>
      * A line segment is defined by its two end points.
@@ -80221,7 +80216,7 @@ declare namespace system{
        * intersect.
        * @param {yfiles.algorithms.LineSegment} s1 first line segment
        * @param {yfiles.algorithms.LineSegment} s2 second line segment
-       * @returns {yfiles.algorithms.YPoint}
+       * @returns {yfiles.algorithms.YPoint} 
        * @static
        */
       static getIntersection(s1:yfiles.algorithms.LineSegment,s2:yfiles.algorithms.LineSegment):yfiles.algorithms.YPoint;
@@ -80251,13 +80246,13 @@ declare namespace system{
       /**
        * Returns if the projection on the X axis of the line segment covers a certain point on the X Axis.
        * @param {number} x
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       isInXIntervall(x:number):boolean;
       /**
        * Returns if the projection on the Y axis of the line segment covers a certain point on the Y Axis.
        * @param {number} y
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       isInYIntervall(y:number):boolean;
       /**
@@ -80278,12 +80273,12 @@ declare namespace system{
       length():number;
       /**
        * Returns the affine line defined by the end points of the line segment.
-       * @returns {yfiles.algorithms.AffineLine}
+       * @returns {yfiles.algorithms.AffineLine} 
        */
       toAffineLine():yfiles.algorithms.AffineLine;
       /**
        * Returns the vector pointing from the first end point to the second end point of the line segment.
-       * @returns {yfiles.algorithms.YVector}
+       * @returns {yfiles.algorithms.YVector} 
        */
       toYVector():yfiles.algorithms.YVector;
       /**
@@ -80755,9 +80750,9 @@ declare namespace system{
        */
       constructor(width:number,height:number);
       /**
-       *
+       * 
        * @param {Object} o
-       * @returns {number}
+       * @returns {number} 
        */
       compareTo(o:Object):number;
       /**
@@ -81085,7 +81080,7 @@ declare namespace system{
        * Adds two points and returns the result.
        * @param {yfiles.algorithms.YPoint} p1 an arbitrary instance of YPoint.
        * @param {yfiles.algorithms.YPoint} p2 an arbitrary instance of YPoint.
-       * @returns {yfiles.algorithms.YPoint}
+       * @returns {yfiles.algorithms.YPoint} 
        * @static
        */
       static add(p1:yfiles.algorithms.YPoint,p2:yfiles.algorithms.YPoint):yfiles.algorithms.YPoint;
@@ -81096,7 +81091,7 @@ declare namespace system{
        * by ascending y-coordinates.
        * </p>
        * @param {Object} o
-       * @returns {number}
+       * @returns {number} 
        */
       compareTo(o:Object):number;
       /**
@@ -81134,7 +81129,7 @@ declare namespace system{
        * Returns a point that geometrically lies in in the middle of the line formed by the given points.
        * @param {yfiles.algorithms.YPoint} p1 an arbitrary instance of YPoint.
        * @param {yfiles.algorithms.YPoint} p2 an arbitrary instance of YPoint.
-       * @returns {yfiles.algorithms.YPoint}
+       * @returns {yfiles.algorithms.YPoint} 
        * @static
        */
       static midPoint(p1:yfiles.algorithms.YPoint,p2:yfiles.algorithms.YPoint):yfiles.algorithms.YPoint;
@@ -81149,14 +81144,14 @@ declare namespace system{
        * Subtracts two points (p1 - p2) and returns the result.
        * @param {yfiles.algorithms.YPoint} p1 an arbitrary instance of YPoint.
        * @param {yfiles.algorithms.YPoint} p2 an arbitrary instance of YPoint.
-       * @returns {yfiles.algorithms.YPoint}
+       * @returns {yfiles.algorithms.YPoint} 
        * @static
        */
       static subtract(p1:yfiles.algorithms.YPoint,p2:yfiles.algorithms.YPoint):yfiles.algorithms.YPoint;
       /**
        * Returns a copy of the given point with exchanged x- and y-coordinates.
        * @param {yfiles.algorithms.YPoint} p an arbitrary instance of YPoint.
-       * @returns {yfiles.algorithms.YPoint}
+       * @returns {yfiles.algorithms.YPoint} 
        * @static
        */
       static swap(p:yfiles.algorithms.YPoint):yfiles.algorithms.YPoint;
@@ -81218,38 +81213,38 @@ declare namespace system{
       calculateLength():number;
       /**
        * Create a point path with reverse ordering of the points.
-       * @returns {yfiles.algorithms.YPointPath}
+       * @returns {yfiles.algorithms.YPointPath} 
        */
       createReverse():yfiles.algorithms.YPointPath;
       /**
        * Get the points in the path.
-       * @returns {yfiles.algorithms.ICursor}
+       * @returns {yfiles.algorithms.ICursor} 
        */
       cursor():yfiles.algorithms.ICursor;
       /**
        * Returns a line segment in the path.
        * @param {number} i
-       * @returns {yfiles.algorithms.LineSegment}
+       * @returns {yfiles.algorithms.LineSegment} 
        */
       getLineSegment(i:number):yfiles.algorithms.LineSegment;
       /**
        * Get the number of points in the path.
-       * @returns {number}
+       * @returns {number} 
        */
       length():number;
       /**
        * Get the points in the path.
-       * @returns {yfiles.algorithms.ILineSegmentCursor}
+       * @returns {yfiles.algorithms.ILineSegmentCursor} 
        */
       lineSegments():yfiles.algorithms.ILineSegmentCursor;
       /**
        * Get the points in the path.
-       * @returns {yfiles.algorithms.IPointCursor}
+       * @returns {yfiles.algorithms.IPointCursor} 
        */
       points():yfiles.algorithms.IPointCursor;
       /**
        * Get the points in the list as array.
-       * @returns {Array.<yfiles.algorithms.YPoint>}
+       * @returns {Array.<yfiles.algorithms.YPoint>} 
        */
       toArray():yfiles.algorithms.YPoint[];
       /**
@@ -81313,13 +81308,13 @@ declare namespace system{
       /**
        * Checks whether or not this <code>YRectangle</code> contains the given rectangle.
        * @param {yfiles.algorithms.YRectangle} p
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       contains(p:yfiles.algorithms.YRectangle):boolean;
       /**
        * Checks whether or not this <code>YRectangle</code> contains the given point.
        * @param {yfiles.algorithms.YPoint} p
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       contains(p:yfiles.algorithms.YPoint):boolean;
       /**
@@ -81328,7 +81323,7 @@ declare namespace system{
        * @param {number} y
        * @param {number} width
        * @param {number} height
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       contains(x:number,y:number,width:number,height:number):boolean;
       /**
@@ -81373,7 +81368,7 @@ declare namespace system{
        * Returns whether or not the given rectangles intersect.
        * @param {yfiles.algorithms.YRectangle} r1
        * @param {yfiles.algorithms.YRectangle} r2
-       * @returns {boolean}
+       * @returns {boolean} 
        * @static
        */
       static intersects(r1:yfiles.algorithms.YRectangle,r2:yfiles.algorithms.YRectangle):boolean;
@@ -81488,14 +81483,14 @@ declare namespace system{
        * </p>
        * @param {yfiles.algorithms.YVector} v1
        * @param {yfiles.algorithms.YVector} v2
-       * @returns {number}
+       * @returns {number} 
        * @static
        */
       static angle(v1:yfiles.algorithms.YVector,v2:yfiles.algorithms.YVector):number;
       /**
        * Returns this vector with unit length.
        * @param {yfiles.algorithms.YVector} v
-       * @returns {yfiles.algorithms.YVector}
+       * @returns {yfiles.algorithms.YVector} 
        * @static
        */
       static getNormal(v:yfiles.algorithms.YVector):yfiles.algorithms.YVector;
@@ -81520,7 +81515,7 @@ declare namespace system{
        * Returns true if vector v1 is on the right side of v2.
        * @param {yfiles.algorithms.YVector} v1
        * @param {yfiles.algorithms.YVector} v2
-       * @returns {boolean}
+       * @returns {boolean} 
        * @static
        */
       static rightOf(v1:yfiles.algorithms.YVector,v2:yfiles.algorithms.YVector):boolean;
@@ -81590,7 +81585,7 @@ declare namespace system{
       static compare(d1:number,d2:number):number;
       /**
        * Returns a {@link yfiles.collections.IComparer.<T>} that compares to Objects of type Comparable.
-       * @returns {yfiles.collections.IComparer.<Object>}
+       * @returns {yfiles.collections.IComparer.<Object>} 
        * @static
        */
       static createComparableComparer():yfiles.collections.IComparer<Object>;
@@ -81682,7 +81677,7 @@ declare namespace system{
        * Creates a new cursor that provides a logical view on the concatenation of the two given cursors.
        * @param {yfiles.algorithms.ICursor} c1 - first concatenation argument
        * @param {yfiles.algorithms.ICursor} c2 - second concatenation argument
-       * @returns {yfiles.algorithms.ICursor}
+       * @returns {yfiles.algorithms.ICursor} 
        * @static
        */
       static concatenate(c1:yfiles.algorithms.ICursor,c2:yfiles.algorithms.ICursor):yfiles.algorithms.ICursor;
@@ -81767,28 +81762,28 @@ declare namespace system{
       /**
        * Subclasses may override this method to provide access to object values.
        * @param {Object} dataHolder
-       * @returns {Object}
+       * @returns {Object} 
        * @throws {Stubs.Exceptions.NotSupportedError} unless overwritten.
        */
       get(dataHolder:Object):Object;
       /**
        * Subclasses may override this method to provide access to boolean values.
        * @param {Object} dataHolder
-       * @returns {boolean}
+       * @returns {boolean} 
        * @throws {Stubs.Exceptions.NotSupportedError} unless overwritten.
        */
       getBoolean(dataHolder:Object):boolean;
       /**
        * Subclasses may override this method to provide access to integer values.
        * @param {Object} dataHolder
-       * @returns {number}
+       * @returns {number} 
        * @throws {Stubs.Exceptions.NotSupportedError} unless overwritten.
        */
       getInt(dataHolder:Object):number;
       /**
        * Subclasses may override this method to provide access to double values.
        * @param {Object} dataHolder
-       * @returns {number}
+       * @returns {number} 
        * @throws {Stubs.Exceptions.NotSupportedError} unless overwritten.
        */
       getNumber(dataHolder:Object):number;
@@ -81873,7 +81868,7 @@ declare namespace system{
       /**
        * Returns a DataProvider that returns the negated boolean values provided by another data provider.
        * @param {yfiles.algorithms.IDataProvider} data
-       * @returns {yfiles.algorithms.IDataProvider}
+       * @returns {yfiles.algorithms.IDataProvider} 
        * @static
        */
       static createNegatedDataProvider(data:yfiles.algorithms.IDataProvider):yfiles.algorithms.IDataProvider;
@@ -81942,14 +81937,14 @@ declare namespace system{
       /**
        * Returns a DataProvider for edges that return the data provider values bound to their source nodes.
        * @param {yfiles.algorithms.IDataProvider} nodeData
-       * @returns {yfiles.algorithms.IDataProvider}
+       * @returns {yfiles.algorithms.IDataProvider} 
        * @static
        */
       static createSourceDataProvider(nodeData:yfiles.algorithms.IDataProvider):yfiles.algorithms.IDataProvider;
       /**
        * Returns a DataProvider for edges that return the data provider values bound to their target nodes.
        * @param {yfiles.algorithms.IDataProvider} nodeData
-       * @returns {yfiles.algorithms.IDataProvider}
+       * @returns {yfiles.algorithms.IDataProvider} 
        * @static
        */
       static createTargetDataProvider(nodeData:yfiles.algorithms.IDataProvider):yfiles.algorithms.IDataProvider;
@@ -82409,7 +82404,7 @@ declare namespace system{
        * given Map.
        * </p>
        * @param {yfiles.collections.IMap.<Object,Object>} map
-       * @returns {yfiles.algorithms.IDataMap}
+       * @returns {yfiles.algorithms.IDataMap} 
        * @static
        */
       static createDataMap(map:yfiles.collections.IMap<Object,Object>):yfiles.algorithms.IDataMap;
@@ -82420,7 +82415,7 @@ declare namespace system{
        * given Map.
        * </p>
        * @param {yfiles.collections.IMap.<Object,Object>} map
-       * @returns {yfiles.algorithms.IEdgeMap}
+       * @returns {yfiles.algorithms.IEdgeMap} 
        * @static
        */
       static createEdgeMap(map:yfiles.collections.IMap<Object,Object>):yfiles.algorithms.IEdgeMap;
@@ -82429,7 +82424,7 @@ declare namespace system{
        * <p>
        * The preconditions specified in java.util.HashMap apply for the keys and values of this map.
        * </p>
-       * @returns {yfiles.algorithms.IDataMap}
+       * @returns {yfiles.algorithms.IDataMap} 
        * @static
        */
       static createHashedDataMap():yfiles.algorithms.IDataMap;
@@ -82438,7 +82433,7 @@ declare namespace system{
        * <p>
        * The preconditions specified in java.util.HashMap apply for the keys and values of this map.
        * </p>
-       * @returns {yfiles.algorithms.IEdgeMap}
+       * @returns {yfiles.algorithms.IEdgeMap} 
        * @static
        */
       static createHashedEdgeMap():yfiles.algorithms.IEdgeMap;
@@ -82447,7 +82442,7 @@ declare namespace system{
        * <p>
        * The preconditions specified in java.util.HashMap apply for the keys and values of this map.
        * </p>
-       * @returns {yfiles.algorithms.INodeMap}
+       * @returns {yfiles.algorithms.INodeMap} 
        * @static
        */
       static createHashedNodeMap():yfiles.algorithms.INodeMap;
@@ -82480,7 +82475,7 @@ declare namespace system{
        * @param {yfiles.algorithms.IDataProvider} backingProvider
        * @param {yfiles.algorithms.IDataAcceptor} backingAcceptor
        * @param {number} defaultValue
-       * @returns {yfiles.algorithms.INodeMap}
+       * @returns {yfiles.algorithms.INodeMap} 
        * @static
        */
       static createHighPerformanceDoubleMap(backingProvider:yfiles.algorithms.IDataProvider,backingAcceptor:yfiles.algorithms.IDataAcceptor,defaultValue:number):yfiles.algorithms.INodeMap;
@@ -82492,7 +82487,7 @@ declare namespace system{
        * </p>
        * @param {yfiles.algorithms.IDataMap} backingMap
        * @param {number} defaultValue
-       * @returns {yfiles.algorithms.INodeMap}
+       * @returns {yfiles.algorithms.INodeMap} 
        * @static
        */
       static createHighPerformanceDoubleMap(backingMap:yfiles.algorithms.IDataMap,defaultValue:number):yfiles.algorithms.INodeMap;
@@ -82505,7 +82500,7 @@ declare namespace system{
        * @param {yfiles.algorithms.IDataProvider} backingProvider
        * @param {yfiles.algorithms.IDataAcceptor} backingAcceptor
        * @param {number} defaultValue
-       * @returns {yfiles.algorithms.INodeMap}
+       * @returns {yfiles.algorithms.INodeMap} 
        * @static
        */
       static createHighPerformanceIntMap(backingProvider:yfiles.algorithms.IDataProvider,backingAcceptor:yfiles.algorithms.IDataAcceptor,defaultValue:number):yfiles.algorithms.INodeMap;
@@ -82517,7 +82512,7 @@ declare namespace system{
        * </p>
        * @param {yfiles.algorithms.IDataMap} backingMap
        * @param {number} defaultValue
-       * @returns {yfiles.algorithms.INodeMap}
+       * @returns {yfiles.algorithms.INodeMap} 
        * @static
        */
       static createHighPerformanceIntMap(backingMap:yfiles.algorithms.IDataMap,defaultValue:number):yfiles.algorithms.INodeMap;
@@ -82530,7 +82525,7 @@ declare namespace system{
        * @param {yfiles.algorithms.IDataProvider} backingProvider
        * @param {yfiles.algorithms.IDataAcceptor} backingAcceptor
        * @param {Object} defaultValue
-       * @returns {yfiles.algorithms.INodeMap}
+       * @returns {yfiles.algorithms.INodeMap} 
        * @static
        */
       static createHighPerformanceMap(backingProvider:yfiles.algorithms.IDataProvider,backingAcceptor:yfiles.algorithms.IDataAcceptor,defaultValue:Object):yfiles.algorithms.INodeMap;
@@ -82542,7 +82537,7 @@ declare namespace system{
        * </p>
        * @param {yfiles.algorithms.IDataMap} backingMap
        * @param {Object} defaultValue
-       * @returns {yfiles.algorithms.INodeMap}
+       * @returns {yfiles.algorithms.INodeMap} 
        * @static
        */
       static createHighPerformanceMap(backingMap:yfiles.algorithms.IDataMap,defaultValue:Object):yfiles.algorithms.INodeMap;
@@ -82714,7 +82709,7 @@ declare namespace system{
        * given Map.
        * </p>
        * @param {yfiles.collections.IMap.<Object,Object>} map
-       * @returns {yfiles.algorithms.INodeMap}
+       * @returns {yfiles.algorithms.INodeMap} 
        * @static
        */
       static createNodeMap(map:yfiles.collections.IMap<Object,Object>):yfiles.algorithms.INodeMap;
@@ -83973,7 +83968,7 @@ declare namespace system{
        */
       constructor(core:yfiles.layout.ILayoutAlgorithm,gbc:yfiles.layout.IGroupBoundsCalculator);
       /**
-       * Creates a new instance of {@link yfiles.layout.RecursiveGroupLayout} with an optional core layout algorithm.
+       * Creates a new instance of {@link yfiles.layout.RecursiveGroupLayout} with an optional {@link yfiles.layout.LayoutStageBase#coreLayout core layout algorithm}.
        * @param {yfiles.layout.ILayoutAlgorithm} [core=null] The layout algorithm that is applied in each recursion step.
        * @constructor
        */
@@ -84291,7 +84286,7 @@ declare namespace system{
        */
       static translate(graph:yfiles.layout.LayoutGraph,dx:number,dy:number):void;
       /**
-       *
+       * 
        * @type {yfiles.layout.ILayoutAlgorithm}
        */
       coreLayout:yfiles.layout.ILayoutAlgorithm;
@@ -85320,12 +85315,12 @@ declare namespace system{
        */
       constructor();
       /**
-       *
+       * 
        * @param {yfiles.algorithms.YOrientedRectangle} labelBounds
        * @param {yfiles.layout.IEdgeLayout} edgeLayout
        * @param {yfiles.layout.INodeLayout} sourceNode
        * @param {yfiles.layout.INodeLayout} targetNode
-       * @returns {Object}
+       * @returns {Object} 
        */
       createModelParameter(labelBounds:yfiles.algorithms.YOrientedRectangle,edgeLayout:yfiles.layout.IEdgeLayout,sourceNode:yfiles.layout.INodeLayout,targetNode:yfiles.layout.INodeLayout):Object;
       /**
@@ -85341,22 +85336,22 @@ declare namespace system{
        */
       static createPositionParameter(position:number):Object;
       /**
-       *
+       * 
        * @param {yfiles.layout.IEdgeLabelLayout} label
        * @param {yfiles.layout.IEdgeLayout} edgeLayout
        * @param {yfiles.layout.INodeLayout} sourceNode
        * @param {yfiles.layout.INodeLayout} targetNode
-       * @returns {yfiles.algorithms.YList}
+       * @returns {yfiles.algorithms.YList} 
        */
       getLabelCandidates(label:yfiles.layout.IEdgeLabelLayout,edgeLayout:yfiles.layout.IEdgeLayout,sourceNode:yfiles.layout.INodeLayout,targetNode:yfiles.layout.INodeLayout):yfiles.algorithms.YList;
       /**
-       *
+       * 
        * @param {yfiles.algorithms.YDimension} labelSize
        * @param {yfiles.layout.IEdgeLayout} edgeLayout
        * @param {yfiles.layout.INodeLayout} sourceNode
        * @param {yfiles.layout.INodeLayout} targetNode
        * @param {Object} param
-       * @returns {yfiles.algorithms.YOrientedRectangle}
+       * @returns {yfiles.algorithms.YOrientedRectangle} 
        */
       getLabelPlacement(labelSize:yfiles.algorithms.YDimension,edgeLayout:yfiles.layout.IEdgeLayout,sourceNode:yfiles.layout.INodeLayout,targetNode:yfiles.layout.INodeLayout,param:Object):yfiles.algorithms.YOrientedRectangle;
       /**
@@ -85488,25 +85483,25 @@ declare namespace system{
        */
       constructor();
       /**
-       *
+       * 
        * @param {yfiles.algorithms.YOrientedRectangle} labelBounds
        * @param {yfiles.layout.INodeLayout} nodeLayout
-       * @returns {Object}
+       * @returns {Object} 
        */
       createModelParameter(labelBounds:yfiles.algorithms.YOrientedRectangle,nodeLayout:yfiles.layout.INodeLayout):Object;
       /**
-       *
+       * 
        * @param {yfiles.layout.INodeLabelLayout} labelLayout
        * @param {yfiles.layout.INodeLayout} nodeLayout
-       * @returns {yfiles.algorithms.YList}
+       * @returns {yfiles.algorithms.YList} 
        */
       getLabelCandidates(labelLayout:yfiles.layout.INodeLabelLayout,nodeLayout:yfiles.layout.INodeLayout):yfiles.algorithms.YList;
       /**
-       *
+       * 
        * @param {yfiles.algorithms.YDimension} labelSize
        * @param {yfiles.layout.INodeLayout} nodeLayout
        * @param {Object} parameter
-       * @returns {yfiles.algorithms.YOrientedRectangle}
+       * @returns {yfiles.algorithms.YOrientedRectangle} 
        */
       getLabelPlacement(labelSize:yfiles.algorithms.YDimension,nodeLayout:yfiles.layout.INodeLayout,parameter:Object):yfiles.algorithms.YOrientedRectangle;
       /**
@@ -86136,13 +86131,13 @@ declare namespace system{
        */
       getLabelCandidates(labelLayout:yfiles.layout.IEdgeLabelLayout,edgeLayout:yfiles.layout.IEdgeLayout,sourceLayout:yfiles.layout.INodeLayout,targetLayout:yfiles.layout.INodeLayout):yfiles.algorithms.YList;
       /**
-       *
+       * 
        * @param {yfiles.algorithms.YDimension} labelSize
        * @param {yfiles.layout.IEdgeLayout} edgeLayout
        * @param {yfiles.layout.INodeLayout} sourceNode
        * @param {yfiles.layout.INodeLayout} targetNode
        * @param {Object} param
-       * @returns {yfiles.algorithms.YOrientedRectangle}
+       * @returns {yfiles.algorithms.YOrientedRectangle} 
        */
       getLabelPlacement(labelSize:yfiles.algorithms.YDimension,edgeLayout:yfiles.layout.IEdgeLayout,sourceNode:yfiles.layout.INodeLayout,targetNode:yfiles.layout.INodeLayout,param:Object):yfiles.algorithms.YOrientedRectangle;
       /**
@@ -86239,11 +86234,11 @@ declare namespace system{
        */
       getLabelCandidates(labelLayout:yfiles.layout.INodeLabelLayout,nodeLayout:yfiles.layout.INodeLayout):yfiles.algorithms.YList;
       /**
-       *
+       * 
        * @param {yfiles.algorithms.YDimension} labelSize
        * @param {yfiles.layout.INodeLayout} nodeLayout
        * @param {Object} param
-       * @returns {yfiles.algorithms.YOrientedRectangle}
+       * @returns {yfiles.algorithms.YOrientedRectangle} 
        */
       getLabelPlacement(labelSize:yfiles.algorithms.YDimension,nodeLayout:yfiles.layout.INodeLayout,param:Object):yfiles.algorithms.YOrientedRectangle;
       /**
@@ -87991,14 +87986,14 @@ declare namespace system{
       /**
        * Routes inter-edges using {@link yfiles.router.ChannelEdgeRouter}.
        * @param {yfiles.router.ChannelEdgeRouter} [router=null] The router instance to use for the edge routing. If not specified, a internal instance is used.
-       * @returns {yfiles.layout.IPartitionInterEdgeRouter}
+       * @returns {yfiles.layout.IPartitionInterEdgeRouter} 
        * @static
        */
       createChannelInterEdgeRouter?(router?:yfiles.router.ChannelEdgeRouter):yfiles.layout.IPartitionInterEdgeRouter;
       /**
        * Routes inter-edges using {@link yfiles.router.EdgeRouter}.
        * @param {yfiles.router.EdgeRouter} [router=null] The router instance to use for the edge routing. If not specified, a internal instance is used.
-       * @returns {yfiles.layout.IPartitionInterEdgeRouter}
+       * @returns {yfiles.layout.IPartitionInterEdgeRouter} 
        * @static
        */
       createPolylineInterEdgeRouter?(router?:yfiles.router.EdgeRouter):yfiles.layout.IPartitionInterEdgeRouter;
@@ -88256,7 +88251,7 @@ declare namespace system{
        */
       boundingBox:yfiles.algorithms.YRectangle;
       /**
-       *
+       * 
        * @type {Object}
        */
       modelParameter:Object;
@@ -89598,7 +89593,7 @@ declare namespace system{
        */
       constructor(coreLayouter?:yfiles.layout.ILayoutAlgorithm);
       /**
-       *
+       * 
        * @param {yfiles.layout.LayoutGraph} graph
        * @abstract
        */
@@ -91724,9 +91719,9 @@ declare namespace system{
        */
       constructor();
       /**
-       *
+       * 
        * @param {yfiles.layout.LabelCandidate} candidate
-       * @returns {number}
+       * @returns {number} 
        */
       getProfit(candidate:yfiles.layout.LabelCandidate):number;
       static $class:yfiles.lang.Class;
@@ -91757,12 +91752,12 @@ declare namespace system{
        */
       constructor(mode:yfiles.layout.SliderMode);
       /**
-       *
+       * 
        * @param {yfiles.algorithms.YOrientedRectangle} labelBounds
        * @param {yfiles.layout.IEdgeLayout} edgeLayout
        * @param {yfiles.layout.INodeLayout} sourceNode
        * @param {yfiles.layout.INodeLayout} targetNode
-       * @returns {Object}
+       * @returns {Object} 
        */
       createModelParameter(labelBounds:yfiles.algorithms.YOrientedRectangle,edgeLayout:yfiles.layout.IEdgeLayout,sourceNode:yfiles.layout.INodeLayout,targetNode:yfiles.layout.INodeLayout):Object;
       /**
@@ -91779,13 +91774,13 @@ declare namespace system{
        */
       getLabelCandidates(labelLayout:yfiles.layout.IEdgeLabelLayout,edgeLayout:yfiles.layout.IEdgeLayout,sourceLayout:yfiles.layout.INodeLayout,targetLayout:yfiles.layout.INodeLayout):yfiles.algorithms.YList;
       /**
-       *
+       * 
        * @param {yfiles.algorithms.YDimension} labelSize
        * @param {yfiles.layout.IEdgeLayout} edgeLayout
        * @param {yfiles.layout.INodeLayout} sourceNode
        * @param {yfiles.layout.INodeLayout} targetNode
        * @param {Object} para
-       * @returns {yfiles.algorithms.YOrientedRectangle}
+       * @returns {yfiles.algorithms.YOrientedRectangle} 
        */
       getLabelPlacement(labelSize:yfiles.algorithms.YDimension,edgeLayout:yfiles.layout.IEdgeLayout,sourceNode:yfiles.layout.INodeLayout,targetNode:yfiles.layout.INodeLayout,para:Object):yfiles.algorithms.YOrientedRectangle;
       /**
@@ -92097,7 +92092,7 @@ declare namespace system{
       /**
        * Creates a {@link yfiles.layout.IPartitionPlacer} that uses {@link yfiles.layout.ComponentLayout} to place the partitions.
        * @param {yfiles.layout.ComponentLayout} [componentLayout=null] An optional {@link yfiles.layout.ComponentLayout} to use.
-       * @returns {yfiles.layout.IPartitionPlacer}
+       * @returns {yfiles.layout.IPartitionPlacer} 
        * @static
        */
       static createComponentPartitionPlacer(componentLayout?:yfiles.layout.ComponentLayout):yfiles.layout.IPartitionPlacer;
@@ -92106,7 +92101,7 @@ declare namespace system{
        * finding graph partitions.
        * @param {number} [minimumPartitionCount=0] The minimum number of partitions the result should have.
        * @param {number} [maximumPartitionCount=0x7FFFFFFF] The maximum number of partitions the result should have.
-       * @returns {yfiles.layout.IPartitionFinder}
+       * @returns {yfiles.layout.IPartitionFinder} 
        * @static
        */
       static createEdgeBetweennessPartitionFinder(minimumPartitionCount?:number,maximumPartitionCount?:number):yfiles.layout.IPartitionFinder;
@@ -92116,7 +92111,7 @@ declare namespace system{
        * @param {Object} options The parameters to pass.
        * @param {number} [options.minimumPartitionCount=0] The minimum number of partitions the result should have.
        * @param {number} [options.maximumPartitionCount=0x7FFFFFFF] The maximum number of partitions the result should have.
-       * @returns {yfiles.layout.IPartitionFinder}
+       * @returns {yfiles.layout.IPartitionFinder} 
        * @static
        */
       static createEdgeBetweennessPartitionFinder(options:{minimumPartitionCount?:number,maximumPartitionCount?:number}):yfiles.layout.IPartitionFinder;
@@ -92301,27 +92296,27 @@ declare namespace system{
        */
       constructor(keyType:yfiles.lang.Class,mapper:yfiles.collections.IMapper<TKey,TValue>);
       /**
-       *
+       * 
        * @param {Object} dataHolder
-       * @returns {Object}
+       * @returns {Object} 
        */
       get(dataHolder:Object):Object;
       /**
-       *
+       * 
        * @param {Object} dataHolder
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       getBoolean(dataHolder:Object):boolean;
       /**
-       *
+       * 
        * @param {Object} dataHolder
-       * @returns {number}
+       * @returns {number} 
        */
       getInt(dataHolder:Object):number;
       /**
-       *
+       * 
        * @param {Object} dataHolder
-       * @returns {number}
+       * @returns {number} 
        */
       getNumber(dataHolder:Object):number;
       static $class:yfiles.lang.Class;
@@ -92347,25 +92342,25 @@ declare namespace system{
        */
       constructor(keyType1:yfiles.lang.Class,valueType:yfiles.lang.Class,mapper:yfiles.collections.IMapper<K,V>);
       /**
-       *
+       * 
        * @param {Object} dataHolder
        * @param {Object} value
        */
       set(dataHolder:Object,value:Object):void;
       /**
-       *
+       * 
        * @param {Object} dataHolder
        * @param {boolean} value
        */
       setBoolean(dataHolder:Object,value:boolean):void;
       /**
-       *
+       * 
        * @param {Object} dataHolder
        * @param {number} value
        */
       setInt(dataHolder:Object,value:number):void;
       /**
-       *
+       * 
        * @param {Object} dataHolder
        * @param {number} value
        */
@@ -92604,7 +92599,7 @@ declare namespace system{
        * Provides a mapper describing which elements are contained in this {@link yfiles.layout.ItemCollection.<T>}.
        * @param {yfiles.layout.LayoutGraphAdapter} adapter The graph adapter the mapper shall be provided for.
        * @param {yfiles.layout.ILayoutAlgorithm} layout The layout using the item collection.
-       * @returns {yfiles.collections.IMapper.<TItem,boolean>}
+       * @returns {yfiles.collections.IMapper.<TItem,boolean>} 
        */
       provideMapper(adapter:yfiles.layout.LayoutGraphAdapter,layout:yfiles.layout.ILayoutAlgorithm):yfiles.collections.IMapper<TItem,boolean>;
       /**
@@ -92767,7 +92762,7 @@ declare namespace system{
       createMorphAnimation():yfiles.view.IAnimation;
       /**
        * Creates an animation that morphs the layout of all {@link yfiles.graph.ITable}s in the graph.
-       * @returns {yfiles.view.IAnimation}
+       * @returns {yfiles.view.IAnimation} 
        * @see yfiles.view.TableAnimation
        * @see yfiles.layout.LayoutExecutor#configureTableLayout
        * @protected
@@ -92848,7 +92843,7 @@ declare namespace system{
        * To just skip the animation but let the calculation finish normally, the {@link yfiles.layout.LayoutExecutor#duration} can be set to zero at any time before the
        * animation was started.
        * </p>
-       * @returns {Promise.<Object>}
+       * @returns {Promise.<Object>} 
        */
       stop():Promise<Object>;
       /**
@@ -93067,7 +93062,7 @@ declare namespace system{
        * @param {yfiles.lang.Class} keyType The type of the key to use.
        * @param {Object} dataKey The look-up key to register the data provider with.
        * @param {yfiles.collections.IMapper.<K,V>} mapper The mapper wrapped as data provider.
-       * @returns {yfiles.algorithms.IDataProvider}
+       * @returns {yfiles.algorithms.IDataProvider} 
        * @template K,V
        */
       addDataProvider<K,V>(keyType:yfiles.lang.Class,valueType:yfiles.lang.Class,dataKey:Object,mapper:yfiles.collections.IMapper<K,V>):yfiles.algorithms.IDataProvider;
@@ -93133,26 +93128,26 @@ declare namespace system{
        */
       createNodeLayout(node:yfiles.graph.INode):yfiles.layout.INodeLayout;
       /**
-       *
-       * @returns {yfiles.collections.IEnumerable.<Object>}
+       * 
+       * @returns {yfiles.collections.IEnumerable.<Object>} 
        */
       edgeObjects():yfiles.collections.IEnumerable<Object>;
       /**
-       *
+       * 
        * @param {Object} dataKey
-       * @returns {yfiles.algorithms.IDataProvider}
+       * @returns {yfiles.algorithms.IDataProvider} 
        */
       getDataProvider(dataKey:Object):yfiles.algorithms.IDataProvider;
       /**
-       *
+       * 
        * @param {Object} edge
-       * @returns {Array.<yfiles.layout.IEdgeLabelLayout>}
+       * @returns {Array.<yfiles.layout.IEdgeLabelLayout>} 
        */
       getEdgeLabelLayout(edge:Object):yfiles.layout.IEdgeLabelLayout[];
       /**
-       *
+       * 
        * @param {Object} edge
-       * @returns {yfiles.layout.IEdgeLayout}
+       * @returns {yfiles.layout.IEdgeLayout} 
        */
       getEdgeLayout(edge:Object):yfiles.layout.IEdgeLayout;
       /**
@@ -93179,32 +93174,32 @@ declare namespace system{
        */
       getLabelCandidateDescriptorProvider(graph:yfiles.graph.IGraph):yfiles.graph.ILabelCandidateDescriptorProvider;
       /**
-       *
+       * 
        * @param {Object} node
-       * @returns {Array.<yfiles.layout.INodeLabelLayout>}
+       * @returns {Array.<yfiles.layout.INodeLabelLayout>} 
        */
       getNodeLabelLayout(node:Object):yfiles.layout.INodeLabelLayout[];
       /**
-       *
+       * 
        * @param {Object} o
-       * @returns {yfiles.layout.INodeLayout}
+       * @returns {yfiles.layout.INodeLayout} 
        */
       getNodeLayout(o:Object):yfiles.layout.INodeLayout;
       /**
-       *
+       * 
        * @param {Object} edgeObject
-       * @returns {Object}
+       * @returns {Object} 
        */
       getSource(edgeObject:Object):Object;
       /**
-       *
+       * 
        * @param {Object} edgeObject
-       * @returns {Object}
+       * @returns {Object} 
        */
       getTarget(edgeObject:Object):Object;
       /**
-       *
-       * @returns {yfiles.collections.IEnumerable.<Object>}
+       * 
+       * @returns {yfiles.collections.IEnumerable.<Object>} 
        */
       nodeObjects():yfiles.collections.IEnumerable<Object>;
       /**
@@ -93430,7 +93425,7 @@ declare namespace system{
        */
       fixPorts:boolean;
       /**
-       *
+       * 
        * @type {Array.<Object>}
        */
       dataProviderKeys:Object[];
@@ -98075,7 +98070,7 @@ declare namespace system{
        * will return <code>false</code>.
        * </p>
        * @param {yfiles.algorithms.IDataProvider} nodePlacerMap a {@link yfiles.algorithms.IDataProvider} containing the corresponding {@link yfiles.tree.INodePlacer}s for the node
-       * @returns {yfiles.algorithms.IDataProvider}
+       * @returns {yfiles.algorithms.IDataProvider} 
        * @static
        */
       static createLeftRightDataProvider(nodePlacerMap:yfiles.algorithms.IDataProvider):yfiles.algorithms.IDataProvider;
@@ -98229,7 +98224,7 @@ declare namespace system{
        * </p>
        * @param {Object} edge1 the first edge
        * @param {Object} edge2 the second edge
-       * @returns {number}
+       * @returns {number} 
        * @see yfiles.tree.NodeOrderComparer#NODE_ORDER_COMPARABLE_DP_KEY
        */
       compare(edge1:Object,edge2:Object):number;
@@ -98933,7 +98928,7 @@ declare namespace system{
        */
       static DUMMY_NODE_DP_KEY:yfiles.algorithms.NodeDpKey<boolean>;
       /**
-       *
+       * 
        * @type {yfiles.layout.ILayoutAlgorithm}
        */
       coreLayout:yfiles.layout.ILayoutAlgorithm;
@@ -100484,7 +100479,7 @@ declare namespace system{
        */
       constructor();
       /**
-       *
+       * 
        * @param {yfiles.layout.LayoutGraph} graph
        * @param {yfiles.hierarchic.ILayers} layers
        * @param {yfiles.hierarchic.ILayoutDataProvider} ldp
@@ -100503,7 +100498,7 @@ declare namespace system{
        */
       getMinDistance(graph:yfiles.layout.LayoutGraph,layer:yfiles.hierarchic.ILayer,ldp:yfiles.hierarchic.ILayoutDataProvider,left:yfiles.algorithms.Node,right:yfiles.algorithms.Node):number;
       /**
-       *
+       * 
        * @param {yfiles.layout.LayoutGraph} graph
        * @param {yfiles.hierarchic.ILayers} layers
        * @param {yfiles.hierarchic.ILayoutDataProvider} ldp
@@ -100562,45 +100557,6 @@ declare namespace system{
       static $class:yfiles.lang.Class;
     }
     /**
-     * A default implementation of a {@link yfiles.hierarchic.ILayeredComponentsMerger} that provides simple default behaviors.
-     * <p>
-     * Instances of this class are used internally by {@link yfiles.hierarchic.HierarchicLayoutCore} and {@link yfiles.hierarchic.MultiComponentLayerer}
-     * when e.g. the graph is grouped or it consists of more than one connected component.
-     * </p>
-     * @class yfiles.hierarchic.DefaultLayeredComponentsMerger
-     * @implements {yfiles.hierarchic.ILayeredComponentsMerger}
-     */
-    export interface DefaultLayeredComponentsMerger extends Object,yfiles.hierarchic.ILayeredComponentsMerger{}
-    export class DefaultLayeredComponentsMerger {
-      /**
-       * Creates a new instance of {@link yfiles.hierarchic.DefaultLayeredComponentsMerger} using the given merging policy.
-       * @param {yfiles.hierarchic.MergingPolicy} policy one of the predefined merging constants
-       * @throws {Stubs.Exceptions.ArgumentError} if an unknown policy is given
-       * @constructor
-       */
-      constructor(policy:yfiles.hierarchic.MergingPolicy);
-      /**
-       * Creates a new instance of {@link yfiles.hierarchic.DefaultLayeredComponentsMerger} with default settings.
-       * @constructor
-       */
-      constructor();
-      /**
-       *
-       * @param {yfiles.layout.LayoutGraph} graph
-       * @param {yfiles.hierarchic.ILayoutDataProvider} ldp
-       * @param {yfiles.hierarchic.ILayers} srcLayers
-       * @param {yfiles.hierarchic.ILayers} targetLayers
-       */
-      merge(graph:yfiles.layout.LayoutGraph,ldp:yfiles.hierarchic.ILayoutDataProvider,srcLayers:yfiles.hierarchic.ILayers,targetLayers:yfiles.hierarchic.ILayers):void;
-      /**
-       * Gets or sets the merging policy constant as defined in {@link yfiles.hierarchic.DefaultLayeredComponentsMerger}.
-       * @throws {Stubs.Exceptions.ArgumentError} if an unknown policy is given
-       * @type {yfiles.hierarchic.MergingPolicy}
-       */
-      policy:yfiles.hierarchic.MergingPolicy;
-      static $class:yfiles.lang.Class;
-    }
-    /**
      * This class is a {@link yfiles.hierarchic.ISequencer} implementation that performs the second phase of the Sugiyama algorithm.
      * <p>
      * It minimizes the crossings in the diagram by using either the barycentric or median heuristic.
@@ -100616,7 +100572,7 @@ declare namespace system{
        */
       constructor();
       /**
-       *
+       * 
        * @param {yfiles.layout.LayoutGraph} graph
        * @param {yfiles.hierarchic.ILayers} glayers
        * @param {yfiles.hierarchic.ILayoutDataProvider} ldp
@@ -100666,6 +100622,45 @@ declare namespace system{
        * @type {number}
        */
       randomizationRounds:number;
+      static $class:yfiles.lang.Class;
+    }
+    /**
+     * A default implementation of a {@link yfiles.hierarchic.ILayeredComponentsMerger} that provides simple default behaviors.
+     * <p>
+     * Instances of this class are used internally by {@link yfiles.hierarchic.HierarchicLayoutCore} and {@link yfiles.hierarchic.MultiComponentLayerer}
+     * when e.g. the graph is grouped or it consists of more than one connected component.
+     * </p>
+     * @class yfiles.hierarchic.DefaultLayeredComponentsMerger
+     * @implements {yfiles.hierarchic.ILayeredComponentsMerger}
+     */
+    export interface DefaultLayeredComponentsMerger extends Object,yfiles.hierarchic.ILayeredComponentsMerger{}
+    export class DefaultLayeredComponentsMerger {
+      /**
+       * Creates a new instance of {@link yfiles.hierarchic.DefaultLayeredComponentsMerger} using the given merging policy.
+       * @param {yfiles.hierarchic.MergingPolicy} policy one of the predefined merging constants
+       * @throws {Stubs.Exceptions.ArgumentError} if an unknown policy is given
+       * @constructor
+       */
+      constructor(policy:yfiles.hierarchic.MergingPolicy);
+      /**
+       * Creates a new instance of {@link yfiles.hierarchic.DefaultLayeredComponentsMerger} with default settings.
+       * @constructor
+       */
+      constructor();
+      /**
+       * 
+       * @param {yfiles.layout.LayoutGraph} graph
+       * @param {yfiles.hierarchic.ILayoutDataProvider} ldp
+       * @param {yfiles.hierarchic.ILayers} srcLayers
+       * @param {yfiles.hierarchic.ILayers} targetLayers
+       */
+      merge(graph:yfiles.layout.LayoutGraph,ldp:yfiles.hierarchic.ILayoutDataProvider,srcLayers:yfiles.hierarchic.ILayers,targetLayers:yfiles.hierarchic.ILayers):void;
+      /**
+       * Gets or sets the merging policy constant as defined in {@link yfiles.hierarchic.DefaultLayeredComponentsMerger}.
+       * @throws {Stubs.Exceptions.ArgumentError} if an unknown policy is given
+       * @type {yfiles.hierarchic.MergingPolicy}
+       */
+      policy:yfiles.hierarchic.MergingPolicy;
       static $class:yfiles.lang.Class;
     }
     /**
@@ -101712,15 +101707,15 @@ declare namespace system{
      * </p>
      * <ul>
      * <li>
-     * <b>Layering</b> � The nodes are distributed into layers by means of {@link yfiles.hierarchic.HierarchicLayout#fromScratchLayerer} or
+     * <b>Layering</b> – The nodes are distributed into layers by means of {@link yfiles.hierarchic.HierarchicLayout#fromScratchLayerer} or
      * {@link yfiles.hierarchic.HierarchicLayout#fixedElementsLayerer}, respectively. If the layout orientation is top-to-bottom, the nodes in each layer are arranged horizontally while the
      * layers are ordered vertically top-to-bottom.
      * </li>
      * <li>
-     * <b>Sequencing</b> � The order of the nodes in each layer is determined such that the number of edge crossings is as small as possible. To
+     * <b>Sequencing</b> – The order of the nodes in each layer is determined such that the number of edge crossings is as small as possible. To
      * specify the sequencing algorithm, use {@link yfiles.hierarchic.HierarchicLayout#fromScratchSequencer} or {@link yfiles.hierarchic.HierarchicLayout#fixedElementsSequencer}.
      * </li>
-     * <li><b>Drawing</b> � The layout algorithm assigns the final coordinates to all nodes and routes the edges.</li>
+     * <li><b>Drawing</b> – The layout algorithm assigns the final coordinates to all nodes and routes the edges.</li>
      * </ul>
      * <p>
      * <b>Features</b>
@@ -102403,15 +102398,15 @@ declare namespace system{
      * </p>
      * <ul>
      * <li>
-     * <b>Layering</b> � The nodes are distributed into layers by means of
+     * <b>Layering</b> – The nodes are distributed into layers by means of
      * {@link yfiles.hierarchic.HierarchicLayoutCore#layerer}. If the layout orientation is top-to-bottom, the nodes in each layer are arranged horizontally while the layers are
      * ordered vertically top-to-bottom.
      * </li>
      * <li>
-     * <b>Sequencing</b> � The order of the nodes in each layer is determined such that the number of edge crossings is as small as possible. To
+     * <b>Sequencing</b> – The order of the nodes in each layer is determined such that the number of edge crossings is as small as possible. To
      * specify the sequencing algorithm, use {@link yfiles.hierarchic.HierarchicLayoutCore#sequencer}.
      * </li>
-     * <li><b>Drawing</b> � The layout algorithm assigns the final coordinates to all nodes and routes the edges.</li>
+     * <li><b>Drawing</b> – The layout algorithm assigns the final coordinates to all nodes and routes the edges.</li>
      * </ul>
      * <p>
      * <b>Features</b>
@@ -103659,7 +103654,7 @@ declare namespace system{
       /**
        * Destroys a proxy {@link yfiles.algorithms.Node} created using CreateProxyNode for the drawing phase.
        * @param {yfiles.algorithms.Node} proxyNode the proxy {@link yfiles.algorithms.Node} to be destroyed
-       * @returns {yfiles.algorithms.Edge}
+       * @returns {yfiles.algorithms.Edge} 
        * @abstract
        */
       destroyProxyNode(proxyNode:yfiles.algorithms.Node):yfiles.algorithms.Edge;
@@ -104350,7 +104345,7 @@ declare namespace system{
        */
       constructor(singleComponentLayerer:yfiles.hierarchic.ILayerer);
       /**
-       *
+       * 
        * @param {yfiles.layout.LayoutGraph} graph
        * @param {yfiles.hierarchic.ILayers} layers
        * @param {yfiles.hierarchic.ILayoutDataProvider} ldp
@@ -104584,7 +104579,7 @@ declare namespace system{
       /**
        * Returns the data provider that provides the port candidate sets for nodes.
        * @param {yfiles.layout.LayoutGraph} graph The graph that stores the data provider
-       * @returns {yfiles.algorithms.IDataProvider}
+       * @returns {yfiles.algorithms.IDataProvider} 
        * @protected
        */
       getPortCandidateSetDataProvider(graph:yfiles.layout.LayoutGraph):yfiles.algorithms.IDataProvider;
@@ -104690,7 +104685,7 @@ declare namespace system{
        * @param {yfiles.hierarchic.ILayoutDataProvider} ldp the {@link yfiles.hierarchic.ILayoutDataProvider} implementation which provides access to the {@link yfiles.hierarchic.INodeData} and {@link yfiles.hierarchic.IEdgeData}
        * instances
        * @param {yfiles.hierarchic.IItemFactory} itemFactory the {@link yfiles.hierarchic.IItemFactory factory} that sets the temporary port constraints
-       * @returns {yfiles.hierarchic.PortConstraintOptimizerSameLayerData}
+       * @returns {yfiles.hierarchic.PortConstraintOptimizerSameLayerData} 
        * @see yfiles.hierarchic.IItemFactory#setTemporaryPortConstraint
        * @protected
        */
@@ -105042,7 +105037,7 @@ declare namespace system{
     export class SimplexNodePlacer {
       constructor();
       /**
-       *
+       * 
        * @param {yfiles.layout.LayoutGraph} graph
        * @param {yfiles.hierarchic.ILayoutDataProvider} layoutDataProvider
        * @param {yfiles.hierarchic.ILayers} layers
@@ -105064,7 +105059,7 @@ declare namespace system{
        */
       assignNodesToSublayer(layerNodes:yfiles.algorithms.NodeList,ldp:yfiles.hierarchic.ILayoutDataProvider,graph:yfiles.layout.LayoutGraph,lowerSublayer:yfiles.algorithms.INodeMap):void;
       /**
-       *
+       * 
        * @param {yfiles.layout.LayoutGraph} graph
        * @param {yfiles.hierarchic.ILayoutDataProvider} layoutDataProvider
        * @param {yfiles.hierarchic.ILayers} layers
@@ -105082,7 +105077,7 @@ declare namespace system{
        * @param {yfiles.algorithms.Node} node the given node
        * @param {number} layerIndex the index of the layer
        * @param {number} minLayerHeight the minimum height of the layer
-       * @returns {number}
+       * @returns {number} 
        * @protected
        */
       getLayerAlignment(graph:yfiles.layout.LayoutGraph,ldp:yfiles.hierarchic.ILayoutDataProvider,node:yfiles.algorithms.Node,layerIndex:number,minLayerHeight:number):number;
@@ -105291,7 +105286,7 @@ declare namespace system{
       /**
        * Implements the {@link yfiles.lang.IComparable} interface using the {@link yfiles.hierarchic.SwimlaneDescriptor#comparer} and {@link yfiles.hierarchic.SwimlaneDescriptor#clientObject} fields.
        * @param {Object} o
-       * @returns {number}
+       * @returns {number} 
        */
       compareTo(o:Object):number;
       /**
@@ -105471,24 +105466,24 @@ declare namespace system{
        */
       constructor();
       /**
-       *
+       * 
        * @param {yfiles.layout.LayoutGraph} graph
        * @param {yfiles.hierarchic.ILayers} layers
        * @param {yfiles.hierarchic.ILayoutDataProvider} ldp
        */
       dispose(graph:yfiles.layout.LayoutGraph,layers:yfiles.hierarchic.ILayers,ldp:yfiles.hierarchic.ILayoutDataProvider):void;
       /**
-       *
+       * 
        * @param {yfiles.layout.LayoutGraph} graph
        * @param {yfiles.hierarchic.ILayer} layer
        * @param {yfiles.hierarchic.ILayoutDataProvider} ldp
        * @param {yfiles.algorithms.Node} left
        * @param {yfiles.algorithms.Node} right
-       * @returns {number}
+       * @returns {number} 
        */
       getMinDistance(graph:yfiles.layout.LayoutGraph,layer:yfiles.hierarchic.ILayer,ldp:yfiles.hierarchic.ILayoutDataProvider,left:yfiles.algorithms.Node,right:yfiles.algorithms.Node):number;
       /**
-       *
+       * 
        * @param {yfiles.layout.LayoutGraph} graph
        * @param {yfiles.hierarchic.ILayers} layers
        * @param {yfiles.hierarchic.ILayoutDataProvider} ldp
@@ -106245,7 +106240,7 @@ declare namespace system{
        */
       static FIXED_NODE_DP_KEY:yfiles.algorithms.NodeDpKey<boolean>;
       /**
-       *
+       * 
        * @type {yfiles.layout.ILayoutAlgorithm}
        */
       coreLayout:yfiles.layout.ILayoutAlgorithm;
@@ -107726,7 +107721,7 @@ declare namespace system{
        */
       minimumNodeDistance:number;
       /**
-       *
+       * 
        * @type {yfiles.layout.ILayoutAlgorithm}
        */
       coreLayout:yfiles.layout.ILayoutAlgorithm;
@@ -107834,7 +107829,7 @@ declare namespace system{
        */
       splitNodeSize:number;
       /**
-       *
+       * 
        * @type {yfiles.layout.ILayoutAlgorithm}
        */
       coreLayout:yfiles.layout.ILayoutAlgorithm;
@@ -109135,7 +109130,7 @@ declare namespace system{
     export interface EdgeRouter extends yfiles.layout.LayoutStageBase{}
     export class EdgeRouter {
       /**
-       * Creates a new {@link yfiles.router.EdgeRouter} instance with an optional core layout algorithm.
+       * Creates a new {@link yfiles.router.EdgeRouter} instance with an optional {@link yfiles.layout.LayoutStageBase#coreLayout core layout algorithm}.
        * @param {yfiles.layout.ILayoutAlgorithm} [core=null] The core layout algorithm.
        * @constructor
        */
@@ -109779,21 +109774,21 @@ declare namespace system{
        */
       constructor();
       /**
-       *
+       * 
        */
       cleanup():void;
       /**
-       *
+       * 
        * @param {yfiles.router.PartitionCell} createdCell
        */
       onCellCreated(createdCell:yfiles.router.PartitionCell):void;
       /**
-       *
+       * 
        * @param {yfiles.router.PartitionCell} finalizedCell
        */
       onCellFinalized(finalizedCell:yfiles.router.PartitionCell):void;
       /**
-       *
+       * 
        * @param {yfiles.router.PartitionCell} cell
        * @param {yfiles.collections.IList.<Object>} subCells
        */
@@ -109990,6 +109985,102 @@ declare namespace system{
       isInstance(o:Object):boolean;
     };
     /**
+     * This class implements a {@link yfiles.router.IPartition} that takes a list of {@link yfiles.router.Obstacle}s as input to subdivide an
+     * area into {@link yfiles.router.PartitionCell}s.
+     * <p>
+     * Implementations have to satisfy the following condition for each pair of {@link yfiles.router.Obstacle} and
+     * {@link yfiles.router.PartitionCell}:
+     * </p>
+     * <ul>
+     * <li>
+     * {@link yfiles.router.Obstacle}s either completely cover {@link yfiles.router.PartitionCell}s or do not intersect
+     * {@link yfiles.router.PartitionCell}s at all.
+     * </li>
+     * </ul>
+     * <p>
+     * {@graph {"ann":{"s":[40,40],"d":1},"styles":{"6":{"s":"#0000ff", "f":null}},"n":[[380,280,[[394.66,309.35,10.67,18.7,"1"]]],[580,400,[[594.66,429.35,10.67,18.7,"2"]]],[240.2,280,139.8,40,6],[240.2,159.2,179.8,120.8,6],[240.2,320,179.95,280,6],[420.15,440,200,160,6],[420.15,400,159.85,40,6],[420.15,159.2,319.2,240.8,6],[620,400,119.35,200,6]],"e":[[0,1,[400,420]]],"vp":[240.0,159.0,500.0,441.0]}} Example of an {@link yfiles.router.IObstaclePartition} of a graph consisting of two nodes connected by one edge. The two nodes
+     * are considered to be obstacles. The colored partition cells subdivide the area such that each obstacle either completely
+     * covers a partition cell or does not intersect with a partition cell.
+     * </p>
+     * @interface
+     * @implements {yfiles.router.IPartition}
+     */
+    export interface IObstaclePartition extends Object,yfiles.router.IPartition{
+      /**
+       * Clears the partition data such that the {@link yfiles.router.IObstaclePartition} can be reused and {@link yfiles.router.IObstaclePartition#init initialized} with new
+       * {@link yfiles.router.Obstacle}s.
+       * @see yfiles.router.IObstaclePartition#init
+       * @abstract
+       */
+      clear():void;
+      /**
+       * Returns all {@link yfiles.router.PartitionCell}s that are completely covered by the given {@link yfiles.router.Obstacle}.
+       * @param {yfiles.router.Obstacle} obstacle the obstacle for which the covered cells will be returned
+       * @returns {yfiles.collections.IList.<Object>} an unmodifiable list of {@link yfiles.router.PartitionCell} instances that are completely covered by the given obstacle
+       * @abstract
+       */
+      getCellsForObstacle(obstacle:yfiles.router.Obstacle):yfiles.collections.IList<Object>;
+      /**
+       * Returns all {@link yfiles.router.Obstacle}s that cover the given {@link yfiles.router.PartitionCell}.
+       * @param {yfiles.router.PartitionCell} cell the partition cell for which the obstacles will be returned
+       * @returns {yfiles.collections.IList.<Object>} an unmodifiable list of {@link yfiles.router.Obstacle} instances that cover the given cell
+       * @abstract
+       */
+      getObstacles(cell:yfiles.router.PartitionCell):yfiles.collections.IList<Object>;
+      /**
+       * Initializes a new {@link yfiles.router.IObstaclePartition} of the area with the given bounds using the given list of
+       * {@link yfiles.router.Obstacle}s.
+       * <p>
+       * Unused partitions must be cleared using method {@link yfiles.router.IObstaclePartition#clear}.
+       * </p>
+       * @param {yfiles.collections.IList.<Object>} obstacles a list of {@link yfiles.router.Obstacle}s that have to be considered by the partition
+       * @param {yfiles.algorithms.YRectangle} bounds the bounds of the partition
+       * @see yfiles.router.IObstaclePartition#clear
+       * @abstract
+       */
+      init(obstacles:yfiles.collections.IList<Object>,bounds:yfiles.algorithms.YRectangle):void;
+    }
+    var IObstaclePartition:{
+      $class:yfiles.lang.Class;
+      isInstance(o:Object):boolean;
+    };
+    /**
+     * This class divides a rectangular area into one or more {@link yfiles.router.PartitionCell}s.
+     * <p>
+     * {@link yfiles.router.PartitionCell}s have to be disjoint. The union of all
+     * {@link yfiles.router.PartitionCell}s covers the original area.
+     * </p>
+     * @interface
+     */
+    export interface IPartition extends Object{
+      /**
+       * Returns a list of all {@link yfiles.router.PartitionCell}s that intersect or cover the given rectangle.
+       * @param {yfiles.algorithms.YRectangle} rect the rectangular area whose (partially) covered cells will be returned
+       * @returns {yfiles.collections.IList.<Object>} a list of {@link yfiles.router.PartitionCell}s that (partially) cover the given rectangular area
+       * @abstract
+       */
+      getCells(rect:yfiles.algorithms.YRectangle):yfiles.collections.IList<Object>;
+      /**
+       * Returns a list of all
+       * {@link yfiles.router.PartitionCell}s that are neighbors of the given cell, i.e., those cells that have a common border segment
+       * with the given cell.
+       * @param {yfiles.router.PartitionCell} cell the cell whose neighbors will be returned
+       * @returns {yfiles.collections.IList.<Object>} a list of {@link yfiles.router.PartitionCell}s that are neighbors of the given cell
+       * @abstract
+       */
+      getNeighbors(cell:yfiles.router.PartitionCell):yfiles.collections.IList<Object>;
+      /**
+       * Gets the bounds of the original rectangular area that is partitioned.
+       * @abstract
+       * @type {yfiles.algorithms.YRectangle}
+       */
+      bounds:yfiles.algorithms.YRectangle;
+    }
+    var IPartition:{
+      $class:yfiles.lang.Class;
+      isInstance(o:Object):boolean;
+    };
+    /**
      * This class represents a one-dimensional closed interval.
      * @class yfiles.router.Interval
      */
@@ -110104,7 +110195,7 @@ declare namespace system{
       /**
        * Returns the {@link yfiles.router.Interval interval} bound that is closest to the given value.
        * @param {number} value the value for which the closest interval bound will be returned
-       * @returns {number}
+       * @returns {number} 
        * <ul>
        * <li>the <code>value</code>, if the given value lies within the interval, or</li>
        * <li>the lower bound, if the given value is smaller than or equal to the lower bound, or</li>
@@ -110165,102 +110256,6 @@ declare namespace system{
       size:number;
       static $class:yfiles.lang.Class;
     }
-    /**
-     * This class implements a {@link yfiles.router.IPartition} that takes a list of {@link yfiles.router.Obstacle}s as input to subdivide an
-     * area into {@link yfiles.router.PartitionCell}s.
-     * <p>
-     * Implementations have to satisfy the following condition for each pair of {@link yfiles.router.Obstacle} and
-     * {@link yfiles.router.PartitionCell}:
-     * </p>
-     * <ul>
-     * <li>
-     * {@link yfiles.router.Obstacle}s either completely cover {@link yfiles.router.PartitionCell}s or do not intersect
-     * {@link yfiles.router.PartitionCell}s at all.
-     * </li>
-     * </ul>
-     * <p>
-     * {@graph {"ann":{"s":[40,40],"d":1},"styles":{"6":{"s":"#0000ff", "f":null}},"n":[[380,280,[[394.66,309.35,10.67,18.7,"1"]]],[580,400,[[594.66,429.35,10.67,18.7,"2"]]],[240.2,280,139.8,40,6],[240.2,159.2,179.8,120.8,6],[240.2,320,179.95,280,6],[420.15,440,200,160,6],[420.15,400,159.85,40,6],[420.15,159.2,319.2,240.8,6],[620,400,119.35,200,6]],"e":[[0,1,[400,420]]],"vp":[240.0,159.0,500.0,441.0]}} Example of an {@link yfiles.router.IObstaclePartition} of a graph consisting of two nodes connected by one edge. The two nodes
-     * are considered to be obstacles. The colored partition cells subdivide the area such that each obstacle either completely
-     * covers a partition cell or does not intersect with a partition cell.
-     * </p>
-     * @interface
-     * @implements {yfiles.router.IPartition}
-     */
-    export interface IObstaclePartition extends Object,yfiles.router.IPartition{
-      /**
-       * Clears the partition data such that the {@link yfiles.router.IObstaclePartition} can be reused and {@link yfiles.router.IObstaclePartition#init initialized} with new
-       * {@link yfiles.router.Obstacle}s.
-       * @see yfiles.router.IObstaclePartition#init
-       * @abstract
-       */
-      clear():void;
-      /**
-       * Returns all {@link yfiles.router.PartitionCell}s that are completely covered by the given {@link yfiles.router.Obstacle}.
-       * @param {yfiles.router.Obstacle} obstacle the obstacle for which the covered cells will be returned
-       * @returns {yfiles.collections.IList.<Object>} an unmodifiable list of {@link yfiles.router.PartitionCell} instances that are completely covered by the given obstacle
-       * @abstract
-       */
-      getCellsForObstacle(obstacle:yfiles.router.Obstacle):yfiles.collections.IList<Object>;
-      /**
-       * Returns all {@link yfiles.router.Obstacle}s that cover the given {@link yfiles.router.PartitionCell}.
-       * @param {yfiles.router.PartitionCell} cell the partition cell for which the obstacles will be returned
-       * @returns {yfiles.collections.IList.<Object>} an unmodifiable list of {@link yfiles.router.Obstacle} instances that cover the given cell
-       * @abstract
-       */
-      getObstacles(cell:yfiles.router.PartitionCell):yfiles.collections.IList<Object>;
-      /**
-       * Initializes a new {@link yfiles.router.IObstaclePartition} of the area with the given bounds using the given list of
-       * {@link yfiles.router.Obstacle}s.
-       * <p>
-       * Unused partitions must be cleared using method {@link yfiles.router.IObstaclePartition#clear}.
-       * </p>
-       * @param {yfiles.collections.IList.<Object>} obstacles a list of {@link yfiles.router.Obstacle}s that have to be considered by the partition
-       * @param {yfiles.algorithms.YRectangle} bounds the bounds of the partition
-       * @see yfiles.router.IObstaclePartition#clear
-       * @abstract
-       */
-      init(obstacles:yfiles.collections.IList<Object>,bounds:yfiles.algorithms.YRectangle):void;
-    }
-    var IObstaclePartition:{
-      $class:yfiles.lang.Class;
-      isInstance(o:Object):boolean;
-    };
-    /**
-     * This class divides a rectangular area into one or more {@link yfiles.router.PartitionCell}s.
-     * <p>
-     * {@link yfiles.router.PartitionCell}s have to be disjoint. The union of all
-     * {@link yfiles.router.PartitionCell}s covers the original area.
-     * </p>
-     * @interface
-     */
-    export interface IPartition extends Object{
-      /**
-       * Returns a list of all {@link yfiles.router.PartitionCell}s that intersect or cover the given rectangle.
-       * @param {yfiles.algorithms.YRectangle} rect the rectangular area whose (partially) covered cells will be returned
-       * @returns {yfiles.collections.IList.<Object>} a list of {@link yfiles.router.PartitionCell}s that (partially) cover the given rectangular area
-       * @abstract
-       */
-      getCells(rect:yfiles.algorithms.YRectangle):yfiles.collections.IList<Object>;
-      /**
-       * Returns a list of all
-       * {@link yfiles.router.PartitionCell}s that are neighbors of the given cell, i.e., those cells that have a common border segment
-       * with the given cell.
-       * @param {yfiles.router.PartitionCell} cell the cell whose neighbors will be returned
-       * @returns {yfiles.collections.IList.<Object>} a list of {@link yfiles.router.PartitionCell}s that are neighbors of the given cell
-       * @abstract
-       */
-      getNeighbors(cell:yfiles.router.PartitionCell):yfiles.collections.IList<Object>;
-      /**
-       * Gets the bounds of the original rectangular area that is partitioned.
-       * @abstract
-       * @type {yfiles.algorithms.YRectangle}
-       */
-      bounds:yfiles.algorithms.YRectangle;
-    }
-    var IPartition:{
-      $class:yfiles.lang.Class;
-      isInstance(o:Object):boolean;
-    };
     /**
      * This class describes the obstacles that are used by implementations of {@link yfiles.router.IObstaclePartition} to subdivide an
      * area into {@link yfiles.router.PartitionCell}s.
@@ -113896,54 +113891,54 @@ declare namespace system{
        */
       constructor();
       /**
-       *
+       * 
        * @param {yfiles.multipage.LayoutContext} context
        * @param {yfiles.algorithms.Node} connector
        * @param {yfiles.algorithms.Node} opposite
        * @param {Object} origEdgeId
        * @param {boolean} atTarget
-       * @returns {yfiles.algorithms.Edge}
+       * @returns {yfiles.algorithms.Edge} 
        */
       createConnectorEdge(context:yfiles.multipage.LayoutContext,connector:yfiles.algorithms.Node,opposite:yfiles.algorithms.Node,origEdgeId:Object,atTarget:boolean):yfiles.algorithms.Edge;
       /**
-       *
+       * 
        * @param {yfiles.multipage.LayoutContext} context
        * @param {yfiles.algorithms.YList} edgeIds
        * @param {Object} representedNodeId
-       * @returns {yfiles.algorithms.Node}
+       * @returns {yfiles.algorithms.Node} 
        */
       createConnectorNode(context:yfiles.multipage.LayoutContext,edgeIds:yfiles.algorithms.YList,representedNodeId:Object):yfiles.algorithms.Node;
       /**
-       *
+       * 
        * @param {yfiles.multipage.LayoutContext} context
        * @param {yfiles.algorithms.Node} proxyNode
        * @param {yfiles.algorithms.Node} opposite
        * @param {Object} replacingEdgeId
        * @param {Object} origNodeId
-       * @returns {yfiles.algorithms.Edge}
+       * @returns {yfiles.algorithms.Edge} 
        */
       createProxyEdge(context:yfiles.multipage.LayoutContext,proxyNode:yfiles.algorithms.Node,opposite:yfiles.algorithms.Node,replacingEdgeId:Object,origNodeId:Object):yfiles.algorithms.Edge;
       /**
-       *
+       * 
        * @param {yfiles.multipage.LayoutContext} context
        * @param {Object} origNodeId
-       * @returns {yfiles.algorithms.Node}
+       * @returns {yfiles.algorithms.Node} 
        */
       createProxyNode(context:yfiles.multipage.LayoutContext,origNodeId:Object):yfiles.algorithms.Node;
       /**
-       *
+       * 
        * @param {yfiles.multipage.LayoutContext} context
        * @param {yfiles.algorithms.Node} proxyReference
        * @param {yfiles.algorithms.Node} opposite
        * @param {Object} referencingCopyId
-       * @returns {yfiles.algorithms.Edge}
+       * @returns {yfiles.algorithms.Edge} 
        */
       createProxyReferenceEdge(context:yfiles.multipage.LayoutContext,proxyReference:yfiles.algorithms.Node,opposite:yfiles.algorithms.Node,referencingCopyId:Object):yfiles.algorithms.Edge;
       /**
-       *
+       * 
        * @param {yfiles.multipage.LayoutContext} context
        * @param {Object} referringProxyId
-       * @returns {yfiles.algorithms.Node}
+       * @returns {yfiles.algorithms.Node} 
        */
       createProxyReferenceNode(context:yfiles.multipage.LayoutContext,referringProxyId:Object):yfiles.algorithms.Node;
       /**
@@ -114438,27 +114433,27 @@ declare namespace system{
        */
       createNode(sameDataElementId:Object):yfiles.algorithms.Node;
       /**
-       *
+       * 
        * @param {yfiles.algorithms.Edge} edge
-       * @returns {yfiles.multipage.IEdgeInfo}
+       * @returns {yfiles.multipage.IEdgeInfo} 
        */
       getEdgeInfo(edge:yfiles.algorithms.Edge):yfiles.multipage.IEdgeInfo;
       /**
-       *
+       * 
        * @param {yfiles.layout.IEdgeLabelLayout} edgeLabelLayout
-       * @returns {yfiles.multipage.IEdgeLabelInfo}
+       * @returns {yfiles.multipage.IEdgeLabelInfo} 
        */
       getEdgeLabelInfo(edgeLabelLayout:yfiles.layout.IEdgeLabelLayout):yfiles.multipage.IEdgeLabelInfo;
       /**
-       *
+       * 
        * @param {yfiles.algorithms.Node} node
-       * @returns {yfiles.multipage.INodeInfo}
+       * @returns {yfiles.multipage.INodeInfo} 
        */
       getNodeInfo(node:yfiles.algorithms.Node):yfiles.multipage.INodeInfo;
       /**
-       *
+       * 
        * @param {yfiles.layout.INodeLabelLayout} nodeLabelLayout
-       * @returns {yfiles.multipage.INodeLabelInfo}
+       * @returns {yfiles.multipage.INodeLabelInfo} 
        */
       getNodeLabelInfo(nodeLabelLayout:yfiles.layout.INodeLabelLayout):yfiles.multipage.INodeLabelInfo;
       /**
@@ -114491,14 +114486,14 @@ declare namespace system{
        * Removes a label from a given edge.
        * @param {yfiles.layout.IEdgeLabelLayout} label the label that should be removed
        * @param {yfiles.algorithms.Edge} labeledElement the edge owning the label
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       removeEdgeLabel(label:yfiles.layout.IEdgeLabelLayout,labeledElement:yfiles.algorithms.Edge):boolean;
       /**
        * Removes a label from a given node.
        * @param {yfiles.layout.INodeLabelLayout} label the label that should be removed
        * @param {yfiles.algorithms.Node} labeledElement the node owning the label
-       * @returns {boolean}
+       * @returns {boolean} 
        */
       removeNodeLabel(label:yfiles.layout.INodeLabelLayout,labeledElement:yfiles.algorithms.Node):boolean;
       /**
@@ -114808,27 +114803,27 @@ declare namespace system{
     export interface MultiPageLayoutResult extends Object,yfiles.multipage.IElementInfoManager{}
     export class MultiPageLayoutResult {
       /**
-       *
+       * 
        * @param {yfiles.algorithms.Edge} edge
-       * @returns {yfiles.multipage.IEdgeInfo}
+       * @returns {yfiles.multipage.IEdgeInfo} 
        */
       getEdgeInfo(edge:yfiles.algorithms.Edge):yfiles.multipage.IEdgeInfo;
       /**
-       *
+       * 
        * @param {yfiles.layout.IEdgeLabelLayout} edgeLabelLayout
-       * @returns {yfiles.multipage.IEdgeLabelInfo}
+       * @returns {yfiles.multipage.IEdgeLabelInfo} 
        */
       getEdgeLabelInfo(edgeLabelLayout:yfiles.layout.IEdgeLabelLayout):yfiles.multipage.IEdgeLabelInfo;
       /**
-       *
+       * 
        * @param {yfiles.algorithms.Node} node
-       * @returns {yfiles.multipage.INodeInfo}
+       * @returns {yfiles.multipage.INodeInfo} 
        */
       getNodeInfo(node:yfiles.algorithms.Node):yfiles.multipage.INodeInfo;
       /**
-       *
+       * 
        * @param {yfiles.layout.INodeLabelLayout} nodeLabelLayout
-       * @returns {yfiles.multipage.INodeLabelInfo}
+       * @returns {yfiles.multipage.INodeLabelInfo} 
        */
       getNodeLabelInfo(nodeLabelLayout:yfiles.layout.INodeLabelLayout):yfiles.multipage.INodeLabelInfo;
       /**
@@ -115511,9 +115506,9 @@ declare namespace system{
      * groups<b>Concept</b>The orthogonal layout algorithm is based on the topology-shape-metrics approach and runs in three phases:
      * </p>
      * <ul>
-     * <li><b>Planarization</b> � A planar embedding is computed.</li>
-     * <li><b>Orthogonalization</b> � The bends and the angles are computed.</li>
-     * <li><b>Compaction</b> � The coordinates for the nodes and edges are determined.</li>
+     * <li><b>Planarization</b> – A planar embedding is computed.</li>
+     * <li><b>Orthogonalization</b> – The bends and the angles are computed.</li>
+     * <li><b>Compaction</b> – The coordinates for the nodes and edges are determined.</li>
      * </ul>
      * <p>
      * <b>Features</b>
@@ -116255,7 +116250,7 @@ declare namespace system{
     export interface DefaultPortAssignment extends Object,yfiles.seriesparallel.IPortAssignment{}
     export class DefaultPortAssignment {
       /**
-       * Creates a new {@link yfiles.seriesparallel.DefaultPortAssignment} instance using the given mode and a given value for the {@link yfiles.seriesparallel.DefaultPortAssignment#borderGapToPortGapRatio ratio}
+       * Creates a new {@link yfiles.seriesparallel.DefaultPortAssignment} instance using the given {@link yfiles.seriesparallel.DefaultPortAssignment#mode mode} and a given value for the {@link yfiles.seriesparallel.DefaultPortAssignment#borderGapToPortGapRatio ratio}
        * of the gap between the border and the ports to the gap between the ports themselves.
        * @param {yfiles.seriesparallel.PortAssignmentMode} mode one of the predefined port assignment modes
        * @param {number} [ratio=0.5] the ratio of the distance between outer ports and the border to the distance between any two ports

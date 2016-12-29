@@ -6,10 +6,10 @@
 /****************************************************************************
  **
  ** This file is part of yFiles for HTML 2.0.
- ** 
+ **
  ** yWorks proprietary/confidential. Use is subject to license terms.
  **
- ** Copyright (c) 2015 by yWorks GmbH, Vor dem Kreuzberg 28, 
+ ** Copyright (c) 2015 by yWorks GmbH, Vor dem Kreuzberg 28,
  ** 72070 Tuebingen, Germany. All rights reserved.
  **
  ***************************************************************************/
@@ -960,20 +960,20 @@ declare namespace system{
      * yFiles includes the following specialized exception types indicated by the {@link yfiles.lang.Exception#name}:
      * </p>
      * <ul>
-     * <li><b>ArgumentError</b> � Indicates that the value of a parameter of the current method is illegal.</li>
-     * <li><b>ArgumentNullError</b> � Indicates that the value of a parameter of the current method is <code>null</code> but a non-<code>null</code> value was expected.</li>
-     * <li><b>ArgumentOutOfRangeError</b> � Indicates that the value of a parameter of the current method is not in the legal range of values.</li>
-     * <li><b>IndexOutOfRangeError</b> � Indicates that an array index is not in the legal range.</li>
-     * <li><b>NullReferenceError</b> � Indicates that a value is <code>null</code> when it shouldn't.</li>
-     * <li><b>InvalidOperationError</b> � Indicates that the current operation is not valid in the instances's current state.</li>
-     * <li><b>NotImplementedError</b> � Indicates that the called method is not implemented.</li>
-     * <li><b>NotSupportedError</b> � Indicates that the operation is not supported.</li>
-     * <li><b>ArithmeticError</b> � Indicates an error in an arithmetic operation.</li>
-     * <li><b>IOError</b> � Indicates an error during an IO operation.</li>
-     * <li><b>KeyNotFoundError</b> � Indicates that a mapping does not contain the given key.</li>
-     * <li><b>AlgorithmAbortedError</b> � Indicates that an immediate termination request was detected by an algorithm.</li>
+     * <li><b>ArgumentError</b> – Indicates that the value of a parameter of the current method is illegal.</li>
+     * <li><b>ArgumentNullError</b> – Indicates that the value of a parameter of the current method is <code>null</code> but a non-<code>null</code> value was expected.</li>
+     * <li><b>ArgumentOutOfRangeError</b> – Indicates that the value of a parameter of the current method is not in the legal range of values.</li>
+     * <li><b>IndexOutOfRangeError</b> – Indicates that an array index is not in the legal range.</li>
+     * <li><b>NullReferenceError</b> – Indicates that a value is <code>null</code> when it shouldn't.</li>
+     * <li><b>InvalidOperationError</b> – Indicates that the current operation is not valid in the instances's current state.</li>
+     * <li><b>NotImplementedError</b> – Indicates that the called method is not implemented.</li>
+     * <li><b>NotSupportedError</b> – Indicates that the operation is not supported.</li>
+     * <li><b>ArithmeticError</b> – Indicates an error in an arithmetic operation.</li>
+     * <li><b>IOError</b> – Indicates an error during an IO operation.</li>
+     * <li><b>KeyNotFoundError</b> – Indicates that a mapping does not contain the given key.</li>
+     * <li><b>AlgorithmAbortedError</b> – Indicates that an immediate termination request was detected by an algorithm.</li>
      * <li>
-     * <b>InvalidGraphStructureError</b> � Indicates that a graph cannot be used with a certain algorithm. Some graph algorithms require a specific graph
+     * <b>InvalidGraphStructureError</b> – Indicates that a graph cannot be used with a certain algorithm. Some graph algorithms require a specific graph
      * structure, for example trees or planar graph. These algorithms throw this error if a non-matching graph is used.
      * </li>
      * </ul>
@@ -8852,7 +8852,7 @@ declare namespace system{
      * <li>{@link yfiles.input.ICommand#SCROLL_PAGE_UP}</li>
      * <li>{@link yfiles.input.ICommand#SCROLL_PAGE_LEFT}</li>
      * <li>{@link yfiles.input.ICommand#SCROLL_PAGE_RIGHT}</li>
-     * <li>{@link yfiles.input.ICommand#FIT_CONTENT_COMMAND}</li>
+     * <li>{@link yfiles.input.ICommand#FIT_CONTENT}</li>
      * </ul>
      * <p>
      * The handlers for {@link yfiles.input.ICommand#INCREASE_ZOOM} and {@link yfiles.input.ICommand#DECREASE_ZOOM} use the specified command
@@ -9504,9 +9504,8 @@ declare namespace system{
        */
       horizontalScrollBarPolicy:yfiles.view.ScrollBarVisibility;
       /**
-       * Gets or sets a value indicating whether
-       * {@link yfiles.input.ICommand}s for scrolling like for example ScrollPageDown, the scrolling should be performed in animated
-       * fashion.
+       * Gets or sets a value indicating whether {@link yfiles.input.ICommand}s for scrolling like for example
+       * {@link yfiles.input.ICommand#SCROLL_PAGE_DOWN}, the scrolling should be performed in animated fashion.
        * @default true
        * @type {boolean}
        */
@@ -11680,9 +11679,9 @@ declare namespace system{
        * <code>easeOut</code>. Between those two points, the animation speed is constant.
        * </p>
        * <p>
-       * The duration of the ease in and ease out is determined by a mapping [0,1] ? [0,1]. The mapping has to be increasing to
+       * The duration of the ease in and ease out is determined by a mapping [0,1] → [0,1]. The mapping has to be increasing to
        * preserve the order of the frames in the decorated animation. In general, we consider continuously differentiable
-       * functions <i>f</i> where integral of <i>f</i>' equals 1 a suitable choice for the mapping.
+       * functions <i>f</i> where integral of <i>f</i>′ equals 1 a suitable choice for the mapping.
        * </p>
        * @param {number} [easeIn=0.5] The ratio for the ease-in time [0,1] where 0 is the start of the animation and 1 the end. <code>0.5</code> is the default value.
        * @param {number} [easeOut=0.5] The ratio for the ease-out time [0,1] where 0 is the start of the animation and 1 the end. <code>0.5</code> is the default value.
@@ -11696,9 +11695,9 @@ declare namespace system{
        * <code>easeOut</code>. Between those two points, the animation speed is constant.
        * </p>
        * <p>
-       * The duration of the ease in and ease out is determined by a mapping [0,1] ? [0,1]. The mapping has to be increasing to
+       * The duration of the ease in and ease out is determined by a mapping [0,1] → [0,1]. The mapping has to be increasing to
        * preserve the order of the frames in the decorated animation. In general, we consider continuously differentiable
-       * functions <i>f</i> where integral of <i>f</i>' equals 1 a suitable choice for the mapping.
+       * functions <i>f</i> where integral of <i>f</i>′ equals 1 a suitable choice for the mapping.
        * </p>
        * @param {Object} options The parameters to pass.
        * @param {number} [options.easeIn=0.5] The ratio for the ease-in time [0,1] where 0 is the start of the animation and 1 the end. <code>0.5</code> is the default value.
@@ -12319,7 +12318,7 @@ declare namespace system{
        */
       zoomThreshold:number;
       /**
-       * Gets or sets the {@link yfiles.view.BridgeManager#bridgeCrossingPolicy} mode that is used by this instance.
+       * Gets or sets the {@link yfiles.view.BridgeCrossingPolicy} mode that is used by this instance.
        * <p>
        * By default the {@link yfiles.view.BridgeCrossingPolicy#HORIZONTAL_BRIDGES_VERTICAL} mode is set.
        * </p>
@@ -13821,6 +13820,1570 @@ declare namespace system{
        */
       template:yfiles.view.IVisualTemplate;
       static $class:yfiles.lang.Class;
+    }
+    export enum MouseEventTypes{
+      /**
+       * Not a mouse event.
+       */
+      NONE,
+      /**
+       * The mouse has been moved.
+       */
+      MOVE,
+      /**
+       * The mouse has been dragged, which means that it has been moved while at least one button has been pressed.
+       */
+      DRAG,
+      /**
+       * A button has been pressed.
+       */
+      DOWN,
+      /**
+       * A button has been released.
+       * <p>
+       * If there was no drag event since the last press event, this will result in a click.
+       * </p>
+       */
+      UP,
+      /**
+       * The mouse has entered the control's bounds.
+       */
+      ENTER,
+      /**
+       * The mouse has exited the control's bounds.
+       */
+      LEAVE,
+      /**
+       * The mouse wheel has been turned.
+       */
+      WHEEL,
+      /**
+       * A mouse click has been recognized.
+       * <p>
+       * This is the case if a press has directly been followed by a release.
+       * </p>
+       */
+      CLICK,
+      /**
+       * Mouse input capture has been lost.
+       * <p>
+       * This can happen during mouse drags, if any button is pressed and the focus is taken from the application or transferred
+       * to another component by other means then moving the mouse.
+       * </p>
+       */
+      LOST_CAPTURE
+    }
+    /**
+     * Complex event arguments that is used by the {@link yfiles.view.CanvasComponent} to indicate mouse events in world coordinates.
+     * @class yfiles.view.MouseEventArgs
+     * @extends {yfiles.lang.EventArgs}
+     */
+    export interface MouseEventArgs extends yfiles.lang.EventArgs{}
+    export class MouseEventArgs {
+      /**
+       * Constructs a new mouse event argument.
+       * @param {yfiles.view.MouseEventTypes} eventType The type of the event
+       * @param {yfiles.geometry.Point} location the position of the mouse in world coordinates at the time of the event
+       * @param {yfiles.view.MouseButtons} [changedButtons=yfiles.view.MouseButtons.NONE] the mouse buttons that have changed state if the type of event is {@link yfiles.view.MouseEventTypes#DOWN} or
+       * {@link yfiles.view.MouseEventTypes#UP}
+       * @param {yfiles.view.ModifierKeys} [changedModifiers=yfiles.view.ModifierKeys.NONE] the modifier Keys that have been changed
+       * @param {yfiles.view.MouseButtons} [buttons=yfiles.view.MouseButtons.NONE] the current state of the MouseButtons
+       * @param {yfiles.view.ModifierKeys} [modifiers=yfiles.view.ModifierKeys.NONE] the current state of the modifier Keys
+       * @param {number} [clickCount=0] the number of clicks this event represents, 2 for a double click
+       * @param {number} [mouseWheelDelta=0] the signed number of mouse wheel turn units
+       * @param {number} [scrollAmount=0] The number of lines to scroll, if <code>scrollType</code> is {@link yfiles.view.MouseWheelDeltaMode#LINES}.
+       * @param {yfiles.view.MouseWheelDeltaMode} [scrollType=yfiles.view.MouseWheelDeltaMode.LINES] The type of scrolling performed.
+       * @param {Event} originalEvent
+       * @constructor
+       */
+      constructor(originalEvent:Event,eventType:yfiles.view.MouseEventTypes,location:yfiles.geometry.Point,changedButtons?:yfiles.view.MouseButtons,changedModifiers?:yfiles.view.ModifierKeys,buttons?:yfiles.view.MouseButtons,modifiers?:yfiles.view.ModifierKeys,clickCount?:number,mouseWheelDelta?:number,scrollAmount?:number,scrollType?:yfiles.view.MouseWheelDeltaMode);
+      /**
+       * Constructs a new mouse event argument.
+       * @param {Object} options The parameters to pass.
+       * @param {yfiles.view.MouseEventTypes} options.eventType The type of the event
+       * @param {yfiles.geometry.Point} options.location the position of the mouse in world coordinates at the time of the event
+       * @param {yfiles.view.MouseButtons} [options.changedButtons=yfiles.view.MouseButtons.NONE] the mouse buttons that have changed state if the type of event is {@link yfiles.view.MouseEventTypes#DOWN} or
+       * {@link yfiles.view.MouseEventTypes#UP}
+       * @param {yfiles.view.ModifierKeys} [options.changedModifiers=yfiles.view.ModifierKeys.NONE] the modifier Keys that have been changed
+       * @param {yfiles.view.MouseButtons} [options.buttons=yfiles.view.MouseButtons.NONE] the current state of the MouseButtons
+       * @param {yfiles.view.ModifierKeys} [options.modifiers=yfiles.view.ModifierKeys.NONE] the current state of the modifier Keys
+       * @param {number} [options.clickCount=0] the number of clicks this event represents, 2 for a double click
+       * @param {number} [options.mouseWheelDelta=0] the signed number of mouse wheel turn units
+       * @param {number} [options.scrollAmount=0] The number of lines to scroll, if <code>scrollType</code> is {@link yfiles.view.MouseWheelDeltaMode#LINES}.
+       * @param {yfiles.view.MouseWheelDeltaMode} [options.scrollType=yfiles.view.MouseWheelDeltaMode.LINES] The type of scrolling performed.
+       * @param {Event} options.originalEvent
+       * @constructor
+       */
+      constructor(options:{originalEvent:Event,eventType:yfiles.view.MouseEventTypes,location:yfiles.geometry.Point,changedButtons?:yfiles.view.MouseButtons,changedModifiers?:yfiles.view.ModifierKeys,buttons?:yfiles.view.MouseButtons,modifiers?:yfiles.view.ModifierKeys,clickCount?:number,mouseWheelDelta?:number,scrollAmount?:number,scrollType?:yfiles.view.MouseWheelDeltaMode});
+      /**
+       * Sets this event's {@link yfiles.view.MouseEventArgs#defaultPrevented} property to <code>true</code> signalling that the event has been properly handled and any default behaviors should
+       * be prevented.
+       * <p>
+       * This will call the corresponding method on the {@link yfiles.view.MouseEventArgs#originalEvent original native event}.
+       * </p>
+       * @see yfiles.view.MouseEventArgs#defaultPrevented
+       */
+      preventDefault():void;
+      /**
+       * Gets the type of this event.
+       * @type {yfiles.view.MouseEventTypes}
+       */
+      eventType:yfiles.view.MouseEventTypes;
+      /**
+       * Returns the coordinates in the world coordinate space associated with this event.
+       * @type {yfiles.geometry.Point}
+       */
+      location:yfiles.geometry.Point;
+      /**
+       * Returns the number of clicks the current event represents if it is of type {@link yfiles.view.MouseEventTypes#CLICK}.
+       * @type {number}
+       */
+      clickCount:number;
+      /**
+       * Gets the signed number of mouse wheel turn units.
+       * <p>
+       * Note that this can, for high-precision mouse wheels, include fractional turns.
+       * </p>
+       * @type {number}
+       */
+      wheelDelta:number;
+      /**
+       * Gets the distance to scroll at once when {@link yfiles.view.MouseEventArgs#deltaMode} is {@link yfiles.view.MouseWheelDeltaMode#LINES}.
+       * <p>
+       * This is a system setting that only applies to scrolling (not zooming) and usually translates to the number of small
+       * scroll increments per scroll wheel notch.
+       * </p>
+       * <p>
+       * This property has a value of <code>1</code> if {@link yfiles.view.MouseEventArgs#deltaMode} is {@link yfiles.view.MouseWheelDeltaMode#PAGE}, as it is not applicable in that case.
+       * </p>
+       * @type {number}
+       */
+      scrollAmount:number;
+      /**
+       * Gets the scrolling behavior.
+       * <p>
+       * This is a system setting that only applies to scrolling (not zooming) and can be either
+       * {@link yfiles.view.MouseWheelDeltaMode#LINES}, in which case {@link yfiles.view.MouseEventArgs#scrollAmount} will contain the number of "lines" to scroll with each scroll
+       * wheel notch, or {@link yfiles.view.MouseWheelDeltaMode#PAGE} in which case a single scroll wheel notch should scroll a "page" at
+       * a time.
+       * </p>
+       * @type {yfiles.view.MouseWheelDeltaMode}
+       */
+      deltaMode:yfiles.view.MouseWheelDeltaMode;
+      /**
+       * Returns the modifier keys that have changed for this event.
+       * @see yfiles.view.MouseEventArgs#modifiers
+       * @type {yfiles.view.ModifierKeys}
+       */
+      changedModifiers:yfiles.view.ModifierKeys;
+      /**
+       * Returns the mouse buttons that have changed for this event.
+       * @see yfiles.view.MouseEventArgs#buttons
+       * @type {yfiles.view.MouseButtons}
+       */
+      changedButtons:yfiles.view.MouseButtons;
+      /**
+       * The state of the modifier keys at the time of the event creation.
+       * @type {yfiles.view.ModifierKeys}
+       */
+      modifiers:yfiles.view.ModifierKeys;
+      /**
+       * The state of the mouse buttons at the time of the event creation.
+       * @type {yfiles.view.MouseButtons}
+       */
+      buttons:yfiles.view.MouseButtons;
+      /**
+       * Gets the original DOM event associated with this event.
+       * @type {Event}
+       */
+      originalEvent:Event;
+      /**
+       * Gets a value indicating whether the default behaviors for this event have been prevented by a previous call to
+       * {@link yfiles.view.MouseEventArgs#preventDefault}.
+       * @type {boolean}
+       */
+      defaultPrevented:boolean;
+      static $class:yfiles.lang.Class;
+    }
+    export enum MouseWheelDeltaMode{
+      /**
+       * Scrolling should scroll a set number of lines per mouse wheel notch.
+       * @see yfiles.view.MouseEventArgs#scrollAmount
+       */
+      LINES,
+      /**
+       * Scrolling should scroll a single "page" per mouse wheel notch.
+       */
+      PAGE
+    }
+    export enum TouchEventTypes{
+      /**
+       * Not a touch event.
+       */
+      NONE,
+      /**
+       * A pointer has been moved.
+       */
+      MOVE,
+      /**
+       * A touch device went down.
+       */
+      DOWN,
+      /**
+       * A touch device went up.
+       */
+      UP,
+      /**
+       * A touch device has entered the control's bounds.
+       */
+      ENTER,
+      /**
+       * A touch device has exited the control's bounds.
+       */
+      LEAVE,
+      /**
+       * A touch tap has been recognized.
+       * <p>
+       * This is the case if a down has directly been followed by an up.
+       * </p>
+       */
+      TAP,
+      /**
+       * A long press has been recognized.
+       * <p>
+       * This is the case if a down has been held a certain amount of time without a move.
+       * </p>
+       */
+      LONG_PRESS,
+      /**
+       * Touch capture has been lost while the device was down. or sent to the background or similar actions.
+       * <p>
+       * This can be the case if the application or control is minimized
+       * </p>
+       */
+      LOST_CAPTURE
+    }
+    /**
+     * Complex event arguments that is used by the {@link yfiles.view.CanvasComponent} to indicate touch events in world coordinates.
+     * @class yfiles.view.TouchEventArgs
+     * @extends {yfiles.lang.EventArgs}
+     */
+    export interface TouchEventArgs extends yfiles.lang.EventArgs{}
+    export class TouchEventArgs {
+      /**
+       * Constructs a new touch event argument.
+       * @param {yfiles.view.TouchEventTypes} eventType The type of the event
+       * @param {yfiles.geometry.Point} location The position of the touch device in world coordinates at the time of the event
+       * @param {yfiles.view.TouchDevice} device The device the event was triggered by
+       * @param {Event} originalEvent
+       * @constructor
+       */
+      constructor(originalEvent:Event,eventType:yfiles.view.TouchEventTypes,location:yfiles.geometry.Point,device:yfiles.view.TouchDevice);
+      /**
+       * Constructs a new touch event argument.
+       * @param {yfiles.view.TouchEventTypes} eventType The type of the event
+       * @param {yfiles.geometry.Point} location The position of the touch device in world coordinates at the time of the event
+       * @param {yfiles.view.TouchDevice} device The device the event was triggered by
+       * @param {number} tapCount the number of taps this event represents, 2 for a double tap
+       * @param {Event} originalEvent
+       * @constructor
+       */
+      constructor(originalEvent:Event,eventType:yfiles.view.TouchEventTypes,location:yfiles.geometry.Point,device:yfiles.view.TouchDevice,tapCount:number);
+      /**
+       * Sets this event's {@link yfiles.view.TouchEventArgs#defaultPrevented} property to <code>true</code> signalling that the event has been properly handled and any default behaviors should
+       * be prevented.
+       * <p>
+       * This will call the corresponding method on the {@link yfiles.view.TouchEventArgs#originalEvent original native event}.
+       * </p>
+       * @see yfiles.view.TouchEventArgs#defaultPrevented
+       */
+      preventDefault():void;
+      /**
+       * Gets the type of this event.
+       * @type {yfiles.view.TouchEventTypes}
+       */
+      eventType:yfiles.view.TouchEventTypes;
+      /**
+       * Returns the location represented by this event in world coordinates.
+       * @type {yfiles.geometry.Point}
+       */
+      location:yfiles.geometry.Point;
+      /**
+       * Returns the touch device associated with this event.
+       * @type {yfiles.view.TouchDevice}
+       */
+      device:yfiles.view.TouchDevice;
+      /**
+       * Returns the number of taps the current event represents if it is of type {@link yfiles.view.TouchEventTypes#TAP}.
+       * @type {number}
+       */
+      tapCount:number;
+      /**
+       * Gets the original DOM event associated with this event.
+       * @type {Event}
+       */
+      originalEvent:Event;
+      /**
+       * Gets a value indicating whether the default behaviors for this event have been prevented by a previous call to
+       * {@link yfiles.view.TouchEventArgs#preventDefault}.
+       * @type {boolean}
+       */
+      defaultPrevented:boolean;
+      static $class:yfiles.lang.Class;
+    }
+    /**
+     * The representation of a touch point on the screen.
+     * @class yfiles.view.TouchDevice
+     */
+    export interface TouchDevice extends Object{}
+    export class TouchDevice {
+      /**
+       * Gets the device's index
+       * @type {number}
+       */
+      deviceIndex:number;
+      /**
+       * Gets a value indicating whether this device is the primary one.
+       * <p>
+       * If {@link yfiles.view.TouchDevice#deviceIndex} is <code>0</code> this property has the value <code>true</code>, otherwise <code>false</code>.
+       * </p>
+       * @type {boolean}
+       */
+      isPrimaryDevice:boolean;
+      /**
+       * Gets the last device coordinate in the view coordinate system.
+       * @type {yfiles.geometry.Point}
+       */
+      lastViewCoordinate:yfiles.geometry.Point;
+      /**
+       * Gets the time of the last {@link yfiles.view.TouchEventArgs event} that was raised by this device.
+       * @type {Date}
+       */
+      lastEventTimeJS:Date;
+      /**
+       * Indicates if this device is currently down or not.
+       * <p>
+       * Default is <code>true</code>.
+       * </p>
+       * @type {boolean}
+       */
+      isDown:boolean;
+      static $class:yfiles.lang.Class;
+    }
+    /**
+     * The event argument class that is used by {@link yfiles.view.DragSource#addQueryContinueDragListener QueryContinueDrag}
+     * during drags to query the drag source whether the drag should be continued.
+     * @class yfiles.view.QueryContinueDragEventArgs
+     * @extends {yfiles.lang.EventArgs}
+     * @final
+     */
+    export interface QueryContinueDragEventArgs extends yfiles.lang.EventArgs{}
+    export class QueryContinueDragEventArgs {
+      /**
+       * Gets or sets the action.
+       * @type {yfiles.view.DragAction}
+       */
+      action:yfiles.view.DragAction;
+      /**
+       * Gets a value indicating whether the escape key had been pressed.
+       * @type {boolean}
+       */
+      escapePressed:boolean;
+      /**
+       * Gets the current state of the keys.
+       * @type {yfiles.view.DragDropKeyStates}
+       */
+      keyStates:yfiles.view.DragDropKeyStates;
+      /**
+       * Gets or sets a value indicating whether this {@link yfiles.view.QueryContinueDragEventArgs} is handled.
+       * @type {boolean}
+       */
+      handled:boolean;
+      static $class:yfiles.lang.Class;
+    }
+    export enum DragAction{
+      /**
+       * Whether the drag should be continued.
+       */
+      CONTINUE,
+      /**
+       * Whether the drag should be finalized by an immediate drop.
+       */
+      DROP,
+      /**
+       * Whether the drag operation should be canceled.
+       */
+      CANCEL
+    }
+    /**
+     * Helper class for drag and drop support that is used for the source of drag and drop operations.
+     * @class yfiles.view.DragSource
+     */
+    export interface DragSource extends Object{}
+    export class DragSource {
+      /**
+       * Initializes a new instance of the {@link yfiles.view.DragSource} class setting the {@link yfiles.view.DragSource#source} property to the given element.
+       * @param {HTMLElement} source The source.
+       * @constructor
+       */
+      constructor(source:HTMLElement);
+      /**
+       * Cleans up by removing the association with the {@link yfiles.view.DragSource#source} element.
+       */
+      cleanUp():void;
+      /**
+       * Raises the {@link yfiles.view.DragSource#addQueryContinueDragListener QueryContinueDrag} event.
+       * <p>
+       * If the event is not {@link yfiles.view.QueryContinueDragEventArgs#handled handled}, a default logic will be applied: the drag operation is canceled if the left mouse button is
+       * released or escape has been pressed, otherwise the drag will be {@link yfiles.view.DragAction#CONTINUE continued}.
+       * </p>
+       * @param {yfiles.view.QueryContinueDragEventArgs} evt The {@link yfiles.view.QueryContinueDragEventArgs} instance containing the event data.
+       */
+      onQueryContinueDrag(evt:yfiles.view.QueryContinueDragEventArgs):void;
+      /**
+       * Initiates a new drag operation using the provided drag data and effects.
+       * <p>
+       * If <code>useCssCursors</code> is enabled, the following CSS classes are assigned to elements hovered during a drag operation,
+       * depending on the allowed drag-drop operations for these elements:
+       * </p>
+       * <ul>
+       * <li><code>yfiles-cursor-dragdrop-move</code></li>
+       * <li><code>yfiles-cursor-dragdrop-link</code></li>
+       * <li><code>yfiles-cursor-dragdrop-all</code></li>
+       * <li><code>yfiles-cursor-dragdrop-no-drop</code></li>
+       * </ul>
+       * @param {yfiles.view.DragDropItem} dragData The data to use for the drag.
+       * @param {yfiles.view.DragDropEffects} [dragDropEffects=yfiles.view.DragDropEffects.ALL] The allowed effects.
+       * @param {boolean} [useCssCursors=true] Whether to adjust the classes of elements being hovered over during the drag. The default is <code>true</code>.
+       */
+      startDrag(dragData:yfiles.view.DragDropItem,dragDropEffects?:yfiles.view.DragDropEffects,useCssCursors?:boolean):void;
+      /**
+       * Initiates a new drag operation using the provided drag data and effects.
+       * <p>
+       * If <code>useCssCursors</code> is enabled, the following CSS classes are assigned to elements hovered during a drag operation,
+       * depending on the allowed drag-drop operations for these elements:
+       * </p>
+       * <ul>
+       * <li><code>yfiles-cursor-dragdrop-move</code></li>
+       * <li><code>yfiles-cursor-dragdrop-link</code></li>
+       * <li><code>yfiles-cursor-dragdrop-all</code></li>
+       * <li><code>yfiles-cursor-dragdrop-no-drop</code></li>
+       * </ul>
+       * @param {Object} options The parameters to pass.
+       * @param {yfiles.view.DragDropItem} options.dragData The data to use for the drag.
+       * @param {yfiles.view.DragDropEffects} [options.dragDropEffects=yfiles.view.DragDropEffects.ALL] The allowed effects.
+       * @param {boolean} [options.useCssCursors=true] Whether to adjust the classes of elements being hovered over during the drag. The default is <code>true</code>.
+       */
+      startDrag(options:{dragData:yfiles.view.DragDropItem,dragDropEffects?:yfiles.view.DragDropEffects,useCssCursors?:boolean}):void;
+      /**
+       * Adds the given listener for the <code>QueryContinueDrag</code> event that occurs when the state of the {@link yfiles.view.DragDropKeyStates}
+       * has changed to query the source whether the drag operation should be continued.
+       * <p>
+       * Handlers should adjust the {@link yfiles.view.QueryContinueDragEventArgs#handled} and {@link yfiles.view.QueryContinueDragEventArgs#action} properties accordingly.
+       * </p>
+       * @param {function(Object, yfiles.view.QueryContinueDragEventArgs): void} listener The listener to add.
+       * @see yfiles.view.DragSource#removeQueryContinueDragListener
+       */
+      addQueryContinueDragListener(listener:(sender:Object,evt:yfiles.view.QueryContinueDragEventArgs)=>void):void;
+      /**
+       * Removes the given listener for the <code>QueryContinueDrag</code> event that occurs when the state of the {@link yfiles.view.DragDropKeyStates}
+       * has changed to query the source whether the drag operation should be continued.
+       * <p>
+       * Handlers should adjust the {@link yfiles.view.QueryContinueDragEventArgs#handled} and {@link yfiles.view.QueryContinueDragEventArgs#action} properties accordingly.
+       * </p>
+       * @param {function(Object, yfiles.view.QueryContinueDragEventArgs): void} listener The listener to remove.
+       * @see yfiles.view.DragSource#addQueryContinueDragListener
+       */
+      removeQueryContinueDragListener(listener:(sender:Object,evt:yfiles.view.QueryContinueDragEventArgs)=>void):void;
+      /**
+       * Gets or sets the source element from which drags can originate.
+       * <p>
+       * If the {@link yfiles.view.DragSource#allowDrag} property is enabled, this will automatically register mouse event handlers on the element that will recognize
+       * default drag gestures (press followed by drag) to {@link yfiles.view.DragSource#startDrag initiate a drag and drop operation}.
+       * </p>
+       * @default null
+       * @type {HTMLElement}
+       */
+      source:HTMLElement;
+      /**
+       * Gets or sets a value indicating whether default drag gestures should be automatically recognized on the {@link yfiles.view.DragSource#source}.
+       * @default false
+       * @type {boolean}
+       */
+      allowDrag:boolean;
+      /**
+       * Gets or sets the data that will be used for the {@link yfiles.view.DragSource#allowDrag automatic drag operation}.
+       * <p>
+       * If this data is not a {@link yfiles.view.DragDropItem}, the {@link yfiles.input.DropInputMode expected format} of the automatic drag operation will be <code>code</code>.
+       * </p>
+       * @default null
+       * @type {Object}
+       */
+      item:Object;
+      /**
+       * Gets or sets the {@link yfiles.view.DragSource#effectAllowed} that will be used for the {@link yfiles.view.DragSource#allowDrag automatic drag operation}.
+       * @default 7
+       * @type {yfiles.view.DragDropEffects}
+       */
+      effectAllowed:yfiles.view.DragDropEffects;
+      static $class:yfiles.lang.Class;
+    }
+    /**
+     * Helper class that plays the role of the target during a drag and drop operation that is initiated using {@link yfiles.view.DragSource#startDrag}
+     * in a {@link yfiles.view.DragSource}.
+     * @class yfiles.view.DropTarget
+     */
+    export interface DropTarget extends Object{}
+    export class DropTarget {
+      /**
+       * Initializes a new instance of the {@link yfiles.view.DropTarget} class.
+       * <p>
+       * In order to make the instance available to the drag and drop mechanisms, the {@link yfiles.view.DropTarget#setDropTarget} helper
+       * method should be used. If the optional <code>element</code> is passed in, it will automatically be registered.
+       * </p>
+       * @param {Element} [element=null] The element to optionally {@link yfiles.view.DropTarget#setDropTarget associate} with the new instance.
+       * @see yfiles.view.DropTarget#setDropTarget
+       * @see yfiles.view.DropTarget#getDropTarget
+       * @constructor
+       */
+      constructor(element?:Element);
+      /**
+       * Gets the {@link yfiles.view.DropTarget} instance associated with the given element.
+       * @param {Element} element The element to get the drop target instance of.
+       * @returns {yfiles.view.DropTarget} The associated instance or <code>null</code>.
+       * @see yfiles.view.DropTarget#setDropTarget
+       * @static
+       */
+      static getDropTarget(element:Element):yfiles.view.DropTarget;
+      /**
+       * Sets the drop target for the given element.
+       * @param {Element} element The element or <code>null</code> to register the drop target instance with.
+       * @param {yfiles.view.DropTarget} dropTarget The instance to attach to the element, <code>null</code> to remove the association from the element.
+       * @see yfiles.view.DropTarget#getDropTarget
+       * @static
+       */
+      static setDropTarget(element:Element,dropTarget:yfiles.view.DropTarget):void;
+      /**
+       * Adds the given listener for the <code>DragEnter</code> event that occurs when a drag enters the drop target.
+       * <p>
+       * The handler may adjust the {@link yfiles.view.DragEventArgs#dropEffect} and call {@link yfiles.view.DragEventArgs#handled}.
+       * </p>
+       * @param {function(Object, yfiles.view.DragEventArgs): void} listener The listener to add.
+       * @see yfiles.view.DropTarget#removeDragEnterListener
+       */
+      addDragEnterListener(listener:(sender:Object,evt:yfiles.view.DragEventArgs)=>void):void;
+      /**
+       * Removes the given listener for the <code>DragEnter</code> event that occurs when a drag enters the drop target.
+       * <p>
+       * The handler may adjust the {@link yfiles.view.DragEventArgs#dropEffect} and call {@link yfiles.view.DragEventArgs#handled}.
+       * </p>
+       * @param {function(Object, yfiles.view.DragEventArgs): void} listener The listener to remove.
+       * @see yfiles.view.DropTarget#addDragEnterListener
+       */
+      removeDragEnterListener(listener:(sender:Object,evt:yfiles.view.DragEventArgs)=>void):void;
+      /**
+       * Adds the given listener for the <code>DragLeave</code> event that occurs when a drag leaves the drop target.
+       * <p>
+       * The handler may adjust the {@link yfiles.view.DragEventArgs#dropEffect} and call {@link yfiles.view.DragEventArgs#handled}.
+       * </p>
+       * @param {function(Object, yfiles.view.DragEventArgs): void} listener The listener to add.
+       * @see yfiles.view.DropTarget#removeDragLeaveListener
+       */
+      addDragLeaveListener(listener:(sender:Object,evt:yfiles.view.DragEventArgs)=>void):void;
+      /**
+       * Removes the given listener for the <code>DragLeave</code> event that occurs when a drag leaves the drop target.
+       * <p>
+       * The handler may adjust the {@link yfiles.view.DragEventArgs#dropEffect} and call {@link yfiles.view.DragEventArgs#handled}.
+       * </p>
+       * @param {function(Object, yfiles.view.DragEventArgs): void} listener The listener to remove.
+       * @see yfiles.view.DropTarget#addDragLeaveListener
+       */
+      removeDragLeaveListener(listener:(sender:Object,evt:yfiles.view.DragEventArgs)=>void):void;
+      /**
+       * Adds the given listener for the <code>DragOver</code> event that occurs when a drag is being performed over the drop target.
+       * <p>
+       * The handler may adjust the {@link yfiles.view.DragEventArgs#dropEffect} and call {@link yfiles.view.DragEventArgs#handled}.
+       * </p>
+       * @param {function(Object, yfiles.view.DragEventArgs): void} listener The listener to add.
+       * @see yfiles.view.DropTarget#removeDragOverListener
+       */
+      addDragOverListener(listener:(sender:Object,evt:yfiles.view.DragEventArgs)=>void):void;
+      /**
+       * Removes the given listener for the <code>DragOver</code> event that occurs when a drag is being performed over the drop target.
+       * <p>
+       * The handler may adjust the {@link yfiles.view.DragEventArgs#dropEffect} and call {@link yfiles.view.DragEventArgs#handled}.
+       * </p>
+       * @param {function(Object, yfiles.view.DragEventArgs): void} listener The listener to remove.
+       * @see yfiles.view.DropTarget#addDragOverListener
+       */
+      removeDragOverListener(listener:(sender:Object,evt:yfiles.view.DragEventArgs)=>void):void;
+      /**
+       * Adds the given listener for the <code>Drop</code> event that occurs when the drop operation is performed on the drop target.
+       * <p>
+       * The handler may adjust the {@link yfiles.view.DragEventArgs#dropEffect} and call {@link yfiles.view.DragEventArgs#handled}.
+       * </p>
+       * @param {function(Object, yfiles.view.DragEventArgs): void} listener The listener to add.
+       * @see yfiles.view.DropTarget#removeDropListener
+       */
+      addDropListener(listener:(sender:Object,evt:yfiles.view.DragEventArgs)=>void):void;
+      /**
+       * Removes the given listener for the <code>Drop</code> event that occurs when the drop operation is performed on the drop target.
+       * <p>
+       * The handler may adjust the {@link yfiles.view.DragEventArgs#dropEffect} and call {@link yfiles.view.DragEventArgs#handled}.
+       * </p>
+       * @param {function(Object, yfiles.view.DragEventArgs): void} listener The listener to remove.
+       * @see yfiles.view.DropTarget#addDropListener
+       */
+      removeDropListener(listener:(sender:Object,evt:yfiles.view.DragEventArgs)=>void):void;
+      /**
+       * Gets or sets a value indicating whether dropping to this target is currently allowed.
+       * @type {boolean}
+       */
+      allowDrop:boolean;
+      static $class:yfiles.lang.Class;
+    }
+    /**
+     * A container for {@link yfiles.view.DashStyle#dashes} and an {@link yfiles.view.DashStyle#offset}.
+     * <p>
+     * All of these values are in terms of multiples of the the thickness of a
+     * {@link yfiles.view.Stroke}. This is different from the corresponding properties of a SVG stroke.
+     * </p>
+     * @class yfiles.view.DashStyle
+     */
+    export interface DashStyle extends Object{}
+    export class DashStyle {
+      /**
+       * Initializes a new instance of the {@link yfiles.view.DashStyle} class using the provided dashes and offset.
+       * @param {Array.<number>} dashes The dashes.
+       * @param {number} offset The offset.
+       * @constructor
+       */
+      constructor(dashes:number[],offset:number);
+      /**
+       * Initializes a new instance of the {@link yfiles.view.DashStyle} class using an empty {@link yfiles.view.DashStyle#dashes} and zero {@link yfiles.view.DashStyle#offset}.
+       * @constructor
+       */
+      constructor();
+      /**
+       * Clones this instance by returning a {@link Object#memberwiseClone} or this in case this instance is already {@link yfiles.view.DashStyle#isFrozen frozen}.
+       * @returns {Object} An instance of the same type as this instance.
+       */
+      clone():Object;
+      /**
+       * Freezes this instance.
+       * <p>
+       * Freezing an object makes it immutable, which can result in performance enhancements.
+       * </p>
+       */
+      freeze():void;
+      /**
+       * Determines if this instance is frozen.
+       * @returns {boolean}
+       */
+      isFrozen():boolean;
+      /**
+       * Gets or sets the dashes.
+       * @type {yfiles.collections.List.<number>}
+       */
+      dashes:yfiles.collections.List<number>;
+      /**
+       * Gets or sets the offset.
+       * @type {number}
+       */
+      offset:number;
+      /**
+       * Gets the dash style with a single dash.
+       * <p>
+       * This style is designed for dash caps that extend into the 'gaps' like {@link yfiles.view.LineCap#SQUARE} and
+       * {@link yfiles.view.LineCap#ROUND}. A pen with this style doesn't look as expected if its dash cap is {@link yfiles.view.LineCap#FLAT}.
+       * Since {@link yfiles.view.LineCap#FLAT} is the default value, you should explicitly set another value.
+       * </p>
+       */
+      static DASH:yfiles.view.DashStyle;
+      /**
+       * Gets the dash style with a single dash and dot.
+       * <p>
+       * This style is designed for dash caps that extend into the 'gaps' like {@link yfiles.view.LineCap#SQUARE} and
+       * {@link yfiles.view.LineCap#ROUND}. A pen with this style doesn't contain visible dots if its dash cap is
+       * {@link yfiles.view.LineCap#FLAT}. Since {@link yfiles.view.LineCap#FLAT} is the default value, you should explicitly set another value.
+       * </p>
+       */
+      static DASH_DOT:yfiles.view.DashStyle;
+      /**
+       * Gets the dash style with a single dash and two dots.
+       * <p>
+       * This style is designed for dash caps that extend into the 'gaps' like {@link yfiles.view.LineCap#SQUARE} and
+       * {@link yfiles.view.LineCap#ROUND}. A pen with this style doesn't contain visible dots if its dash cap is
+       * {@link yfiles.view.LineCap#FLAT}. Since {@link yfiles.view.LineCap#FLAT} is the default value, you should explicitly set another value.
+       * </p>
+       */
+      static DASH_DOT_DOT:yfiles.view.DashStyle;
+      /**
+       * Gets the dash style with a single dot.
+       * <p>
+       * This style is designed for dash caps that extend into the 'gaps' like {@link yfiles.view.LineCap#SQUARE} and
+       * {@link yfiles.view.LineCap#ROUND}. A pen with this style doesn't contain visible dots if its dash cap is
+       * {@link yfiles.view.LineCap#FLAT}. Since {@link yfiles.view.LineCap#FLAT} is the default value, you should explicitly set another value.
+       * </p>
+       */
+      static DOT:yfiles.view.DashStyle;
+      /**
+       * Gets the solid dash style with no dashes.
+       */
+      static SOLID:yfiles.view.DashStyle;
+      static $class:yfiles.lang.Class;
+    }
+    /**
+     * The default implementation of a data object for the {@link yfiles.input.DropInputMode}.
+     * @class yfiles.view.DragDropItem
+     * @final
+     */
+    export interface DragDropItem extends Object{}
+    export class DragDropItem {
+      /**
+       * Initializes a new instance of the {@link yfiles.view.DragDropItem} class and sets the provided data item for the specified
+       * format.
+       * @param {string} [format=null] The format.
+       * @param {Object} [data=null] The data item.
+       * @see yfiles.view.DragDropItem#setData
+       * @constructor
+       */
+      constructor(format?:string,data?:Object);
+      /**
+       * Initializes a new instance of the {@link yfiles.view.DragDropItem} class and sets the provided data item for the specified
+       * format.
+       * @param {Object} options The parameters to pass.
+       * @param {string} [options.format=null] The format.
+       * @param {Object} [options.data=null] The data item.
+       * @see yfiles.view.DragDropItem#setData
+       * @constructor
+       */
+      constructor(options:{format?:string,data?:Object});
+      /**
+       * Gets the data item for the given format.
+       * @param {string} format The format.
+       * @returns {Object} The data item that is stored for this format, or <code>null</code> if no such item exists.
+       * @see yfiles.view.DragDropItem#setData
+       */
+      getData(format:string):Object;
+      /**
+       * Sets the data item for the given format.
+       * @param {string} format The format.
+       * @param {Object} data The data item.
+       * @see yfiles.view.DragDropItem#getData
+       */
+      setData(format:string,data:Object):void;
+      /**
+       * Gets the types of the data items stored in this instance.
+       * @type {Array.<string>}
+       */
+      types:string[];
+      static $class:yfiles.lang.Class;
+    }
+    /**
+     * A utility class that holds all properties of a {@link yfiles.view.Stroke}.
+     * @class yfiles.view.Stroke
+     * @implements {yfiles.lang.ICloneable}
+     * @final
+     */
+    export interface Stroke extends Object,yfiles.lang.ICloneable{}
+    export class Stroke {
+      /**
+       * Initializes a new instance of the {@link yfiles.view.Stroke} class using the given brush and thickness.
+       * @param {yfiles.view.Fill} [fill=null] The brush.
+       * @param {number} [thickness=1.0] The thickness.
+       * @constructor
+       */
+      constructor(fill?:yfiles.view.Fill,thickness?:number);
+      /**
+       * Initializes a new instance of the {@link yfiles.view.Stroke} class using the given brush and thickness.
+       * @param {Object} options The parameters to pass.
+       * @param {yfiles.view.Fill} [options.fill=null] The brush.
+       * @param {number} [options.thickness=1.0] The thickness.
+       * @param {yfiles.view.LineCap} options.lineCap The dash cap.
+       * <p>
+       * This option sets the {@link yfiles.view.Stroke#lineCap} property on the created object.
+       * </p>
+       * @param {yfiles.view.DashStyle} options.dashStyle The dash style for the {@link yfiles.view.Stroke}.
+       * <p>
+       * This option sets the {@link yfiles.view.Stroke#dashStyle} property on the created object.
+       * </p>
+       * @param {yfiles.view.LineJoin} options.lineJoin The line join property.
+       * <p>
+       * This option sets the {@link yfiles.view.Stroke#lineJoin} property on the created object.
+       * </p>
+       * @param {number} options.miterLimit The miter limit.
+       * <p>
+       * This option sets the {@link yfiles.view.Stroke#miterLimit} property on the created object.
+       * </p>
+       * @constructor
+       */
+      constructor(options:{fill?:yfiles.view.Fill,thickness?:number,lineCap?:yfiles.view.LineCap,dashStyle?:yfiles.view.DashStyle,lineJoin?:yfiles.view.LineJoin,miterLimit?:number});
+      /**
+       * Assigns the stroke defined by this instance to the given <code>element</code>.
+       * @param {SVGElement} element The element whose stroke should be set.
+       * @param {yfiles.view.ICanvasContext} context The context.
+       */
+      applyTo(element:SVGElement,context:yfiles.view.ICanvasContext):void;
+      /**
+       * Clones this instance by returning a {@link Object#memberwiseClone} or this in case this instance is already {@link yfiles.view.Stroke#isFrozen frozen}.
+       * @returns {Object} An instance of the same type as this instance.
+       */
+      clone():Object;
+      /**
+       * Clones the current value of this instance to a new unfrozen {@link yfiles.view.Stroke}.
+       * @returns {yfiles.view.Stroke}
+       */
+      cloneCurrentValue():yfiles.view.Stroke;
+      /**
+       * Freezes this instance.
+       * <p>
+       * Freezing an object makes it immutable, which can result in performance enhancements.
+       * </p>
+       */
+      freeze():void;
+      /**
+       * Determines if this instance is frozen.
+       * @returns {boolean}
+       */
+      isFrozen():boolean;
+      /**
+       * Gets or sets the brush for the {@link yfiles.view.Stroke}.
+       * @default 'Black'
+       * @type {yfiles.view.Fill}
+       */
+      fill:yfiles.view.Fill;
+      /**
+       * Gets or sets the dash cap.
+       * @default 1
+       * @type {yfiles.view.LineCap}
+       */
+      lineCap:yfiles.view.LineCap;
+      /**
+       * Gets or sets the line join property.
+       * @default 2
+       * @type {yfiles.view.LineJoin}
+       */
+      lineJoin:yfiles.view.LineJoin;
+      /**
+       * Gets or sets the dash style for the {@link yfiles.view.Stroke}.
+       * <p>
+       * The visual appearance of the 'dashes' and 'gaps' specified by this property depends on the value of the property {@link yfiles.view.Stroke#lineCap}, too.
+       * </p>
+       * <p>
+       * The predefined dash styles are designed for dash caps that extend into the 'gaps' like {@link yfiles.view.LineCap#SQUARE} and
+       * {@link yfiles.view.LineCap#ROUND}. With {@link yfiles.view.LineCap#FLAT}, the dashes might not look like expected, for example {@link yfiles.view.DashStyle#DOT} will not
+       * be visible at all. Since {@link yfiles.view.LineCap#FLAT} is the default value, you should explicitly set another value in this
+       * case.
+       * </p>
+       * @default 'Solid'
+       * @type {yfiles.view.DashStyle}
+       */
+      dashStyle:yfiles.view.DashStyle;
+      /**
+       * Gets or sets the miter limit.
+       * @default 10.0
+       * @type {number}
+       */
+      miterLimit:number;
+      /**
+       * Gets or sets the thickness of the stroke.
+       * @default 1.0
+       * @type {number}
+       */
+      thickness:number;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#ALICE_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static ALICE_BLUE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#ANTIQUE_WHITE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static ANTIQUE_WHITE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#AQUA} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static AQUA:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#AQUAMARINE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static AQUAMARINE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#AZURE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static AZURE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#BEIGE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static BEIGE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#BISQUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static BISQUE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#BLACK} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static BLACK:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#BLANCHED_ALMOND} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static BLANCHED_ALMOND:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static BLUE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#BLUE_VIOLET} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static BLUE_VIOLET:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#BROWN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static BROWN:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#BURLY_WOOD} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static BURLY_WOOD:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#CADET_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static CADET_BLUE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#CHARTREUSE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static CHARTREUSE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#CHOCOLATE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static CHOCOLATE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#CORAL} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static CORAL:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#CORNFLOWER_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static CORNFLOWER_BLUE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#CORNSILK} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static CORNSILK:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#CRIMSON} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static CRIMSON:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#CYAN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static CYAN:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static DARK_BLUE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_CYAN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static DARK_CYAN:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_GOLDENROD} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static DARK_GOLDENROD:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_GRAY} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static DARK_GRAY:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_GREEN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static DARK_GREEN:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_KHAKI} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static DARK_KHAKI:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_MAGENTA} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static DARK_MAGENTA:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_OLIVE_GREEN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static DARK_OLIVE_GREEN:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_ORANGE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static DARK_ORANGE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_ORCHID} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static DARK_ORCHID:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_RED} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static DARK_RED:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_SALMON} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static DARK_SALMON:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_SEA_GREEN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static DARK_SEA_GREEN:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_SLATE_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static DARK_SLATE_BLUE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_SLATE_GRAY} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static DARK_SLATE_GRAY:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_TURQUOISE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static DARK_TURQUOISE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_VIOLET} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static DARK_VIOLET:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DEEP_PINK} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static DEEP_PINK:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DEEP_SKY_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static DEEP_SKY_BLUE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DIM_GRAY} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static DIM_GRAY:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DODGER_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static DODGER_BLUE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#FIREBRICK} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static FIREBRICK:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#FLORAL_WHITE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static FLORAL_WHITE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#FOREST_GREEN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static FOREST_GREEN:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#FUCHSIA} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static FUCHSIA:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#GAINSBORO} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static GAINSBORO:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#GHOST_WHITE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static GHOST_WHITE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#GOLD} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static GOLD:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#GOLDENROD} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static GOLDENROD:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#GRAY} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static GRAY:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#GREEN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static GREEN:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#GREEN_YELLOW} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static GREEN_YELLOW:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#HONEYDEW} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static HONEYDEW:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#HOT_PINK} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static HOT_PINK:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#INDIAN_RED} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static INDIAN_RED:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#INDIGO} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static INDIGO:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#IVORY} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static IVORY:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#KHAKI} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static KHAKI:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LAVENDER} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static LAVENDER:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LAVENDER_BLUSH} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static LAVENDER_BLUSH:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LAWN_GREEN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static LAWN_GREEN:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LEMON_CHIFFON} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static LEMON_CHIFFON:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LIGHT_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static LIGHT_BLUE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LIGHT_CORAL} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static LIGHT_CORAL:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LIGHT_CYAN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static LIGHT_CYAN:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LIGHT_GOLDENROD_YELLOW} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static LIGHT_GOLDENROD_YELLOW:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LIGHT_GRAY} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static LIGHT_GRAY:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LIGHT_GREEN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static LIGHT_GREEN:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LIGHT_PINK} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static LIGHT_PINK:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LIGHT_SALMON} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static LIGHT_SALMON:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LIGHT_SEA_GREEN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static LIGHT_SEA_GREEN:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LIGHT_SKY_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static LIGHT_SKY_BLUE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LIGHT_SLATE_GRAY} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static LIGHT_SLATE_GRAY:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LIGHT_STEEL_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static LIGHT_STEEL_BLUE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LIGHT_YELLOW} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static LIGHT_YELLOW:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LIME} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static LIME:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LIME_GREEN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static LIME_GREEN:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LINEN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static LINEN:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#MAGENTA} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static MAGENTA:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#MAROON} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static MAROON:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#MEDIUM_AQUAMARINE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static MEDIUM_AQUAMARINE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#MEDIUM_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static MEDIUM_BLUE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#MEDIUM_ORCHID} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static MEDIUM_ORCHID:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#MEDIUM_PURPLE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static MEDIUM_PURPLE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#MEDIUM_SEA_GREEN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static MEDIUM_SEA_GREEN:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#MEDIUM_SLATE_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static MEDIUM_SLATE_BLUE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#MEDIUM_SPRING_GREEN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static MEDIUM_SPRING_GREEN:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#MEDIUM_TURQUOISE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static MEDIUM_TURQUOISE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#MEDIUM_VIOLET_RED} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static MEDIUM_VIOLET_RED:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#MIDNIGHT_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static MIDNIGHT_BLUE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#MINT_CREAM} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static MINT_CREAM:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#MISTY_ROSE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static MISTY_ROSE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#MOCCASIN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static MOCCASIN:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#NAVAJO_WHITE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static NAVAJO_WHITE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#NAVY} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static NAVY:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#OLD_LACE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static OLD_LACE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#OLIVE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static OLIVE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#OLIVE_DRAB} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static OLIVE_DRAB:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#ORANGE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static ORANGE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#ORANGE_RED} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static ORANGE_RED:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#ORCHID} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static ORCHID:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#PALE_GOLDENROD} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static PALE_GOLDENROD:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#PALE_GREEN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static PALE_GREEN:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#PALE_TURQUOISE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static PALE_TURQUOISE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#PALE_VIOLET_RED} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static PALE_VIOLET_RED:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#PAPAYA_WHIP} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static PAPAYA_WHIP:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#PEACH_PUFF} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static PEACH_PUFF:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#PERU} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static PERU:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#PINK} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static PINK:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#PLUM} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static PLUM:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#POWDER_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static POWDER_BLUE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#PURPLE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static PURPLE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#RED} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static RED:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#ROSY_BROWN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static ROSY_BROWN:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#ROYAL_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static ROYAL_BLUE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#SADDLE_BROWN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static SADDLE_BROWN:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#SALMON} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static SALMON:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#SANDY_BROWN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static SANDY_BROWN:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#SEA_GREEN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static SEA_GREEN:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#SEA_SHELL} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static SEA_SHELL:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#SIENNA} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static SIENNA:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#SILVER} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static SILVER:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#SKY_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static SKY_BLUE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#SLATE_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static SLATE_BLUE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#SLATE_GRAY} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static SLATE_GRAY:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#SNOW} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static SNOW:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#SPRING_GREEN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static SPRING_GREEN:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#STEEL_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static STEEL_BLUE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#TAN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static TAN:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#TEAL} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static TEAL:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#THISTLE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static THISTLE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#TOMATO} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static TOMATO:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#TRANSPARENT} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static TRANSPARENT:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#TURQUOISE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static TURQUOISE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#VIOLET} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static VIOLET:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#WHEAT} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static WHEAT:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#WHITE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static WHITE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#WHITE_SMOKE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static WHITE_SMOKE:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#YELLOW} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static YELLOW:yfiles.view.Stroke;
+      /**
+       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#YELLOW_GREEN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
+       */
+      static YELLOW_GREEN:yfiles.view.Stroke;
+      static $class:yfiles.lang.Class;
+    }
+    /**
+     * Describes a font, with size, family, style, weight and line spacing.
+     * @class yfiles.view.Font
+     */
+    export interface Font extends Object{}
+    export class Font {
+      /**
+       * Initializes a new instance of the {@link yfiles.view.Font} class with size 10, "Arial" family, normal weight and style and line
+       * spacing <code>0.5</code>, or the given values.
+       * @param {string} [fontFamily=null]
+       * @param {number} [fontSize=10]
+       * @param {yfiles.view.FontStyle} [fontStyle=null]
+       * @param {yfiles.view.FontWeight} [fontWeight=null]
+       * @param {number} [lineSpacing=0.5]
+       * @param {yfiles.view.TextDecoration} [textDecoration=null]
+       * @see yfiles.view.Font#createCopy
+       * @constructor
+       */
+      constructor(fontFamily?:string,fontSize?:number,fontStyle?:yfiles.view.FontStyle,fontWeight?:yfiles.view.FontWeight,lineSpacing?:number,textDecoration?:yfiles.view.TextDecoration);
+      /**
+       * Initializes a new instance of the {@link yfiles.view.Font} class with size 10, "Arial" family, normal weight and style and line
+       * spacing <code>0.5</code>, or the given values.
+       * @param {Object} options The parameters to pass.
+       * @param {string} [options.fontFamily=null]
+       * @param {number} [options.fontSize=10]
+       * @param {yfiles.view.FontStyle} [options.fontStyle=null]
+       * @param {yfiles.view.FontWeight} [options.fontWeight=null]
+       * @param {number} [options.lineSpacing=0.5]
+       * @param {yfiles.view.TextDecoration} [options.textDecoration=null]
+       * @see yfiles.view.Font#createCopy
+       * @constructor
+       */
+      constructor(options:{fontFamily?:string,fontSize?:number,fontStyle?:yfiles.view.FontStyle,fontWeight?:yfiles.view.FontWeight,lineSpacing?:number,textDecoration?:yfiles.view.TextDecoration});
+      /**
+       * Assigns the text properties of this instance to the given text element.
+       * @param {SVGTextElement} textElement The text element to assign set the {@link yfiles.view.Font} on.
+       */
+      applyTo(textElement:SVGTextElement):void;
+      /**
+       * Creates a copy with the values of this instance or optionally the explicitly specified values.
+       * @param {string} [fontFamily=null] The font family to use for the copy.
+       * @param {number} [fontSize=-1] The font size to use for the copy.
+       * @param {yfiles.view.FontStyle} [fontStyle=null] The font style to use for the copy.
+       * @param {yfiles.view.FontWeight} [fontWeight=null] The font weight to use for the copy.
+       * @param {number} [lineSpacing=-1] The line spacing to use for the copy.
+       * @param {yfiles.view.TextDecoration} [textDecoration=null] The text decoration to use for the copy.
+       * @returns {yfiles.view.Font} A new {@link yfiles.view.Font} instance.
+       */
+      createCopy(fontFamily?:string,fontSize?:number,fontStyle?:yfiles.view.FontStyle,fontWeight?:yfiles.view.FontWeight,lineSpacing?:number,textDecoration?:yfiles.view.TextDecoration):yfiles.view.Font;
+      /**
+       * Creates a copy with the values of this instance or optionally the explicitly specified values.
+       * @param {Object} options The parameters to pass.
+       * @param {string} [options.fontFamily=null] The font family to use for the copy.
+       * @param {number} [options.fontSize=-1] The font size to use for the copy.
+       * @param {yfiles.view.FontStyle} [options.fontStyle=null] The font style to use for the copy.
+       * @param {yfiles.view.FontWeight} [options.fontWeight=null] The font weight to use for the copy.
+       * @param {number} [options.lineSpacing=-1] The line spacing to use for the copy.
+       * @param {yfiles.view.TextDecoration} [options.textDecoration=null] The text decoration to use for the copy.
+       * @returns {yfiles.view.Font} A new {@link yfiles.view.Font} instance.
+       */
+      createCopy(options:{fontFamily?:string,fontSize?:number,fontStyle?:yfiles.view.FontStyle,fontWeight?:yfiles.view.FontWeight,lineSpacing?:number,textDecoration?:yfiles.view.TextDecoration}):yfiles.view.Font;
+      /**
+       * Gets the size of the font.
+       * <p>
+       * The font size is interpreted as px.
+       * </p>
+       * @default 10
+       * @type {number}
+       */
+      fontSize:number;
+      /**
+       * Gets or sets the font family.
+       * @default 'Arial'
+       * @type {string}
+       */
+      fontFamily:string;
+      /**
+       * Gets or sets the font style.
+       * @default 0
+       * @type {yfiles.view.FontStyle}
+       */
+      fontStyle:yfiles.view.FontStyle;
+      /**
+       * Gets or sets the font weight.
+       * @default 0
+       * @type {yfiles.view.FontWeight}
+       */
+      fontWeight:yfiles.view.FontWeight;
+      /**
+       * Gets or sets the line spacing.
+       * <p>
+       * The value is interpreted as parts of the line height.
+       * </p>
+       * @default 0.5
+       * @type {number}
+       */
+      lineSpacing:number;
+      /**
+       * Gets or sets the text decoration.
+       * @default 0
+       * @type {yfiles.view.TextDecoration}
+       */
+      textDecoration:yfiles.view.TextDecoration;
+      static $class:yfiles.lang.Class;
+    }
+    export enum FontStyle{
+      NORMAL,
+      ITALIC,
+      OBLIQUE,
+      INHERIT
+    }
+    export enum FontWeight{
+      NORMAL,
+      BOLD,
+      BOLDER,
+      LIGHTER,
+      ITEM100,
+      ITEM200,
+      ITEM300,
+      ITEM400,
+      ITEM500,
+      ITEM600,
+      ITEM700,
+      ITEM800,
+      ITEM900,
+      INHERIT
     }
     /**
      * Represents any object which fills an area.
@@ -17242,1570 +18805,6 @@ declare namespace system{
     export class Visual {
       static $class:yfiles.lang.Class;
     }
-    export enum MouseEventTypes{
-      /**
-       * Not a mouse event.
-       */
-      NONE,
-      /**
-       * The mouse has been moved.
-       */
-      MOVE,
-      /**
-       * The mouse has been dragged, which means that it has been moved while at least one button has been pressed.
-       */
-      DRAG,
-      /**
-       * A button has been pressed.
-       */
-      DOWN,
-      /**
-       * A button has been released.
-       * <p>
-       * If there was no drag event since the last press event, this will result in a click.
-       * </p>
-       */
-      UP,
-      /**
-       * The mouse has entered the control's bounds.
-       */
-      ENTER,
-      /**
-       * The mouse has exited the control's bounds.
-       */
-      LEAVE,
-      /**
-       * The mouse wheel has been turned.
-       */
-      WHEEL,
-      /**
-       * A mouse click has been recognized.
-       * <p>
-       * This is the case if a press has directly been followed by a release.
-       * </p>
-       */
-      CLICK,
-      /**
-       * Mouse input capture has been lost.
-       * <p>
-       * This can happen during mouse drags, if any button is pressed and the focus is taken from the application or transferred
-       * to another component by other means then moving the mouse.
-       * </p>
-       */
-      LOST_CAPTURE
-    }
-    /**
-     * Complex event arguments that is used by the {@link yfiles.view.CanvasComponent} to indicate mouse events in world coordinates.
-     * @class yfiles.view.MouseEventArgs
-     * @extends {yfiles.lang.EventArgs}
-     */
-    export interface MouseEventArgs extends yfiles.lang.EventArgs{}
-    export class MouseEventArgs {
-      /**
-       * Constructs a new mouse event argument.
-       * @param {yfiles.view.MouseEventTypes} eventType The type of the event
-       * @param {yfiles.geometry.Point} location the position of the mouse in world coordinates at the time of the event
-       * @param {yfiles.view.MouseButtons} [changedButtons=yfiles.view.MouseButtons.NONE] the mouse buttons that have changed state if the type of event is {@link yfiles.view.MouseEventTypes#DOWN} or
-       * {@link yfiles.view.MouseEventTypes#UP}
-       * @param {yfiles.view.ModifierKeys} [changedModifiers=yfiles.view.ModifierKeys.NONE] the modifier Keys that have been changed
-       * @param {yfiles.view.MouseButtons} [buttons=yfiles.view.MouseButtons.NONE] the current state of the MouseButtons
-       * @param {yfiles.view.ModifierKeys} [modifiers=yfiles.view.ModifierKeys.NONE] the current state of the modifier Keys
-       * @param {number} [clickCount=0] the number of clicks this event represents, 2 for a double click
-       * @param {number} [mouseWheelDelta=0] the signed number of mouse wheel turn units
-       * @param {number} [scrollAmount=0] The number of lines to scroll, if <code>scrollType</code> is {@link yfiles.view.MouseWheelDeltaMode#LINES}.
-       * @param {yfiles.view.MouseWheelDeltaMode} [scrollType=yfiles.view.MouseWheelDeltaMode.LINES] The type of scrolling performed.
-       * @param {Event} originalEvent
-       * @constructor
-       */
-      constructor(originalEvent:Event,eventType:yfiles.view.MouseEventTypes,location:yfiles.geometry.Point,changedButtons?:yfiles.view.MouseButtons,changedModifiers?:yfiles.view.ModifierKeys,buttons?:yfiles.view.MouseButtons,modifiers?:yfiles.view.ModifierKeys,clickCount?:number,mouseWheelDelta?:number,scrollAmount?:number,scrollType?:yfiles.view.MouseWheelDeltaMode);
-      /**
-       * Constructs a new mouse event argument.
-       * @param {Object} options The parameters to pass.
-       * @param {yfiles.view.MouseEventTypes} options.eventType The type of the event
-       * @param {yfiles.geometry.Point} options.location the position of the mouse in world coordinates at the time of the event
-       * @param {yfiles.view.MouseButtons} [options.changedButtons=yfiles.view.MouseButtons.NONE] the mouse buttons that have changed state if the type of event is {@link yfiles.view.MouseEventTypes#DOWN} or
-       * {@link yfiles.view.MouseEventTypes#UP}
-       * @param {yfiles.view.ModifierKeys} [options.changedModifiers=yfiles.view.ModifierKeys.NONE] the modifier Keys that have been changed
-       * @param {yfiles.view.MouseButtons} [options.buttons=yfiles.view.MouseButtons.NONE] the current state of the MouseButtons
-       * @param {yfiles.view.ModifierKeys} [options.modifiers=yfiles.view.ModifierKeys.NONE] the current state of the modifier Keys
-       * @param {number} [options.clickCount=0] the number of clicks this event represents, 2 for a double click
-       * @param {number} [options.mouseWheelDelta=0] the signed number of mouse wheel turn units
-       * @param {number} [options.scrollAmount=0] The number of lines to scroll, if <code>scrollType</code> is {@link yfiles.view.MouseWheelDeltaMode#LINES}.
-       * @param {yfiles.view.MouseWheelDeltaMode} [options.scrollType=yfiles.view.MouseWheelDeltaMode.LINES] The type of scrolling performed.
-       * @param {Event} options.originalEvent
-       * @constructor
-       */
-      constructor(options:{originalEvent:Event,eventType:yfiles.view.MouseEventTypes,location:yfiles.geometry.Point,changedButtons?:yfiles.view.MouseButtons,changedModifiers?:yfiles.view.ModifierKeys,buttons?:yfiles.view.MouseButtons,modifiers?:yfiles.view.ModifierKeys,clickCount?:number,mouseWheelDelta?:number,scrollAmount?:number,scrollType?:yfiles.view.MouseWheelDeltaMode});
-      /**
-       * Sets this event's {@link yfiles.view.MouseEventArgs#defaultPrevented} property to <code>true</code> signalling that the event has been properly handled and any default behaviors should
-       * be prevented.
-       * <p>
-       * This will call the corresponding method on the {@link yfiles.view.MouseEventArgs#originalEvent original native event}.
-       * </p>
-       * @see yfiles.view.MouseEventArgs#defaultPrevented
-       */
-      preventDefault():void;
-      /**
-       * Gets the type of this event.
-       * @type {yfiles.view.MouseEventTypes}
-       */
-      eventType:yfiles.view.MouseEventTypes;
-      /**
-       * Returns the coordinates in the world coordinate space associated with this event.
-       * @type {yfiles.geometry.Point}
-       */
-      location:yfiles.geometry.Point;
-      /**
-       * Returns the number of clicks the current event represents if it is of type {@link yfiles.view.MouseEventTypes#CLICK}.
-       * @type {number}
-       */
-      clickCount:number;
-      /**
-       * Gets the signed number of mouse wheel turn units.
-       * <p>
-       * Note that this can, for high-precision mouse wheels, include fractional turns.
-       * </p>
-       * @type {number}
-       */
-      wheelDelta:number;
-      /**
-       * Gets the distance to scroll at once when {@link yfiles.view.MouseEventArgs#deltaMode} is {@link yfiles.view.MouseWheelDeltaMode#LINES}.
-       * <p>
-       * This is a system setting that only applies to scrolling (not zooming) and usually translates to the number of small
-       * scroll increments per scroll wheel notch.
-       * </p>
-       * <p>
-       * This property has a value of <code>1</code> if {@link yfiles.view.MouseEventArgs#deltaMode} is {@link yfiles.view.MouseWheelDeltaMode#PAGE}, as it is not applicable in that case.
-       * </p>
-       * @type {number}
-       */
-      scrollAmount:number;
-      /**
-       * Gets the scrolling behavior.
-       * <p>
-       * This is a system setting that only applies to scrolling (not zooming) and can be either
-       * {@link yfiles.view.MouseWheelDeltaMode#LINES}, in which case {@link yfiles.view.MouseEventArgs#scrollAmount} will contain the number of "lines" to scroll with each scroll
-       * wheel notch, or {@link yfiles.view.MouseWheelDeltaMode#PAGE} in which case a single scroll wheel notch should scroll a "page" at
-       * a time.
-       * </p>
-       * @type {yfiles.view.MouseWheelDeltaMode}
-       */
-      deltaMode:yfiles.view.MouseWheelDeltaMode;
-      /**
-       * Returns the modifier keys that have changed for this event.
-       * @see yfiles.view.MouseEventArgs#modifiers
-       * @type {yfiles.view.ModifierKeys}
-       */
-      changedModifiers:yfiles.view.ModifierKeys;
-      /**
-       * Returns the mouse buttons that have changed for this event.
-       * @see yfiles.view.MouseEventArgs#buttons
-       * @type {yfiles.view.MouseButtons}
-       */
-      changedButtons:yfiles.view.MouseButtons;
-      /**
-       * The state of the modifier keys at the time of the event creation.
-       * @type {yfiles.view.ModifierKeys}
-       */
-      modifiers:yfiles.view.ModifierKeys;
-      /**
-       * The state of the mouse buttons at the time of the event creation.
-       * @type {yfiles.view.MouseButtons}
-       */
-      buttons:yfiles.view.MouseButtons;
-      /**
-       * Gets the original DOM event associated with this event.
-       * @type {Event}
-       */
-      originalEvent:Event;
-      /**
-       * Gets a value indicating whether the default behaviors for this event have been prevented by a previous call to
-       * {@link yfiles.view.MouseEventArgs#preventDefault}.
-       * @type {boolean}
-       */
-      defaultPrevented:boolean;
-      static $class:yfiles.lang.Class;
-    }
-    export enum MouseWheelDeltaMode{
-      /**
-       * Scrolling should scroll a set number of lines per mouse wheel notch.
-       * @see yfiles.view.MouseEventArgs#scrollAmount
-       */
-      LINES,
-      /**
-       * Scrolling should scroll a single "page" per mouse wheel notch.
-       */
-      PAGE
-    }
-    export enum TouchEventTypes{
-      /**
-       * Not a touch event.
-       */
-      NONE,
-      /**
-       * A pointer has been moved.
-       */
-      MOVE,
-      /**
-       * A touch device went down.
-       */
-      DOWN,
-      /**
-       * A touch device went up.
-       */
-      UP,
-      /**
-       * A touch device has entered the control's bounds.
-       */
-      ENTER,
-      /**
-       * A touch device has exited the control's bounds.
-       */
-      LEAVE,
-      /**
-       * A touch tap has been recognized.
-       * <p>
-       * This is the case if a down has directly been followed by an up.
-       * </p>
-       */
-      TAP,
-      /**
-       * A long press has been recognized.
-       * <p>
-       * This is the case if a down has been held a certain amount of time without a move.
-       * </p>
-       */
-      LONG_PRESS,
-      /**
-       * Touch capture has been lost while the device was down. or sent to the background or similar actions.
-       * <p>
-       * This can be the case if the application or control is minimized
-       * </p>
-       */
-      LOST_CAPTURE
-    }
-    /**
-     * Complex event arguments that is used by the {@link yfiles.view.CanvasComponent} to indicate touch events in world coordinates.
-     * @class yfiles.view.TouchEventArgs
-     * @extends {yfiles.lang.EventArgs}
-     */
-    export interface TouchEventArgs extends yfiles.lang.EventArgs{}
-    export class TouchEventArgs {
-      /**
-       * Constructs a new touch event argument.
-       * @param {yfiles.view.TouchEventTypes} eventType The type of the event
-       * @param {yfiles.geometry.Point} location The position of the touch device in world coordinates at the time of the event
-       * @param {yfiles.view.TouchDevice} device The device the event was triggered by
-       * @param {Event} originalEvent
-       * @constructor
-       */
-      constructor(originalEvent:Event,eventType:yfiles.view.TouchEventTypes,location:yfiles.geometry.Point,device:yfiles.view.TouchDevice);
-      /**
-       * Constructs a new touch event argument.
-       * @param {yfiles.view.TouchEventTypes} eventType The type of the event
-       * @param {yfiles.geometry.Point} location The position of the touch device in world coordinates at the time of the event
-       * @param {yfiles.view.TouchDevice} device The device the event was triggered by
-       * @param {number} tapCount the number of taps this event represents, 2 for a double tap
-       * @param {Event} originalEvent
-       * @constructor
-       */
-      constructor(originalEvent:Event,eventType:yfiles.view.TouchEventTypes,location:yfiles.geometry.Point,device:yfiles.view.TouchDevice,tapCount:number);
-      /**
-       * Sets this event's {@link yfiles.view.TouchEventArgs#defaultPrevented} property to <code>true</code> signalling that the event has been properly handled and any default behaviors should
-       * be prevented.
-       * <p>
-       * This will call the corresponding method on the {@link yfiles.view.TouchEventArgs#originalEvent original native event}.
-       * </p>
-       * @see yfiles.view.TouchEventArgs#defaultPrevented
-       */
-      preventDefault():void;
-      /**
-       * Gets the type of this event.
-       * @type {yfiles.view.TouchEventTypes}
-       */
-      eventType:yfiles.view.TouchEventTypes;
-      /**
-       * Returns the location represented by this event in world coordinates.
-       * @type {yfiles.geometry.Point}
-       */
-      location:yfiles.geometry.Point;
-      /**
-       * Returns the touch device associated with this event.
-       * @type {yfiles.view.TouchDevice}
-       */
-      device:yfiles.view.TouchDevice;
-      /**
-       * Returns the number of taps the current event represents if it is of type {@link yfiles.view.TouchEventTypes#TAP}.
-       * @type {number}
-       */
-      tapCount:number;
-      /**
-       * Gets the original DOM event associated with this event.
-       * @type {Event}
-       */
-      originalEvent:Event;
-      /**
-       * Gets a value indicating whether the default behaviors for this event have been prevented by a previous call to
-       * {@link yfiles.view.TouchEventArgs#preventDefault}.
-       * @type {boolean}
-       */
-      defaultPrevented:boolean;
-      static $class:yfiles.lang.Class;
-    }
-    /**
-     * The representation of a touch point on the screen.
-     * @class yfiles.view.TouchDevice
-     */
-    export interface TouchDevice extends Object{}
-    export class TouchDevice {
-      /**
-       * Gets the device's index
-       * @type {number}
-       */
-      deviceIndex:number;
-      /**
-       * Gets a value indicating whether this device is the primary one.
-       * <p>
-       * If {@link yfiles.view.TouchDevice#deviceIndex} is <code>0</code> this property has the value <code>true</code>, otherwise <code>false</code>.
-       * </p>
-       * @type {boolean}
-       */
-      isPrimaryDevice:boolean;
-      /**
-       * Gets the last device coordinate in the view coordinate system.
-       * @type {yfiles.geometry.Point}
-       */
-      lastViewCoordinate:yfiles.geometry.Point;
-      /**
-       * Gets the time of the last {@link yfiles.view.TouchEventArgs event} that was raised by this device.
-       * @type {Date}
-       */
-      lastEventTimeJS:Date;
-      /**
-       * Indicates if this device is currently down or not.
-       * <p>
-       * Default is <code>true</code>.
-       * </p>
-       * @type {boolean}
-       */
-      isDown:boolean;
-      static $class:yfiles.lang.Class;
-    }
-    /**
-     * The event argument class that is used by {@link yfiles.view.DragSource#addQueryContinueDragListener QueryContinueDrag}
-     * during drags to query the drag source whether the drag should be continued.
-     * @class yfiles.view.QueryContinueDragEventArgs
-     * @extends {yfiles.lang.EventArgs}
-     * @final
-     */
-    export interface QueryContinueDragEventArgs extends yfiles.lang.EventArgs{}
-    export class QueryContinueDragEventArgs {
-      /**
-       * Gets or sets the action.
-       * @type {yfiles.view.DragAction}
-       */
-      action:yfiles.view.DragAction;
-      /**
-       * Gets a value indicating whether the escape key had been pressed.
-       * @type {boolean}
-       */
-      escapePressed:boolean;
-      /**
-       * Gets the current state of the keys.
-       * @type {yfiles.view.DragDropKeyStates}
-       */
-      keyStates:yfiles.view.DragDropKeyStates;
-      /**
-       * Gets or sets a value indicating whether this {@link yfiles.view.QueryContinueDragEventArgs} is handled.
-       * @type {boolean}
-       */
-      handled:boolean;
-      static $class:yfiles.lang.Class;
-    }
-    export enum DragAction{
-      /**
-       * Whether the drag should be continued.
-       */
-      CONTINUE,
-      /**
-       * Whether the drag should be finalized by an immediate drop.
-       */
-      DROP,
-      /**
-       * Whether the drag operation should be canceled.
-       */
-      CANCEL
-    }
-    /**
-     * Helper class for drag and drop support that is used for the source of drag and drop operations.
-     * @class yfiles.view.DragSource
-     */
-    export interface DragSource extends Object{}
-    export class DragSource {
-      /**
-       * Initializes a new instance of the {@link yfiles.view.DragSource} class setting the {@link yfiles.view.DragSource#source} property to the given element.
-       * @param {HTMLElement} source The source.
-       * @constructor
-       */
-      constructor(source:HTMLElement);
-      /**
-       * Cleans up by removing the association with the {@link yfiles.view.DragSource#source} element.
-       */
-      cleanUp():void;
-      /**
-       * Raises the {@link yfiles.view.DragSource#addQueryContinueDragListener QueryContinueDrag} event.
-       * <p>
-       * If the event is not {@link yfiles.view.QueryContinueDragEventArgs#handled handled}, a default logic will be applied: the drag operation is canceled if the left mouse button is
-       * released or escape has been pressed, otherwise the drag will be {@link yfiles.view.DragAction#CONTINUE continued}.
-       * </p>
-       * @param {yfiles.view.QueryContinueDragEventArgs} evt The {@link yfiles.view.QueryContinueDragEventArgs} instance containing the event data.
-       */
-      onQueryContinueDrag(evt:yfiles.view.QueryContinueDragEventArgs):void;
-      /**
-       * Initiates a new drag operation using the provided drag data and effects.
-       * <p>
-       * If <code>useCssCursors</code> is enabled, the following CSS classes are assigned to elements hovered during a drag operation,
-       * depending on the allowed drag-drop operations for these elements:
-       * </p>
-       * <ul>
-       * <li><code>yfiles-cursor-dragdrop-move</code></li>
-       * <li><code>yfiles-cursor-dragdrop-link</code></li>
-       * <li><code>yfiles-cursor-dragdrop-all</code></li>
-       * <li><code>yfiles-cursor-dragdrop-no-drop</code></li>
-       * </ul>
-       * @param {yfiles.view.DragDropItem} dragData The data to use for the drag.
-       * @param {yfiles.view.DragDropEffects} [dragDropEffects=yfiles.view.DragDropEffects.ALL] The allowed effects.
-       * @param {boolean} [useCssCursors=true] Whether to adjust the classes of elements being hovered over during the drag. The default is <code>true</code>.
-       */
-      startDrag(dragData:yfiles.view.DragDropItem,dragDropEffects?:yfiles.view.DragDropEffects,useCssCursors?:boolean):void;
-      /**
-       * Initiates a new drag operation using the provided drag data and effects.
-       * <p>
-       * If <code>useCssCursors</code> is enabled, the following CSS classes are assigned to elements hovered during a drag operation,
-       * depending on the allowed drag-drop operations for these elements:
-       * </p>
-       * <ul>
-       * <li><code>yfiles-cursor-dragdrop-move</code></li>
-       * <li><code>yfiles-cursor-dragdrop-link</code></li>
-       * <li><code>yfiles-cursor-dragdrop-all</code></li>
-       * <li><code>yfiles-cursor-dragdrop-no-drop</code></li>
-       * </ul>
-       * @param {Object} options The parameters to pass.
-       * @param {yfiles.view.DragDropItem} options.dragData The data to use for the drag.
-       * @param {yfiles.view.DragDropEffects} [options.dragDropEffects=yfiles.view.DragDropEffects.ALL] The allowed effects.
-       * @param {boolean} [options.useCssCursors=true] Whether to adjust the classes of elements being hovered over during the drag. The default is <code>true</code>.
-       */
-      startDrag(options:{dragData:yfiles.view.DragDropItem,dragDropEffects?:yfiles.view.DragDropEffects,useCssCursors?:boolean}):void;
-      /**
-       * Adds the given listener for the <code>QueryContinueDrag</code> event that occurs when the state of the {@link yfiles.view.DragDropKeyStates}
-       * has changed to query the source whether the drag operation should be continued.
-       * <p>
-       * Handlers should adjust the {@link yfiles.view.QueryContinueDragEventArgs#handled} and {@link yfiles.view.QueryContinueDragEventArgs#action} properties accordingly.
-       * </p>
-       * @param {function(Object, yfiles.view.QueryContinueDragEventArgs): void} listener The listener to add.
-       * @see yfiles.view.DragSource#removeQueryContinueDragListener
-       */
-      addQueryContinueDragListener(listener:(sender:Object,evt:yfiles.view.QueryContinueDragEventArgs)=>void):void;
-      /**
-       * Removes the given listener for the <code>QueryContinueDrag</code> event that occurs when the state of the {@link yfiles.view.DragDropKeyStates}
-       * has changed to query the source whether the drag operation should be continued.
-       * <p>
-       * Handlers should adjust the {@link yfiles.view.QueryContinueDragEventArgs#handled} and {@link yfiles.view.QueryContinueDragEventArgs#action} properties accordingly.
-       * </p>
-       * @param {function(Object, yfiles.view.QueryContinueDragEventArgs): void} listener The listener to remove.
-       * @see yfiles.view.DragSource#addQueryContinueDragListener
-       */
-      removeQueryContinueDragListener(listener:(sender:Object,evt:yfiles.view.QueryContinueDragEventArgs)=>void):void;
-      /**
-       * Gets or sets the source element from which drags can originate.
-       * <p>
-       * If the {@link yfiles.view.DragSource#allowDrag} property is enabled, this will automatically register mouse event handlers on the element that will recognize
-       * default drag gestures (press followed by drag) to {@link yfiles.view.DragSource#startDrag initiate a drag and drop operation}.
-       * </p>
-       * @default null
-       * @type {HTMLElement}
-       */
-      source:HTMLElement;
-      /**
-       * Gets or sets a value indicating whether default drag gestures should be automatically recognized on the {@link yfiles.view.DragSource#source}.
-       * @default false
-       * @type {boolean}
-       */
-      allowDrag:boolean;
-      /**
-       * Gets or sets the data that will be used for the {@link yfiles.view.DragSource#allowDrag automatic drag operation}.
-       * <p>
-       * If this data is not a {@link yfiles.view.DragDropItem}, the {@link yfiles.input.DropInputMode expected format} of the automatic drag operation will be <code>code</code>.
-       * </p>
-       * @default null
-       * @type {Object}
-       */
-      item:Object;
-      /**
-       * Gets or sets the {@link yfiles.view.DragSource#effectAllowed} that will be used for the {@link yfiles.view.DragSource#allowDrag automatic drag operation}.
-       * @default 7
-       * @type {yfiles.view.DragDropEffects}
-       */
-      effectAllowed:yfiles.view.DragDropEffects;
-      static $class:yfiles.lang.Class;
-    }
-    /**
-     * Helper class that plays the role of the target during a drag and drop operation that is initiated using {@link yfiles.view.DragSource#startDrag}
-     * in a {@link yfiles.view.DragSource}.
-     * @class yfiles.view.DropTarget
-     */
-    export interface DropTarget extends Object{}
-    export class DropTarget {
-      /**
-       * Initializes a new instance of the {@link yfiles.view.DropTarget} class.
-       * <p>
-       * In order to make the instance available to the drag and drop mechanisms, the {@link yfiles.view.DropTarget#setDropTarget} helper
-       * method should be used. If the optional <code>element</code> is passed in, it will automatically be registered.
-       * </p>
-       * @param {Element} [element=null] The element to optionally {@link yfiles.view.DropTarget#setDropTarget associate} with the new instance.
-       * @see yfiles.view.DropTarget#setDropTarget
-       * @see yfiles.view.DropTarget#getDropTarget
-       * @constructor
-       */
-      constructor(element?:Element);
-      /**
-       * Gets the {@link yfiles.view.DropTarget} instance associated with the given element.
-       * @param {Element} element The element to get the drop target instance of.
-       * @returns {yfiles.view.DropTarget} The associated instance or <code>null</code>.
-       * @see yfiles.view.DropTarget#setDropTarget
-       * @static
-       */
-      static getDropTarget(element:Element):yfiles.view.DropTarget;
-      /**
-       * Sets the drop target for the given element.
-       * @param {Element} element The element or <code>null</code> to register the drop target instance with.
-       * @param {yfiles.view.DropTarget} dropTarget The instance to attach to the element, <code>null</code> to remove the association from the element.
-       * @see yfiles.view.DropTarget#getDropTarget
-       * @static
-       */
-      static setDropTarget(element:Element,dropTarget:yfiles.view.DropTarget):void;
-      /**
-       * Adds the given listener for the <code>DragEnter</code> event that occurs when a drag enters the drop target.
-       * <p>
-       * The handler may adjust the {@link yfiles.view.DragEventArgs#dropEffect} and call {@link yfiles.view.DragEventArgs#handled}.
-       * </p>
-       * @param {function(Object, yfiles.view.DragEventArgs): void} listener The listener to add.
-       * @see yfiles.view.DropTarget#removeDragEnterListener
-       */
-      addDragEnterListener(listener:(sender:Object,evt:yfiles.view.DragEventArgs)=>void):void;
-      /**
-       * Removes the given listener for the <code>DragEnter</code> event that occurs when a drag enters the drop target.
-       * <p>
-       * The handler may adjust the {@link yfiles.view.DragEventArgs#dropEffect} and call {@link yfiles.view.DragEventArgs#handled}.
-       * </p>
-       * @param {function(Object, yfiles.view.DragEventArgs): void} listener The listener to remove.
-       * @see yfiles.view.DropTarget#addDragEnterListener
-       */
-      removeDragEnterListener(listener:(sender:Object,evt:yfiles.view.DragEventArgs)=>void):void;
-      /**
-       * Adds the given listener for the <code>DragLeave</code> event that occurs when a drag leaves the drop target.
-       * <p>
-       * The handler may adjust the {@link yfiles.view.DragEventArgs#dropEffect} and call {@link yfiles.view.DragEventArgs#handled}.
-       * </p>
-       * @param {function(Object, yfiles.view.DragEventArgs): void} listener The listener to add.
-       * @see yfiles.view.DropTarget#removeDragLeaveListener
-       */
-      addDragLeaveListener(listener:(sender:Object,evt:yfiles.view.DragEventArgs)=>void):void;
-      /**
-       * Removes the given listener for the <code>DragLeave</code> event that occurs when a drag leaves the drop target.
-       * <p>
-       * The handler may adjust the {@link yfiles.view.DragEventArgs#dropEffect} and call {@link yfiles.view.DragEventArgs#handled}.
-       * </p>
-       * @param {function(Object, yfiles.view.DragEventArgs): void} listener The listener to remove.
-       * @see yfiles.view.DropTarget#addDragLeaveListener
-       */
-      removeDragLeaveListener(listener:(sender:Object,evt:yfiles.view.DragEventArgs)=>void):void;
-      /**
-       * Adds the given listener for the <code>DragOver</code> event that occurs when a drag is being performed over the drop target.
-       * <p>
-       * The handler may adjust the {@link yfiles.view.DragEventArgs#dropEffect} and call {@link yfiles.view.DragEventArgs#handled}.
-       * </p>
-       * @param {function(Object, yfiles.view.DragEventArgs): void} listener The listener to add.
-       * @see yfiles.view.DropTarget#removeDragOverListener
-       */
-      addDragOverListener(listener:(sender:Object,evt:yfiles.view.DragEventArgs)=>void):void;
-      /**
-       * Removes the given listener for the <code>DragOver</code> event that occurs when a drag is being performed over the drop target.
-       * <p>
-       * The handler may adjust the {@link yfiles.view.DragEventArgs#dropEffect} and call {@link yfiles.view.DragEventArgs#handled}.
-       * </p>
-       * @param {function(Object, yfiles.view.DragEventArgs): void} listener The listener to remove.
-       * @see yfiles.view.DropTarget#addDragOverListener
-       */
-      removeDragOverListener(listener:(sender:Object,evt:yfiles.view.DragEventArgs)=>void):void;
-      /**
-       * Adds the given listener for the <code>Drop</code> event that occurs when the drop operation is performed on the drop target.
-       * <p>
-       * The handler may adjust the {@link yfiles.view.DragEventArgs#dropEffect} and call {@link yfiles.view.DragEventArgs#handled}.
-       * </p>
-       * @param {function(Object, yfiles.view.DragEventArgs): void} listener The listener to add.
-       * @see yfiles.view.DropTarget#removeDropListener
-       */
-      addDropListener(listener:(sender:Object,evt:yfiles.view.DragEventArgs)=>void):void;
-      /**
-       * Removes the given listener for the <code>Drop</code> event that occurs when the drop operation is performed on the drop target.
-       * <p>
-       * The handler may adjust the {@link yfiles.view.DragEventArgs#dropEffect} and call {@link yfiles.view.DragEventArgs#handled}.
-       * </p>
-       * @param {function(Object, yfiles.view.DragEventArgs): void} listener The listener to remove.
-       * @see yfiles.view.DropTarget#addDropListener
-       */
-      removeDropListener(listener:(sender:Object,evt:yfiles.view.DragEventArgs)=>void):void;
-      /**
-       * Gets or sets a value indicating whether dropping to this target is currently allowed.
-       * @type {boolean}
-       */
-      allowDrop:boolean;
-      static $class:yfiles.lang.Class;
-    }
-    /**
-     * A container for {@link yfiles.view.DashStyle#dashes} and an {@link yfiles.view.DashStyle#offset}.
-     * <p>
-     * All of these values are in terms of multiples of the the thickness of a
-     * {@link yfiles.view.Stroke}. This is different from the corresponding properties of a SVG stroke.
-     * </p>
-     * @class yfiles.view.DashStyle
-     */
-    export interface DashStyle extends Object{}
-    export class DashStyle {
-      /**
-       * Initializes a new instance of the {@link yfiles.view.DashStyle} class using the provided dashes and offset.
-       * @param {Array.<number>} dashes The dashes.
-       * @param {number} offset The offset.
-       * @constructor
-       */
-      constructor(dashes:number[],offset:number);
-      /**
-       * Initializes a new instance of the {@link yfiles.view.DashStyle} class using an empty {@link yfiles.view.DashStyle#dashes} and zero {@link yfiles.view.DashStyle#offset}.
-       * @constructor
-       */
-      constructor();
-      /**
-       * Clones this instance by returning a {@link Object#memberwiseClone} or this in case this instance is already {@link yfiles.view.DashStyle#isFrozen frozen}.
-       * @returns {Object} An instance of the same type as this instance.
-       */
-      clone():Object;
-      /**
-       * Freezes this instance.
-       * <p>
-       * Freezing an object makes it immutable, which can result in performance enhancements.
-       * </p>
-       */
-      freeze():void;
-      /**
-       * Determines if this instance is frozen.
-       * @returns {boolean}
-       */
-      isFrozen():boolean;
-      /**
-       * Gets or sets the dashes.
-       * @type {yfiles.collections.List.<number>}
-       */
-      dashes:yfiles.collections.List<number>;
-      /**
-       * Gets or sets the offset.
-       * @type {number}
-       */
-      offset:number;
-      /**
-       * Gets the dash style with a single dash.
-       * <p>
-       * This style is designed for dash caps that extend into the 'gaps' like {@link yfiles.view.LineCap#SQUARE} and
-       * {@link yfiles.view.LineCap#ROUND}. A pen with this style doesn't look as expected if its dash cap is {@link yfiles.view.LineCap#FLAT}.
-       * Since {@link yfiles.view.LineCap#FLAT} is the default value, you should explicitly set another value.
-       * </p>
-       */
-      static DASH:yfiles.view.DashStyle;
-      /**
-       * Gets the dash style with a single dash and dot.
-       * <p>
-       * This style is designed for dash caps that extend into the 'gaps' like {@link yfiles.view.LineCap#SQUARE} and
-       * {@link yfiles.view.LineCap#ROUND}. A pen with this style doesn't contain visible dots if its dash cap is
-       * {@link yfiles.view.LineCap#FLAT}. Since {@link yfiles.view.LineCap#FLAT} is the default value, you should explicitly set another value.
-       * </p>
-       */
-      static DASH_DOT:yfiles.view.DashStyle;
-      /**
-       * Gets the dash style with a single dash and two dots.
-       * <p>
-       * This style is designed for dash caps that extend into the 'gaps' like {@link yfiles.view.LineCap#SQUARE} and
-       * {@link yfiles.view.LineCap#ROUND}. A pen with this style doesn't contain visible dots if its dash cap is
-       * {@link yfiles.view.LineCap#FLAT}. Since {@link yfiles.view.LineCap#FLAT} is the default value, you should explicitly set another value.
-       * </p>
-       */
-      static DASH_DOT_DOT:yfiles.view.DashStyle;
-      /**
-       * Gets the dash style with a single dot.
-       * <p>
-       * This style is designed for dash caps that extend into the 'gaps' like {@link yfiles.view.LineCap#SQUARE} and
-       * {@link yfiles.view.LineCap#ROUND}. A pen with this style doesn't contain visible dots if its dash cap is
-       * {@link yfiles.view.LineCap#FLAT}. Since {@link yfiles.view.LineCap#FLAT} is the default value, you should explicitly set another value.
-       * </p>
-       */
-      static DOT:yfiles.view.DashStyle;
-      /**
-       * Gets the solid dash style with no dashes.
-       */
-      static SOLID:yfiles.view.DashStyle;
-      static $class:yfiles.lang.Class;
-    }
-    /**
-     * The default implementation of a data object for the {@link yfiles.input.DropInputMode}.
-     * @class yfiles.view.DragDropItem
-     * @final
-     */
-    export interface DragDropItem extends Object{}
-    export class DragDropItem {
-      /**
-       * Initializes a new instance of the {@link yfiles.view.DragDropItem} class and sets the provided data item for the specified
-       * format.
-       * @param {string} [format=null] The format.
-       * @param {Object} [data=null] The data item.
-       * @see yfiles.view.DragDropItem#setData
-       * @constructor
-       */
-      constructor(format?:string,data?:Object);
-      /**
-       * Initializes a new instance of the {@link yfiles.view.DragDropItem} class and sets the provided data item for the specified
-       * format.
-       * @param {Object} options The parameters to pass.
-       * @param {string} [options.format=null] The format.
-       * @param {Object} [options.data=null] The data item.
-       * @see yfiles.view.DragDropItem#setData
-       * @constructor
-       */
-      constructor(options:{format?:string,data?:Object});
-      /**
-       * Gets the data item for the given format.
-       * @param {string} format The format.
-       * @returns {Object} The data item that is stored for this format, or <code>null</code> if no such item exists.
-       * @see yfiles.view.DragDropItem#setData
-       */
-      getData(format:string):Object;
-      /**
-       * Sets the data item for the given format.
-       * @param {string} format The format.
-       * @param {Object} data The data item.
-       * @see yfiles.view.DragDropItem#getData
-       */
-      setData(format:string,data:Object):void;
-      /**
-       * Gets the types of the data items stored in this instance.
-       * @type {Array.<string>}
-       */
-      types:string[];
-      static $class:yfiles.lang.Class;
-    }
-    /**
-     * A utility class that holds all properties of a {@link yfiles.view.Stroke}.
-     * @class yfiles.view.Stroke
-     * @implements {yfiles.lang.ICloneable}
-     * @final
-     */
-    export interface Stroke extends Object,yfiles.lang.ICloneable{}
-    export class Stroke {
-      /**
-       * Initializes a new instance of the {@link yfiles.view.Stroke} class using the given brush and thickness.
-       * @param {yfiles.view.Fill} [fill=null] The brush.
-       * @param {number} [thickness=1.0] The thickness.
-       * @constructor
-       */
-      constructor(fill?:yfiles.view.Fill,thickness?:number);
-      /**
-       * Initializes a new instance of the {@link yfiles.view.Stroke} class using the given brush and thickness.
-       * @param {Object} options The parameters to pass.
-       * @param {yfiles.view.Fill} [options.fill=null] The brush.
-       * @param {number} [options.thickness=1.0] The thickness.
-       * @param {yfiles.view.LineCap} options.lineCap The dash cap.
-       * <p>
-       * This option sets the {@link yfiles.view.Stroke#lineCap} property on the created object.
-       * </p>
-       * @param {yfiles.view.DashStyle} options.dashStyle The dash style for the {@link yfiles.view.Stroke}.
-       * <p>
-       * This option sets the {@link yfiles.view.Stroke#dashStyle} property on the created object.
-       * </p>
-       * @param {yfiles.view.LineJoin} options.lineJoin The line join property.
-       * <p>
-       * This option sets the {@link yfiles.view.Stroke#lineJoin} property on the created object.
-       * </p>
-       * @param {number} options.miterLimit The miter limit.
-       * <p>
-       * This option sets the {@link yfiles.view.Stroke#miterLimit} property on the created object.
-       * </p>
-       * @constructor
-       */
-      constructor(options:{fill?:yfiles.view.Fill,thickness?:number,lineCap?:yfiles.view.LineCap,dashStyle?:yfiles.view.DashStyle,lineJoin?:yfiles.view.LineJoin,miterLimit?:number});
-      /**
-       * Assigns the stroke defined by this instance to the given <code>element</code>.
-       * @param {SVGElement} element The element whose stroke should be set.
-       * @param {yfiles.view.ICanvasContext} context The context.
-       */
-      applyTo(element:SVGElement,context:yfiles.view.ICanvasContext):void;
-      /**
-       * Clones this instance by returning a {@link Object#memberwiseClone} or this in case this instance is already {@link yfiles.view.Stroke#isFrozen frozen}.
-       * @returns {Object} An instance of the same type as this instance.
-       */
-      clone():Object;
-      /**
-       * Clones the current value of this instance to a new unfrozen {@link yfiles.view.Stroke}.
-       * @returns {yfiles.view.Stroke}
-       */
-      cloneCurrentValue():yfiles.view.Stroke;
-      /**
-       * Freezes this instance.
-       * <p>
-       * Freezing an object makes it immutable, which can result in performance enhancements.
-       * </p>
-       */
-      freeze():void;
-      /**
-       * Determines if this instance is frozen.
-       * @returns {boolean}
-       */
-      isFrozen():boolean;
-      /**
-       * Gets or sets the brush for the {@link yfiles.view.Stroke}.
-       * @default 'Black'
-       * @type {yfiles.view.Fill}
-       */
-      fill:yfiles.view.Fill;
-      /**
-       * Gets or sets the dash cap.
-       * @default 1
-       * @type {yfiles.view.LineCap}
-       */
-      lineCap:yfiles.view.LineCap;
-      /**
-       * Gets or sets the line join property.
-       * @default 2
-       * @type {yfiles.view.LineJoin}
-       */
-      lineJoin:yfiles.view.LineJoin;
-      /**
-       * Gets or sets the dash style for the {@link yfiles.view.Stroke}.
-       * <p>
-       * The visual appearance of the 'dashes' and 'gaps' specified by this property depends on the value of the property {@link yfiles.view.Stroke#lineCap}, too.
-       * </p>
-       * <p>
-       * The predefined dash styles are designed for dash caps that extend into the 'gaps' like {@link yfiles.view.LineCap#SQUARE} and
-       * {@link yfiles.view.LineCap#ROUND}. With {@link yfiles.view.LineCap#FLAT}, the dashes might not look like expected, for example {@link yfiles.view.DashStyle#DOT} will not
-       * be visible at all. Since {@link yfiles.view.LineCap#FLAT} is the default value, you should explicitly set another value in this
-       * case.
-       * </p>
-       * @default 'Solid'
-       * @type {yfiles.view.DashStyle}
-       */
-      dashStyle:yfiles.view.DashStyle;
-      /**
-       * Gets or sets the miter limit.
-       * @default 10.0
-       * @type {number}
-       */
-      miterLimit:number;
-      /**
-       * Gets or sets the thickness of the stroke.
-       * @default 1.0
-       * @type {number}
-       */
-      thickness:number;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#ALICE_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static ALICE_BLUE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#ANTIQUE_WHITE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static ANTIQUE_WHITE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#AQUA} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static AQUA:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#AQUAMARINE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static AQUAMARINE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#AZURE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static AZURE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#BEIGE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static BEIGE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#BISQUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static BISQUE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#BLACK} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static BLACK:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#BLANCHED_ALMOND} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static BLANCHED_ALMOND:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static BLUE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#BLUE_VIOLET} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static BLUE_VIOLET:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#BROWN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static BROWN:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#BURLY_WOOD} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static BURLY_WOOD:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#CADET_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static CADET_BLUE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#CHARTREUSE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static CHARTREUSE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#CHOCOLATE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static CHOCOLATE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#CORAL} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static CORAL:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#CORNFLOWER_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static CORNFLOWER_BLUE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#CORNSILK} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static CORNSILK:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#CRIMSON} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static CRIMSON:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#CYAN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static CYAN:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static DARK_BLUE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_CYAN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static DARK_CYAN:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_GOLDENROD} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static DARK_GOLDENROD:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_GRAY} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static DARK_GRAY:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_GREEN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static DARK_GREEN:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_KHAKI} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static DARK_KHAKI:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_MAGENTA} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static DARK_MAGENTA:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_OLIVE_GREEN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static DARK_OLIVE_GREEN:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_ORANGE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static DARK_ORANGE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_ORCHID} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static DARK_ORCHID:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_RED} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static DARK_RED:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_SALMON} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static DARK_SALMON:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_SEA_GREEN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static DARK_SEA_GREEN:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_SLATE_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static DARK_SLATE_BLUE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_SLATE_GRAY} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static DARK_SLATE_GRAY:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_TURQUOISE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static DARK_TURQUOISE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DARK_VIOLET} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static DARK_VIOLET:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DEEP_PINK} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static DEEP_PINK:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DEEP_SKY_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static DEEP_SKY_BLUE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DIM_GRAY} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static DIM_GRAY:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#DODGER_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static DODGER_BLUE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#FIREBRICK} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static FIREBRICK:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#FLORAL_WHITE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static FLORAL_WHITE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#FOREST_GREEN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static FOREST_GREEN:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#FUCHSIA} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static FUCHSIA:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#GAINSBORO} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static GAINSBORO:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#GHOST_WHITE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static GHOST_WHITE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#GOLD} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static GOLD:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#GOLDENROD} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static GOLDENROD:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#GRAY} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static GRAY:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#GREEN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static GREEN:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#GREEN_YELLOW} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static GREEN_YELLOW:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#HONEYDEW} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static HONEYDEW:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#HOT_PINK} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static HOT_PINK:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#INDIAN_RED} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static INDIAN_RED:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#INDIGO} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static INDIGO:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#IVORY} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static IVORY:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#KHAKI} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static KHAKI:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LAVENDER} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static LAVENDER:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LAVENDER_BLUSH} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static LAVENDER_BLUSH:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LAWN_GREEN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static LAWN_GREEN:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LEMON_CHIFFON} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static LEMON_CHIFFON:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LIGHT_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static LIGHT_BLUE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LIGHT_CORAL} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static LIGHT_CORAL:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LIGHT_CYAN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static LIGHT_CYAN:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LIGHT_GOLDENROD_YELLOW} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static LIGHT_GOLDENROD_YELLOW:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LIGHT_GRAY} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static LIGHT_GRAY:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LIGHT_GREEN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static LIGHT_GREEN:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LIGHT_PINK} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static LIGHT_PINK:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LIGHT_SALMON} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static LIGHT_SALMON:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LIGHT_SEA_GREEN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static LIGHT_SEA_GREEN:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LIGHT_SKY_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static LIGHT_SKY_BLUE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LIGHT_SLATE_GRAY} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static LIGHT_SLATE_GRAY:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LIGHT_STEEL_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static LIGHT_STEEL_BLUE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LIGHT_YELLOW} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static LIGHT_YELLOW:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LIME} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static LIME:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LIME_GREEN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static LIME_GREEN:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#LINEN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static LINEN:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#MAGENTA} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static MAGENTA:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#MAROON} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static MAROON:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#MEDIUM_AQUAMARINE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static MEDIUM_AQUAMARINE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#MEDIUM_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static MEDIUM_BLUE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#MEDIUM_ORCHID} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static MEDIUM_ORCHID:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#MEDIUM_PURPLE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static MEDIUM_PURPLE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#MEDIUM_SEA_GREEN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static MEDIUM_SEA_GREEN:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#MEDIUM_SLATE_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static MEDIUM_SLATE_BLUE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#MEDIUM_SPRING_GREEN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static MEDIUM_SPRING_GREEN:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#MEDIUM_TURQUOISE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static MEDIUM_TURQUOISE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#MEDIUM_VIOLET_RED} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static MEDIUM_VIOLET_RED:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#MIDNIGHT_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static MIDNIGHT_BLUE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#MINT_CREAM} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static MINT_CREAM:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#MISTY_ROSE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static MISTY_ROSE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#MOCCASIN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static MOCCASIN:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#NAVAJO_WHITE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static NAVAJO_WHITE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#NAVY} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static NAVY:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#OLD_LACE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static OLD_LACE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#OLIVE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static OLIVE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#OLIVE_DRAB} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static OLIVE_DRAB:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#ORANGE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static ORANGE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#ORANGE_RED} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static ORANGE_RED:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#ORCHID} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static ORCHID:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#PALE_GOLDENROD} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static PALE_GOLDENROD:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#PALE_GREEN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static PALE_GREEN:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#PALE_TURQUOISE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static PALE_TURQUOISE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#PALE_VIOLET_RED} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static PALE_VIOLET_RED:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#PAPAYA_WHIP} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static PAPAYA_WHIP:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#PEACH_PUFF} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static PEACH_PUFF:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#PERU} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static PERU:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#PINK} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static PINK:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#PLUM} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static PLUM:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#POWDER_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static POWDER_BLUE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#PURPLE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static PURPLE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#RED} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static RED:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#ROSY_BROWN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static ROSY_BROWN:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#ROYAL_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static ROYAL_BLUE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#SADDLE_BROWN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static SADDLE_BROWN:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#SALMON} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static SALMON:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#SANDY_BROWN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static SANDY_BROWN:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#SEA_GREEN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static SEA_GREEN:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#SEA_SHELL} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static SEA_SHELL:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#SIENNA} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static SIENNA:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#SILVER} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static SILVER:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#SKY_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static SKY_BLUE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#SLATE_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static SLATE_BLUE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#SLATE_GRAY} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static SLATE_GRAY:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#SNOW} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static SNOW:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#SPRING_GREEN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static SPRING_GREEN:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#STEEL_BLUE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static STEEL_BLUE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#TAN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static TAN:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#TEAL} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static TEAL:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#THISTLE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static THISTLE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#TOMATO} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static TOMATO:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#TRANSPARENT} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static TRANSPARENT:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#TURQUOISE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static TURQUOISE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#VIOLET} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static VIOLET:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#WHEAT} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static WHEAT:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#WHITE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static WHITE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#WHITE_SMOKE} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static WHITE_SMOKE:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#YELLOW} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static YELLOW:yfiles.view.Stroke;
-      /**
-       * Gets a {@link yfiles.view.Stroke#isFrozen frozen} {@link yfiles.view.Stroke} that uses {@link yfiles.view.Fill#YELLOW_GREEN} as its {@link yfiles.view.Stroke#fill} and has a {@link yfiles.view.Stroke#thickness} of <code>1</code>.
-       */
-      static YELLOW_GREEN:yfiles.view.Stroke;
-      static $class:yfiles.lang.Class;
-    }
-    /**
-     * Describes a font, with size, family, style, weight and line spacing.
-     * @class yfiles.view.Font
-     */
-    export interface Font extends Object{}
-    export class Font {
-      /**
-       * Initializes a new instance of the {@link yfiles.view.Font} class with size 10, "Arial" family, normal weight and style and line
-       * spacing <code>0.5</code>, or the given values.
-       * @param {string} [fontFamily=null]
-       * @param {number} [fontSize=10]
-       * @param {yfiles.view.FontStyle} [fontStyle=null]
-       * @param {yfiles.view.FontWeight} [fontWeight=null]
-       * @param {number} [lineSpacing=0.5]
-       * @param {yfiles.view.TextDecoration} [textDecoration=null]
-       * @see yfiles.view.Font#createCopy
-       * @constructor
-       */
-      constructor(fontFamily?:string,fontSize?:number,fontStyle?:yfiles.view.FontStyle,fontWeight?:yfiles.view.FontWeight,lineSpacing?:number,textDecoration?:yfiles.view.TextDecoration);
-      /**
-       * Initializes a new instance of the {@link yfiles.view.Font} class with size 10, "Arial" family, normal weight and style and line
-       * spacing <code>0.5</code>, or the given values.
-       * @param {Object} options The parameters to pass.
-       * @param {string} [options.fontFamily=null]
-       * @param {number} [options.fontSize=10]
-       * @param {yfiles.view.FontStyle} [options.fontStyle=null]
-       * @param {yfiles.view.FontWeight} [options.fontWeight=null]
-       * @param {number} [options.lineSpacing=0.5]
-       * @param {yfiles.view.TextDecoration} [options.textDecoration=null]
-       * @see yfiles.view.Font#createCopy
-       * @constructor
-       */
-      constructor(options:{fontFamily?:string,fontSize?:number,fontStyle?:yfiles.view.FontStyle,fontWeight?:yfiles.view.FontWeight,lineSpacing?:number,textDecoration?:yfiles.view.TextDecoration});
-      /**
-       * Assigns the text properties of this instance to the given text element.
-       * @param {SVGTextElement} textElement The text element to assign set the {@link yfiles.view.Font} on.
-       */
-      applyTo(textElement:SVGTextElement):void;
-      /**
-       * Creates a copy with the values of this instance or optionally the explicitly specified values.
-       * @param {string} [fontFamily=null] The font family to use for the copy.
-       * @param {number} [fontSize=-1] The font size to use for the copy.
-       * @param {yfiles.view.FontStyle} [fontStyle=null] The font style to use for the copy.
-       * @param {yfiles.view.FontWeight} [fontWeight=null] The font weight to use for the copy.
-       * @param {number} [lineSpacing=-1] The line spacing to use for the copy.
-       * @param {yfiles.view.TextDecoration} [textDecoration=null] The text decoration to use for the copy.
-       * @returns {yfiles.view.Font} A new {@link yfiles.view.Font} instance.
-       */
-      createCopy(fontFamily?:string,fontSize?:number,fontStyle?:yfiles.view.FontStyle,fontWeight?:yfiles.view.FontWeight,lineSpacing?:number,textDecoration?:yfiles.view.TextDecoration):yfiles.view.Font;
-      /**
-       * Creates a copy with the values of this instance or optionally the explicitly specified values.
-       * @param {Object} options The parameters to pass.
-       * @param {string} [options.fontFamily=null] The font family to use for the copy.
-       * @param {number} [options.fontSize=-1] The font size to use for the copy.
-       * @param {yfiles.view.FontStyle} [options.fontStyle=null] The font style to use for the copy.
-       * @param {yfiles.view.FontWeight} [options.fontWeight=null] The font weight to use for the copy.
-       * @param {number} [options.lineSpacing=-1] The line spacing to use for the copy.
-       * @param {yfiles.view.TextDecoration} [options.textDecoration=null] The text decoration to use for the copy.
-       * @returns {yfiles.view.Font} A new {@link yfiles.view.Font} instance.
-       */
-      createCopy(options:{fontFamily?:string,fontSize?:number,fontStyle?:yfiles.view.FontStyle,fontWeight?:yfiles.view.FontWeight,lineSpacing?:number,textDecoration?:yfiles.view.TextDecoration}):yfiles.view.Font;
-      /**
-       * Gets the size of the font.
-       * <p>
-       * The font size is interpreted as px.
-       * </p>
-       * @default 10
-       * @type {number}
-       */
-      fontSize:number;
-      /**
-       * Gets or sets the font family.
-       * @default 'Arial'
-       * @type {string}
-       */
-      fontFamily:string;
-      /**
-       * Gets or sets the font style.
-       * @default 0
-       * @type {yfiles.view.FontStyle}
-       */
-      fontStyle:yfiles.view.FontStyle;
-      /**
-       * Gets or sets the font weight.
-       * @default 0
-       * @type {yfiles.view.FontWeight}
-       */
-      fontWeight:yfiles.view.FontWeight;
-      /**
-       * Gets or sets the line spacing.
-       * <p>
-       * The value is interpreted as parts of the line height.
-       * </p>
-       * @default 0.5
-       * @type {number}
-       */
-      lineSpacing:number;
-      /**
-       * Gets or sets the text decoration.
-       * @default 0
-       * @type {yfiles.view.TextDecoration}
-       */
-      textDecoration:yfiles.view.TextDecoration;
-      static $class:yfiles.lang.Class;
-    }
-    export enum FontStyle{
-      NORMAL,
-      ITALIC,
-      OBLIQUE,
-      INHERIT
-    }
-    export enum FontWeight{
-      NORMAL,
-      BOLD,
-      BOLDER,
-      LIGHTER,
-      ITEM100,
-      ITEM200,
-      ITEM300,
-      ITEM400,
-      ITEM500,
-      ITEM600,
-      ITEM700,
-      ITEM800,
-      ITEM900,
-      INHERIT
-    }
     /**
      * A component for displaying and editing an {@link yfiles.graph.IGraph}.
      * <p>
@@ -18816,12 +18815,12 @@ declare namespace system{
      * This class has bindings for the following {@link yfiles.input.ICommand}s.
      * </p>
      * <ul>
-     * <li>{@link yfiles.input.ICommand#FIT_GRAPH_BOUNDS_COMMAND} that invokes FitGraphBounds()</li>
-     * <li>{@link yfiles.input.ICommand#SET_CURRENT_ITEM_COMMAND} for setting the {@link yfiles.view.GraphComponent#currentItem}</li>
-     * <li>{@link yfiles.input.ICommand#ZOOM_TO_CURRENT_ITEM_COMMAND} for adjusting the {@link yfiles.view.CanvasComponent#viewport} to the {@link yfiles.view.GraphComponent#currentItem}</li>
+     * <li>{@link yfiles.input.ICommand#FIT_GRAPH_BOUNDS} that invokes FitGraphBounds()</li>
+     * <li>{@link yfiles.input.ICommand#SET_CURRENT_ITEM} for setting the {@link yfiles.view.GraphComponent#currentItem}</li>
+     * <li>{@link yfiles.input.ICommand#ZOOM_TO_CURRENT_ITEM} for adjusting the {@link yfiles.view.CanvasComponent#viewport} to the {@link yfiles.view.GraphComponent#currentItem}</li>
      * </ul>
      * <p>
-     * The {@link yfiles.input.ICommand#ZOOM_TO_CURRENT_ITEM_COMMAND} is enabled, if {@link yfiles.view.CanvasComponent#navigationCommandsEnabled} is <code>true</code>.
+     * The {@link yfiles.input.ICommand#ZOOM_TO_CURRENT_ITEM} is enabled, if {@link yfiles.view.CanvasComponent#navigationCommandsEnabled} is <code>true</code>.
      * </p>
      * <p>
      * The components that can be used to display and edit a model are discussed in the section
@@ -24360,26 +24359,6 @@ declare namespace system{
       isInstance(o:Object):boolean;
     };
     /**
-     * Event argument base class that is used by events that are triggered by {@link yfiles.input.IInputMode} implementations
-     * @class yfiles.input.InputModeEventArgs
-     * @extends {yfiles.lang.EventArgs}
-     */
-    export interface InputModeEventArgs extends yfiles.lang.EventArgs{}
-    export class InputModeEventArgs {
-      /**
-       * Initializes a new instance of the {@link yfiles.input.InputModeEventArgs} class.
-       * @param {yfiles.input.IInputModeContext} context The context to initialize the {@link yfiles.input.InputModeEventArgs#context} property with.
-       * @constructor
-       */
-      constructor(context:yfiles.input.IInputModeContext);
-      /**
-       * Gets the context for the current event.
-       * @type {yfiles.input.IInputModeContext}
-       */
-      context:yfiles.input.IInputModeContext;
-      static $class:yfiles.lang.Class;
-    }
-    /**
      * Interface for an object that can handle the position of an item displayed in a {@link yfiles.view.CanvasComponent}
      * <p>
      * The point as indicated by {@link yfiles.input.IDragHandler#location} describes the current world coordinate position of the element. It is up to the
@@ -24487,6 +24466,26 @@ declare namespace system{
       $class:yfiles.lang.Class;
       isInstance(o:Object):boolean;
     };
+    /**
+     * Event argument base class that is used by events that are triggered by {@link yfiles.input.IInputMode} implementations
+     * @class yfiles.input.InputModeEventArgs
+     * @extends {yfiles.lang.EventArgs}
+     */
+    export interface InputModeEventArgs extends yfiles.lang.EventArgs{}
+    export class InputModeEventArgs {
+      /**
+       * Initializes a new instance of the {@link yfiles.input.InputModeEventArgs} class.
+       * @param {yfiles.input.IInputModeContext} context The context to initialize the {@link yfiles.input.InputModeEventArgs#context} property with.
+       * @constructor
+       */
+      constructor(context:yfiles.input.IInputModeContext);
+      /**
+       * Gets the context for the current event.
+       * @type {yfiles.input.IInputModeContext}
+       */
+      context:yfiles.input.IInputModeContext;
+      static $class:yfiles.lang.Class;
+    }
     /**
      * An {@link yfiles.input.IInputMode} that recognizes simple key events and invokes a registered handler.
      * <p>
@@ -25108,7 +25107,7 @@ declare namespace system{
     export interface MarqueeSelectionEventArgs extends yfiles.input.InputModeEventArgs{}
     export class MarqueeSelectionEventArgs {
       /**
-       * Gets the current selection rectangle of the {@link yfiles.input.MarqueeSelectionInputMode}.
+       * Gets the current {@link yfiles.input.MarqueeSelectionInputMode#selectionRectangle selection rectangle} of the {@link yfiles.input.MarqueeSelectionInputMode}.
        * @type {yfiles.geometry.Rect}
        */
       rectangle:yfiles.geometry.Rect;
@@ -26451,8 +26450,9 @@ declare namespace system{
      * <p>
      * This class itself implements the {@link yfiles.input.IInputMode} interface so that hierarchies of instances of this class can
      * easily be built. This class will request the input mutex if one of its child modes requests the mutex. Also if the
-     * instance itself gets {@link yfiles.input.MultiplexingInputMode#enabled disabled}, it will stop or cancel the current owner of the mutex.
+     * instance itself gets {@link yfiles.input.MultiplexingInputMode#enabled disabled}, it will stop or cancel the current {@link yfiles.input.MultiplexingInputMode#mutexOwner owner of the mutex}.
      * </p>
+     * @see yfiles.input.MultiplexingInputMode#mutexOwner
      * @see yfiles.input.MultiplexingInputMode#add
      * @class yfiles.input.MultiplexingInputMode
      * @implements {yfiles.input.IInputMode}
@@ -29721,7 +29721,7 @@ declare namespace system{
        */
       createCommand?(name?:string):yfiles.input.ICommand;
       /**
-       * Suggests a requery of the {@link Root.NI#canExecute executability} of all routed commands that are known to the system to adjust the UI to properly
+       * Suggests a requery of the {@link Root.QH#canExecute executability} of all routed commands that are known to the system to adjust the UI to properly
        * reflect the state.
        * <p>
        * This will enqueue a delayed query into the event queue.
@@ -30123,7 +30123,7 @@ declare namespace system{
        * different amount.
        * </p>
        * <p>
-       * The default shortcut for this command is Page?.
+       * The default shortcut for this command is Page↑.
        * </p>
        * @see yfiles.input.ICommand#SCROLL_PAGE_DOWN
        * @see yfiles.input.ICommand#SCROLL_PAGE_LEFT
@@ -30141,7 +30141,7 @@ declare namespace system{
        * different amount.
        * </p>
        * <p>
-       * The default shortcut for this command is Page?.
+       * The default shortcut for this command is Page↓.
        * </p>
        * @see yfiles.input.ICommand#SCROLL_PAGE_UP
        * @see yfiles.input.ICommand#SCROLL_PAGE_LEFT
@@ -30193,7 +30193,7 @@ declare namespace system{
        * {@link yfiles.input.NavigationInputMode} handles this command to select the next item to the left.
        * </p>
        * <p>
-       * The default shortcut for this command is ?.
+       * The default shortcut for this command is ←.
        * </p>
        * @see yfiles.input.ICommand#MOVE_UP
        * @see yfiles.input.ICommand#MOVE_DOWN
@@ -30211,7 +30211,7 @@ declare namespace system{
        * {@link yfiles.input.NavigationInputMode} handles this command to select the next item to the right.
        * </p>
        * <p>
-       * The default shortcut for this command is ?.
+       * The default shortcut for this command is →.
        * </p>
        * @see yfiles.input.ICommand#MOVE_UP
        * @see yfiles.input.ICommand#MOVE_DOWN
@@ -30229,7 +30229,7 @@ declare namespace system{
        * {@link yfiles.input.NavigationInputMode} handles this command to select the next item above.
        * </p>
        * <p>
-       * The default shortcut for this command is ?.
+       * The default shortcut for this command is ↑.
        * </p>
        * @see yfiles.input.ICommand#MOVE_DOWN
        * @see yfiles.input.ICommand#MOVE_LEFT
@@ -30247,7 +30247,7 @@ declare namespace system{
        * {@link yfiles.input.NavigationInputMode} handles this command to select the next item below.
        * </p>
        * <p>
-       * The default shortcut for this command is ?.
+       * The default shortcut for this command is ↓.
        * </p>
        * @see yfiles.input.ICommand#MOVE_UP
        * @see yfiles.input.ICommand#MOVE_LEFT
@@ -30265,7 +30265,7 @@ declare namespace system{
        * {@link yfiles.input.NavigationInputMode} handles this command to select the parent node, if possible.
        * </p>
        * <p>
-       * The default shortcut for this command is Page?.
+       * The default shortcut for this command is Page↑.
        * </p>
        * @see yfiles.input.ICommand#MOVE_UP
        * @see yfiles.input.ICommand#MOVE_DOWN
@@ -30283,7 +30283,7 @@ declare namespace system{
        * {@link yfiles.input.NavigationInputMode} handles this command to select the first child node, if possible.
        * </p>
        * <p>
-       * The default shortcut for this command is Page?.
+       * The default shortcut for this command is Page↓.
        * </p>
        * @see yfiles.input.ICommand#MOVE_UP
        * @see yfiles.input.ICommand#MOVE_DOWN
@@ -30301,7 +30301,7 @@ declare namespace system{
        * {@link yfiles.input.NavigationInputMode} handles this command to focus the next item to the left.
        * </p>
        * <p>
-       * The default shortcut for this command is Ctrl+?.
+       * The default shortcut for this command is Ctrl+←.
        * </p>
        * @see yfiles.input.ICommand#MOVE_FOCUS_FORWARD
        * @see yfiles.input.ICommand#MOVE_FOCUS_UP
@@ -30319,7 +30319,7 @@ declare namespace system{
        * {@link yfiles.input.NavigationInputMode} handles this command to focus the next item to the right.
        * </p>
        * <p>
-       * The default shortcut for this command is Ctrl+?.
+       * The default shortcut for this command is Ctrl+→.
        * </p>
        * @see yfiles.input.ICommand#MOVE_FOCUS_BACK
        * @see yfiles.input.ICommand#MOVE_FOCUS_UP
@@ -30337,7 +30337,7 @@ declare namespace system{
        * {@link yfiles.input.NavigationInputMode} handles this command to focus the next item above.
        * </p>
        * <p>
-       * The default shortcut for this command is Ctrl+?.
+       * The default shortcut for this command is Ctrl+↑.
        * </p>
        * @see yfiles.input.ICommand#MOVE_FOCUS_BACK
        * @see yfiles.input.ICommand#MOVE_FOCUS_FORWARD
@@ -30355,7 +30355,7 @@ declare namespace system{
        * {@link yfiles.input.NavigationInputMode} handles this command to focus the next item below.
        * </p>
        * <p>
-       * The default shortcut for this command is Ctrl+?.
+       * The default shortcut for this command is Ctrl+↓.
        * </p>
        * @see yfiles.input.ICommand#MOVE_FOCUS_BACK
        * @see yfiles.input.ICommand#MOVE_FOCUS_FORWARD
@@ -30373,7 +30373,7 @@ declare namespace system{
        * {@link yfiles.input.NavigationInputMode} handles this command to focus the parent node, if possible.
        * </p>
        * <p>
-       * The default shortcut for this command is Ctrl+Page?.
+       * The default shortcut for this command is Ctrl+Page↑.
        * </p>
        * @see yfiles.input.ICommand#MOVE_FOCUS_BACK
        * @see yfiles.input.ICommand#MOVE_FOCUS_FORWARD
@@ -30391,7 +30391,7 @@ declare namespace system{
        * {@link yfiles.input.NavigationInputMode} handles this command to focus the first child node, if possible.
        * </p>
        * <p>
-       * The default shortcut for this command is Ctrl+Page?.
+       * The default shortcut for this command is Ctrl+Page↓.
        * </p>
        * @see yfiles.input.ICommand#MOVE_FOCUS_BACK
        * @see yfiles.input.ICommand#MOVE_FOCUS_FORWARD
@@ -30409,7 +30409,7 @@ declare namespace system{
        * {@link yfiles.input.NavigationInputMode} handles this command to extend the selection with the next item to the left.
        * </p>
        * <p>
-       * The default shortcut for this command is Shift+?.
+       * The default shortcut for this command is Shift+←.
        * </p>
        * @see yfiles.input.ICommand#EXTEND_SELECTION_UP
        * @see yfiles.input.ICommand#EXTEND_SELECTION_DOWN
@@ -30427,7 +30427,7 @@ declare namespace system{
        * {@link yfiles.input.NavigationInputMode} handles this command to extend the selection with the next item to the right.
        * </p>
        * <p>
-       * The default shortcut for this command is Shift+?.
+       * The default shortcut for this command is Shift+→.
        * </p>
        * @see yfiles.input.ICommand#EXTEND_SELECTION_UP
        * @see yfiles.input.ICommand#EXTEND_SELECTION_DOWN
@@ -30445,7 +30445,7 @@ declare namespace system{
        * {@link yfiles.input.NavigationInputMode} handles this command to extend the selection with the next item above.
        * </p>
        * <p>
-       * The default shortcut for this command is Shift+?.
+       * The default shortcut for this command is Shift+↑.
        * </p>
        * @see yfiles.input.ICommand#EXTEND_SELECTION_DOWN
        * @see yfiles.input.ICommand#EXTEND_SELECTION_LEFT
@@ -30463,7 +30463,7 @@ declare namespace system{
        * {@link yfiles.input.NavigationInputMode} handles this command to extend the selection with the next item below.
        * </p>
        * <p>
-       * The default shortcut for this command is Shift+?.
+       * The default shortcut for this command is Shift+↓.
        * </p>
        * @see yfiles.input.ICommand#EXTEND_SELECTION_UP
        * @see yfiles.input.ICommand#EXTEND_SELECTION_LEFT
@@ -30481,7 +30481,7 @@ declare namespace system{
        * {@link yfiles.input.NavigationInputMode} handles this command to extend the selection with the parent node, if possible.
        * </p>
        * <p>
-       * The default shortcut for this command is Shift+Page?.
+       * The default shortcut for this command is Shift+Page↑.
        * </p>
        * @see yfiles.input.ICommand#EXTEND_SELECTION_UP
        * @see yfiles.input.ICommand#EXTEND_SELECTION_DOWN
@@ -30499,7 +30499,7 @@ declare namespace system{
        * {@link yfiles.input.NavigationInputMode} handles this command to extend the selection with the first child node, if possible.
        * </p>
        * <p>
-       * The default shortcut for this command is Shift+Page?.
+       * The default shortcut for this command is Shift+Page↓.
        * </p>
        * @see yfiles.input.ICommand#EXTEND_SELECTION_UP
        * @see yfiles.input.ICommand#EXTEND_SELECTION_DOWN
@@ -30570,7 +30570,7 @@ declare namespace system{
        * @static
        * @type {yfiles.input.ICommand}
        */
-      SET_CURRENT_ITEM_COMMAND?:yfiles.input.ICommand;
+      SET_CURRENT_ITEM?:yfiles.input.ICommand;
       /**
        * The {@link yfiles.input.ICommand} that performs the FitGraphBounds(InsetsD) action.
        * <p>
@@ -30581,28 +30581,28 @@ declare namespace system{
        * @static
        * @type {yfiles.input.ICommand}
        */
-      FIT_GRAPH_BOUNDS_COMMAND?:yfiles.input.ICommand;
+      FIT_GRAPH_BOUNDS?:yfiles.input.ICommand;
       /**
        * A {@link yfiles.input.ICommand} that changes the {@link yfiles.view.CanvasComponent#zoom} and the {@link yfiles.view.CanvasComponent#viewPoint} in an animated fashion such that the {@link yfiles.view.GraphComponent#currentItem} becomes fully visible.
        * @const
        * @static
        * @type {yfiles.input.ICommand}
        */
-      ZOOM_TO_CURRENT_ITEM_COMMAND?:yfiles.input.ICommand;
+      ZOOM_TO_CURRENT_ITEM?:yfiles.input.ICommand;
       /**
        * A {@link yfiles.input.ICommand} that invokes FitContent if executed.
        * @const
        * @static
        * @type {yfiles.input.ICommand}
        */
-      FIT_CONTENT_COMMAND?:yfiles.input.ICommand;
+      FIT_CONTENT?:yfiles.input.ICommand;
       /**
        * A {@link yfiles.input.ICommand} that invokes {@link yfiles.view.CanvasComponent#updateContentRect} if executed.
        * @const
        * @static
        * @type {yfiles.input.ICommand}
        */
-      UPDATE_CONTENT_RECT_COMMAND?:yfiles.input.ICommand;
+      UPDATE_CONTENT_RECT?:yfiles.input.ICommand;
       $class:yfiles.lang.Class;
       isInstance(o:Object):boolean;
     };
@@ -30614,10 +30614,10 @@ declare namespace system{
      * lines for specific purposes:
      * </p>
      * <ul>
-     * <li><b>{@link yfiles.input.CollectGraphSnapLinesEventArgs#addFixedNodeSnapLine}</b> � Adds an orthogonal snap line for nodes.</li>
-     * <li><b>{@link yfiles.input.CollectGraphSnapLinesEventArgs#addFixedSegmentSnapLine}</b> � Adds an orthogonal snap line for edge segments and bends.</li>
-     * <li><b>{@link yfiles.input.CollectGraphSnapLinesEventArgs#addPortSnapLine}</b> � Adds an orthogonal snap line for ports.</li>
-     * <li><b>{@link yfiles.input.CollectGraphSnapLinesEventArgs#addAdditionalSnapLine}</b> � Adds an additional orthogonal snap line to which all element will snap.</li>
+     * <li><b>{@link yfiles.input.CollectGraphSnapLinesEventArgs#addFixedNodeSnapLine}</b> – Adds an orthogonal snap line for nodes.</li>
+     * <li><b>{@link yfiles.input.CollectGraphSnapLinesEventArgs#addFixedSegmentSnapLine}</b> – Adds an orthogonal snap line for edge segments and bends.</li>
+     * <li><b>{@link yfiles.input.CollectGraphSnapLinesEventArgs#addPortSnapLine}</b> – Adds an orthogonal snap line for ports.</li>
+     * <li><b>{@link yfiles.input.CollectGraphSnapLinesEventArgs#addAdditionalSnapLine}</b> – Adds an additional orthogonal snap line to which all element will snap.</li>
      * </ul>
      * @class yfiles.input.CollectGraphSnapLinesEventArgs
      * @extends {yfiles.input.InputModeEventArgs}
@@ -31881,16 +31881,16 @@ declare namespace system{
      * {@link yfiles.input.IInputMode#priority priorities}. Lower priorities come earlier when handing events.
      * </p>
      * <ul>
-     * <li><b>{@link yfiles.input.WaitInputMode} (-1)</b> � Disables this input mode when layouts or animations run.</li>
-     * <li><b>{@link yfiles.input.KeyboardInputMode} (0)</b> � Handles commands and arbitrary keyboard shortcuts.</li>
-     * <li><b>{@link yfiles.input.ClickInputMode} (10)</b> � Handles mouse clicks and double-clicks.</li>
-     * <li><b>{@link yfiles.input.TapInputMode} (20)</b> � Handles taps and double-tap.</li>
-     * <li><b>{@link yfiles.input.MarqueeSelectionInputMode} (30)</b> � Allows dragging a rectangle to select items within it.</li>
-     * <li><b>{@link yfiles.input.MoveViewportInputMode} (39)</b> � Allows panning the viewport.</li>
-     * <li><b>{@link yfiles.input.ItemHoverInputMode} (55)</b> � Provides events to indicate that the mouse pointer hovers over an item.</li>
-     * <li><b>{@link yfiles.input.NavigationInputMode} (55)</b> � Provides general navigation facilities, such as navigating from one item to another with the arrow keys.</li>
-     * <li><b>{@link yfiles.input.ContextMenuInputMode} (60)</b> � Handles querying the context menu contents based on a location as well as preparing the menu for display.</li>
-     * <li><b>{@link yfiles.input.MouseHoverInputMode} (100)</b> � Handles tool tips.</li>
+     * <li><b>{@link yfiles.input.WaitInputMode} (−1)</b> – Disables this input mode when layouts or animations run.</li>
+     * <li><b>{@link yfiles.input.KeyboardInputMode} (0)</b> – Handles commands and arbitrary keyboard shortcuts.</li>
+     * <li><b>{@link yfiles.input.ClickInputMode} (10)</b> – Handles mouse clicks and double-clicks.</li>
+     * <li><b>{@link yfiles.input.TapInputMode} (20)</b> – Handles taps and double-tap.</li>
+     * <li><b>{@link yfiles.input.MarqueeSelectionInputMode} (30)</b> – Allows dragging a rectangle to select items within it.</li>
+     * <li><b>{@link yfiles.input.MoveViewportInputMode} (39)</b> – Allows panning the viewport.</li>
+     * <li><b>{@link yfiles.input.ItemHoverInputMode} (55)</b> – Provides events to indicate that the mouse pointer hovers over an item.</li>
+     * <li><b>{@link yfiles.input.NavigationInputMode} (55)</b> – Provides general navigation facilities, such as navigating from one item to another with the arrow keys.</li>
+     * <li><b>{@link yfiles.input.ContextMenuInputMode} (60)</b> – Handles querying the context menu contents based on a location as well as preparing the menu for display.</li>
+     * <li><b>{@link yfiles.input.MouseHoverInputMode} (100)</b> – Handles tool tips.</li>
      * </ul>
      * @class yfiles.input.GraphViewerInputMode
      * @extends {yfiles.input.GraphInputMode}
@@ -37393,81 +37393,81 @@ declare namespace system{
      * properties that influence the general behavior:
      * </p>
      * <ul>
-     * <li><b>{@link yfiles.input.GraphInputMode#selectableItems}</b> � Determines the types of items that can be selected at all.</li>
-     * <li><b>{@link yfiles.input.GraphInputMode#selectablePredicate}</b> � Allows to further constrain {@link yfiles.input.GraphInputMode#selectableItems} with a predicate.</li>
-     * <li><b>{@link yfiles.input.GraphInputMode#marqueeSelectableItems}</b> � Determines the types of items that can be selected with {@link yfiles.input.MarqueeSelectionInputMode marquee selection}.</li>
-     * <li><b>{@link yfiles.input.GraphInputMode#clickSelectableItems}</b> � Determines the types of items that can be selected by {@link yfiles.input.ClickInputMode clicking them}.</li>
+     * <li><b>{@link yfiles.input.GraphInputMode#selectableItems}</b> – Determines the types of items that can be selected at all.</li>
+     * <li><b>{@link yfiles.input.GraphInputMode#selectablePredicate}</b> – Allows to further constrain {@link yfiles.input.GraphInputMode#selectableItems} with a predicate.</li>
+     * <li><b>{@link yfiles.input.GraphInputMode#marqueeSelectableItems}</b> – Determines the types of items that can be selected with {@link yfiles.input.MarqueeSelectionInputMode marquee selection}.</li>
+     * <li><b>{@link yfiles.input.GraphInputMode#clickSelectableItems}</b> – Determines the types of items that can be selected by {@link yfiles.input.ClickInputMode clicking them}.</li>
      * <li>
-     * <b>{@link yfiles.input.GraphInputMode#detailSelectionRecognizer}</b> � Determines when to use a detail click selection mode, which allows for selecting the item that is directly under the
+     * <b>{@link yfiles.input.GraphInputMode#detailSelectionRecognizer}</b> – Determines when to use a detail click selection mode, which allows for selecting the item that is directly under the
      * mouse without taking into account the {@link yfiles.input.GraphInputMode#clickHitTestOrder}.
      * </li>
-     * <li><b>{@link yfiles.input.GraphInputMode#clickHitTestOrder}</b> � Determines the priorities for hit tests during mouse clicks to determine which items should get {@link yfiles.input.GraphInputMode#addItemClickedListener click events}.</li>
-     * <li><b>{@link yfiles.input.GraphInputMode#doubleClickHitTestOrder}</b> � Determines the priorities for hit tests when {@link yfiles.input.GraphInputMode#addItemDoubleClickedListener double-clicking items}.</li>
-     * <li><b>{@link yfiles.input.GraphEditorInputMode#movableItems}</b> � Determines the type of the items that can be {@link yfiles.input.GraphEditorInputMode#moveInputMode moved} with the mouse.</li>
-     * <li><b>{@link yfiles.input.GraphEditorInputMode#showHandleItems}</b> � Determines the type of the items whose {@link yfiles.input.IHandle}s should be shown and movable by the {@link yfiles.input.GraphEditorInputMode#handleInputMode}.</li>
-     * <li><b>{@link yfiles.input.GraphEditorInputMode#deletableItems}</b> � Determines the type of the items that can be deleted by {@link yfiles.input.GraphEditorInputMode#deleteSelection}.</li>
-     * <li><b>{@link yfiles.input.GraphEditorInputMode#deletablePredicate}</b> � Allows to further constrain {@link yfiles.input.GraphEditorInputMode#deletableItems} with a predicate.</li>
-     * <li><b>{@link yfiles.input.GraphEditorInputMode#labelEditableItems}</b> � Determines the type of the items that can have their labels edited.</li>
-     * <li><b>{@link yfiles.input.GraphEditorInputMode#allowGroupingOperations}</b> � Determines whether this input mode should allow grouping operations at all.</li>
-     * <li><b>{@link yfiles.input.GraphEditorInputMode#allowGroupSelection}</b> � Determines whether this input mode should allow {@link yfiles.input.GraphEditorInputMode#groupSelection grouping the current selection}.</li>
-     * <li><b>{@link yfiles.input.GraphEditorInputMode#allowUngroupSelection}</b> � Determines whether this input mode should allow {@link yfiles.input.GraphEditorInputMode#ungroupSelection ungrouping the current selection}.</li>
+     * <li><b>{@link yfiles.input.GraphInputMode#clickHitTestOrder}</b> – Determines the priorities for hit tests during mouse clicks to determine which items should get {@link yfiles.input.GraphInputMode#addItemClickedListener click events}.</li>
+     * <li><b>{@link yfiles.input.GraphInputMode#doubleClickHitTestOrder}</b> – Determines the priorities for hit tests when {@link yfiles.input.GraphInputMode#addItemDoubleClickedListener double-clicking items}.</li>
+     * <li><b>{@link yfiles.input.GraphEditorInputMode#movableItems}</b> – Determines the type of the items that can be {@link yfiles.input.GraphEditorInputMode#moveInputMode moved} with the mouse.</li>
+     * <li><b>{@link yfiles.input.GraphEditorInputMode#showHandleItems}</b> – Determines the type of the items whose {@link yfiles.input.IHandle}s should be shown and movable by the {@link yfiles.input.GraphEditorInputMode#handleInputMode}.</li>
+     * <li><b>{@link yfiles.input.GraphEditorInputMode#deletableItems}</b> – Determines the type of the items that can be deleted by {@link yfiles.input.GraphEditorInputMode#deleteSelection}.</li>
+     * <li><b>{@link yfiles.input.GraphEditorInputMode#deletablePredicate}</b> – Allows to further constrain {@link yfiles.input.GraphEditorInputMode#deletableItems} with a predicate.</li>
+     * <li><b>{@link yfiles.input.GraphEditorInputMode#labelEditableItems}</b> – Determines the type of the items that can have their labels edited.</li>
+     * <li><b>{@link yfiles.input.GraphEditorInputMode#allowGroupingOperations}</b> – Determines whether this input mode should allow grouping operations at all.</li>
+     * <li><b>{@link yfiles.input.GraphEditorInputMode#allowGroupSelection}</b> – Determines whether this input mode should allow {@link yfiles.input.GraphEditorInputMode#groupSelection grouping the current selection}.</li>
+     * <li><b>{@link yfiles.input.GraphEditorInputMode#allowUngroupSelection}</b> – Determines whether this input mode should allow {@link yfiles.input.GraphEditorInputMode#ungroupSelection ungrouping the current selection}.</li>
      * <li>
-     * <b>{@link yfiles.input.GraphEditorInputMode#allowClearSelection}</b> � Determines whether this input mode should allow {@link yfiles.input.GraphInputMode#clearSelection clearing the selection}. This has implications both for the {@link yfiles.input.ICommand#DESELECT_ALL}
+     * <b>{@link yfiles.input.GraphEditorInputMode#allowClearSelection}</b> – Determines whether this input mode should allow {@link yfiles.input.GraphInputMode#clearSelection clearing the selection}. This has implications both for the {@link yfiles.input.ICommand#DESELECT_ALL}
      * and for click/marquee selection which usually clear the selection unless the {@link yfiles.input.GraphInputMode#multiSelectionRecognizer} is pressed.
      * </li>
-     * <li><b>{@link yfiles.input.GraphInputMode#allowClipboardOperations}</b> � Determines whether this input mode should enable {@link yfiles.graph.GraphClipboard graph clipboard operations.}</li>
-     * <li><b>{@link yfiles.input.GraphEditorInputMode#allowDuplicate}</b> � Determines whether this input mode should enable {@link yfiles.graph.GraphClipboard graph clipboard's} {@link yfiles.graph.GraphClipboard#duplicate} operation.</li>
-     * <li><b>{@link yfiles.input.GraphEditorInputMode#allowEditLabel}</b> � Determines whether this input mode should allow editing labels.</li>
-     * <li><b>{@link yfiles.input.GraphEditorInputMode#allowReparentNodes}</b> � Determines whether this input mode should allow {@link yfiles.input.IReparentNodeHandler reparenting nodes to other groups.}</li>
-     * <li><b>{@link yfiles.input.GraphEditorInputMode#allowCreateNode}</b> � Determines whether this input mode should allow {@link yfiles.input.GraphEditorInputMode#nodeCreator creating new nodes} via simple mouse clicks.</li>
-     * <li><b>{@link yfiles.input.GraphEditorInputMode#allowCreateEdge}</b> � Determines whether {@link yfiles.input.GraphEditorInputMode#createEdgeInputMode} should be {@link yfiles.input.CreateEdgeInputMode#enabled} to allow for creating new edges.</li>
-     * <li><b>{@link yfiles.input.GraphEditorInputMode#allowEditLabelOnDoubleClick}</b> � Determines whether labels should be editable on otherwise unhandled double clicks.</li>
-     * <li><b>{@link yfiles.input.GraphEditorInputMode#allowReverseEdge}</b> � Determines whether edges can be reversed.</li>
-     * <li><b>{@link yfiles.input.GraphEditorInputMode#allowCreateBend}</b> � Determines whether the {@link yfiles.input.GraphEditorInputMode#createBendInputMode} should be {@link yfiles.input.CreateBendInputMode#enabled} to allow for creating new bends.</li>
-     * <li><b>{@link yfiles.input.NavigationInputMode#allowEnterGroup}</b> � Determines whether the mode allows for {@link yfiles.input.NavigationInputMode#enterGroup entering} group nodes in {@link yfiles.graph.IFoldingView}s.</li>
-     * <li><b>{@link yfiles.input.NavigationInputMode#allowExitGroup}</b> � Determines whether the mode allows for {@link yfiles.input.NavigationInputMode#exitGroup exiting} the current group node in {@link yfiles.graph.IFoldingView}s.</li>
-     * <li><b>{@link yfiles.input.NavigationInputMode#allowCollapseGroup}</b> � Determines whether the mode allows for {@link yfiles.input.NavigationInputMode#collapseGroup collapsing} group nodes in {@link yfiles.graph.IFoldingView}s.</li>
-     * <li><b>{@link yfiles.input.NavigationInputMode#allowExpandGroup}</b> � Determines whether the mode allows for {@link yfiles.input.NavigationInputMode#expandGroup expanding} group nodes in {@link yfiles.graph.IFoldingView}s.</li>
+     * <li><b>{@link yfiles.input.GraphInputMode#allowClipboardOperations}</b> – Determines whether this input mode should enable {@link yfiles.graph.GraphClipboard graph clipboard operations.}</li>
+     * <li><b>{@link yfiles.input.GraphEditorInputMode#allowDuplicate}</b> – Determines whether this input mode should enable {@link yfiles.graph.GraphClipboard graph clipboard's} {@link yfiles.graph.GraphClipboard#duplicate} operation.</li>
+     * <li><b>{@link yfiles.input.GraphEditorInputMode#allowEditLabel}</b> – Determines whether this input mode should allow editing labels.</li>
+     * <li><b>{@link yfiles.input.GraphEditorInputMode#allowReparentNodes}</b> – Determines whether this input mode should allow {@link yfiles.input.IReparentNodeHandler reparenting nodes to other groups.}</li>
+     * <li><b>{@link yfiles.input.GraphEditorInputMode#allowCreateNode}</b> – Determines whether this input mode should allow {@link yfiles.input.GraphEditorInputMode#nodeCreator creating new nodes} via simple mouse clicks.</li>
+     * <li><b>{@link yfiles.input.GraphEditorInputMode#allowCreateEdge}</b> – Determines whether {@link yfiles.input.GraphEditorInputMode#createEdgeInputMode} should be {@link yfiles.input.CreateEdgeInputMode#enabled} to allow for creating new edges.</li>
+     * <li><b>{@link yfiles.input.GraphEditorInputMode#allowEditLabelOnDoubleClick}</b> – Determines whether labels should be editable on otherwise unhandled double clicks.</li>
+     * <li><b>{@link yfiles.input.GraphEditorInputMode#allowReverseEdge}</b> – Determines whether edges can be reversed.</li>
+     * <li><b>{@link yfiles.input.GraphEditorInputMode#allowCreateBend}</b> – Determines whether the {@link yfiles.input.GraphEditorInputMode#createBendInputMode} should be {@link yfiles.input.CreateBendInputMode#enabled} to allow for creating new bends.</li>
+     * <li><b>{@link yfiles.input.NavigationInputMode#allowEnterGroup}</b> – Determines whether the mode allows for {@link yfiles.input.NavigationInputMode#enterGroup entering} group nodes in {@link yfiles.graph.IFoldingView}s.</li>
+     * <li><b>{@link yfiles.input.NavigationInputMode#allowExitGroup}</b> – Determines whether the mode allows for {@link yfiles.input.NavigationInputMode#exitGroup exiting} the current group node in {@link yfiles.graph.IFoldingView}s.</li>
+     * <li><b>{@link yfiles.input.NavigationInputMode#allowCollapseGroup}</b> – Determines whether the mode allows for {@link yfiles.input.NavigationInputMode#collapseGroup collapsing} group nodes in {@link yfiles.graph.IFoldingView}s.</li>
+     * <li><b>{@link yfiles.input.NavigationInputMode#allowExpandGroup}</b> – Determines whether the mode allows for {@link yfiles.input.NavigationInputMode#expandGroup expanding} group nodes in {@link yfiles.graph.IFoldingView}s.</li>
      * <li>
-     * <b>{@link yfiles.input.ItemHoverInputMode#hoverItems}</b> � Determines which items should be reported as being hovered through the {@link yfiles.input.ItemHoverInputMode#addHoveredItemChangedListener corresponding event} in this instance's
+     * <b>{@link yfiles.input.ItemHoverInputMode#hoverItems}</b> – Determines which items should be reported as being hovered through the {@link yfiles.input.ItemHoverInputMode#addHoveredItemChangedListener corresponding event} in this instance's
      * {@link yfiles.input.ItemHoverInputMode}.
      * </li>
-     * <li><b>{@link yfiles.input.GraphInputMode#shouldInstallCommand}</b> � Determines which of the built-in {@link yfiles.input.ICommand}s this input mode should provide and install.</li>
+     * <li><b>{@link yfiles.input.GraphInputMode#shouldInstallCommand}</b> – Determines which of the built-in {@link yfiles.input.ICommand}s this input mode should provide and install.</li>
      * </ul>
      * <p>
      * By default, {@link yfiles.input.GraphEditorInputMode} supports the following commands. Most of them have default keybindings:
      * </p>
      * <ul>
-     * <li><b>{@link yfiles.input.ICommand#UNDO} (Ctrl+Z)</b> � Undoes the last operation. Can be disabled with {@link yfiles.input.GraphEditorInputMode#allowUndoOperations}.</li>
-     * <li><b>{@link yfiles.input.ICommand#REDO} (Ctrl+Y)</b> � Redoes the last operation that was undone. Can be disabled with {@link yfiles.input.GraphEditorInputMode#allowUndoOperations}.</li>
-     * <li><b>{@link yfiles.input.ICommand#SELECT_ALL} (Ctrl+A)</b> � Selects all items. Can be configured with {@link yfiles.input.GraphInputMode#selectableItems} and {@link yfiles.input.GraphInputMode#selectablePredicate}.</li>
-     * <li><b>{@link yfiles.input.ICommand#DESELECT_ALL} (Ctrl+Shift+A)</b> � Clears the current selection. Can be disabled with {@link yfiles.input.GraphEditorInputMode#allowClearSelection}.</li>
-     * <li><b>{@link yfiles.input.ICommand#CUT} (Ctrl+X, Shift+Del)</b> � Cuts the current selection and places it in the clipboard. Can be disabled with {@link yfiles.input.GraphInputMode#allowClipboardOperations}.</li>
-     * <li><b>{@link yfiles.input.ICommand#COPY} (Ctrl+C, Ctrl+Ins)</b> � Copies the current selection to the clipboard. Can be disabled with {@link yfiles.input.GraphInputMode#allowClipboardOperations}.</li>
-     * <li><b>{@link yfiles.input.ICommand#PASTE} (Ctrl+V, Shift+Ins)</b> � Pastes the current clipboard contents into the graph. Can be disabled with {@link yfiles.input.GraphInputMode#allowClipboardOperations}.</li>
-     * <li><b>{@link yfiles.input.ICommand#DUPLICATE} (Ctrl+D)</b> � Duplicates the current selection. Can be disabled with {@link yfiles.input.GraphEditorInputMode#allowDuplicate}.</li>
-     * <li><b>{@link yfiles.input.ICommand#DELETE} (Del)</b> � Deletes the current selection. Can be configured with {@link yfiles.input.GraphEditorInputMode#deletablePredicate} and {@link yfiles.input.GraphEditorInputMode#deletableItems}.</li>
-     * <li><b>{@link yfiles.input.ICommand#ADD_LABEL} (Shift+F2)</b> � Adds a new label to the selected item. Can be configured with {@link yfiles.input.GraphEditorInputMode#labelEditableItems} and disabled with {@link yfiles.input.GraphEditorInputMode#allowAddLabel}.</li>
-     * <li><b>{@link yfiles.input.ICommand#EDIT_LABEL} (F2)</b> � Edits an existing label or adds a new one to the selected item. Can be configured with {@link yfiles.input.GraphEditorInputMode#labelEditableItems} and disabled with {@link yfiles.input.GraphEditorInputMode#allowEditLabel}.</li>
-     * <li><b>{@link yfiles.input.ICommand#REVERSE_EDGE} (Ctrl+R)</b> � Reverses the direction of the selected edges. Can be disabled with {@link yfiles.input.GraphEditorInputMode#allowReverseEdge}.</li>
-     * <li><b>{@link yfiles.input.ICommand#GROUP_SELECTION} (Ctrl+G)</b> � Creates a new group node and places the currently selected nodes into it. Can be disabled with {@link yfiles.input.GraphEditorInputMode#allowGroupingOperations} and {@link yfiles.input.GraphEditorInputMode#allowGroupSelection}.</li>
-     * <li><b>{@link yfiles.input.ICommand#UNGROUP_SELECTION} (Ctrl+U)</b> � Creates a new group node and places the currently selected nodes into it. Can be disabled with {@link yfiles.input.GraphEditorInputMode#allowGroupingOperations} and {@link yfiles.input.GraphEditorInputMode#allowUngroupSelection}.</li>
-     * <li><b>{@link yfiles.input.ICommand#ADJUST_GROUP_NODE_SIZE} (Ctrl+Shift+G)</b> � Adjusts the sizes of the selected group nodes to fit exactly around their contents. Can be disabled with {@link yfiles.input.GraphEditorInputMode#allowGroupingOperations} and {@link yfiles.input.GraphEditorInputMode#allowAdjustGroupNodeSize}.</li>
+     * <li><b>{@link yfiles.input.ICommand#UNDO} (Ctrl+Z)</b> – Undoes the last operation. Can be disabled with {@link yfiles.input.GraphEditorInputMode#allowUndoOperations}.</li>
+     * <li><b>{@link yfiles.input.ICommand#REDO} (Ctrl+Y)</b> – Redoes the last operation that was undone. Can be disabled with {@link yfiles.input.GraphEditorInputMode#allowUndoOperations}.</li>
+     * <li><b>{@link yfiles.input.ICommand#SELECT_ALL} (Ctrl+A)</b> – Selects all items. Can be configured with {@link yfiles.input.GraphInputMode#selectableItems} and {@link yfiles.input.GraphInputMode#selectablePredicate}.</li>
+     * <li><b>{@link yfiles.input.ICommand#DESELECT_ALL} (Ctrl+Shift+A)</b> – Clears the current selection. Can be disabled with {@link yfiles.input.GraphEditorInputMode#allowClearSelection}.</li>
+     * <li><b>{@link yfiles.input.ICommand#CUT} (Ctrl+X, Shift+Del)</b> – Cuts the current selection and places it in the clipboard. Can be disabled with {@link yfiles.input.GraphInputMode#allowClipboardOperations}.</li>
+     * <li><b>{@link yfiles.input.ICommand#COPY} (Ctrl+C, Ctrl+Ins)</b> – Copies the current selection to the clipboard. Can be disabled with {@link yfiles.input.GraphInputMode#allowClipboardOperations}.</li>
+     * <li><b>{@link yfiles.input.ICommand#PASTE} (Ctrl+V, Shift+Ins)</b> – Pastes the current clipboard contents into the graph. Can be disabled with {@link yfiles.input.GraphInputMode#allowClipboardOperations}.</li>
+     * <li><b>{@link yfiles.input.ICommand#DUPLICATE} (Ctrl+D)</b> – Duplicates the current selection. Can be disabled with {@link yfiles.input.GraphEditorInputMode#allowDuplicate}.</li>
+     * <li><b>{@link yfiles.input.ICommand#DELETE} (Del)</b> – Deletes the current selection. Can be configured with {@link yfiles.input.GraphEditorInputMode#deletablePredicate} and {@link yfiles.input.GraphEditorInputMode#deletableItems}.</li>
+     * <li><b>{@link yfiles.input.ICommand#ADD_LABEL} (Shift+F2)</b> – Adds a new label to the selected item. Can be configured with {@link yfiles.input.GraphEditorInputMode#labelEditableItems} and disabled with {@link yfiles.input.GraphEditorInputMode#allowAddLabel}.</li>
+     * <li><b>{@link yfiles.input.ICommand#EDIT_LABEL} (F2)</b> – Edits an existing label or adds a new one to the selected item. Can be configured with {@link yfiles.input.GraphEditorInputMode#labelEditableItems} and disabled with {@link yfiles.input.GraphEditorInputMode#allowEditLabel}.</li>
+     * <li><b>{@link yfiles.input.ICommand#REVERSE_EDGE} (Ctrl+R)</b> – Reverses the direction of the selected edges. Can be disabled with {@link yfiles.input.GraphEditorInputMode#allowReverseEdge}.</li>
+     * <li><b>{@link yfiles.input.ICommand#GROUP_SELECTION} (Ctrl+G)</b> – Creates a new group node and places the currently selected nodes into it. Can be disabled with {@link yfiles.input.GraphEditorInputMode#allowGroupingOperations} and {@link yfiles.input.GraphEditorInputMode#allowGroupSelection}.</li>
+     * <li><b>{@link yfiles.input.ICommand#UNGROUP_SELECTION} (Ctrl+U)</b> – Creates a new group node and places the currently selected nodes into it. Can be disabled with {@link yfiles.input.GraphEditorInputMode#allowGroupingOperations} and {@link yfiles.input.GraphEditorInputMode#allowUngroupSelection}.</li>
+     * <li><b>{@link yfiles.input.ICommand#ADJUST_GROUP_NODE_SIZE} (Ctrl+Shift+G)</b> – Adjusts the sizes of the selected group nodes to fit exactly around their contents. Can be disabled with {@link yfiles.input.GraphEditorInputMode#allowGroupingOperations} and {@link yfiles.input.GraphEditorInputMode#allowAdjustGroupNodeSize}.</li>
      * </ul>
      * <p>
      * All commands can also be selectively disabled by using the {@link yfiles.input.GraphInputMode#availableCommands} collection. Furthermore, there are a few commands provided
      * by {@link yfiles.input.GraphInputMode#navigationInputMode}:
      * </p>
      * <ul>
-     * <li><b>{@link yfiles.input.ICommand#COLLAPSE_GROUP} (Ctrl+Minus)</b> � Collapses the currently selected group nodes. Can be disabled with {@link yfiles.input.NavigationInputMode#allowCollapseGroup} of {@link yfiles.input.GraphInputMode#navigationInputMode}.</li>
-     * <li><b>{@link yfiles.input.ICommand#EXPAND_GROUP} (Ctrl+Plus)</b> � Expands the currently selected group nodes. Can be disabled with {@link yfiles.input.NavigationInputMode#allowExpandGroup} of {@link yfiles.input.GraphInputMode#navigationInputMode}.</li>
+     * <li><b>{@link yfiles.input.ICommand#COLLAPSE_GROUP} (Ctrl+Minus)</b> – Collapses the currently selected group nodes. Can be disabled with {@link yfiles.input.NavigationInputMode#allowCollapseGroup} of {@link yfiles.input.GraphInputMode#navigationInputMode}.</li>
+     * <li><b>{@link yfiles.input.ICommand#EXPAND_GROUP} (Ctrl+Plus)</b> – Expands the currently selected group nodes. Can be disabled with {@link yfiles.input.NavigationInputMode#allowExpandGroup} of {@link yfiles.input.GraphInputMode#navigationInputMode}.</li>
      * <li>
-     * <b>{@link yfiles.input.ICommand#TOGGLE_EXPANSION_STATE} (Ctrl+Multiply)</b> � Collapses expanded group nodes and expands collapsed group nodes in the current selection. Can be disabled with {@link yfiles.input.NavigationInputMode#allowCollapseGroup} and {@link yfiles.input.NavigationInputMode#allowExpandGroup} of
+     * <b>{@link yfiles.input.ICommand#TOGGLE_EXPANSION_STATE} (Ctrl+Multiply)</b> – Collapses expanded group nodes and expands collapsed group nodes in the current selection. Can be disabled with {@link yfiles.input.NavigationInputMode#allowCollapseGroup} and {@link yfiles.input.NavigationInputMode#allowExpandGroup} of
      * {@link yfiles.input.GraphInputMode#navigationInputMode}.
      * </li>
-     * <li><b>{@link yfiles.input.ICommand#ENTER_GROUP} (Ctrl+Enter)</b> � Replaces the currently displayed graph with the contents of the selected group node. Can be disabled with {@link yfiles.input.NavigationInputMode#allowEnterGroup} of {@link yfiles.input.GraphInputMode#navigationInputMode}.</li>
+     * <li><b>{@link yfiles.input.ICommand#ENTER_GROUP} (Ctrl+Enter)</b> – Replaces the currently displayed graph with the contents of the selected group node. Can be disabled with {@link yfiles.input.NavigationInputMode#allowEnterGroup} of {@link yfiles.input.GraphInputMode#navigationInputMode}.</li>
      * <li>
-     * <b>{@link yfiles.input.ICommand#EXIT_GROUP} (Ctrl+Backspace)</b> � Replaces the currently displayed graph with the contents of the parent of the group node whose contents are currently
+     * <b>{@link yfiles.input.ICommand#EXIT_GROUP} (Ctrl+Backspace)</b> – Replaces the currently displayed graph with the contents of the parent of the group node whose contents are currently
      * displayed. Can be disabled with {@link yfiles.input.NavigationInputMode#allowExitGroup} of {@link yfiles.input.GraphInputMode#navigationInputMode}.
      * </li>
      * </ul>
@@ -37487,26 +37487,26 @@ declare namespace system{
      * {@link yfiles.input.IInputMode#priority priorities}. Lower priorities come earlier when handling events.
      * </p>
      * <ul>
-     * <li><b>{@link yfiles.input.WaitInputMode} (-1)</b> � Disables this input mode when layouts or animations run.</li>
-     * <li><b>{@link yfiles.input.GraphEditorInputMode#handleInputMode} (0)</b> � Deals with displaying handles on or around items and interacting with them.</li>
-     * <li><b>{@link yfiles.input.KeyboardInputMode} (0)</b> � Handles commands and arbitrary keyboard shortcuts.</li>
-     * <li><b>{@link yfiles.input.ClickInputMode} (10)</b> � Handles mouse clicks and double-clicks.</li>
-     * <li><b>{@link yfiles.input.TapInputMode} (20)</b> � Handles taps and double-tap.</li>
-     * <li><b>{@link yfiles.input.MoveViewportInputMode} (39)</b> � Allows panning the viewport.</li>
-     * <li><b>{@link yfiles.input.GraphEditorInputMode#moveLabelInputMode} (39)</b> � Allows moving labels to new positions.</li>
-     * <li><b>{@link yfiles.input.GraphEditorInputMode#moveInputMode} (40)</b> � Allows moving items that are not labels.</li>
-     * <li><b>{@link yfiles.input.GraphEditorInputMode#createBendInputMode} (42)</b> � Allows creating bends on edges.</li>
-     * <li><b>{@link yfiles.input.GraphEditorInputMode#createEdgeInputMode} (45)</b> � Allows creating edges</li>
-     * <li><b>{@link yfiles.input.MarqueeSelectionInputMode} (50)</b> � Allows dragging a rectangle to select items within it.</li>
-     * <li><b>{@link yfiles.input.ItemHoverInputMode} (55)</b> � Provides events to indicate that the mouse pointer hovers over an item.</li>
+     * <li><b>{@link yfiles.input.WaitInputMode} (−1)</b> – Disables this input mode when layouts or animations run.</li>
+     * <li><b>{@link yfiles.input.GraphEditorInputMode#handleInputMode} (0)</b> – Deals with displaying handles on or around items and interacting with them.</li>
+     * <li><b>{@link yfiles.input.KeyboardInputMode} (0)</b> – Handles commands and arbitrary keyboard shortcuts.</li>
+     * <li><b>{@link yfiles.input.ClickInputMode} (10)</b> – Handles mouse clicks and double-clicks.</li>
+     * <li><b>{@link yfiles.input.TapInputMode} (20)</b> – Handles taps and double-tap.</li>
+     * <li><b>{@link yfiles.input.MoveViewportInputMode} (39)</b> – Allows panning the viewport.</li>
+     * <li><b>{@link yfiles.input.GraphEditorInputMode#moveLabelInputMode} (39)</b> – Allows moving labels to new positions.</li>
+     * <li><b>{@link yfiles.input.GraphEditorInputMode#moveInputMode} (40)</b> – Allows moving items that are not labels.</li>
+     * <li><b>{@link yfiles.input.GraphEditorInputMode#createBendInputMode} (42)</b> – Allows creating bends on edges.</li>
+     * <li><b>{@link yfiles.input.GraphEditorInputMode#createEdgeInputMode} (45)</b> – Allows creating edges</li>
+     * <li><b>{@link yfiles.input.MarqueeSelectionInputMode} (50)</b> – Allows dragging a rectangle to select items within it.</li>
+     * <li><b>{@link yfiles.input.ItemHoverInputMode} (55)</b> – Provides events to indicate that the mouse pointer hovers over an item.</li>
      * <li>
-     * <b>{@link yfiles.input.NavigationInputMode} (55)</b> � Provides general navigation facilities, such as navigating from one item to another with the arrow keys, collapsing,
+     * <b>{@link yfiles.input.NavigationInputMode} (55)</b> – Provides general navigation facilities, such as navigating from one item to another with the arrow keys, collapsing,
      * expanding, entering or exiting groups, as well as providing commands for those tasks.
      * </li>
-     * <li><b>{@link yfiles.input.ContextMenuInputMode} (60)</b> � Handles querying the context menu contents based on a location as well as preparing the menu for display.</li>
-     * <li><b>{@link yfiles.input.GraphEditorInputMode#nodeDropInputMode} (70)</b> � Allows dropping nodes on the {@link yfiles.input.GraphEditorInputMode#graphComponent}, e.g. for dragging items from a palette.</li>
-     * <li><b>{@link yfiles.input.MouseHoverInputMode} (100)</b> � Handles tool tips.</li>
-     * <li><b>{@link yfiles.input.GraphEditorInputMode#textEditorInputMode} (100)</b> � Handles editing labels.</li>
+     * <li><b>{@link yfiles.input.ContextMenuInputMode} (60)</b> – Handles querying the context menu contents based on a location as well as preparing the menu for display.</li>
+     * <li><b>{@link yfiles.input.GraphEditorInputMode#nodeDropInputMode} (70)</b> – Allows dropping nodes on the {@link yfiles.input.GraphEditorInputMode#graphComponent}, e.g. for dragging items from a palette.</li>
+     * <li><b>{@link yfiles.input.MouseHoverInputMode} (100)</b> – Handles tool tips.</li>
+     * <li><b>{@link yfiles.input.GraphEditorInputMode#textEditorInputMode} (100)</b> – Handles editing labels.</li>
      * </ul>
      * <p>
      * To enable single selection mode, disable {@link yfiles.input.MarqueeSelectionInputMode} and set {@link yfiles.input.GraphInputMode#multiSelectionRecognizer} to
@@ -39191,7 +39191,7 @@ declare namespace system{
       /**
        * Initializes the item preview.
        * <p>
-       * This method is called by {@link yfiles.input.ItemDropInputMode.<T>#onDragEntered}. If a preview {@link yfiles.input.ItemDropInputMode.<T>#showPreview shall be displayed}, the preview graph is initialized and {@link yfiles.input.ItemDropInputMode.<T>#populatePreviewGraph}
+       * This method is called by {@link yfiles.input.ItemDropInputMode.<T>#onDragEntered}. If a preview {@link yfiles.input.ItemDropInputMode.<T>#showPreview shall be displayed}, the {@link yfiles.input.ItemDropInputMode.<T>#previewGraph preview graph} is initialized and {@link yfiles.input.ItemDropInputMode.<T>#populatePreviewGraph}
        * is called.
        * </p>
        * @protected
@@ -39227,7 +39227,7 @@ declare namespace system{
        */
       updateDropTarget(dragLocation:yfiles.geometry.Point):void;
       /**
-       * Subclasses shall update the preview graph so the dragged item is displayed at the specified <code>dragLocation</code>.
+       * Subclasses shall update the {@link yfiles.input.ItemDropInputMode.<T>#previewGraph preview graph} so the dragged item is displayed at the specified <code>dragLocation</code>.
        * @param {yfiles.graph.IGraph} previewGraph The preview graph to update.
        * @param {yfiles.geometry.Point} dragLocation The current drag location.
        * @protected
@@ -41384,7 +41384,7 @@ declare namespace system{
      * recommended to decorate the {@link yfiles.input.IEdgePortHandleProvider} interface with edges in order to influence the handles
      * of the source and target port of the edge instead of directly decorating and implementing the {@link yfiles.input.IHandleProvider}
      * interface. The default implementation of the {@link yfiles.input.IHandleProvider} interface in the lookup of the
-     * {@link yfiles.graph.IEdge}s (see {@link yfiles.graph.DefaultGraph#defaultEdgeLookup}) will use the {@link yfiles.input.IEdgeReconnectionPortCandidateProvider} interface to collect the
+     * {@link yfiles.graph.IEdge}s (see {@link yfiles.graph.DefaultGraph#DEFAULT_EDGE_LOOKUP}) will use the {@link yfiles.input.IEdgeReconnectionPortCandidateProvider} interface to collect the
      * source and target port handles.
      * </p>
      * @class yfiles.input.PortRelocationHandleProvider
@@ -42354,7 +42354,7 @@ declare namespace system{
        * </p>
        * <p>
        * This method is similar to {@link yfiles.input.TableEditorInputMode#createLabel}. It differs only when either the {@link yfiles.input.TableEditorInputMode#addLabelAddingListener LabelAdding}
-       * event is handled or the stripe has an {@link yfiles.input.IEditLabelHelper} requests editing an existing label instead of
+       * event is handled or the <code>owner</code> has an {@link yfiles.input.IEditLabelHelper} requests editing an existing label instead of
        * creating a new one. In this case, this method will edit that label instead of adding a new one.
        * </p>
        * @param {yfiles.graph.ILabelOwner} owner The item.
@@ -44961,7 +44961,7 @@ declare namespace system{
     export interface SimpleEdge extends Object,yfiles.graph.IEdge{}
     export class SimpleEdge {
       /**
-       * Creates an edge with a {@link yfiles.graph.DefaultGraph#defaultEdgeLookup default lookup}, and the given source and target ports.
+       * Creates an edge with a {@link yfiles.graph.DefaultGraph#DEFAULT_EDGE_LOOKUP default lookup}, and the given source and target ports.
        * <p>
        * While technically the source and target port can be <code>null</code> here, this will cause all kinds of issues, e.g. with {@link yfiles.styles.IEdgeStyle styles} or
        * {@link yfiles.graph.ILabelModel label models} that require the ports to be non-<code>null</code> to work properly.
@@ -46012,7 +46012,7 @@ declare namespace system{
        * @static
        * @type {yfiles.graph.IContextLookup}
        */
-      static defaultNodeLookup:yfiles.graph.IContextLookup;
+      static DEFAULT_NODE_LOOKUP:yfiles.graph.IContextLookup;
       /**
        * Gets an {@link yfiles.graph.IContextLookup} that provides the default implementations returned by an
        * {@link yfiles.graph.IEdge}'s lookup.
@@ -46022,7 +46022,7 @@ declare namespace system{
        * @static
        * @type {yfiles.graph.IContextLookup}
        */
-      static defaultEdgeLookup:yfiles.graph.IContextLookup;
+      static DEFAULT_EDGE_LOOKUP:yfiles.graph.IContextLookup;
       /**
        * Gets an {@link yfiles.graph.IContextLookup} that provides the default implementations returned by an
        * {@link yfiles.graph.ILabel}'s lookup.
@@ -46032,7 +46032,7 @@ declare namespace system{
        * @static
        * @type {yfiles.graph.IContextLookup}
        */
-      static defaultLabelLookup:yfiles.graph.IContextLookup;
+      static DEFAULT_LABEL_LOOKUP:yfiles.graph.IContextLookup;
       /**
        * Gets an {@link yfiles.graph.IContextLookup} that provides the default implementations returned by an
        * {@link yfiles.graph.IPort}'s lookup.
@@ -46042,7 +46042,7 @@ declare namespace system{
        * @static
        * @type {yfiles.graph.IContextLookup}
        */
-      static defaultPortLookup:yfiles.graph.IContextLookup;
+      static DEFAULT_PORT_LOOKUP:yfiles.graph.IContextLookup;
       /**
        * Gets an {@link yfiles.graph.IContextLookup} that provides the default implementations returned by an
        * {@link yfiles.graph.IBend}'s lookup.
@@ -46052,7 +46052,7 @@ declare namespace system{
        * @static
        * @type {yfiles.graph.IContextLookup}
        */
-      static defaultBendLookup:yfiles.graph.IContextLookup;
+      static DEFAULT_BEND_LOOKUP:yfiles.graph.IContextLookup;
       /**
        * Gets the mapper registry that is associated with this graph instance.
        * <p>
@@ -46434,7 +46434,7 @@ declare namespace system{
     export interface SimpleLabel extends Object,yfiles.graph.ILabel{}
     export class SimpleLabel {
       /**
-       * Creates an instance of the {@link yfiles.graph.SimpleLabel} class with default {@link yfiles.graph.DefaultGraph#defaultLabelLookup lookup}, an instance of {@link yfiles.styles.VoidLabelStyle}
+       * Creates an instance of the {@link yfiles.graph.SimpleLabel} class with default {@link yfiles.graph.DefaultGraph#DEFAULT_LABEL_LOOKUP lookup}, an instance of {@link yfiles.styles.VoidLabelStyle}
        * and the given {@link yfiles.graph.ILabelModelParameter parameter}, text, and owner.
        * @param {yfiles.graph.ILabelModelParameter} layoutParameter The parameter that describes the label's layout.
        * @param {string} text The label's text.
@@ -46508,7 +46508,7 @@ declare namespace system{
     export interface SimpleNode extends Object,yfiles.graph.INode{}
     export class SimpleNode {
       /**
-       * Creates a default node with default {@link yfiles.graph.DefaultGraph#defaultNodeLookup lookup}, an instance of {@link yfiles.styles.VoidNodeStyle}, empty {@link yfiles.graph.SimpleNode#layout} and no labels or ports.
+       * Creates a default node with default {@link yfiles.graph.DefaultGraph#DEFAULT_NODE_LOOKUP lookup}, an instance of {@link yfiles.styles.VoidNodeStyle}, empty {@link yfiles.graph.SimpleNode#layout} and no labels or ports.
        * <p>
        * The instances assigned to {@link yfiles.graph.SimpleNode#layout}, {@link yfiles.graph.SimpleNode#ports} and {@link yfiles.graph.SimpleNode#labels} are immutable by default. To modify the values of those properties, first assign an
        * instance of a mutable class.
@@ -46570,7 +46570,7 @@ declare namespace system{
     export interface SimplePort extends Object,yfiles.graph.IPort{}
     export class SimplePort {
       /**
-       * Creates a port with a {@link yfiles.graph.DefaultGraph#defaultPortLookup default lookup} using the given location and owner.
+       * Creates a port with a {@link yfiles.graph.DefaultGraph#DEFAULT_PORT_LOOKUP default lookup} using the given location and owner.
        * <p>
        * While technically the owner can be <code>null</code> here, this can cause issues, e.g. with {@link yfiles.graph.IPortLocationModel port location models} that position the
        * port relative to its owner.
@@ -50687,7 +50687,7 @@ declare namespace system{
        * Gets a {@link yfiles.graph.LookupDecorator.<TDecoratedType,TInterface>} that decorates the {@link yfiles.graph.IGroupBoundsCalculator} type for the
        * {@link yfiles.graph.INode}s this instance has been created for.
        * <p>
-       * Custom {@link yfiles.graph.IGroupBoundsCalculator} implementations can be used to change the way the bounds of group nodes are
+       * Custom {@link yfiles.graph.IGroupBoundsCalculator} implementations can be used to change the way the bounds of {@link yfiles.graph.IGraph#createGroupNode group nodes} are
        * being calculated if the geometry of child nodes is changed by the user. This is a convenient alternative to the direct
        * usage of the {@link yfiles.graph.ILookupDecorator} that is provided by the {@link yfiles.graph.IGraph}'s {@link yfiles.graph.ILookup#lookup}.
        * </p>
@@ -50698,7 +50698,7 @@ declare namespace system{
        * Gets a {@link yfiles.graph.LookupDecorator.<TDecoratedType,TInterface>} that decorates the {@link yfiles.input.INodeInsetsProvider} (tied to the {@link yfiles.graph.INode} type parameter) for the
        * {@link yfiles.graph.INode}s this instance has been created for.
        * <p>
-       * Custom {@link yfiles.input.INodeInsetsProvider} implementations can be used to change the way the bounds of group nodes are
+       * Custom {@link yfiles.input.INodeInsetsProvider} implementations can be used to change the way the bounds of {@link yfiles.graph.IGraph#createGroupNode group nodes} are
        * being calculated if the geometry of child nodes is changed by the user. This interface will be used if there is no
        * custom {@link yfiles.graph.IGroupBoundsCalculator} associated with the nodes (see {@link yfiles.graph.NodeDecorator#groupBoundsCalculatorDecorator}). This is a convenient alternative to the
        * direct usage of the {@link yfiles.graph.ILookupDecorator} that is provided by the {@link yfiles.graph.IGraph}'s
@@ -59011,14 +59011,14 @@ declare namespace system{
      * </p>
      * <ul>
      * <li>
-     * <b>{@link yfiles.graph.IFoldingEdgeFactory#addAsSeparateEdge}</b> � Call this to add a separate folding edge for the given master edge to the view. Pass the return value of that method to
+     * <b>{@link yfiles.graph.IFoldingEdgeFactory#addAsSeparateEdge}</b> – Call this to add a separate folding edge for the given master edge to the view. Pass the return value of that method to
      * the caller.
      * </li>
      * <li>
-     * <b>{@link yfiles.graph.IFoldingEdgeFactory#addToExistingFoldingEdge}</b> � Call this to reuse a folding edge that is already part of the view as a representative for the master edge. Pass the
+     * <b>{@link yfiles.graph.IFoldingEdgeFactory#addToExistingFoldingEdge}</b> – Call this to reuse a folding edge that is already part of the view as a representative for the master edge. Pass the
      * return value of that method to the caller.
      * </li>
-     * <li><b>{@link yfiles.graph.IFoldingEdgeFactory#excludeFoldingEdge}</b> � Call this in order not to add a folding edge for the master edge to the view at all. Pass <code>null</code> to the caller.</li>
+     * <li><b>{@link yfiles.graph.IFoldingEdgeFactory#excludeFoldingEdge}</b> – Call this in order not to add a folding edge for the master edge to the view at all. Pass <code>null</code> to the caller.</li>
      * </ul>
      * @see yfiles.graph.IFoldingEdgeConverter#addFoldingEdge
      * @see yfiles.graph.IFoldingEdgeConverter
@@ -59744,7 +59744,7 @@ declare namespace system{
        * @static
        * @type {yfiles.graph.IContextLookup}
        */
-      static defaultStripeLookup:yfiles.graph.IContextLookup;
+      static DEFAULT_STRIPE_LOOKUP:yfiles.graph.IContextLookup;
       /**
        * Gets an {@link yfiles.graph.IContextLookup} that provides the default implementations returned by an
        * {@link yfiles.graph.IColumn}'s lookup.
@@ -59754,7 +59754,7 @@ declare namespace system{
        * @static
        * @type {yfiles.graph.IContextLookup}
        */
-      static defaultColumnLookup:yfiles.graph.IContextLookup;
+      static DEFAULT_COLUMN_LOOKUP:yfiles.graph.IContextLookup;
       /**
        * Gets an {@link yfiles.graph.IContextLookup} that provides the default implementations returned by an
        * {@link yfiles.graph.IRow}'s lookup.
@@ -59764,7 +59764,7 @@ declare namespace system{
        * @static
        * @type {yfiles.graph.IContextLookup}
        */
-      static defaultRowLookup:yfiles.graph.IContextLookup;
+      static DEFAULT_ROW_LOOKUP:yfiles.graph.IContextLookup;
       /**
        * The toplevel {@link yfiles.graph.IRow}s in this table.
        * @type {yfiles.collections.IEnumerable.<yfiles.graph.IRow>}
@@ -61048,7 +61048,7 @@ declare namespace system{
        */
       LINE_TO,
       /**
-       * The type that is used to add a quadratic B�zier curve from the current position to the next position using one control
+       * The type that is used to add a quadratic Bézier curve from the current position to the next position using one control
        * point.
        * <p>
        * This type uses two coordinate pairs.
@@ -61056,7 +61056,7 @@ declare namespace system{
        */
       QUAD_TO,
       /**
-       * The type that is used to add a cubic B�zier curve from the current position to the next position using two intermediate
+       * The type that is used to add a cubic Bézier curve from the current position to the next position using two intermediate
        * control points.
        * <p>
        * This type uses three coordinate pairs.
@@ -61142,10 +61142,10 @@ declare namespace system{
       static $class:yfiles.lang.Class;
     }
     /**
-     * Models a path that consists of lines and B�zier curves.
+     * Models a path that consists of lines and Bézier curves.
      * <p>
      * This class uses double precision coordinates to model a virtual pen that can be moved across the world coordinate system
-     * and which can be used to draw lines and B�zier curves. This class provides many geometric utility methods, such as
+     * and which can be used to draw lines and Bézier curves. This class provides many geometric utility methods, such as
      * calculating the bounds, hit tests, containment tests, curve flattening, path transformation, path modification, and path
      * iteration.
      * </p>
@@ -61204,11 +61204,11 @@ declare namespace system{
       /**
        * Checks whether the point lies inside the area that is described by this path instance.
        * <p>
-       * Note that this will only work as expected for closed paths. The epsilon is used for internally flattening B�zier
+       * Note that this will only work as expected for closed paths. The epsilon is used for internally flattening Bézier
        * curves.
        * </p>
        * @param {yfiles.geometry.IPoint} point The coordinates of the point to test.
-       * @param {number} [eps=0.5] The value to use for flattening B�zier curves during the test. <code>0.5</code> is the default value.
+       * @param {number} [eps=0.5] The value to use for flattening Bézier curves during the test. <code>0.5</code> is the default value.
        * @returns {boolean} Whether the point lies within the area described by this path.
        */
       areaContains(point:yfiles.geometry.IPoint,eps?:number):boolean;
@@ -61245,7 +61245,7 @@ declare namespace system{
        */
       createCursor():yfiles.geometry.GeneralPathCursor;
       /**
-       * Creates a new path based on this one where corners are smoothed with a quadratic B�zier arc starting at <code>smoothingLength</code>
+       * Creates a new path based on this one where corners are smoothed with a quadratic Bézier arc starting at <code>smoothingLength</code>
        * away from the corner.
        * @param {number} smoothingLength Distance from the corner where the arc begins.
        * @returns {yfiles.geometry.GeneralPath} A new path, with its corners smoothed.
@@ -61287,25 +61287,25 @@ declare namespace system{
        */
       cropBefore(cursor:yfiles.geometry.GeneralPathCursor):void;
       /**
-       * Appends a {@link yfiles.geometry.PathType#CUBIC_TO cubic B�zier curve} to the path elements.
+       * Appends a {@link yfiles.geometry.PathType#CUBIC_TO cubic Bézier curve} to the path elements.
        * <p>
-       * This draws a cubic B�zier curve from the current end point to the given position using the two given control points.
+       * This draws a cubic Bézier curve from the current end point to the given position using the two given control points.
        * </p>
-       * @param {number} c1x The x coordinate of the first B�zier control point.
-       * @param {number} c1y The y coordinate of the first B�zier control point.
-       * @param {number} c2x The x coordinate of the second B�zier control point.
-       * @param {number} c2y The y coordinate of the second B�zier control point.
+       * @param {number} c1x The x coordinate of the first Bézier control point.
+       * @param {number} c1y The y coordinate of the first Bézier control point.
+       * @param {number} c2x The x coordinate of the second Bézier control point.
+       * @param {number} c2y The y coordinate of the second Bézier control point.
        * @param {number} x The x coordinate of the curve's end point.
        * @param {number} y The y coordinate of the curve's end point.
        */
       cubicTo(c1x:number,c1y:number,c2x:number,c2y:number,x:number,y:number):void;
       /**
-       * Appends a {@link yfiles.geometry.PathType#CUBIC_TO cubic B�zier curve} to the path elements.
+       * Appends a {@link yfiles.geometry.PathType#CUBIC_TO cubic Bézier curve} to the path elements.
        * <p>
-       * This draws a cubic B�zier curve from the current end point to the given position using the two given control points.
+       * This draws a cubic Bézier curve from the current end point to the given position using the two given control points.
        * </p>
-       * @param {yfiles.geometry.IPoint} c1 The coordinates of the first B�zier control point.
-       * @param {yfiles.geometry.IPoint} c2 The coordinates of the second B�zier control point.
+       * @param {yfiles.geometry.IPoint} c1 The coordinates of the first Bézier control point.
+       * @param {yfiles.geometry.IPoint} c2 The coordinates of the second Bézier control point.
        * @param {yfiles.geometry.IPoint} end The coordinates of the curve's end point.
        */
       cubicTo(c1:yfiles.geometry.IPoint,c2:yfiles.geometry.IPoint,end:yfiles.geometry.IPoint):void;
@@ -61317,12 +61317,12 @@ declare namespace system{
        * </p>
        * @param {yfiles.geometry.Point} start The coordinates of the first point of the line.
        * @param {yfiles.geometry.Point} end The coordinates of the second point of the line.
-       * @param {number} [eps=0.5] The value to use for interpolating B�zier curves.
+       * @param {number} [eps=0.5] The value to use for interpolating Bézier curves.
        * @returns {number} The factor to calculate the intersection point or <code>double.PositiveInfinity</code>.
        */
       findLineIntersection(start:yfiles.geometry.Point,end:yfiles.geometry.Point,eps?:number):number;
       /**
-       * Finds the first intersection of a ray with this {@link yfiles.geometry.GeneralPath} using a given epsilon for flattening B�zier
+       * Finds the first intersection of a ray with this {@link yfiles.geometry.GeneralPath} using a given epsilon for flattening Bézier
        * curves contained in the path.
        * <p>
        * The ray is treated like an infinite line starting at the given anchor point and continuing in the direction of rayX,
@@ -61332,19 +61332,19 @@ declare namespace system{
        * </p>
        * @param {yfiles.geometry.Point} anchor The coordinates of the anchor point of the ray.
        * @param {yfiles.geometry.Point} direction The coordinates of the direction vector of the ray.
-       * @param {number} [eps=0.5] The epsilon value that is used for the accuracy with which the implementation should test B�zier curves within the path
+       * @param {number} [eps=0.5] The epsilon value that is used for the accuracy with which the implementation should test Bézier curves within the path
        * for intersections.
        * @returns {number} The factor to calculate the intersection point or <code>double.PositiveInfinity</code>.
        */
       findRayIntersection(anchor:yfiles.geometry.Point,direction:yfiles.geometry.Point,eps?:number):number;
       /**
-       * Creates a new path from this instance flattening all B�zier curves using the given epsilon.
+       * Creates a new path from this instance flattening all Bézier curves using the given epsilon.
        * <p>
        * This will create a path that consists of {@link yfiles.geometry.PathType#MOVE_TO}, {@link yfiles.geometry.PathType#LINE_TO}, and {@link yfiles.geometry.PathType#CLOSE}
        * operations only.
        * </p>
-       * @param {number} eps The maximum value the flattened path may diverge from the original path for the B�zier curve line interpolations.
-       * @returns {yfiles.geometry.GeneralPath} A new path that does not contain B�zier curves.
+       * @param {number} eps The maximum value the flattened path may diverge from the original path for the Bézier curve line interpolations.
+       * @returns {yfiles.geometry.GeneralPath} A new path that does not contain Bézier curves.
        */
       flatten(eps:number):yfiles.geometry.GeneralPath;
       /**
@@ -61356,7 +61356,7 @@ declare namespace system{
       /**
        * Calculates the bounds of this path and returns it.
        * <p>
-       * This will not yield tight bounds if the path contains B�zier curves. The bounds are calculated using the union of all
+       * This will not yield tight bounds if the path contains Bézier curves. The bounds are calculated using the union of all
        * points and control points contained in this path.
        * </p>
        * @returns {yfiles.geometry.Rect} A rectangle that describes the geometric bounds of this path.
@@ -61366,7 +61366,7 @@ declare namespace system{
       /**
        * Returns the geometric length of this path.
        * <p>
-       * Note that B�zier curves are still treated as line segments.
+       * Note that Bézier curves are still treated as line segments.
        * </p>
        * @returns {number} The length of this path.
        */
@@ -61374,7 +61374,7 @@ declare namespace system{
       /**
        * Gets a point on this path instance at the given ratio.
        * <p>
-       * Note that this implementation still treats B�zier curves as linear segments.
+       * Note that this implementation still treats Bézier curves as linear segments.
        * </p>
        * @param {number} ratio A value between 0 and 1 inclusively that indicates a ratio from the beginning to the end of this path.
        * @returns {yfiles.geometry.Point} The coordinates of the point.
@@ -61389,7 +61389,7 @@ declare namespace system{
       /**
        * Gets the tangent on this path instance at the segment and segment ratio.
        * <p>
-       * Note that this implementation still treats B�zier curves as linear segments. Also note that the tangent vector may not
+       * Note that this implementation still treats Bézier curves as linear segments. Also note that the tangent vector may not
        * be normalized.
        * </p>
        * @param {number} ratio A value between 0 and 1 inclusively that indicates a ratio from the beginning to the end of the segment at segmentIndex
@@ -61401,7 +61401,7 @@ declare namespace system{
       /**
        * Gets the tangent on this path instance at the given ratio.
        * <p>
-       * Note that this implementation still treats B�zier curves as linear segments.
+       * Note that this implementation still treats Bézier curves as linear segments.
        * </p>
        * @param {number} ratio A value between 0 and 1 inclusively that indicates a ratio from the beginning to the end of this path.
        * @returns {yfiles.geometry.Tangent} The tangent, if any exists. The tangent vector may not be normalized.
@@ -61486,22 +61486,22 @@ declare namespace system{
        */
       prepend(other:yfiles.geometry.GeneralPath,connect:boolean):void;
       /**
-       * Appends a {@link yfiles.geometry.PathType#QUAD_TO quadratic B�zier curve} to the path elements.
+       * Appends a {@link yfiles.geometry.PathType#QUAD_TO quadratic Bézier curve} to the path elements.
        * <p>
-       * This draws a quadratic B�zier curve from the current end point to the given position using the given control point.
+       * This draws a quadratic Bézier curve from the current end point to the given position using the given control point.
        * </p>
-       * @param {number} cx The x coordinate of the B�zier control point.
-       * @param {number} cy The y coordinate of the B�zier control point.
+       * @param {number} cx The x coordinate of the Bézier control point.
+       * @param {number} cy The y coordinate of the Bézier control point.
        * @param {number} x The x coordinate of the curve's end point.
        * @param {number} y The y coordinate of the curve's end point.
        */
       quadTo(cx:number,cy:number,x:number,y:number):void;
       /**
-       * Appends a {@link yfiles.geometry.PathType#QUAD_TO quadratic B�zier curve} to the path elements.
+       * Appends a {@link yfiles.geometry.PathType#QUAD_TO quadratic Bézier curve} to the path elements.
        * <p>
-       * This draws a quadratic B�zier curve from the current end point to the given position using the given control point.
+       * This draws a quadratic Bézier curve from the current end point to the given position using the given control point.
        * </p>
-       * @param {yfiles.geometry.IPoint} center The coordinates of the B�zier control point.
+       * @param {yfiles.geometry.IPoint} center The coordinates of the Bézier control point.
        * @param {yfiles.geometry.IPoint} point The coordinates of the curve's end point.
        */
       quadTo(center:yfiles.geometry.IPoint,point:yfiles.geometry.IPoint):void;
@@ -61540,55 +61540,6 @@ declare namespace system{
        * @type {number}
        */
       size:number;
-      static $class:yfiles.lang.Class;
-    }
-    /**
-     * Utility class that performs all kind of geometric operations.
-     * <p>
-     * Also it serves as a factory for various implementations of geometric primitives.
-     * </p>
-     * @class yfiles.geometry.GeomUtilities
-     * @static
-     */
-    export interface GeomUtilities extends Object{}
-    export class GeomUtilities {
-      /**
-       * Checks whether an ellipse contains the given point.
-       * @param {yfiles.geometry.Rect} bounds The coordinates of the bounds of the ellipse's enclosing rectangle.
-       * @param {yfiles.geometry.Point} point The coordinates of the point to test.
-       * @param {number} eps A positive value allows for fuzzy hit testing. If the point lies outside the given object but it's distance is less than
-       * or equal to that value, it will be considered a hit.
-       * @returns {boolean} Whether the point lies within the ellipse
-       * @static
-       */
-      static ellipseContains(bounds:yfiles.geometry.Rect,point:yfiles.geometry.Point,eps:number):boolean;
-      /**
-       * Returns the ellipse/line intersection point for the given point pair.
-       * <p>
-       * This will always return the intersection point that lies in the direction from inner to outer.
-       * </p>
-       * @param {yfiles.geometry.Rect} bounds The coordinates of the bounds of the ellipse's enclosing rectangle.
-       * @param {yfiles.geometry.Point} inner The coordinates of a point lying inside the ellipse.
-       * @param {yfiles.geometry.Point} outer The coordinates of a point lying outside the ellipse.
-       * @returns {yfiles.geometry.Point} The intersection point iff the inner point lies inside the ellipse and an intersection point has been found, otherwise
-       * <code>null</code>.
-       * @static
-       */
-      static findEllipseLineIntersection(bounds:yfiles.geometry.Rect,inner:yfiles.geometry.Point,outer:yfiles.geometry.Point):yfiles.geometry.Point;
-      /**
-       * Finds the intersection between a line segment and an infinite ray.
-       * <p>
-       * The ray is described using an anchor point and a ray direction. The direction vector does not need to be normalized. In
-       * order to obtain the intersection point do the following:
-       * </p>
-       * @param {yfiles.geometry.Point} start The coordinates of the first end point of the line segment.
-       * @param {yfiles.geometry.Point} end The coordinates of the second end point of the line segment.
-       * @param {yfiles.geometry.Point} anchor The coordinates of the starting point of the ray.
-       * @param {yfiles.geometry.Point} rayDirection The direction vector of the ray.
-       * @returns {number} The distance factor or {@link number#POSITIVE_INFINITY} if the ray does not intersect the line.
-       * @static
-       */
-      static findRayIntersection(start:yfiles.geometry.Point,end:yfiles.geometry.Point,anchor:yfiles.geometry.Point,rayDirection:yfiles.geometry.Point):number;
       static $class:yfiles.lang.Class;
     }
     /**
@@ -62367,6 +62318,55 @@ declare namespace system{
       static $class:yfiles.lang.Class;
     }
     /**
+     * Utility class that performs all kind of geometric operations.
+     * <p>
+     * Also it serves as a factory for various implementations of geometric primitives.
+     * </p>
+     * @class yfiles.geometry.GeomUtilities
+     * @static
+     */
+    export interface GeomUtilities extends Object{}
+    export class GeomUtilities {
+      /**
+       * Checks whether an ellipse contains the given point.
+       * @param {yfiles.geometry.Rect} bounds The coordinates of the bounds of the ellipse's enclosing rectangle.
+       * @param {yfiles.geometry.Point} point The coordinates of the point to test.
+       * @param {number} eps A positive value allows for fuzzy hit testing. If the point lies outside the given object but it's distance is less than
+       * or equal to that value, it will be considered a hit.
+       * @returns {boolean} Whether the point lies within the ellipse
+       * @static
+       */
+      static ellipseContains(bounds:yfiles.geometry.Rect,point:yfiles.geometry.Point,eps:number):boolean;
+      /**
+       * Returns the ellipse/line intersection point for the given point pair.
+       * <p>
+       * This will always return the intersection point that lies in the direction from inner to outer.
+       * </p>
+       * @param {yfiles.geometry.Rect} bounds The coordinates of the bounds of the ellipse's enclosing rectangle.
+       * @param {yfiles.geometry.Point} inner The coordinates of a point lying inside the ellipse.
+       * @param {yfiles.geometry.Point} outer The coordinates of a point lying outside the ellipse.
+       * @returns {yfiles.geometry.Point} The intersection point iff the inner point lies inside the ellipse and an intersection point has been found, otherwise
+       * <code>null</code>.
+       * @static
+       */
+      static findEllipseLineIntersection(bounds:yfiles.geometry.Rect,inner:yfiles.geometry.Point,outer:yfiles.geometry.Point):yfiles.geometry.Point;
+      /**
+       * Finds the intersection between a line segment and an infinite ray.
+       * <p>
+       * The ray is described using an anchor point and a ray direction. The direction vector does not need to be normalized. In
+       * order to obtain the intersection point do the following:
+       * </p>
+       * @param {yfiles.geometry.Point} start The coordinates of the first end point of the line segment.
+       * @param {yfiles.geometry.Point} end The coordinates of the second end point of the line segment.
+       * @param {yfiles.geometry.Point} anchor The coordinates of the starting point of the ray.
+       * @param {yfiles.geometry.Point} rayDirection The direction vector of the ray.
+       * @returns {number} The distance factor or {@link number#POSITIVE_INFINITY} if the ray does not intersect the line.
+       * @static
+       */
+      static findRayIntersection(start:yfiles.geometry.Point,end:yfiles.geometry.Point,anchor:yfiles.geometry.Point,rayDirection:yfiles.geometry.Point):number;
+      static $class:yfiles.lang.Class;
+    }
+    /**
      * Interface for mutable oriented rectangles in 2D coordinate space with double precision coordinates.
      * @see yfiles.geometry.ISize
      * @see yfiles.geometry.IOrientedRectangle
@@ -62932,16 +62932,16 @@ declare namespace system{
       /**
        * Constant that defines a prepend operation for matrix multiplications.
        * <p>
-       * Prepending a matrix <b>T</b> to another matrix <b>M</b> results in the operation <b>M</b>'&nbsp;=&nbsp;<b>M</b>&nbsp;<b>T</b>. Essentially, this means that <b>T</b> is applied before
-       * <b>M</b> when applying <b>M</b>' to a vector.
+       * Prepending a matrix <b>T</b> to another matrix <b>M</b> results in the operation <b>M</b>′&nbsp;=&nbsp;<b>M</b>&nbsp;<b>T</b>. Essentially, this means that <b>T</b> is applied before
+       * <b>M</b> when applying <b>M</b>′ to a vector.
        * </p>
        */
       PREPEND,
       /**
        * Constant that defines an append operation for matrix multiplications.
        * <p>
-       * Appending a matrix <b>T</b> to another matrix <b>M</b> results in the operation <b>M</b>'&nbsp;=&nbsp;<b>T</b>&nbsp;<b>M</b>. Essentially, this means that <b>T</b> is applied after <b>M</b>
-       * when applying <b>M</b>' to a vector.
+       * Appending a matrix <b>T</b> to another matrix <b>M</b> results in the operation <b>M</b>′&nbsp;=&nbsp;<b>T</b>&nbsp;<b>M</b>. Essentially, this means that <b>T</b> is applied after <b>M</b>
+       * when applying <b>M</b>′ to a vector.
        * </p>
        */
       APPEND
@@ -62956,8 +62956,8 @@ declare namespace system{
      * When transforming a vector <b>v</b> using this matrix, the multiplication is done in this order: <b>v</b>'&nbsp;=&nbsp;<b>M</b>&nbsp;<b>v</b>.
      * </p>
      * <p>
-     * {@link yfiles.geometry.MatrixOrder#PREPEND Prepending} a matrix <b>T</b> to this instance results in the operation <b>M</b>'&nbsp;=&nbsp;<b>M</b>&nbsp;<b>T</b>. In concept, this means that <b>T</b> is applied before <b>M</b>
-     * when applying <b>M</b>' to a vector. {@link yfiles.geometry.MatrixOrder#APPEND Appending} <b>T</b> to <b>M</b> results in <b>M</b>'&nbsp;=&nbsp;<b>T</b>&nbsp;<b>M</b>.
+     * {@link yfiles.geometry.MatrixOrder#PREPEND Prepending} a matrix <b>T</b> to this instance results in the operation <b>M</b>′&nbsp;=&nbsp;<b>M</b>&nbsp;<b>T</b>. In concept, this means that <b>T</b> is applied before <b>M</b>
+     * when applying <b>M</b>' to a vector. {@link yfiles.geometry.MatrixOrder#APPEND Appending} <b>T</b> to <b>M</b> results in <b>M</b>′&nbsp;=&nbsp;<b>T</b>&nbsp;<b>M</b>.
      * </p>
      * @class yfiles.geometry.Matrix
      * @implements {yfiles.lang.ICloneable}
@@ -63121,11 +63121,6 @@ declare namespace system{
        * @constructor
        */
       constructor();
-      /**
-       * A variant of {@link yfiles.geometry.MutablePoint#$m} that automatically casts to this type.
-       * @returns {yfiles.geometry.MutablePoint} A {@link yfiles.geometry.MutablePoint#$m} of this.
-       */
-      clonePoint():yfiles.geometry.MutablePoint;
       /**
        * Moves this instance by adding the provided offsets to the coordinates of this point.
        * @param {yfiles.geometry.Point} delta The offset to add to this point's x coordinate
@@ -71628,7 +71623,7 @@ declare namespace system{
        * Gets or sets the insets the {@link yfiles.input.INodeInsetsProvider} implementation for {@link yfiles.graph.INode} should yield for this
        * instance.
        * <p>
-       * This is especially useful if this style is used for group nodes, as they require insets for the calculation of the
+       * This is especially useful if this style is used for {@link yfiles.graph.IGraph#createGroupNode group nodes}, as they require insets for the calculation of the
        * bounds. The insets can be used to make sure that child nodes do not cover visual elements of the style inside the
        * insets. The default value is an {@link yfiles.geometry.Insets} insets with <code>5</code> for all insets.
        * </p>
@@ -73903,10 +73898,10 @@ declare namespace system{
      * </p>
      * <ul>
      * <li>
-     * <b>Stop</b> � The algorithm should terminate gracefully, delivering a consistent result. Although the termination will be early, it
+     * <b>Stop</b> – The algorithm should terminate gracefully, delivering a consistent result. Although the termination will be early, it
      * will usually not be immediate.
      * </li>
-     * <li><b>Cancel</b> � The algorithm should terminate immediately and all work done so far will be discarded.</li>
+     * <li><b>Cancel</b> – The algorithm should terminate immediately and all work done so far will be discarded.</li>
      * </ul>
      * <p>
      * If a graph with an attached handler is processed by multiple algorithms (or multiple times by the same algorithm), the
@@ -77011,43 +77006,6 @@ declare namespace system{
       isInstance(o:Object):boolean;
     };
     /**
-     * This class provides methods for calculating independent sets.
-     * <p>
-     * An <b>independent set</b> is a set of nodes in a graph, in which no two nodes are adjacent.
-     * </p>
-     * <p>
-     * {@graph {"ann":{"s":[30,30],"d":0, "c":0},"styles":{"6":{"s":[35,35],"c":1, "f":"#FF0000", "b":0}},"n":[[425,305,6],[645,305],[425,525],[645,525,6],[485,365],[585,365,6],[485,465,6],[585,465]],"e":[[0,4],[0,1],[1,3],[3,2],[2,0],[4,6],[6,2],[6,7],[7,5],[5,4],[5,1],[7,3]],"vp":[425.0,305.0,250.0,250.0]}} Circular nodes represent one of the independent sets of the given graph
-     * </p>
-     * @class yfiles.algorithms.IndependentSets
-     * @static
-     */
-    export interface IndependentSets extends Object{}
-    export class IndependentSets {
-      /**
-       * Calculates an independent set for a given graph.
-       * <p>
-       * A greedy heuristic is applied which tries to find a large independent set.
-       * </p>
-       * @param {yfiles.algorithms.Graph} conflictGraph the input graph
-       * @returns {yfiles.algorithms.NodeList} a {@link yfiles.algorithms.NodeList} containing an independent set of nodes
-       * @see yfiles.algorithms.IndependentSets#getIndependentSet
-       * @static
-       */
-      static getIndependentSet(conflictGraph:yfiles.algorithms.Graph):yfiles.algorithms.NodeList;
-      /**
-       * Partitions the set of nodes of the given graph into independent sets.
-       * <p>
-       * The method iteratively calls method {@link yfiles.algorithms.IndependentSets#getIndependentSet}.
-       * </p>
-       * @param {yfiles.algorithms.Graph} conflictGraph the input graph
-       * @returns {Array.<yfiles.algorithms.NodeList>} an array of {@link yfiles.algorithms.NodeList}s each of which contains an independent set of nodes
-       * @see yfiles.algorithms.IndependentSets#getIndependentSet
-       * @static
-       */
-      static getIndependentSets(conflictGraph:yfiles.algorithms.Graph):yfiles.algorithms.NodeList[];
-      static $class:yfiles.lang.Class;
-    }
-    /**
      * A cursor interface for iterating over nodes.
      * @interface
      * @implements {yfiles.algorithms.ICursor}
@@ -77124,6 +77082,43 @@ declare namespace system{
       isInstance(o:Object):boolean;
     };
     /**
+     * This class provides methods for calculating independent sets.
+     * <p>
+     * An <b>independent set</b> is a set of nodes in a graph, in which no two nodes are adjacent.
+     * </p>
+     * <p>
+     * {@graph {"ann":{"s":[30,30],"d":0, "c":0},"styles":{"6":{"s":[35,35],"c":1, "f":"#FF0000", "b":0}},"n":[[425,305,6],[645,305],[425,525],[645,525,6],[485,365],[585,365,6],[485,465,6],[585,465]],"e":[[0,4],[0,1],[1,3],[3,2],[2,0],[4,6],[6,2],[6,7],[7,5],[5,4],[5,1],[7,3]],"vp":[425.0,305.0,250.0,250.0]}} Circular nodes represent one of the independent sets of the given graph
+     * </p>
+     * @class yfiles.algorithms.IndependentSets
+     * @static
+     */
+    export interface IndependentSets extends Object{}
+    export class IndependentSets {
+      /**
+       * Calculates an independent set for a given graph.
+       * <p>
+       * A greedy heuristic is applied which tries to find a large independent set.
+       * </p>
+       * @param {yfiles.algorithms.Graph} conflictGraph the input graph
+       * @returns {yfiles.algorithms.NodeList} a {@link yfiles.algorithms.NodeList} containing an independent set of nodes
+       * @see yfiles.algorithms.IndependentSets#getIndependentSet
+       * @static
+       */
+      static getIndependentSet(conflictGraph:yfiles.algorithms.Graph):yfiles.algorithms.NodeList;
+      /**
+       * Partitions the set of nodes of the given graph into independent sets.
+       * <p>
+       * The method iteratively calls method {@link yfiles.algorithms.IndependentSets#getIndependentSet}.
+       * </p>
+       * @param {yfiles.algorithms.Graph} conflictGraph the input graph
+       * @returns {Array.<yfiles.algorithms.NodeList>} an array of {@link yfiles.algorithms.NodeList}s each of which contains an independent set of nodes
+       * @see yfiles.algorithms.IndependentSets#getIndependentSet
+       * @static
+       */
+      static getIndependentSets(conflictGraph:yfiles.algorithms.Graph):yfiles.algorithms.NodeList[];
+      static $class:yfiles.lang.Class;
+    }
+    /**
      * Represents a so-called "cell" or "link" of the doubly linked list implementation {@link yfiles.algorithms.YList}.
      * <p>
      * It may be used to perform fast access and remove operations on that type of list.
@@ -77163,19 +77158,19 @@ declare namespace system{
      * </p>
      * <ul>
      * <li>
-     * <b><b>Maximum flow problem:</b></b> � Given a directed graph in which each edge has a capacity and given a source node <code>s</code> and a sink node <code>t</code>, find a flow of
+     * <b><b>Maximum flow problem:</b></b> – Given a directed graph in which each edge has a capacity and given a source node <code>s</code> and a sink node <code>t</code>, find a flow of
      * maximum value from <code>s</code> to <code>t</code>.
      * </li>
      * <li>
-     * <b><b>Minimum cut problem:</b></b> � Given a directed graph in which each edge has a capacity and given a source node <code>s</code> and a sink node <code>t</code>, find an <code>s-t</code> cut of
+     * <b><b>Minimum cut problem:</b></b> – Given a directed graph in which each edge has a capacity and given a source node <code>s</code> and a sink node <code>t</code>, find an <code>s-t</code> cut of
      * minimum capacity (i.e., a set of edges of minimum capacity whose removal would disconnect <code>t</code> from <code>s</code>).
      * </li>
      * <li>
-     * <b><b>Minimum cost flow problem:</b></b> � Given a directed graph in which each edge has a cost and a capacity and each node has a supply or demand, find a flow of
+     * <b><b>Minimum cost flow problem:</b></b> – Given a directed graph in which each edge has a cost and a capacity and each node has a supply or demand, find a flow of
      * minimum total cost that satisfies the edge capacities and the node balances.
      * </li>
      * <li>
-     * <b><b>Minimum cost maximum flow problem:</b></b> � Given a directed graph in which each edge has a cost and a capacity and given a source node <code>s</code> and a sink node <code>t</code>, find a
+     * <b><b>Minimum cost maximum flow problem:</b></b> – Given a directed graph in which each edge has a cost and a capacity and given a source node <code>s</code> and a sink node <code>t</code>, find a
      * flow of maximum value from <code>s</code> to <code>t</code> that has the minimum total cost.
      * </li>
      * </ul>
@@ -78028,7 +78023,7 @@ declare namespace system{
      * </p>
      * <ul>
      * <li><code>rank(v) - rank(w) >= length(v,w)</code>, for all <code>(v,w)</code> in <code>E</code> and,</li>
-     * <li>the sum <code>?(weight(v,w) * (rank(v) - rank(w)))</code> over all <code>(v,w)</code> in <code>E</code> is minimized.</li>
+     * <li>the sum <code>∑(weight(v,w) * (rank(v) - rank(w)))</code> over all <code>(v,w)</code> in <code>E</code> is minimized.</li>
      * </ul>
      * @class yfiles.algorithms.RankAssignments
      * @static
@@ -80028,6 +80023,39 @@ declare namespace system{
       isInstance(o:Object):boolean;
     };
     /**
+     * This interface describes a 2-dimensional object which has a finite bounding box.
+     * @interface
+     */
+    export interface IPlaneObject extends Object{
+      /**
+       * Gets the smallest Rectangle which contains the object.
+       * @abstract
+       * @type {yfiles.algorithms.YRectangle}
+       */
+      boundingBox:yfiles.algorithms.YRectangle;
+    }
+    var IPlaneObject:{
+      $class:yfiles.lang.Class;
+      isInstance(o:Object):boolean;
+    };
+    /**
+     * This is an interface for a sequence of instances of YPoint.
+     * @interface
+     * @implements {yfiles.algorithms.ICursor}
+     */
+    export interface IPointCursor extends Object,yfiles.algorithms.ICursor{
+      /**
+       * Gets the instance of YPoint the cursor is currently pointing on.
+       * @abstract
+       * @type {yfiles.algorithms.YPoint}
+       */
+      point:yfiles.algorithms.YPoint;
+    }
+    var IPointCursor:{
+      $class:yfiles.lang.Class;
+      isInstance(o:Object):boolean;
+    };
+    /**
      * Double-precision immutable insets representation.
      * @class yfiles.algorithms.Insets
      * @implements {yfiles.lang.ICloneable}
@@ -80120,39 +80148,6 @@ declare namespace system{
       static intersect(objects:yfiles.algorithms.YList,iHandler:yfiles.algorithms.IIntersectionHandler):void;
       static $class:yfiles.lang.Class;
     }
-    /**
-     * This interface describes a 2-dimensional object which has a finite bounding box.
-     * @interface
-     */
-    export interface IPlaneObject extends Object{
-      /**
-       * Gets the smallest Rectangle which contains the object.
-       * @abstract
-       * @type {yfiles.algorithms.YRectangle}
-       */
-      boundingBox:yfiles.algorithms.YRectangle;
-    }
-    var IPlaneObject:{
-      $class:yfiles.lang.Class;
-      isInstance(o:Object):boolean;
-    };
-    /**
-     * This is an interface for a sequence of instances of YPoint.
-     * @interface
-     * @implements {yfiles.algorithms.ICursor}
-     */
-    export interface IPointCursor extends Object,yfiles.algorithms.ICursor{
-      /**
-       * Gets the instance of YPoint the cursor is currently pointing on.
-       * @abstract
-       * @type {yfiles.algorithms.YPoint}
-       */
-      point:yfiles.algorithms.YPoint;
-    }
-    var IPointCursor:{
-      $class:yfiles.lang.Class;
-      isInstance(o:Object):boolean;
-    };
     /**
      * This class represents a line segment in the plane.
      * <p>
@@ -83973,7 +83968,7 @@ declare namespace system{
        */
       constructor(core:yfiles.layout.ILayoutAlgorithm,gbc:yfiles.layout.IGroupBoundsCalculator);
       /**
-       * Creates a new instance of {@link yfiles.layout.RecursiveGroupLayout} with an optional core layout algorithm.
+       * Creates a new instance of {@link yfiles.layout.RecursiveGroupLayout} with an optional {@link yfiles.layout.LayoutStageBase#coreLayout core layout algorithm}.
        * @param {yfiles.layout.ILayoutAlgorithm} [core=null] The layout algorithm that is applied in each recursion step.
        * @constructor
        */
@@ -100562,45 +100557,6 @@ declare namespace system{
       static $class:yfiles.lang.Class;
     }
     /**
-     * A default implementation of a {@link yfiles.hierarchic.ILayeredComponentsMerger} that provides simple default behaviors.
-     * <p>
-     * Instances of this class are used internally by {@link yfiles.hierarchic.HierarchicLayoutCore} and {@link yfiles.hierarchic.MultiComponentLayerer}
-     * when e.g. the graph is grouped or it consists of more than one connected component.
-     * </p>
-     * @class yfiles.hierarchic.DefaultLayeredComponentsMerger
-     * @implements {yfiles.hierarchic.ILayeredComponentsMerger}
-     */
-    export interface DefaultLayeredComponentsMerger extends Object,yfiles.hierarchic.ILayeredComponentsMerger{}
-    export class DefaultLayeredComponentsMerger {
-      /**
-       * Creates a new instance of {@link yfiles.hierarchic.DefaultLayeredComponentsMerger} using the given merging policy.
-       * @param {yfiles.hierarchic.MergingPolicy} policy one of the predefined merging constants
-       * @throws {Stubs.Exceptions.ArgumentError} if an unknown policy is given
-       * @constructor
-       */
-      constructor(policy:yfiles.hierarchic.MergingPolicy);
-      /**
-       * Creates a new instance of {@link yfiles.hierarchic.DefaultLayeredComponentsMerger} with default settings.
-       * @constructor
-       */
-      constructor();
-      /**
-       *
-       * @param {yfiles.layout.LayoutGraph} graph
-       * @param {yfiles.hierarchic.ILayoutDataProvider} ldp
-       * @param {yfiles.hierarchic.ILayers} srcLayers
-       * @param {yfiles.hierarchic.ILayers} targetLayers
-       */
-      merge(graph:yfiles.layout.LayoutGraph,ldp:yfiles.hierarchic.ILayoutDataProvider,srcLayers:yfiles.hierarchic.ILayers,targetLayers:yfiles.hierarchic.ILayers):void;
-      /**
-       * Gets or sets the merging policy constant as defined in {@link yfiles.hierarchic.DefaultLayeredComponentsMerger}.
-       * @throws {Stubs.Exceptions.ArgumentError} if an unknown policy is given
-       * @type {yfiles.hierarchic.MergingPolicy}
-       */
-      policy:yfiles.hierarchic.MergingPolicy;
-      static $class:yfiles.lang.Class;
-    }
-    /**
      * This class is a {@link yfiles.hierarchic.ISequencer} implementation that performs the second phase of the Sugiyama algorithm.
      * <p>
      * It minimizes the crossings in the diagram by using either the barycentric or median heuristic.
@@ -100666,6 +100622,45 @@ declare namespace system{
        * @type {number}
        */
       randomizationRounds:number;
+      static $class:yfiles.lang.Class;
+    }
+    /**
+     * A default implementation of a {@link yfiles.hierarchic.ILayeredComponentsMerger} that provides simple default behaviors.
+     * <p>
+     * Instances of this class are used internally by {@link yfiles.hierarchic.HierarchicLayoutCore} and {@link yfiles.hierarchic.MultiComponentLayerer}
+     * when e.g. the graph is grouped or it consists of more than one connected component.
+     * </p>
+     * @class yfiles.hierarchic.DefaultLayeredComponentsMerger
+     * @implements {yfiles.hierarchic.ILayeredComponentsMerger}
+     */
+    export interface DefaultLayeredComponentsMerger extends Object,yfiles.hierarchic.ILayeredComponentsMerger{}
+    export class DefaultLayeredComponentsMerger {
+      /**
+       * Creates a new instance of {@link yfiles.hierarchic.DefaultLayeredComponentsMerger} using the given merging policy.
+       * @param {yfiles.hierarchic.MergingPolicy} policy one of the predefined merging constants
+       * @throws {Stubs.Exceptions.ArgumentError} if an unknown policy is given
+       * @constructor
+       */
+      constructor(policy:yfiles.hierarchic.MergingPolicy);
+      /**
+       * Creates a new instance of {@link yfiles.hierarchic.DefaultLayeredComponentsMerger} with default settings.
+       * @constructor
+       */
+      constructor();
+      /**
+       *
+       * @param {yfiles.layout.LayoutGraph} graph
+       * @param {yfiles.hierarchic.ILayoutDataProvider} ldp
+       * @param {yfiles.hierarchic.ILayers} srcLayers
+       * @param {yfiles.hierarchic.ILayers} targetLayers
+       */
+      merge(graph:yfiles.layout.LayoutGraph,ldp:yfiles.hierarchic.ILayoutDataProvider,srcLayers:yfiles.hierarchic.ILayers,targetLayers:yfiles.hierarchic.ILayers):void;
+      /**
+       * Gets or sets the merging policy constant as defined in {@link yfiles.hierarchic.DefaultLayeredComponentsMerger}.
+       * @throws {Stubs.Exceptions.ArgumentError} if an unknown policy is given
+       * @type {yfiles.hierarchic.MergingPolicy}
+       */
+      policy:yfiles.hierarchic.MergingPolicy;
       static $class:yfiles.lang.Class;
     }
     /**
@@ -101712,15 +101707,15 @@ declare namespace system{
      * </p>
      * <ul>
      * <li>
-     * <b>Layering</b> � The nodes are distributed into layers by means of {@link yfiles.hierarchic.HierarchicLayout#fromScratchLayerer} or
+     * <b>Layering</b> – The nodes are distributed into layers by means of {@link yfiles.hierarchic.HierarchicLayout#fromScratchLayerer} or
      * {@link yfiles.hierarchic.HierarchicLayout#fixedElementsLayerer}, respectively. If the layout orientation is top-to-bottom, the nodes in each layer are arranged horizontally while the
      * layers are ordered vertically top-to-bottom.
      * </li>
      * <li>
-     * <b>Sequencing</b> � The order of the nodes in each layer is determined such that the number of edge crossings is as small as possible. To
+     * <b>Sequencing</b> – The order of the nodes in each layer is determined such that the number of edge crossings is as small as possible. To
      * specify the sequencing algorithm, use {@link yfiles.hierarchic.HierarchicLayout#fromScratchSequencer} or {@link yfiles.hierarchic.HierarchicLayout#fixedElementsSequencer}.
      * </li>
-     * <li><b>Drawing</b> � The layout algorithm assigns the final coordinates to all nodes and routes the edges.</li>
+     * <li><b>Drawing</b> – The layout algorithm assigns the final coordinates to all nodes and routes the edges.</li>
      * </ul>
      * <p>
      * <b>Features</b>
@@ -102403,15 +102398,15 @@ declare namespace system{
      * </p>
      * <ul>
      * <li>
-     * <b>Layering</b> � The nodes are distributed into layers by means of
+     * <b>Layering</b> – The nodes are distributed into layers by means of
      * {@link yfiles.hierarchic.HierarchicLayoutCore#layerer}. If the layout orientation is top-to-bottom, the nodes in each layer are arranged horizontally while the layers are
      * ordered vertically top-to-bottom.
      * </li>
      * <li>
-     * <b>Sequencing</b> � The order of the nodes in each layer is determined such that the number of edge crossings is as small as possible. To
+     * <b>Sequencing</b> – The order of the nodes in each layer is determined such that the number of edge crossings is as small as possible. To
      * specify the sequencing algorithm, use {@link yfiles.hierarchic.HierarchicLayoutCore#sequencer}.
      * </li>
-     * <li><b>Drawing</b> � The layout algorithm assigns the final coordinates to all nodes and routes the edges.</li>
+     * <li><b>Drawing</b> – The layout algorithm assigns the final coordinates to all nodes and routes the edges.</li>
      * </ul>
      * <p>
      * <b>Features</b>
@@ -109135,7 +109130,7 @@ declare namespace system{
     export interface EdgeRouter extends yfiles.layout.LayoutStageBase{}
     export class EdgeRouter {
       /**
-       * Creates a new {@link yfiles.router.EdgeRouter} instance with an optional core layout algorithm.
+       * Creates a new {@link yfiles.router.EdgeRouter} instance with an optional {@link yfiles.layout.LayoutStageBase#coreLayout core layout algorithm}.
        * @param {yfiles.layout.ILayoutAlgorithm} [core=null] The core layout algorithm.
        * @constructor
        */
@@ -109990,6 +109985,102 @@ declare namespace system{
       isInstance(o:Object):boolean;
     };
     /**
+     * This class implements a {@link yfiles.router.IPartition} that takes a list of {@link yfiles.router.Obstacle}s as input to subdivide an
+     * area into {@link yfiles.router.PartitionCell}s.
+     * <p>
+     * Implementations have to satisfy the following condition for each pair of {@link yfiles.router.Obstacle} and
+     * {@link yfiles.router.PartitionCell}:
+     * </p>
+     * <ul>
+     * <li>
+     * {@link yfiles.router.Obstacle}s either completely cover {@link yfiles.router.PartitionCell}s or do not intersect
+     * {@link yfiles.router.PartitionCell}s at all.
+     * </li>
+     * </ul>
+     * <p>
+     * {@graph {"ann":{"s":[40,40],"d":1},"styles":{"6":{"s":"#0000ff", "f":null}},"n":[[380,280,[[394.66,309.35,10.67,18.7,"1"]]],[580,400,[[594.66,429.35,10.67,18.7,"2"]]],[240.2,280,139.8,40,6],[240.2,159.2,179.8,120.8,6],[240.2,320,179.95,280,6],[420.15,440,200,160,6],[420.15,400,159.85,40,6],[420.15,159.2,319.2,240.8,6],[620,400,119.35,200,6]],"e":[[0,1,[400,420]]],"vp":[240.0,159.0,500.0,441.0]}} Example of an {@link yfiles.router.IObstaclePartition} of a graph consisting of two nodes connected by one edge. The two nodes
+     * are considered to be obstacles. The colored partition cells subdivide the area such that each obstacle either completely
+     * covers a partition cell or does not intersect with a partition cell.
+     * </p>
+     * @interface
+     * @implements {yfiles.router.IPartition}
+     */
+    export interface IObstaclePartition extends Object,yfiles.router.IPartition{
+      /**
+       * Clears the partition data such that the {@link yfiles.router.IObstaclePartition} can be reused and {@link yfiles.router.IObstaclePartition#init initialized} with new
+       * {@link yfiles.router.Obstacle}s.
+       * @see yfiles.router.IObstaclePartition#init
+       * @abstract
+       */
+      clear():void;
+      /**
+       * Returns all {@link yfiles.router.PartitionCell}s that are completely covered by the given {@link yfiles.router.Obstacle}.
+       * @param {yfiles.router.Obstacle} obstacle the obstacle for which the covered cells will be returned
+       * @returns {yfiles.collections.IList.<Object>} an unmodifiable list of {@link yfiles.router.PartitionCell} instances that are completely covered by the given obstacle
+       * @abstract
+       */
+      getCellsForObstacle(obstacle:yfiles.router.Obstacle):yfiles.collections.IList<Object>;
+      /**
+       * Returns all {@link yfiles.router.Obstacle}s that cover the given {@link yfiles.router.PartitionCell}.
+       * @param {yfiles.router.PartitionCell} cell the partition cell for which the obstacles will be returned
+       * @returns {yfiles.collections.IList.<Object>} an unmodifiable list of {@link yfiles.router.Obstacle} instances that cover the given cell
+       * @abstract
+       */
+      getObstacles(cell:yfiles.router.PartitionCell):yfiles.collections.IList<Object>;
+      /**
+       * Initializes a new {@link yfiles.router.IObstaclePartition} of the area with the given bounds using the given list of
+       * {@link yfiles.router.Obstacle}s.
+       * <p>
+       * Unused partitions must be cleared using method {@link yfiles.router.IObstaclePartition#clear}.
+       * </p>
+       * @param {yfiles.collections.IList.<Object>} obstacles a list of {@link yfiles.router.Obstacle}s that have to be considered by the partition
+       * @param {yfiles.algorithms.YRectangle} bounds the bounds of the partition
+       * @see yfiles.router.IObstaclePartition#clear
+       * @abstract
+       */
+      init(obstacles:yfiles.collections.IList<Object>,bounds:yfiles.algorithms.YRectangle):void;
+    }
+    var IObstaclePartition:{
+      $class:yfiles.lang.Class;
+      isInstance(o:Object):boolean;
+    };
+    /**
+     * This class divides a rectangular area into one or more {@link yfiles.router.PartitionCell}s.
+     * <p>
+     * {@link yfiles.router.PartitionCell}s have to be disjoint. The union of all
+     * {@link yfiles.router.PartitionCell}s covers the original area.
+     * </p>
+     * @interface
+     */
+    export interface IPartition extends Object{
+      /**
+       * Returns a list of all {@link yfiles.router.PartitionCell}s that intersect or cover the given rectangle.
+       * @param {yfiles.algorithms.YRectangle} rect the rectangular area whose (partially) covered cells will be returned
+       * @returns {yfiles.collections.IList.<Object>} a list of {@link yfiles.router.PartitionCell}s that (partially) cover the given rectangular area
+       * @abstract
+       */
+      getCells(rect:yfiles.algorithms.YRectangle):yfiles.collections.IList<Object>;
+      /**
+       * Returns a list of all
+       * {@link yfiles.router.PartitionCell}s that are neighbors of the given cell, i.e., those cells that have a common border segment
+       * with the given cell.
+       * @param {yfiles.router.PartitionCell} cell the cell whose neighbors will be returned
+       * @returns {yfiles.collections.IList.<Object>} a list of {@link yfiles.router.PartitionCell}s that are neighbors of the given cell
+       * @abstract
+       */
+      getNeighbors(cell:yfiles.router.PartitionCell):yfiles.collections.IList<Object>;
+      /**
+       * Gets the bounds of the original rectangular area that is partitioned.
+       * @abstract
+       * @type {yfiles.algorithms.YRectangle}
+       */
+      bounds:yfiles.algorithms.YRectangle;
+    }
+    var IPartition:{
+      $class:yfiles.lang.Class;
+      isInstance(o:Object):boolean;
+    };
+    /**
      * This class represents a one-dimensional closed interval.
      * @class yfiles.router.Interval
      */
@@ -110165,102 +110256,6 @@ declare namespace system{
       size:number;
       static $class:yfiles.lang.Class;
     }
-    /**
-     * This class implements a {@link yfiles.router.IPartition} that takes a list of {@link yfiles.router.Obstacle}s as input to subdivide an
-     * area into {@link yfiles.router.PartitionCell}s.
-     * <p>
-     * Implementations have to satisfy the following condition for each pair of {@link yfiles.router.Obstacle} and
-     * {@link yfiles.router.PartitionCell}:
-     * </p>
-     * <ul>
-     * <li>
-     * {@link yfiles.router.Obstacle}s either completely cover {@link yfiles.router.PartitionCell}s or do not intersect
-     * {@link yfiles.router.PartitionCell}s at all.
-     * </li>
-     * </ul>
-     * <p>
-     * {@graph {"ann":{"s":[40,40],"d":1},"styles":{"6":{"s":"#0000ff", "f":null}},"n":[[380,280,[[394.66,309.35,10.67,18.7,"1"]]],[580,400,[[594.66,429.35,10.67,18.7,"2"]]],[240.2,280,139.8,40,6],[240.2,159.2,179.8,120.8,6],[240.2,320,179.95,280,6],[420.15,440,200,160,6],[420.15,400,159.85,40,6],[420.15,159.2,319.2,240.8,6],[620,400,119.35,200,6]],"e":[[0,1,[400,420]]],"vp":[240.0,159.0,500.0,441.0]}} Example of an {@link yfiles.router.IObstaclePartition} of a graph consisting of two nodes connected by one edge. The two nodes
-     * are considered to be obstacles. The colored partition cells subdivide the area such that each obstacle either completely
-     * covers a partition cell or does not intersect with a partition cell.
-     * </p>
-     * @interface
-     * @implements {yfiles.router.IPartition}
-     */
-    export interface IObstaclePartition extends Object,yfiles.router.IPartition{
-      /**
-       * Clears the partition data such that the {@link yfiles.router.IObstaclePartition} can be reused and {@link yfiles.router.IObstaclePartition#init initialized} with new
-       * {@link yfiles.router.Obstacle}s.
-       * @see yfiles.router.IObstaclePartition#init
-       * @abstract
-       */
-      clear():void;
-      /**
-       * Returns all {@link yfiles.router.PartitionCell}s that are completely covered by the given {@link yfiles.router.Obstacle}.
-       * @param {yfiles.router.Obstacle} obstacle the obstacle for which the covered cells will be returned
-       * @returns {yfiles.collections.IList.<Object>} an unmodifiable list of {@link yfiles.router.PartitionCell} instances that are completely covered by the given obstacle
-       * @abstract
-       */
-      getCellsForObstacle(obstacle:yfiles.router.Obstacle):yfiles.collections.IList<Object>;
-      /**
-       * Returns all {@link yfiles.router.Obstacle}s that cover the given {@link yfiles.router.PartitionCell}.
-       * @param {yfiles.router.PartitionCell} cell the partition cell for which the obstacles will be returned
-       * @returns {yfiles.collections.IList.<Object>} an unmodifiable list of {@link yfiles.router.Obstacle} instances that cover the given cell
-       * @abstract
-       */
-      getObstacles(cell:yfiles.router.PartitionCell):yfiles.collections.IList<Object>;
-      /**
-       * Initializes a new {@link yfiles.router.IObstaclePartition} of the area with the given bounds using the given list of
-       * {@link yfiles.router.Obstacle}s.
-       * <p>
-       * Unused partitions must be cleared using method {@link yfiles.router.IObstaclePartition#clear}.
-       * </p>
-       * @param {yfiles.collections.IList.<Object>} obstacles a list of {@link yfiles.router.Obstacle}s that have to be considered by the partition
-       * @param {yfiles.algorithms.YRectangle} bounds the bounds of the partition
-       * @see yfiles.router.IObstaclePartition#clear
-       * @abstract
-       */
-      init(obstacles:yfiles.collections.IList<Object>,bounds:yfiles.algorithms.YRectangle):void;
-    }
-    var IObstaclePartition:{
-      $class:yfiles.lang.Class;
-      isInstance(o:Object):boolean;
-    };
-    /**
-     * This class divides a rectangular area into one or more {@link yfiles.router.PartitionCell}s.
-     * <p>
-     * {@link yfiles.router.PartitionCell}s have to be disjoint. The union of all
-     * {@link yfiles.router.PartitionCell}s covers the original area.
-     * </p>
-     * @interface
-     */
-    export interface IPartition extends Object{
-      /**
-       * Returns a list of all {@link yfiles.router.PartitionCell}s that intersect or cover the given rectangle.
-       * @param {yfiles.algorithms.YRectangle} rect the rectangular area whose (partially) covered cells will be returned
-       * @returns {yfiles.collections.IList.<Object>} a list of {@link yfiles.router.PartitionCell}s that (partially) cover the given rectangular area
-       * @abstract
-       */
-      getCells(rect:yfiles.algorithms.YRectangle):yfiles.collections.IList<Object>;
-      /**
-       * Returns a list of all
-       * {@link yfiles.router.PartitionCell}s that are neighbors of the given cell, i.e., those cells that have a common border segment
-       * with the given cell.
-       * @param {yfiles.router.PartitionCell} cell the cell whose neighbors will be returned
-       * @returns {yfiles.collections.IList.<Object>} a list of {@link yfiles.router.PartitionCell}s that are neighbors of the given cell
-       * @abstract
-       */
-      getNeighbors(cell:yfiles.router.PartitionCell):yfiles.collections.IList<Object>;
-      /**
-       * Gets the bounds of the original rectangular area that is partitioned.
-       * @abstract
-       * @type {yfiles.algorithms.YRectangle}
-       */
-      bounds:yfiles.algorithms.YRectangle;
-    }
-    var IPartition:{
-      $class:yfiles.lang.Class;
-      isInstance(o:Object):boolean;
-    };
     /**
      * This class describes the obstacles that are used by implementations of {@link yfiles.router.IObstaclePartition} to subdivide an
      * area into {@link yfiles.router.PartitionCell}s.
@@ -115511,9 +115506,9 @@ declare namespace system{
      * groups<b>Concept</b>The orthogonal layout algorithm is based on the topology-shape-metrics approach and runs in three phases:
      * </p>
      * <ul>
-     * <li><b>Planarization</b> � A planar embedding is computed.</li>
-     * <li><b>Orthogonalization</b> � The bends and the angles are computed.</li>
-     * <li><b>Compaction</b> � The coordinates for the nodes and edges are determined.</li>
+     * <li><b>Planarization</b> – A planar embedding is computed.</li>
+     * <li><b>Orthogonalization</b> – The bends and the angles are computed.</li>
+     * <li><b>Compaction</b> – The coordinates for the nodes and edges are determined.</li>
      * </ul>
      * <p>
      * <b>Features</b>
@@ -116255,7 +116250,7 @@ declare namespace system{
     export interface DefaultPortAssignment extends Object,yfiles.seriesparallel.IPortAssignment{}
     export class DefaultPortAssignment {
       /**
-       * Creates a new {@link yfiles.seriesparallel.DefaultPortAssignment} instance using the given mode and a given value for the {@link yfiles.seriesparallel.DefaultPortAssignment#borderGapToPortGapRatio ratio}
+       * Creates a new {@link yfiles.seriesparallel.DefaultPortAssignment} instance using the given {@link yfiles.seriesparallel.DefaultPortAssignment#mode mode} and a given value for the {@link yfiles.seriesparallel.DefaultPortAssignment#borderGapToPortGapRatio ratio}
        * of the gap between the border and the ports to the gap between the ports themselves.
        * @param {yfiles.seriesparallel.PortAssignmentMode} mode one of the predefined port assignment modes
        * @param {number} [ratio=0.5] the ratio of the distance between outer ports and the border to the distance between any two ports

@@ -5,6 +5,7 @@
 		url: "application.html",
 		uuid: "74BED629-2D8E-4141-8582-73E364BDFA74",
 		name: "Application Name",
+		plugins: false,
 		mainWindowOptions: {
 			defaultHeight: 600,
 			defaultWidth: 800,
@@ -286,6 +287,12 @@ function test_system() {
 	// getEnvironmentVariable
 	fin.desktop.System.getEnvironmentVariable("APPDATA", function (variable) {
 		console.log("this is the APPDATA value", variable);
+	});
+	// getHostSpecs
+	fin.desktop.System.getHostSpecs(function (info) {
+		console.log(info);
+	}, function (error) {
+		console.log('There was an error:', error);
 	});
 	// getLog
 	fin.desktop.System.getLog('debug-2015-01-08-22-27-53.log', function (log) {

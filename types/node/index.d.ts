@@ -1,4 +1,4 @@
-// Type definitions for Node.js v7.x
+// Type definitions for Node.js v8.x
 // Project: http://nodejs.org/
 // Definitions by: Microsoft TypeScript <http://typescriptlang.org>
 //                 DefinitelyTyped <https://github.com/DefinitelyTyped/DefinitelyTyped>
@@ -10,7 +10,7 @@
 
 /************************************************
 *                                               *
-*               Node.js v7.x API                *
+*               Node.js v8.x API                *
 *                                               *
 ************************************************/
 

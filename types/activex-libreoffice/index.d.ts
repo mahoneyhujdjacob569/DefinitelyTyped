@@ -2,7 +2,7 @@
 // Project: https://api.libreoffice.org/
 // Definitions by: Zev Spitz <https://github.com/zspitz>
 // Definitions: https://github.com/DefinitelyTyped/DefinitelyTyped
-// Typescript Version 2.3
+// Typescript Version: 2.3
 
 declare class type {
     private typekey: type;

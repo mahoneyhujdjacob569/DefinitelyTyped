@@ -53363,6 +53363,8 @@ declare namespace com.sun.star {
          * @see XIdlClass
          */
         interface XIdlReflection extends uno.XInterface {
+            forName<K extends keyof LibreOffice.InstantiableNameMap>(aTypeName: K): XIdlClass<LibreOffice.InstantiableNameMap[K]>;
+
             /**
              * Obtaining a reflection interface for a type. You specify the type by its name. If the given type name can not be reflected, then a null-reference is
              * returned.

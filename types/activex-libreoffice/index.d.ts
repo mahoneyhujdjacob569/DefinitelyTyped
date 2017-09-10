@@ -1,5 +1,5 @@
 // Type definitions for libreoffice 5.3
-// Project https://api.libreoffice.org/
+// Project: https://api.libreoffice.org/
 // Definitions by: Zev Spitz <https://github.com/zspitz>
 // Definitions: https://github.com/DefinitelyTyped/DefinitelyTyped
 

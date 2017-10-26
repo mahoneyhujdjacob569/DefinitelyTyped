@@ -12,9 +12,8 @@ declare class sequence<T = any> {
     private typekey: sequence<T>;
 }
 
-declare class SafeArray<T = any> {
-    private typekey: SafeArray<T>;
-}
+// tslint:disable-next-line no-empty-interface
+interface SafeArray<T = any> {}
 
 declare namespace com.sun.star {
     namespace accessibility {

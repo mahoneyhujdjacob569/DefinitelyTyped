@@ -1,4 +1,4 @@
-// Type definitions for joi v11.0.3
+// Type definitions for joi v13.0.1
 // Project: https://github.com/hapijs/joi
 // Definitions by: Bart van der Schoor <https://github.com/Bartvds>
 //                 Laurence Dougal Myers <https://github.com/laurence-myers>
@@ -95,7 +95,7 @@ export interface EmailOptions {
     /**
      * Specifies a list of acceptable TLDs.
      */
-    tldWhitelist?: string[] | Object;
+    tldWhitelist?: string[] | object;
     /**
      * Number of atoms required for the domain. Be careful since some domains, such as io, directly allow email.
      */
@@ -276,7 +276,7 @@ export interface AnySchema extends JoiObject {
     /**
      * Attaches metadata to the key.
      */
-    meta(meta: Object): this;
+    meta(meta: object): this;
 
     /**
      * Annotates the key with an example value, must be valid.
@@ -1131,7 +1131,7 @@ export function tags(notes: string[]): Schema;
 /**
  * Attaches metadata to the key.
  */
-export function meta(meta: Object): Schema;
+export function meta(meta: object): Schema;
 
 /**
  * Annotates the key with an example value, must be valid.

@@ -197,4 +197,3 @@ Xrm.WebApi.retrieveMultipleRecords("contact", `?fetchXml=<fetch version='1.0' ma
     </fetch>`).then(function (response) {
         console.log("Query Returned : " + response.entities.length);
     });
-

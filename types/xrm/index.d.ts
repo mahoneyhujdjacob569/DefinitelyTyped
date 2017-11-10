@@ -24,7 +24,7 @@ declare namespace Xrm {
     interface XrmStatic {
         /**
          * Provides a namespace container for the context, data and ui objects.
-         * Note: Deprecated in v9
+         * @deprecated: Deprecated in v9. See {@link https://docs.microsoft.com/en-us/dynamics365/get-started/whats-new/customer-engagement/important-changes-coming#some-client-apis-are-deprecated}
          */
         Page: Page;
 
@@ -313,14 +313,14 @@ declare namespace Xrm {
 
         /**
          * Gets whether automatic save is enabled.
-         *
+         * @deprecated: Deprecated in v9. See {@link https://docs.microsoft.com/en-us/dynamics365/get-started/whats-new/customer-engagement/important-changes-coming#some-client-apis-are-deprecated}
          * @return true if automatic saving is enabled, otherwise false.
          */
         getIsAutoSaveEnabled(): boolean;
 
         /**
          * Gets organization's LCID (language code).
-         *
+         * @deprecated: Deprecated in v9. See {@link https://docs.microsoft.com/en-us/dynamics365/get-started/whats-new/customer-engagement/important-changes-coming#some-client-apis-are-deprecated}
          * @return The organization language code.
          *
          * @see  {@link http://msdn.microsoft.com/en-us/library/ms912047(WinEmbedded.10).aspx|Microsoft Locale ID Values}
@@ -329,7 +329,7 @@ declare namespace Xrm {
 
         /**
          * Gets organization's unique name.
-         *
+         * @deprecated: Deprecated in v9. See {@link https://docs.microsoft.com/en-us/dynamics365/get-started/whats-new/customer-engagement/important-changes-coming#some-client-apis-are-deprecated}
          * @return The organization's unique name.
          *
          * @remarks This value can be found on the Developer Resources page within Dynamics CRM
@@ -340,6 +340,7 @@ declare namespace Xrm {
          * Gets query string parameters.
          *
          * @return The query string parameters, in a dictionary object representing name and value pairs.
+         * @deprecated: Deprecated in v9 (Still applicable in Web Client). See {@link https://docs.microsoft.com/en-us/dynamics365/get-started/whats-new/customer-engagement/important-changes-coming#some-client-apis-are-deprecated}
          */
         getQueryStringParameters(): { [index: string]: any };
 
@@ -352,7 +353,7 @@ declare namespace Xrm {
 
         /**
          * Gets user's unique identifier.
-         *
+         * @deprecated: Deprecated in v9. See {@link https://docs.microsoft.com/en-us/dynamics365/get-started/whats-new/customer-engagement/important-changes-coming#some-client-apis-are-deprecated}
          * @return The user's identifier in Guid format.
          *
          * @remarks Example: "{B05EC7CE-5D51-DF11-97E0-00155DB232D0}"
@@ -361,7 +362,7 @@ declare namespace Xrm {
 
         /**
          * Gets user's LCID (language code).
-         *
+         * @deprecated: Deprecated in v9. See {@link https://docs.microsoft.com/en-us/dynamics365/get-started/whats-new/customer-engagement/important-changes-coming#some-client-apis-are-deprecated}
          * @return The user's language code.
          *
          * @see  {@link http://msdn.microsoft.com/en-us/library/ms912047(WinEmbedded.10).aspx|Microsoft Locale ID Values}
@@ -370,14 +371,14 @@ declare namespace Xrm {
 
         /**
          * Gets the name of the current user.
-         *
+         * @deprecated: Deprecated in v9. See {@link https://docs.microsoft.com/en-us/dynamics365/get-started/whats-new/customer-engagement/important-changes-coming#some-client-apis-are-deprecated}
          * @return The user's name.
          */
         getUserName(): string;
 
         /**
          * Gets all user security roles.
-         *
+         * @deprecated: Deprecated in v9. See {@link https://docs.microsoft.com/en-us/dynamics365/get-started/whats-new/customer-engagement/important-changes-coming#some-client-apis-are-deprecated}
          * @return An array of user role identifiers, in Guid format.
          *
          * @remarks Example: ["cf4cc7ce-5d51-df11-97e0-00155db232d0"]
@@ -450,6 +451,13 @@ declare namespace Xrm {
          */
         save(saveOptions: SaveOptions): Async.PromiseLike<undefined>;
 
+        /** 
+         * Collection of non-entity data on the form.
+         * Items in this collection are of the same type as the attributes collection, but they are not attributes of the form entity.
+         * In V9 this is only available in the Unified Client
+         */
+        attributes: Collection.ItemCollection<Page.Attribute>;
+
         /**
          * The record context of the form.
          */
@@ -469,6 +477,7 @@ declare namespace Xrm {
     interface Page {
         /**
          * Provides methods to retrieve information specific to an organization, a user, or parameters passed to a page.
+         * @deprecated: Deprecated in v9. See {@link https://docs.microsoft.com/en-us/dynamics365/get-started/whats-new/customer-engagement/important-changes-coming#some-client-apis-are-deprecated}
          */
         context: Context;
 
@@ -730,7 +739,7 @@ declare namespace Xrm {
         */
         closeProgressIndicator(): void;
 
-        
+
         /**
         * Returns the valid state transitions for the specified entity type and state code.
         * TODO: No info on the return type is available
@@ -787,7 +796,7 @@ declare namespace Xrm {
 
         /**
          * Displays an alert dialog, with an "OK" button.
-         * @deprecated since v9 - Use Xrm.Navigation)
+         * @deprecated: Deprecated in v9. Use Xrm.Navigation. See {@link https://docs.microsoft.com/en-us/dynamics365/get-started/whats-new/customer-engagement/important-changes-coming#some-client-apis-are-deprecated}
          *
          * @param   {string}        message         The message.
          * @param   {function()}    onCloseCallback The "OK" callback.
@@ -796,7 +805,7 @@ declare namespace Xrm {
 
         /**
          * Displays a confirmation dialog, with "OK" and "Cancel" buttons.
-         * @deprecated since v9 - Use Xrm.Navigation)
+         * @deprecated: Deprecated in v9. Use Xrm.Navigation. See {@link https://docs.microsoft.com/en-us/dynamics365/get-started/whats-new/customer-engagement/important-changes-coming#some-client-apis-are-deprecated}
          *
          * @param   {string}        message             The message.
          * @param   {function()}    yesCloseCallback    The "OK" callback.
@@ -806,7 +815,7 @@ declare namespace Xrm {
 
         /**
          * Query if 'entityType' is an Activity entity.
-         *
+         * @deprecated: Deprecated in v9. See {@link https://docs.microsoft.com/en-us/dynamics365/get-started/whats-new/customer-engagement/important-changes-coming#some-client-apis-are-deprecated}
          * @param   {string}    entityType  Type of the entity.
          *
          * @return true if the entity is an Activity, false if not.
@@ -815,7 +824,7 @@ declare namespace Xrm {
 
         /**
          * Opens quick create.
-         * @deprecated since in v9 - Use Xrm.Navigation
+         * @deprecated: Deprecated in v9. Use Xrm.Navigation. See {@link https://docs.microsoft.com/en-us/dynamics365/get-started/whats-new/customer-engagement/important-changes-coming#some-client-apis-are-deprecated}
          * @param   {string}    entityLogicalName           The logical name of the entity to create.
          * @param   {Page.LookupValue}  createFromEntity    (Optional) Designates a record that will provide default values
          *                                                  based on mapped attribute values.
@@ -829,7 +838,7 @@ declare namespace Xrm {
 
         /**
          * Opens an entity form.
-         * @deprecated since v9 - Use Xrm.Navigation)
+         * @deprecated: Deprecated in v9. Use Xrm.Navigation. See {@link https://docs.microsoft.com/en-us/dynamics365/get-started/whats-new/customer-engagement/important-changes-coming#some-client-apis-are-deprecated}
          * @param   {string}    name                The entity's logical name.
          * @param   {string}    id                  (Optional) The unique identifier for the record.
          * @param   {FormParameters}    parameters  (Optional) A dictionary object that passes extra query string parameters to the form.
@@ -839,7 +848,7 @@ declare namespace Xrm {
 
         /**
          * Opens an HTML Web Resource in a new browser window.
-         * @deprecated since v9 - Use Xrm.Navigation)
+         * @deprecated: Deprecated in v9. See {@link https://docs.microsoft.com/en-us/dynamics365/get-started/whats-new/customer-engagement/important-changes-coming#some-client-apis-are-deprecated}
          * @param   {string}    webResourceName Name of the HTML web resource. Can be used to pass URL
          *                                      parameters.  See Remarks.
          * @param   {string}    webResourceData (Optional) Data to pass into the Web Resource's data parameter.
@@ -994,7 +1003,7 @@ declare namespace Xrm {
      *  A definition module for asynchronous interface declarations.
      */
     namespace Async {
-        
+
         /**
          * Object passed to ErrorCallbackDelegate.
          */
@@ -1064,7 +1073,7 @@ declare namespace Xrm {
             /**
             * Add handlers to be called when the Deferred object is either resolved or rejected.
             */
-            always<U>(alwaysCallback: (() => U | PromiseLike<U>)) : PromiseLike<U>;
+            always<U>(alwaysCallback: (() => U | PromiseLike<U>)): PromiseLike<U>;
 
         }
     }
@@ -1127,15 +1136,15 @@ declare namespace Xrm {
              */
             get(itemNumber: number): T;
 
-           /**
-            * Gets the item given by the index.
-            *
-            * @param   {number}    itemNumber  The item number to get.
-            *
-            * @return  The T in the itemNumber-th place.
-            *
-            * @see {@link Xrm.Page.Control.getName()} for Control-naming schemes.
-            */
+            /**
+             * Gets the item given by the index.
+             *
+             * @param   {number}    itemNumber  The item number to get.
+             *
+             * @return  The T in the itemNumber-th place.
+             *
+             * @see {@link Xrm.Page.Control.getName()} for Control-naming schemes.
+             */
             get<TSubType extends T>(itemNumber: number): TSubType;
 
             /**
@@ -1546,7 +1555,7 @@ declare namespace Xrm {
             /**
              * Use this to add a function as an event handler for the keypress event so that the function is called when you type a character in the specific text or number field.
              * For a sample JavaScript code that uses the addOnKeyPress method to configure the auto-completion experience, see Sample: Auto-complete in CRM controls.
-             *
+             * @deprecated: Deprecated in v9. See {@link https://docs.microsoft.com/en-us/dynamics365/get-started/whats-new/customer-engagement/important-changes-coming#some-client-apis-are-deprecated}
              * @param   {ContextSensitiveHandler}  handler The function reference.
              */
             addOnKeyPress(handler: ContextSensitiveHandler): void;
@@ -1558,7 +1567,7 @@ declare namespace Xrm {
 
             /**
              * Use this to remove an event handler for a text or number field that you added using addOnKeyPress.
-             *
+             * @deprecated: Deprecated in v9. See {@link https://docs.microsoft.com/en-us/dynamics365/get-started/whats-new/customer-engagement/important-changes-coming#some-client-apis-are-deprecated}
              * Remarks:  If an anonymous function is set using addOnKeyPress, it can’t be removed using this method.
              * @param   {ContextSensitiveHandler}  handler The function reference.
              */
@@ -2209,7 +2218,7 @@ declare namespace Xrm {
 
             /**
              * Saves the record.
-             *
+             * @deprecated: Deprecated in v9. See {@link https://docs.microsoft.com/en-us/dynamics365/get-started/whats-new/customer-engagement/important-changes-coming#some-client-apis-are-deprecated}
              * @remarks  When using quick create forms in the web application the saveandnew option is not
              *           applied. It will always work as if saveandclose were used. Quick create forms in
              *           Microsoft Dynamics CRM for tablets will apply the saveandnew behavior.
@@ -2218,7 +2227,7 @@ declare namespace Xrm {
 
             /**
              * Saves the record with the given save mode.
-             *
+             * @deprecated: Deprecated in v9. See {@link https://docs.microsoft.com/en-us/dynamics365/get-started/whats-new/customer-engagement/important-changes-coming#some-client-apis-are-deprecated}
              * @param   {string}    saveMode    (Optional) the save mode to save, as either "saveandclose" or
              *                                  "saveandnew".
              */
@@ -2694,12 +2703,14 @@ declare namespace Xrm {
 
             /**
              * Hides the auto-completion drop-down list configured for a specific text field
+             * @deprecated: Deprecated in v9. See {@link https://docs.microsoft.com/en-us/dynamics365/get-started/whats-new/customer-engagement/important-changes-coming#some-client-apis-are-deprecated}
              */
             hideAutoComplete(): void;
 
             /**
              * Shows upt to 10 matching strings in a drop-down list as users press keys to type charactrer in a specific text field.
              * On selecting an item in the drop-down list, the value in the text field changes to the selected item, the drop-down list disappears, and the OnChange event for the text field is invoked
+             * @deprecated: Deprecated in v9. See {@link https://docs.microsoft.com/en-us/dynamics365/get-started/whats-new/customer-engagement/important-changes-coming#some-client-apis-are-deprecated}
              * @param resultSet
              */
             showAutoComplete(resultSet: AutoCompleteResultSet): void;
@@ -3034,6 +3045,19 @@ declare namespace Xrm {
         }
 
         /**
+         * Interface for a Timeline control.
+         *
+         * @sa  Control
+         */
+        interface TimelineWall extends Control {
+            /**
+             * Refreshes the data displayed in a timelinewall and timer control.
+             *
+             */
+            refresh(): void;
+        }
+
+        /**
          * Interface for a form tab.
          *
          * @sa  UiElement
@@ -3163,11 +3187,17 @@ declare namespace Xrm {
             /**
              * Interface for a grid row.  Use the GridRow.getData method to access the GridRowData. A collection of GridRow is
              * returned by Grid.getRows and Grid.getSelectedRows methods.
+             * In V9 - this is essentailly a form context.
              */
-            interface GridRow {
+            interface GridRow
+            {
+                /**
+                 * Provides methods to work with the row data.
+                 */
+                data: Data;
                 /**
                  * Returns the GridRowData for the GridRow.
-                 *
+                 * @deprecated Deprecated in V9 - use data field instead
                  * @return The data.
                  */
                 getData(): GridRowData;
@@ -3448,8 +3478,7 @@ declare namespace Xrm {
         /**
          * interface to define the actions on a control notification
          */
-        interface ControlNotificationAction
-        {
+        interface ControlNotificationAction {
             /**
             * The body message of the notification to be displayed to the user. Limit your message to 100 characters for optimal user experience.
             */
@@ -3740,7 +3769,7 @@ declare namespace Xrm {
             width: number;
         }
 
-        interface OpenWebresourceOptions extends DialogSizeOptions{
+        interface OpenWebresourceOptions extends DialogSizeOptions {
             /**
              *  Indicates whether to open the web resource in a new window.
              */
@@ -3798,11 +3827,11 @@ declare namespace Xrm {
         /**
          * Entity form options for opening the form
          */
-        interface EntityFormOptions {  
+        interface EntityFormOptions {
             /**
              * Indicates whether to display the command bar.If you do not specify this parameter, the command bar is displayed by default.
              */
-            cmdbar?: boolean; 
+            cmdbar?: boolean;
             /**
              * Designates a record that will provide default values based on mapped attribute values.The lookup object has the following String properties: entityType, id, and name (optional).
              */
@@ -3826,11 +3855,11 @@ declare namespace Xrm {
             /**
              * 
              */
-            isCrossEntityNavigate?: boolean; 
+            isCrossEntityNavigate?: boolean;
             /**
              * 
              */
-            isOfflineSyncError?: boolean; 
+            isOfflineSyncError?: boolean;
             /**
              * Controls whether the navigation bar is displayed and whether application navigation is available using the areas and subareas defined in the sitemap.Valid vlaues are: "on", "off", or "entity".
              *      on: The navigation bar is displayed.This is the default behavior if the navBar parameter is not used.
@@ -3874,8 +3903,7 @@ declare namespace Xrm {
             width?: number;
         }
 
-        interface Relationship
-        {
+        interface Relationship {
             /**
              * Name of the attribute used for relationship.
              */
@@ -3899,7 +3927,7 @@ declare namespace Xrm {
              *       1:Referencing
              *       2:AssociationEntity
              */
-            roleType?: XrmEnum.RoleType; 
+            roleType?: XrmEnum.RoleType;
         }
     }
 
@@ -3907,11 +3935,11 @@ declare namespace Xrm {
      * Interface for the Xrm.Navigation API
      */
     interface Navigation {
-         /**
-          * Displays an alert dialog containing a message and a button.
-          * @param {Navigation.AlertStrings} alertStrings       The strings to be used in the alert dialog.
-          * @param {Navigation.DialogSizeOptions} alertOptions  The height and width options for alert dialog
-          */
+        /**
+         * Displays an alert dialog containing a message and a button.
+         * @param {Navigation.AlertStrings} alertStrings       The strings to be used in the alert dialog.
+         * @param {Navigation.DialogSizeOptions} alertOptions  The height and width options for alert dialog
+         */
         openAlertDialog(alertStrings: Navigation.AlertStrings, alertOptions: Navigation.DialogSizeOptions): Async.PromiseLike<any>;
 
         /**
@@ -3943,7 +3971,7 @@ declare namespace Xrm {
         * @param {string} url                                   URL to open.
         * @param {Navigation.DialogSizeOptions} openUrlOptions  Options to open the URL
         */
-        openUrl(url: string, openUrlOptions?: Navigation.DialogSizeOptions) : void;
+        openUrl(url: string, openUrlOptions?: Navigation.DialogSizeOptions): void;
 
         /**
          * Opens an HTML web resource.
@@ -3952,7 +3980,7 @@ declare namespace Xrm {
          * @param   {Navigation.OpenWebresourceOptions}    windowOptions (Optional) Window options for opening the web resource.
          *                                                 It is advised to use encodeURIcomponent() to encode the value.
          */
-        openWebResource(webResourceName: string, windowOptions?: Navigation.OpenWebresourceOptions, data?: string) : void;
+        openWebResource(webResourceName: string, windowOptions?: Navigation.OpenWebresourceOptions, data?: string): void;
     }
 
     /**
@@ -4048,8 +4076,7 @@ declare namespace Xrm {
         /**
         * Type to hold the optionset metadata as part of the EntityMetadata
         */
-        interface OptionMetadata
-        {
+        interface OptionMetadata {
             Value: number;
             Color: string;
             IsManaged: boolean;
@@ -4067,13 +4094,11 @@ declare namespace Xrm {
      * Namespace to hold Xrm.Device related types
      * @see {@link https://docs.microsoft.com/en-us/dynamics365/customer-engagement/developer/clientapi/reference/xrm-device} for details
      */
-    namespace Device
-    {
+    namespace Device {
         /**
          * Xrm.Device.captureAudio/captureImage/captureVideo response
          */
-        interface CaptureFileResponse
-        {
+        interface CaptureFileResponse {
             /**
              * Base64 encoded contents of the file.
              */
@@ -4095,8 +4120,7 @@ declare namespace Xrm {
         /**
          * Options for Xrm.Device.captureImage
          */
-        interface CaptureImageOptions
-        {
+        interface CaptureImageOptions {
             /**
              * Indicates whether to edit the image before saving.
              */
@@ -4117,7 +4141,7 @@ declare namespace Xrm {
              * Width of the image to capture
              */
             width: number;
-        }  
+        }
 
         /**
          * Interface for Xrm.Device.getCurrentPosition response
@@ -4133,9 +4157,9 @@ declare namespace Xrm {
             timestamp: number;
         }
 
-         /**
-         * Posible file types for Xrm.Device.pickFile options
-         */
+        /**
+        * Posible file types for Xrm.Device.pickFile options
+        */
         type PickFileTypes = "audio" | "video" | "image";
 
         /**
@@ -4161,8 +4185,7 @@ declare namespace Xrm {
     * Interface for Xrm.Device API 
     * @see {@link https://docs.microsoft.com/en-us/dynamics365/customer-engagement/developer/clientapi/reference/xrm-device} for details
     */
-    interface Device
-    {
+    interface Device {
         /**
          * Invokes the device microphone to record audio.
          *
@@ -4210,8 +4233,7 @@ declare namespace Xrm {
     * Interface for Xrm.Encoding API 
     * @see {@link https://docs.microsoft.com/en-us/dynamics365/customer-engagement/developer/clientapi/reference/xrm-encoding} for details
     */
-    interface Encoding
-    {
+    interface Encoding {
         /**
         * Applies attribute encoding to a string.
         *
@@ -4532,8 +4554,7 @@ declare namespace XrmEnum {
     /**
      * An enumeration for Relationship Type Metadata
      */
-    const enum RelationshipType
-    {
+    const enum RelationshipType {
         OneToMany = 0,
         ManyToMany = 1
     }
@@ -4541,8 +4562,7 @@ declare namespace XrmEnum {
     /**
      * An enumeration for Relationship Role Type Metadata
      */
-    const enum RoleType
-    {
+    const enum RoleType {
         Referencing = 1,
         AssociationEntity = 2
     }

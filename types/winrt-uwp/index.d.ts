@@ -49396,7 +49396,7 @@ declare namespace Windows {
                  * @param parametersAsJson A JSON-formatted string that contains the arguments to pass to the request.
                  * @return An asynchronous operation that, on successful completion, returns a StoreSendRequestResult object that provides status and error info about the request.
                  */
-                sendRequestAsync(context: StoreContext, requestKind: number, parametersAsJson: string): Windows.Foundation.IPromiseWithIAsyncOperation<StoreSendRequestResult>;
+                static sendRequestAsync(context: StoreContext, requestKind: number, parametersAsJson: string): Windows.Foundation.IPromiseWithIAsyncOperation<StoreSendRequestResult>;
             }
 
             /** Provides response data for a request that is sent to the Windows Store. */

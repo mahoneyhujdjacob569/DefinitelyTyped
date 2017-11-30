@@ -1,11 +1,11 @@
-// Type definitions for yFiles for HTML 2.0.1.2
+// Type definitions for yFiles for HTML 2.0.13
 // Project: http://www.yworks.com/products/yfiles-for-html
 // Definitions by: yWorks GmbH HTML Team <https://github.com/yGuy>
 // Definitions: https://github.com/yWorks/DefinitelyTyped
 
 /****************************************************************************
  **
- ** This file is part of yFiles for HTML 2.0.1.2
+ ** This file is part of yFiles for HTML 2.0.1.3
  **
  ** yWorks proprietary/confidential. Use is subject to license terms.
  **
@@ -25,8 +25,7 @@ declare namespace yfiles{
     function BaseClass(...base:any[]):yfiles.lang.ClassConstructor<yfiles.lang.Object>;
     function BaseClass<T>(...base:any[]):yfiles.lang.ClassConstructor<T>;
   }
-}
-declare namespace yfiles{
+}declare namespace yfiles{
   export namespace lang{
     /**
      * The root of the class hierarchy of the yFiles for HTML class framework.
@@ -13367,7 +13366,7 @@ declare namespace yfiles{
        */
       focused:boolean;
       static $class:yfiles.lang.Class;
-      static isInstance<T>(o:any):o is yfiles.view.FocusIndicatorManager<T>;
+      static isInstance<T extends yfiles.graph.ILookup>(o:any):o is yfiles.view.FocusIndicatorManager<T>;
     }
     /**
      * A {@link yfiles.view.ModelManager.<T>} implementation that manages the visual decorations of highlighted elements in a canvas.
@@ -13411,7 +13410,7 @@ declare namespace yfiles{
        */
       selectionModel:yfiles.view.ISelectionModel<T>;
       static $class:yfiles.lang.Class;
-      static isInstance<T>(o:any):o is yfiles.view.HighlightIndicatorManager<T>;
+      static isInstance<T extends yfiles.graph.ILookup>(o:any):o is yfiles.view.HighlightIndicatorManager<T>;
     }
     /**
      * Installs visual representations of items in a {@link yfiles.view.CanvasComponent}.
@@ -13696,7 +13695,7 @@ declare namespace yfiles{
        */
       model:yfiles.collections.IObservableCollection<T>;
       static $class:yfiles.lang.Class;
-      static isInstance<T>(o:any):o is yfiles.view.SelectionIndicatorManager<T>;
+      static isInstance<T extends yfiles.graph.ILookup>(o:any):o is yfiles.view.SelectionIndicatorManager<T>;
     }
     /**
      * A container that can hold a number of {@link yfiles.view.SvgVisual}s.
@@ -15336,6 +15335,9 @@ declare namespace yfiles{
     /**
      * Allows the use of an {@link yfiles.styles.IEdgeStyle} to render the selection, highlight or focus indicator of edges.
      * <p>
+     * The renderer of the {@link yfiles.view.EdgeStyleDecorationInstaller#edgeStyle} used by this class must create {@link yfiles.view.SvgVisual}s.
+     * </p>
+     * <p>
      * The {@link yfiles.view.EdgeStyleDecorationInstaller#zoomPolicy} property defines how the zoom level affects the rendering of the indicator. It can either scale according to the
      * zoom level similar to regular graph items or have always to same thickness regardless of the zoom, similar to the
      * default yFiles indicators.
@@ -15439,6 +15441,9 @@ declare namespace yfiles{
     /**
      * Allows the use of an {@link yfiles.styles.ILabelStyle} to render the selection, highlight or focus indicator of labels.
      * <p>
+     * The renderer of the {@link yfiles.view.LabelStyleDecorationInstaller#labelStyle} used by this class must create {@link yfiles.view.SvgVisual}s.
+     * </p>
+     * <p>
      * The {@link yfiles.view.LabelStyleDecorationInstaller#zoomPolicy} property defines how the zoom level affects the rendering of the indicator. It can either scale according to the
      * zoom level similar to regular graph items or have always to same thickness regardless of the zoom, similar to the
      * default yFiles indicators.
@@ -15520,6 +15525,9 @@ declare namespace yfiles{
     }
     /**
      * Allows the use of an {@link yfiles.styles.INodeStyle} to render the selection, highlight or focus indicator of nodes.
+     * <p>
+     * The renderer of the {@link yfiles.view.NodeStyleDecorationInstaller#nodeStyle} used by this class must create {@link yfiles.view.SvgVisual}s.
+     * </p>
      * <p>
      * The {@link yfiles.view.NodeStyleDecorationInstaller#zoomPolicy} property defines how the zoom level affects the rendering of the indicator. It can either scale according to the
      * zoom level similar to regular graph items or have always to same thickness regardless of the zoom, similar to the
@@ -27323,7 +27331,7 @@ declare namespace yfiles{
        */
       selection:yfiles.view.ISelectionModel<T>;
       static $class:yfiles.lang.Class;
-      static isInstance<T>(o:any):o is yfiles.input.SelectionEventArgs<T>;
+      static isInstance<T extends yfiles.graph.IModelItem>(o:any):o is yfiles.input.SelectionEventArgs<T>;
     }
     /**
      * Manages interactive snapping of elements to other elements during drag operations like movements.
@@ -29081,7 +29089,7 @@ declare namespace yfiles{
        */
       location:yfiles.geometry.IPoint;
       static $class:yfiles.lang.Class;
-      static isInstance<TWrapped>(o:any):o is yfiles.input.ConstrainedDragHandler<TWrapped>;
+      static isInstance<TWrapped extends yfiles.input.IDragHandler>(o:any):o is yfiles.input.ConstrainedDragHandler<TWrapped>;
     }
     /**
      * Interface that is implemented for elements that can be hit or picked in a coordinate system.
@@ -33871,40 +33879,40 @@ declare namespace yfiles{
       constructor(node:yfiles.graph.INode,wrappedHandler?:yfiles.input.IPositionHandler);
       /**
        * 
-       * @param inputModeContext
+       * @param context
        * @param originalLocation
        */
-      cancelDrag(inputModeContext:yfiles.input.IInputModeContext,originalLocation:yfiles.geometry.Point):void;
+      cancelDrag(context:yfiles.input.IInputModeContext,originalLocation:yfiles.geometry.Point):void;
       /**
        * 
-       * @param inputModeContext
-       * @param originalLocation
-       * @param newLocation
-       */
-      dragFinished(inputModeContext:yfiles.input.IInputModeContext,originalLocation:yfiles.geometry.Point,newLocation:yfiles.geometry.Point):void;
-      /**
-       * 
-       * @param inputModeContext
+       * @param context
        * @param originalLocation
        * @param newLocation
        */
-      handleMove(inputModeContext:yfiles.input.IInputModeContext,originalLocation:yfiles.geometry.Point,newLocation:yfiles.geometry.Point):void;
+      dragFinished(context:yfiles.input.IInputModeContext,originalLocation:yfiles.geometry.Point,newLocation:yfiles.geometry.Point):void;
       /**
        * 
-       * @param inputModeContext
+       * @param context
+       * @param originalLocation
+       * @param newLocation
        */
-      initializeDrag(inputModeContext:yfiles.input.IInputModeContext):void;
+      handleMove(context:yfiles.input.IInputModeContext,originalLocation:yfiles.geometry.Point,newLocation:yfiles.geometry.Point):void;
+      /**
+       * 
+       * @param context
+       */
+      initializeDrag(context:yfiles.input.IInputModeContext):void;
       /**
        * Sets a temporary visual parent for the node during reparenting.
        * <p>
        * This is used to show the grouping hierarchy level a node would end in after finishing the reparenting gesture. Override
        * this method with an empty implementation to not change the z-order of the dragged node during the gesture.
        * </p>
-       * @param inputModeContext The current {@link }.
+       * @param context The current {@link }.
        * @param node The node being reparented.
        * @param parent The temporary parent for the node.
        */
-      setCurrentParent(inputModeContext:yfiles.input.IInputModeContext,node:yfiles.graph.INode,parent:yfiles.graph.INode):void;
+      setCurrentParent(context:yfiles.input.IInputModeContext,node:yfiles.graph.INode,parent:yfiles.graph.INode):void;
       /**
        * Gets a view of the location of the item.
        * <p>
@@ -37983,7 +37991,7 @@ declare namespace yfiles{
       /**
        * Creates a node on click.
        * <p>
-       * This method is only called if no item has been and {@link yfiles.input.GraphInputMode#clickClearSelection} returned <code>false</code>.
+       * This method is only called if no item has been hit and {@link yfiles.input.GraphInputMode#clickClearSelection} returned <code>false</code>.
        * </p>
        * @param context The input mode context.
        * @param location The location of the click.
@@ -39706,7 +39714,7 @@ declare namespace yfiles{
        */
       previewGraph:yfiles.graph.IGraph;
       static $class:yfiles.lang.Class;
-      static isInstance<T>(o:any):o is yfiles.input.ItemDropInputMode<T>;
+      static isInstance<T extends yfiles.graph.IModelItem>(o:any):o is yfiles.input.ItemDropInputMode<T>;
     }
     /**
      * An implementation of {@link yfiles.input.IPositionHandler} that shows the various label position candidates and lets the user
@@ -66801,6 +66809,9 @@ declare namespace yfiles{
     /**
      * A label style decorator that uses a node style instance to render the background and a label style instance to render
      * the foreground of a label.
+     * <p>
+     * The renderer of the {@link yfiles.styles.NodeStyleLabelStyleAdapter#nodeStyle} used by this class must create {@link yfiles.view.SvgVisual}s.
+     * </p>
      * @class
      * @implements {yfiles.styles.ILabelStyle}
      */
@@ -66899,6 +66910,9 @@ declare namespace yfiles{
     }
     /**
      * A port style decorator that uses a node style instance to render the port.
+     * <p>
+     * The renderer of the {@link yfiles.styles.NodeStylePortStyleAdapter#nodeStyle} used by this class must create {@link yfiles.view.SvgVisual}s.
+     * </p>
      * @class
      * @implements {yfiles.styles.IPortStyle}
      */
@@ -68637,7 +68651,7 @@ declare namespace yfiles{
        */
       selfLoopDistance:number;
       static $class:yfiles.lang.Class;
-      static isInstance<TStyle>(o:any):o is yfiles.styles.PathBasedEdgeStyleRenderer<TStyle>;
+      static isInstance<TStyle extends yfiles.styles.IEdgeStyle>(o:any):o is yfiles.styles.PathBasedEdgeStyleRenderer<TStyle>;
     }
     /**
      * An {@link yfiles.styles.IEdgeStyleRenderer} that will render {@link yfiles.styles.PolylineEdgeStyle} instances.
@@ -73296,6 +73310,9 @@ declare namespace yfiles{
     }
     /**
      * A stripe style decorator that uses a node style instance to render the stripe.
+     * <p>
+     * The renderer of the {@link yfiles.styles.NodeStyleStripeStyleAdapter#nodeStyle} used by this class must create {@link yfiles.view.SvgVisual}s.
+     * </p>
      * @class
      * @implements {yfiles.styles.IStripeStyle}
      */
@@ -116085,7 +116102,8 @@ declare namespace yfiles{
       /**
        * Gets or sets whether or not a randomization strategy should be performed.
        * <p>
-       * The randomization will increase the overall layout quality with high probability.
+       * The randomization will increase the overall layout quality with high probability. The drawback is that the running time
+       * of the layout algorithm may increase.
        * </p>
        * @type {boolean}
        */
@@ -116217,10 +116235,16 @@ declare namespace yfiles{
      * This algorithm is implemented as a {@link yfiles.layout.PartitionLayout} and applies the following steps:
      * </p>
      * <ul>
-     * <li>Divides the graph into smaller partitions.</li>
+     * <li>
+     * Divides the graph into smaller partitions using the partition finder instance created by
+     * {@link yfiles.layout.PartitionLayout#createEdgeBetweennessPartitionFinder}.
+     * </li>
      * <li>Arranges the nodes of each graph partition using {@link yfiles.orthogonal.OrthogonalLayout}.</li>
-     * <li>Arranges the partitions themselves in a compact manner.</li>
-     * <li>Routes the edges between partitions (inter-edges) using an edge router.</li>
+     * <li>
+     * Arranges the partitions themselves in a compact manner using the partition placer instance created by
+     * {@link yfiles.layout.PartitionLayout#createComponentPartitionPlacer}.
+     * </li>
+     * <li>Routes the edges between partitions (inter-edges) using the router instance created by CreateChannelInterEdgeRouter.</li>
      * </ul>
      * <p>
      * Each of these steps can be individually configured and/or replaced. To do so, use methods {@link yfiles.layout.PartitionLayout#partitionFinder}, {@link yfiles.layout.LayoutStageBase#coreLayout}, {@link yfiles.layout.PartitionLayout#partitionPlacer} and {@link yfiles.layout.PartitionLayout#interEdgeRouter}, respectively.
@@ -116268,6 +116292,7 @@ declare namespace yfiles{
        * </p>
        * @throws {Stubs.Exceptions.ArgumentError} if the given aspect ratio is less than or equal to zero
        * @see yfiles.layout.PartitionLayout#partitionPlacer
+       * @see yfiles.layout.PartitionLayout.T1
        * @type {number}
        */
       aspectRatio:number;

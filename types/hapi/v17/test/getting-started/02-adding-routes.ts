@@ -4,16 +4,15 @@ import {Request, ResponseToolkit, Server, ServerOptions, ServerRoute} from "hapi
 const options: ServerOptions = {
     port: 8000,
 };
-const server = new Server(options);
 
 const serverRoute: ServerRoute = {
-    path: '/user',
+    path: '/test',
     method: 'GET',
     handler: function (request: Request, h: ResponseToolkit) {
         console.log(request);
         return 'ok: ' + request.path;
     }
-}
+};
 
 const serverRoutes: ServerRoute[] = [
     {
@@ -34,8 +33,9 @@ const serverRoutes: ServerRoute[] = [
     },
 ];
 
+const server = new Server(options);
 server.route(serverRoute);
 server.route(serverRoutes);
 
 server.start();
-console.log(`Server running at: ${server.info!.uri}`);
+console.log('Server started at: ' + server.info.uri);

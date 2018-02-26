@@ -2,6 +2,8 @@
 // Project: http://msdn.microsoft.com/en-us/library/windows/apps/br211377.aspx
 // Definitions by: Kagami Sascha Rosylight <https://github.com/saschanaz>, Taylor Starfield <https://github.com/taylor224>
 // Definitions: https://github.com/DefinitelyTyped/DefinitelyTyped
+// TypeScript Version: 2.2
+
 // Generator: uwp-type-generator <https://github.com/saschanaz/uwp-type-generator>
 
 declare namespace Windows {
@@ -18,7 +20,7 @@ declare namespace Windows {
 }
 
 declare namespace Windows.Foundation {
-    interface IPromise<TResult> {
+    interface IPromise<TResult> extends PromiseLike<TResult> {
         then<U>(success?: (value: TResult) => IPromise<U>, error?: (error: any) => IPromise<U>, progress?: (progress: any) => void): IPromise<U>;
         then<U>(success?: (value: TResult) => IPromise<U>, error?: (error: any) => U, progress?: (progress: any) => void): IPromise<U>;
         then<U>(success?: (value: TResult) => U, error?: (error: any) => IPromise<U>, progress?: (progress: any) => void): IPromise<U>;
@@ -48899,6 +48901,594 @@ declare namespace Windows {
                 }
             }
             namespace LocalSearch {
+            }
+        }
+
+        /** Provides types and members you can use to access and manage Windows Store-related data for the current app. */
+        namespace Store {
+            /** Defines values that represent the status of an request that is related to a consumable add-on. */
+            enum StoreConsumableStatus {
+                /** The request did not succeed because the remaining balance of the consumable add-on is too low. */
+                insufficentQuantity = 1,
+                /** The request did not succeed because of a network connectivity error. */
+                networkError = 2,
+                /** The request did not succeed because of a server error returned by the Windows Store. */
+                serverError = 3,
+                /** The request succeeded. */
+                succeeded = 0,
+            }
+
+            /** Defines values that represent the state of a package download or installation request. */
+            enum StorePackageUpdateState {
+                /** The download or installation of the package updates was canceled. */
+                canceled = 4,
+                /** The package updates have finished downloading or installing. */
+                completed = 3,
+                /** The package updates are being deployed to the device. */
+                deploying = 2,
+                /** The package updates are being downloaded. */
+                downloading = 1,
+                /** The download or installation of the package updates did not succeed because the device does not have enough battery power. */
+                errorLowBattery = 6,
+                /** The download did not succeed because a Wi-Fi connection is recommended to download the package updates. */
+                errorWiFiRecommended = 7,
+                /** The download did not succeed because a Wi-Fi connection is required to download the package updates. */
+                errorWiFiRequired = 8,
+                /** An unknown error occurred. */
+                otherError = 5,
+                /** The download of the package updates has not started. */
+                pending = 0,
+            }
+
+            /** Defines values that represent the units of a trial period or billing period for a subscription. */
+            enum StoreDurationUnit {
+                /** The period is defined in days. */
+                day = 2,
+                /** The period is defined in hours. */
+                hour = 1,
+                /** The period is defined in minutes. */
+                minute = 0,
+                /** The period is defined in months. */
+                month = 4,
+                /** The period is defined in weeks. */
+                week = 3,
+                /** The period is defined in years. */
+                year = 5,
+            }
+
+            /** Defines values that represent the status of a request to purchase an app or add-on. */
+            enum StorePurchaseStatus {
+                /** The current user has already purchased the specified app or add-on. */
+                alreadyPurchased = 1,
+                /** The purchase request did not succeed because of a network connectivity error. */
+                networkError = 3,
+                /** The purchase request did not succeed. */
+                notPurchased = 2,
+                /** The purchase request did not succeed because of a server error returned by the Windows Store. */
+                serverError = 4,
+                /** The purchase request succeeded. */
+                succeeded = 0,
+            }
+
+            /** Provides status info for a package that is associated with a download or installation request. */
+            interface StorePackageUpdateStatus {
+                /** The number of bytes that have been downloaded. */
+                packageBytesDownloaded: number;
+                /** The download (or download and install) progress of the current package, represented by a value from 0.0 to 1.0. When you use RequestDownloadStorePackageUpdatesAsync to download packages, this value increases from 0.0 to 1.0 during the download of each package. When you use RequestDownloadAndInstallStorePackageUpdatesAsync to download and install packages in a single operation, this value increases from 0.0 to 0.8 during the download of each package, and then it increases from 0.8 to 1.0 during the install phase. */
+                packageDownloadProgress: number;
+                /** The size of the package that is being downloaded, in bytes. This is an estimate, and it might change during the download process. */
+                packageDownloadSizeInBytes: number;
+                /** The family name of the package that is being downloaded or installed. */
+                packageFamilyName: string;
+                /** A StorePackageUpdateState value that indicates the state of the package that is being downloaded or installed. */
+                packageUpdateState: StorePackageUpdateState;
+                /** The current progress of all package downloads in the request, represented by a value from 0.0 to 1.0. */
+                totalDownloadProgress: number;
+            }
+
+            /** Provides response data for a request to acquire a downloadable content (DLC) package license. */
+            abstract class StoreAcquireLicenseResult  {
+                /** Gets the error code for the request, if the operation encountered an error. */
+                extendedError: WinRTError;
+                /** Gets an object that represents the downloadable content (DLC) package license. */
+                storePackageLicense: StorePackageLicense;
+            }
+
+            /** Provides license info for the current app, including licenses for products that are offered by the app. */
+            abstract class StoreAppLicense {
+                /** Gets the collection of licenses for add-ons that can be used offline (typically durable add-ons), for which the user has entitlements to use. This property does not include licenses for consumable add-ons. */
+                addOnLicenses: Windows.Foundation.Collections.IMapView<string, StoreLicense>;
+                /** Gets the expiration date and time for the app license. */
+                expirationDate: Date;
+                /** Gets complete license data in JSON format. */
+                extendedJsonData: string;
+                /** Gets a value that indicates whether the license is active. */
+                isActive: boolean;
+                /** Gets a value that indicates whether the license is a trial license. */
+                isTrial: boolean;
+                /** Gets a value that indicates whether the current user has an entitlement for the usage-limited trial that is associated with this app license. */
+                isTrialOwnedByThisUser: boolean;
+                /** Gets the Store ID of the licensed app SKU from the Windows Store catalog. */
+                skuStoreId: string;
+                /** Gets the remaining time for the usage-limited trial that is associated with this app license. */
+                trialTimeRemaining: number;
+                /** Gets a unique ID that identifies the combination of the current user and the usage-limited trial that is associated with this app license. */
+                trialUniqueId: string;
+            }
+
+            /** Represents a specific instance of a product SKU that can be purchased. */
+            abstract class StoreAvailability {
+                /** Gets the end date for the current SKU availability. */
+                endDate: Date;
+                /** Gets complete data for the current SKU availability from the Store in JSON format. */
+                extendedJsonData: string;
+                /** Gets price info for the current SKU availability, including the base price, current price, and sale info. */
+                price: StorePrice;
+                /**
+                 * Requests the purchase of the current SKU availability and displays the UI that is used to complete the transaction via the Windows Store.
+                 * @return An asynchronous operation that, on successful completion, returns a StorePurchaseResult object that provides status and error info about the purchase.
+                */
+                requestPurchaseAsync(): Windows.Foundation.IPromiseWithIAsyncOperation<StorePurchaseResult>;
+                /**
+                 * Requests the purchase of the current SKU availability and displays the UI that is used to complete the transaction via the Windows Store. This method provides the option to specify additional details for a specific offer within a large catalog of products that are represented by a single listing in the Windows Store, including the product name to display to the user during the purchase.
+                 * @param {StorePurchaseProperties} storePurchaseProperties An object that specifies additional info for the purchase request, including the product name to display to the user during the purchase.
+                 * @return An asynchronous operation that, on successful completion, returns a StorePurchaseResult object that provides status and error info about the purchase.
+                */
+                requestPurchaseAsync(storePurchaseProperties: StorePurchaseProperties): Windows.Foundation.IPromiseWithIAsyncOperation<StorePurchaseResult>;
+                /** Gets the Store ID of the current SKU availability from the Windows Store catalog. */
+                storeId: string;
+            }
+
+            /** Provides additional data for a product SKU that the user has an entitlement to use. */
+            abstract class StoreCollectionData  {
+                /** Gets the date on which the product SKU was acquired. */
+                acquiredDate: Date;
+                /** Gets the promotion campaign ID that is associated with the product SKU. */
+                campaignId: string;
+                /** Gets the developer offer ID that is associated with the product SKU. */
+                developerOfferId: string;
+                /** Gets the end date of the trial for the product SKU, if the SKU is a trial version or a durable add-on that expires after a set duration. */
+                endDate: Date;
+                /** Gets complete collection data for the product SKU in JSON format. */
+                extendedJsonData: string;
+                /** Gets a value that indicates whether the product SKU is a trial version. */
+                isTrial: boolean;
+                /** Gets the start date of the trial for the product SKU, if the SKU is a trial version or a durable add-on that expires after a set duration. */
+                startDate: Date;
+                /** Gets the remaining trial time for the product SKU. */
+                trialTimeRemaining: number;
+            }
+
+            /** Provides response data for a request that involves a consumable add-on for the current app. */
+            abstract class StoreConsumableResult {
+                /** Gets the remaining balance for the consumable add-on. */
+                balanceRemaining: number;
+                /** Gets the error code for the request, if the operation encountered an error. */
+                extendedError: WinRTError;
+                /** Gets the status of the request. */
+                status: StoreConsumableStatus;
+                /** Gets the tracking ID that was submitted with the ReportConsumableFulfillmentAsync request. */
+                trackingId: string;
+            }
+
+            /** Provides members you can use to access and manage Windows Store-related data for the current app. For example, you can use members of this class to get Windows Store listing and license info for the current app, purchase the current app or products that are offered by the app, or download and install package updates for the app. */
+            abstract class StoreContext {
+                /**
+                 * Acquires a license for the specified downloadable content (DLC) package for the current app.
+                 * @param optionalPackage The DLC package for which to acquire a license.
+                 * @return An asynchronous operation that, on successful completion, returns a StoreAcquireLicenseResult object that contains the license.
+                 */
+                acquireStoreLicenseForOptionalPackageAsync(optionalPackage: Windows.ApplicationModel.Package): Windows.Foundation.IPromiseWithIAsyncOperation<StoreAcquireLicenseResult>;
+                /**
+                 * Gets Store product details for the app or add-on that is associated with the specified package.
+                 * @param productKinds An array of strings that specify the types of Store products that might be associated with the package. For a list of the supported string values, see the ProductKind property.
+                 * @param package A Package that represents the package for which you want to get the corresponding Store product details.
+                 * @return An asynchronous operation that, on successful completion, returns a StoreProductResult object. Use the Product property of this object to access a StoreProduct that contains Store product details for the specified package.
+                 */
+                findStoreProductForPackageAsync(productKinds: Windows.Foundation.Collections.IIterable<string>, package: Windows.ApplicationModel.Package): Windows.Foundation.IPromiseWithIAsyncOperation<StoreProductResult>;
+                /**
+                 * Gets the collection of packages for the current app that have updates available for download from the Windows Store, including optional packages for the app (also called downloadable content or DLC).
+                 * @return An asynchronous operation that, on successful completion, returns a collection of StorePackageUpdate objects that represent the packages that have updates available.
+                 */
+                getAppAndOptionalStorePackageUpdatesAsync(): Windows.Foundation.IPromiseWithIAsyncOperation<StorePackageUpdate>;
+                /**
+                 * Gets license info for the current app, including licenses for add-ons for the current app.
+                 * @return An asynchronous operation that, on successful completion, returns a StoreAppLicense object that contains license info for the current app, including add-on licenses.
+                 */
+                getAppLicenseAsync():  Windows.Foundation.IPromiseWithIAsyncOperation<StoreAppLicense>;
+                /**
+                 * Gets the list of products that can be purchased from within the current app.
+                 * @param productKinds An array of strings that specify the types of products you want to get. For a list of the supported string values, see the ProductKind property.
+                 * @return An asynchronous operation that, on successful completion, returns a StoreProductQueryResult that provides access to the associated products and relevant error info.
+                 */
+                getAssociatedStoreProductsAsync(productKinds: Windows.Foundation.Collections.IIterable<string>): Windows.Foundation.IPromiseWithIAsyncOperation<StoreProductQueryResult>;
+                /**
+                 * Gets the list of products that can be purchased from within the current app. This method supports paging to return the results.
+                 * @param productKinds An array of strings that specify the types of products you want to get. For a list of the supported string values, see the ProductKind property.
+                 * @param maxItemsToRetrievePerPage The maximum number of products to return in each page of results.
+                 * @return An asynchronous operation that, on successful completion, returns a StoreProductPagedQueryResult that provides access to the associated products, relevant error info, and the next page of results.
+                 */
+                getAssociatedStoreProductsWithPagingAsync(productKinds: Windows.Foundation.Collections.IIterable<string>, maxItemsToRetrievePerPage: number): Windows.Foundation.IPromiseWithIAsyncOperation<StoreProductPagedQueryResult>;
+                /**
+                 * Gets the remaining balance for the specified consumable add-on for the current app.
+                 * @param productStoreId The Store ID for the add-on (as provided by the StoreId property of the StoreProduct that represents the add-on).
+                 * @return An asynchronous operation that, on successful completion, returns a StoreConsumableResult that provides the remaining balance and other info.
+                 */
+                getConsumableBalanceRemainingAsync(productStoreId: string): Windows.Foundation.IPromiseWithIAsyncOperation<StoreConsumableResult>;
+                /**
+                 * Retrieves a Windows Store collections ID key that can be used to query for product entitlements or to consume product entitlements that are owned by the current user.
+                 * @param serviceTicket An Azure Active Directory access token that identifies the publisher of the current app. For more information about generating this token, see Manage product entitlements from a service.
+                 * @param publisherUserId An anonymous ID that identifies the current user in the context of services that are managed by the publisher of the current app. If the publisher maintains anonymous user IDs for use in their services, they can use this parameter to correlate these user IDs with the calls they make to Windows Store services. This parameter is optional.
+                 * @return An asynchronous operation that, on successful completion, returns the collections ID key for the current user. This key is valid for 90 days.
+                 */
+                getCustomerCollectionsIdAsync(serviceTicket: string, publisherUserId?: string): Windows.Foundation.IPromiseWithIAsyncOperation<string>;
+                /**
+                 * Retrieves a Windows Store purchase ID key that can be used to grant entitlements for free products on behalf of the current user.
+                 * @param serviceTicket An Azure Active Directory access token that identifies the publisher of the current app. For more information about generating this token, see Manage product entitlements from a service.
+                 * @param publisherUserId An anonymous ID that identifies the current user in the context of services that are managed by the publisher of the current app. If the publisher maintains anonymous user IDs for use in their services, they can use this parameter to correlate these user IDs with the calls they make to Windows Store services. This parameter is optional.
+                 * @return An asynchronous operation that, on successful completion, returns the purchase ID key for the current user. This key is valid for 90 days.
+                 */
+                getCustomerPurchaseIdAsync(serviceTicket: string, publisherUserId?: string): Windows.Foundation.IPromiseWithIAsyncOperation<string>;
+                /**
+                 * Gets a StoreContext object that can be used to access and manage Windows Store-related data for the current user in the context of the current app.
+                 * @return An object that you can use to access and manage Windows Store-related data for the current user.
+                 */
+                static getDefault(): StoreContext;
+                /**
+                 * Gets a StoreContext object that can be used to access and manage Windows Store-related data for the specified user in the context of the current app.
+                 * @param user An object that identifies the user whose Windows Store-related data you want to access and manage.
+                 * @return An object that you can use to access and manage Windows Store-related data for the specified user.
+                 */
+                static getForUser(user: Windows.System.User): StoreContext;
+                /**
+                 * Gets Windows Store listing info for the current app and provides access to a method that you can use to purchase the app for the current user.
+                 * @return An asynchronous operation that, on successful completion, returns a StoreProductResult object that contains Windows Store listing info for the current app and any relevant error info.
+                 */
+                getStoreProductForCurrentAppAsync(): Windows.Foundation.IPromiseWithIAsyncOperation<StoreProductResult>;
+                /**
+                 * Gets Windows Store listing info for the specified products that can be purchased from within the current app.
+                 * @param productKinds An array of strings that specify the types of products for which you want to retrieve listing info. For a list of the supported string values, see the ProductKind property.
+                 * @param storeIds An array of the Store ID strings for the products for which you want to retrieve listing info.
+                 * @return An asynchronous operation that, on successful completion, returns a StoreProductQueryResult object that contains Windows Store listing info for the specified products and any relevant error info.
+                 */
+                getStoreProductsAsync(productKinds: Windows.Foundation.Collections.IIterable<string>, storeIds: Windows.Foundation.Collections.IIterable<string>): Windows.Foundation.IPromiseWithIAsyncOperation<StoreProductQueryResult>;
+                /**
+                 * Gets Windows Store info for the add-ons of the current app for which the user has entitlements to use.
+                 * @param productKinds An array of strings that specify the types of add-ons for which you want to retrieve listing info. For a list of the supported string values, see the ProductKind property.
+                 * @return An asynchronous operation that, on successful completion, returns a StoreProductQueryResult object that contains Windows Store listing info for the add-ons of the current app for which the user has entitlements to use.
+                 */
+                getUserCollectionAsync(productKinds: Windows.Foundation.Collections.IIterable<string>): Windows.Foundation.IPromiseWithIAsyncOperation<StoreProductQueryResult>;
+                /**
+                 * Gets Windows Store info for the add-ons of the current app for which the user has entitlements to use. This method supports paging to return the results.
+                 * @param productKinds An array of strings that specify the types of add-ons for which you want to retrieve listing info. For a list of the supported string values, see the ProductKind property.
+                 * @param maxItemsToRetrievePerPage The maximum number of add-ons to return in each page of results.
+                 * @return An asynchronous operation that, on successful completion, returns a StoreProductPagedQueryResult object that provides access to the Windows Store listing info for the add-ons of the current app for which the user has entitlements to use, as well as the next page of results.
+                 */
+                getUserCollectionWithPagingAsync(productKinds: Windows.Foundation.Collections.IIterable<string>, maxItemsToRetrievePerPage: number): Windows.Foundation.IPromiseWithIAsyncOperation<StoreProductPagedQueryResult>;
+                /** Raised when the status of the app's license changes (for example, the trial period has expired or the user has purchased the full version of the app). */
+                onofflinelicenseschanged: Windows.Foundation.TypedEventHandler<StoreContext, object>;
+                /**
+                 * Reports a consumable add-on for the current app as fulfilled in the Windows Store.
+                 * @param productStoreId The Store ID of the consumable add-on that you want to report as fulfilled.
+                 * @param quantity The number of units of the consumable add-on that you want to report as fulfilled. For a Store-managed consumable (that is, a consumable where Microsoft keeps track of the balance), specify the number of units that have been consumed. For a developer-managed consumable (that is, a consumable where the developer keeps track of the balance), specify 1.
+                 * @param trackingId A developer-supplied GUID that identifies the specific transaction that the fulfillment operation is associated with for tracking purposes. For more information, see the remarks.
+                 * @return An asynchronous operation that, on successful completion, returns a StoreConsumableResult object that contains info about the fulfillment operation, such as the remaining balance of add-on units.
+                 */
+                reportConsumableFulfillmentAsync(productStoreId: string, quantity: number, trackingId: string): Windows.Foundation.IPromiseWithIAsyncOperation<StoreConsumableResult>;
+                /**
+                 * Downloads and installs the specified downloadable content (DLC) packages for the current app from the Windows Store.
+                 * @param storeIds The product IDs of the add-on packages to install.
+                 * @return An object that the caller can observe to track progress and completion for the operation. On successful completion, the result is a StorePackageUpdateResult object that provides info about the package updates.
+                 */
+                requestDownloadAndInstallStorePackagesAsync(storeIds: Windows.Foundation.Collections.IIterable<string>): Windows.Foundation.IPromiseWithIAsyncOperationWithProgress<StorePackageUpdateResult, StorePackageUpdateStatus>;
+                /**
+                 * Downloads and installs the specified package updates for the current app from the Windows Store.
+                 * @param storePackageUpdates The set of StorePackageUpdate objects that represent the updated packages to download and install.
+                 * @return An object that the caller can observe to track progress and completion for the operation. On successful completion, the result is a StorePackageUpdateResult object that provides info about the package updates.
+                 */
+                requestDownloadAndInstallStorePackageUpdatesAsync(storePackageUpdates: Windows.Foundation.Collections.IIterable<StorePackageUpdate>): Windows.Foundation.IPromiseWithIAsyncOperationWithProgress<StorePackageUpdateResult, StorePackageUpdateStatus>;
+                /**
+                 * Downloads the specified package updates for the current app from the Windows Store.
+                 * @param storePackageUpdates The set of StorePackageUpdate objects that represent the updated packages to download.
+                 * @return An object that the caller can observe to track progress and completion for the operation. On successful completion, the result is a StorePackageUpdateResult object that provides info about the package updates.
+                 */
+                requestDownloadStorePackageUpdatesAsync(storePackageUpdates: Windows.Foundation.Collections.IIterable<StorePackageUpdate>): Windows.Foundation.IPromiseWithIAsyncOperationWithProgress<StorePackageUpdateResult, StorePackageUpdateStatus>;
+                /**
+                 * Requests the purchase for the specified app or add-on and displays the UI that is used to complete the transaction via the Windows Store.
+                 * @param storeId The Store ID of the app or the add-on that you want to purchase for the current user.
+                 * @return An asynchronous operation that, on successful completion, returns a StorePurchaseResult object that provides status and error info about the purchase.
+                 */
+                requestPurchaseAsync(storeId: string): Windows.Foundation.IPromiseWithIAsyncOperation<StorePurchaseResult>;
+                /**
+                 * Requests the purchase for the specified app or add-on and displays the UI that is used to complete the transaction via the Windows Store. This method provides the option to specify additional details for a specific offer within a large catalog of products that are represented by a single listing in the Windows Store, including the product name to display to the user during the purchase.
+                 * @param storeId The Store ID of the app or the add-on that you want to purchase for the current user.
+                 * @param storePurchaseProperties An object that specifies additional info for the purchase request, including the product name to display to the user during the purchase.
+                 * @return An asynchronous operation that, on successful completion, returns a StorePurchaseResult object that provides status and error info about the purchase.
+                 */
+                requestPurchaseAsync(storeId: string, storePurchaseProperties: StorePurchaseProperties): Windows.Foundation.IPromiseWithIAsyncOperation<StorePurchaseResult>;
+                /** Gets an object that provides info about the current user. */
+                user: Windows.System.User;
+            }
+
+            /** Represents an image that is associated with a product listing in the Windows Store. */
+            abstract class StoreImage {
+                /** Gets the caption for the image. */
+                caption: string;
+                /** Gets the height of the image, in pixels. */
+                height: number;
+                /** Gets the tag for the image. */
+                imagePurposeTag: string;
+                /** Gets the URI of the image. */
+                uri: Windows.Foundation.Uri;
+                /** Gets the width of the image, in pixels. */
+                width: number;
+            }
+
+            /** Provides license info for an add-on that is associated with the current app. */
+            abstract class StoreLicense {
+                /** Gets the expiration date and time for the add-on license. */
+                expirationDate: Date;
+                /** Gets complete license data in JSON format. */
+                extendedJsonData: string;
+                /** Gets in the product ID for the add-on. */
+                inAppOfferToken: string;
+                /** Gets a value that indicates whether the add-on license is active. */
+                isActive: boolean;
+                /** Gets the Store ID of the licensed add-on SKU from the Windows Store catalog. */
+                skuStoreId: string;
+            }
+
+            /** Provides license info for a downloadable content (DLC) package for the current app. */
+            abstract class StorePackageLicense {
+                /** Closes and releases any resources used by this StorePackageLicense. */
+                close(): void;
+                /** Gets a value that indicates whether the license is valid. */
+                isValid: boolean;
+                /** Raised when user no longer has rights to the license on the current device (for example, the user has acquired the license on a different device). */
+                onlicenselost: Windows.Foundation.TypedEventHandler<StorePackageLicense, object>;
+                /** Gets the downloadable content (DLC) package that is associated with the license. */
+                package: Windows.ApplicationModel.Package;
+                /** Releases the license for the downloadable content (DLC) package. */
+                releaseLicense(): void;
+            }
+
+            /** Provides info about a package for the current app that has an update available for download from the Windows Store. */
+            abstract class StorePackageUpdate {
+                /** Gets a value that indicates whether the package that has an update available for download from the Windows Store is a mandatory package, as specified by the developer in the Windows Dev Center dashboard. */
+                mandatory: boolean;
+                /** Gets the package that has an update available for download from the Windows Store. */
+                package: Windows.ApplicationModel.Package;
+            }
+
+            /** Provides info about a completed package update request for the current app. */
+            abstract class StorePackageUpdateResult {
+                /** Gets the state of the completed package update request. */
+                overallState: StorePackageUpdateState;
+                /** Gets info about the status of each of the package updates that are associated with the completed request. */
+                storePackageUpdateStatuses: Windows.Foundation.Collections.IVectorView<StorePackageUpdateStatus>;
+            }
+
+            /** Contains pricing info for a product listing in the Windows Store. */
+            abstract class StorePrice {
+                /** Gets the ISO 4217 currency code for the market of the current user. */
+                currencyCode: string;
+                /** Gets the base price for the product with the appropriate formatting for the market of the current user. */
+                formattedBasePrice: string;
+                /** Gets the purchase price for the product with the appropriate formatting for the market of the current user. */
+                formattedPrice: string;
+                /** Gets the recurring price for the product with the appropriate formatting for the market of the current user, if recurring billing is enabled for this product. */
+                formattedRecurrencePrice: string;
+                /** Gets a value that indicates whether the product is on sale. */
+                isOnSale: boolean;
+                /** Gets the end date for the sale period for the product, if the product is on sale. */
+                saleEndDate: Date;
+            }
+
+            /** Represents a product that is available in the Windows Store. */
+            abstract class StoreProduct {
+                /** Gets the product description from the Windows Store listing. */
+                description: string;
+                /** Gets complete data for the product from the Store in JSON format. */
+                extendedJsonData: string;
+                /**
+                 * Indicates whether any SKU of this product is installed on the current device. This method is intended to be used for products that have downloadable content (DLC).
+                 * @return An asynchronous operation that, on successful completion, returns true if a SKU of this product is installed on the current device; otherwise, false.
+                 */
+                getIsAnySkuInstalledAsync(): Windows.Foundation.IPromiseWithIAsyncOperation<boolean>;
+                /** Gets a value that indicates whether the product has optional downloadable content (DLC). */
+                hasDigitalDownload: boolean;
+                /** Gets the images from the Windows Store listing for the product. */
+                images: Windows.Foundation.Collections.IVectorView<StoreImage>;
+                /** Gets the product ID for this product, if the current StoreProduct represents an add-on. */
+                inAppOfferToken: string;
+                /** Gets a value that indicates whether the current user has an entitlement to use the default SKU of the product. */
+                isInUserCollection: boolean;
+                /** Gets the keywords that are associated with the product in the Windows Dev Center dashboard. This property only applies to StoreProduct objects that represent add-ons. These strings correspond to the value of the Keywords field in the properties page for the add-on in the Windows Dev Center dashboard. */
+                keywords: Windows.Foundation.Collections.IVectorView<string>;
+                /** Gets the language for the data in the Windows Store listing for the product. */
+                language: string;
+                /** Gets the URI to the Windows Store listing for the product. */
+                linkUri: Windows.Foundation.Uri;
+                /** Gets the price for the default SKU and availability for the product. */
+                price: StorePrice;
+                /** Gets the type of the product. These values are currently supported: Application, Game, Consumable, UnmanagedConsumable, and Durable. */
+                productKind: string;
+                /**
+                 * Requests the purchase of the default SKU and availability for the product and displays the UI that is used to complete the transaction via the Windows Store.
+                 * @return An asynchronous operation that, on successful completion, returns a StorePurchaseResult object that provides status and error info about the purchase.
+                 */
+                requestPurchaseAsync(): Windows.Foundation.IPromiseWithIAsyncOperation<StorePurchaseResult>;
+                /**
+                 * Requests the purchase of the default SKU and availability for the product and displays the UI that is used to complete the transaction via the Windows Store. This method provides the option to specify additional details for a specific offer within a large catalog of products that are represented by a single listing in the Windows Store, including the product name to display to the user during the purchase.
+                 * @param storePurchaseProperties An object that specifies additional info for the purchase request, including the product name to display to the user during the purchase.
+                 * @return An asynchronous operation that, on successful completion, returns a StorePurchaseResult object that provides status and error info about the purchase.
+                 */
+                requestPurchaseAsync(storePurchaseProperties: StorePurchaseProperties): Windows.Foundation.IPromiseWithIAsyncOperation<StorePurchaseResult>;
+                /** Gets the list of available SKUs for the product. */
+                skus: Windows.Foundation.Collections.IVectorView<StoreSku>;
+                /** Gets the Store ID for this product. */
+                storeId: string;
+                /** Gets the product title from the Windows Store listing. */
+                title: string;
+                /** Gets the videos from the Windows Store listing for the product. */
+                videos: Windows.Foundation.Collections.IVectorView<StoreVideo>;
+            }
+
+            /** Provides response data for a paged request to retrieve details about products that can be purchased from within the current app. */
+            abstract class StoreProductPagedQueryResult {
+                /** Gets the error code for the request, if the operation encountered an error. */
+                extendedError: WinRTError;
+                /**
+                 * Returns the next page of results. To determine if there are more pages of results, use the HasMoreResults property.
+                 * @return An asynchronous operation that, on successful completion, returns a StoreProductPagedQueryResult object that provides the next page of results.
+                 */
+                getNextAsync(): Windows.Foundation.IPromiseWithIAsyncOperation<StoreProductPagedQueryResult>;
+                /** Gets a value that indicates whether there are additional pages of results. To get the next page of results, use the GetNextAsync method. */
+                hasMoreResults: boolean;
+                /** Gets the collection of products returned by the request. */
+                products: Windows.Foundation.Collections.IMapView<string, StoreProduct>;
+            }
+
+            /** Provides response data for a request to retrieve details about products that can be purchased from within the current app. */
+            abstract class StoreProductQueryResult {
+                /** Gets the error code for the request, if the operation encountered an error. */
+                extendedError: WinRTError;
+                /** Gets the collection of products returned by the request. */
+                products: Windows.Foundation.Collections.IMapView<string, StoreProduct>;
+            }
+
+            /** Provides response data for a request to retrieve details about the current app. */
+            abstract class StoreProductResult {
+                /** Gets the error code for the request, if the operation encountered an error. */
+                extendedError: WinRTError;
+                /** Gets info about the current app. */
+                product: StoreProduct;
+            }
+
+            /** Contains additional details that you can pass to a purchase request for a product, including the product name to display to the user during the purchase. */
+            class StorePurchaseProperties {
+                /** Initializes a new instance of the StorePurchaseProperties class. */
+                constructor();
+                /** Initializes a new instance of the StorePurchaseProperties class. This overload provides the option to specify the product name that is displayed to the user during the purchase.
+                 * @param name The product name that is displayed to the user during the purchase.
+                 */
+                constructor(name: string);
+                /** Gets or sets a JSON-formatted string that contains extended data to pass with the purchase request to the Windows Store. */
+                extendedJsonData: string;
+                /** Gets or sets the product name that is displayed to the user during the purchase. The specified name appears in the title bar of the purchase UI. */
+                name: string;
+            }
+
+            /** Provides response data for a request to purchase an app or product that is offered by the app. */
+            abstract class StorePurchaseResult {
+                /** Gets the error code for the purchase request, if the operation encountered an error. */
+                extendedError: WinRTError;
+                /** Gets the status of the purchase request. */
+                status: StorePurchaseStatus;
+            }
+
+            /** Provides a helper method that can be used to send requests to the Windows Store for operations that do not yet have a corresponding API available in the Windows SDK. */
+            abstract class StoreRequestHelper {
+                /**
+                 * Sends the specified request to the Windows Store with the provided context and parameters.
+                 * @param context An object that specifies the user for which to perform the operation. If your app is a single-user app (that is, it runs only in the context of the user that launched the app), use the StoreContext.GetDefault method to get a StoreContext object that you can use to send a request that operates in the context of the user. If your app is a multi-user app, use the StoreContext.GetForUser method to get a StoreContext object that you can use to send a request that operates in the context of a specific user.
+                 * @param requestKind A value that identifies the request that you want to send to the Windows Store.
+                 * @param parametersAsJson A JSON-formatted string that contains the arguments to pass to the request.
+                 * @return An asynchronous operation that, on successful completion, returns a StoreSendRequestResult object that provides status and error info about the request.
+                 */
+                static sendRequestAsync(context: StoreContext, requestKind: number, parametersAsJson: string): Windows.Foundation.IPromiseWithIAsyncOperation<StoreSendRequestResult>;
+            }
+
+            /** Provides response data for a request that is sent to the Windows Store. */
+            abstract class StoreSendRequestResult {
+                /** Gets the error code for the request, if the operation encountered an error. */
+                extendedError: WinRTError;
+                /** Gets the HTTP status code for the request. */
+                httpStatusCode: Windows.Web.Http.HttpStatusCode;
+                /** Gets the response data for the request. */
+                response: string;
+            }
+
+            /** Provides info for a SKU of a product in the Windows Store. */
+            abstract class StoreSku {
+                /** Gets the availabilities for the current product SKU. Each product SKU can have one or more availabilities that have different prices. */
+                availabilities: Windows.Foundation.Collections.IVectorView<StoreAvailability>;
+                /** Gets the list of Store IDs for the apps or add-ons that are bundled with this product SKU. */
+                bundledSkus: Windows.Foundation.Collections.IVectorView<string>;
+                /** Gets additional data for the current product SKU, if the user has an entitlement to use the SKU. */
+                collectionData: StoreCollectionData;
+                /** Gets the custom developer data string (also called a tag) that contains custom information about the add-on that this product SKU represents. This string corresponds to the value of the Custom developer data field in the properties page for the add-on in the Windows Dev Center dashboard. */
+                customDeveloperData: string;
+                /** Gets the product SKU description from the Windows Store listing. */
+                description: string;
+                /** Gets complete data for the current product SKU from the Store in JSON format. */
+                extendedJsonData: string;
+                /**
+                 * Indicates whether this product SKU is installed on the current device.
+                 * @return An asynchronous operation that, on successful completion, returns true if this product SKU is installed on the current device; otherwise, false.
+                 */
+                getIsInstalledAsync(): Windows.Foundation.IPromiseWithIAsyncOperation<boolean>;
+                /** Gets the images from the Windows Store listing for the product SKU. */
+                images: Windows.Foundation.Collections.IVectorView<StoreImage>;
+                /** Gets a value that indicates whether the current user has an entitlement to use the current product SKU. */
+                isInUserCollection: boolean;
+                /** Gets a value that indicates whether the current product SKU is a subscription with recurring billing. For more information about the subscription, see the SubscriptionInfo property. */
+                isSubscription: boolean;
+                /** Gets a value that indicates whether the current product SKU is a trial SKU. */
+                isTrial: boolean;
+                /** Gets the language for the data in the Windows Store listing for the product SKU. */
+                language: string;
+                /** Gets the price of the default availability for this product SKU. */
+                price: StorePrice;
+                /**
+                 * Requests the purchase of the product SKU and displays the UI that is used to complete the transaction via the Windows Store.
+                 * @return An asynchronous operation that, on successful completion, returns a StorePurchaseResult object that provides status and error info about the purchase.
+                 */
+                requestPurchaseAsync(): Windows.Foundation.IPromiseWithIAsyncOperation<StorePurchaseResult>;
+                /**
+                 * Requests the purchase of the product SKU and displays the UI that is used to complete the transaction via the Windows Store. This method provides the option to specify additional details for a specific offer within a large catalog of products that are represented by a single listing in the Windows Store, including the product name to display to the user during the purchase.
+                 * @param storePurchaseProperties An object that specifies additional info for the purchase request, including the product name to display to the user during the purchase.
+                 * @return An asynchronous operation that, on successful completion, returns a StorePurchaseResult object that provides status and error info about the purchase.
+                 */
+                requestPurchaseAsync(storePurchaseProperties: StorePurchaseProperties): Windows.Foundation.IPromiseWithIAsyncOperation<StorePurchaseResult>;
+                /** Gets the Store ID of this product SKU. */
+                storeId: string;
+                /** Gets subscription information for this product SKU, if this product SKU is a subscription with recurring billing. To determine whether this product SKU is a subscription, use the IsSubscription property. */
+                subscriptionInfo: StoreSubscriptionInfo;
+                /** Gets the product SKU title from the Windows Store listing. */
+                title: string;
+                /** Gets the videos from the Windows Store listing for the product SKU. */
+                videos: Windows.Foundation.Collections.IVectorView<StoreVideo>;
+            }
+
+            /** Provides subscription info for a product SKU that represents a subscription with recurring billing. */
+            abstract class StoreSubscriptionInfo {
+                /** Gets the duration of the billing period for a subscription, in the units specified by the BillingPeriodUnit property. */
+                billingPeriod: number;
+                /** Gets the units of the billing period for a subscription. */
+                billingPeriodUnit: StoreDurationUnit;
+                /** Gets a value that indicates whether the subscription contains a trial period. */
+                hasTrialPeriod: boolean;
+                /** Gets the duration of the trial period for the subscription, in the units specified by the TrialPeriodUnit property. To determine whether the subscription has a trial period, use the HasTrialPeriod property. */
+                trialPeriod: number;
+                /** Gets the units of the trial period for the subscription. */
+                trialPeriodUnit: StoreDurationUnit;
+            }
+
+            /** Represents a video that is associated with a product listing in the Windows Store. */
+            abstract class StoreVideo {
+                /** Gets the caption for the video. */
+                caption: string;
+                /** Gets the height of the video, in pixels. */
+                height: number;
+                /** Gets the preview image that is displayed for the video. */
+                previewImage: StoreImage;
+                /** Gets the URI of the video. */
+                uri: Windows.Foundation.Uri;
+                /** Gets the tag for the video. */
+                videoPurposeTag: string;
+                /** Gets the width of the video, in pixels. */
+                width: number;
             }
         }
     }

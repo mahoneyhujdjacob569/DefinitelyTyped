@@ -187,9 +187,13 @@ declare namespace webpack {
         sourcePrefix?: string;
         /** This option enables cross-origin loading of chunks. */
         crossOriginLoading?: string | boolean;
+        /** A Constructor to a custom hash function. You can provide a non-crypto hash function for performance reasons */
+        hashFunction?: (algorithm: string, options?: any) => any;
+        /** Allow to choose the global object reference in runtime exitCode. */
+        globalObject?: any;
     }
 
-    interface BaseModule {
+    interface Module {
         /** A array of applied pre loaders. */
         preLoaders?: Rule[];
         /** A array of applied post loaders. */
@@ -208,17 +212,9 @@ declare namespace webpack {
         wrappedContextRecursive?: boolean;
         wrappedContextCritical?: boolean;
         strictExportPresence?: boolean;
-    }
-    interface OldModule extends BaseModule {
-        /** An array of automatically applied loaders. */
-        loaders: Rule[];
-    }
-    interface NewModule extends BaseModule {
         /** An array of rules applied for modules. */
         rules: Rule[];
     }
-
-    type Module = OldModule | NewModule;
 
     interface Resolve {
         /**
@@ -381,7 +377,10 @@ declare namespace webpack {
         options?: { [name: string]: any };
     }
     type Loader = string | OldLoader | NewLoader;
-
+    interface ParserOptions {
+        [optName: string]: any;
+        system?: boolean;
+    }
     /**
      * There are direct and delegate rules. Direct Rules need a test, Delegate rules delegate to subrules bringing their own.
      * Direct rules can optionally contain delegate keys (oneOf, rules).
@@ -421,11 +420,17 @@ declare namespace webpack {
          * For each different parser options object a new parser is created and plugins can apply plugins depending on the parser options.
          * Many of the default plugins apply their parser plugins only if a property in the parser options is not set or true.
          */
-        parser?: { [optName: string]: any };
+        parser?: ParserOptions;
         /** An array of Rules that is also used when the Rule matches. */
         rules?: Rule[];
         /** An array of Rules from which only the first matching Rule is used when the Rule matches. */
         oneOf?: Rule[];
+        /** Configures module resolving. */
+        resolve?: Resolve;
+        /** Configures the module type. */
+        type?: "javascript/auto" | "javascript/esm" | "javascript/dynamic" | "json" | "webassembly/experimental";
+        /** TODO: Update this when the v4 documentation is complete. */
+        sideEffects?: any;
     }
     interface BaseDirectRule extends BaseRule {
         /** A condition that must be met */
@@ -884,6 +889,7 @@ declare namespace webpack {
         constructor(options: any);
     }
 
+    /** @deprecated use config.optimization.namedModules */
     class NamedModulesPlugin extends Plugin {
         constructor();
     }
@@ -892,15 +898,12 @@ declare namespace webpack {
         constructor(nameResolver?: (chunk: any) => string | null);
     }
 
+    /** @deprecated use config.optimization.noEmitOnErrors */
     class NoEmitOnErrorsPlugin extends Plugin {
         constructor();
     }
 
     /** @deprecated use webpack.NoEmitOnErrorsPlugin */
-    class NoErrorsPlugin extends Plugin {
-        constructor();
-    }
-
     class NormalModuleReplacementPlugin extends Plugin {
         constructor(resourceRegExp: any, newResource: any);
     }
@@ -954,6 +957,7 @@ declare namespace webpack {
     }
 
     namespace optimize {
+        /** @deprecated use config.optimization.concatenateModules */
         class ModuleConcatenationPlugin extends Plugin { }
         class AggressiveMergingPlugin extends Plugin {
             constructor(options?: AggressiveMergingPlugin.Options);
@@ -977,62 +981,6 @@ declare namespace webpack {
                  * Defaults to false.
                  */
                 moveToParents?: boolean;
-            }
-        }
-
-        class CommonsChunkPlugin extends Plugin {
-            constructor(options?: CommonsChunkPlugin.Options);
-        }
-
-        namespace CommonsChunkPlugin {
-            type MinChunksFn = (module: any, count: number) => boolean;
-
-            interface Options {
-                /**
-                 * The chunk name of the commons chunk. An existing chunk can be selected by passing a name of an existing chunk.
-                 * If an array of strings is passed this is equal to invoking the plugin multiple times for each chunk name.
-                 * If omitted and `options.async` or `options.children` is set all chunks are used,
-                 * otherwise `options.filename` is used as chunk name.
-                 */
-                name?: string;
-                names?: string[];
-
-                /**
-                 * The filename template for the commons chunk. Can contain the same placeholders as `output.filename`.
-                 * If omitted the original filename is not modified (usually `output.filename` or `output.chunkFilename`).
-                 */
-                filename?: string;
-
-                /**
-                 * The minimum number of chunks which need to contain a module before it's moved into the commons chunk.
-                 * The number must be greater than or equal 2 and lower than or equal to the number of chunks.
-                 * Passing `Infinity` just creates the commons chunk, but moves no modules into it.
-                 * By providing a `function` you can add custom logic. (Defaults to the number of chunks)
-                 */
-                minChunks?: number | MinChunksFn;
-
-                /**
-                 * Select the source chunks by chunk names. The chunk must be a child of the commons chunk.
-                 * If omitted all entry chunks are selected.
-                 */
-                chunks?: string[];
-
-                /**
-                 * If `true` all children of the commons chunk are selected
-                 */
-                children?: boolean;
-
-                /**
-                 * If `true` a new async commons chunk is created as child of `options.name` and sibling of `options.chunks`.
-                 * It is loaded in parallel with `options.chunks`. It is possible to change the name of the output file
-                 * by providing the desired string instead of `true`.
-                 */
-                async?: boolean | string;
-
-                /**
-                 * Minimum size of all common module before a commons chunk is created.
-                 */
-                minSize?: number;
             }
         }
 
@@ -1253,11 +1201,6 @@ declare namespace webpack {
             inputValue: any;
 
             /**
-             * The options passed to the Compiler.
-             */
-            options: any;
-
-            /**
              * A boolean flag. It is set when in debug mode.
              */
             debug: boolean;
@@ -1311,6 +1254,9 @@ declare namespace webpack {
              * Hacky access to the Module object being loaded.
              */
             _module: any;
+
+            /** Flag if HMR is enabled */
+            hot: boolean;
         }
     }
 

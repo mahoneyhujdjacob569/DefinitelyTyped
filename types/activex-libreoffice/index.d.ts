@@ -4,6 +4,8 @@
 // Definitions: https://github.com/DefinitelyTyped/DefinitelyTyped
 // TypeScript Version: 2.3
 
+/// <reference types="activex-interop" />
+
 declare class type {
     private typekey: type;
 }
@@ -11,9 +13,6 @@ declare class type {
 declare class sequence<T = any> {
     private typekey: sequence<T>;
 }
-
-// tslint:disable-next-line no-empty-interface
-interface SafeArray<T = any> {}
 
 declare namespace com.sun.star {
     namespace accessibility {

@@ -1,6 +1,9 @@
 // Type definitions for restify 7.2
 // Project: https://github.com/restify/node-restify
-// Definitions by: Bret Little <https://github.com/blittle>, Steve Hipwell <https://github.com/stevehipwell>, Leandro Almeida <https://github.com/leanazulyoro>, Mitchell Bundy <https://github.com/mgebundy>
+// Definitions by: Bret Little <https://github.com/blittle>
+//                 Steve Hipwell <https://github.com/stevehipwell>
+//                 Leandro Almeida <https://github.com/leanazulyoro>
+//                 Mitchell Bundy <https://github.com/mgebundy>
 // Definitions: https://github.com/DefinitelyTyped/DefinitelyTyped
 // TypeScript Version: 2.2
 
@@ -102,7 +105,7 @@ export interface Server extends http.Server {
      * Wraps node's close().
      * @param     callback optional callback to invoke when done.
      */
-    close(callback?: Function): any;
+    close(callback?: () => any): any;
 
     /**
      * Returns the number of currently inflight requests.
@@ -254,10 +257,10 @@ export interface Server extends http.Server {
 
     /** enable DTrace support */
     dtrace: boolean;
-    
+
     /** Custom response formatters */
     formatters: Formatters;
-    
+
     /** Prevents calling next multiple times */
     onceNext: boolean;
 
@@ -273,10 +276,10 @@ export interface Server extends http.Server {
 
     http2?: boolean;
 
-    ca: ServerOptions['ca']
+    ca: ServerOptions['ca'];
 
-    certificate: ServerOptions['certificate']
-    
+    certificate: ServerOptions['certificate'];
+
     key: ServerOptions['key'];
 
     passphrase: ServerOptions['passphrase'] | null;
@@ -292,16 +295,16 @@ export interface ChainOptions {
 
 export interface Chain {
     /** Get handlers of a chain instance */
-    getHandlers(): Function[];
+    getHandlers(): RequestHandler[];
 
     /** Utilize the given middleware `handler` */
-    add(handler: Function): void;
+    add(handler: RequestHandler): void;
 
     /** Returns the number of handlers */
     count(): number;
 
     /** Handle server requests, punting them down the middleware stack. */
-    run(req: Request, res: Response, done: Function): void;
+    run(req: Request, res: Response, done: () => any): void;
 
     /** Prevents calling next multiple times */
     onceNext: boolean;
@@ -346,11 +349,11 @@ export interface RouterOptions {
 
     ignoreTrailingSlash?: boolean;
 
-    registry?: RouterRegistryRadix; 
+    registry?: RouterRegistryRadix;
 }
 
-export interface Router {
-    constructor(options: RouterOptions): void;
+export class Router {
+    constructor(options: RouterOptions);
 
     /**
      * Lookup for route
@@ -384,7 +387,7 @@ export interface Router {
     /**
      * Default route, when no route found
      */
-    defaultRoute(req: Request, res: Response, next: Function): void;
+    defaultRoute(req: Request, res: Response, next: Next): void;
 
     /**
      * toString() serialization.
@@ -808,21 +811,11 @@ export interface Response extends http.ServerResponse {
      * redirect is sugar method for redirecting.
      * res.redirect({...}, next);
      * `next` is mandatory, to complete the response and trigger audit logger.
-     * @param    url to redirect to
+     * @param    url to redirect to or options object to configure a redirect or
      * @param    next - mandatory, to complete the response and trigger audit logger
      * @emits    redirect
      */
-    redirect(url: string, next: Next): void;
-
-    /**
-     * redirect is sugar method for redirecting.
-     * res.redirect({...}, next);
-     * `next` is mandatory, to complete the response and trigger audit logger.
-     * @param    opts - options object to configure a redirect
-     * @param    next - mandatory, to complete the response and trigger audit logger
-     * @emits    redirect
-     */
-    redirect(opts: RedirectOptions, next: Next): void;
+    redirect(opts: string | RedirectOptions, next: Next): void;
 
     /** HTTP status code. */
     code: number;
@@ -870,7 +863,7 @@ export interface RedirectOptions {
      * by default, will merge the two.
      */
     overrideQuery?: boolean;
-    
+
     /**
      * if true, sets 301. defaults to 302.
      */
@@ -961,7 +954,7 @@ export interface ServerUpgradeResponse {
      * Ends the response
      */
     end(): boolean;
-    
+
     /**
      * Write to the response.
      */

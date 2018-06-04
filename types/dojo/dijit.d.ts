@@ -29946,7 +29946,7 @@ declare module dijit {
          * 
          * @param aroundNode             
          */
-        hide(aroundNode: any): any;
+        static hide(aroundNode: any): any;
         /**
          * Return true if this widget can currently be focused
          * and false if not
@@ -30107,7 +30107,7 @@ declare module dijit {
          * @param rtl               OptionalCorresponds to WidgetBase.dir attribute, where false means "ltr" and truemeans "rtl"; specifies GUI direction, not text direction.             
          * @param textDir               OptionalCorresponds to WidgetBase.textdir attribute; specifies direction of text.             
          */
-        show(innerHTML: String, aroundNode: Object, position: String[], rtl: boolean, textDir: String): any;
+        static show(innerHTML: String, aroundNode: Object, position?: String[], rtl?: boolean, textDir?: String): any;
         /**
          * 
          */

@@ -37,7 +37,8 @@ import {
     Calendar,
     MailComposer,
     Location,
-    Updates
+    Updates,
+    MediaLibrary
 } from 'expo';
 
 const reverseGeocode: Promise<Location.GeocodeData[]> = Location.reverseGeocodeAsync({

@@ -293,7 +293,7 @@ function testTypedSpy() {
         foo(a: number, b: string): number {
             return 3;
         }
-    }
+    };
 
     const instance = new cls();
     const spy = sinon.spy(instance, 'foo');

@@ -19,6 +19,6 @@
     },
     "files": [
         "index.d.ts",
-        "twitter-tests.ts"
+        "twitter-for-web-tests.ts"
     ]
 }

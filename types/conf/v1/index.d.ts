@@ -6,26 +6,26 @@
 // TypeScript Version: 2.3
 
 interface Options<T> {
-	defaults?: {[key: string]: T};
-	configName?: string;
-	projectName?: string;
-	cwd?: string;
+    defaults?: { [key: string]: T };
+    configName?: string;
+    projectName?: string;
+    cwd?: string;
 }
 
 declare class Conf<T = any> implements Iterable<[string, T]> {
-	store: {[key: string]: T};
+    store: { [key: string]: T };
     readonly path: string;
-	readonly size: number;
+    readonly size: number;
 
-	constructor(options?: Options<T>);
-	get(key: string, defaultValue?: T): T;
-	set(key: string, val: T): void;
-	set(object: {[key: string]: T}): void;
-	has(key: string): boolean;
-	delete(key: string): void;
-	clear(): void;
-	onDidChange(key: string, callback: (oldVal: any, newVal: any) => void): void;
-	[Symbol.iterator](): Iterator<[string, T]>;
+    constructor(options?: Options<T>);
+    get(key: string, defaultValue?: T): T;
+    set(key: string, val: T): void;
+    set(object: { [key: string]: T }): void;
+    has(key: string): boolean;
+    delete(key: string): void;
+    clear(): void;
+    onDidChange(key: string, callback: (oldVal: any, newVal: any) => void): void;
+    [Symbol.iterator](): Iterator<[string, T]>;
 }
 
 export = Conf;

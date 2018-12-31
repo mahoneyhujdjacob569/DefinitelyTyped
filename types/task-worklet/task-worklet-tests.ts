@@ -5,16 +5,16 @@ interface Fetcher {
   (input: RequestInfo, init?: RequestInit): Promise<Response>;
 }
 
-const unsafe = new TaskQueue();                                       // $ExpectType TaskQueue<any>
-const withEmptyOptions = new TaskQueue({});                           // $ExpectType TaskQueue<any>
-const withValidOptions = new TaskQueue({ size: 2 });                  // $ExpectType TaskQueue<any>
+const unsafe = new TaskQueue();                                       // $ExpectType TaskQueue
+const withEmptyOptions = new TaskQueue({});                           // $ExpectType TaskQueue
+const withValidOptions = new TaskQueue({ size: 2 });                  // $ExpectType TaskQueue
 
-const queue = new TaskQueue<Fetcher>();                               // $ExpectType TaskQueue<Fetcher>
+const queue = new TaskQueue();                                        // $ExpectType TaskQueue
 queue.addModule('/fetcher-worklet.js');                               // $ExpectType Promise<void>
-const task = queue.postTask<Fetcher>('fetch', 'https://example.com'); // $ExpectType Task<Promise<Response>>
+const task = queue.postTask('fetch', 'https://example.com');          // $ExpectType Task
 
 async () => {
-  const result = await task.result;                                   // $ExpectType Response
+  const result = await task.result;                                   // $ExpectType any
   const id = task.id;                                                 // $ExpectType number
   const state = task.state;                                           // $ExpectType State
 };

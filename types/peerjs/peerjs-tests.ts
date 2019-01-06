@@ -40,7 +40,7 @@ var connection = peerById.connect("id", {
     metadata: {message: 'hi i want to chat with you!'}
 });
 
-var call = peerById.call('callto-id', (<any>window).localStream);
+var call = peerById.call('callto-id', (window as any).localStream);
 
 var openHandler=()=> console.log("open");
 peerById.on("open", openHandler);

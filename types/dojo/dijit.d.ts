@@ -2855,7 +2855,7 @@ declare module dijit {
         get(property:"ownerDocument"): Object;
         watch(property:"ownerDocument", callback:{(property?:string, oldValue?:Object, newValue?: Object):void}) :{unwatch():void}
         /**
-         * A parameter needed by RadioGroupSlide only. An optional paramter to force
+         * A parameter needed by RadioGroupSlide only. An optional parameter to force
          * the ContentPane to slide in from a set direction. Defaults
          * to "random", or specify one of "top", "left", "right", "bottom"
          * to slideFrom top, left, right, or bottom.
@@ -6801,7 +6801,7 @@ declare module dijit {
         get(property:"searchContainerNode"): boolean;
         watch(property:"searchContainerNode", callback:{(property?:string, oldValue?:boolean, newValue?: boolean):void}) :{unwatch():void}
         /**
-         * A parameter needed by RadioGroupSlide only. An optional paramter to force
+         * A parameter needed by RadioGroupSlide only. An optional parameter to force
          * the ContentPane to slide in from a set direction. Defaults
          * to "random", or specify one of "top", "left", "right", "bottom"
          * to slideFrom top, left, right, or bottom.
@@ -29946,7 +29946,7 @@ declare module dijit {
          * 
          * @param aroundNode             
          */
-        hide(aroundNode: any): any;
+        static hide(aroundNode: any): any;
         /**
          * Return true if this widget can currently be focused
          * and false if not
@@ -30107,7 +30107,7 @@ declare module dijit {
          * @param rtl               OptionalCorresponds to WidgetBase.dir attribute, where false means "ltr" and truemeans "rtl"; specifies GUI direction, not text direction.             
          * @param textDir               OptionalCorresponds to WidgetBase.textdir attribute; specifies direction of text.             
          */
-        show(innerHTML: String, aroundNode: Object, position: String[], rtl: boolean, textDir: String): any;
+        static show(innerHTML: String, aroundNode: Object, position?: String[], rtl?: boolean, textDir?: String): any;
         /**
          * 
          */
@@ -104923,7 +104923,7 @@ declare module dijit {
             get(property:"searchContainerNode"): boolean;
             watch(property:"searchContainerNode", callback:{(property?:string, oldValue?:boolean, newValue?: boolean):void}) :{unwatch():void}
             /**
-             * A parameter needed by RadioGroupSlide only. An optional paramter to force
+             * A parameter needed by RadioGroupSlide only. An optional parameter to force
              * the ContentPane to slide in from a set direction. Defaults
              * to "random", or specify one of "top", "left", "right", "bottom"
              * to slideFrom top, left, right, or bottom.

@@ -1,15 +1,10 @@
-import { Component } from "react";
+import { Component, ComponentType } from "react";
 
-interface FormSectionProps {
-    /**
-     * The name all child fields should be prefixed with.
-     */
+export interface FormSectionProps<P> {
     name: string;
+    component?: ComponentType<P>;
 }
 
-/**
- * The FormSection component makes it easy to split forms into smaller components that are resuable across
- * multiple forms. It does this by prefixing the name of Field, Fields and FieldArray children, at any depth,
- * with the value specified in the name prop.
- */
-export class FormSection extends Component<FormSectionProps> {}
+export declare class FormSection<P = {}> extends Component<FormSectionProps<P> & P> {}
+
+export default FormSection;

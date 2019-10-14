@@ -21555,7 +21555,7 @@ declare namespace Windows {
                 none,
                 /** When the port is receiving data and if the read buffer is full, the Request-to-Send (RTS) line is set to false. When buffer is available, the line is set to true. When the serial port is transmitting data, CTS line is set to false and the port does not send data until there is room in the write buffer. */
                 requestToSend,
-                /** The serial port sends an Xoff control to inform the sender to stop sending data. When ready, the port sends an Xon control to inform he sender that the port is now ready to receive data. */
+                /** The serial port sends an Xoff control to inform the sender to stop sending data. When ready, the port sends an Xon control to inform the sender that the port is now ready to receive data. */
                 xonXOff,
                 /** Both RequestToSend and XOnXOff controls are used for flow control. */
                 requestToSendXOnXOff,
@@ -39752,7 +39752,7 @@ declare namespace Windows {
                 }
                 /** Specifies the format for the ITA serialized data. */
                 enum PlayReadyITADataFormat {
-                    /** Returns he serialized IPropertySet as detailed in the remarks for the PlayReadyITADataGenerator.GenerateData method. */
+                    /** Returns the serialized IPropertySet as detailed in the remarks for the PlayReadyITADataGenerator.GenerateData method. */
                     serializedProperties,
                     /** Returns the entire serialized blob including the content protection system GUID, the stream count, and the next stream ID block. */
                     serializedProperties_WithContentProtectionWrapper,
@@ -41047,13 +41047,13 @@ declare namespace Windows {
                     static createFromStreamAsync(stream: Windows.Storage.Streams.IInputStream, uri: Windows.Foundation.Uri, contentType: string): Windows.Foundation.IPromiseWithIAsyncOperation<Windows.Media.Streaming.Adaptive.AdaptiveMediaSourceCreationResult>;
                     /**
                      * Asynchronously creates a AdaptiveMediaSource object from the Uniform Resource Identifier (URI) of the source.
-                     * @param uri T he URI of the source.
+                     * @param uri The URI of the source.
                      * @return Returns an AdaptiveMediaSourceCreationResult upon successful completion.
                      */
                     static createFromUriAsync(uri: Windows.Foundation.Uri): Windows.Foundation.IPromiseWithIAsyncOperation<Windows.Media.Streaming.Adaptive.AdaptiveMediaSourceCreationResult>;
                     /**
                      * Asynchronously creates a AdaptiveMediaSource object from the Uniform Resource Identifier (URI) of the source.
-                     * @param uri T he URI of the source.
+                     * @param uri The URI of the source.
                      * @param httpClient The HttpClient instance that the AdaptiveMediaSource should use for downloading resources. This allows you to specify custom HTTP headers for the requests.
                      * @return Returns an AdaptiveMediaSourceCreationResult upon successful completion.
                      */
@@ -47431,7 +47431,7 @@ declare namespace Windows {
                     /**
                      * Asynchronously imports a certificate from a Personal Information Exchange (PFX) message using the specified import parameters.
                      * @param pfxData Base64-encoded PFX message.
-                     * @param password he password used to decrypt and verify the PFX packet. The password must be exactly the same as the password that was used to encrypt the packet.
+                     * @param password The password used to decrypt and verify the PFX packet. The password must be exactly the same as the password that was used to encrypt the packet.
                      * @param pfxImportParameters The import parameters.
                      * @return This method does not return a value.
                      */
@@ -56494,7 +56494,7 @@ declare namespace Windows {
                 oncanceled: Windows.Foundation.TypedEventHandler<Windows.UI.Input.EdgeGesture, Windows.UI.Input.EdgeGestureEventArgs>;
                 addEventListener(type: "canceled", listener: Windows.Foundation.TypedEventHandler<Windows.UI.Input.EdgeGesture, Windows.UI.Input.EdgeGestureEventArgs>): void;
                 removeEventListener(type: "canceled", listener: Windows.Foundation.TypedEventHandler<Windows.UI.Input.EdgeGesture, Windows.UI.Input.EdgeGestureEventArgs>): void;
-                /** Fires to indicate that the user has successfully summoned or dismissed the edge-based UI. This occurs either when the user lifts his or her finger from a touch-enabled screen or when the user presses Win+Z on the keyboard. */
+                /** Fires to indicate that the user has successfully summoned or dismissed the edge-based UI. This occurs either when the user lifts their finger from a touch-enabled screen or when the user presses Win+Z on the keyboard. */
                 oncompleted: Windows.Foundation.TypedEventHandler<Windows.UI.Input.EdgeGesture, Windows.UI.Input.EdgeGestureEventArgs>;
                 addEventListener(type: "completed", listener: Windows.Foundation.TypedEventHandler<Windows.UI.Input.EdgeGesture, Windows.UI.Input.EdgeGestureEventArgs>): void;
                 removeEventListener(type: "completed", listener: Windows.Foundation.TypedEventHandler<Windows.UI.Input.EdgeGesture, Windows.UI.Input.EdgeGestureEventArgs>): void;

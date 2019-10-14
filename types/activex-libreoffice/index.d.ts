@@ -1555,7 +1555,7 @@ declare namespace com.sun.star {
              * Get the attribute set for the specified position.
              *
              * Returns a set of attributes that are associated for the character at the given index. To prevent the method from returning possibly large sets of
-             * attributes that the caller is not interested in the caller has to provide a list of attributes that he wants to be returned.
+             * attributes that the caller is not interested in the caller has to provide a list of attributes that they want to be returned.
              * @param nIndex The index of the character for which to return its attributes. The valid range is 0..length-1.
              * @param aRequestedAttributes This string sequence defines the set of attributes that the caller is interested in. When there are attributes defined that
              * @returns Returns the explicitly or implicitly (empty aRequestedAttributes argument) requested attributes of the specified character. Each attribute is rep
@@ -1774,7 +1774,7 @@ declare namespace com.sun.star {
              * Get the default attribute set for the text.
              *
              * Returns a set of all default paragraph and default character attributes that are associated for the text. To prevent the method from returning
-             * possibly large sets of attributes that the caller is not interested in the caller can provide a list of attributes that he wants to be returned.
+             * possibly large sets of attributes that the caller is not interested in the caller can provide a list of attributes that they want to be returned.
              * @param RequestedAttributes This string sequence defines the set of attributes that the caller is interested in. When there are requested attributes that
              * @returns Returns the requested attributes of the text. Each attribute is represented by a {@link com.sun.star.beans.PropertyValue} object.
              */
@@ -1784,7 +1784,7 @@ declare namespace com.sun.star {
              * Get the run attribute set for the specified position.
              *
              * Returns a set of character attributes that are associated for the character at the given index and are directly set or are set via a character style.
-             * To prevent the method from returning all of these attributes the caller can provide a list of attributes that he wants to be returned.
+             * To prevent the method from returning all of these attributes the caller can provide a list of attributes that they want to be returned.
              * @param Index The index of the character for which to return its attributes. The valid range is 0..length of text-1.
              * @param RequestedAttributes This string sequence defines the set of attributes that the caller is interested in. When there are requested attributes that
              * @returns Returns the requested attributes of the specified character. Each attribute is represented by a {@link com.sun.star.beans.PropertyValue} object.
@@ -7517,7 +7517,7 @@ declare namespace com.sun.star {
              * on return the {@link DockingData} must contain either the old tracking rectangle or a changed rectangle if required, additionally it must indicate if
              * the window should be docked or floating
              *
-             * Note: the tracking rectangle indicates to the user where the window would be placed if he releases the mouse.
+             * Note: the tracking rectangle indicates to the user where the window would be placed if they release the mouse.
              */
             docking(e: DockingEvent): DockingData;
 
@@ -21819,7 +21819,7 @@ declare namespace com.sun.star {
             clear(): void;
 
             /**
-             * determines whether a mapping for he given key exists in the map
+             * determines whether a mapping for the given key exists in the map
              * @param Key is the key whose presence in the map is to be tested.
              * @returns `TRUE` if and only if the map contains a mapping for the given key.
              * @throws com::sun::star::beans::IllegalTypeException if the given key is not of a type which is accepted by the map
@@ -24123,8 +24123,8 @@ declare namespace com.sun.star {
          * requested by the generic type detection if necessary. ;  Therefore you need two pieces of information: The **ServiceName** - This must be a valid UNO
          * service name. It is also an entry in the corresponding configuration list. ;  Example: "com.company.devision.DetectService" ;  Note that this really
          * means the implementation name of the service. Because it's not possible otherwise to distinguish between more than one registered detect services in
-         * same office installation! But it's possible for the generic type detection to create an UNO service by his implementation name too.A list of **Types**
-         * able to be recognized by this service - You can also implement and register detectors for groups of types. See service {@link TypeDetection} and his
+         * same office installation! But it's possible for the generic type detection to create an UNO service by its implementation name too.A list of **Types**
+         * able to be recognized by this service - You can also implement and register detectors for groups of types. See service {@link TypeDetection} and its
          * configuration for further information.
          * @see TypeDetection
          */
@@ -25644,7 +25644,7 @@ declare namespace com.sun.star {
         /**
          * makes it possible to connect a document with an {@link ExportFilter}
          *
-         * An {@link ExportFilter} must know the source of his filter operation. To set this on a filter is part of this interface. Same mechanism exist for
+         * An {@link ExportFilter} must know the source of its filter operation. To set this on a filter is part of this interface. Same mechanism exist for
          * import too.
          * @see ExportFilter
          * @see ImportFilter
@@ -25727,7 +25727,7 @@ declare namespace com.sun.star {
         /**
          * makes it possible to connect a document with an {@link ImportFilter}
          *
-         * An {@link ImportFilter} must know the target of his filter operation. To set this on a filter is part of this interface. Same mechanism exist for
+         * An {@link ImportFilter} must know the target of its filter operation. To set this on a filter is part of this interface. Same mechanism exist for
          * export too.
          * @see ExportFilter
          * @see ImportFilter
@@ -25946,7 +25946,7 @@ declare namespace com.sun.star {
              * make a "deep" detection or optional a "flat" detection by using a {@link MediaDescriptor}
              *
              * Instead of {@link XTypeDetection.queryTypeByURL()} this function use a {@link MediaDescriptor} to specify the document for detection. Such descriptor
-             * hold different information about the document. He will be passed to any part of made detection process and every part can change it to actualize it.
+             * hold different information about the document. It will be passed to any part of made detection process and every part can change it to actualize it.
              * The property {@link MediaDescriptor.URL} should be set on this descriptor as minimum. It specifies the location of the document. If this parameter is
              * missing another one is required: {@link MediaDescriptor.InputStream} . This can be useful to prevent operation against multiple opening of the stream
              * and perform the operation. If this stream isn't already included the detection will open it (if allowed!) and add it to the descriptor so it will be
@@ -30186,7 +30186,7 @@ declare namespace com.sun.star {
              *
              * The reason for not using the given size directly as preview size and thus possibly changing the aspect ratio is that a) a different aspect ratio is
              * not used often, and b) leaving the adaption of the actual preview size (according to the aspect ratio of the slide) to the slide renderer is more
-             * convenient to the caller than having to this himself.
+             * convenient to the caller than having to this itself.
              * @param xSlide The slide for which a preview will be created.
              * @param aMaximumPreviewPixelSize The maximum size of the preview measured in pixels. When the aspect ratios of this size and of the given slide differ, t
              * @param nSuperSampleFactor When larger than the default 1 then internally a larger preview is created which, before it is returned, is scaled down to the
@@ -31639,7 +31639,7 @@ declare namespace com.sun.star {
              * Can be set to true if the mediatype can not be detected in standard way, but there is a fallback solution allows to do it.
              *
              * Usually means that the document validity is questionable, although the package itself is not corrupted. The decision about document validity in this
-             * case is in application hands. It is up to user of the storage to decide whether he accepts the fallback approach for an implementation of this
+             * case is in application hands. It is up to user of the storage to decide whether they accept the fallback approach for an implementation of this
              * service, outputs a warning or an error.
              */
             MediaTypeFallbackIsUsed: boolean;
@@ -36041,7 +36041,7 @@ declare namespace com.sun.star {
              * existing at a form component derived from {@link com.sun.star.awt.UnoControlEditModel} .
              *
              * First, the handler supersedes the HScroll and the VScroll properties of a {@link com.sun.star.awt.UnoControlEditModel} and puts them into one common
-             * property, allowing the user to choose whether she want to have "no", a "vertical", a "horizontal", or "both" scrollbars.
+             * property, allowing the user to choose whether they want to have "no", a "vertical", a "horizontal", or "both" scrollbars.
              *
              * Second, if it detects a {@link com.sun.star.form.component.RichTextControl} to inspect, it supersedes the {@link
              * com.sun.star.form.component.RichTextControl.RichText} and the {@link com.sun.star.awt.UnoControlEditModel.MultiLine} properties with a new one which
@@ -36491,7 +36491,7 @@ declare namespace com.sun.star {
              *
              * As an example, imagine you have a database form, displayed in some user interface, which you want to move to the next record. ;  It is as easy as
              * calling {@link com.sun.star.sdbc.XResultSet.next()} on this form, right? Wrong. First, you need to care for saving the current record, so the user
-             * doesn't lose her input. So you need to call {@link com.sun.star.sdbc.XResultSetUpdate.updateRow()} or {@link
+             * doesn't lose their input. So you need to call {@link com.sun.star.sdbc.XResultSetUpdate.updateRow()} or {@link
              * com.sun.star.sdbc.XResultSetUpdate.insertRow()} , depending on the form's {@link com.sun.star.sdb.RowSet.IsNew} property. ;  But then you're done,
              * right? Wrong, again. ;  When the user just entered some data into one of the form fields, but did not yet leave this field, then the data is not yet
              * committed to the form, not to talk about being committed to the underlying database. So, before everything else, you would need to obtain the active
@@ -37161,7 +37161,7 @@ declare namespace com.sun.star {
         /**
          * factory to create content loader
          *
-         * With this factory it's possible to have access on configuration of set of registered content handler objectscreate a content handler by his internal
+         * With this factory it's possible to have access on configuration of set of registered content handler objectscreate a content handler by its internal
          * namequery for a content handler by using special query or property description.
          */
         type ContentHandlerFactory = XLoaderFactory;
@@ -37239,7 +37239,7 @@ declare namespace com.sun.star {
         /**
          * factory to create frame loader
          *
-         * With this factory it's possible to have access on configuration of set of registered frame loader objectscreate a frame loader by his internal
+         * With this factory it's possible to have access on configuration of set of registered frame loader objectscreate a frame loader by its internal
          * namequery for a frame loader by using special query or property description.
          */
         type FrameLoaderFactory = XLoaderFactory;
@@ -37344,8 +37344,8 @@ declare namespace com.sun.star {
         /**
          * can be thrown by a {@link XTerminateListener} to prevent the environment (e.g., desktop) from terminating
          *
-         * If a {@link XTerminateListener} use this exception for a veto against the termination of the office, he will be the new "owner" of it. After his own
-         * operation will be finished, he MUST try to terminate the office again. Any other veto listener can intercept that again or office will die really.
+         * If a {@link XTerminateListener} use this exception for a veto against the termination of the office, they will be the new "owner" of it. After its own
+         * operation will be finished, they MUST try to terminate the office again. Any other veto listener can intercept that again or office will die really.
          *
          * Since LibreOffice 5.3: Throwing this exception will only prevent **termination** . Exiting LibreOffice will close all the windows, but the process
          * will keep running.
@@ -37801,7 +37801,7 @@ declare namespace com.sun.star {
          * The generic dispatch mechanism on a {@link Frame} search for such registered protocol handler and use it if it agrees with the dispatched URL.
          *
          * Supported URLs must match follow format: `protocol scheme:protocol specific part` If a handler provides optional arguments ("?") or jump marks ("#")
-         * depends from his definition and implementation. The generic dispatch provider will use registered URL pattern to detect right handler.
+         * depends from its definition and implementation. The generic dispatch provider will use registered URL pattern to detect right handler.
          */
         interface ProtocolHandler extends XDispatchProvider, lang.XInitialization { }
 
@@ -37917,7 +37917,7 @@ declare namespace com.sun.star {
             /**
              * add a listener to notify changes on well known variables inside the real implementation
              *
-             * Listener can update his text values by calling {@link XConfigManager.substituteVariables()} again. If **KeyName** specifies a group of keys, the
+             * Listener can update its text values by calling {@link XConfigManager.substituteVariables()} again. If **KeyName** specifies a group of keys, the
              * listener gets one notify for each subkey.
              * @deprecated Deprecated
              * @param KeyName specifies variable about listener will be informed on changes
@@ -38009,7 +38009,7 @@ declare namespace com.sun.star {
 
             /**
              * is called to prepare the controller for closing the view
-             * @param Suspend `TRUE` force the controller to suspend his work `FALSE` try to reactivate the controller
+             * @param Suspend `TRUE` force the controller to suspend its work `FALSE` try to reactivate the controller
              * @returns `TRUE` if request was accepted and of course successfully finished ; `FALSE` otherwise
              */
             suspend(Suspend: boolean): boolean;
@@ -38181,9 +38181,9 @@ declare namespace com.sun.star {
             /**
              * tries to terminate the desktop.
              *
-             * First, every terminate listener is called by his {@link XTerminateListener.queryTermination()} method. Throwing of a {@link TerminationVetoException}
-             * can break the termination process and the listener how has done that will be the new "controller" of the desktop lifetime. He should try to terminate
-             * it by himself after his own processes will be finished. If nobody disagree with the termination request, every listener will be called by his {@link
+             * First, every terminate listener is called by their {@link XTerminateListener.queryTermination()} method. Throwing of a {@link TerminationVetoException}
+             * can break the termination process and the listener how has done that will be the new "controller" of the desktop lifetime. They should try to terminate
+             * it by themselves after their own processes will be finished. If nobody disagree with the termination request, every listener will be called by their {@link
              * XTerminateListener.notifyTermination()} method.
              * @returns `TRUE` if all listener agree with this request ; `FALSE` otherwise
              * @see XTerminateListener
@@ -38329,7 +38329,7 @@ declare namespace com.sun.star {
             /**
              * actually this method is redundant to {@link XDispatchProvider.queryDispatch()} to avoid multiple remote calls.
              * @param Requests list of dispatch requests
-             * @returns multiple dispatch interfaces for the specified descriptors at once  It's not allowed to pack it - because every request must match to his real re
+             * @returns multiple dispatch interfaces for the specified descriptors at once  It's not allowed to pack it - because every request must match to its real re
              */
             queryDispatches(Requests: LibreOffice.SeqEquiv<DispatchDescriptor>): SafeArray<XDispatch>;
         }
@@ -38495,7 +38495,7 @@ declare namespace com.sun.star {
             /**
              * provides access on the recorder of this supplier
              *
-             * Returned recorder can be used to record dispatches manually or to get recorded data for further using e.g. saving. He is internally used too due to
+             * Returned recorder can be used to record dispatches manually or to get recorded data for further using e.g. saving. It is internally used too due to
              * the method {@link XDispatchRecorderSupplier.dispatchAndRecord()} .
              * @returns the dispatch recorder of this supplier
              * @see XDispatchRecorder
@@ -38505,7 +38505,7 @@ declare namespace com.sun.star {
             /**
              * provides access on the recorder of this supplier
              *
-             * Returned recorder can be used to record dispatches manually or to get recorded data for further using e.g. saving. He is internally used too due to
+             * Returned recorder can be used to record dispatches manually or to get recorded data for further using e.g. saving. It is internally used too due to
              * the method {@link XDispatchRecorderSupplier.dispatchAndRecord()} .
              * @returns the dispatch recorder of this supplier
              * @see XDispatchRecorder
@@ -38882,9 +38882,9 @@ declare namespace com.sun.star {
              *
              * Such recorder can be used to record dispatch requests. The supplier contains a dispatch recorder and provide the functionality to use it for any
              * dispatch object from outside which supports the interface {@link XDispatch} . A supplier is available only, if recording was enabled. That means: if
-             * someone wishes to enable recoding on a frame he must set a supplier with a recorder object inside of it. Every user of dispatches has to check then if
-             * such supplier is available at this frame property. If value of this property is `NULL` he must call {@link XDispatch.dispatch()} on the original
-             * dispatch object. If it's a valid value he must use the supplier by calling his method {@link XDispatchRecorderSupplier.dispatchAndRecord()} with the
+             * someone wishes to enable recoding on a frame they must set a supplier with a recorder object inside of it. Every user of dispatches has to check then if
+             * such supplier is available at this frame property. If value of this property is `NULL` they must call {@link XDispatch.dispatch()} on the original
+             * dispatch object. If it's a valid value they must use the supplier by calling its method {@link XDispatchRecorderSupplier.dispatchAndRecord()} with the
              * original dispatch object as argument.
              *
              * Note: ;  It's not recommended to cache an already gotten supplier. Because there exist no possibility to check for enabled/disabled recording then.
@@ -38937,8 +38937,8 @@ declare namespace com.sun.star {
              * cancels the loading process.
              *
              * After returning from this call, neither the frame nor the load-event-listener specified in {@link XFrameLoader.load()} may be called back. Because
-             * only the owner of this process who called load method before can cancel this process. And he doesn't need any notification about that. On the other
-             * hand - nobody then this owner himself can be registered as an {@link XLoadEventListener} here.
+             * only the owner of this process who called load method before can cancel this process. And they don't need any notification about that. On the other
+             * hand - nobody then this owner themselves can be registered as an {@link XLoadEventListener} here.
              */
             cancel(): void;
 
@@ -38998,7 +38998,7 @@ declare namespace com.sun.star {
             append(xFrame: XFrame): void;
 
             /**
-             * provides access to the list of all currently existing frames inside this container and her sub frames
+             * provides access to the list of all currently existing frames inside this container and their sub frames
              * @param nSearchFlags use combinations of {@link FrameSearchFlag} to specify which frames should be found
              * @returns all frames of this container and all available frames of the whole frame tree which match search parameter **SearchFlags**
              */
@@ -39496,7 +39496,7 @@ declare namespace com.sun.star {
          */
         interface XModel extends lang.XComponent {
             /**
-             * provides read access on currently representation of the {@link com.sun.star.document.MediaDescriptor} of this model which describes the model and his
+             * provides read access on currently representation of the {@link com.sun.star.document.MediaDescriptor} of this model which describes the model and its
              * state
              * @returns the arguments with which the model was originally created or stored the last time.
              */
@@ -39541,7 +39541,7 @@ declare namespace com.sun.star {
             disconnectController(Controller: XController): void;
 
             /**
-             * provides read access on currently representation of the {@link com.sun.star.document.MediaDescriptor} of this model which describes the model and his
+             * provides read access on currently representation of the {@link com.sun.star.document.MediaDescriptor} of this model which describes the model and its
              * state
              * @returns the arguments with which the model was originally created or stored the last time.
              */
@@ -39872,7 +39872,7 @@ declare namespace com.sun.star {
             doSave(bShutdown: boolean, bCancelable: boolean): void;
 
             /**
-             * shutdownCanceled is called when a shutdown was canceled by the user The listener can cancel his saving operations. No further interaction is necessary
+             * shutdownCanceled is called when a shutdown was canceled by the user The listener can cancel its saving operations. No further interaction is necessary
              * and further calls on the session manager client service object will be ignored.
              */
             shutdownCanceled(): void;
@@ -40211,7 +40211,7 @@ declare namespace com.sun.star {
              * is called when the master environment (e.g., desktop) is about to terminate.
              *
              * Termination can be intercepted by throwing {@link TerminationVetoException} . Interceptor will be the new owner of desktop and should call {@link
-             * XDesktop.terminate()} after finishing his own operations.
+             * XDesktop.terminate()} after finishing its own operations.
              * @param Event describe the source of the event (e.g., the desktop)
              * @throws TerminationVetoException listener can disagree with this query by throwing this veto exception
              */
@@ -40393,7 +40393,7 @@ declare namespace com.sun.star {
             getUntitledPrefix(): string;
 
             /**
-             * callee has to lease a number before he can use it within in its own title.
+             * callee has to lease a number before they can use it within in its own title.
              *
              * Such number must be freed after using e.g. while the object was closed or gets another title (e.g. by saving a document to a real location on disc).
              * @param xComponent the component which has to be registered for the leased number.
@@ -44910,7 +44910,7 @@ declare namespace com.sun.star {
     }
 
     namespace io {
-        /** is thrown when a client tries to connect to a resource to which he is already connected. */
+        /** is thrown when a client tries to connect to a resource to which they are already connected. */
         type AlreadyConnectedException = IOException;
 
         /**
@@ -64673,7 +64673,7 @@ declare namespace com.sun.star {
                  * documents, use `closeSubComponents` , which will gracefully do this.
                  *
                  * In a first step, the sub components will be suspended ( {@link com.sun.star.frame.XController.suspend()} ). There are basically two reasons why
-                 * suspending a single sub component can fail: The user might veto it (she's asked if the document is currently modified), and the component might be
+                 * suspending a single sub component can fail: The user might veto it (they've asked if the document is currently modified), and the component might be
                  * uncloseable currently, e.g. due to an open modal dialog, or a long-lasting operation running currently (e.g. printing).
                  *
                  * Once all sub components have been suspended, they will, in a second step, be closed. Again, closing might be vetoed by other instances, e.g. by a
@@ -64949,7 +64949,7 @@ declare namespace com.sun.star {
                  * connectiona {@link com.sun.star.sdb.CommandType} value specifying the type of the object
                  * @param commandType the type of the object
                  * @param command the object. This may be a table name, a query name, or an SQL statement, depending on the value of _nCommandType
-                 * @param keepFieldsAlive If (and only if) {@link CommandType} is {@link CommandType.COMMAND} , the fields collection which is returned by this function he
+                 * @param keepFieldsAlive If (and only if) {@link CommandType} is {@link CommandType.COMMAND} , the fields collection which is returned by this function
                  * @returns the container of the columns (aka fields) of the object
                  */
                 getFieldsByCommandDescriptor(commandType: number, command: string, keepFieldsAlive: [lang.XComponent]): container.XNameAccess;
@@ -65050,7 +65050,7 @@ declare namespace com.sun.star {
                  * checks whether a given name is allowed for a to-be-created table or query in the database.
                  *
                  * This method basically does the same checks as {@link isNameUsed()} and {@link isNameValid()} . In case the given name is not allowed, it throws an
-                 * exception. This error can be presented to the user, to give it a common experience in all cases where he's required to enter an object name.
+                 * exception. This error can be presented to the user, to give it a common experience in all cases where they're required to enter an object name.
                  * @see isNameUsed
                  * @see isNameValid
                  * @see com.sun.star.sdb.ErrorMessageDialog
@@ -82388,7 +82388,7 @@ declare namespace com.sun.star {
         /** An interaction continuation specifying "approval". */
         type XInteractionApprove = XInteractionContinuation;
 
-        /** specifies a continuation where the user does not actually decide the question she was confronted with, but postpones the decision to a later time. */
+        /** specifies a continuation where the user does not actually decide the question they were confronted with, but postpones the decision to a later time. */
         type XInteractionAskLater = XInteractionContinuation;
 
         /** An interaction continuation specifying "disapproval". */
@@ -82471,7 +82471,7 @@ declare namespace com.sun.star {
             /**
              * refers to the storage related to the last committed version of the document.
              *
-             * This storage is necessary e.g. for displaying the existing signatures to the user, to allow him a decision whether or not to trust those signatures
+             * This storage is necessary e.g. for displaying the existing signatures to the user, to allow them a decision whether or not to trust those signatures
              * and thus the signed macros.
              * @see com.sun.star.security.XDocumentDigitalSignatures.showScriptingContentSignatures
              */
@@ -82841,7 +82841,7 @@ declare namespace com.sun.star {
             /**
              * executes the job synchronously
              * @param Arguments are arguments for executing the job. Their semantics is completely implementation dependent. Usually, a concrete implementation of a jo
-             * @returns the result of the job. The concrete semantics is service-dependent. But it should be possible to deregister the joblet him registered although ex
+             * @returns the result of the job. The concrete semantics is service-dependent. But it should be possible to deregister the joblet it registered although ex
              * @throws com::sun::star::lang::IllegalArgumentException if some of given arguments doesn't fill out the service specification or was corrupt so the servic
              * @throws com::sun::star::uno::Exception to notify the executor about failed operation; otherwise the return value indicates a successful finishing.
              */
@@ -82852,8 +82852,8 @@ declare namespace com.sun.star {
          * starts action for any triggered event from outside
          *
          * If somewhere from outside trigger an event on this interface it will be used to find any registered service inside configuration of this executor. If
-         * somewhere could be found it will be started and controlled by this instance. After it finish his work it's possible to deactivate further startups or
-         * let him run again if a new event will be detected later.
+         * somewhere could be found it will be started and controlled by this instance. After it finish its work it's possible to deactivate further startups or
+         * let it run again if a new event will be detected later.
          * @see theJobExecutor
          */
         interface XJobExecutor extends uno.XInterface {
@@ -82861,7 +82861,7 @@ declare namespace com.sun.star {
              * trigger event to start registered jobs
              *
              * Jobs are registered in configuration and will be started by executor automatically, if they are registered for triggered event. The meaning of given
-             * string **Event** mustn't be known. Because for the executor it's enough to use it for searching a registered job inside his own configuration. So no
+             * string **Event** mustn't be known. Because for the executor it's enough to use it for searching a registered job inside its own configuration. So no
              * special events will be defined here.
              * @param Event describe the event for which jobs can be registered and should be started
              */
@@ -83006,7 +83006,7 @@ declare namespace com.sun.star {
              *
              * The office has to call this method just before the main loop has been started, with the `TRUE` as argument, so that the implementation knows that the
              * office is initialized. If the method returns `TRUE` , the office should restart without starting the main loop.
-             * @param bInitialized specifies whether the office process is initialized already, if the caller does not have this information, he should provide `FALSE` .
+             * @param bInitialized specifies whether the office process is initialized already, if the caller does not have this information, they should provide `FALSE` .
              * @returns `TRUE` if the office restart has been requested, `FALSE` otherwise
              * @throws com::sun::star::uno::Exception to notify the caller about possible failures
              */
@@ -90840,7 +90840,7 @@ declare namespace com.sun.star {
 
         /** An error specifying an invalid certificate. */
         interface CertificateValidationRequest extends task.ClassifiedInteractionRequest {
-            /** The certificate himself. */
+            /** The certificate itself. */
             Certificate: security.XCertificate;
 
             /** This value describes the validity of the certificate. */
@@ -92984,8 +92984,8 @@ declare namespace com.sun.star {
              *
              * While in notify-call the listener is allowed to read from old and new result set, except in the first call, where only the new result set is valid.
              *
-             * The Listener is allowed to stay (block) this call, until he really wants to use the new result set. The only situation, where the listener has to
-             * return immediately is while he disposes his broadcaster or while he is removing himself as listener (otherwise you deadlock)!!!
+             * The Listener is allowed to stay (block) this call, until it really wants to use the new result set. The only situation, where the listener has to
+             * return immediately is while it disposes its broadcaster or while it is removing itself as listener (otherwise you deadlock)!!!
              * @param Changes the changes to notify.
              */
             notify(Changes: ListEvent): void;
@@ -98375,10 +98375,10 @@ declare namespace com.sun.star {
              * If somewhere disagree with a {@link CloseVetoException} it will not clear who has to close the object again after still running processes was
              * finished. The parameter **DeliverOwnership** regulate that. If it is set to `FALSE` the caller of the method {@link close()} will be the owner of this
              * object in every case. Then it's not allowed to call {@link close()} from any other place (may a registered {@link XCloseListener} ). If it is set to
-             * `TRUE` the caller gives up his ownership. If a {@link XCloseListener} throw the veto exception he will be the new owner of the closing object. This
-             * information is passed to the listener by a parameter of his notification method {@link XCloseListener.queryClosing()} . After his operations was
-             * finished he MUST try to close it again. If the closing object itself disagree by an exception and the parameter **DeliverOwnership** was set to `TRUE`
-             * the object will be his own owner with all consequences of that. ; **Note:**;  There is no way to get the ownership back if it was delivered!
+             * `TRUE` the caller gives up its ownership. If a {@link XCloseListener} throw the veto exception it will be the new owner of the closing object. This
+             * information is passed to the listener by a parameter of its notification method {@link XCloseListener.queryClosing()} . After its operations was
+             * finished it MUST try to close it again. If the closing object itself disagree by an exception and the parameter **DeliverOwnership** was set to `TRUE`
+             * the object will be its own owner with all consequences of that. ; **Note:**;  There is no way to get the ownership back if it was delivered!
              *
              * If this method was already called on an object it should return without any reaction. Normally it's possible to throw a {@link
              * com.sun.star.lang.DisposedException} for already disposed or closed objects (which represent a {@link com.sun.star.uno.RuntimeException} and can be
@@ -98388,7 +98388,7 @@ declare namespace com.sun.star {
              * @see CloseVetoException
              * @see com.sun.star.lang.XComponent.dispose()
              * @see com.sun.star.lang.DisposedException
-             * @throws CloseVetoException indicates that the closing object himself or any of his currently registered listener disagree with this {@link close()} request.
+             * @throws CloseVetoException indicates that the closing object itself or any of its currently registered listeners disagree with this {@link close()} request.
              */
             close(DeliverOwnership: boolean): void;
         }
@@ -98420,7 +98420,7 @@ declare namespace com.sun.star {
          * makes it possible to receive events when an object is called for closing
          *
          * Such close events are broadcasted by a {@link XCloseBroadcaster} if somewhere tries to close it by calling {@link XCloseable.close()} . Listener can:
-         * break that by throwing {@link CloseVetoException}or accept that by deregister himself at this broadcaster.
+         * break that by throwing {@link CloseVetoException}or accept that by deregistering itself at this broadcaster.
          *
          * If an event {@link com.sun.star.lang.XEventListener.disposing()} occurred, nobody called {@link XCloseable.close()} on listened object before. Then
          * it's not allowed to break this request - it must be accepted!
@@ -98431,7 +98431,7 @@ declare namespace com.sun.star {
             /**
              * is called when the listened object is closed really
              *
-             * Now the listened object is closed really. Listener has to accept that; should deregister himself and release all references to it. It's not allowed
+             * Now the listened object is closed really. Listener has to accept that; should deregister itself and release all references to it. It's not allowed
              * nor possible to disagree with that by throwing any exception.
              *
              * If the event {@link com.sun.star.lang.XEventListener.disposing()} occurred before it must be accepted too. There exist no chance for a disagreement
@@ -98448,14 +98448,14 @@ declare namespace com.sun.star {
              *
              * The parameter **GetsOwnership** regulate who has to try to close the listened object again, if this listener disagree with the request by throwing the
              * exception. If it's set to `FALSE` the original caller of {@link XCloseable.close()} will be the owner in every case. It's not allowed to call close()
-             * from this listener then. If it's set to `TRUE` this listener will be the new owner if he throw the exception, otherwise not! If his still running
-             * processes will be finished he must call close() on listened object again then.
+             * from this listener then. If it's set to `TRUE` this listener will be the new owner if it throw the exception, otherwise not! If it has still running
+             * processes will be finished it must call close() on listened object again then.
              *
-             * If this listener doesn't disagree with th close request it depends from his internal implementation if he deregister himself at the listened object.
+             * If this listener doesn't disagree with the close request it depends on its internal implementation if it deregisters itself from the listened object.
              * But normally this must be done in {@link XCloseListener.notifyClosing()} .
              * @param Source describes the source of the event (must be the listened object)
-             * @param GetsOwnership `TRUE` pass the ownership to this listener, if he throw the veto exception (otherwise this parameter must be ignored!) ; `FALSE` fo
-             * @throws CloseVetoException if listener disagree with the close request on listened object he must throw this exception
+             * @param GetsOwnership `TRUE` pass the ownership to this listener, if it throw the veto exception (otherwise this parameter must be ignored!) ; `FALSE` fo
+             * @throws CloseVetoException if listener disagree with the close request on listened object it must throw this exception
              */
             queryClosing(Source: lang.EventObject, GetsOwnership: boolean): void;
         }
@@ -101024,8 +101024,8 @@ declare namespace com.sun.star {
              * the element of EncryptedData. And in this case, the calling to set up EncryptedKey template and target is not necessary, because the encryptor or
              * decryptor can determine and locate the EncryptedKey from the encryption template of EncryptedData by dereference the RetrievalMethod.
              *
-             * In some situation, the high level applications do not want to know anything about crypto devices( May be he must, because the lower level do not know
-             * what the key is ). If it gives the key value, it can get EncryptedKey by setting the key template and key value target.
+             * In some situations, the high level applications do not want to know anything about crypto devices (maybe it must, because the lower level do not know
+             * what the key is). If it gives the key value, it can get EncryptedKey by setting the key template and key value target.
              */
             interface XXMLEncryptionTemplate extends XXMLSecurityTemplate {
                 /** Get the target XML element, i.e. the element to be encrypted */

@@ -1,4 +1,4 @@
-// Type definitions for Ignite UI 19.2
+// Type definitions for Ignite UI 20.1
 // Project: https://github.com/IgniteUI/ignite-ui
 // Definitions by: Ignite UI <https://github.com/IgniteUI>
 // Definitions: https://github.com/DefinitelyTyped/DefinitelyTyped
@@ -14932,6 +14932,7 @@ interface IgDataChartSeries {
      * "categoryItemHighlightLayer" Specify the series as a category item highlight layer.
      * "itemToolTipLayer" Specify the series as an item tooltip layer.
      * "categoryToolTipLayer" Specify the series as a category tooltip layer.
+     * "calloutLayer" Specify the series as a callout layer.
      */
     type?: string;
 
@@ -25527,6 +25528,16 @@ interface IgDoughnutChartSeries {
     outlines?: any;
 
     /**
+     * Gets or sets the color for labels rendered outside of the pie chart.
+     */
+    labelOuterColor?: string;
+
+    /**
+     * Gets or sets the color for labels rendered inside of the pie chart.
+     */
+    labelInnerColor?: string;
+
+    /**
      * Gets or sets whether all surface interactions with the plot area should be disabled.
      */
     isSurfaceInteractionDisabled?: boolean;
@@ -26536,7 +26547,7 @@ interface DropDownListOpeningEventUIParam {
     editorInput?: any;
 
     /**
-     * Gets a reference to the list contaier.
+     * Gets a reference to the list container.
      */
     list?: any;
 }
@@ -26557,7 +26568,7 @@ interface DropDownListOpenedEventUIParam {
     editorInput?: any;
 
     /**
-     * Gets a reference to the list contaier.
+     * Gets a reference to the list container.
      */
     list?: any;
 }
@@ -26583,7 +26594,7 @@ interface DropDownListClosingEventUIParam {
     editorInput?: any;
 
     /**
-     * Gets a reference to the list contaier.
+     * Gets a reference to the list container.
      */
     list?: any;
 }
@@ -26609,7 +26620,7 @@ interface DropDownListClosedEventUIParam {
     editorInput?: any;
 
     /**
-     * Gets a reference to the list contaier.
+     * Gets a reference to the list container.
      */
     list?: any;
 }
@@ -26635,7 +26646,7 @@ interface DropDownItemSelectingEventUIParam {
     editorInput?: any;
 
     /**
-     * Gets a reference to the list contaier.
+     * Gets a reference to the list container.
      */
     list?: any;
 
@@ -26661,7 +26672,7 @@ interface DropDownItemSelectedEventUIParam {
     editorInput?: any;
 
     /**
-     * Gets a reference to the list contaier.
+     * Gets a reference to the list container.
      */
     list?: any;
 
@@ -26724,7 +26735,7 @@ interface IgTextEditor {
     listItemHoverDuration?: number;
 
     /**
-     * Gets wheather the drop-down list element is attached to the body of the document, or to the editor container element.
+     * Gets whether the drop-down list element is attached to the body of the document, or to the editor container element.
      * If the option is set to false the editor will attach the drop-down list element to the editor container
      * If the option is set to true the editor will attach its drop-down list to as a child of the body.
      * Note! This option can not be set runtime.
@@ -26787,9 +26798,9 @@ interface IgTextEditor {
      *
      *
      * Valid values:
-     * "selectAll" Setting this option will select all the text into the editor when the edit mode gets enetered.
-     * "atStart" Setting this option will move the cursor at the begining the text into the editor when the edit mode gets enetered.
-     * "atEnd" Setting this option will move the cursor at the end the text into the editor when the edit mode gets enetered.
+     * "selectAll" Setting this option will select all the text into the editor when the edit mode gets entered.
+     * "atStart" Setting this option will move the cursor at the beginning the text into the editor when the edit mode gets entered.
+     * "atEnd" Setting this option will move the cursor at the end the text into the editor when the edit mode gets entered.
      * "browserDefault" Setting this option won't do any extra logic, but proceed with the browser default behavior.
      */
     selectionOnFocus?: string;
@@ -26818,13 +26829,13 @@ interface IgTextEditor {
     isLimitedToListValues?: boolean;
 
     /**
-     * Gets/Sets if the editor should revert it's value to the previously valid value in case the value on blur, or enter key is not valid. If the opiton is set to false, editor calls clear functionality.
+     * Gets/Sets if the editor should revert it's value to the previously valid value in case the value on blur, or enter key is not valid. If the option is set to false, editor calls clear functionality.
      *
      */
     revertIfNotValid?: boolean;
 
     /**
-     * Gets/Sets if the editor should prevent form submition when enter key is pressed.
+     * Gets/Sets if the editor should prevent form submit when enter key is pressed.
      *
      */
     preventSubmitOnEnter?: boolean;
@@ -26842,14 +26853,14 @@ interface IgTextEditor {
 
     /**
      * Gets/Sets the maximum length of a text which can be entered by the user.
-     * Negative values or 0 disables that behavior. If set at runtime the editor doesn't apply the option to the cuurent value.
+     * Negative values or 0 disables that behavior. If set at runtime the editor doesn't apply the option to the current value.
      *
      */
     maxLength?: number;
 
     /**
      * Gets the ability to limit the editor to be used only as a dropdown list. When set to true the editor input is not editable.
-     * Note! In case there are no list items - the editor will reamin readonly
+     * Note! In case there are no list items - the editor will remain readonly
      * Note! This option can not be set runtime.
      *
      */
@@ -27273,7 +27284,7 @@ interface IgNumericEditor {
     /**
      * Gets/Sets the character, which is used as negative sign.
      * Note: This option has priority over possible regional settings.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      * Note: This option's value should not be equal to the value of [groupSeparator](ui.igNumericEditor#options:groupSeparator) or [decimalSeparator](ui.igNumericEditor#options:decimalSeparator) options.
      *
      */
@@ -27282,7 +27293,7 @@ interface IgNumericEditor {
     /**
      * Gets/Sets the string, which is used as negative pattern. The "n" flag represents the value of number. The "-" and "()" flags are static part of pattern.
      * Note: This option has priority over possible regional settings.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      *
      */
     negativePattern?: string;
@@ -27290,7 +27301,7 @@ interface IgNumericEditor {
     /**
      * Gets/Sets the character, which is used as decimal separator.
      * Note: this option has priority over possible regional settings.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      * Note: This option's value should not be equal to the value of [groupSeparator](ui.igNumericEditor#options:groupSeparator) or [negativeSign](ui.igNumericEditor#options:negativeSign) options.
      *
      */
@@ -27300,7 +27311,7 @@ interface IgNumericEditor {
      * Gets/Sets the character, which is used as separator for groups (like thousands).
      * That option has effect only in display mode(no focus).
      * Note: This option has priority over possible regional settings.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      * Note: This option's value should not be equal to the value of [decimalSeparator](ui.igNumericEditor#options:decimalSeparator) or [negativeSign](ui.igNumericEditor#options:negativeSign) options.
      *
      */
@@ -27314,7 +27325,7 @@ interface IgNumericEditor {
      * That option has effect only in display mode(no focus).
      * Note: The numbers in the array must be positive integers.
      * Note: This option has priority over possible regional settings.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      *
      */
     groups?: any[];
@@ -27323,7 +27334,7 @@ interface IgNumericEditor {
      * Gets/Sets the maximum number of decimal places supported by the editor.
      * Note: this option has priority over possible regional settings.
      * Note: In case of min decimals value higher than max decimals - max decimals are equaled to min decimals property.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      * Note: This option supports values between 0 and 15, when dataMode is 'double' (default) and values between 0 and 7 in 'float' mode.
      *
      */
@@ -27334,7 +27345,7 @@ interface IgNumericEditor {
      * If number of digits in fractional part of number is less than the value of this option, then the "0" characters are used to fill missing digits.
      * Note: This option has priority over possible regional settings.
      * Note: In case of min decimals value higher than max decimals - max decimals are equaled to min decimals property.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      * Note: This option supports values between 0 and 15, when dataMode is 'double' (default) and values between 0 and 7 in 'float' mode.
      *
      */
@@ -27490,7 +27501,7 @@ interface IgNumericEditor {
     listItemHoverDuration?: number;
 
     /**
-     * Gets wheather the drop-down list element is attached to the body of the document, or to the editor container element.
+     * Gets whether the drop-down list element is attached to the body of the document, or to the editor container element.
      * If the option is set to false the editor will attach the drop-down list element to the editor container
      * If the option is set to true the editor will attach its drop-down list to as a child of the body.
      * Note! This option can not be set runtime.
@@ -27524,21 +27535,21 @@ interface IgNumericEditor {
      *
      *
      * Valid values:
-     * "selectAll" Setting this option will select all the text into the editor when the edit mode gets enetered.
-     * "atStart" Setting this option will move the cursor at the begining the text into the editor when the edit mode gets enetered.
-     * "atEnd" Setting this option will move the cursor at the end the text into the editor when the edit mode gets enetered.
+     * "selectAll" Setting this option will select all the text into the editor when the edit mode gets entered.
+     * "atStart" Setting this option will move the cursor at the beginning the text into the editor when the edit mode gets entered.
+     * "atEnd" Setting this option will move the cursor at the end the text into the editor when the edit mode gets entered.
      * "browserDefault" Setting this option won't do any extra logic, but proceed with the browser default behavior.
      */
     selectionOnFocus?: string;
 
     /**
-     * Gets/Sets if the editor should revert it's value to the previously valid value in case the value on blur, or enter key is not valid. If the opiton is set to false, editor calls clear functionality.
+     * Gets/Sets if the editor should revert it's value to the previously valid value in case the value on blur, or enter key is not valid. If the option is set to false, editor calls clear functionality.
      *
      */
     revertIfNotValid?: boolean;
 
     /**
-     * Gets/Sets if the editor should prevent form submition when enter key is pressed.
+     * Gets/Sets if the editor should prevent form submit when enter key is pressed.
      *
      */
     preventSubmitOnEnter?: boolean;
@@ -27556,7 +27567,7 @@ interface IgNumericEditor {
 
     /**
      * Gets the ability to limit the editor to be used only as a dropdown list. When set to true the editor input is not editable.
-     * Note! In case there are no list items - the editor will reamin readonly
+     * Note! In case there are no list items - the editor will remain readonly
      * Note! This option can not be set runtime.
      *
      */
@@ -27831,7 +27842,7 @@ interface IgCurrencyEditor {
     /**
      * Gets/Sets the string, which is used as positive pattern. The "n" flag represents the value of number.
      * Note: This option has priority over possible regional settings.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      *
      */
     positivePattern?: string;
@@ -27852,7 +27863,7 @@ interface IgCurrencyEditor {
     /**
      * Gets/Sets the character, which is used as negative sign.
      * Note: This option has priority over possible regional settings.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      * Note: This option's value should not be equal to the value of [groupSeparator](ui.igNumericEditor#options:groupSeparator) or [decimalSeparator](ui.igNumericEditor#options:decimalSeparator) options.
      *
      */
@@ -27861,7 +27872,7 @@ interface IgCurrencyEditor {
     /**
      * Gets/Sets the string, which is used as negative pattern. The "n" flag represents the value of number. The "-" and "()" flags are static part of pattern.
      * Note: This option has priority over possible regional settings.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      *
      */
     negativePattern?: string;
@@ -27869,7 +27880,7 @@ interface IgCurrencyEditor {
     /**
      * Gets/Sets the character, which is used as decimal separator.
      * Note: this option has priority over possible regional settings.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      * Note: This option's value should not be equal to the value of [groupSeparator](ui.igNumericEditor#options:groupSeparator) or [negativeSign](ui.igNumericEditor#options:negativeSign) options.
      *
      */
@@ -27879,7 +27890,7 @@ interface IgCurrencyEditor {
      * Gets/Sets the character, which is used as separator for groups (like thousands).
      * That option has effect only in display mode(no focus).
      * Note: This option has priority over possible regional settings.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      * Note: This option's value should not be equal to the value of [decimalSeparator](ui.igNumericEditor#options:decimalSeparator) or [negativeSign](ui.igNumericEditor#options:negativeSign) options.
      *
      */
@@ -27893,7 +27904,7 @@ interface IgCurrencyEditor {
      * That option has effect only in display mode(no focus).
      * Note: The numbers in the array must be positive integers.
      * Note: This option has priority over possible regional settings.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      *
      */
     groups?: any[];
@@ -27902,7 +27913,7 @@ interface IgCurrencyEditor {
      * Gets/Sets the maximum number of decimal places supported by the editor.
      * Note: this option has priority over possible regional settings.
      * Note: In case of min decimals value higher than max decimals - max decimals are equaled to min decimals property.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      * Note: This option supports values between 0 and 15, when dataMode is 'double' (default) and values between 0 and 7 in 'float' mode.
      *
      */
@@ -27913,7 +27924,7 @@ interface IgCurrencyEditor {
      * If number of digits in fractional part of number is less than the value of this option, then the "0" characters are used to fill missing digits.
      * Note: This option has priority over possible regional settings.
      * Note: In case of min decimals value higher than max decimals - max decimals are equaled to min decimals property.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      * Note: This option supports values between 0 and 15, when dataMode is 'double' (default) and values between 0 and 7 in 'float' mode.
      *
      */
@@ -28069,7 +28080,7 @@ interface IgCurrencyEditor {
     listItemHoverDuration?: number;
 
     /**
-     * Gets wheather the drop-down list element is attached to the body of the document, or to the editor container element.
+     * Gets whether the drop-down list element is attached to the body of the document, or to the editor container element.
      * If the option is set to false the editor will attach the drop-down list element to the editor container
      * If the option is set to true the editor will attach its drop-down list to as a child of the body.
      * Note! This option can not be set runtime.
@@ -28103,21 +28114,21 @@ interface IgCurrencyEditor {
      *
      *
      * Valid values:
-     * "selectAll" Setting this option will select all the text into the editor when the edit mode gets enetered.
-     * "atStart" Setting this option will move the cursor at the begining the text into the editor when the edit mode gets enetered.
-     * "atEnd" Setting this option will move the cursor at the end the text into the editor when the edit mode gets enetered.
+     * "selectAll" Setting this option will select all the text into the editor when the edit mode gets entered.
+     * "atStart" Setting this option will move the cursor at the beginning the text into the editor when the edit mode gets entered.
+     * "atEnd" Setting this option will move the cursor at the end the text into the editor when the edit mode gets entered.
      * "browserDefault" Setting this option won't do any extra logic, but proceed with the browser default behavior.
      */
     selectionOnFocus?: string;
 
     /**
-     * Gets/Sets if the editor should revert it's value to the previously valid value in case the value on blur, or enter key is not valid. If the opiton is set to false, editor calls clear functionality.
+     * Gets/Sets if the editor should revert it's value to the previously valid value in case the value on blur, or enter key is not valid. If the option is set to false, editor calls clear functionality.
      *
      */
     revertIfNotValid?: boolean;
 
     /**
-     * Gets/Sets if the editor should prevent form submition when enter key is pressed.
+     * Gets/Sets if the editor should prevent form submit when enter key is pressed.
      *
      */
     preventSubmitOnEnter?: boolean;
@@ -28135,7 +28146,7 @@ interface IgCurrencyEditor {
 
     /**
      * Gets the ability to limit the editor to be used only as a dropdown list. When set to true the editor input is not editable.
-     * Note! In case there are no list items - the editor will reamin readonly
+     * Note! In case there are no list items - the editor will remain readonly
      * Note! This option can not be set runtime.
      *
      */
@@ -28360,7 +28371,7 @@ interface IgPercentEditor {
     /**
      * Gets/Sets the character, which is used as negative sign.
      * Note: This option has priority over possible regional settings.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      * Note: This option's value should not be equal to the value of [groupSeparator](ui.igNumericEditor#options:groupSeparator) or [decimalSeparator](ui.igNumericEditor#options:decimalSeparator) options.
      *
      */
@@ -28369,7 +28380,7 @@ interface IgPercentEditor {
     /**
      * Gets/Sets the string, which is used as negative pattern. The "n" flag represents the value of number. The "-" and "()" flags are static part of pattern.
      * Note: This option has priority over possible regional settings.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      *
      */
     negativePattern?: string;
@@ -28377,7 +28388,7 @@ interface IgPercentEditor {
     /**
      * Gets/Sets the character, which is used as decimal separator.
      * Note: this option has priority over possible regional settings.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      * Note: This option's value should not be equal to the value of [groupSeparator](ui.igNumericEditor#options:groupSeparator) or [negativeSign](ui.igNumericEditor#options:negativeSign) options.
      *
      */
@@ -28387,7 +28398,7 @@ interface IgPercentEditor {
      * Gets/Sets the character, which is used as separator for groups (like thousands).
      * That option has effect only in display mode(no focus).
      * Note: This option has priority over possible regional settings.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      * Note: This option's value should not be equal to the value of [decimalSeparator](ui.igNumericEditor#options:decimalSeparator) or [negativeSign](ui.igNumericEditor#options:negativeSign) options.
      *
      */
@@ -28401,7 +28412,7 @@ interface IgPercentEditor {
      * That option has effect only in display mode(no focus).
      * Note: The numbers in the array must be positive integers.
      * Note: This option has priority over possible regional settings.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      *
      */
     groups?: any[];
@@ -28410,7 +28421,7 @@ interface IgPercentEditor {
      * Gets/Sets the maximum number of decimal places supported by the editor.
      * Note: this option has priority over possible regional settings.
      * Note: In case of min decimals value higher than max decimals - max decimals are equaled to min decimals property.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      * Note: This option supports values between 0 and 15, when dataMode is 'double' (default) and values between 0 and 7 in 'float' mode.
      *
      */
@@ -28421,7 +28432,7 @@ interface IgPercentEditor {
      * If number of digits in fractional part of number is less than the value of this option, then the "0" characters are used to fill missing digits.
      * Note: This option has priority over possible regional settings.
      * Note: In case of min decimals value higher than max decimals - max decimals are equaled to min decimals property.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      * Note: This option supports values between 0 and 15, when dataMode is 'double' (default) and values between 0 and 7 in 'float' mode.
      *
      */
@@ -28551,7 +28562,7 @@ interface IgPercentEditor {
     listItemHoverDuration?: number;
 
     /**
-     * Gets wheather the drop-down list element is attached to the body of the document, or to the editor container element.
+     * Gets whether the drop-down list element is attached to the body of the document, or to the editor container element.
      * If the option is set to false the editor will attach the drop-down list element to the editor container
      * If the option is set to true the editor will attach its drop-down list to as a child of the body.
      * Note! This option can not be set runtime.
@@ -28585,21 +28596,21 @@ interface IgPercentEditor {
      *
      *
      * Valid values:
-     * "selectAll" Setting this option will select all the text into the editor when the edit mode gets enetered.
-     * "atStart" Setting this option will move the cursor at the begining the text into the editor when the edit mode gets enetered.
-     * "atEnd" Setting this option will move the cursor at the end the text into the editor when the edit mode gets enetered.
+     * "selectAll" Setting this option will select all the text into the editor when the edit mode gets entered.
+     * "atStart" Setting this option will move the cursor at the beginning the text into the editor when the edit mode gets entered.
+     * "atEnd" Setting this option will move the cursor at the end the text into the editor when the edit mode gets entered.
      * "browserDefault" Setting this option won't do any extra logic, but proceed with the browser default behavior.
      */
     selectionOnFocus?: string;
 
     /**
-     * Gets/Sets if the editor should revert it's value to the previously valid value in case the value on blur, or enter key is not valid. If the opiton is set to false, editor calls clear functionality.
+     * Gets/Sets if the editor should revert it's value to the previously valid value in case the value on blur, or enter key is not valid. If the option is set to false, editor calls clear functionality.
      *
      */
     revertIfNotValid?: boolean;
 
     /**
-     * Gets/Sets if the editor should prevent form submition when enter key is pressed.
+     * Gets/Sets if the editor should prevent form submit when enter key is pressed.
      *
      */
     preventSubmitOnEnter?: boolean;
@@ -28617,7 +28628,7 @@ interface IgPercentEditor {
 
     /**
      * Gets the ability to limit the editor to be used only as a dropdown list. When set to true the editor input is not editable.
-     * Note! In case there are no list items - the editor will reamin readonly
+     * Note! In case there are no list items - the editor will remain readonly
      * Note! This option can not be set runtime.
      *
      */
@@ -28871,7 +28882,7 @@ interface IgMaskEditor {
     excludeKeys?: string;
 
     /**
-     * Gets/Sets the ability of the editor to automatically change the hoverd item into the opened dropdown list to its oposide side.
+     * Gets/Sets the ability of the editor to automatically change the hovered item into the opened dropdown list to its opposite side.
      */
     spinWrapAround?: boolean;
 
@@ -28892,7 +28903,7 @@ interface IgMaskEditor {
     listItemHoverDuration?: number;
 
     /**
-     * Sets the ability to allow values only set into the list items. This validation is done only when the editor is blured, or enter key is pressed
+     * Sets the ability to allow values only set into the list items. This validation is done only when the editor is blurred, or enter key is pressed
      */
     isLimitedToListValues?: boolean;
 
@@ -28960,21 +28971,21 @@ interface IgMaskEditor {
      *
      *
      * Valid values:
-     * "selectAll" Setting this option will select all the text into the editor when the edit mode gets enetered.
-     * "atStart" Setting this option will move the cursor at the begining the text into the editor when the edit mode gets enetered.
-     * "atEnd" Setting this option will move the cursor at the end the text into the editor when the edit mode gets enetered.
+     * "selectAll" Setting this option will select all the text into the editor when the edit mode gets entered.
+     * "atStart" Setting this option will move the cursor at the beginning the text into the editor when the edit mode gets entered.
+     * "atEnd" Setting this option will move the cursor at the end the text into the editor when the edit mode gets entered.
      * "browserDefault" Setting this option won't do any extra logic, but proceed with the browser default behavior.
      */
     selectionOnFocus?: string;
 
     /**
-     * Gets/Sets if the editor should revert it's value to the previously valid value in case the value on blur, or enter key is not valid. If the opiton is set to false, editor calls clear functionality.
+     * Gets/Sets if the editor should revert it's value to the previously valid value in case the value on blur, or enter key is not valid. If the option is set to false, editor calls clear functionality.
      *
      */
     revertIfNotValid?: boolean;
 
     /**
-     * Gets/Sets if the editor should prevent form submition when enter key is pressed.
+     * Gets/Sets if the editor should prevent form submit when enter key is pressed.
      *
      */
     preventSubmitOnEnter?: boolean;
@@ -29442,7 +29453,7 @@ interface IgDateEditor {
     excludeKeys?: string;
 
     /**
-     * Gets/Sets the ability of the editor to automatically change the hoverd item into the opened dropdown list to its oposide side.
+     * Gets/Sets the ability of the editor to automatically change the hovered item into the opened dropdown list to its opposite side.
      */
     spinWrapAround?: boolean;
 
@@ -29488,21 +29499,21 @@ interface IgDateEditor {
      *
      *
      * Valid values:
-     * "selectAll" Setting this option will select all the text into the editor when the edit mode gets enetered.
-     * "atStart" Setting this option will move the cursor at the begining the text into the editor when the edit mode gets enetered.
-     * "atEnd" Setting this option will move the cursor at the end the text into the editor when the edit mode gets enetered.
+     * "selectAll" Setting this option will select all the text into the editor when the edit mode gets entered.
+     * "atStart" Setting this option will move the cursor at the beginning the text into the editor when the edit mode gets entered.
+     * "atEnd" Setting this option will move the cursor at the end the text into the editor when the edit mode gets entered.
      * "browserDefault" Setting this option won't do any extra logic, but proceed with the browser default behavior.
      */
     selectionOnFocus?: string;
 
     /**
-     * Gets/Sets if the editor should revert it's value to the previously valid value in case the value on blur, or enter key is not valid. If the opiton is set to false, editor calls clear functionality.
+     * Gets/Sets if the editor should revert it's value to the previously valid value in case the value on blur, or enter key is not valid. If the option is set to false, editor calls clear functionality.
      *
      */
     revertIfNotValid?: boolean;
 
     /**
-     * Gets/Sets if the editor should prevent form submition when enter key is pressed.
+     * Gets/Sets if the editor should prevent form submit when enter key is pressed.
      *
      */
     preventSubmitOnEnter?: boolean;
@@ -30004,7 +30015,7 @@ interface IgDatePicker {
     excludeKeys?: string;
 
     /**
-     * Gets/Sets the ability of the editor to automatically change the hoverd item into the opened dropdown list to its oposide side.
+     * Gets/Sets the ability of the editor to automatically change the hovered item into the opened dropdown list to its opposite side.
      */
     spinWrapAround?: boolean;
 
@@ -30050,21 +30061,21 @@ interface IgDatePicker {
      *
      *
      * Valid values:
-     * "selectAll" Setting this option will select all the text into the editor when the edit mode gets enetered.
-     * "atStart" Setting this option will move the cursor at the begining the text into the editor when the edit mode gets enetered.
-     * "atEnd" Setting this option will move the cursor at the end the text into the editor when the edit mode gets enetered.
+     * "selectAll" Setting this option will select all the text into the editor when the edit mode gets entered.
+     * "atStart" Setting this option will move the cursor at the beginning the text into the editor when the edit mode gets entered.
+     * "atEnd" Setting this option will move the cursor at the end the text into the editor when the edit mode gets entered.
      * "browserDefault" Setting this option won't do any extra logic, but proceed with the browser default behavior.
      */
     selectionOnFocus?: string;
 
     /**
-     * Gets/Sets if the editor should revert it's value to the previously valid value in case the value on blur, or enter key is not valid. If the opiton is set to false, editor calls clear functionality.
+     * Gets/Sets if the editor should revert it's value to the previously valid value in case the value on blur, or enter key is not valid. If the option is set to false, editor calls clear functionality.
      *
      */
     revertIfNotValid?: boolean;
 
     /**
-     * Gets/Sets if the editor should prevent form submition when enter key is pressed.
+     * Gets/Sets if the editor should prevent form submit when enter key is pressed.
      *
      */
     preventSubmitOnEnter?: boolean;
@@ -30672,7 +30683,7 @@ interface IgTimePicker {
     listItemHoverDuration?: number;
 
     /**
-     * Gets wheather the drop-down list element is attached to the body of the document, or to the timepicker container element.
+     * Gets whether the drop-down list element is attached to the body of the document, or to the timepicker container element.
      * If the option is set to false the timepicker will attach the drop-down list element to the timepicker container
      * If the option is set to true the timepicker will attach its drop-down list to as a child of the body.
      * Note! This option can not be set runtime.
@@ -30876,21 +30887,21 @@ interface IgTimePicker {
      *
      *
      * Valid values:
-     * "selectAll" Setting this option will select all the text into the editor when the edit mode gets enetered.
-     * "atStart" Setting this option will move the cursor at the begining the text into the editor when the edit mode gets enetered.
-     * "atEnd" Setting this option will move the cursor at the end the text into the editor when the edit mode gets enetered.
+     * "selectAll" Setting this option will select all the text into the editor when the edit mode gets entered.
+     * "atStart" Setting this option will move the cursor at the beginning the text into the editor when the edit mode gets entered.
+     * "atEnd" Setting this option will move the cursor at the end the text into the editor when the edit mode gets entered.
      * "browserDefault" Setting this option won't do any extra logic, but proceed with the browser default behavior.
      */
     selectionOnFocus?: string;
 
     /**
-     * Gets/Sets if the editor should revert it's value to the previously valid value in case the value on blur, or enter key is not valid. If the opiton is set to false, editor calls clear functionality.
+     * Gets/Sets if the editor should revert it's value to the previously valid value in case the value on blur, or enter key is not valid. If the option is set to false, editor calls clear functionality.
      *
      */
     revertIfNotValid?: boolean;
 
     /**
-     * Gets/Sets if the editor should prevent form submition when enter key is pressed.
+     * Gets/Sets if the editor should prevent form submit when enter key is pressed.
      *
      */
     preventSubmitOnEnter?: boolean;
@@ -31583,7 +31594,7 @@ interface JQuery {
     igTextEditor(optionLiteral: 'option', optionName: "listItemHoverDuration", optionValue: number): void;
 
     /**
-     * Gets wheather the drop-down list element is attached to the body of the document, or to the editor container element.
+     * Gets whether the drop-down list element is attached to the body of the document, or to the editor container element.
      * If the option is set to false the editor will attach the drop-down list element to the editor container
      * If the option is set to true the editor will attach its drop-down list to as a child of the body.
      * Note! This option can not be set runtime.
@@ -31592,7 +31603,7 @@ interface JQuery {
     igTextEditor(optionLiteral: 'option', optionName: "dropDownAttachedToBody"): boolean;
 
     /**
-     * Wheather the drop-down list element is attached to the body of the document, or to the editor container element.
+     * Whether the drop-down list element is attached to the body of the document, or to the editor container element.
      * If the option is set to false the editor will attach the drop-down list element to the editor container
      * If the option is set to true the editor will attach its drop-down list to as a child of the body.
      * Note! This option can not be set runtime.
@@ -31767,13 +31778,13 @@ interface JQuery {
     igTextEditor(optionLiteral: 'option', optionName: "isLimitedToListValues", optionValue: boolean): void;
 
     /**
-     * Gets/Sets if the editor should revert it's value to the previously valid value in case the value on blur, or enter key is not valid. If the opiton is set to false, editor calls clear functionality.
+     * Gets/Sets if the editor should revert it's value to the previously valid value in case the value on blur, or enter key is not valid. If the option is set to false, editor calls clear functionality.
      *
      */
     igTextEditor(optionLiteral: 'option', optionName: "revertIfNotValid"): boolean;
 
     /**
-     * /Sets if the editor should revert it's value to the previously valid value in case the value on blur, or enter key is not valid. If the opiton is set to false, editor calls clear functionality.
+     * /Sets if the editor should revert it's value to the previously valid value in case the value on blur, or enter key is not valid. If the option is set to false, editor calls clear functionality.
      *
      *
      * @optionValue New value to be set.
@@ -31781,13 +31792,13 @@ interface JQuery {
     igTextEditor(optionLiteral: 'option', optionName: "revertIfNotValid", optionValue: boolean): void;
 
     /**
-     * Gets/Sets if the editor should prevent form submition when enter key is pressed.
+     * Gets/Sets if the editor should prevent form submit when enter key is pressed.
      *
      */
     igTextEditor(optionLiteral: 'option', optionName: "preventSubmitOnEnter"): boolean;
 
     /**
-     * /Sets if the editor should prevent form submition when enter key is pressed.
+     * /Sets if the editor should prevent form submit when enter key is pressed.
      *
      *
      * @optionValue New value to be set.
@@ -31812,14 +31823,14 @@ interface JQuery {
 
     /**
      * Gets/Sets the maximum length of a text which can be entered by the user.
-     * Negative values or 0 disables that behavior. If set at runtime the editor doesn't apply the option to the cuurent value.
+     * Negative values or 0 disables that behavior. If set at runtime the editor doesn't apply the option to the current value.
      *
      */
     igTextEditor(optionLiteral: 'option', optionName: "maxLength"): number;
 
     /**
      * /Sets the maximum length of a text which can be entered by the user.
-     * Negative values or 0 disables that behavior. If set at runtime the editor doesn't apply the option to the cuurent value.
+     * Negative values or 0 disables that behavior. If set at runtime the editor doesn't apply the option to the current value.
      *
      *
      * @optionValue New value to be set.
@@ -31828,7 +31839,7 @@ interface JQuery {
 
     /**
      * Gets the ability to limit the editor to be used only as a dropdown list. When set to true the editor input is not editable.
-     * Note! In case there are no list items - the editor will reamin readonly
+     * Note! In case there are no list items - the editor will remain readonly
      * Note! This option can not be set runtime.
      *
      */
@@ -31836,7 +31847,7 @@ interface JQuery {
 
     /**
      * The ability to limit the editor to be used only as a dropdown list. When set to true the editor input is not editable.
-     * Note! In case there are no list items - the editor will reamin readonly
+     * Note! In case there are no list items - the editor will remain readonly
      * Note! This option can not be set runtime.
      *
      *
@@ -32417,7 +32428,7 @@ interface JQuery {
     /**
      * Gets/Sets the character, which is used as negative sign.
      * Note: This option has priority over possible regional settings.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      * Note: This option's value should not be equal to the value of [groupSeparator](ui.igNumericEditor#options:groupSeparator) or [decimalSeparator](ui.igNumericEditor#options:decimalSeparator) options.
      *
      */
@@ -32426,7 +32437,7 @@ interface JQuery {
     /**
      * /Sets the character, which is used as negative sign.
      * Note: This option has priority over possible regional settings.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      * Note: This option's value should not be equal to the value of [groupSeparator](ui.igNumericEditor#options:groupSeparator) or [decimalSeparator](ui.igNumericEditor#options:decimalSeparator) options.
      *
      *
@@ -32437,7 +32448,7 @@ interface JQuery {
     /**
      * Gets/Sets the string, which is used as negative pattern. The "n" flag represents the value of number. The "-" and "()" flags are static part of pattern.
      * Note: This option has priority over possible regional settings.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      *
      */
     igNumericEditor(optionLiteral: 'option', optionName: "negativePattern"): string;
@@ -32445,7 +32456,7 @@ interface JQuery {
     /**
      * /Sets the string, which is used as negative pattern. The "n" flag represents the value of number. The "-" and "()" flags are static part of pattern.
      * Note: This option has priority over possible regional settings.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      *
      *
      * @optionValue New value to be set.
@@ -32455,7 +32466,7 @@ interface JQuery {
     /**
      * Gets/Sets the character, which is used as decimal separator.
      * Note: this option has priority over possible regional settings.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      * Note: This option's value should not be equal to the value of [groupSeparator](ui.igNumericEditor#options:groupSeparator) or [negativeSign](ui.igNumericEditor#options:negativeSign) options.
      *
      */
@@ -32464,7 +32475,7 @@ interface JQuery {
     /**
      * /Sets the character, which is used as decimal separator.
      * Note: this option has priority over possible regional settings.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      * Note: This option's value should not be equal to the value of [groupSeparator](ui.igNumericEditor#options:groupSeparator) or [negativeSign](ui.igNumericEditor#options:negativeSign) options.
      *
      *
@@ -32476,7 +32487,7 @@ interface JQuery {
      * Gets/Sets the character, which is used as separator for groups (like thousands).
      * That option has effect only in display mode(no focus).
      * Note: This option has priority over possible regional settings.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      * Note: This option's value should not be equal to the value of [decimalSeparator](ui.igNumericEditor#options:decimalSeparator) or [negativeSign](ui.igNumericEditor#options:negativeSign) options.
      *
      */
@@ -32486,7 +32497,7 @@ interface JQuery {
      * /Sets the character, which is used as separator for groups (like thousands).
      * That option has effect only in display mode(no focus).
      * Note: This option has priority over possible regional settings.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      * Note: This option's value should not be equal to the value of [decimalSeparator](ui.igNumericEditor#options:decimalSeparator) or [negativeSign](ui.igNumericEditor#options:negativeSign) options.
      *
      *
@@ -32502,7 +32513,7 @@ interface JQuery {
      * That option has effect only in display mode(no focus).
      * Note: The numbers in the array must be positive integers.
      * Note: This option has priority over possible regional settings.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      *
      */
     igNumericEditor(optionLiteral: 'option', optionName: "groups"): any[];
@@ -32515,7 +32526,7 @@ interface JQuery {
      * That option has effect only in display mode(no focus).
      * Note: The numbers in the array must be positive integers.
      * Note: This option has priority over possible regional settings.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      *
      *
      * @optionValue New value to be set.
@@ -32526,7 +32537,7 @@ interface JQuery {
      * Gets/Sets the maximum number of decimal places supported by the editor.
      * Note: this option has priority over possible regional settings.
      * Note: In case of min decimals value higher than max decimals - max decimals are equaled to min decimals property.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      * Note: This option supports values between 0 and 15, when dataMode is 'double' (default) and values between 0 and 7 in 'float' mode.
      *
      */
@@ -32536,7 +32547,7 @@ interface JQuery {
      * /Sets the maximum number of decimal places supported by the editor.
      * Note: this option has priority over possible regional settings.
      * Note: In case of min decimals value higher than max decimals - max decimals are equaled to min decimals property.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      * Note: This option supports values between 0 and 15, when dataMode is 'double' (default) and values between 0 and 7 in 'float' mode.
      *
      *
@@ -32549,7 +32560,7 @@ interface JQuery {
      * If number of digits in fractional part of number is less than the value of this option, then the "0" characters are used to fill missing digits.
      * Note: This option has priority over possible regional settings.
      * Note: In case of min decimals value higher than max decimals - max decimals are equaled to min decimals property.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      * Note: This option supports values between 0 and 15, when dataMode is 'double' (default) and values between 0 and 7 in 'float' mode.
      *
      */
@@ -32560,7 +32571,7 @@ interface JQuery {
      * If number of digits in fractional part of number is less than the value of this option, then the "0" characters are used to fill missing digits.
      * Note: This option has priority over possible regional settings.
      * Note: In case of min decimals value higher than max decimals - max decimals are equaled to min decimals property.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      * Note: This option supports values between 0 and 15, when dataMode is 'double' (default) and values between 0 and 7 in 'float' mode.
      *
      *
@@ -32855,7 +32866,7 @@ interface JQuery {
     igNumericEditor(optionLiteral: 'option', optionName: "listItemHoverDuration", optionValue: number): void;
 
     /**
-     * Gets wheather the drop-down list element is attached to the body of the document, or to the editor container element.
+     * Gets whether the drop-down list element is attached to the body of the document, or to the editor container element.
      * If the option is set to false the editor will attach the drop-down list element to the editor container
      * If the option is set to true the editor will attach its drop-down list to as a child of the body.
      * Note! This option can not be set runtime.
@@ -32864,7 +32875,7 @@ interface JQuery {
     igNumericEditor(optionLiteral: 'option', optionName: "dropDownAttachedToBody"): boolean;
 
     /**
-     * Wheather the drop-down list element is attached to the body of the document, or to the editor container element.
+     * Whether the drop-down list element is attached to the body of the document, or to the editor container element.
      * If the option is set to false the editor will attach the drop-down list element to the editor container
      * If the option is set to true the editor will attach its drop-down list to as a child of the body.
      * Note! This option can not be set runtime.
@@ -32939,13 +32950,13 @@ interface JQuery {
     igNumericEditor(optionLiteral: 'option', optionName: "selectionOnFocus", optionValue: string): void;
 
     /**
-     * Gets/Sets if the editor should revert it's value to the previously valid value in case the value on blur, or enter key is not valid. If the opiton is set to false, editor calls clear functionality.
+     * Gets/Sets if the editor should revert it's value to the previously valid value in case the value on blur, or enter key is not valid. If the option is set to false, editor calls clear functionality.
      *
      */
     igNumericEditor(optionLiteral: 'option', optionName: "revertIfNotValid"): boolean;
 
     /**
-     * /Sets if the editor should revert it's value to the previously valid value in case the value on blur, or enter key is not valid. If the opiton is set to false, editor calls clear functionality.
+     * /Sets if the editor should revert it's value to the previously valid value in case the value on blur, or enter key is not valid. If the option is set to false, editor calls clear functionality.
      *
      *
      * @optionValue New value to be set.
@@ -32953,13 +32964,13 @@ interface JQuery {
     igNumericEditor(optionLiteral: 'option', optionName: "revertIfNotValid", optionValue: boolean): void;
 
     /**
-     * Gets/Sets if the editor should prevent form submition when enter key is pressed.
+     * Gets/Sets if the editor should prevent form submit when enter key is pressed.
      *
      */
     igNumericEditor(optionLiteral: 'option', optionName: "preventSubmitOnEnter"): boolean;
 
     /**
-     * /Sets if the editor should prevent form submition when enter key is pressed.
+     * /Sets if the editor should prevent form submit when enter key is pressed.
      *
      *
      * @optionValue New value to be set.
@@ -32984,7 +32995,7 @@ interface JQuery {
 
     /**
      * Gets the ability to limit the editor to be used only as a dropdown list. When set to true the editor input is not editable.
-     * Note! In case there are no list items - the editor will reamin readonly
+     * Note! In case there are no list items - the editor will remain readonly
      * Note! This option can not be set runtime.
      *
      */
@@ -32992,7 +33003,7 @@ interface JQuery {
 
     /**
      * The ability to limit the editor to be used only as a dropdown list. When set to true the editor input is not editable.
-     * Note! In case there are no list items - the editor will reamin readonly
+     * Note! In case there are no list items - the editor will remain readonly
      * Note! This option can not be set runtime.
      *
      *
@@ -33306,7 +33317,7 @@ interface JQuery {
     /**
      * Gets/Sets the string, which is used as positive pattern. The "n" flag represents the value of number.
      * Note: This option has priority over possible regional settings.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      *
      */
     igCurrencyEditor(optionLiteral: 'option', optionName: "positivePattern"): string;
@@ -33314,7 +33325,7 @@ interface JQuery {
     /**
      * /Sets the string, which is used as positive pattern. The "n" flag represents the value of number.
      * Note: This option has priority over possible regional settings.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      *
      *
      * @optionValue New value to be set.
@@ -33354,7 +33365,7 @@ interface JQuery {
     /**
      * Gets/Sets the character, which is used as negative sign.
      * Note: This option has priority over possible regional settings.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      * Note: This option's value should not be equal to the value of [groupSeparator](ui.igNumericEditor#options:groupSeparator) or [decimalSeparator](ui.igNumericEditor#options:decimalSeparator) options.
      *
      */
@@ -33363,7 +33374,7 @@ interface JQuery {
     /**
      * /Sets the character, which is used as negative sign.
      * Note: This option has priority over possible regional settings.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      * Note: This option's value should not be equal to the value of [groupSeparator](ui.igNumericEditor#options:groupSeparator) or [decimalSeparator](ui.igNumericEditor#options:decimalSeparator) options.
      *
      *
@@ -33374,7 +33385,7 @@ interface JQuery {
     /**
      * Gets/Sets the string, which is used as negative pattern. The "n" flag represents the value of number. The "-" and "()" flags are static part of pattern.
      * Note: This option has priority over possible regional settings.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      *
      */
     igCurrencyEditor(optionLiteral: 'option', optionName: "negativePattern"): string;
@@ -33382,7 +33393,7 @@ interface JQuery {
     /**
      * /Sets the string, which is used as negative pattern. The "n" flag represents the value of number. The "-" and "()" flags are static part of pattern.
      * Note: This option has priority over possible regional settings.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      *
      *
      * @optionValue New value to be set.
@@ -33392,7 +33403,7 @@ interface JQuery {
     /**
      * Gets/Sets the character, which is used as decimal separator.
      * Note: this option has priority over possible regional settings.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      * Note: This option's value should not be equal to the value of [groupSeparator](ui.igNumericEditor#options:groupSeparator) or [negativeSign](ui.igNumericEditor#options:negativeSign) options.
      *
      */
@@ -33401,7 +33412,7 @@ interface JQuery {
     /**
      * /Sets the character, which is used as decimal separator.
      * Note: this option has priority over possible regional settings.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      * Note: This option's value should not be equal to the value of [groupSeparator](ui.igNumericEditor#options:groupSeparator) or [negativeSign](ui.igNumericEditor#options:negativeSign) options.
      *
      *
@@ -33413,7 +33424,7 @@ interface JQuery {
      * Gets/Sets the character, which is used as separator for groups (like thousands).
      * That option has effect only in display mode(no focus).
      * Note: This option has priority over possible regional settings.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      * Note: This option's value should not be equal to the value of [decimalSeparator](ui.igNumericEditor#options:decimalSeparator) or [negativeSign](ui.igNumericEditor#options:negativeSign) options.
      *
      */
@@ -33423,7 +33434,7 @@ interface JQuery {
      * /Sets the character, which is used as separator for groups (like thousands).
      * That option has effect only in display mode(no focus).
      * Note: This option has priority over possible regional settings.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      * Note: This option's value should not be equal to the value of [decimalSeparator](ui.igNumericEditor#options:decimalSeparator) or [negativeSign](ui.igNumericEditor#options:negativeSign) options.
      *
      *
@@ -33439,7 +33450,7 @@ interface JQuery {
      * That option has effect only in display mode(no focus).
      * Note: The numbers in the array must be positive integers.
      * Note: This option has priority over possible regional settings.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      *
      */
     igCurrencyEditor(optionLiteral: 'option', optionName: "groups"): any[];
@@ -33452,7 +33463,7 @@ interface JQuery {
      * That option has effect only in display mode(no focus).
      * Note: The numbers in the array must be positive integers.
      * Note: This option has priority over possible regional settings.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      *
      *
      * @optionValue New value to be set.
@@ -33463,7 +33474,7 @@ interface JQuery {
      * Gets/Sets the maximum number of decimal places supported by the editor.
      * Note: this option has priority over possible regional settings.
      * Note: In case of min decimals value higher than max decimals - max decimals are equaled to min decimals property.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      * Note: This option supports values between 0 and 15, when dataMode is 'double' (default) and values between 0 and 7 in 'float' mode.
      *
      */
@@ -33473,7 +33484,7 @@ interface JQuery {
      * /Sets the maximum number of decimal places supported by the editor.
      * Note: this option has priority over possible regional settings.
      * Note: In case of min decimals value higher than max decimals - max decimals are equaled to min decimals property.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      * Note: This option supports values between 0 and 15, when dataMode is 'double' (default) and values between 0 and 7 in 'float' mode.
      *
      *
@@ -33486,7 +33497,7 @@ interface JQuery {
      * If number of digits in fractional part of number is less than the value of this option, then the "0" characters are used to fill missing digits.
      * Note: This option has priority over possible regional settings.
      * Note: In case of min decimals value higher than max decimals - max decimals are equaled to min decimals property.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      * Note: This option supports values between 0 and 15, when dataMode is 'double' (default) and values between 0 and 7 in 'float' mode.
      *
      */
@@ -33497,7 +33508,7 @@ interface JQuery {
      * If number of digits in fractional part of number is less than the value of this option, then the "0" characters are used to fill missing digits.
      * Note: This option has priority over possible regional settings.
      * Note: In case of min decimals value higher than max decimals - max decimals are equaled to min decimals property.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      * Note: This option supports values between 0 and 15, when dataMode is 'double' (default) and values between 0 and 7 in 'float' mode.
      *
      *
@@ -33792,7 +33803,7 @@ interface JQuery {
     igCurrencyEditor(optionLiteral: 'option', optionName: "listItemHoverDuration", optionValue: number): void;
 
     /**
-     * Gets wheather the drop-down list element is attached to the body of the document, or to the editor container element.
+     * Gets whether the drop-down list element is attached to the body of the document, or to the editor container element.
      * If the option is set to false the editor will attach the drop-down list element to the editor container
      * If the option is set to true the editor will attach its drop-down list to as a child of the body.
      * Note! This option can not be set runtime.
@@ -33801,7 +33812,7 @@ interface JQuery {
     igCurrencyEditor(optionLiteral: 'option', optionName: "dropDownAttachedToBody"): boolean;
 
     /**
-     * Wheather the drop-down list element is attached to the body of the document, or to the editor container element.
+     * Whether the drop-down list element is attached to the body of the document, or to the editor container element.
      * If the option is set to false the editor will attach the drop-down list element to the editor container
      * If the option is set to true the editor will attach its drop-down list to as a child of the body.
      * Note! This option can not be set runtime.
@@ -33876,13 +33887,13 @@ interface JQuery {
     igCurrencyEditor(optionLiteral: 'option', optionName: "selectionOnFocus", optionValue: string): void;
 
     /**
-     * Gets/Sets if the editor should revert it's value to the previously valid value in case the value on blur, or enter key is not valid. If the opiton is set to false, editor calls clear functionality.
+     * Gets/Sets if the editor should revert it's value to the previously valid value in case the value on blur, or enter key is not valid. If the option is set to false, editor calls clear functionality.
      *
      */
     igCurrencyEditor(optionLiteral: 'option', optionName: "revertIfNotValid"): boolean;
 
     /**
-     * /Sets if the editor should revert it's value to the previously valid value in case the value on blur, or enter key is not valid. If the opiton is set to false, editor calls clear functionality.
+     * /Sets if the editor should revert it's value to the previously valid value in case the value on blur, or enter key is not valid. If the option is set to false, editor calls clear functionality.
      *
      *
      * @optionValue New value to be set.
@@ -33890,13 +33901,13 @@ interface JQuery {
     igCurrencyEditor(optionLiteral: 'option', optionName: "revertIfNotValid", optionValue: boolean): void;
 
     /**
-     * Gets/Sets if the editor should prevent form submition when enter key is pressed.
+     * Gets/Sets if the editor should prevent form submit when enter key is pressed.
      *
      */
     igCurrencyEditor(optionLiteral: 'option', optionName: "preventSubmitOnEnter"): boolean;
 
     /**
-     * /Sets if the editor should prevent form submition when enter key is pressed.
+     * /Sets if the editor should prevent form submit when enter key is pressed.
      *
      *
      * @optionValue New value to be set.
@@ -33921,7 +33932,7 @@ interface JQuery {
 
     /**
      * Gets the ability to limit the editor to be used only as a dropdown list. When set to true the editor input is not editable.
-     * Note! In case there are no list items - the editor will reamin readonly
+     * Note! In case there are no list items - the editor will remain readonly
      * Note! This option can not be set runtime.
      *
      */
@@ -33929,7 +33940,7 @@ interface JQuery {
 
     /**
      * The ability to limit the editor to be used only as a dropdown list. When set to true the editor input is not editable.
-     * Note! In case there are no list items - the editor will reamin readonly
+     * Note! In case there are no list items - the editor will remain readonly
      * Note! This option can not be set runtime.
      *
      *
@@ -34264,7 +34275,7 @@ interface JQuery {
     /**
      * Gets/Sets the character, which is used as negative sign.
      * Note: This option has priority over possible regional settings.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      * Note: This option's value should not be equal to the value of [groupSeparator](ui.igNumericEditor#options:groupSeparator) or [decimalSeparator](ui.igNumericEditor#options:decimalSeparator) options.
      *
      */
@@ -34273,7 +34284,7 @@ interface JQuery {
     /**
      * /Sets the character, which is used as negative sign.
      * Note: This option has priority over possible regional settings.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      * Note: This option's value should not be equal to the value of [groupSeparator](ui.igNumericEditor#options:groupSeparator) or [decimalSeparator](ui.igNumericEditor#options:decimalSeparator) options.
      *
      *
@@ -34284,7 +34295,7 @@ interface JQuery {
     /**
      * Gets/Sets the string, which is used as negative pattern. The "n" flag represents the value of number. The "-" and "()" flags are static part of pattern.
      * Note: This option has priority over possible regional settings.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      *
      */
     igPercentEditor(optionLiteral: 'option', optionName: "negativePattern"): string;
@@ -34292,7 +34303,7 @@ interface JQuery {
     /**
      * /Sets the string, which is used as negative pattern. The "n" flag represents the value of number. The "-" and "()" flags are static part of pattern.
      * Note: This option has priority over possible regional settings.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      *
      *
      * @optionValue New value to be set.
@@ -34302,7 +34313,7 @@ interface JQuery {
     /**
      * Gets/Sets the character, which is used as decimal separator.
      * Note: this option has priority over possible regional settings.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      * Note: This option's value should not be equal to the value of [groupSeparator](ui.igNumericEditor#options:groupSeparator) or [negativeSign](ui.igNumericEditor#options:negativeSign) options.
      *
      */
@@ -34311,7 +34322,7 @@ interface JQuery {
     /**
      * /Sets the character, which is used as decimal separator.
      * Note: this option has priority over possible regional settings.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      * Note: This option's value should not be equal to the value of [groupSeparator](ui.igNumericEditor#options:groupSeparator) or [negativeSign](ui.igNumericEditor#options:negativeSign) options.
      *
      *
@@ -34323,7 +34334,7 @@ interface JQuery {
      * Gets/Sets the character, which is used as separator for groups (like thousands).
      * That option has effect only in display mode(no focus).
      * Note: This option has priority over possible regional settings.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      * Note: This option's value should not be equal to the value of [decimalSeparator](ui.igNumericEditor#options:decimalSeparator) or [negativeSign](ui.igNumericEditor#options:negativeSign) options.
      *
      */
@@ -34333,7 +34344,7 @@ interface JQuery {
      * /Sets the character, which is used as separator for groups (like thousands).
      * That option has effect only in display mode(no focus).
      * Note: This option has priority over possible regional settings.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      * Note: This option's value should not be equal to the value of [decimalSeparator](ui.igNumericEditor#options:decimalSeparator) or [negativeSign](ui.igNumericEditor#options:negativeSign) options.
      *
      *
@@ -34349,7 +34360,7 @@ interface JQuery {
      * That option has effect only in display mode(no focus).
      * Note: The numbers in the array must be positive integers.
      * Note: This option has priority over possible regional settings.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      *
      */
     igPercentEditor(optionLiteral: 'option', optionName: "groups"): any[];
@@ -34362,7 +34373,7 @@ interface JQuery {
      * That option has effect only in display mode(no focus).
      * Note: The numbers in the array must be positive integers.
      * Note: This option has priority over possible regional settings.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      *
      *
      * @optionValue New value to be set.
@@ -34373,7 +34384,7 @@ interface JQuery {
      * Gets/Sets the maximum number of decimal places supported by the editor.
      * Note: this option has priority over possible regional settings.
      * Note: In case of min decimals value higher than max decimals - max decimals are equaled to min decimals property.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      * Note: This option supports values between 0 and 15, when dataMode is 'double' (default) and values between 0 and 7 in 'float' mode.
      *
      */
@@ -34383,7 +34394,7 @@ interface JQuery {
      * /Sets the maximum number of decimal places supported by the editor.
      * Note: this option has priority over possible regional settings.
      * Note: In case of min decimals value higher than max decimals - max decimals are equaled to min decimals property.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      * Note: This option supports values between 0 and 15, when dataMode is 'double' (default) and values between 0 and 7 in 'float' mode.
      *
      *
@@ -34396,7 +34407,7 @@ interface JQuery {
      * If number of digits in fractional part of number is less than the value of this option, then the "0" characters are used to fill missing digits.
      * Note: This option has priority over possible regional settings.
      * Note: In case of min decimals value higher than max decimals - max decimals are equaled to min decimals property.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      * Note: This option supports values between 0 and 15, when dataMode is 'double' (default) and values between 0 and 7 in 'float' mode.
      *
      */
@@ -34407,7 +34418,7 @@ interface JQuery {
      * If number of digits in fractional part of number is less than the value of this option, then the "0" characters are used to fill missing digits.
      * Note: This option has priority over possible regional settings.
      * Note: In case of min decimals value higher than max decimals - max decimals are equaled to min decimals property.
-     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are imlicitly set.
+     * Note: Even if the default value is null - if internationalization file is provided and it contains default values for those properties the values are implicitly set.
      * Note: This option supports values between 0 and 15, when dataMode is 'double' (default) and values between 0 and 7 in 'float' mode.
      *
      *
@@ -34668,7 +34679,7 @@ interface JQuery {
     igPercentEditor(optionLiteral: 'option', optionName: "listItemHoverDuration", optionValue: number): void;
 
     /**
-     * Gets wheather the drop-down list element is attached to the body of the document, or to the editor container element.
+     * Gets whether the drop-down list element is attached to the body of the document, or to the editor container element.
      * If the option is set to false the editor will attach the drop-down list element to the editor container
      * If the option is set to true the editor will attach its drop-down list to as a child of the body.
      * Note! This option can not be set runtime.
@@ -34677,7 +34688,7 @@ interface JQuery {
     igPercentEditor(optionLiteral: 'option', optionName: "dropDownAttachedToBody"): boolean;
 
     /**
-     * Wheather the drop-down list element is attached to the body of the document, or to the editor container element.
+     * Whether the drop-down list element is attached to the body of the document, or to the editor container element.
      * If the option is set to false the editor will attach the drop-down list element to the editor container
      * If the option is set to true the editor will attach its drop-down list to as a child of the body.
      * Note! This option can not be set runtime.
@@ -34752,13 +34763,13 @@ interface JQuery {
     igPercentEditor(optionLiteral: 'option', optionName: "selectionOnFocus", optionValue: string): void;
 
     /**
-     * Gets/Sets if the editor should revert it's value to the previously valid value in case the value on blur, or enter key is not valid. If the opiton is set to false, editor calls clear functionality.
+     * Gets/Sets if the editor should revert it's value to the previously valid value in case the value on blur, or enter key is not valid. If the option is set to false, editor calls clear functionality.
      *
      */
     igPercentEditor(optionLiteral: 'option', optionName: "revertIfNotValid"): boolean;
 
     /**
-     * /Sets if the editor should revert it's value to the previously valid value in case the value on blur, or enter key is not valid. If the opiton is set to false, editor calls clear functionality.
+     * /Sets if the editor should revert it's value to the previously valid value in case the value on blur, or enter key is not valid. If the option is set to false, editor calls clear functionality.
      *
      *
      * @optionValue New value to be set.
@@ -34766,13 +34777,13 @@ interface JQuery {
     igPercentEditor(optionLiteral: 'option', optionName: "revertIfNotValid", optionValue: boolean): void;
 
     /**
-     * Gets/Sets if the editor should prevent form submition when enter key is pressed.
+     * Gets/Sets if the editor should prevent form submit when enter key is pressed.
      *
      */
     igPercentEditor(optionLiteral: 'option', optionName: "preventSubmitOnEnter"): boolean;
 
     /**
-     * /Sets if the editor should prevent form submition when enter key is pressed.
+     * /Sets if the editor should prevent form submit when enter key is pressed.
      *
      *
      * @optionValue New value to be set.
@@ -34797,7 +34808,7 @@ interface JQuery {
 
     /**
      * Gets the ability to limit the editor to be used only as a dropdown list. When set to true the editor input is not editable.
-     * Note! In case there are no list items - the editor will reamin readonly
+     * Note! In case there are no list items - the editor will remain readonly
      * Note! This option can not be set runtime.
      *
      */
@@ -34805,7 +34816,7 @@ interface JQuery {
 
     /**
      * The ability to limit the editor to be used only as a dropdown list. When set to true the editor input is not editable.
-     * Note! In case there are no list items - the editor will reamin readonly
+     * Note! In case there are no list items - the editor will remain readonly
      * Note! This option can not be set runtime.
      *
      *
@@ -35201,12 +35212,12 @@ interface JQuery {
     igMaskEditor(optionLiteral: 'option', optionName: "excludeKeys", optionValue: string): void;
 
     /**
-     * Gets/Sets the ability of the editor to automatically change the hoverd item into the opened dropdown list to its oposide side.
+     * Gets/Sets the ability of the editor to automatically change the hovered item into the opened dropdown list to its opposite side.
      */
     igMaskEditor(optionLiteral: 'option', optionName: "spinWrapAround"): boolean;
 
     /**
-     * /Sets the ability of the editor to automatically change the hoverd item into the opened dropdown list to its oposide side.
+     * /Sets the ability of the editor to automatically change the hovered item into the opened dropdown list to its opposite side.
      *
      * @optionValue New value to be set.
      */
@@ -35251,12 +35262,12 @@ interface JQuery {
     igMaskEditor(optionLiteral: 'option', optionName: "listItemHoverDuration", optionValue: number): void;
 
     /**
-     * Sets the ability to allow values only set into the list items. This validation is done only when the editor is blured, or enter key is pressed
+     * Sets the ability to allow values only set into the list items. This validation is done only when the editor is blurred, or enter key is pressed
      */
     igMaskEditor(optionLiteral: 'option', optionName: "isLimitedToListValues"): boolean;
 
     /**
-     * Sets the ability to allow values only set into the list items. This validation is done only when the editor is blured, or enter key is pressed
+     * Sets the ability to allow values only set into the list items. This validation is done only when the editor is blurred, or enter key is pressed
      *
      * @optionValue New value to be set.
      */
@@ -35407,13 +35418,13 @@ interface JQuery {
     igMaskEditor(optionLiteral: 'option', optionName: "selectionOnFocus", optionValue: string): void;
 
     /**
-     * Gets/Sets if the editor should revert it's value to the previously valid value in case the value on blur, or enter key is not valid. If the opiton is set to false, editor calls clear functionality.
+     * Gets/Sets if the editor should revert it's value to the previously valid value in case the value on blur, or enter key is not valid. If the option is set to false, editor calls clear functionality.
      *
      */
     igMaskEditor(optionLiteral: 'option', optionName: "revertIfNotValid"): boolean;
 
     /**
-     * /Sets if the editor should revert it's value to the previously valid value in case the value on blur, or enter key is not valid. If the opiton is set to false, editor calls clear functionality.
+     * /Sets if the editor should revert it's value to the previously valid value in case the value on blur, or enter key is not valid. If the option is set to false, editor calls clear functionality.
      *
      *
      * @optionValue New value to be set.
@@ -35421,13 +35432,13 @@ interface JQuery {
     igMaskEditor(optionLiteral: 'option', optionName: "revertIfNotValid", optionValue: boolean): void;
 
     /**
-     * Gets/Sets if the editor should prevent form submition when enter key is pressed.
+     * Gets/Sets if the editor should prevent form submit when enter key is pressed.
      *
      */
     igMaskEditor(optionLiteral: 'option', optionName: "preventSubmitOnEnter"): boolean;
 
     /**
-     * /Sets if the editor should prevent form submition when enter key is pressed.
+     * /Sets if the editor should prevent form submit when enter key is pressed.
      *
      *
      * @optionValue New value to be set.
@@ -36287,12 +36298,12 @@ interface JQuery {
     igDateEditor(optionLiteral: 'option', optionName: "excludeKeys", optionValue: string): void;
 
     /**
-     * Gets/Sets the ability of the editor to automatically change the hoverd item into the opened dropdown list to its oposide side.
+     * Gets/Sets the ability of the editor to automatically change the hovered item into the opened dropdown list to its opposite side.
      */
     igDateEditor(optionLiteral: 'option', optionName: "spinWrapAround"): boolean;
 
     /**
-     * /Sets the ability of the editor to automatically change the hoverd item into the opened dropdown list to its oposide side.
+     * /Sets the ability of the editor to automatically change the hovered item into the opened dropdown list to its opposite side.
      *
      * @optionValue New value to be set.
      */
@@ -36391,13 +36402,13 @@ interface JQuery {
     igDateEditor(optionLiteral: 'option', optionName: "selectionOnFocus", optionValue: string): void;
 
     /**
-     * Gets/Sets if the editor should revert it's value to the previously valid value in case the value on blur, or enter key is not valid. If the opiton is set to false, editor calls clear functionality.
+     * Gets/Sets if the editor should revert it's value to the previously valid value in case the value on blur, or enter key is not valid. If the option is set to false, editor calls clear functionality.
      *
      */
     igDateEditor(optionLiteral: 'option', optionName: "revertIfNotValid"): boolean;
 
     /**
-     * /Sets if the editor should revert it's value to the previously valid value in case the value on blur, or enter key is not valid. If the opiton is set to false, editor calls clear functionality.
+     * /Sets if the editor should revert it's value to the previously valid value in case the value on blur, or enter key is not valid. If the option is set to false, editor calls clear functionality.
      *
      *
      * @optionValue New value to be set.
@@ -36405,13 +36416,13 @@ interface JQuery {
     igDateEditor(optionLiteral: 'option', optionName: "revertIfNotValid", optionValue: boolean): void;
 
     /**
-     * Gets/Sets if the editor should prevent form submition when enter key is pressed.
+     * Gets/Sets if the editor should prevent form submit when enter key is pressed.
      *
      */
     igDateEditor(optionLiteral: 'option', optionName: "preventSubmitOnEnter"): boolean;
 
     /**
-     * /Sets if the editor should prevent form submition when enter key is pressed.
+     * /Sets if the editor should prevent form submit when enter key is pressed.
      *
      *
      * @optionValue New value to be set.
@@ -37303,12 +37314,12 @@ interface JQuery {
     igDatePicker(optionLiteral: 'option', optionName: "excludeKeys", optionValue: string): void;
 
     /**
-     * Gets/Sets the ability of the editor to automatically change the hoverd item into the opened dropdown list to its oposide side.
+     * Gets/Sets the ability of the editor to automatically change the hovered item into the opened dropdown list to its opposite side.
      */
     igDatePicker(optionLiteral: 'option', optionName: "spinWrapAround"): boolean;
 
     /**
-     * /Sets the ability of the editor to automatically change the hoverd item into the opened dropdown list to its oposide side.
+     * /Sets the ability of the editor to automatically change the hovered item into the opened dropdown list to its opposite side.
      *
      * @optionValue New value to be set.
      */
@@ -37407,13 +37418,13 @@ interface JQuery {
     igDatePicker(optionLiteral: 'option', optionName: "selectionOnFocus", optionValue: string): void;
 
     /**
-     * Gets/Sets if the editor should revert it's value to the previously valid value in case the value on blur, or enter key is not valid. If the opiton is set to false, editor calls clear functionality.
+     * Gets/Sets if the editor should revert it's value to the previously valid value in case the value on blur, or enter key is not valid. If the option is set to false, editor calls clear functionality.
      *
      */
     igDatePicker(optionLiteral: 'option', optionName: "revertIfNotValid"): boolean;
 
     /**
-     * /Sets if the editor should revert it's value to the previously valid value in case the value on blur, or enter key is not valid. If the opiton is set to false, editor calls clear functionality.
+     * /Sets if the editor should revert it's value to the previously valid value in case the value on blur, or enter key is not valid. If the option is set to false, editor calls clear functionality.
      *
      *
      * @optionValue New value to be set.
@@ -37421,13 +37432,13 @@ interface JQuery {
     igDatePicker(optionLiteral: 'option', optionName: "revertIfNotValid", optionValue: boolean): void;
 
     /**
-     * Gets/Sets if the editor should prevent form submition when enter key is pressed.
+     * Gets/Sets if the editor should prevent form submit when enter key is pressed.
      *
      */
     igDatePicker(optionLiteral: 'option', optionName: "preventSubmitOnEnter"): boolean;
 
     /**
-     * /Sets if the editor should prevent form submition when enter key is pressed.
+     * /Sets if the editor should prevent form submit when enter key is pressed.
      *
      *
      * @optionValue New value to be set.
@@ -38367,7 +38378,7 @@ interface JQuery {
     igTimePicker(optionLiteral: 'option', optionName: "listItemHoverDuration", optionValue: number): void;
 
     /**
-     * Gets wheather the drop-down list element is attached to the body of the document, or to the timepicker container element.
+     * Gets whether the drop-down list element is attached to the body of the document, or to the timepicker container element.
      * If the option is set to false the timepicker will attach the drop-down list element to the timepicker container
      * If the option is set to true the timepicker will attach its drop-down list to as a child of the body.
      * Note! This option can not be set runtime.
@@ -38376,7 +38387,7 @@ interface JQuery {
     igTimePicker(optionLiteral: 'option', optionName: "dropDownAttachedToBody"): boolean;
 
     /**
-     * Wheather the drop-down list element is attached to the body of the document, or to the timepicker container element.
+     * Whether the drop-down list element is attached to the body of the document, or to the timepicker container element.
      * If the option is set to false the timepicker will attach the drop-down list element to the timepicker container
      * If the option is set to true the timepicker will attach its drop-down list to as a child of the body.
      * Note! This option can not be set runtime.
@@ -38819,13 +38830,13 @@ interface JQuery {
     igTimePicker(optionLiteral: 'option', optionName: "selectionOnFocus", optionValue: string): void;
 
     /**
-     * Gets/Sets if the editor should revert it's value to the previously valid value in case the value on blur, or enter key is not valid. If the opiton is set to false, editor calls clear functionality.
+     * Gets/Sets if the editor should revert it's value to the previously valid value in case the value on blur, or enter key is not valid. If the option is set to false, editor calls clear functionality.
      *
      */
     igTimePicker(optionLiteral: 'option', optionName: "revertIfNotValid"): boolean;
 
     /**
-     * /Sets if the editor should revert it's value to the previously valid value in case the value on blur, or enter key is not valid. If the opiton is set to false, editor calls clear functionality.
+     * /Sets if the editor should revert it's value to the previously valid value in case the value on blur, or enter key is not valid. If the option is set to false, editor calls clear functionality.
      *
      *
      * @optionValue New value to be set.
@@ -38833,13 +38844,13 @@ interface JQuery {
     igTimePicker(optionLiteral: 'option', optionName: "revertIfNotValid", optionValue: boolean): void;
 
     /**
-     * Gets/Sets if the editor should prevent form submition when enter key is pressed.
+     * Gets/Sets if the editor should prevent form submit when enter key is pressed.
      *
      */
     igTimePicker(optionLiteral: 'option', optionName: "preventSubmitOnEnter"): boolean;
 
     /**
-     * /Sets if the editor should prevent form submition when enter key is pressed.
+     * /Sets if the editor should prevent form submit when enter key is pressed.
      *
      *
      * @optionValue New value to be set.
@@ -114029,6 +114040,8 @@ interface IgZoomSliderMethods {
      * Flushes the gauge.
      */
     flush(): void;
+    onAttachedToUI(): void;
+    onDetachedFromUI(): void;
 
     /**
      * Destroys widget.
@@ -114042,6 +114055,8 @@ interface JQuery {
 interface JQuery {
     igZoomSlider(methodName: "notifySizeChanged"): void;
     igZoomSlider(methodName: "flush"): void;
+    igZoomSlider(methodName: "onAttachedToUI"): void;
+    igZoomSlider(methodName: "onDetachedFromUI"): void;
     igZoomSlider(methodName: "destroy"): void;
 
     /**

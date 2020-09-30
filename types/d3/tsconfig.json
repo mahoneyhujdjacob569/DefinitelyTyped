@@ -20,6 +20,9 @@
             "d3-chord": [
                 "d3-chord/v1"
             ],
+            "d3-contour": [
+                "d3-contour/v1"
+            ],
             "d3-hierarchy": [
                 "d3-hierarchy/v1"
             ],

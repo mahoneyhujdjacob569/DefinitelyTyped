@@ -20279,6 +20279,72 @@ declare namespace Excel {
     }
     /**
      *
+     * Provides information about the worksheet and formulas that raised the formula changed event.
+     *
+     * [Api set: ExcelApi BETA (PREVIEW ONLY)]
+     * @beta
+     */
+    interface WorksheetFormulaChangedEventArgs {
+        /**
+         *
+         * Gets an array of FormulaChangedEventDetail objects, which contain the details about the all of the changed formulas.
+         *
+         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
+         * @beta
+         */
+        formulaDetails: Excel.FormulaChangedEventDetail[];
+        /**
+         *
+         * The source of the event. It can be local or remote (through co-authoring).
+         *
+         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
+         * @beta
+         */
+        source: Excel.EventSource | "Local" | "Remote";
+        /**
+         *
+         * Gets the type of the event. See Excel.EventType for details.
+         *
+         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
+         * @beta
+         */
+        type: "WorksheetFormulaChanged";
+        /**
+         *
+         * Gets the ID of the worksheet in which the formula changed.
+         *
+         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
+         * @beta
+         */
+        worksheetId: string;
+    }
+    /**
+     *
+     * Provides information about a changed formula during a formula changed event.
+     *
+     * [Api set: ExcelApi BETA (PREVIEW ONLY)]
+     * @beta
+     */
+    interface FormulaChangedEventDetail {
+        /**
+         *
+         * The address of the cell that contains the changed formula.
+         *
+         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
+         * @beta
+         */
+        cellAddress: string;
+        /**
+         *
+         * Represents the previous formula, before it was changed.
+         *
+         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
+         * @beta
+         */
+        previousFormula: string;
+    }
+    /**
+     *
      * Provides information about the table that raised the filter applied event.
      *
      * [Api set: ExcelApi BETA (PREVIEW ONLY)]
@@ -21602,7 +21668,8 @@ declare namespace Excel {
          */
         getActiveChart(): Excel.Chart;
         /**
-         * Gets the currently active chart in the workbook. If there is no active chart, a null object is returned.
+         * Gets the currently active chart in the workbook. If there is no active chart, then this function will return an object with its `isNullObject` property set to `true`.
+                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * [Api set: ExcelApi 1.9]
          */
@@ -21614,7 +21681,8 @@ declare namespace Excel {
          */
         getActiveSlicer(): Excel.Slicer;
         /**
-         * Gets the currently active slicer in the workbook. If there is no active slicer, a null object is returned.
+         * Gets the currently active slicer in the workbook. If there is no active slicer, then this function will return an object with its `isNullObject` property set to `true`.
+                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * [Api set: ExcelApi 1.10]
          */
@@ -22057,7 +22125,8 @@ declare namespace Excel {
          *
          * @param text The string to find.
          * @param criteria Additional search criteria, including whether the search needs to match the entire cell or be case sensitive.
-         * @returns A RangeArea object, comprising one or more rectangular ranges, that matches the search criteria. If there are no matches, this function will return a null object.
+         * @returns A RangeArea object, comprising one or more rectangular ranges, that matches the search criteria. If there are no matches, then this function will return an object with its `isNullObject` property set to `true`.
+                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          */
         findAllOrNullObject(text: string, criteria: Excel.WorksheetSearchCriteria): Excel.RangeAreas;
         /**
@@ -22078,7 +22147,8 @@ declare namespace Excel {
          */
         getNext(visibleOnly?: boolean): Excel.Worksheet;
         /**
-         * Gets the worksheet that follows this one. If there are no worksheets following this one, this method will return a null object.
+         * Gets the worksheet that follows this one. If there are no worksheets following this one, then this method will return an object with its `isNullObject` property set to `true`.
+                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * [Api set: ExcelApi 1.5]
          *
@@ -22137,7 +22207,7 @@ declare namespace Excel {
          */
         getUsedRange(valuesOnly?: boolean): Excel.Range;
         /**
-         * The used range is the smallest range that encompasses any cells that have a value or formatting assigned to them. If the entire worksheet is blank, this function will return a null object.
+         * The used range is the smallest range that encompasses any cells that have a value or formatting assigned to them. If the entire worksheet is blank, then this function will return an object with its `isNullObject` property set to `true`. For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * [Api set: ExcelApi 1.4]
          *
@@ -22253,6 +22323,16 @@ declare namespace Excel {
          * @eventproperty
          */
         readonly onFormatChanged: OfficeExtension.EventHandlers<Excel.WorksheetFormatChangedEventArgs>;
+        /**
+         *
+         * Occurs when one or more formulas are changed in this worksheet. This event is for when the formula itself changes, not the data value resulting from the formula's calculation.
+         *
+         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
+         *
+         * @eventproperty
+         * @beta
+         */
+        readonly onFormulaChanged: OfficeExtension.EventHandlers<Excel.WorksheetFormulaChangedEventArgs>;
         /**
          *
          * Occurs when the hidden state of one or more rows has changed on a specific worksheet.
@@ -22378,7 +22458,8 @@ declare namespace Excel {
          */
         getItem(key: string): Excel.Worksheet;
         /**
-         * Gets a worksheet object using its Name or ID. If the worksheet does not exist, will return a null object.
+         * Gets a worksheet object using its Name or ID. If the worksheet does not exist, then this function will return an object with its `isNullObject` property set to `true`.
+                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * [Api set: ExcelApi 1.4]
          *
@@ -22493,6 +22574,16 @@ declare namespace Excel {
          * @eventproperty
          */
         readonly onFormatChanged: OfficeExtension.EventHandlers<Excel.WorksheetFormatChangedEventArgs>;
+        /**
+         *
+         * Occurs when one or more formulas are changed in any worksheet of this collection. This event is for when the formula itself changes, not the data value resulting from the formula's calculation.
+         *
+         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
+         *
+         * @eventproperty
+         * @beta
+         */
+        readonly onFormulaChanged: OfficeExtension.EventHandlers<Excel.WorksheetFormulaChangedEventArgs>;
         /**
          *
          * Occurs when the hidden state of one or more rows has changed on a specific worksheet.
@@ -22751,7 +22842,8 @@ declare namespace Excel {
         /**
          * Gets a range that describes the frozen cells in the active worksheet view.
                     The frozen range is corresponds to cells that are frozen in the top- and left-most pane.
-                    If there is no frozen pane, returns a null object.
+                    If there is no frozen pane, then this function will return an object with its `isNullObject` property set to `true`.
+                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * [Api set: ExcelApi 1.7]
          */
@@ -23165,7 +23257,8 @@ declare namespace Excel {
         /**
          * Finds the given string based on the criteria specified.
                     If the current range is larger than a single cell, then the search will be limited to that range, else the search will cover the entire sheet starting after that cell.
-                    If there are no matches, this function will return a null object.
+                    If there are no matches, then this function will return an object with its `isNullObject` property set to `true`.
+                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * [Api set: ExcelApi 1.9]
          *
@@ -23267,7 +23360,8 @@ declare namespace Excel {
          */
         getEntireRow(): Excel.Range;
         /**
-         * Renders the range as a base64-encoded png image. **Important**: This API is currently unsupported in Excel for Mac. Visit {@link https://github.com/OfficeDev/office-js/issues/235 | OfficeDev/office-js Issue #235} for the current status.
+         * Renders the range as a base64-encoded png image.
+                    **Important**: This API is currently unsupported in Excel for Mac. Visit [OfficeDev/office-js Issue #235](https://github.com/OfficeDev/office-js/issues/235) for the current status.
          *
          * [Api set: ExcelApi 1.7]
          */
@@ -23281,7 +23375,8 @@ declare namespace Excel {
          */
         getIntersection(anotherRange: Range | string): Excel.Range;
         /**
-         * Gets the range object that represents the rectangular intersection of the given ranges. If no intersection is found, will return a null object.
+         * Gets the range object that represents the rectangular intersection of the given ranges. If no intersection is found, then this function will return an object with its `isNullObject` property set to `true`.
+                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * [Api set: ExcelApi 1.4]
          *
@@ -23401,7 +23496,8 @@ declare namespace Excel {
         getSpecialCells(cellType: "ConditionalFormats" | "DataValidations" | "Blanks" | "Constants" | "Formulas" | "SameConditionalFormat" | "SameDataValidation" | "Visible", cellValueType?: "All" | "Errors" | "ErrorsLogical" | "ErrorsNumbers" | "ErrorsText" | "ErrorsLogicalNumber" | "ErrorsLogicalText" | "ErrorsNumberText" | "Logical" | "LogicalNumbers" | "LogicalText" | "LogicalNumbersText" | "Numbers" | "NumbersText" | "Text"): Excel.RangeAreas;
         /**
          * Gets the RangeAreas object, comprising one or more ranges, that represents all the cells that match the specified type and value.
-                    If no special cells are found, a null object will be returned.
+                    If no special cells are found, then this function will return an object with its `isNullObject` property set to `true`.
+                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * [Api set: ExcelApi 1.9]
          *
@@ -23411,7 +23507,8 @@ declare namespace Excel {
         getSpecialCellsOrNullObject(cellType: Excel.SpecialCellType, cellValueType?: Excel.SpecialCellValueType): Excel.RangeAreas;
         /**
          * Gets the RangeAreas object, comprising one or more ranges, that represents all the cells that match the specified type and value.
-                    If no special cells are found, a null object will be returned.
+                    If no special cells are found, then this function will return an object with its `isNullObject` property set to `true`.
+                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * [Api set: ExcelApi 1.9]
          *
@@ -23426,8 +23523,9 @@ declare namespace Excel {
          */
         getSpillParent(): Excel.Range;
         /**
-         * Gets the range object containing the anchor cell for a cell getting spilled into.
-                    If it is not a spill cell or more than once cells are give, a null object will be returned.
+         * Gets the range object containing the anchor cell for the cell getting spilled into.
+                    If it's not a spilled cell, or more than one cell is given, then this function will return an object with its `isNullObject` property set to `true`.
+                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * [Api set: ExcelApi 1.12]
          */
@@ -23440,7 +23538,8 @@ declare namespace Excel {
         getSpillingToRange(): Excel.Range;
         /**
          * Gets the range object containing the spill range when called on an anchor cell.
-                    If the range is not an anchor cell or spill range can't be found, a null object will be returned.
+                    If the range isn't an anchor cell or the spill range can't be found, then this function will return an object with its `isNullObject` property set to `true`.
+                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * [Api set: ExcelApi 1.12]
          */
@@ -23468,7 +23567,8 @@ declare namespace Excel {
          */
         getUsedRange(valuesOnly?: boolean): Excel.Range;
         /**
-         * Returns the used range of the given range object. If there are no used cells within the range, this function will return a null object.
+         * Returns the used range of the given range object. If there are no used cells within the range, then this function will return an object with its `isNullObject` property set to `true`.
+                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * [Api set: ExcelApi 1.4]
          *
@@ -23931,7 +24031,8 @@ declare namespace Excel {
          */
         getIntersection(anotherRange: Range | RangeAreas | string): Excel.RangeAreas;
         /**
-         * Returns the RangeAreas object that represents the intersection of the given ranges or RangeAreas. If no intersection is found, a null object is returned.
+         * Returns the RangeAreas object that represents the intersection of the given ranges or RangeAreas. If no intersection is found, then this function will return an object with its `isNullObject` property set to `true`.
+                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * [Api set: ExcelApi 1.9]
          *
@@ -24002,7 +24103,8 @@ declare namespace Excel {
         getUsedRangeAreas(valuesOnly?: boolean): Excel.RangeAreas;
         /**
          * Returns the used RangeAreas that comprises all the used areas of individual rectangular ranges in the RangeAreas object.
-                    If there are no used cells within the RangeAreas, a null object will be returned.
+                    If there are no used cells within the RangeAreas, then this function will return an object with its `isNullObject` property set to `true`.
+                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * [Api set: ExcelApi 1.9]
          *
@@ -24089,7 +24191,8 @@ declare namespace Excel {
          */
         getRangeAreasBySheet(key: string): Excel.RangeAreas;
         /**
-         * Returns the RangeAreas object based on worksheet name or id in the collection. If the worksheet does not exist, will return a null object.
+         * Returns the RangeAreas object based on worksheet name or id in the collection. If the worksheet does not exist, then this function will return an object with its `isNullObject` property set to `true`.
+                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * [Api set: ExcelApi 1.12]
          *
@@ -24984,7 +25087,7 @@ declare namespace Excel {
          */
         getCount(): OfficeExtension.ClientResult<number>;
         /**
-         * Gets a NamedItem object using its name.
+         * Gets a `NamedItem` object using its name.
          *
          * [Api set: ExcelApi 1.1]
          *
@@ -24992,7 +25095,8 @@ declare namespace Excel {
          */
         getItem(name: string): Excel.NamedItem;
         /**
-         * Gets a NamedItem object using its name. If the nameditem object does not exist, will return a null object.
+         * Gets a `NamedItem` object using its name. If the object does not exist, then this function will return an object with its `isNullObject` property set to `true`.
+                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * [Api set: ExcelApi 1.4]
          *
@@ -25048,7 +25152,8 @@ declare namespace Excel {
         readonly worksheet: Excel.Worksheet;
         /**
          *
-         * Returns the worksheet on which the named item is scoped to. Returns a null object if the item is scoped to the workbook instead.
+         * Returns the worksheet to which the named item is scoped. If the item is scoped to the workbook instead, then this function will return an object with its `isNullObject` property set to `true`.
+                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * [Api set: ExcelApi 1.4]
          */
@@ -25129,7 +25234,8 @@ declare namespace Excel {
          */
         getRange(): Excel.Range;
         /**
-         * Returns the range object that is associated with the name. Returns a null object if the named item's type is not a range.
+         * Returns the range object that is associated with the name. If the named item's type is not a range, then this function will return an object with its `isNullObject` property set to `true`.
+                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * [Api set: ExcelApi 1.4]
          */
@@ -25408,7 +25514,8 @@ declare namespace Excel {
          */
         getItemAt(index: number): Excel.Binding;
         /**
-         * Gets a binding object by ID. If the binding object does not exist, will return a null object.
+         * Gets a binding object by ID. If the binding object does not exist, then this function will return an object with its `isNullObject` property set to `true`.
+                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * [Api set: ExcelApi 1.4]
          *
@@ -25489,7 +25596,8 @@ declare namespace Excel {
          */
         getItemAt(index: number): Excel.Table;
         /**
-         * Gets a table by Name or ID. If the table does not exist, will return a null object.
+         * Gets a table by Name or ID. If the table doesn't exist, then this function will return an object with its `isNullObject` property set to `true`.
+                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * [Api set: ExcelApi 1.4]
          *
@@ -25928,7 +26036,8 @@ declare namespace Excel {
          */
         getItemAt(index: number): Excel.TableColumn;
         /**
-         * Gets a column object by Name or ID. If the column does not exist, will return a null object.
+         * Gets a column object by Name or ID. If the column doesn't exist, then this function will return an object with its `isNullObject` property set to `true`.
+                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * [Api set: ExcelApi 1.4]
          *
@@ -27325,8 +27434,8 @@ declare namespace Excel {
          */
         getItemAt(index: number): Excel.Chart;
         /**
-         * Gets a chart using its name. If there are multiple charts with the same name, the first one will be returned.
-                    If the chart does not exist, will return a null object.
+         * Gets a chart using its name. If there are multiple charts with the same name, the first one will be returned. If the chart doesn't exist, then this function will return an object with its `isNullObject` property set to `true`.
+                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * [Api set: ExcelApi 1.4]
          *
@@ -32284,8 +32393,9 @@ declare namespace Excel {
          */
         getRange(): Excel.Range;
         /**
-         * Returns the Range object that represents the range to which the AutoFilter applies.
-                    If there is no Range object associated with the AutoFilter, this method returns a null object.
+         * Returns the `Range` object that represents the range to which the `AutoFilter` applies.
+                    If there is no `Range` object associated with the `AutoFilter`, then this method returns an object with its `isNullObject` property set to `true`.
+                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * [Api set: ExcelApi 1.9]
          */
@@ -32779,7 +32889,8 @@ declare namespace Excel {
          */
         getItem(key: string): Excel.PivotTable;
         /**
-         * Gets a PivotTable by name. If the PivotTable does not exist, will return a null object.
+         * Gets a PivotTable by name. If the PivotTable does not exist, then this function returns an object with its `isNullObject` property set to `true`.
+                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * [Api set: ExcelApi 1.12]
          *
@@ -33357,7 +33468,8 @@ declare namespace Excel {
          */
         getItem(name: string): Excel.PivotHierarchy;
         /**
-         * Gets a PivotHierarchy by name. If the PivotHierarchy does not exist, will return a null object.
+         * Gets a PivotHierarchy by name. If the PivotHierarchy does not exist, then this function will return an object with its `isNullObject` property set to `true`.
+                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * [Api set: ExcelApi 1.8]
          *
@@ -33492,7 +33604,8 @@ declare namespace Excel {
          */
         getItem(name: string): Excel.RowColumnPivotHierarchy;
         /**
-         * Gets a RowColumnPivotHierarchy by name. If the RowColumnPivotHierarchy does not exist, will return a null object.
+         * Gets a RowColumnPivotHierarchy by name. If the RowColumnPivotHierarchy does not exist, then this function will return an object with its `isNullObject` property set to `true`.
+                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * [Api set: ExcelApi 1.8]
          *
@@ -33646,7 +33759,8 @@ declare namespace Excel {
          */
         getItem(name: string): Excel.FilterPivotHierarchy;
         /**
-         * Gets a FilterPivotHierarchy by name. If the FilterPivotHierarchy does not exist, will return a null object.
+         * Gets a FilterPivotHierarchy by name. If the FilterPivotHierarchy does not exist, then this function will return an object with its `isNullObject` property set to `true`.
+                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * [Api set: ExcelApi 1.8]
          *
@@ -33806,7 +33920,8 @@ declare namespace Excel {
          */
         getItem(name: string): Excel.DataPivotHierarchy;
         /**
-         * Gets a DataPivotHierarchy by name. If the DataPivotHierarchy does not exist, will return a null object.
+         * Gets a DataPivotHierarchy by name. If the DataPivotHierarchy does not exist, then this function will return an object with its `isNullObject` property set to `true`.
+                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * [Api set: ExcelApi 1.8]
          *
@@ -34000,7 +34115,8 @@ declare namespace Excel {
          */
         getItem(name: string): Excel.PivotField;
         /**
-         * Gets a PivotField by name. If the PivotField does not exist, will return a null object.
+         * Gets a PivotField by name. If the PivotField does not exist, then this function will return an object with its `isNullObject` property set to `true`.
+                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * [Api set: ExcelApi 1.8]
          *
@@ -34234,7 +34350,8 @@ declare namespace Excel {
          */
         getItem(name: string): Excel.PivotItem;
         /**
-         * Gets a PivotItem by name. If the PivotItem does not exist, will return a null object.
+         * Gets a PivotItem by name. If the PivotItem does not exist, then this function will return an object with its `isNullObject` property set to `true`.
+                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * [Api set: ExcelApi 1.8]
          *
@@ -34702,7 +34819,8 @@ declare namespace Excel {
          */
         getItem(key: string): Excel.WorksheetCustomProperty;
         /**
-         * Gets a custom property object by its key, which is case-insensitive. Returns a null object if the custom property does not exist.
+         * Gets a custom property object by its key, which is case-insensitive. If the custom property doesn't exist, then this function will return an object with its `isNullObject` property set to `true`.
+                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * [Api set: ExcelApi 1.12]
          *
@@ -34985,7 +35103,8 @@ declare namespace Excel {
          */
         getItem(key: string): Excel.CustomProperty;
         /**
-         * Gets a custom property object by its key, which is case-insensitive. Returns a null object if the custom property does not exist.
+         * Gets a custom property object by its key, which is case-insensitive. If the custom property doesn't exist, then this function will return an object with its `isNullObject` property set to `true`.
+                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * [Api set: ExcelApi 1.7]
          *
@@ -35284,7 +35403,8 @@ declare namespace Excel {
          */
         getRange(): Excel.Range;
         /**
-         * Returns the range the conditonal format is applied to, or a null object if the conditional format is applied to multiple ranges.
+         * Returns the range to which the conditonal format is applied. If the conditional format is applied to multiple ranges, then this function will return an object with its `isNullObject` property set to `true`.
+                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * [Api set: ExcelApi 1.6]
          */
@@ -37042,7 +37162,8 @@ declare namespace Excel {
          */
         getItem(name: string): Excel.TableStyle;
         /**
-         * Gets a TableStyle by name. If the TableStyle does not exist, will return a null object.
+         * Gets a TableStyle by name. If the TableStyle does not exist, then this function will return an object with its `isNullObject` property set to `true`.
+                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * [Api set: ExcelApi 1.10]
          *
@@ -37203,7 +37324,8 @@ declare namespace Excel {
          */
         getItem(name: string): Excel.PivotTableStyle;
         /**
-         * Gets a PivotTableStyle by name. If the PivotTableStyle does not exist, will return a null object.
+         * Gets a PivotTableStyle by name. If the PivotTableStyle does not exist, then this function will return an object with its `isNullObject` property set to `true`.
+                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * [Api set: ExcelApi 1.10]
          *
@@ -37364,7 +37486,8 @@ declare namespace Excel {
          */
         getItem(name: string): Excel.SlicerStyle;
         /**
-         * Gets a SlicerStyle by name. If the SlicerStyle does not exist, will return a null object.
+         * Gets a SlicerStyle by name. If the SlicerStyle doesn't exist, then this function will return an object with its `isNullObject` property set to `true`.
+                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * [Api set: ExcelApi 1.10]
          *
@@ -37525,7 +37648,8 @@ declare namespace Excel {
          */
         getItem(name: string): Excel.TimelineStyle;
         /**
-         * Gets a TimelineStyle by name. If the TimelineStyle does not exist, will return a null object.
+         * Gets a TimelineStyle by name. If the TimelineStyle doesn't exist, then this function will return an object with its `isNullObject` property set to `true`.
+                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * [Api set: ExcelApi 1.10]
          *
@@ -37814,7 +37938,8 @@ declare namespace Excel {
          */
         getPrintArea(): Excel.RangeAreas;
         /**
-         * Gets the RangeAreas object, comprising one or more rectangular ranges, that represents the print area for the worksheet. If there is no print area, a null object will be returned.
+         * Gets the RangeAreas object, comprising one or more rectangular ranges, that represents the print area for the worksheet. If there is no print area, then this function will return an object with its `isNullObject` property set to `true`.
+                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * [Api set: ExcelApi 1.9]
          */
@@ -37826,7 +37951,8 @@ declare namespace Excel {
          */
         getPrintTitleColumns(): Excel.Range;
         /**
-         * Gets the range object representing the title columns. If not set, this will return a null object.
+         * Gets the range object representing the title columns. If not set, then this function will return an object with its `isNullObject` property set to `true`.
+                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * [Api set: ExcelApi 1.9]
          */
@@ -37838,7 +37964,8 @@ declare namespace Excel {
          */
         getPrintTitleRows(): Excel.Range;
         /**
-         * Gets the range object representing the title rows. If not set, this will return a null object.
+         * Gets the range object representing the title rows. If not set, then this function will return an object with its `isNullObject` property set to `true`.
+                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * [Api set: ExcelApi 1.9]
          */
@@ -38712,7 +38839,8 @@ declare namespace Excel {
          */
         getTask(): Excel.Task;
         /**
-         * Gets the task associated with this comment. If there is no task for the comment thread, a null object is returned.
+         * Gets the task associated with this comment. If there is no task for the comment thread, then this function will return an object with its `isNullObject` property set to `true`.
+                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * [Api set: ExcelApi BETA (PREVIEW ONLY)]
          * @beta
@@ -38920,7 +39048,7 @@ declare namespace Excel {
          * [Api set: ExcelApi BETA (PREVIEW ONLY)]
          * @beta
          *
-         * @param email The email address of the user to assign the task.
+         * @param email The email address of the user to assign the task to.
          */
         assignTask(email: string): Excel.Task;
         /**
@@ -38949,7 +39077,8 @@ declare namespace Excel {
          */
         getTask(): Excel.Task;
         /**
-         * Gets the task associated with this comment. If there is no task for the comment thread, a null object is returned.
+         * Gets the task associated with this comment. If there is no task for the comment thread, then this function will return an object with its `isNullObject` property set to `true`.
+                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * [Api set: ExcelApi BETA (PREVIEW ONLY)]
          * @beta
@@ -40616,7 +40745,8 @@ declare namespace Excel {
          */
         getItemAt(index: number): Excel.Slicer;
         /**
-         * Gets a slicer using its name or id. If the slicer does not exist, will return a null object.
+         * Gets a slicer using its name or id. If the slicer doesn't exist, then this function will return an object with its `isNullObject` property set to `true`.
+                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * [Api set: ExcelApi 1.10]
          *
@@ -40761,7 +40891,8 @@ declare namespace Excel {
          */
         getItemAt(index: number): Excel.SlicerItem;
         /**
-         * Gets a slicer item using its key or name. If the slicer item does not exist, will return a null object.
+         * Gets a slicer item using its key or name. If the slicer item doesn't exist, then this function will return an object with its `isNullObject` property set to `true`.
+                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * [Api set: ExcelApi 1.10]
          *
@@ -40955,7 +41086,8 @@ declare namespace Excel {
          */
         getItemAt(index: number): Excel.LinkedDataType;
         /**
-         * Gets a linked data type by ID. If the linked data type does not exist, an object with its `isNullObject` property set to `true`. For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+         * Gets a linked data type by id. If the linked data type doesn't exist, then this function will return an object with its `isNullObject` property set to `true`.
+                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * [Api set: ExcelApi BETA (PREVIEW ONLY)]
          * @beta
@@ -42903,10 +43035,15 @@ declare namespace Excel {
          */
         linkedDataTypeLinkedDataTypeAdded = "LinkedDataTypeLinkedDataTypeAdded",
         /**
-         * WorksheetFormulaChanged represents the type of event registered on a worksheet, and occurs when a formula is changed.
+         * WorksheetFormulaChanged represents the type of event registered on a worksheet, and occurs when formula is changed.
          *
          */
-        worksheetFormulaChanged = "WorksheetFormulaChanged"
+        worksheetFormulaChanged = "WorksheetFormulaChanged",
+        /**
+         * WorkbookActivated represents the type of event which is fired when a workbook is activated.
+         *
+         */
+        workbookActivated = "WorkbookActivated"
     }
     /**
      * [Api set: ExcelApi 1.7]
@@ -60609,7 +60746,8 @@ declare namespace Excel {
             worksheet?: Excel.Interfaces.WorksheetLoadOptions;
             /**
             *
-            * For EACH ITEM in the collection: Returns the worksheet on which the named item is scoped to. Returns a null object if the item is scoped to the workbook instead.
+            * For EACH ITEM in the collection: Returns the worksheet to which the named item is scoped. If the item is scoped to the workbook instead, then this function will return an object with its `isNullObject` property set to `true`.
+            For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
             *
             * [Api set: ExcelApi 1.4]
             */
@@ -60691,7 +60829,8 @@ declare namespace Excel {
             worksheet?: Excel.Interfaces.WorksheetLoadOptions;
             /**
             *
-            * Returns the worksheet on which the named item is scoped to. Returns a null object if the item is scoped to the workbook instead.
+            * Returns the worksheet to which the named item is scoped. If the item is scoped to the workbook instead, then this function will return an object with its `isNullObject` property set to `true`.
+            For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
             *
             * [Api set: ExcelApi 1.4]
             */
@@ -70291,6 +70430,7 @@ declare namespace Excel {
 }
 
 
+
 ////////////////////////////////////////////////////////////////
 //////////////////////// End Excel APIs ////////////////////////
 ////////////////////////////////////////////////////////////////
@@ -70306,6 +70446,7 @@ declare namespace Excel {
 ////////////////////////////////////////////////////////////////
 /////////////////////// Begin Word APIs ////////////////////////
 ////////////////////////////////////////////////////////////////
+
 
 declare namespace Word {
     /**
@@ -71555,10 +71696,21 @@ declare namespace Word {
          * Deletes an attribute with the given name from the element identified by xpath.
          *
          * [Api set: WordApi BETA (PREVIEW ONLY)]
+         * @remarks
+         * If any element in the tree has an xmlns attribute (whose value is typically, but not always, a URI),
+         * an alias for that attribute value must prefix the element name in the xpath parameter. For example, suppose
+         * the tree is the following:
+         * <Day>
+         * <Month xmlns="http:\/\/calendartypes.org\/xsds\/GregorianCalendar">
+         * <Week>something</Week>
+         * </Month>
+         * </Day>
+         * The xpath to <Week> must be \/Day\/greg:Month\/Week, where greg is an alias that is mapped to
+         * "http:\/\/calendartypes.org\/xsds\/GregorianCalendar" in the namespaceMappings parameter.
          * @beta
          *
          * @param xpath Required. Absolute path to the single element in XPath notation.
-         * @param namespaceMappings Required. An object whose properties represent namespace aliases and the values are the actual namespace URIs.
+         * @param namespaceMappings Required. An object whose property values are namespace names and whose property names are aliases for the corresponding namespaces. For example, `{greg: "http://calendartypes.org/xsds/GregorianCalendar"}`. The property names (such as "greg") can be any string that does not used reserved XPath characters, such as the forward slash "/".
          * @param name Required. Name of the attribute.
          */
         deleteAttribute(xpath: string, namespaceMappings: any, name: string): void;
@@ -71566,10 +71718,21 @@ declare namespace Word {
          * Deletes the element identified by xpath.
          *
          * [Api set: WordApi BETA (PREVIEW ONLY)]
+         * @remarks
+         * If any element in the tree has an xmlns attribute (whose value is typically, but not always, a URI),
+         * an alias for that attribute value must prefix the element name in the xpath parameter. For example, suppose
+         * the tree is the following:
+         * <Day>
+         * <Month xmlns="http:\/\/calendartypes.org\/xsds\/GregorianCalendar">
+         * <Week>something</Week>
+         * </Month>
+         * </Day>
+         * The xpath to <Week> must be \/Day\/greg:Month\/Week, where greg is an alias that is mapped to
+         * "http:\/\/calendartypes.org\/xsds\/GregorianCalendar" in the namespaceMappings parameter.
          * @beta
          *
          * @param xpath Required. Absolute path to the single element in XPath notation.
-         * @param namespaceMappings Required. An object whose properties represent namespace aliases and the values are the actual namespace URIs.
+         * @param namespaceMappings Required. An object whose property values are namespace names and whose property names are aliases for the corresponding namespaces. For example, `{greg: "http://calendartypes.org/xsds/GregorianCalendar"}`. The property names (such as "greg") can be any string that does not used reserved XPath characters, such as the forward slash "/".
          */
         deleteElement(xpath: string, namespaceMappings: any): void;
         /**
@@ -71583,10 +71746,21 @@ declare namespace Word {
          * Inserts an attribute with the given name and value to the element identified by xpath.
          *
          * [Api set: WordApi BETA (PREVIEW ONLY)]
+         * @remarks
+         * If any element in the tree has an xmlns attribute (whose value is typically, but not always, a URI),
+         * an alias for that attribute value must prefix the element name in the xpath parameter. For example, suppose
+         * the tree is the following:
+         * <Day>
+         * <Month xmlns="http:\/\/calendartypes.org\/xsds\/GregorianCalendar">
+         * <Week>something</Week>
+         * </Month>
+         * </Day>
+         * The xpath to <Week> must be \/Day\/greg:Month\/Week, where greg is an alias that is mapped to
+         * "http:\/\/calendartypes.org\/xsds\/GregorianCalendar" in the namespaceMappings parameter.
          * @beta
          *
          * @param xpath Required. Absolute path to the single element in XPath notation.
-         * @param namespaceMappings Required. An object whose properties represent namespace aliases and the values are the actual namespace URIs.
+         * @param namespaceMappings Required. An object whose property values are namespace names and whose property names are aliases for the corresponding namespaces. For example, `{greg: "http://calendartypes.org/xsds/GregorianCalendar"}`. The property names (such as "greg") can be any string that does not used reserved XPath characters, such as the forward slash "/".
          * @param name Required. Name of the attribute.
          * @param value Required. Value of the attribute.
          */
@@ -71595,11 +71769,22 @@ declare namespace Word {
          * Inserts the given XML under the parent element identified by xpath at child position index.
          *
          * [Api set: WordApi BETA (PREVIEW ONLY)]
+         * @remarks
+         * If any element in the tree has an xmlns attribute (whose value is typically, but not always, a URI),
+         * an alias for that attribute value must prefix the element name in the xpath parameter. For example, suppose
+         * the tree is the following:
+         * <Day>
+         * <Month xmlns="http:\/\/calendartypes.org\/xsds\/GregorianCalendar">
+         * <Week>something</Week>
+         * </Month>
+         * </Day>
+         * The xpath to <Week> must be \/Day\/greg:Month\/Week, where greg is an alias that is mapped to
+         * "http:\/\/calendartypes.org\/xsds\/GregorianCalendar" in the namespaceMappings parameter.
          * @beta
          *
          * @param xpath Required. Absolute path to the single parent element in XPath notation.
          * @param xml Required. XML content to be inserted.
-         * @param namespaceMappings Required. An object whose properties represent namespace aliases and the values are the actual namespace URIs.
+         * @param namespaceMappings Required. An object whose property values are namespace names and whose property names are aliases for the corresponding namespaces. For example, `{greg: "http://calendartypes.org/xsds/GregorianCalendar"}`. The property names (such as "greg") can be any string that does not used reserved XPath characters, such as the forward slash "/".
          * @param index Optional. Zero-based position at which the new XML to be inserted. If omitted, the XML will be appended as the last child of this parent.
          */
         insertElement(xpath: string, xml: string, namespaceMappings: any, index?: number): void;
@@ -71607,10 +71792,21 @@ declare namespace Word {
          * Queries the XML content of the custom XML part.
          *
          * [Api set: WordApi BETA (PREVIEW ONLY)]
+         * @remarks
+         * If any element in the tree has an xmlns attribute (whose value is typically, but not always, a URI),
+         * an alias for that attribute value must prefix the element name in the xpath parameter. For example, suppose
+         * the tree is the following:
+         * <Day>
+         * <Month xmlns="http:\/\/calendartypes.org\/xsds\/GregorianCalendar">
+         * <Week>something</Week>
+         * </Month>
+         * </Day>
+         * The xpath to <Week> must be \/Day\/greg:Month\/Week, where greg is an alias that is mapped to
+         * "http:\/\/calendartypes.org\/xsds\/GregorianCalendar" in the namespaceMappings parameter.
          * @beta
          *
          * @param xpath Required. An XPath query.
-         * @param namespaceMappings Required. An object whose properties represent namespace aliases and the values are the actual namespace URIs.
+         * @param namespaceMappings Required. An object whose property values are namespace names and whose property names are aliases for the corresponding namespaces. For example, `{greg: "http://calendartypes.org/xsds/GregorianCalendar"}`. The property names (such as "greg") can be any string that does not used reserved XPath characters, such as the forward slash "/".
          * @returns An array where each item represents an entry matched by the XPath query.
          */
         query(xpath: string, namespaceMappings: any): OfficeExtension.ClientResult<string[]>;
@@ -71627,10 +71823,21 @@ declare namespace Word {
          * Updates the value of an attribute with the given name of the element identified by xpath.
          *
          * [Api set: WordApi BETA (PREVIEW ONLY)]
+         * @remarks
+         * If any element in the tree has an xmlns attribute (whose value is typically, but not always, a URI),
+         * an alias for that attribute value must prefix the element name in the xpath parameter. For example, suppose
+         * the tree is the following:
+         * <Day>
+         * <Month xmlns="http:\/\/calendartypes.org\/xsds\/GregorianCalendar">
+         * <Week>something</Week>
+         * </Month>
+         * </Day>
+         * The xpath to <Week> must be \/Day\/greg:Month\/Week, where greg is an alias that is mapped to
+         * "http:\/\/calendartypes.org\/xsds\/GregorianCalendar" in the namespaceMappings parameter.
          * @beta
          *
          * @param xpath Required. Absolute path to the single element in XPath notation.
-         * @param namespaceMappings Required. An object whose properties represent namespace aliases and the values are the actual namespace URIs.
+         * @param namespaceMappings Required. An object whose property values are namespace names and whose property names are aliases for the corresponding namespaces. For example, `{greg: "http://calendartypes.org/xsds/GregorianCalendar"}`. The property names (such as "greg") can be any string that does not used reserved XPath characters, such as the forward slash "/".
          * @param name Required. Name of the attribute.
          * @param value Required. New value of the attribute.
          */
@@ -71639,11 +71846,22 @@ declare namespace Word {
          * Updates the XML of the element identified by xpath.
          *
          * [Api set: WordApi BETA (PREVIEW ONLY)]
+         * @remarks
+         * If any element in the tree has an xmlns attribute (whose value is typically, but not always, a URI),
+         * an alias for that attribute value must prefix the element name in the xpath parameter. For example, suppose
+         * the tree is the following:
+         * <Day>
+         * <Month xmlns="http:\/\/calendartypes.org\/xsds\/GregorianCalendar">
+         * <Week>something</Week>
+         * </Month>
+         * </Day>
+         * The xpath to <Week> must be \/Day\/greg:Month\/Week, where greg is an alias that is mapped to
+         * "http:\/\/calendartypes.org\/xsds\/GregorianCalendar" in the namespaceMappings parameter.
          * @beta
          *
          * @param xpath Required. Absolute path to the single element in XPath notation.
          * @param xml Required. New XML content to be stored.
-         * @param namespaceMappings Required. An object whose properties represent namespace aliases and the values are the actual namespace URIs.
+         * @param namespaceMappings Required. An object whose property values are namespace names and whose property names are aliases for the corresponding namespaces. For example, `{greg: "http://calendartypes.org/xsds/GregorianCalendar"}`. The property names (such as "greg") can be any string that does not used reserved XPath characters, such as the forward slash "/".
          */
         updateElement(xpath: string, xml: string, namespaceMappings: any): void;
         /**
@@ -76344,10 +76562,11 @@ declare namespace Word {
     }
     /**
      *
-     * Either bounding box, or tags, or hidden.
+     * ContentControl appearance.
      *
      * [Api set: WordApi]
      * @remarks
+     * Content control appearance options are bounding box, tags, or hidden.
      */
     enum ContentControlAppearance {
         /**
@@ -76488,6 +76707,10 @@ declare namespace Word {
      * The insertion location types.
      *
      * [Api set: WordApi]
+     * @remarks
+     * To be used with an API call, such as `obj.insertSomething(newStuff, location);`
+     * If the location is "Before" or "After", the new content will be outside of the modified object.
+     * If the location is "Start" or "End", the new content will be included as part of the modified object.
      */
     enum InsertLocation {
         /**
@@ -81988,6 +82211,7 @@ declare namespace Word {
      */
     function run<T>(batch: (context: Word.RequestContext) => Promise<T>): Promise<T>;
 }
+
 
 
 
@@ -91089,6 +91313,7 @@ declare namespace Visio {
 //////////////////// Begin PowerPoint APIs /////////////////////
 ////////////////////////////////////////////////////////////////
 
+
 declare namespace PowerPoint {
     /**
      * [Api set: PowerPointApi 1.0]
@@ -91116,18 +91341,24 @@ declare namespace PowerPoint {
         context: RequestContext;
         /**
          *
-         * Returns an ordered collection of slides in the presentation.
+         * Returns the collection of `SlideMaster` objects that are in the presentation.
          *
          * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
          * @beta
+         */
+        readonly slideMasters: PowerPoint.SlideMasterCollection;
+        /**
+         *
+         * Returns an ordered collection of slides in the presentation.
+         *
+         * [Api set: PowerPointApi 1.2]
          */
         readonly slides: PowerPoint.SlideCollection;
         readonly title: string;
         /**
          * Inserts the specified slides from a presentation into the current presentation.
          *
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.2]
          *
          * @param base64File The base64-encoded string representing the source presentation file.
          * @param options The options that define which slides will be inserted, where the new slides will go, and which presentation's formatting will be used.
@@ -91162,10 +91393,39 @@ declare namespace PowerPoint {
     }
     /**
      *
-     * Specifies the formatting options for when slides are inserted.
+     * Represents the available options when adding a new slide.
      *
      * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
      * @beta
+     */
+    interface AddSlideOptions {
+        /**
+         *
+         * Specifies the ID of a Slide Layout to be used for the new slide.
+                    If no `layoutId` is provided, but a `slideMasterId` is provided, then the ID of the first layout from the specified Slide Master will be used.
+                    If no `slideMasterId` is provided, but a `layoutId` is provided, then the specified layout needs to be available for the default Slide Master (as specified
+                    in the `slideMasterId` description). Otherwise, an error will be thrown.
+         *
+         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
+         * @beta
+         */
+        layoutId?: string;
+        /**
+         *
+         * Specifies the ID of a Slide Master to be used for the new slide.
+                    If no `slideMasterId` is provided, then the previous slide's Slide Master will be used.
+                    If there is no previous slide, then the presentation's first Slide Master will be used.
+         *
+         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
+         * @beta
+         */
+        slideMasterId?: string;
+    }
+    /**
+     *
+     * Specifies the formatting options for when slides are inserted.
+     *
+     * [Api set: PowerPointApi 1.2]
      */
     enum InsertSlideFormatting {
         /**
@@ -91183,8 +91443,7 @@ declare namespace PowerPoint {
      *
      * Represents the available options when inserting slides.
      *
-     * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-     * @beta
+     * [Api set: PowerPointApi 1.2]
      */
     interface InsertSlideOptions {
         /**
@@ -91192,8 +91451,7 @@ declare namespace PowerPoint {
          * Specifies which formatting to use during slide insertion.
                     The default option is to use "KeepSourceFormatting".
          *
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.2]
          */
         formatting?: PowerPoint.InsertSlideFormatting | "KeepSourceFormatting" | "UseDestinationTheme";
         /**
@@ -91203,8 +91461,7 @@ declare namespace PowerPoint {
                     If any of the source slides are not found, or if the IDs are invalid, the operation throws a `SlideNotFound` exception and no slides will be inserted.
                     All of the source slides will be inserted when `sourceSlideIds` is not provided (this is the default behavior).
          *
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.2]
          */
         sourceSlideIds?: string[];
         /**
@@ -91213,34 +91470,173 @@ declare namespace PowerPoint {
                     If `targetSlideId` is not provided, the slides will be inserted at the beginning of the presentation.
                     If `targetSlideId` is invalid or if it is pointing to a non-existing slide, the operation throws a `SlideNotFound` exception and no slides will be inserted.
          *
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.2]
          */
         targetSlideId?: string;
     }
     /**
      *
-     * Represents a single slide of a presentation.
+     * Represents a single shape in the slide.
      *
      * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
      * @beta
      */
-    class Slide extends OfficeExtension.ClientObject {
+    class Shape extends OfficeExtension.ClientObject {
         /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
         context: RequestContext;
         /**
          *
-         * Gets the unique ID of the slide.
+         * Gets the unique ID of the shape.
          *
          * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
          * @beta
          */
         readonly id: string;
         /**
-         * Deletes the slide from the presentation. Does nothing if the slide does not exist.
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param options Provides options for which properties of the object to load.
+         */
+        load(options?: PowerPoint.Interfaces.ShapeLoadOptions): PowerPoint.Shape;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): PowerPoint.Shape;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: {
+            select?: string;
+            expand?: string;
+        }): PowerPoint.Shape;
+        /**
+        * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
+        * Whereas the original PowerPoint.Shape object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `PowerPoint.Interfaces.ShapeData`) that contains shallow copies of any loaded child properties from the original object.
+        */
+        toJSON(): PowerPoint.Interfaces.ShapeData;
+    }
+    /**
+     *
+     * Represents the collection of shapes.
+     *
+     * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
+     * @beta
+     */
+    class ShapeCollection extends OfficeExtension.ClientObject {
+        /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
+        context: RequestContext;
+        /** Gets the loaded child items in this collection. */
+        readonly items: PowerPoint.Shape[];
+        /**
+         * Gets the number of shapes in the collection.
          *
          * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
          * @beta
+         * @returns The number of shapes in the collection.
+         */
+        getCount(): OfficeExtension.ClientResult<number>;
+        /**
+         * Gets a shape using its unique ID. An error is thrown if the shape does not exist.
+         *
+         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
+         * @beta
+         *
+         * @param key The ID of the shape.
+         * @returns The shape with the unique ID. If such a shape does not exist, an error is thrown.
+         */
+        getItem(key: string): PowerPoint.Shape;
+        /**
+         * Gets a shape using its zero-based index in the collection. An error is thrown if the index is out of range.
+         *
+         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
+         * @beta
+         *
+         * @param index The index of the shape in the collection.
+         * @returns The shape at the given index. An error is thrown if index is out of range.
+         */
+        getItemAt(index: number): PowerPoint.Shape;
+        /**
+         * Gets a shape using its unique ID. If such a shape does not exist, an object with an `isNullObject` property set to true is returned.
+         *
+         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
+         * @beta
+         *
+         * @param id The ID of the shape.
+         * @returns The shape with the unique ID. If such a shape does not exist, an object with an `isNullObject` property set to true is returned.
+         */
+        getItemOrNullObject(id: string): PowerPoint.Shape;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param options Provides options for which properties of the object to load.
+         */
+        load(options?: PowerPoint.Interfaces.ShapeCollectionLoadOptions & PowerPoint.Interfaces.CollectionLoadOptions): PowerPoint.ShapeCollection;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): PowerPoint.ShapeCollection;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: OfficeExtension.LoadOption): PowerPoint.ShapeCollection;
+        /**
+        * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
+        * Whereas the original `PowerPoint.ShapeCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `PowerPoint.Interfaces.ShapeCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
+        */
+        toJSON(): PowerPoint.Interfaces.ShapeCollectionData;
+    }
+    /**
+     *
+     * Represents a single slide of a presentation.
+     *
+     * [Api set: PowerPointApi 1.2]
+     */
+    class Slide extends OfficeExtension.ClientObject {
+        /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
+        context: RequestContext;
+        /**
+         *
+         * Gets the layout of the slide.
+         *
+         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
+         * @beta
+         */
+        readonly layout: PowerPoint.SlideLayout;
+        /**
+         *
+         * Returns a collection of shapes in the slide.
+         *
+         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
+         * @beta
+         */
+        readonly shapes: PowerPoint.ShapeCollection;
+        /**
+         *
+         * Gets the `SlideMaster` object that represents the slide's default content.
+         *
+         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
+         * @beta
+         */
+        readonly slideMaster: PowerPoint.SlideMaster;
+        /**
+         *
+         * Gets the unique ID of the slide.
+         *
+         * [Api set: PowerPointApi 1.2]
+         */
+        readonly id: string;
+        /**
+         * Deletes the slide from the presentation. Does nothing if the slide does not exist.
+         *
+         * [Api set: PowerPointApi 1.2]
          */
         delete(): void;
         /**
@@ -91274,8 +91670,7 @@ declare namespace PowerPoint {
      *
      * Represents the collection of slides in the presentation.
      *
-     * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-     * @beta
+     * [Api set: PowerPointApi 1.2]
      */
     class SlideCollection extends OfficeExtension.ClientObject {
         /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
@@ -91283,42 +91678,49 @@ declare namespace PowerPoint {
         /** Gets the loaded child items in this collection. */
         readonly items: PowerPoint.Slide[];
         /**
-         * Gets the number of slides in the collection.
+         * Adds a new slide at the end of the collection.
          *
          * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
          * @beta
+         *
+         * @param options The options that define the theme of the new slide.
+         */
+        add(options?: PowerPoint.AddSlideOptions): void;
+        /**
+         * Gets the number of slides in the collection.
+         *
+         * [Api set: PowerPointApi 1.2]
          * @returns The number of slides in the collection.
          */
         getCount(): OfficeExtension.ClientResult<number>;
         /**
-         * Gets a slide using its unique ID. An exception is thrown if the slide does not exist.
+         * Gets a slide using its unique ID.
          *
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.2]
          *
          * @param key The ID of the slide.
-         * @returns The slide with the unique ID. If such a slide does not exist, an exception is thrown.
+         * @returns The slide with the unique ID. If such a slide does not exist, an error is thrown.
          */
         getItem(key: string): PowerPoint.Slide;
         /**
          * Gets a slide using its zero-based index in the collection. Slides are stored in the same order as they
-                    are shown in the presentation. An exception is thrown if index is out of range.
+                    are shown in the presentation.
          *
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.2]
          *
          * @param index The index of the slide in the collection.
-         * @returns The slide at the given index. An exception is thrown if index is out of range.
+         * @returns The slide at the given index. An error is thrown if index is out of range.
          */
         getItemAt(index: number): PowerPoint.Slide;
         /**
-         * Gets a slide using its unique ID. Returns an object whose `isNullObject` property is set to `true` if the slide does not exist.
+         * Gets a slide using its unique ID. If such a slide does not exist, an object with an `isNullObject` property set to true is returned. For further information,
+                    see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods
+                    and properties}.
          *
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.2]
          *
          * @param id The ID of the slide.
-         * @returns The slide with the unique ID. If such a slide does not exist, an object whose `isNullObject` property is set to `true` is returned.
+         * @returns The slide with the unique ID.
          */
         getItemOrNullObject(id: string): PowerPoint.Slide;
         /**
@@ -91345,6 +91747,270 @@ declare namespace PowerPoint {
         */
         toJSON(): PowerPoint.Interfaces.SlideCollectionData;
     }
+    /**
+     *
+     * Represents the Slide Master of a slide.
+     *
+     * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
+     * @beta
+     */
+    class SlideMaster extends OfficeExtension.ClientObject {
+        /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
+        context: RequestContext;
+        /**
+         *
+         * Gets the collection of layouts provided by the Slide Master for slides.
+         *
+         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
+         * @beta
+         */
+        readonly layouts: PowerPoint.SlideLayoutCollection;
+        /**
+         *
+         * Gets the unique ID of the Slide Master.
+         *
+         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
+         * @beta
+         */
+        readonly id: string;
+        /**
+         *
+         * Gets the unique name of the Slide Master.
+         *
+         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
+         * @beta
+         */
+        readonly name: string;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param options Provides options for which properties of the object to load.
+         */
+        load(options?: PowerPoint.Interfaces.SlideMasterLoadOptions): PowerPoint.SlideMaster;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): PowerPoint.SlideMaster;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: {
+            select?: string;
+            expand?: string;
+        }): PowerPoint.SlideMaster;
+        /**
+        * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
+        * Whereas the original PowerPoint.SlideMaster object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `PowerPoint.Interfaces.SlideMasterData`) that contains shallow copies of any loaded child properties from the original object.
+        */
+        toJSON(): PowerPoint.Interfaces.SlideMasterData;
+    }
+    /**
+     *
+     * Represents the layout of a slide.
+     *
+     * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
+     * @beta
+     */
+    class SlideLayout extends OfficeExtension.ClientObject {
+        /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
+        context: RequestContext;
+        /**
+         *
+         * Gets the unique ID of the slide layout.
+         *
+         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
+         * @beta
+         */
+        readonly id: string;
+        /**
+         *
+         * Gets the name of the slide layout.
+         *
+         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
+         * @beta
+         */
+        readonly name: string;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param options Provides options for which properties of the object to load.
+         */
+        load(options?: PowerPoint.Interfaces.SlideLayoutLoadOptions): PowerPoint.SlideLayout;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): PowerPoint.SlideLayout;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: {
+            select?: string;
+            expand?: string;
+        }): PowerPoint.SlideLayout;
+        /**
+        * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
+        * Whereas the original PowerPoint.SlideLayout object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `PowerPoint.Interfaces.SlideLayoutData`) that contains shallow copies of any loaded child properties from the original object.
+        */
+        toJSON(): PowerPoint.Interfaces.SlideLayoutData;
+    }
+    /**
+     *
+     * Represents the collection of Slide Masters in the presentation.
+     *
+     * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
+     * @beta
+     */
+    class SlideMasterCollection extends OfficeExtension.ClientObject {
+        /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
+        context: RequestContext;
+        /** Gets the loaded child items in this collection. */
+        readonly items: PowerPoint.SlideMaster[];
+        /**
+         * Gets the number of Slide Masters in the collection.
+         *
+         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
+         * @beta
+         * @returns The number of Slide Masters in the collection.
+         */
+        getCount(): OfficeExtension.ClientResult<number>;
+        /**
+         * Gets a Slide Master using its unique ID.
+         *
+         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
+         * @beta
+         *
+         * @param key The ID of the Slide Master.
+         * @returns The Slide Master with the unique ID. If such a Slide Master does not exist, an error is thrown.
+         */
+        getItem(key: string): PowerPoint.SlideMaster;
+        /**
+         * Gets a Slide Master using its zero-based index in the collection.
+         *
+         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
+         * @beta
+         *
+         * @param index The index of the Slide Master in the collection.
+         * @returns The Slide Master at the given index. An error is thrown if index is out of range.
+         */
+        getItemAt(index: number): PowerPoint.SlideMaster;
+        /**
+         * Gets a Slide Master using its unique ID. If such a Slide Master does not exist, an object with an `isNullObject` property set to true is returned.
+                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}."
+         *
+         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
+         * @beta
+         *
+         * @param id The ID of the Slide Master.
+         * @returns The Slide Master with the unique ID.
+         */
+        getItemOrNullObject(id: string): PowerPoint.SlideMaster;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param options Provides options for which properties of the object to load.
+         */
+        load(options?: PowerPoint.Interfaces.SlideMasterCollectionLoadOptions & PowerPoint.Interfaces.CollectionLoadOptions): PowerPoint.SlideMasterCollection;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): PowerPoint.SlideMasterCollection;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: OfficeExtension.LoadOption): PowerPoint.SlideMasterCollection;
+        /**
+        * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
+        * Whereas the original `PowerPoint.SlideMasterCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `PowerPoint.Interfaces.SlideMasterCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
+        */
+        toJSON(): PowerPoint.Interfaces.SlideMasterCollectionData;
+    }
+    /**
+     *
+     * Represents the collection of layouts provided by the Slide Master for slides.
+     *
+     * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
+     * @beta
+     */
+    class SlideLayoutCollection extends OfficeExtension.ClientObject {
+        /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
+        context: RequestContext;
+        /** Gets the loaded child items in this collection. */
+        readonly items: PowerPoint.SlideLayout[];
+        /**
+         * Gets the number of layouts in the collection.
+         *
+         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
+         * @beta
+         * @returns The number of layouts in the collection.
+         */
+        getCount(): OfficeExtension.ClientResult<number>;
+        /**
+         * Gets a layout using its unique ID.
+         *
+         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
+         * @beta
+         *
+         * @param key The ID of the layout.
+         * @returns The layout with the unique ID. If such a layout does not exist, an error is thrown.
+         */
+        getItem(key: string): PowerPoint.SlideLayout;
+        /**
+         * Gets a layout using its zero-based index in the collection.
+         *
+         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
+         * @beta
+         *
+         * @param index The index of the layout in the collection.
+         * @returns The layout at the given index. An error is thrown if index is out of range.
+         */
+        getItemAt(index: number): PowerPoint.SlideLayout;
+        /**
+         * Gets a layout using its unique ID.  If such a layout does not exist, an object with an `isNullObject` property set to true is returned. For further information,
+                    see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+         *
+         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
+         * @beta
+         *
+         * @param id The ID of the layout.
+         * @returns The layout with the unique ID.
+         */
+        getItemOrNullObject(id: string): PowerPoint.SlideLayout;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param options Provides options for which properties of the object to load.
+         */
+        load(options?: PowerPoint.Interfaces.SlideLayoutCollectionLoadOptions & PowerPoint.Interfaces.CollectionLoadOptions): PowerPoint.SlideLayoutCollection;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): PowerPoint.SlideLayoutCollection;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: OfficeExtension.LoadOption): PowerPoint.SlideLayoutCollection;
+        /**
+        * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
+        * Whereas the original `PowerPoint.SlideLayoutCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `PowerPoint.Interfaces.SlideLayoutCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
+        */
+        toJSON(): PowerPoint.Interfaces.SlideLayoutCollectionData;
+    }
     enum ErrorCodes {
         generalException = "GeneralException",
     }
@@ -91362,13 +92028,40 @@ declare namespace PowerPoint {
             */
             $skip?: number;
         }
+        /** An interface for updating data on the ShapeCollection object, for use in `shapeCollection.set({ ... })`. */
+        interface ShapeCollectionUpdateData {
+            items?: PowerPoint.Interfaces.ShapeData[];
+        }
         /** An interface for updating data on the SlideCollection object, for use in `slideCollection.set({ ... })`. */
         interface SlideCollectionUpdateData {
             items?: PowerPoint.Interfaces.SlideData[];
         }
+        /** An interface for updating data on the SlideMasterCollection object, for use in `slideMasterCollection.set({ ... })`. */
+        interface SlideMasterCollectionUpdateData {
+            items?: PowerPoint.Interfaces.SlideMasterData[];
+        }
+        /** An interface for updating data on the SlideLayoutCollection object, for use in `slideLayoutCollection.set({ ... })`. */
+        interface SlideLayoutCollectionUpdateData {
+            items?: PowerPoint.Interfaces.SlideLayoutData[];
+        }
         /** An interface describing the data returned by calling `presentation.toJSON()`. */
         interface PresentationData {
             title?: string;
+        }
+        /** An interface describing the data returned by calling `shape.toJSON()`. */
+        interface ShapeData {
+            /**
+             *
+             * Gets the unique ID of the shape.
+             *
+             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
+             * @beta
+             */
+            id?: string;
+        }
+        /** An interface describing the data returned by calling `shapeCollection.toJSON()`. */
+        interface ShapeCollectionData {
+            items?: PowerPoint.Interfaces.ShapeData[];
         }
         /** An interface describing the data returned by calling `slide.toJSON()`. */
         interface SlideData {
@@ -91376,14 +92069,59 @@ declare namespace PowerPoint {
              *
              * Gets the unique ID of the slide.
              *
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.2]
              */
             id?: string;
         }
         /** An interface describing the data returned by calling `slideCollection.toJSON()`. */
         interface SlideCollectionData {
             items?: PowerPoint.Interfaces.SlideData[];
+        }
+        /** An interface describing the data returned by calling `slideMaster.toJSON()`. */
+        interface SlideMasterData {
+            /**
+             *
+             * Gets the unique ID of the Slide Master.
+             *
+             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
+             * @beta
+             */
+            id?: string;
+            /**
+             *
+             * Gets the unique name of the Slide Master.
+             *
+             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
+             * @beta
+             */
+            name?: string;
+        }
+        /** An interface describing the data returned by calling `slideLayout.toJSON()`. */
+        interface SlideLayoutData {
+            /**
+             *
+             * Gets the unique ID of the slide layout.
+             *
+             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
+             * @beta
+             */
+            id?: string;
+            /**
+             *
+             * Gets the name of the slide layout.
+             *
+             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
+             * @beta
+             */
+            name?: string;
+        }
+        /** An interface describing the data returned by calling `slideMasterCollection.toJSON()`. */
+        interface SlideMasterCollectionData {
+            items?: PowerPoint.Interfaces.SlideMasterData[];
+        }
+        /** An interface describing the data returned by calling `slideLayoutCollection.toJSON()`. */
+        interface SlideLayoutCollectionData {
+            items?: PowerPoint.Interfaces.SlideLayoutData[];
         }
         /**
          * [Api set: PowerPointApi 1.0]
@@ -91397,19 +92135,19 @@ declare namespace PowerPoint {
         }
         /**
          *
-         * Represents a single slide of a presentation.
+         * Represents a single shape in the slide.
          *
          * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
          * @beta
          */
-        interface SlideLoadOptions {
+        interface ShapeLoadOptions {
             /**
               Specifying `$all` for the LoadOptions loads all the scalar properties (e.g.: `Range.address`) but not the navigational properties (e.g.: `Range.format.fill.color`).
              */
             $all?: boolean;
             /**
              *
-             * Gets the unique ID of the slide.
+             * Gets the unique ID of the shape.
              *
              * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
              * @beta
@@ -91418,10 +92156,65 @@ declare namespace PowerPoint {
         }
         /**
          *
-         * Represents the collection of slides in the presentation.
+         * Represents the collection of shapes.
          *
          * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
          * @beta
+         */
+        interface ShapeCollectionLoadOptions {
+            /**
+              Specifying `$all` for the LoadOptions loads all the scalar properties (e.g.: `Range.address`) but not the navigational properties (e.g.: `Range.format.fill.color`).
+             */
+            $all?: boolean;
+            /**
+             *
+             * For EACH ITEM in the collection: Gets the unique ID of the shape.
+             *
+             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
+             * @beta
+             */
+            id?: boolean;
+        }
+        /**
+         *
+         * Represents a single slide of a presentation.
+         *
+         * [Api set: PowerPointApi 1.2]
+         */
+        interface SlideLoadOptions {
+            /**
+              Specifying `$all` for the LoadOptions loads all the scalar properties (e.g.: `Range.address`) but not the navigational properties (e.g.: `Range.format.fill.color`).
+             */
+            $all?: boolean;
+            /**
+            *
+            * Gets the layout of the slide.
+            *
+            * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
+            * @beta
+            */
+            layout?: PowerPoint.Interfaces.SlideLayoutLoadOptions;
+            /**
+            *
+            * Gets the `SlideMaster` object that represents the slide's default content.
+            *
+            * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
+            * @beta
+            */
+            slideMaster?: PowerPoint.Interfaces.SlideMasterLoadOptions;
+            /**
+             *
+             * Gets the unique ID of the slide.
+             *
+             * [Api set: PowerPointApi 1.2]
+             */
+            id?: boolean;
+        }
+        /**
+         *
+         * Represents the collection of slides in the presentation.
+         *
+         * [Api set: PowerPointApi 1.2]
          */
         interface SlideCollectionLoadOptions {
             /**
@@ -91429,13 +92222,144 @@ declare namespace PowerPoint {
              */
             $all?: boolean;
             /**
+            *
+            * For EACH ITEM in the collection: Gets the layout of the slide.
+            *
+            * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
+            * @beta
+            */
+            layout?: PowerPoint.Interfaces.SlideLayoutLoadOptions;
+            /**
+            *
+            * For EACH ITEM in the collection: Gets the `SlideMaster` object that represents the slide's default content.
+            *
+            * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
+            * @beta
+            */
+            slideMaster?: PowerPoint.Interfaces.SlideMasterLoadOptions;
+            /**
              *
              * For EACH ITEM in the collection: Gets the unique ID of the slide.
+             *
+             * [Api set: PowerPointApi 1.2]
+             */
+            id?: boolean;
+        }
+        /**
+         *
+         * Represents the Slide Master of a slide.
+         *
+         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
+         * @beta
+         */
+        interface SlideMasterLoadOptions {
+            /**
+              Specifying `$all` for the LoadOptions loads all the scalar properties (e.g.: `Range.address`) but not the navigational properties (e.g.: `Range.format.fill.color`).
+             */
+            $all?: boolean;
+            /**
+             *
+             * Gets the unique ID of the Slide Master.
              *
              * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
              * @beta
              */
             id?: boolean;
+            /**
+             *
+             * Gets the unique name of the Slide Master.
+             *
+             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
+             * @beta
+             */
+            name?: boolean;
+        }
+        /**
+         *
+         * Represents the layout of a slide.
+         *
+         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
+         * @beta
+         */
+        interface SlideLayoutLoadOptions {
+            /**
+              Specifying `$all` for the LoadOptions loads all the scalar properties (e.g.: `Range.address`) but not the navigational properties (e.g.: `Range.format.fill.color`).
+             */
+            $all?: boolean;
+            /**
+             *
+             * Gets the unique ID of the slide layout.
+             *
+             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
+             * @beta
+             */
+            id?: boolean;
+            /**
+             *
+             * Gets the name of the slide layout.
+             *
+             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
+             * @beta
+             */
+            name?: boolean;
+        }
+        /**
+         *
+         * Represents the collection of Slide Masters in the presentation.
+         *
+         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
+         * @beta
+         */
+        interface SlideMasterCollectionLoadOptions {
+            /**
+              Specifying `$all` for the LoadOptions loads all the scalar properties (e.g.: `Range.address`) but not the navigational properties (e.g.: `Range.format.fill.color`).
+             */
+            $all?: boolean;
+            /**
+             *
+             * For EACH ITEM in the collection: Gets the unique ID of the Slide Master.
+             *
+             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
+             * @beta
+             */
+            id?: boolean;
+            /**
+             *
+             * For EACH ITEM in the collection: Gets the unique name of the Slide Master.
+             *
+             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
+             * @beta
+             */
+            name?: boolean;
+        }
+        /**
+         *
+         * Represents the collection of layouts provided by the Slide Master for slides.
+         *
+         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
+         * @beta
+         */
+        interface SlideLayoutCollectionLoadOptions {
+            /**
+              Specifying `$all` for the LoadOptions loads all the scalar properties (e.g.: `Range.address`) but not the navigational properties (e.g.: `Range.format.fill.color`).
+             */
+            $all?: boolean;
+            /**
+             *
+             * For EACH ITEM in the collection: Gets the unique ID of the slide layout.
+             *
+             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
+             * @beta
+             */
+            id?: boolean;
+            /**
+             *
+             * For EACH ITEM in the collection: Gets the name of the slide layout.
+             *
+             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
+             * @beta
+             */
+            name?: boolean;
         }
     }
 }
@@ -91476,6 +92400,8 @@ declare namespace PowerPoint {
      */
     function createPresentation(base64File?: string): Promise<void>;
 }
+
+
 
 
 ////////////////////////////////////////////////////////////////

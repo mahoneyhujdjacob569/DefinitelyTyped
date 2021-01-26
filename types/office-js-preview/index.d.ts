@@ -43035,7 +43035,7 @@ declare namespace Excel {
          */
         linkedDataTypeLinkedDataTypeAdded = "LinkedDataTypeLinkedDataTypeAdded",
         /**
-         * WorksheetFormulaChanged represents the type of event registered on a worksheet, and occurs when formula is changed.
+         * WorksheetFormulaChanged represents the type of event registered on a worksheet, and occurs when a formula is changed.
          *
          */
         worksheetFormulaChanged = "WorksheetFormulaChanged",

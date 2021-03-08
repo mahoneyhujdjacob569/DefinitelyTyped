@@ -23931,10 +23931,6 @@ declare namespace Excel {
         */
         toJSON(): Excel.Interfaces.RangeData;
     }
-    class RangeCustom {
-    }
-    interface Range extends OfficeExtension.ClientObject, RangeCustom {
-    }
     /**
      *
      * Represents a string reference of the form "SheetName!A1:B5", or a global or local named range.
@@ -25815,10 +25811,6 @@ declare namespace Excel {
         */
         toJSON(): Excel.Interfaces.TableCollectionData;
     }
-    class TableCollectionCustom {
-    }
-    interface TableCollection extends OfficeExtension.ClientObject, TableCollectionCustom {
-    }
     /**
      *
      * Represents a scoped collection of tables. For each table its top-left corner is considered its anchor location, and the tables are sorted top-to-bottom and then left-to-right.
@@ -27677,10 +27669,6 @@ declare namespace Excel {
         * Whereas the original `Excel.ChartCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Excel.Interfaces.ChartCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
         */
         toJSON(): Excel.Interfaces.ChartCollectionData;
-    }
-    class ChartCollectionCustom {
-    }
-    interface ChartCollection extends OfficeExtension.ClientObject, ChartCollectionCustom {
     }
     /**
      *
@@ -30993,14 +30981,6 @@ declare namespace Excel {
         toJSON(): {
             [key: string]: string;
         };
-    }
-    class ChartFillCustom {
-        /**
-         * Queues up a command to load the specified properties of the object. You must call "context.sync()" before reading the properties.
-         */
-        load(option?: string | string[] | OfficeExtension.LoadOption): Excel.ChartFill;
-    }
-    interface ChartFill extends OfficeExtension.ClientObject, ChartFillCustom {
     }
     /**
      *
@@ -37995,7 +37975,6 @@ declare namespace Excel {
         */
         toJSON(): Excel.Interfaces.TimelineStyleData;
     }
-    var EndIgnoreIntelliSenseInternalTestClass: any;
     /**
      *
      * Represents layout and print settings that are not dependent on any printer-specific implementation. These settings include margins, orientation, page numbering, title rows, and print area.
@@ -38956,10 +38935,6 @@ declare namespace Excel {
         * Whereas the original `Excel.CommentCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Excel.Interfaces.CommentCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
         */
         toJSON(): Excel.Interfaces.CommentCollectionData;
-    }
-    class CommentCollectionCustom {
-    }
-    interface CommentCollection extends OfficeExtension.ClientObject, CommentCollectionCustom {
     }
     /**
      *
@@ -40570,7 +40545,7 @@ declare namespace Excel {
         verticalAlignment: Excel.ShapeTextVerticalAlignment | "Top" | "Middle" | "Bottom" | "Justified" | "Distributed";
         /**
          *
-         * Represents the vertical overflow behavior of the text frame. See Excel.ShapeTextVerticalOverflow` for details.
+         * Represents the vertical overflow behavior of the text frame. See `Excel.ShapeTextVerticalOverflow` for details.
          *
          * [Api set: ExcelApi 1.9]
          */
@@ -43266,7 +43241,6 @@ declare namespace Excel {
          *
          */
         worksheetFormatChanged = "WorksheetFormatChanged",
-        wacoperationEvent = "WACOperationEvent",
         /**
          * `RibbonCommandExecuted` represents the type of event registered on the ribbon and occurs when a user clicks on the ribbon
          *
@@ -52760,7 +52734,7 @@ declare namespace Excel {
             verticalAlignment?: Excel.ShapeTextVerticalAlignment | "Top" | "Middle" | "Bottom" | "Justified" | "Distributed";
             /**
              *
-             * Represents the vertical overflow behavior of the text frame. See Excel.ShapeTextVerticalOverflow` for details.
+             * Represents the vertical overflow behavior of the text frame. See `Excel.ShapeTextVerticalOverflow` for details.
              *
              * [Api set: ExcelApi 1.9]
              */
@@ -59251,7 +59225,7 @@ declare namespace Excel {
             verticalAlignment?: Excel.ShapeTextVerticalAlignment | "Top" | "Middle" | "Bottom" | "Justified" | "Distributed";
             /**
              *
-             * Represents the vertical overflow behavior of the text frame. See Excel.ShapeTextVerticalOverflow` for details.
+             * Represents the vertical overflow behavior of the text frame. See `Excel.ShapeTextVerticalOverflow` for details.
              *
              * [Api set: ExcelApi 1.9]
              */
@@ -70173,7 +70147,7 @@ declare namespace Excel {
             verticalAlignment?: boolean;
             /**
              *
-             * Represents the vertical overflow behavior of the text frame. See Excel.ShapeTextVerticalOverflow` for details.
+             * Represents the vertical overflow behavior of the text frame. See `Excel.ShapeTextVerticalOverflow` for details.
              *
              * [Api set: ExcelApi 1.9]
              */

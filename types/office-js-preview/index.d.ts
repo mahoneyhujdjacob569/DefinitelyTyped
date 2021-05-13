@@ -93780,7 +93780,6 @@ declare namespace Visio {
 //////////////////// Begin PowerPoint APIs /////////////////////
 ////////////////////////////////////////////////////////////////
 
-
 declare namespace PowerPoint {
     /**
      * [Api set: PowerPointApi 1.0]
@@ -94121,6 +94120,13 @@ declare namespace PowerPoint {
          * @beta
          */
         readonly id: string;
+        /**
+         * Deletes the shape from the shape collection. Does nothing if the shape does not exist.
+         *
+         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
+         * @beta
+         */
+        delete(): void;
         /**
          * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
          *
@@ -95133,8 +95139,6 @@ declare namespace PowerPoint {
      */
     function createPresentation(base64File?: string): Promise<void>;
 }
-
-
 
 
 ////////////////////////////////////////////////////////////////

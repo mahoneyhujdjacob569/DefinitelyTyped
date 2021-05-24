@@ -577,6 +577,10 @@ declare namespace Office {
     }
     /**
      * An interface that contains all the functionality provided to manage the state of the Office ribbon.
+     *
+     * @remarks
+     *
+     * **Requirement set**: Ribbon 1.1
      */
     interface Ribbon {
         /**
@@ -600,14 +604,19 @@ declare namespace Office {
          * **Requirement set**: Ribbon 1.1
          *
          * Note that this API is only to request an update. The actual UI update to the ribbon is controlled by the Office application and hence the exact timing of the ribbon update (or refresh) cannot be determined by the completion of this API.
-         * For code examples, see  {@link https://docs.microsoft.com/office/dev/add-ins/design/disable-add-in-commands | Enable and Disable Add-in Commands} and {@link https://docs.microsoft.com/office/dev/add-ins/design/contextual-tabs | Create custom contextual tabs}.
          * 
+         * For code examples, see  {@link https://docs.microsoft.com/office/dev/add-ins/design/disable-add-in-commands | Enable and Disable Add-in Commands} and {@link https://docs.microsoft.com/office/dev/add-ins/design/contextual-tabs | Create custom contextual tabs}.
+         *
          * @param input - Represents the updates to be made to the ribbon. Note that only the changes specified in the input parameter are made.
          */
         requestUpdate(input: RibbonUpdaterData): Promise<void>;
     }
     /**
      * Specifies changes to the ribbon, such as the enabled or disabled status of a button.
+     *
+     * @remarks
+     *
+     * **Requirement set**: Ribbon 1.1
      */
     interface RibbonUpdaterData {
         /**
@@ -617,6 +626,10 @@ declare namespace Office {
     }
     /**
      * Represents an individual tab and the state it should have. For code examples, see  {@link https://docs.microsoft.com/office/dev/add-ins/design/disable-add-in-commands | Enable and Disable Add-in Commands} and {@link https://docs.microsoft.com/office/dev/add-ins/design/contextual-tabs | Create custom contextual tabs}.
+     *
+     * @remarks
+     *
+     * **Requirement set**: Ribbon 1.1
      */
     interface Tab {
         /**
@@ -629,17 +642,29 @@ declare namespace Office {
         controls?: Control[];
         /**
          * Specifies whether the tab is visible on the ribbon. Used only with contextual tabs.
+         * 
+         * @remarks
+         *
+         * **Requirement set**: Ribbon 1.2
          */
         visible?: boolean;
     }
     /**
      * Represents an individual control or command and the state it should have.
+     *
+     * @remarks
+     *
+     * **Requirement set**: Ribbon 1.1
      */
     interface Control {
         /**
          * Identifier of the control as specified in the manifest.
          */
         id: string;
+        /**
+         * Indicates whether the control should be visible or hidden. The default is true.
+         */
+        visible?: boolean;
         /**
          * Indicates whether the control should be enabled or disabled. The default is true.
          */

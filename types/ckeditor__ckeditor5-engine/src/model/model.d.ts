@@ -1,20 +1,21 @@
+import { DomEventData } from "@ckeditor/ckeditor5-engine";
+import { Emitter, EmitterMixinDelegateChain } from "@ckeditor/ckeditor5-utils/src/emittermixin";
+import EventInfo from "@ckeditor/ckeditor5-utils/src/eventinfo";
+import { BindChain, Observable } from "@ckeditor/ckeditor5-utils/src/observablemixin";
+import { PriorityString } from "@ckeditor/ckeditor5-utils/src/priorities";
 import Batch from "./batch";
 import Document from "./document";
-import Operation from "./operation/operation";
-import { Item } from "./item";
-import Position, { PositionStickiness } from "./position";
-import MarkerCollection from "./markercollection";
-import Element from "./element";
 import DocumentFragment from "./documentfragment";
+import DocumentSelection from "./documentselection";
+import Element from "./element";
+import { Item } from "./item";
+import MarkerCollection from "./markercollection";
+import Operation from "./operation/operation";
+import Position, { PositionStickiness } from "./position";
 import Range from "./range";
+import Schema from "./schema";
 import Selection, { Selectable } from "./selection";
 import Writer from "./writer";
-import Schema from "./schema";
-import { Emitter, EmitterMixinDelegateChain } from "@ckeditor/ckeditor5-utils/src/emittermixin";
-import { BindChain, Observable } from "@ckeditor/ckeditor5-utils/src/observablemixin";
-import EventInfo from "@ckeditor/ckeditor5-utils/src/eventinfo";
-import { DomEventData } from "@ckeditor/ckeditor5-engine";
-import { PriorityString } from "@ckeditor/ckeditor5-utils/src/priorities";
 
 export default class Model implements Emitter, Observable {
     readonly document: Document;
@@ -39,7 +40,7 @@ export default class Model implements Emitter, Observable {
         options?: { backward?: boolean },
     ): Selection;
     deleteContent(
-        selection: Selection,
+        selection: Selection | DocumentSelection,
         options?: {
             leaveUnmerged?: boolean;
             doNotResetEntireContent?: boolean;
@@ -49,7 +50,7 @@ export default class Model implements Emitter, Observable {
     ): void;
     destroy(): void;
     enqueueChange(batchOrType: Batch | "transparent" | "default", callback: (writer: Writer) => void): void;
-    getSelectedContent(selection: Selection): DocumentFragment;
+    getSelectedContent(selection: Selection | DocumentSelection): DocumentFragment;
     hasContent(
         rangeOrElement: Range | Element,
         options?: { ignoreWhitespaces?: boolean; ignoreMarkers?: boolean },
@@ -60,7 +61,7 @@ export default class Model implements Emitter, Observable {
         placeOrOffset?: number | "before" | "end" | "after" | "on" | "in",
     ): Range;
     modifySelection(
-        selection: Selection,
+        selection: Selection | DocumentSelection,
         options?: { direction?: "forward" | "backward"; unit?: "character" | "codePoint" | "word" },
     ): void;
 

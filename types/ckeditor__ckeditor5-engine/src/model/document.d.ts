@@ -3,11 +3,11 @@ import { Emitter, EmitterMixinDelegateChain } from "@ckeditor/ckeditor5-utils/sr
 import EventInfo from "@ckeditor/ckeditor5-utils/src/eventinfo";
 import { PriorityString } from "@ckeditor/ckeditor5-utils/src/priorities";
 import DomEventData from "../view/observer/domeventdata";
-import RootElement from "./rootelement";
 import Differ from "./differ";
+import DocumentSelection from "./documentselection";
 import Model from "./model";
+import RootElement from "./rootelement";
 import Writer from "./writer";
-import Selection from "./selection";
 
 export default class Document implements Emitter {
     readonly differ: Differ;
@@ -15,7 +15,7 @@ export default class Document implements Emitter {
     readonly history: History;
     readonly model: Model;
     readonly roots: Collection<RootElement>;
-    readonly selection: Selection;
+    readonly selection: DocumentSelection;
     version: number;
 
     constructor();

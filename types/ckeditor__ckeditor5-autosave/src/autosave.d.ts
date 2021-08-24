@@ -13,10 +13,10 @@ export default class AutoSave extends Plugin {
 }
 
 export interface AutosaveAdapter {
-    save(editor: Editor): Promise<any>;
+    save(editor: Editor): Promise<unknown>;
 }
 
 export interface AutosaveConfig {
     waitingTime?: number | undefined;
-    save?(editor: Editor): Promise<any>;
+    save?(editor: Editor): Promise<unknown>;
 }

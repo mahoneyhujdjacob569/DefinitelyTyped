@@ -8103,6 +8103,7 @@ declare namespace Office {
         /**
          * Specifies the type of custom action in a notification message.
          *
+         * @remarks
          * [Api set: Mailbox 1.10]
          */
         enum ActionType {
@@ -8114,9 +8115,8 @@ declare namespace Office {
         /**
          * Specifies the sensitivity type of an appointment.
          *
+         * @remarks 
          * [Api set: Mailbox preview]
-         *
-         * @remarks
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/outlook-add-ins-overview#extension-points | Applicable Outlook mode}**: Compose or Read
          *
@@ -8126,24 +8126,28 @@ declare namespace Office {
             /**
              * The item needs no special treatment.
              *
+             * @remarks
              * [Api set: Mailbox preview]
              */
             Normal = "normal",
             /**
              * Treat the item as personal.
              *
+             * @remarks
              * [Api set: Mailbox preview]
              */
             Personal = "personal",
             /**
              * Treat the item as private.
              *
+             * @remarks
              * [Api set: Mailbox preview]
              */
             Private = "private",
             /**
              * Treat the item as confidential.
              *
+             * @remarks
              * [Api set: Mailbox preview]
              */
             Confidential = "confidential"
@@ -8151,9 +8155,8 @@ declare namespace Office {
         /**
          * Specifies the formatting that applies to an attachment's content.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/outlook-add-ins-overview#extension-points | Applicable Outlook mode}**: Compose or Read
          */
@@ -8178,9 +8181,8 @@ declare namespace Office {
         /**
          * Specifies whether an attachment was added to or removed from an item.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/outlook-add-ins-overview#extension-points | Applicable Outlook mode}**: Compose or Read
          */
@@ -8226,9 +8228,8 @@ declare namespace Office {
          * **Note**: The actual color depends on how the Outlook client renders it.
          * In this case, the colors noted on each preset are for the Outlook desktop client.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/outlook-add-ins-overview#extension-points | Applicable Outlook mode}**: Compose or Read
          */
@@ -8341,9 +8342,8 @@ declare namespace Office {
         /**
          * Compose type.
          *
-         * [Api set: Mailbox 1.10]
-         *
          * @remarks
+         * [Api set: Mailbox 1.10]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/outlook-add-ins-overview#extension-points | Applicable Outlook mode}**: Compose
          */
@@ -8364,9 +8364,8 @@ declare namespace Office {
         /**
          * Specifies the day of week or type of day.
          *
-         * [Api set: Mailbox 1.7]
-         *
          * @remarks
+         * [Api set: Mailbox 1.7]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/outlook-add-ins-overview#extension-points | Applicable Outlook mode}**: Compose or Read
          */
@@ -8415,9 +8414,8 @@ declare namespace Office {
         /**
          * This bitmask represents a delegate's permissions on a shared folder, or a user's permissions on a shared mailbox.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/outlook-add-ins-overview#extension-points | Applicable Outlook mode}**: Compose or Read
          */
@@ -8487,12 +8485,14 @@ declare namespace Office {
         /**
          * Action types supported by {@link https://docs.microsoft.com/javascript/api/office/office.eventtype | Office.EventType.InfobarClicked}.
          *
+         * @remarks
          * [Api set: Mailbox 1.10]
          */
         enum InfobarActionType {
             /**
              * Dismiss action was selected.
              *
+             * @remarks
              * [Api set: Mailbox 1.10]
              */
             Dismiss = 1
@@ -8500,30 +8500,35 @@ declare namespace Office {
         /**
          * Type of notification allowed by {@link https://docs.microsoft.com/javascript/api/office/office.eventtype | Office.EventType.InfobarClicked}.
          *
+         * @remarks
          * [Api set: Mailbox 1.10]
          */
         enum InfobarType {
             /**
              * Notification displays an informational message.
              *
+             * @remarks
              * [Api set: Mailbox 1.10]
              */
             Informational = 0,
             /**
              * Notification displays a progress indicator.
              *
+             * @remarks
              * [Api set: Mailbox 1.10]
              */
             ProgressIndicator = 1,
             /**
              * Notification displays an error message.
              *
+             * @remarks
              * [Api set: Mailbox 1.10]
              */
             Error = 2,
             /**
              * Notification displays an informational message with actions.
              *
+             * @remarks
              * [Api set: Mailbox 1.10]
              */
             Insight = 3
@@ -8531,9 +8536,8 @@ declare namespace Office {
         /**
          * Specifies the notification message type for an appointment or message.
          *
-         * [Api set: Mailbox 1.3]
-         *
          * @remarks
+         * [Api set: Mailbox 1.3]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/outlook-add-ins-overview#extension-points | Applicable Outlook mode}**: Compose or Read
          */
@@ -8553,6 +8557,7 @@ declare namespace Office {
             /**
              * The notification message is an informational message with actions.
              *
+             * @remarks
              * [Api set: Mailbox 1.10]
              */
             InsightMessage = "insightMessage"
@@ -8577,9 +8582,8 @@ declare namespace Office {
         /**
          * Specifies an appointment location's type.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/outlook-add-ins-overview#extension-points | Applicable Outlook mode}**: Compose or Read
          */
@@ -8596,9 +8600,8 @@ declare namespace Office {
         /**
          * Specifies the month.
          *
-         * [Api set: Mailbox 1.7]
-         *
          * @remarks
+         * [Api set: Mailbox 1.7]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/outlook-add-ins-overview#extension-points | Applicable Outlook mode}**: Compose or Read
          */
@@ -8673,9 +8676,8 @@ declare namespace Office {
         /**
          * Specifies the type of recipient for an appointment.
          *
-         * [Api set: Mailbox 1.1]
-         *
          * @remarks
+         * [Api set: Mailbox 1.1]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/outlook-add-ins-overview#extension-points | Applicable Outlook mode}**: Compose or Read
          */
@@ -8700,9 +8702,8 @@ declare namespace Office {
         /**
          * Specifies the time zone applied to the recurrence.
          *
-         * [Api set: Mailbox 1.7]
-         *
          * @remarks
+         * [Api set: Mailbox 1.7]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/outlook-add-ins-overview#extension-points | Applicable Outlook mode}**: Compose or Read
          */
@@ -9255,9 +9256,8 @@ declare namespace Office {
         /**
          * Specifies the type of recurrence.
          *
-         * [Api set: Mailbox 1.7]
-         *
          * @remarks
+         * [Api set: Mailbox 1.7]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/outlook-add-ins-overview#extension-points | Applicable Outlook mode}**: Compose or Read
          */
@@ -9315,9 +9315,8 @@ declare namespace Office {
         /**
          * Specifies the version of the REST API that corresponds to a REST-formatted item ID.
          *
-         * [Api set: Mailbox 1.3]
-         *
          * @remarks
+         * [Api set: Mailbox 1.3]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/outlook-add-ins-overview#extension-points | Applicable Outlook mode}**: Compose or Read
          */
@@ -9338,9 +9337,8 @@ declare namespace Office {
         /**
          * Specifies the source of the selected data in an item (see `Office.mailbox.item.getSelectedDataAsync` for details).
          *
-         * [Api set: Mailbox 1.2]
-         *
          * @remarks
+         * [Api set: Mailbox 1.2]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/outlook-add-ins-overview#extension-points | Applicable Outlook mode}**: Compose
          */
@@ -9357,9 +9355,8 @@ declare namespace Office {
         /**
          * Specifies the week of the month.
          *
-         * [Api set: Mailbox 1.7]
-         *
          * @remarks
+         * [Api set: Mailbox 1.7]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/outlook-add-ins-overview#extension-points | Applicable Outlook mode}**: Compose or Read
          */
@@ -9427,9 +9424,8 @@ declare namespace Office {
          /**
          * Gets an object that provides methods for manipulating the body of an item.
          *
-         * [Api set: Mailbox 1.1]
-         *
          * @remarks
+         * [Api set: Mailbox 1.1]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -9439,9 +9435,8 @@ declare namespace Office {
         /**
          * Gets an object that provides methods for managing the item's categories.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -9470,9 +9465,8 @@ declare namespace Office {
          * Gets or sets the locations of the appointment. The `enhancedLocation` property returns an {@link Office.EnhancedLocation | EnhancedLocation}
          * object that provides methods to get, remove, or add locations on an item.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -9482,9 +9476,8 @@ declare namespace Office {
         /**
          * Gets or sets the {@link Office.IsAllDayEvent} property of an appointment.
          *
-         * [Api set: Mailbox preview]
-         *
          * @remarks
+         * [Api set: Mailbox preview]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -9519,9 +9512,8 @@ declare namespace Office {
         /**
          * Gets the notification messages for an item.
          *
-         * [Api set: Mailbox 1.3]
-         *
          * @remarks
+         * [Api set: Mailbox 1.3]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -9547,9 +9539,8 @@ declare namespace Office {
          *
          * The `organizer` property returns an {@link Office.Organizer | Organizer} object that provides a method to get the organizer value.
          *
-         * [Api set: Mailbox 1.7]
-         *
          * @remarks
+         * [Api set: Mailbox 1.7]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -9567,9 +9558,8 @@ declare namespace Office {
          * **Note**: If the recurrence object is null, this indicates that the object is a single appointment or a meeting request of a single
          * appointment and NOT a part of a series.
          *
-         * [Api set: Mailbox 1.7]
-         *
          * @remarks
+         * [Api set: Mailbox 1.7]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -9593,9 +9583,8 @@ declare namespace Office {
         /**
          * Gets or sets the {@link Office.Sensitivity | sensitivity} of an appointment.
          *
-         * [Api set: Mailbox preview]
-         *
          * @remarks
+         * [Api set: Mailbox preview]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -9618,9 +9607,8 @@ declare namespace Office {
          * The `seriesId` property returns `null` for items that do not have parent items such as single appointments, series items, or meeting requests
          * and returns `undefined` for any other items that are not meeting requests.
          *
-         * [Api set: Mailbox 1.7]
-         *
          * @remarks
+         * [Api set: Mailbox 1.7]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -9630,9 +9618,8 @@ declare namespace Office {
         /**
          * Manages the {@link Office.SessionData | SessionData} of an item in Compose mode.
          *
-         * [Api set: Mailbox preview]
-         *
          * @remarks
+         * [Api set: Mailbox preview]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -9685,9 +9672,8 @@ declare namespace Office {
          * this action (whether using this API or the Outlook UI). To work around this issue, you can try using the `addFileAttachmentFromBase64` API
          * introduced with requirement set 1.8.
          *
-         * [Api set: Mailbox 1.1]
-         *
          * @remarks
+         * [Api set: Mailbox 1.1]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -9725,9 +9711,8 @@ declare namespace Office {
          * this action (whether using this API or the Outlook UI). To work around this issue, you can try using the `addFileAttachmentFromBase64` API
          * introduced with requirement set 1.8.
          *
-         * [Api set: Mailbox 1.1]
-         *
          * @remarks
+         * [Api set: Mailbox 1.1]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -9761,9 +9746,8 @@ declare namespace Office {
          * **Note**: If you're using a data URL API (e.g., `readAsDataURL`), you need to strip out the data URL prefix then send the rest of the string to this API.
          * For example, if the full string is represented by `data:image/svg+xml;base64,<rest of base64 string>`, remove `data:image/svg+xml;base64,`.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -9801,9 +9785,8 @@ declare namespace Office {
          * **Note**: If you're using a data URL API (e.g., `readAsDataURL`), you need to strip out the data URL prefix then send the rest of the string to this API.
          * For example, if the full string is represented by `data:image/svg+xml;base64,<rest of base64 string>`, remove `data:image/svg+xml;base64,`.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -9832,9 +9815,8 @@ declare namespace Office {
          * For supported events, refer to the Item object model
          * {@link https://docs.microsoft.com/office/dev/add-ins/reference/objectmodel/preview-requirement-set/office.context.mailbox.item#events | events section}.
          *
-         * [Api set: Mailbox 1.7]
-         *
          * @remarks
+         * [Api set: Mailbox 1.7]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -9855,9 +9837,8 @@ declare namespace Office {
          * For supported events, refer to the Item object model
          * {@link https://docs.microsoft.com/office/dev/add-ins/reference/objectmodel/preview-requirement-set/office.context.mailbox.item#events | events section}.
          *
-         * [Api set: Mailbox 1.7]
-         *
          * @remarks
+         * [Api set: Mailbox 1.7]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -9883,9 +9864,8 @@ declare namespace Office {
          * If your Office Add-in is running in Outlook on the web, the `addItemAttachmentAsync` method can attach items to items other than the item that
          * you are editing; however, this is not supported and is not recommended.
          *
-         * [Api set: Mailbox 1.1]
-         *
          * @remarks
+         * [Api set: Mailbox 1.1]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -9919,9 +9899,8 @@ declare namespace Office {
          * If your Office Add-in is running in Outlook on the web, the `addItemAttachmentAsync` method can attach items to items other than the item that
          * you are editing; however, this is not supported and is not recommended.
          *
-         * [Api set: Mailbox 1.1]
-         *
          * @remarks
+         * [Api set: Mailbox 1.1]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -9951,9 +9930,8 @@ declare namespace Office {
          * **Note**: In Outlook on the web, if the item is an appointment and it has previously been saved using `saveAsync`, the user is prompted to save,
          * discard, or cancel even if no changes have occurred since the item was last saved.
          *
-         * [Api set: Mailbox 1.3]
-         *
          * @remarks
+         * [Api set: Mailbox 1.3]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `Restricted`
          *
@@ -9968,9 +9946,8 @@ declare namespace Office {
          * For Outlook on the web, the API should disable the signature option for new mails, replies, and forwards.
          * If the signature is selected, this API call should disable it.
          *
-         * [Api set: Mailbox 1.10]
-         *
          * @remarks
+         * [Api set: Mailbox 1.10]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -9990,9 +9967,8 @@ declare namespace Office {
          * For Outlook on the web, the API should disable the signature option for new mails, replies, and forwards.
          * If the signature is selected, this API call should disable it.
          *
-         * [Api set: Mailbox 1.10]
-         *
          * @remarks
+         * [Api set: Mailbox 1.10]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -10011,9 +9987,8 @@ declare namespace Office {
          * A session is over when the user closes the app, or if the user starts composing an inline form then subsequently pops out the form to
          * continue in a separate window.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -10043,9 +10018,8 @@ declare namespace Office {
          * A session is over when the user closes the app, or if the user starts composing an inline form then subsequently pops out the form to
          * continue in a separate window.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -10067,9 +10041,8 @@ declare namespace Office {
         /**
          * Gets the item's attachments as an array.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -10085,9 +10058,8 @@ declare namespace Office {
         /**
          * Gets the item's attachments as an array.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -10104,9 +10076,8 @@ declare namespace Office {
          * **Note**: This method is only supported by Outlook 2016 or later on Windows (Click-to-Run versions greater than 16.0.8413.1000)
          * and Outlook on the web for Microsoft 365.
          *
-         * [Api set: Mailbox preview]
-         *
          * @remarks
+         * [Api set: Mailbox preview]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -10131,9 +10102,8 @@ declare namespace Office {
          * **Note**: This method is only supported by Outlook 2016 or later on Windows (Click-to-Run versions greater than 16.0.8413.1000)
          * and Outlook on the web for Microsoft 365.
          *
-         * [Api set: Mailbox preview]
-         *
          * @remarks
+         * [Api set: Mailbox preview]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -10159,9 +10129,8 @@ declare namespace Office {
          * be aware that when Outlook is in cached mode, it may take some time before the item is synced to the server.
          * Until the item is synced, the `itemId` is not recognized and using it returns an error.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -10186,9 +10155,8 @@ declare namespace Office {
          * be aware that when Outlook is in cached mode, it may take some time before the item is synced to the server.
          * Until the item is synced, the `itemId` is not recognized and using it returns an error.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -10211,12 +10179,11 @@ declare namespace Office {
          * To access the selected data from the callback method, call `asyncResult.value.data`.
          * To access the `source` property that the selection comes from, call `asyncResult.value.sourceProperty`, which will be either `body` or `subject`.
          *
-         * [Api set: Mailbox 1.2]
-         *
          * @returns
          * The selected data as a string with format determined by `coercionType`.
          *
          * @remarks
+         * [Api set: Mailbox 1.2]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -10239,12 +10206,11 @@ declare namespace Office {
          * To access the selected data from the callback method, call `asyncResult.value.data`.
          * To access the `source` property that the selection comes from, call `asyncResult.value.sourceProperty`, which will be either `body` or `subject`.
          *
-         * [Api set: Mailbox 1.2]
-         *
          * @returns
          * The selected data as a string with format determined by `coercionType`.
          *
          * @remarks
+         * [Api set: Mailbox 1.2]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -10264,9 +10230,8 @@ declare namespace Office {
          *
          * **Note**: This method is not supported in Outlook on iOS or Android.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -10287,9 +10252,8 @@ declare namespace Office {
          *
          * **Note**: This method is not supported in Outlook on iOS or Android.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -10308,9 +10272,8 @@ declare namespace Office {
          * For Outlook on the web, the API call should return `true` if the signature is enabled for compose types `newMail`, `reply`, or `forward`.
          * If the settings are set to "(none)" in Mac or Windows rich clients or disabled in Outlook on the Web, the API call should return `false`.
          *
-         * [Api set: Mailbox 1.10]
-         *
          * @remarks
+         * [Api set: Mailbox 1.10]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -10330,9 +10293,8 @@ declare namespace Office {
          * For Outlook on the web, the API call should return `true` if the signature is enabled for compose types `newMail`, `reply`, or `forward`.
          * If the settings are set to "(none)" in Mac or Windows rich clients or disabled in Outlook on the Web, the API call should return `false`.
          *
-         * [Api set: Mailbox 1.10]
-         *
          * @remarks
+         * [Api set: Mailbox 1.10]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -10374,9 +10336,8 @@ declare namespace Office {
          * A session is over when the user closes the app, or if the user starts composing an inline form then subsequently pops out the form to
          * continue in a separate window.
          *
-         * [Api set: Mailbox 1.1]
-         *
          * @remarks
+         * [Api set: Mailbox 1.1]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -10404,9 +10365,8 @@ declare namespace Office {
          * A session is over when the user closes the app, or if the user starts composing an inline form then subsequently pops out the form to
          * continue in a separate window.
          *
-         * [Api set: Mailbox 1.1]
-         *
          * @remarks
+         * [Api set: Mailbox 1.1]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -10429,9 +10389,8 @@ declare namespace Office {
          * For supported events, refer to the Item object model
          * {@link https://docs.microsoft.com/office/dev/add-ins/reference/objectmodel/preview-requirement-set/office.context.mailbox.item#events | events section}.
          *
-         * [Api set: Mailbox 1.7]
-         *
          * @remarks
+         * [Api set: Mailbox 1.7]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -10450,9 +10409,8 @@ declare namespace Office {
          * For supported events, refer to the Item object model
          * {@link https://docs.microsoft.com/office/dev/add-ins/reference/objectmodel/preview-requirement-set/office.context.mailbox.item#events | events section}.
          *
-         * [Api set: Mailbox 1.7]
-         *
          * @remarks
+         * [Api set: Mailbox 1.7]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -10482,9 +10440,8 @@ declare namespace Office {
          * Otherwise, the `saveAsync` method fails when called from a meeting in compose mode.
          * For a workaround, see {@link https://docs.microsoft.com/outlook/troubleshoot/calendars/cannot-save-meeting-as-draft-in-outlook-for-mac | Cannot save a meeting as a draft in Outlook for Mac by using Office JS API}.
          *
-         * [Api set: Mailbox 1.3]
-         *
          * @remarks
+         * [Api set: Mailbox 1.3]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -10518,9 +10475,8 @@ declare namespace Office {
          * Otherwise, the `saveAsync` method fails when called from a meeting in compose mode.
          * For a workaround, see {@link https://docs.microsoft.com/outlook/troubleshoot/calendars/cannot-save-meeting-as-draft-in-outlook-for-mac | Cannot save a meeting as a draft in Outlook for Mac by using Office JS API}.
          *
-         * [Api set: Mailbox 1.3]
-         *
          * @remarks
+         * [Api set: Mailbox 1.3]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -10541,9 +10497,8 @@ declare namespace Office {
          * selected in the editor, it replaces the selected text. If the cursor is not in the body or subject field, an error is returned.
          * After insertion, the cursor is placed at the end of the inserted content.
          *
-         * [Api set: Mailbox 1.2]
-         *
          * @remarks
+         * [Api set: Mailbox 1.2]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -10575,9 +10530,8 @@ declare namespace Office {
          * selected in the editor, it replaces the selected text. If the cursor is not in the body or subject field, an error is returned.
          * After insertion, the cursor is placed at the end of the inserted content.
          *
-         * [Api set: Mailbox 1.2]
-         *
          * @remarks
+         * [Api set: Mailbox 1.2]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -10607,9 +10561,8 @@ declare namespace Office {
         /**
          * Gets an object that provides methods for manipulating the body of an item.
          *
-         * [Api set: Mailbox 1.1]
-         *
          * @remarks
+         * [Api set: Mailbox 1.1]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -10798,9 +10751,8 @@ declare namespace Office {
         /**
          * Gets an object that provides methods for manipulating the body of an item.
          *
-         * [Api set: Mailbox 1.1]
-         *
          * @remarks
+         * [Api set: Mailbox 1.1]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -10810,9 +10762,8 @@ declare namespace Office {
         /**
          * Gets an object that provides methods for managing the item's categories.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -10863,9 +10814,8 @@ declare namespace Office {
          * The `enhancedLocation` property returns an {@link Office.EnhancedLocation | EnhancedLocation} object that allows you to get the set of locations
          * (each represented by a {@link Office.LocationDetails | LocationDetails} object) associated with the appointment.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -10875,9 +10825,8 @@ declare namespace Office {
         /**
          * Returns a boolean value indicating whether the event is all day.
          *
-         * [Api set: Mailbox preview]
-         *
          * @remarks
+         * [Api set: Mailbox preview]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**:  `ReadItem`
          *
@@ -10980,9 +10929,8 @@ declare namespace Office {
         /**
          * Gets the notification messages for an item.
          *
-         * [Api set: Mailbox 1.3]
-         *
          * @remarks
+         * [Api set: Mailbox 1.3]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -11029,9 +10977,8 @@ declare namespace Office {
          * **Note**: If the recurrence object is null, this indicates that the object is a single appointment or a meeting request of a single
          * appointment and NOT a part of a series.
          *
-         * [Api set: Mailbox 1.7]
-         *
          * @remarks
+         * [Api set: Mailbox 1.7]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -11084,9 +11031,8 @@ declare namespace Office {
          * The `seriesId` property returns `null` for items that do not have parent items such as single appointments, series items, or meeting requests
          * and returns `undefined` for any other items that are not meeting requests.
          *
-         * [Api set: Mailbox 1.7]
-         *
          * @remarks
+         * [Api set: Mailbox 1.7]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -11110,9 +11056,8 @@ declare namespace Office {
         /**
          * Provides the sensitivity value of the appointment.
          *
-         * [Api set: Mailbox preview]
-         *
          * @remarks
+         * [Api set: Mailbox preview]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**:  `ReadItem`
          *
@@ -11128,9 +11073,8 @@ declare namespace Office {
          * For supported events, refer to the Item object model
          * {@link https://docs.microsoft.com/office/dev/add-ins/reference/objectmodel/preview-requirement-set/office.context.mailbox.item#events | events section}.
          *
-         * [Api set: Mailbox 1.7]
-         *
          * @remarks
+         * [Api set: Mailbox 1.7]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -11151,9 +11095,8 @@ declare namespace Office {
          * For supported events, refer to the Item object model
          * {@link https://docs.microsoft.com/office/dev/add-ins/reference/objectmodel/preview-requirement-set/office.context.mailbox.item#events | events section}.
          *
-         * [Api set: Mailbox 1.7]
-         *
          * @remarks
+         * [Api set: Mailbox 1.7]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -11202,9 +11145,8 @@ declare namespace Office {
          *
          * **Note**: This method is not supported in Outlook on iOS or Android.
          *
-         * [Api set: Mailbox 1.9]
-         *
          * @remarks
+         * [Api set: Mailbox 1.9]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -11231,9 +11173,8 @@ declare namespace Office {
          *
          * **Note**: This method is not supported in Outlook on iOS or Android.
          *
-         * [Api set: Mailbox 1.9]
-         *
          * @remarks
+         * [Api set: Mailbox 1.9]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -11279,9 +11220,8 @@ declare namespace Office {
          *
          * **Note**: This method is not supported in Outlook on iOS or Android.
          *
-         * [Api set: Mailbox 1.9]
-         *
          * @remarks
+         * [Api set: Mailbox 1.9]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -11307,9 +11247,8 @@ declare namespace Office {
          *
          * **Note**: This method is not supported in Outlook on iOS or Android.
          *
-         * [Api set: Mailbox 1.9]
-         *
          * @remarks
+         * [Api set: Mailbox 1.9]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -11330,9 +11269,8 @@ declare namespace Office {
          * A session is over when the user closes the app, or if the user starts composing an inline form then subsequently pops out the form to
          * continue in a separate window.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -11362,9 +11300,8 @@ declare namespace Office {
          * A session is over when the user closes the app, or if the user starts composing an inline form then subsequently pops out the form to
          * continue in a separate window.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -11389,9 +11326,8 @@ declare namespace Office {
          * **Note**: This method is only supported by Outlook 2016 or later on Windows (Click-to-Run versions greater than 16.0.8413.1000)
          * and Outlook on the web for Microsoft 365.
          *
-         * [Api set: Mailbox preview]
-         *
          * @remarks
+         * [Api set: Mailbox preview]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -11414,9 +11350,8 @@ declare namespace Office {
          * **Note**: This method is only supported by Outlook 2016 or later on Windows (Click-to-Run versions greater than 16.0.8413.1000)
          * and Outlook on the web for Microsoft 365.
          *
-         * [Api set: Mailbox preview]
-         *
          * @remarks
+         * [Api set: Mailbox preview]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -11585,9 +11520,8 @@ declare namespace Office {
          *
          * **Note**: This method is not supported in Outlook on iOS or Android.
          *
-         * [Api set: Mailbox 1.6]
-         *
          * @remarks
+         * [Api set: Mailbox 1.6]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -11612,7 +11546,6 @@ declare namespace Office {
          *
          * **Note**: This method is not supported in Outlook on iOS or Android.
          *
-         * [Api set: Mailbox 1.6]
          *
          * @returns
          * An object that contains arrays of strings that match the regular expressions defined in the manifest XML file.
@@ -11620,6 +11553,7 @@ declare namespace Office {
          * or the `FilterName` attribute of the matching `ItemHasKnownEntity` rule.
          *
          * @remarks
+         * [Api set: Mailbox 1.6]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -11634,9 +11568,8 @@ declare namespace Office {
          *
          * **Note**: This method is not supported in Outlook on iOS or Android.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -11657,9 +11590,8 @@ declare namespace Office {
          *
          * **Note**: This method is not supported in Outlook on iOS or Android.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -11699,9 +11631,8 @@ declare namespace Office {
          * For supported events, refer to the Item object model
          * {@link https://docs.microsoft.com/office/dev/add-ins/reference/objectmodel/preview-requirement-set/office.context.mailbox.item#events | events section}.
          *
-         * [Api set: Mailbox 1.7]
-         *
          * @remarks
+         * [Api set: Mailbox 1.7]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -11720,9 +11651,8 @@ declare namespace Office {
          * For supported events, refer to the Item object model
          * {@link https://docs.microsoft.com/office/dev/add-ins/reference/objectmodel/preview-requirement-set/office.context.mailbox.item#events | events section}.
          *
-         * [Api set: Mailbox 1.7]
-         *
          * @remarks
+         * [Api set: Mailbox 1.7]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -11737,24 +11667,28 @@ declare namespace Office {
     /**
      * Provides the current dates and times of the appointment that raised the `Office.EventType.AppointmentTimeChanged` event.
      *
+     * @remarks
      * [Api set: Mailbox 1.7]
      */
     export interface AppointmentTimeChangedEventArgs {
         /**
          * Gets the appointment end date and time.
          *
+         * @remarks
          * [Api set: Mailbox 1.7]
          */
         end: Date;
         /**
          * Gets the appointment start date and time.
          *
+         * @remarks
          * [Api set: Mailbox 1.7]
          */
         start: Date;
         /**
          * Gets the type of the event. For details, refer to {@link https://docs.microsoft.com/javascript/api/office/office.eventtype | Office.EventType}.
          *
+         * @remarks
          * [Api set: Mailbox 1.7]
          */
         type: "olkAppointmentTimeChanged";
@@ -11762,9 +11696,8 @@ declare namespace Office {
     /**
      * Represents the content of an attachment on a message or appointment item.
      *
-     * [Api set: Mailbox 1.8]
-     *
      * @remarks
+     * [Api set: Mailbox 1.8]
      *
      * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
      *
@@ -11797,9 +11730,8 @@ declare namespace Office {
      *
      * An array of `AttachmentDetailsCompose` objects is returned as the attachments property of an appointment or message item.
      *
-     * [Api set: Mailbox 1.8]
-     *
      * @remarks
+     * [Api set: Mailbox 1.8]
      *
      * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
      *
@@ -11839,9 +11771,8 @@ declare namespace Office {
      *
      * An array of `AttachmentDetails` objects is returned as the attachments property of an appointment or message item.
      *
-     * [Api set: Mailbox 1.1]
-     *
      * @remarks
+     * [Api set: Mailbox 1.1]
      *
      * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
      *
@@ -11883,6 +11814,7 @@ declare namespace Office {
     /**
      * Provides information about the attachments that raised the `Office.EventType.AttachmentsChanged` event.
      *
+     * @remarks
      * [Api set: Mailbox 1.8]
      */
     export interface AttachmentsChangedEventArgs {
@@ -11890,18 +11822,21 @@ declare namespace Office {
          * Represents the set of attachments that were added or removed.
          * For each such attachment, gets `id`, `name`, `size`, and `attachmentType` properties.
          *
+         * @remarks
          * [Api set: Mailbox 1.8]
          */
         attachmentDetails: object[];
         /**
          * Gets whether the attachments were added or removed. For details, refer to {@link Office.MailboxEnums.AttachmentStatus | MailboxEnums.AttachmentStatus}.
          *
+         * @remarks
          * [Api set: Mailbox 1.8]
          */
         attachmentStatus: MailboxEnums.AttachmentStatus | string;
         /**
          * Gets the type of the event. For details, refer to {@link https://docs.microsoft.com/javascript/api/office/office.eventtype | Office.EventType}.
          *
+         * @remarks
          * [Api set: Mailbox 1.8]
          */
         type: "olkAttachmentsChanged";
@@ -11910,9 +11845,8 @@ declare namespace Office {
      * The body object provides methods for adding and updating the content of the message or appointment.
      * It is returned in the body property of the selected item.
      *
-     * [Api set: Mailbox 1.1]
-     *
      * @remarks
+     * [Api set: Mailbox 1.1]
      *
      * **Known issue with HTML table border colors**
      *
@@ -11938,9 +11872,8 @@ declare namespace Office {
          *
          * **Note**: To clear data from a previous `appendOnSendAsync` call, you can call it again with the `data` parameter set to `null`.
          *
-         * [Api set: Mailbox 1.9]
-         *
          * @remarks
+         * [Api set: Mailbox 1.9]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -11974,9 +11907,8 @@ declare namespace Office {
          *
          * **Note**: To clear data from a previous `appendOnSendAsync` call, you can call it again with the `data` parameter set to `null`.
          *
-         * [Api set: Mailbox 1.9]
-         *
          * @remarks
+         * [Api set: Mailbox 1.9]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -12002,9 +11934,8 @@ declare namespace Office {
          * The value returned from the `getAsync` method will not necessarily be exactly the same as the value that was passed in the `setAsync` method previously.
          * The client may modify the value passed to `setAsync` in order to make it render efficiently with its rendering engine.
          *
-         * [Api set: Mailbox 1.3]
-         *
          * @remarks
+         * [Api set: Mailbox 1.3]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -12026,9 +11957,8 @@ declare namespace Office {
          * The value returned from the `getAsync` method will not necessarily be exactly the same as the value that was passed in the `setAsync` method previously.
          * The client may modify the value passed to `setAsync` in order to make it render efficiently with its rendering engine.
          *
-         * [Api set: Mailbox 1.3]
-         *
          * @remarks
+         * [Api set: Mailbox 1.3]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -12042,9 +11972,8 @@ declare namespace Office {
         /**
          * Gets a value that indicates whether the content is in HTML or text format.
          *
-         * [Api set: Mailbox 1.1]
-         *
          * @remarks
+         * [Api set: Mailbox 1.1]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -12060,9 +11989,8 @@ declare namespace Office {
         /**
          * Gets a value that indicates whether the content is in HTML or text format.
          *
-         * [Api set: Mailbox 1.1]
-         *
          * @remarks
+         * [Api set: Mailbox 1.1]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -12086,9 +12014,8 @@ declare namespace Office {
          * When including links in HTML markup, you can disable online link preview by setting the `id` attribute on the anchor (\<a\>) to "LPNoLP"
          * (see the **Examples** section for a sample).
          *
-         * [Api set: Mailbox 1.1]
-         *
          * @remarks
+         * [Api set: Mailbox 1.1]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -12119,9 +12046,8 @@ declare namespace Office {
          * When including links in HTML markup, you can disable online link preview by setting the `id` attribute on the anchor (\<a\>) to "LPNoLP"
          * (see the **Examples** section for a sample).
          *
-         * [Api set: Mailbox 1.1]
-         *
          * @remarks
+         * [Api set: Mailbox 1.1]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -12146,9 +12072,8 @@ declare namespace Office {
          * When including links in HTML markup, you can disable online link preview by setting the `id` attribute on the anchor (\<a\>) to "LPNoLP"
          * (see the **Examples** section for a sample).
          *
-         * [Api set: Mailbox 1.3]
-         *
          * @remarks
+         * [Api set: Mailbox 1.3]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -12178,9 +12103,8 @@ declare namespace Office {
          * When including links in HTML markup, you can disable online link preview by setting the `id` attribute on the anchor (\<a\>) to "LPNoLP"
          * (see the **Examples** section for a sample).
          *
-         * [Api set: Mailbox 1.3]
-         *
          * @remarks
+         * [Api set: Mailbox 1.3]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -12207,9 +12131,8 @@ declare namespace Office {
          * When including links in HTML markup, you can disable online link preview by setting the id attribute on the anchor (\<a\>) to "LPNoLP"
          * (see the **Examples** section for a sample).
          *
-         * [Api set: Mailbox 1.1]
-         *
          * @remarks
+         * [Api set: Mailbox 1.1]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -12239,9 +12162,8 @@ declare namespace Office {
          * When including links in HTML markup, you can disable online link preview by setting the id attribute on the anchor (\<a\>) to "LPNoLP"
          * (see the **Examples** section for a sample).
          *
-         * [Api set: Mailbox 1.1]
-         *
          * @remarks
+         * [Api set: Mailbox 1.1]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -12270,9 +12192,8 @@ declare namespace Office {
          * - When the user composes a new item (including reply or forward), the signature is set but doesn't modify the form. This means
          * if the user closes the form without making other edits, they won't be prompted to save changes.
          *
-         * [Api set: Mailbox 1.10]
-         *
          * @remarks
+         * [Api set: Mailbox 1.10]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -12305,9 +12226,8 @@ declare namespace Office {
          * - When the user composes a new item (including reply or forward), the signature is set but doesn't modify the form. This means
          * if the user closes the form without making other edits, they won't be prompted to save changes.
          *
-         * [Api set: Mailbox 1.10]
-         *
          * @remarks
+         * [Api set: Mailbox 1.10]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -12334,9 +12254,8 @@ declare namespace Office {
      *
      * **Important**: In Outlook on the web, you can't use the API to manage categories applied to a message in Compose mode.
      *
-     * [Api set: Mailbox 1.8]
-     *
      * @remarks
+     * [Api set: Mailbox 1.8]
      *
      * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
      *
@@ -12349,9 +12268,8 @@ declare namespace Office {
          *
          * **Important**: In Outlook on the web, you can't use the API to manage categories applied to a message or appointment item in Compose mode.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -12374,9 +12292,8 @@ declare namespace Office {
          *
          * **Important**: In Outlook on the web, you can't use the API to manage categories applied to a message or appointment item in Compose mode.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -12401,9 +12318,8 @@ declare namespace Office {
          *
          * - In Outlook on the web, you can't use the API to manage categories applied to a message in Compose mode.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -12425,9 +12341,8 @@ declare namespace Office {
          *
          * - In Outlook on the web, you can't use the API to manage categories applied to a message in Compose mode.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -12442,9 +12357,8 @@ declare namespace Office {
          *
          * **Important**: In Outlook on the web, you can't use the API to manage categories applied to a message in Compose mode.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -12462,9 +12376,8 @@ declare namespace Office {
          *
          * **Important**: In Outlook on the web, you can't use the API to manage categories applied to a message in Compose mode.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -12479,9 +12392,8 @@ declare namespace Office {
     /**
      * Represents a category's details like name and associated color.
      *
-     * [Api set: Mailbox 1.8]
-     *
      * @remarks
+     * [Api set: Mailbox 1.8]
      *
      * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
      *
@@ -12573,11 +12485,10 @@ declare namespace Office {
          *
          * You can iterate through the dictionary object to discover all `names` and `values`.
          *
-         * [Api set: Mailbox 1.9]
-         *
          * @returns An object with all custom properties in a collection of name/value pairs.
          *
          * @remarks
+         * [Api set: Mailbox 1.9]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -12665,9 +12576,8 @@ declare namespace Office {
     /**
      * The `DelayDeliveryTime` object enables you to manage the delayed delivery date and time of a message.
      *
-     * [Api set: Mailbox preview]
-     *
      * @remarks
+     * [Api set: Mailbox preview]
      *
      * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
      *
@@ -12677,9 +12587,8 @@ declare namespace Office {
         /**
          * Gets the delivery date and time of a message.
          *
-         * [Api set: Mailbox preview]
-         *
          * @remarks
+         * [Api set: Mailbox preview]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -12694,9 +12603,8 @@ declare namespace Office {
         /**
          * Gets the delivery date and time of a message.
          *
-         * [Api set: Mailbox preview]
-         *
          * @remarks
+         * [Api set: Mailbox preview]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -12709,9 +12617,8 @@ declare namespace Office {
         /**
          * Sets the delivery date and time of a message.
          *
-         * [Api set: Mailbox preview]
-         *
          * @remarks
+         * [Api set: Mailbox preview]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -12727,9 +12634,8 @@ declare namespace Office {
         /**
          * Sets the delivery date and time of a message.
          *
-         * [Api set: Mailbox preview]
-         *
          * @remarks
+         * [Api set: Mailbox preview]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -12858,9 +12764,8 @@ declare namespace Office {
     /**
      * Represents the set of locations on an appointment.
      *
-     * [Api set: Mailbox 1.8]
-     *
      * @remarks
+     * [Api set: Mailbox 1.8]
      *
      * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
      *
@@ -12870,9 +12775,8 @@ declare namespace Office {
         /**
          * Adds to the set of locations associated with the appointment.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -12892,9 +12796,8 @@ declare namespace Office {
         /**
          * Adds to the set of locations associated with the appointment.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -12912,9 +12815,8 @@ declare namespace Office {
         /**
          * Gets the set of locations associated with the appointment.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -12929,9 +12831,8 @@ declare namespace Office {
         /**
          * Gets the set of locations associated with the appointment.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -12946,9 +12847,8 @@ declare namespace Office {
          *
          * If there are multiple locations with the same name, all matching locations will be removed even if only one was specified in `locationIdentifiers`.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -12966,9 +12866,8 @@ declare namespace Office {
          *
          * If there are multiple locations with the same name, all matching locations will be removed even if only one was specified in `locationIdentifiers`.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -12983,18 +12882,21 @@ declare namespace Office {
     /**
      * Provides the current enhanced locations when the `Office.EventType.EnhancedLocationsChanged` event is raised.
      *
+     * @remarks
      * [Api set: Mailbox 1.8]
      */
     export interface EnhancedLocationsChangedEventArgs {
         /**
          * Gets the set of enhanced locations.
          *
+         * @remarks
          * [Api set: Mailbox 1.8]
          */
         enhancedLocations: LocationDetails[];
         /**
          * Gets the type of the event. For details, refer to {@link https://docs.microsoft.com/javascript/api/office/office.eventtype | Office.EventType}.
          *
+         * @remarks
          * [Api set: Mailbox 1.8]
          */
         type: "olkEnhancedLocationsChanged";
@@ -13061,9 +12963,8 @@ declare namespace Office {
     /**
      * Provides a method to get the from value of a message in an Outlook add-in.
      *
-     * [Api set: Mailbox 1.7]
-     *
      * @remarks
+     * [Api set: Mailbox 1.7]
      *
      * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
      *
@@ -13077,9 +12978,8 @@ declare namespace Office {
          *
          * The from value of the item is provided as an {@link Office.EmailAddressDetails | EmailAddressDetails} in the `asyncResult.value` property.
          *
-         * [Api set: Mailbox 1.7]
-         *
          * @remarks
+         * [Api set: Mailbox 1.7]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -13099,9 +12999,8 @@ declare namespace Office {
          *
          * The from value of the item is provided as an {@link Office.EmailAddressDetails | EmailAddressDetails} in the `asyncResult.value` property.
          *
-         * [Api set: Mailbox 1.7]
-         *
          * @remarks
+         * [Api set: Mailbox 1.7]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -13116,18 +13015,21 @@ declare namespace Office {
     /**
      * Provides basic details about the notification message that raised the `Office.EventType.InfobarClicked` event.
      *
+     * @remarks
      * [Api set: Mailbox 1.10]
      */
     interface InfobarClickedEventArgs {
         /**
          * Gets additional details about the notification message.
          *
+         * @remarks
          * [Api set: Mailbox 1.10]
          */
         infobarDetails: InfobarDetails;
         /**
          * Gets the type of the event. For details, refer to {@link https://docs.microsoft.com/javascript/api/office/office.eventtype | Office.EventType}.
          *
+         * @remarks
          * [Api set: Mailbox 1.10]
          */
         type: "olkInfobarClicked";
@@ -13135,18 +13037,21 @@ declare namespace Office {
     /**
      * Provides additional details about the notification message that raised the `Office.EventType.InfobarClicked` event.
      *
+     * @remarks
      * [Api set: Mailbox 1.10]
      */
     interface InfobarDetails {
         /**
          * The action type. Currently, "Dismiss" is the only supported action.
          *
+         * @remarks
          * [Api set: Mailbox 1.10]
          */
         actionType: MailboxEnums.InfobarActionType;
         /**
          * The notification type.
          *
+         * @remarks
          * [Api set: Mailbox 1.10]
          */
         infobarType: MailboxEnums.InfobarType;
@@ -13160,9 +13065,8 @@ declare namespace Office {
      * **Note**: This object is intended for you to set and get your custom headers on a message item. To learn more, see
      * {@link https://docs.microsoft.com/office/dev/add-ins/outlook/internet-headers | Get and set internet headers on a message in an Outlook add-in}.
      *
-     * [Api set: Mailbox 1.8]
-     *
      * @remarks
+     * [Api set: Mailbox 1.8]
      *
      * **Recommended practices**
      *
@@ -13187,9 +13091,8 @@ declare namespace Office {
          *
          * **Note**: This method is intended to return the values of the custom headers you set using the `setAsync` method.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -13208,9 +13111,8 @@ declare namespace Office {
          *
          * **Note**: This method is intended to return the values of the custom headers you set using the `setAsync` method.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -13226,9 +13128,8 @@ declare namespace Office {
          *
          * **Note**: This method is intended to remove the custom headers you set using the `setAsync` method.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -13246,9 +13147,8 @@ declare namespace Office {
          *
          * **Note**: This method is intended to remove the custom headers you set using the `setAsync` method.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -13267,9 +13167,8 @@ declare namespace Office {
          *
          * **Note**: This method is intended to set the values of your custom headers.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -13291,9 +13190,8 @@ declare namespace Office {
          *
          * **Note**: This method is intended to set the values of your custom headers.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -13407,9 +13305,8 @@ declare namespace Office {
     /**
      * Provides methods to get and set the location of a meeting in an Outlook add-in.
      *
-     * [Api set: Mailbox 1.1]
-     *
      * @remarks
+     * [Api set: Mailbox 1.1]
      *
      * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
      *
@@ -13422,9 +13319,8 @@ declare namespace Office {
          * The `getAsync` method starts an asynchronous call to the Exchange server to get the location of an appointment.
          * The location of the appointment is provided as a string in the `asyncResult.value` property.
          *
-         * [Api set: Mailbox 1.1]
-         *
          * @remarks
+         * [Api set: Mailbox 1.1]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -13442,9 +13338,8 @@ declare namespace Office {
          * The `getAsync` method starts an asynchronous call to the Exchange server to get the location of an appointment.
          * The location of the appointment is provided as a string in the `asyncResult.value` property.
          *
-         * [Api set: Mailbox 1.1]
-         *
          * @remarks
+         * [Api set: Mailbox 1.1]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -13460,9 +13355,8 @@ declare namespace Office {
          * The `setAsync` method starts an asynchronous call to the Exchange server to set the location of an appointment.
          * Setting the location of an appointment overwrites the current location.
          *
-         * [Api set: Mailbox 1.1]
-         *
          * @remarks
+         * [Api set: Mailbox 1.1]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -13485,9 +13379,8 @@ declare namespace Office {
          * The `setAsync` method starts an asynchronous call to the Exchange server to set the location of an appointment.
          * Setting the location of an appointment overwrites the current location.
          *
-         * [Api set: Mailbox 1.1]
-         *
          * @remarks
+         * [Api set: Mailbox 1.1]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -13506,9 +13399,8 @@ declare namespace Office {
     /**
      * Represents a location. Read-only.
      *
-     * [Api set: Mailbox 1.8]
-     *
      * @remarks
+     * [Api set: Mailbox 1.8]
      *
      * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
      *
@@ -13531,9 +13423,8 @@ declare namespace Office {
     /**
      * Represents the ID of a location.
      *
-     * [Api set: Mailbox 1.8]
-     *
      * @remarks
+     * [Api set: Mailbox 1.8]
      *
      * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
      *
@@ -13633,9 +13524,8 @@ declare namespace Office {
         /**
          * Gets an object that provides methods to manage the categories master list associated with a mailbox.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteMailbox`
          *
@@ -13654,9 +13544,8 @@ declare namespace Office {
          * {@link Office.SharedProperties | SharedProperties} object (introduced in requirement set 1.8). For more information,
          * see the {@link https://docs.microsoft.com/office/dev/add-ins/outlook/delegate-access | shared folders and shared mailbox} article.
          *
-         * [Api set: Mailbox 1.5]
-         *
          * @remarks
+         * [Api set: Mailbox 1.5]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -13678,9 +13567,8 @@ declare namespace Office {
          * For supported events, refer to the Mailbox object model
          * {@link https://docs.microsoft.com/office/dev/add-ins/reference/objectmodel/preview-requirement-set/office.context.mailbox#events | events section}.
          *
-         * [Api set: Mailbox 1.5]
-         *
          * @remarks
+         * [Api set: Mailbox 1.5]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -13700,9 +13588,8 @@ declare namespace Office {
          * For supported events, refer to the Mailbox object model
          * {@link https://docs.microsoft.com/office/dev/add-ins/reference/objectmodel/preview-requirement-set/office.context.mailbox#events | events section}.
          *
-         * [Api set: Mailbox 1.5]
-         *
          * @remarks
+         * [Api set: Mailbox 1.5]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -13723,9 +13610,8 @@ declare namespace Office {
          *
          * **Note**: This method is not supported in Outlook on iOS or Android.
          *
-         * [Api set: Mailbox 1.3]
-         *
          * @remarks
+         * [Api set: Mailbox 1.3]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `Restricted`
          *
@@ -13762,9 +13648,8 @@ declare namespace Office {
          *
          * **Note**: This method is not supported in Outlook on iOS or Android.
          *
-         * [Api set: Mailbox 1.3]
-         *
          * @remarks
+         * [Api set: Mailbox 1.3]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `Restricted`
          *
@@ -13839,9 +13724,8 @@ declare namespace Office {
          *
          * **Note**: This method is not supported in Outlook on iOS or Android.
          *
-         * [Api set: Mailbox 1.9]
-         *
          * @remarks
+         * [Api set: Mailbox 1.9]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -13871,9 +13755,8 @@ declare namespace Office {
          *
          * **Note**: This method is not supported in Outlook on iOS or Android.
          *
-         * [Api set: Mailbox 1.9]
-         *
          * @remarks
+         * [Api set: Mailbox 1.9]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -13924,9 +13807,8 @@ declare namespace Office {
          *
          * **Note**: This method is not supported in Outlook on iOS or Android.
          *
-         * [Api set: Mailbox 1.9]
-         *
          * @remarks
+         * [Api set: Mailbox 1.9]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -13955,9 +13837,8 @@ declare namespace Office {
          *
          * **Note**: This method is not supported in Outlook on iOS or Android.
          *
-         * [Api set: Mailbox 1.9]
-         *
          * @remarks
+         * [Api set: Mailbox 1.9]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -14013,9 +13894,8 @@ declare namespace Office {
          *
          * **Note**: This method is not supported in Outlook on iOS or Android.
          *
-         * [Api set: Mailbox 1.9]
-         *
          * @remarks
+         * [Api set: Mailbox 1.9]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -14046,9 +13926,8 @@ declare namespace Office {
          *
          * **Note**: This method is not supported in Outlook on iOS or Android.
          *
-         * [Api set: Mailbox 1.9]
-         *
          * @remarks
+         * [Api set: Mailbox 1.9]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -14067,9 +13946,8 @@ declare namespace Office {
          *
          * If any of the parameters exceed the specified size limits, or if an unknown parameter name is specified, an exception is thrown.
          *
-         * [Api set: Mailbox 1.6]
-         *
          * @remarks
+         * [Api set: Mailbox 1.6]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -14113,9 +13991,8 @@ declare namespace Office {
          *
          * If any of the parameters exceed the specified size limits, or if an unknown parameter name is specified, an exception is thrown.
          *
-         * [Api set: Mailbox 1.9]
-         *
          * @remarks
+         * [Api set: Mailbox 1.9]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -14163,9 +14040,8 @@ declare namespace Office {
          *
          * If any of the parameters exceed the specified size limits, or if an unknown parameter name is specified, an exception is thrown.
          *
-         * [Api set: Mailbox 1.9]
-         *
          * @remarks
+         * [Api set: Mailbox 1.9]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -14255,9 +14131,8 @@ declare namespace Office {
          *
          * **Note**: It is recommended that add-ins use the REST APIs instead of Exchange Web Services whenever possible.
          *
-         * [Api set: Mailbox 1.5]
-         *
          * @remarks
+         * [Api set: Mailbox 1.5]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -14302,9 +14177,8 @@ declare namespace Office {
          * **Important**: For guidance on delegate or shared scenarios, see the
          * {@link https://docs.microsoft.com/office/dev/add-ins/outlook/delegate-access | shared folders and shared mailbox} article.
          *
-         * [Api set: All support Read mode; Mailbox 1.3 introduced Compose mode support]
-         *
          * @remarks
+         * [Api set: All support Read mode; Mailbox 1.3 introduced Compose mode support]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -14411,9 +14285,8 @@ declare namespace Office {
          * For supported events, refer to the Mailbox object model
          * {@link https://docs.microsoft.com/office/dev/add-ins/reference/objectmodel/preview-requirement-set/office.context.mailbox#events | events section}.
          *
-         * [Api set: Mailbox 1.5]
-         *
          * @remarks
+         * [Api set: Mailbox 1.5]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -14431,9 +14304,8 @@ declare namespace Office {
          * For supported events, refer to the Mailbox object model
          * {@link https://docs.microsoft.com/office/dev/add-ins/reference/objectmodel/preview-requirement-set/office.context.mailbox#events | events section}.
          *
-         * [Api set: Mailbox 1.5]
-         *
          * @remarks
+         * [Api set: Mailbox 1.5]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -14453,9 +14325,8 @@ declare namespace Office {
      *
      * **Important**: In delegate or shared scenarios, the delegate can get the categories in the master list but can't add or remove categories.
      *
-     * [Api set: Mailbox 1.8]
-     *
      * @remarks
+     * [Api set: Mailbox 1.8]
      *
      * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteMailbox`
      *
@@ -14465,9 +14336,8 @@ declare namespace Office {
         /**
          * Adds categories to the master list on a mailbox. Each category must have a unique name but multiple categories can use the same color.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteMailbox`
          *
@@ -14489,9 +14359,8 @@ declare namespace Office {
         /**
          * Adds categories to the master list on a mailbox. Each category must have a unique name but multiple categories can use the same color.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteMailbox`
          *
@@ -14511,9 +14380,8 @@ declare namespace Office {
         /**
          * Gets the master list of categories on a mailbox.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteMailbox`
          *
@@ -14528,9 +14396,8 @@ declare namespace Office {
         /**
          * Gets the master list of categories on a mailbox.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteMailbox`
          *
@@ -14543,9 +14410,8 @@ declare namespace Office {
         /**
          * Removes categories from the master list on a mailbox.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteMailbox`
          *
@@ -14565,9 +14431,8 @@ declare namespace Office {
         /**
          * Removes categories from the master list on a mailbox.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteMailbox`
          *
@@ -14659,9 +14524,8 @@ declare namespace Office {
          * Depending on the client/platform (i.e., Windows, Mac, etc.), limits may apply on how many recipients you can get or update.
          * See the {@link Office.Recipients | Recipients} object for more details.
          *
-         * [Api set: Mailbox 1.1]
-         *
          * @remarks
+         * [Api set: Mailbox 1.1]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -14671,9 +14535,8 @@ declare namespace Office {
         /**
          * Gets an object that provides methods for manipulating the body of an item.
          *
-         * [Api set: Mailbox 1.1]
-         *
          * @remarks
+         * [Api set: Mailbox 1.1]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -14685,9 +14548,8 @@ declare namespace Office {
          *
          * **Important**: In Outlook on the web, you can't use the API to manage categories on a message in Compose mode.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -14732,9 +14594,8 @@ declare namespace Office {
          *
          * The `delayDeliveryTime` property returns a `DelayDeliveryTime` object that provides methods to manage the delivery date and time of the message.
          *
-         * [Api set: Mailbox preview]
-         *
          * @remarks
+         * [Api set: Mailbox preview]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -14746,9 +14607,8 @@ declare namespace Office {
          *
          * The `from` property returns a `From` object that provides a method to get the from value.
          *
-         * [Api set: Mailbox 1.7]
-         *
          * @remarks
+         * [Api set: Mailbox 1.7]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -14763,9 +14623,8 @@ declare namespace Office {
          * To learn more, see
          * {@link https://docs.microsoft.com/office/dev/add-ins/outlook/internet-headers | Get and set internet headers on a message in an Outlook add-in}.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -14788,9 +14647,8 @@ declare namespace Office {
         /**
          * Gets the notification messages for an item.
          *
-         * [Api set: Mailbox 1.3]
-         *
          * @remarks
+         * [Api set: Mailbox 1.3]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -14811,9 +14669,8 @@ declare namespace Office {
          * The `seriesId` property returns `null` for items that do not have parent items such as single appointments, series items, or meeting requests
          * and returns `undefined` for any other items that are not meeting requests.
          *
-         * [Api set: Mailbox 1.7]
-         *
          * @remarks
+         * [Api set: Mailbox 1.7]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -14823,9 +14680,8 @@ declare namespace Office {
         /**
          * Manages the {@link Office.SessionData | SessionData} of an item in Compose mode.
          *
-         * [Api set: Mailbox preview]
-         *
          * @remarks
+         * [Api set: Mailbox preview]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -14875,9 +14731,8 @@ declare namespace Office {
          * this action (whether using this API or the Outlook UI). To work around this issue, you can try using the `addFileAttachmentFromBase64` API
          * introduced with requirement set 1.8.
          *
-         * [Api set: Mailbox 1.1]
-         *
          * @remarks
+         * [Api set: Mailbox 1.1]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -14914,9 +14769,8 @@ declare namespace Office {
          * this action (whether using this API or the Outlook UI). To work around this issue, you can try using the `addFileAttachmentFromBase64` API
          * introduced with requirement set 1.8.
          *
-         * [Api set: Mailbox 1.1]
-         *
          * @remarks
+         * [Api set: Mailbox 1.1]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -14949,9 +14803,8 @@ declare namespace Office {
          * **Note**: If you're using a data URL API (e.g., `readAsDataURL`), you need to strip out the data URL prefix then send the rest of the string to this API.
          * For example, if the full string is represented by `data:image/svg+xml;base64,<rest of base64 string>`, remove `data:image/svg+xml;base64,`.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -14986,9 +14839,8 @@ declare namespace Office {
          * **Note**: If you're using a data URL API (e.g., `readAsDataURL`), you need to strip out the data URL prefix then send the rest of the string to this API.
          * For example, if the full string is represented by `data:image/svg+xml;base64,<rest of base64 string>`, remove `data:image/svg+xml;base64,`.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -15015,9 +14867,8 @@ declare namespace Office {
          * For supported events, refer to the Item object model
          * {@link https://docs.microsoft.com/office/dev/add-ins/reference/objectmodel/preview-requirement-set/office.context.mailbox.item#events | events section}.
          *
-         * [Api set: Mailbox 1.7]
-         *
          * @remarks
+         * [Api set: Mailbox 1.7]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -15038,9 +14889,8 @@ declare namespace Office {
          * For supported events, refer to the Item object model
          * {@link https://docs.microsoft.com/office/dev/add-ins/reference/objectmodel/preview-requirement-set/office.context.mailbox.item#events | events section}.
          *
-         * [Api set: Mailbox 1.7]
-         *
          * @remarks
+         * [Api set: Mailbox 1.7]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -15066,9 +14916,8 @@ declare namespace Office {
          * If your Office Add-in is running in Outlook on the web, the `addItemAttachmentAsync` method can attach items to items other than the item that
          * you are editing; however, this is not supported and is not recommended.
          *
-         * [Api set: Mailbox 1.1]
-         *
          * @remarks
+         * [Api set: Mailbox 1.1]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -15101,9 +14950,8 @@ declare namespace Office {
          * If your Office Add-in is running in Outlook on the web, the `addItemAttachmentAsync` method can attach items to items other than the item that
          * you are editing; however, this is not supported and is not recommended.
          *
-         * [Api set: Mailbox 1.1]
-         *
          * @remarks
+         * [Api set: Mailbox 1.1]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -15132,9 +14980,8 @@ declare namespace Office {
          * **Note**: In Outlook on the web, if the item is an appointment and it has previously been saved using `saveAsync`, the user is prompted to save,
          * discard, or cancel even if no changes have occurred since the item was last saved.
          *
-         * [Api set: Mailbox 1.3]
-         *
          * @remarks
+         * [Api set: Mailbox 1.3]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `Restricted`
          *
@@ -15149,9 +14996,8 @@ declare namespace Office {
          * For Outlook on the web, the API should disable the signature option for new mails, replies, and forwards.
          * If the signature is selected, this API call should disable it.
          *
-         * [Api set: Mailbox 1.10]
-         *
          * @remarks
+         * [Api set: Mailbox 1.10]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -15171,9 +15017,8 @@ declare namespace Office {
          * For Outlook on the web, the API should disable the signature option for new mails, replies, and forwards.
          * If the signature is selected, this API call should disable it.
          *
-         * [Api set: Mailbox 1.10]
-         *
          * @remarks
+         * [Api set: Mailbox 1.10]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -15192,9 +15037,8 @@ declare namespace Office {
          * A session is over when the user closes the app, or if the user starts composing an inline form then subsequently pops out the form to
          * continue in a separate window.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -15224,9 +15068,8 @@ declare namespace Office {
          * A session is over when the user closes the app, or if the user starts composing an inline form then subsequently pops out the form to
          * continue in a separate window.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -15248,9 +15091,8 @@ declare namespace Office {
         /**
          * Gets the item's attachments as an array.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -15266,9 +15108,8 @@ declare namespace Office {
         /**
          * Gets the item's attachments as an array.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -15283,9 +15124,8 @@ declare namespace Office {
          * Specifies the type of message compose and its coercion type. The message can be new, or a reply or forward.
          * The coercion type can be HTML or plain text.
          *
-         * [Api set: Mailbox 1.10]
-         *
          * @remarks
+         * [Api set: Mailbox 1.10]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -15305,9 +15145,8 @@ declare namespace Office {
          * Specifies the type of message compose and its coercion type. The message can be new, or a reply or forward.
          * The coercion type can be HTML or plain text.
          *
-         * [Api set: Mailbox 1.10]
-         *
          * @remarks
+         * [Api set: Mailbox 1.10]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -15327,9 +15166,8 @@ declare namespace Office {
          * **Note**: This method is only supported by Outlook 2016 or later on Windows (Click-to-Run versions greater than 16.0.8413.1000)
          * and Outlook on the web for Microsoft 365.
          *
-         * [Api set: Mailbox preview]
-         *
          * @remarks
+         * [Api set: Mailbox preview]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -15354,9 +15192,8 @@ declare namespace Office {
          * **Note**: This method is only supported by Outlook 2016 or later on Windows (Click-to-Run versions greater than 16.0.8413.1000)
          * and Outlook on the web for Microsoft 365.
          *
-         * [Api set: Mailbox preview]
-         *
          * @remarks
+         * [Api set: Mailbox preview]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -15382,9 +15219,8 @@ declare namespace Office {
          * be aware that when Outlook is in cached mode, it may take some time before the item is synced to the server.
          * Until the item is synced, the `itemId` is not recognized and using it returns an error.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -15409,9 +15245,8 @@ declare namespace Office {
          * be aware that when Outlook is in cached mode, it may take some time before the item is synced to the server.
          * Until the item is synced, the `itemId` is not recognized and using it returns an error.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -15434,12 +15269,11 @@ declare namespace Office {
          * To access the selected data from the callback method, call `asyncResult.value.data`.
          * To access the source property that the selection comes from, call `asyncResult.value.sourceProperty`, which will be either `body` or `subject`.
          *
-         * [Api set: Mailbox 1.2]
-         *
          * @returns
          * The selected data as a string with format determined by `coercionType`.
          *
          * @remarks
+         * [Api set: Mailbox 1.2]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -15462,12 +15296,11 @@ declare namespace Office {
          * To access the selected data from the callback method, call `asyncResult.value.data`.
          * To access the source property that the selection comes from, call `asyncResult.value.sourceProperty`, which will be either `body` or `subject`.
          *
-         * [Api set: Mailbox 1.2]
-         *
          * @returns
          * The selected data as a string with format determined by `coercionType`.
          *
          * @remarks
+         * [Api set: Mailbox 1.2]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -15487,9 +15320,8 @@ declare namespace Office {
          *
          * **Note**: This method is not supported in Outlook on iOS or Android.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **Important**: In Message Compose mode, this API is not supported in Outlook on the web or on Windows unless the following conditions are met.
          *
@@ -15530,9 +15362,8 @@ declare namespace Office {
          *
          * **Note**: This method is not supported in Outlook on iOS or Android.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **Important**: In Message Compose mode, this API is not supported in Outlook on the web or on Windows unless the following conditions are met.
          *
@@ -15571,9 +15402,8 @@ declare namespace Office {
          * For Outlook on the web, the API call should return `true` if the signature is enabled for compose types `newMail`, `reply`, or `forward`.
          * If the settings are set to "(none)" in Mac or Windows rich clients or disabled in Outlook on the Web, the API call should return `false`.
          *
-         * [Api set: Mailbox 1.10]
-         *
          * @remarks
+         * [Api set: Mailbox 1.10]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -15593,9 +15423,8 @@ declare namespace Office {
          * For Outlook on the web, the API call should return `true` if the signature is enabled for compose types `newMail`, `reply`, or `forward`.
          * If the settings are set to "(none)" in Mac or Windows rich clients or disabled in Outlook on the Web, the API call should return `false`.
          *
-         * [Api set: Mailbox 1.10]
-         *
          * @remarks
+         * [Api set: Mailbox 1.10]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -15637,9 +15466,8 @@ declare namespace Office {
          * A session is over when the user closes the app, or if the user starts composing an inline form then subsequently pops out the form to
          * continue in a separate window.
          *
-         * [Api set: Mailbox 1.1]
-         *
          * @remarks
+         * [Api set: Mailbox 1.1]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -15667,9 +15495,8 @@ declare namespace Office {
          * A session is over when the user closes the app, or if the user starts composing an inline form then subsequently pops out the form to
          * continue in a separate window.
          *
-         * [Api set: Mailbox 1.1]
-         *
          * @remarks
+         * [Api set: Mailbox 1.1]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -15692,9 +15519,8 @@ declare namespace Office {
          * For supported events, refer to the Item object model
          * {@link https://docs.microsoft.com/office/dev/add-ins/reference/objectmodel/preview-requirement-set/office.context.mailbox.item#events | events section}.
          *
-         * [Api set: Mailbox 1.7]
-         *
          * @remarks
+         * [Api set: Mailbox 1.7]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -15713,9 +15539,8 @@ declare namespace Office {
          * For supported events, refer to the Item object model
          * {@link https://docs.microsoft.com/office/dev/add-ins/reference/objectmodel/preview-requirement-set/office.context.mailbox.item#events | events section}.
          *
-         * [Api set: Mailbox 1.7]
-         *
          * @remarks
+         * [Api set: Mailbox 1.7]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -15741,9 +15566,8 @@ declare namespace Office {
          * that when Outlook is in cached mode, it may take some time before the item is actually synced to the server.
          * Until the item is synced, using the itemId will return an error.
          *
-         * [Api set: Mailbox 1.3]
-         *
          * @remarks
+         * [Api set: Mailbox 1.3]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -15774,9 +15598,8 @@ declare namespace Office {
          * that when Outlook is in cached mode, it may take some time before the item is actually synced to the server.
          * Until the item is synced, using the `itemId` will return an error.
          *
-         * [Api set: Mailbox 1.3]
-         *
          * @remarks
+         * [Api set: Mailbox 1.3]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -15797,9 +15620,8 @@ declare namespace Office {
          * selected in the editor, it replaces the selected text. If the cursor is not in the body or subject field, an error is returned.
          * After insertion, the cursor is placed at the end of the inserted content.
          *
-         * [Api set: Mailbox 1.2]
-         *
          * @remarks
+         * [Api set: Mailbox 1.2]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -15830,9 +15652,8 @@ declare namespace Office {
          * selected in the editor, it replaces the selected text. If the cursor is not in the body or subject field, an error is returned.
          * After insertion, the cursor is placed at the end of the inserted content.
          *
-         * [Api set: Mailbox 1.2]
-         *
          * @remarks
+         * [Api set: Mailbox 1.2]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -15881,9 +15702,8 @@ declare namespace Office {
         /**
          * Gets an object that provides methods for manipulating the body of an item.
          *
-         * [Api set: Mailbox 1.1]
-         *
          * @remarks
+         * [Api set: Mailbox 1.1]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -15893,9 +15713,8 @@ declare namespace Office {
         /**
          * Gets an object that provides methods for managing the item's categories.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -16107,9 +15926,8 @@ declare namespace Office {
         /**
          * Gets the notification messages for an item.
          *
-         * [Api set: Mailbox 1.3]
-         *
          * @remarks
+         * [Api set: Mailbox 1.3]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -16129,9 +15947,8 @@ declare namespace Office {
          * **Note**: If the `recurrence` object is null, this indicates that the object is a single appointment or a meeting request of a single appointment
          * and NOT a part of a series.
          *
-         * [Api set: Mailbox 1.7]
-         *
          * @remarks
+         * [Api set: Mailbox 1.7]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -16152,9 +15969,8 @@ declare namespace Office {
          * The `seriesId` property returns `null` for items that do not have parent items such as single appointments, series items, or meeting requests
          * and returns `undefined` for any other items that are not meeting requests.
          *
-         * [Api set: Mailbox 1.7]
-         *
          * @remarks
+         * [Api set: Mailbox 1.7]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -16232,9 +16048,8 @@ declare namespace Office {
          * For supported events, refer to the Item object model
          * {@link https://docs.microsoft.com/office/dev/add-ins/reference/objectmodel/preview-requirement-set/office.context.mailbox.item#events | events section}.
          *
-         * [Api set: Mailbox 1.7]
-         *
          * @remarks
+         * [Api set: Mailbox 1.7]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -16255,9 +16070,8 @@ declare namespace Office {
          * For supported events, refer to the Item object model
          * {@link https://docs.microsoft.com/office/dev/add-ins/reference/objectmodel/preview-requirement-set/office.context.mailbox.item#events | events section}.
          *
-         * [Api set: Mailbox 1.7]
-         *
          * @remarks
+         * [Api set: Mailbox 1.7]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -16306,9 +16120,8 @@ declare namespace Office {
          *
          * **Note**: This method is not supported in Outlook on iOS or Android.
          *
-         * [Api set: Mailbox 1.9]
-         *
          * @remarks
+         * [Api set: Mailbox 1.9]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -16335,9 +16148,8 @@ declare namespace Office {
          *
          * **Note**: This method is not supported in Outlook on iOS or Android.
          *
-         * [Api set: Mailbox 1.9]
-         *
          * @remarks
+         * [Api set: Mailbox 1.9]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -16383,9 +16195,8 @@ declare namespace Office {
          *
          * **Note**: This method is not supported in Outlook on iOS or Android.
          *
-         * [Api set: Mailbox 1.9]
-         *
          * @remarks
+         * [Api set: Mailbox 1.9]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -16411,9 +16222,8 @@ declare namespace Office {
          *
          * **Note**: This method is not supported in Outlook on iOS or Android.
          *
-         * [Api set: Mailbox 1.9]
-         *
          * @remarks
+         * [Api set: Mailbox 1.9]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -16431,9 +16241,8 @@ declare namespace Office {
          * To learn more, see
          * {@link https://docs.microsoft.com/office/dev/add-ins/outlook/internet-headers | Get and set internet headers on a message in an Outlook add-in}.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -16454,9 +16263,8 @@ declare namespace Office {
          * To learn more, see
          * {@link https://docs.microsoft.com/office/dev/add-ins/outlook/internet-headers | Get and set internet headers on a message in an Outlook add-in}.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -16478,9 +16286,8 @@ declare namespace Office {
          * A session is over when the user closes the app, or if the user starts composing an inline form then subsequently pops out the form to
          * continue in a separate window.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -16510,9 +16317,8 @@ declare namespace Office {
          * A session is over when the user closes the app, or if the user starts composing an inline form then subsequently pops out the form to
          * continue in a separate window.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -16538,9 +16344,8 @@ declare namespace Office {
          * **Note**: This method is only supported by Outlook 2016 or later on Windows (Click-to-Run versions greater than 16.0.8413.1000)
          * and Outlook on the web for Microsoft 365.
          *
-         * [Api set: Mailbox preview]
-         *
          * @remarks
+         * [Api set: Mailbox preview]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -16564,9 +16369,8 @@ declare namespace Office {
          * **Note**: This method is only supported by Outlook 2016 or later on Windows (Click-to-Run versions greater than 16.0.8413.1000)
          * and Outlook on the web for Microsoft 365.
          *
-         * [Api set: Mailbox preview]
-         *
          * @remarks
+         * [Api set: Mailbox preview]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -16736,9 +16540,8 @@ declare namespace Office {
          *
          * **Note**: This method is not supported in Outlook on iOS or Android.
          *
-         * [Api set: Mailbox 1.6]
-         *
          * @remarks
+         * [Api set: Mailbox 1.6]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -16763,14 +16566,13 @@ declare namespace Office {
          *
          * **Note**: This method is not supported in Outlook on iOS or Android.
          *
-         * [Api set: Mailbox 1.6]
-         *
          * @returns
          * An object that contains arrays of strings that match the regular expressions defined in the manifest XML file.
          * The name of each array is equal to the corresponding value of the `RegExName` attribute of the matching `ItemHasRegularExpressionMatch` rule or
          * the `FilterName` attribute of the matching `ItemHasKnownEntity` rule.
          *
          * @remarks
+         * [Api set: Mailbox 1.6]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -16785,9 +16587,8 @@ declare namespace Office {
          *
          * **Note**: This method is not supported in Outlook on iOS or Android.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -16807,9 +16608,8 @@ declare namespace Office {
          *
          * **Note**: This method is not supported in Outlook on iOS or Android.
          *
-         * [Api set: Mailbox 1.8]
-         *
          * @remarks
+         * [Api set: Mailbox 1.8]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -16847,9 +16647,8 @@ declare namespace Office {
          * For supported events, refer to the Item object model
          * {@link https://docs.microsoft.com/office/dev/add-ins/reference/objectmodel/preview-requirement-set/office.context.mailbox.item#events | events section}.
          *
-         * [Api set: Mailbox 1.7]
-         *
          * @remarks
+         * [Api set: Mailbox 1.7]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -16868,9 +16667,8 @@ declare namespace Office {
          * For supported events, refer to the Item object model
          * {@link https://docs.microsoft.com/office/dev/add-ins/reference/objectmodel/preview-requirement-set/office.context.mailbox.item#events | events section}.
          *
-         * [Api set: Mailbox 1.7]
-         *
          * @remarks
+         * [Api set: Mailbox 1.7]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -16885,9 +16683,8 @@ declare namespace Office {
     /**
      * Provides methods to get and set the all-day event status of a meeting in an Outlook add-in.
      *
-     * [Api set: Mailbox preview]
-     *
      * @remarks
+     * [Api set: Mailbox preview]
      *
      * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
      *
@@ -16899,9 +16696,8 @@ declare namespace Office {
         /**
          * Gets the boolean value indicating whether the event is all day or not.
          *
-         * [Api set: Mailbox preview]
-         *
          * @remarks
+         * [Api set: Mailbox preview]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -16918,9 +16714,8 @@ declare namespace Office {
         /**
          * Gets the boolean value indicating whether the event is all day or not.
          *
-         * [Api set: Mailbox preview]
-         *
          * @remarks
+         * [Api set: Mailbox preview]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -16934,9 +16729,9 @@ declare namespace Office {
         /**
          * Sets the all-day event status of an appointment.
          *
-         * [Api set: Mailbox preview]
-         *
          * @remarks
+         * [Api set: Mailbox preview]
+         * 
          * If an appointment is marked as an all-day event:
          * - Start and end time will be marked as 12:00 AM (just like in the Outlook UI). Start time will return 12:00 AM and end time will be 12:00 AM the next day.
          *
@@ -16956,9 +16751,9 @@ declare namespace Office {
         /**
          * Sets the all-day event status of an appointment.
          *
+         * @remarks
          * [Api set: Mailbox preview]
          *
-         * @remarks
          * If an appointment is marked as an all-day event:
          * - Start and end time will be marked as 12:00 AM (just like in the Outlook UI). Start time will return 12:00 AM and end time will be 12:00 AM the next day.
          *
@@ -16979,9 +16774,9 @@ declare namespace Office {
      *
      * **Important**: In modern Outlook on the web, the `NotificationMessageAction` object is available in Compose mode only.
      *
-     * [Api set: Mailbox 1.10]
      *
      * @remarks
+     * [Api set: Mailbox 1.10]
      *
      * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
      *
@@ -17007,6 +16802,7 @@ declare namespace Office {
          *
          * **Important**: In Outlook on the web, the ability to retrieve `contextData` is not yet available.
          *
+         * @remarks
          * [Api set: Mailbox preview]
          *
          * @beta
@@ -17016,9 +16812,8 @@ declare namespace Office {
     /**
      * An array of `NotificationMessageDetails` objects are returned by the `NotificationMessages.getAllAsync` method.
      *
-     * [Api set: Mailbox 1.3]
-     *
      * @remarks
+     * [Api set: Mailbox 1.3]
      *
      * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
      *
@@ -17066,9 +16861,8 @@ declare namespace Office {
          *
          * **Important**: In modern Outlook on the web, the `actions` property is available in Compose mode only.
          *
-         * [Api set: Mailbox 1.10]
-         *
          * @remarks
+         * [Api set: Mailbox 1.10]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/outlook-add-ins-overview#extension-points | Applicable Outlook mode}**: Compose or Read
          */
@@ -17077,9 +16871,8 @@ declare namespace Office {
     /**
      * The `NotificationMessages` object is returned as the `notificationMessages` property of an item.
      *
-     * [Api set: Mailbox 1.3]
-     *
      * @remarks
+     * [Api set: Mailbox 1.3]
      *
      * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
      *
@@ -17098,9 +16891,8 @@ declare namespace Office {
          *
          * - In modern Outlook on the web, you can add an `InsightMessage` notification only in Compose mode.
          *
-         * [Api set: Mailbox 1.3]
-         *
          * @remarks
+         * [Api set: Mailbox 1.3]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -17128,9 +16920,8 @@ declare namespace Office {
          *
          * - In modern Outlook on the web, you can add an `InsightMessage` notification only in Compose mode.
          *
-         * [Api set: Mailbox 1.3]
-         *
          * @remarks
+         * [Api set: Mailbox 1.3]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -17147,9 +16938,8 @@ declare namespace Office {
         /**
          * Returns all keys and messages for an item.
          *
-         * [Api set: Mailbox 1.3]
-         *
          * @remarks
+         * [Api set: Mailbox 1.3]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -17164,9 +16954,8 @@ declare namespace Office {
         /**
          * Returns all keys and messages for an item.
          *
-         * [Api set: Mailbox 1.3]
-         *
          * @remarks
+         * [Api set: Mailbox 1.3]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -17179,9 +16968,8 @@ declare namespace Office {
         /**
          * Removes a notification message for an item.
          *
-         * [Api set: Mailbox 1.3]
-         *
          * @remarks
+         * [Api set: Mailbox 1.3]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -17197,9 +16985,8 @@ declare namespace Office {
         /**
          * Removes a notification message for an item.
          *
-         * [Api set: Mailbox 1.3]
-         *
          * @remarks
+         * [Api set: Mailbox 1.3]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -17215,9 +17002,8 @@ declare namespace Office {
          *
          * If a notification message with the specified key doesn't exist, `replaceAsync` will add the notification.
          *
-         * [Api set: Mailbox 1.3]
-         *
          * @remarks
+         * [Api set: Mailbox 1.3]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -17237,9 +17023,8 @@ declare namespace Office {
          *
          * If a notification message with the specified key doesn't exist, `replaceAsync` will add the notification.
          *
-         * [Api set: Mailbox 1.3]
-         *
          * @remarks
+         * [Api set: Mailbox 1.3]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -17256,6 +17041,7 @@ declare namespace Office {
     /**
      * Provides the updated Office theme that raised the `Office.EventType.OfficeThemeChanged` event.
      *
+     * @remarks
      * [Api set: Mailbox preview]
      *
      * @beta
@@ -17264,12 +17050,14 @@ declare namespace Office {
         /**
          * Gets the updated Office theme.
          *
+         * @remarks
          * [Api set: Mailbox preview]
          */
         officeTheme: Office.OfficeTheme;
         /**
          * Gets the type of the event. For details, refer to {@link https://docs.microsoft.com/javascript/api/office/office.eventtype | Office.EventType}.
          *
+         * @remarks
          * [Api set: Mailbox preview]
          */
         type: "officeThemeChanged";
@@ -17278,9 +17066,8 @@ declare namespace Office {
      * Represents the appointment organizer, even if an alias or a delegate was used to create the appointment.
      * This object provides a method to get the organizer value of an appointment in an Outlook add-in.
      *
-     * [Api set: Mailbox 1.7]
-     *
      * @remarks
+     * [Api set: Mailbox 1.7]
      *
      * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
      *
@@ -17291,9 +17078,8 @@ declare namespace Office {
          * Gets the organizer value of an appointment as an {@link Office.EmailAddressDetails | EmailAddressDetails} object
          * in the `asyncResult.value` property.
          *
-         * [Api set: Mailbox 1.7]
-         *
          * @remarks
+         * [Api set: Mailbox 1.7]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -17310,9 +17096,8 @@ declare namespace Office {
          * Gets the organizer value of an appointment as an {@link Office.EmailAddressDetails | EmailAddressDetails} object
          * in the `asyncResult.value` property.
          *
-         * [Api set: Mailbox 1.7]
-         *
          * @remarks
+         * [Api set: Mailbox 1.7]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -17354,9 +17139,8 @@ declare namespace Office {
     /**
      * Represents recipients of an item. Compose mode only.
      *
-     * [Api set: Mailbox 1.1]
-     *
      * @remarks
+     * [Api set: Mailbox 1.1]
      *
      * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
      *
@@ -17383,9 +17167,8 @@ declare namespace Office {
          *
          * - Other: No limit
          *
-         * [Api set: Mailbox 1.1]
-         *
          * @remarks
+         * [Api set: Mailbox 1.1]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -17422,9 +17205,8 @@ declare namespace Office {
          *
          * - Other: No limit
          *
-         * [Api set: Mailbox 1.1]
-         *
          * @remarks
+         * [Api set: Mailbox 1.1]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -17449,9 +17231,8 @@ declare namespace Office {
          *
          * - Other: No limit
          *
-         * [Api set: Mailbox 1.1]
-         *
          * @remarks
+         * [Api set: Mailbox 1.1]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -17473,9 +17254,8 @@ declare namespace Office {
          *
          * - Other: No limit
          *
-         * [Api set: Mailbox 1.1]
-         *
          * @remarks
+         * [Api set: Mailbox 1.1]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -17504,9 +17284,8 @@ declare namespace Office {
          *
          * - Other: No limit
          *
-         * [Api set: Mailbox 1.1]
-         *
          * @remarks
+         * [Api set: Mailbox 1.1]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -17543,9 +17322,8 @@ declare namespace Office {
          *
          * - Other: No limit
          *
-         * [Api set: Mailbox 1.1]
-         *
          * @remarks
+         * [Api set: Mailbox 1.1]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -17565,18 +17343,21 @@ declare namespace Office {
     /**
      * Provides change status of recipients fields when the `Office.EventType.RecipientsChanged` event is raised.
      *
+     * @remarks
      * [Api set: Mailbox 1.7]
      */
     export interface RecipientsChangedEventArgs {
         /**
          * Gets an object that indicates change state of recipients fields.
          *
+         * @remarks
          * [Api set: Mailbox 1.7]
          */
         changedRecipientFields: RecipientsChangedFields;
         /**
          * Gets the type of the event. For details, refer to {@link https://docs.microsoft.com/javascript/api/office/office.eventtype | Office.EventType}.
          *
+         * @remarks
          * [Api set: Mailbox 1.7]
          */
         type: "olkRecipientsChanged";
@@ -17584,42 +17365,49 @@ declare namespace Office {
     /**
      * Represents `RecipientsChangedEventArgs.changedRecipientFields` object.
      *
+     * @remarks
      * [Api set: Mailbox 1.7]
      */
     interface RecipientsChangedFields {
         /**
          * Gets if recipients in the **bcc** field were changed.
          *
+         * @remarks
          * [Api set: Mailbox 1.7]
          */
         bcc: boolean
         /**
          * Gets if recipients in the **cc** field were changed.
          *
+         * @remarks
          * [Api set: Mailbox 1.7]
          */
         cc: boolean;
         /**
          * Gets if optional attendees were changed.
          *
+         * @remarks
          * [Api set: Mailbox 1.7]
          */
         optionalAttendees: boolean;
         /**
          * Gets if required attendees were changed.
          *
+         * @remarks
          * [Api set: Mailbox 1.7]
          */
         requiredAttendees: boolean;
         /**
          * Gets if resources were changed.
          *
+         * @remarks
          * [Api set: Mailbox 1.7]
          */
         resources: boolean;
         /**
          * Gets if recipients in the **to** field were changed.
          *
+         * @remarks
          * [Api set: Mailbox 1.7]
          */
         to: boolean;
@@ -17629,9 +17417,8 @@ declare namespace Office {
      * meeting requests.
      * It will have a dictionary with the following keys: `seriesTime`, `recurrenceType`, `recurrenceProperties`, and `recurrenceTimeZone` (optional).
      *
-     * [Api set: Mailbox 1.7]
-     *
      * @remarks
+     * [Api set: Mailbox 1.7]
      *
      * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
      *
@@ -17681,9 +17468,8 @@ declare namespace Office {
         /**
          * Gets or sets the properties of the recurring appointment series.
          *
-         * [Api set: Mailbox 1.7]
-         *
          * @remarks
+         * [Api set: Mailbox 1.7]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -17693,9 +17479,8 @@ declare namespace Office {
         /**
          * Gets or sets the properties of the recurring appointment series.
          *
-         * [Api set: Mailbox 1.7]
-         *
          * @remarks
+         * [Api set: Mailbox 1.7]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -17705,9 +17490,8 @@ declare namespace Office {
         /**
          * Gets or sets the type of the recurring appointment series.
          *
-         * [Api set: Mailbox 1.7]
-         *
          * @remarks
+         * [Api set: Mailbox 1.7]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -17719,9 +17503,8 @@ declare namespace Office {
          * the usual start and end times of instances. **This object is not in UTC time.**
          * Instead, it is set in the time zone specified by the `recurrenceTimeZone` value or defaulted to the item's time zone.
          *
-         * [Api set: Mailbox 1.7]
-         *
          * @remarks
+         * [Api set: Mailbox 1.7]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -17734,9 +17517,8 @@ declare namespace Office {
          *
          * This method returns the entire `Recurrence` object for the appointment series.
          *
-         * [Api set: Mailbox 1.7]
-         *
          * @remarks
+         * [Api set: Mailbox 1.7]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -17753,9 +17535,8 @@ declare namespace Office {
          *
          * This method returns the entire `Recurrence` object for the appointment series.
          *
-         * [Api set: Mailbox 1.7]
-         *
          * @remarks
+         * [Api set: Mailbox 1.7]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -17770,9 +17551,8 @@ declare namespace Office {
          *
          * **Note**: `setAsync` should only be available for series items and not instance items.
          *
-         * [Api set: Mailbox 1.7]
-         *
          * @remarks
+         * [Api set: Mailbox 1.7]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -17794,9 +17574,8 @@ declare namespace Office {
          *
          * **Note**: `setAsync` should only be available for series items and not instance items.
          *
-         * [Api set: Mailbox 1.7]
-         *
          * @remarks
+         * [Api set: Mailbox 1.7]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -17815,18 +17594,21 @@ declare namespace Office {
     /**
      * Provides updated recurrence object that raised the `Office.EventType.RecurrenceChanged` event.
      *
+     * @remarks
      * [Api set: Mailbox 1.7]
      */
     export interface RecurrenceChangedEventArgs {
         /**
          * Gets the updated recurrence object.
          *
+         * @remarks
          * [Api set: Mailbox 1.7]
          */
         recurrence: Recurrence;
         /**
          * Gets the type of the event. For details, refer to {@link https://docs.microsoft.com/javascript/api/office/office.eventtype | Office.EventType}.
          *
+         * @remarks
          * [Api set: Mailbox 1.7]
          */
         type: "olkRecurrenceChanged";
@@ -17834,9 +17616,8 @@ declare namespace Office {
     /**
      * Represents the properties of the recurrence.
      *
-     * [Api set: Mailbox 1.7]
-     *
      * @remarks
+     * [Api set: Mailbox 1.7]
      *
      * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
      *
@@ -17876,9 +17657,8 @@ declare namespace Office {
     /**
      * Represents the time zone of the recurrence.
      *
-     * [Api set: Mailbox 1.7]
-     *
      * @remarks
+     * [Api set: Mailbox 1.7]
      *
      * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
      *
@@ -18040,9 +17820,8 @@ declare namespace Office {
     /**
      * Provides methods to get and set the appointment sensitivity of a meeting in an Outlook add-in.
      *
-     * [Api set: Mailbox preview]
-     *
      * @remarks
+     * [Api set: Mailbox preview]
      *
      * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
      *
@@ -18054,9 +17833,8 @@ declare namespace Office {
         /**
          * Gets the value of the appointment sensitivity.
          *
-         * [Api set: Mailbox preview]
-         *
          * @remarks
+         * [Api set: Mailbox preview]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -18076,9 +17854,8 @@ declare namespace Office {
          * @param callback - When the method completes, the function passed in the `callback` parameter is called with a single parameter of
          *                 type `Office.AsyncResult`.
          *
-         * [Api set: Mailbox preview]
-         *
          * @remarks
+         * [Api set: Mailbox preview]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -18090,9 +17867,8 @@ declare namespace Office {
         /**
          * Sets the value of the appointment sensitivity.
          *
-         * [Api set: Mailbox preview]
-         *
          * @remarks
+         * [Api set: Mailbox preview]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -18110,9 +17886,8 @@ declare namespace Office {
         /**
          * Sets the value of the appointment sensitivity.
          *
-         * [Api set: Mailbox preview]
-         *
          * @remarks
+         * [Api set: Mailbox preview]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -18130,9 +17905,8 @@ declare namespace Office {
      * The `SeriesTime` object provides methods to get and set the dates and times of appointments in a recurring series and get the dates and times
      * of meeting requests in a recurring series.
      *
-     * [Api set: Mailbox 1.7]
-     *
      * @remarks
+     * [Api set: Mailbox 1.7]
      *
      * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
      *
@@ -18142,9 +17916,8 @@ declare namespace Office {
         /**
          * Gets the duration in minutes of a usual instance in a recurring appointment series.
          *
-         * [Api set: Mailbox 1.7]
-         *
          * @remarks
+         * [Api set: Mailbox 1.7]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -18155,9 +17928,8 @@ declare namespace Office {
          * Gets the end date of a recurrence pattern in the following
          * {@link https://www.iso.org/iso-8601-date-and-time-format.html | ISO 8601} date format: "YYYY-MM-DD".
          *
-         * [Api set: Mailbox 1.7]
-         *
          * @remarks
+         * [Api set: Mailbox 1.7]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -18169,9 +17941,8 @@ declare namespace Office {
          * add-in set the recurrence pattern using the following {@link https://www.iso.org/iso-8601-date-and-time-format.html | ISO 8601} format:
          * "THH:mm:ss:mmm".
          *
-         * [Api set: Mailbox 1.7]
-         *
          * @remarks
+         * [Api set: Mailbox 1.7]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -18182,9 +17953,8 @@ declare namespace Office {
          * Gets the start date of a recurrence pattern in the following
          * {@link https://www.iso.org/iso-8601-date-and-time-format.html | ISO 8601} date format: "YYYY-MM-DD".
          *
-         * [Api set: Mailbox 1.7]
-         *
          * @remarks
+         * [Api set: Mailbox 1.7]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -18195,9 +17965,8 @@ declare namespace Office {
          * Gets the start time of a usual appointment instance of a recurrence pattern in whichever time zone that the user/add-in set the
          * recurrence pattern using the following {@link https://www.iso.org/iso-8601-date-and-time-format.html | ISO 8601} format: "THH:mm:ss:mmm".
          *
-         * [Api set: Mailbox 1.7]
-         *
          * @remarks
+         * [Api set: Mailbox 1.7]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -18207,9 +17976,8 @@ declare namespace Office {
         /**
          * Sets the duration of all appointments in a recurrence pattern. This will also change the end time of the recurrence pattern.
          *
-         * [Api set: Mailbox 1.7]
-         *
          * @remarks
+         * [Api set: Mailbox 1.7]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -18221,9 +17989,8 @@ declare namespace Office {
         /**
          * Sets the end date of a recurring appointment series.
          *
-         * [Api set: Mailbox 1.7]
-         *
          * @remarks
+         * [Api set: Mailbox 1.7]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -18237,9 +18004,8 @@ declare namespace Office {
         /**
          * Sets the end date of a recurring appointment series.
          *
-         * [Api set: Mailbox 1.7]
-         *
          * @remarks
+         * [Api set: Mailbox 1.7]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -18252,9 +18018,8 @@ declare namespace Office {
         /**
          * Sets the start date of a recurring appointment series.
          *
-         * [Api set: Mailbox 1.7]
-         *
          * @remarks
+         * [Api set: Mailbox 1.7]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -18268,9 +18033,8 @@ declare namespace Office {
         /**
          * Sets the start date of a recurring appointment series.
          *
-         * [Api set: Mailbox 1.7]
-         *
          * @remarks
+         * [Api set: Mailbox 1.7]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -18284,9 +18048,8 @@ declare namespace Office {
          * Sets the start time of all instances of a recurring appointment series in whichever time zone the recurrence pattern is set
          * (the item's time zone is used by default).
          *
-         * [Api set: Mailbox 1.7]
-         *
          * @remarks
+         * [Api set: Mailbox 1.7]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -18300,9 +18063,8 @@ declare namespace Office {
          * Sets the start time of all instances of a recurring appointment series in whichever time zone the recurrence pattern is set
          * (the item's time zone is used by default).
          *
-         * [Api set: Mailbox 1.7]
-         *
          * @remarks
+         * [Api set: Mailbox 1.7]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -18315,9 +18077,8 @@ declare namespace Office {
     /**
      * Provides methods to  manage an item's session data.
      *
-     * [Api set: Mailbox preview]
-     *
      * @remarks
+     * [Api set: Mailbox preview]
      *
      * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
      *
@@ -18329,9 +18090,8 @@ declare namespace Office {
         /**
          * Clears all session data key-value pairs.
          *
-         * [Api set: Mailbox preview]
-         *
          * @remarks
+         * [Api set: Mailbox preview]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -18348,9 +18108,8 @@ declare namespace Office {
         /**
          * Clears all session data key-value pairs.
          *
-         * [Api set: Mailbox preview]
-         *
          * @remarks
+         * [Api set: Mailbox preview]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -18365,9 +18124,8 @@ declare namespace Office {
         /**
          * Gets all session data key-value pairs.
          *
-         * [Api set: Mailbox preview]
-         *
          * @remarks
+         * [Api set: Mailbox preview]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -18382,9 +18140,8 @@ declare namespace Office {
         /**
          * Gets the session data value of the specified key.
          *
-         * [Api set: Mailbox preview]
-         *
          * @remarks
+         * [Api set: Mailbox preview]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -18400,9 +18157,8 @@ declare namespace Office {
         /**
          * Removes a session data key-value pair.
          *
-         * [Api set: Mailbox preview]
-         *
          * @remarks
+         * [Api set: Mailbox preview]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -18420,9 +18176,8 @@ declare namespace Office {
         /**
          * Removes a session data key-value pair.
          *
-         * [Api set: Mailbox preview]
-         *
          * @remarks
+         * [Api set: Mailbox preview]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -18438,9 +18193,8 @@ declare namespace Office {
         /**
          * Sets a session data key-value pair.
          *
-         * [Api set: Mailbox preview]
-         *
          * @remarks
+         * [Api set: Mailbox preview]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -18459,9 +18213,8 @@ declare namespace Office {
         /**
          * Sets a session data key-value pair.
          *
-         * [Api set: Mailbox preview]
-         *
          * @remarks
+         * [Api set: Mailbox preview]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -18482,9 +18235,8 @@ declare namespace Office {
      * For more information on how this object is used, see the
      * {@link https://docs.microsoft.com/office/dev/add-ins/outlook/delegate-access | shared folders and shared mailbox} article.
      *
-     * [Api set: Mailbox 1.8]
-     *
      * @remarks
+     * [Api set: Mailbox 1.8]
      *
      * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
      *
@@ -18519,9 +18271,8 @@ declare namespace Office {
     /**
      * Provides methods to get and set the subject of an appointment or message in an Outlook add-in.
      *
-     * [Api set: Mailbox 1.1]
-     *
      * @remarks
+     * [Api set: Mailbox 1.1]
      *
      * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
      *
@@ -18533,9 +18284,8 @@ declare namespace Office {
          *
          * The `getAsync` method starts an asynchronous call to the Exchange server to get the subject of an appointment or message.
          *
-         * [Api set: Mailbox 1.1]
-         *
          * @remarks
+         * [Api set: Mailbox 1.1]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -18552,9 +18302,8 @@ declare namespace Office {
          *
          * The `getAsync` method starts an asynchronous call to the Exchange server to get the subject of an appointment or message.
          *
-         * [Api set: Mailbox 1.1]
-         *
          * @remarks
+         * [Api set: Mailbox 1.1]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -18570,9 +18319,8 @@ declare namespace Office {
          * The `setAsync` method starts an asynchronous call to the Exchange server to set the subject of an appointment or message.
          * Setting the subject overwrites the current subject, but leaves any prefixes, such as "Fwd:" or "Re:" in place.
          *
-         * [Api set: Mailbox 1.1]
-         *
          * @remarks
+         * [Api set: Mailbox 1.1]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -18595,9 +18343,8 @@ declare namespace Office {
          * The `setAsync` method starts an asynchronous call to the Exchange server to set the subject of an appointment or message.
          * Setting the subject overwrites the current subject, but leaves any prefixes, such as "Fwd:" or "Re:" in place.
          *
-         * [Api set: Mailbox 1.1]
-         *
          * @remarks
+         * [Api set: Mailbox 1.1]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -18638,9 +18385,8 @@ declare namespace Office {
     /**
      * The `Time` object is returned as the start or end property of an appointment in compose mode.
      *
-     * [Api set: Mailbox 1.1]
-     *
      * @remarks
+     * [Api set: Mailbox 1.1]
      *
      * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
      *
@@ -18653,9 +18399,8 @@ declare namespace Office {
          * The date and time is provided as a `Date` object in the `asyncResult.value` property. The value is in Coordinated Universal Time (UTC).
          * You can convert the UTC time to the local client time by using the `convertToLocalClientTime` method.
          *
-         * [Api set: Mailbox 1.1]
-         *
          * @remarks
+         * [Api set: Mailbox 1.1]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -18673,9 +18418,8 @@ declare namespace Office {
          * The date and time is provided as a `Date` object in the `asyncResult.value` property. The value is in Coordinated Universal Time (UTC).
          * You can convert the UTC time to the local client time by using the `convertToLocalClientTime` method.
          *
-         * [Api set: Mailbox 1.1]
-         *
          * @remarks
+         * [Api set: Mailbox 1.1]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
@@ -18695,9 +18439,8 @@ declare namespace Office {
          *
          * **Important**: In the Windows client, you can't use this function to update the start or end of a recurrence.
          *
-         * [Api set: Mailbox 1.1]
-         *
          * @remarks
+         * [Api set: Mailbox 1.1]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -18724,9 +18467,8 @@ declare namespace Office {
          *
          * **Important**: In the Windows client, you can't use this function to update the start or end of a recurrence.
          *
-         * [Api set: Mailbox 1.1]
-         *
          * @remarks
+         * [Api set: Mailbox 1.1]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadWriteItem`
          *
@@ -18757,9 +18499,8 @@ declare namespace Office {
          *
          * **Note**: This member is currently only supported in Outlook 2016 or later on Mac, build 16.9.1212 and greater.
          *
-         * [Api set: Mailbox 1.6]
-         *
          * @remarks
+         * [Api set: Mailbox 1.6]
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *

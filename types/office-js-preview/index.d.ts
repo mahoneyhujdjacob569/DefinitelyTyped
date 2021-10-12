@@ -82006,7 +82006,7 @@ declare namespace Word {
         toJSON(): Word.Interfaces.CommentReplyData;
     }
     /**
-     * Contains a collection of @{link Word.CommentReply} object. Represents all comment replies in one comment thread.
+     * Contains a collection of {@link Word.CommentReply} object. Represents all comment replies in one comment thread.
      *
      * @remarks
      * [Api set: WordApiOnline BETA (PREVIEW ONLY)]
@@ -92827,7 +92827,7 @@ declare namespace Word {
             id?: boolean;
         }
         /**
-         * Contains a collection of @{link Word.CommentReply} object. Represents all comment replies in one comment thread.
+         * Contains a collection of {@link Word.CommentReply} object. Represents all comment replies in one comment thread.
          *
          * @remarks
          * [Api set: WordApiOnline BETA (PREVIEW ONLY)]

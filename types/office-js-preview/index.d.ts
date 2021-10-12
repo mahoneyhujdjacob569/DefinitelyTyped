@@ -93401,14 +93401,6 @@ declare namespace Word {
             */
             properties?: Word.Interfaces.DocumentPropertiesLoadOptions;
             /**
-             *
-             * Gets or sets a value that indicates that, when opening a new document, whether it is allowed to close this document even if this document is untitled. True to close, false otherwise.
-             *
-             * @remarks
-             * [Api set: WordApi]
-             */
-            allowCloseOnUntitled?: boolean;
-            /**
              * Indicates whether the changes in the document have been saved. A value of true indicates that the document hasn't changed since it was saved. Read-only.
              *
              * @remarks

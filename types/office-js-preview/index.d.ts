@@ -12676,6 +12676,8 @@ declare namespace Office {
      * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
      *
      * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/outlook-add-ins-overview#extension-points | Applicable Outlook mode}**: Compose
+     *
+     * @beta
      */
     interface DelayDeliveryTime {
         /**
@@ -12692,6 +12694,8 @@ declare namespace Office {
          *        `asyncContext`: Developers can provide any object they wish to access in the callback method.
          * @param callback - Optional. When the method completes, the function passed in the `callback` parameter is called with a single parameter,
          *                `asyncResult`, which is an `Office.AsyncResult` object.
+         *
+         * @beta
          */
         getAsync(options: Office.AsyncContextOptions, callback?: (asyncResult: Office.AsyncResult<Date>) => void): void;
         /**
@@ -12706,6 +12710,8 @@ declare namespace Office {
          *
          * @param callback - Optional. When the method completes, the function passed in the `callback` parameter is called with a single parameter,
          *                `asyncResult`, which is an `Office.AsyncResult` object.
+         *
+         * @beta
          */
         getAsync(callback?: (asyncResult: Office.AsyncResult<Date>) => void): void;
         /**
@@ -12723,6 +12729,8 @@ declare namespace Office {
          *        `asyncContext`: Developers can provide any object they wish to access in the callback method.
          * @param callback - Optional. When the method completes, the function passed in the `callback` parameter is called with a single parameter
          *                             of type Office.AsyncResult. Any errors encountered will be provided in the `asyncResult.error` property.
+         *
+         * @beta
          */
         setAsync(datetime: Date, options: Office.AsyncContextOptions, callback?: (asyncResult: Office.AsyncResult<void>) => void): void;
         /**
@@ -12738,6 +12746,8 @@ declare namespace Office {
          * @param datetime - The future date and time when the message should be sent.
          * @param callback - Optional. When the method completes, the function passed in the `callback` parameter is called with a single parameter
          *                             of type Office.AsyncResult. Any errors encountered will be provided in the `asyncResult.error` property.
+         *
+         * @beta
          */
         setAsync(datetime: Date, callback?: (asyncResult: Office.AsyncResult<void>) => void): void;
     }
@@ -14694,6 +14704,8 @@ declare namespace Office {
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: `ReadItem`
          *
          * **{@link https://docs.microsoft.com/office/dev/add-ins/outlook/outlook-add-ins-overview#extension-points | Applicable Outlook mode}**: Message Compose
+         *
+         * @beta
          */
         delayDeliveryTime: DelayDeliveryTime;
         /**
@@ -16817,6 +16829,7 @@ declare namespace Office {
          *
          * @param callback - When the method completes, the function passed in the `callback` parameter is called with a single parameter of
          *                 type `Office.AsyncResult`.
+         *
          * @beta
          */
         getAsync(callback: (asyncResult: Office.AsyncResult<boolean>) => void): void;
@@ -17147,6 +17160,8 @@ declare namespace Office {
          *
          * @remarks
          * [Api set: Mailbox preview]
+         *
+         * @beta
          */
         officeTheme: Office.OfficeTheme;
         /**
@@ -17154,6 +17169,8 @@ declare namespace Office {
          *
          * @remarks
          * [Api set: Mailbox preview]
+         *
+         * @beta
          */
         type: "officeThemeChanged";
     }

@@ -9506,6 +9506,8 @@ declare namespace Office {
         /**
          * Manages the {@link Office.SessionData | SessionData} of an item in Compose mode.
          *
+         * **Important**: The entire SessionData object is limited to 50,000 characters per add-in.
+         *
          * @remarks
          * [Api set: Mailbox 1.11]
          *
@@ -14383,6 +14385,8 @@ declare namespace Office {
         /**
          * Manages the {@link Office.SessionData | SessionData} of an item in Compose mode.
          *
+         * **Important**: The entire SessionData object is limited to 50,000 characters per add-in.
+         *
          * @remarks
          * [Api set: Mailbox 1.11]
          *
@@ -17472,7 +17476,9 @@ declare namespace Office {
         setStartTime(time: string): void;
     }
     /**
-     * Provides methods to  manage an item's session data.
+     * Provides methods to manage an item's session data.
+     *
+     * **Important**: The entire SessionData object is limited to 50,000 characters per add-in.
      *
      * @remarks
      * [Api set: Mailbox 1.11]
@@ -17576,6 +17582,8 @@ declare namespace Office {
         /**
          * Sets a session data key-value pair.
          *
+         * **Important**: The entire SessionData object is limited to 50,000 characters per add-in.
+         *
          * @remarks
          * [Api set: Mailbox 1.11]
          *
@@ -17593,6 +17601,8 @@ declare namespace Office {
         setAsync(name: string, value: string, options: Office.AsyncContextOptions, callback?: (asyncResult: Office.AsyncResult<void>) => void): void;
         /**
          * Sets a session data key-value pair.
+         *
+         * **Important**: The entire SessionData object is limited to 50,000 characters per add-in.
          *
          * @remarks
          * [Api set: Mailbox 1.11]

@@ -96763,250 +96763,149 @@ declare namespace Word {
 
 declare namespace OneNote {
     /**
-     *
-     * Provides information about the binding that raised the DataChanged event
-     *
-     * [Api set: OneNoteApi 1.1]
-     */
-    interface NotebookChangedEventArgs {
-        /**
-         *
-         * Notebook id before change
-         *
-         * [Api set: OneNoteApi 1.3]
-         */
-        oldId: string;
-        /**
-         *
-         * Gets the type of the event. See EventType for details.
-         *
-         * [Api set: OneNoteApi 1.3]
-         */
-        type: "NotebookChanged";
-    }
-    /**
-     *
-     * Provides information about the binding that raised the StickyNotesContextMenuExecuted event
-     *
-     * [Api set: OneNoteApi 1.5]
-     */
-    interface StickyNotesContextMenuExecutedEventArgs {
-        /**
-         *
-         * Gets the type of the event. See EventType for details.
-         *
-         * [Api set: OneNoteApi 1.5]
-         */
-        type: "StickyNotesContextMenuExecuted";
-    }
-    /**
-     *
-     * Provides information about the binding that raised the section selection changed event
-     *
-     * [Api set: OneNoteApi 1.5]
-     */
-    interface SectionSelectionChangedEventArgs {
-        /**
-         *
-         * Active Section id before change
-         *
-         * [Api set: OneNoteApi 1.5]
-         */
-        oldId: string;
-        /**
-         *
-         * Gets the type of the event. See EventType for details.
-         *
-         * [Api set: OneNoteApi 1.5]
-         */
-        type: "SectionSelectionChanged";
-    }
-    /**
-     *
-     * Provides information about the binding that raised the Page selection changed event
-     *
-     * [Api set: OneNoteApi 1.1]
-     */
-    interface PageSelectionChangedEventArgs {
-        /**
-         *
-         * Active Page id before change
-         *
-         * [Api set: OneNoteApi 1.3]
-         */
-        oldId: string;
-        /**
-         *
-         * Gets the type of the event. See EventType for details.
-         *
-         * [Api set: OneNoteApi 1.3]
-         */
-        type: "PageSelectionChanged";
-    }
-    /**
-     *
      * Represents the top-level object that contains all globally addressable OneNote objects such as notebooks, the active notebook, and the active section.
      *
+     * @remarks
      * [Api set: OneNoteApi 1.1]
      */
     class Application extends OfficeExtension.ClientObject {
         /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
         context: RequestContext;
         /**
+         * Gets the collection of notebooks that are open in the OneNote application instance. In OneNote Online, only one notebook at a time is open in the application instance. Read-only.
          *
-         * Gets the collection of notebooks that are open in the OneNote application instance. In OneNote on the web, only one notebook at a time is open in the application instance. Read-only.
-         *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly notebooks: OneNote.NotebookCollection;
         /**
-         *
+         * Sets multiple properties of an object at the same time. You can pass either a plain object with the appropriate properties, or another API object of the same type.
+         * @param properties A JavaScript object with properties that are structured isomorphically to the properties of the object on which the method is called.
+         * @param options Provides an option to suppress errors if the properties object tries to set any read-only properties.
+         */
+        set(properties: Interfaces.ApplicationUpdateData, options?: OfficeExtension.UpdateOptions): void;
+        /** Sets multiple properties on the object at the same time, based on an existing loaded object. */
+        set(properties: OneNote.Application): void;
+        /**
          * Gets the active notebook if one exists. If no notebook is active, throws ItemNotFound.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         getActiveNotebook(): OneNote.Notebook;
         /**
-         *
          * Gets the active notebook if one exists. If no notebook is active, returns null.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         getActiveNotebookOrNull(): OneNote.Notebook;
         /**
-         *
          * Gets the active outline if one exists, If no outline is active, throws ItemNotFound.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         getActiveOutline(): OneNote.Outline;
         /**
-         *
          * Gets the active outline if one exists, otherwise returns null.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         getActiveOutlineOrNull(): OneNote.Outline;
         /**
-         *
          * Gets the active page if one exists. If no page is active, throws ItemNotFound.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         getActivePage(): OneNote.Page;
         /**
-         *
          * Gets the active page if one exists. If no page is active, returns null.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         getActivePageOrNull(): OneNote.Page;
         /**
-         *
          * Gets the active Paragraph if one exists, If no Paragraph is active, throws ItemNotFound.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         getActiveParagraph(): OneNote.Paragraph;
         /**
-         *
          * Gets the active Paragraph if one exists, otherwise returns null.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         getActiveParagraphOrNull(): OneNote.Paragraph;
         /**
-         *
          * Gets the active section if one exists. If no section is active, throws ItemNotFound.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         getActiveSection(): OneNote.Section;
         /**
-         *
          * Gets the active section if one exists. If no section is active, returns null.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         getActiveSectionOrNull(): OneNote.Section;
+        /**
+         * Gets the currently selected ink strokes.
+         *
+         * @remarks
+         * [Api set: OneNoteApi 1.9]
+         */
+        getSelectedInkStrokes(): OneNote.InkStrokeCollection;
         getWindowSize(): OfficeExtension.ClientResult<number[]>;
         insertHtmlAtCurrentPosition(html: string): void;
         isViewingDeletedNotes(): OfficeExtension.ClientResult<boolean>;
         /**
-         *
          * Opens the specified page in the application instance.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param page The page to open.
          */
         navigateToPage(page: OneNote.Page): void;
         /**
-         *
          * Gets the specified page, and opens it in the application instance.
+                    Navigation may still not be carried out when no fails. Caller should validate the returned page if so desired.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param url The client url of the page to open.
          */
         navigateToPageWithClientUrl(url: string): OneNote.Page;
         /**
-         * Queues up a command to load the specified properties of the object. You must call "context.sync()" before reading the properties.
-         *
-         * @remarks
-         *
-         * In addition to this signature, this method has the following signatures:
-         *
-         * `load(option?: string | string[]): OneNote.Application` - Where option is a comma-delimited string or an array of strings that specify the properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; }): OneNote.Application` - Where option.select is a comma-delimited string that specifies the properties to load, and options.expand is a comma-delimited string that specifies the navigation properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; top?: number; skip?: number }): OneNote.Application` - Only available on collection types. It is similar to the preceding signature. Option.top specifies the maximum number of collection items that can be included in the result. Option.skip specifies the number of items that are to be skipped and not included in the result. If option.top is specified, the result set will start after skipping the specified number of items.
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
          *
          * @param options Provides options for which properties of the object to load.
          */
-        load(option?: OneNote.Interfaces.ApplicationLoadOptions): OneNote.Application;
-        load(option?: string | string[]): OneNote.Application;
-        load(option?: {
+        load(options?: OneNote.Interfaces.ApplicationLoadOptions): OneNote.Application;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): OneNote.Application;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: {
             select?: string;
             expand?: string;
         }): OneNote.Application;
-        /**
-         *
-         * Occurs when the notebook is changed.
-         *
-         * [Api set: OneNoteApi 1.3]
-         *
-         * @eventproperty
-         */
-        readonly onNotebookChanged: OfficeExtension.EventHandlers<OneNote.NotebookChangedEventArgs>;
-        /**
-         *
-         * Occurs when the Page Selection change is made.
-         *
-         * [Api set: OneNoteApi 1.5]
-         *
-         * @eventproperty
-         */
-        readonly onPageSelectionChanged: OfficeExtension.EventHandlers<OneNote.PageSelectionChangedEventArgs>;
-        /**
-         *
-         * Occurs when the Section Selection change is made.
-         *
-         * [Api set: OneNoteApi 1.5]
-         *
-         * @eventproperty
-         */
-        readonly onSectionSelectionChanged: OfficeExtension.EventHandlers<OneNote.SectionSelectionChangedEventArgs>;
-        /**
-         *
-         * Occurs when the host sends a command to the add-ins.
-         *
-         * [Api set: OneNoteApi 1.5]
-         *
-         * @eventproperty
-         */
-        readonly onStickyNotesContextMenuExecutedEvent: OfficeExtension.EventHandlers<OneNote.StickyNotesContextMenuExecutedEventArgs>;
         /**
         * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
         * Whereas the original OneNote.Application object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `OneNote.Interfaces.ApplicationData`) that contains shallow copies of any loaded child properties from the original object.
@@ -97014,36 +96913,30 @@ declare namespace OneNote {
         toJSON(): OneNote.Interfaces.ApplicationData;
     }
     /**
-     *
      * Represents ink analysis data for a given set of ink strokes.
      *
+     * @remarks
      * [Api set: OneNoteApi 1.1]
      */
     class InkAnalysis extends OfficeExtension.ClientObject {
         /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
         context: RequestContext;
         /**
-         *
          * Gets the parent page object. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly page: OneNote.Page;
         /**
-         *
          * Gets the ID of the InkAnalysis object. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly id: string;
-        /** Sets multiple properties of an object at the same time. You can pass either a plain object with the appropriate properties, or another API object of the same type.
-         *
-         * @remarks
-         *
-         * This method has the following additional signature:
-         *
-         * `set(properties: OneNote.InkAnalysis): void`
-         *
+        /**
+         * Sets multiple properties of an object at the same time. You can pass either a plain object with the appropriate properties, or another API object of the same type.
          * @param properties A JavaScript object with properties that are structured isomorphically to the properties of the object on which the method is called.
          * @param options Provides an option to suppress errors if the properties object tries to set any read-only properties.
          */
@@ -97051,32 +96944,32 @@ declare namespace OneNote {
         /** Sets multiple properties on the object at the same time, based on an existing loaded object. */
         set(properties: OneNote.InkAnalysis): void;
         /**
-         * Queues up a command to load the specified properties of the object. You must call "context.sync()" before reading the properties.
-         *
-         * @remarks
-         *
-         * In addition to this signature, this method has the following signatures:
-         *
-         * `load(option?: string | string[]): OneNote.InkAnalysis` - Where option is a comma-delimited string or an array of strings that specify the properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; }): OneNote.InkAnalysis` - Where option.select is a comma-delimited string that specifies the properties to load, and options.expand is a comma-delimited string that specifies the navigation properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; top?: number; skip?: number }): OneNote.InkAnalysis` - Only available on collection types. It is similar to the preceding signature. Option.top specifies the maximum number of collection items that can be included in the result. Option.skip specifies the number of items that are to be skipped and not included in the result. If option.top is specified, the result set will start after skipping the specified number of items.
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
          *
          * @param options Provides options for which properties of the object to load.
          */
-        load(option?: OneNote.Interfaces.InkAnalysisLoadOptions): OneNote.InkAnalysis;
-        load(option?: string | string[]): OneNote.InkAnalysis;
-        load(option?: {
+        load(options?: OneNote.Interfaces.InkAnalysisLoadOptions): OneNote.InkAnalysis;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): OneNote.InkAnalysis;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: {
             select?: string;
             expand?: string;
         }): OneNote.InkAnalysis;
         /**
-         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for context.trackedObjects.add(thisObject). If you are using this object across ".sync" calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
+         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for `context.trackedObjects.add(thisObject)`. If you are using this object across `.sync` calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
          */
         track(): OneNote.InkAnalysis;
         /**
-         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for context.trackedObjects.remove(thisObject). Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call "context.sync()" before the memory release takes effect.
+         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for `context.trackedObjects.remove(thisObject)`. Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call `context.sync()` before the memory release takes effect.
          */
         untrack(): OneNote.InkAnalysis;
         /**
@@ -97086,43 +96979,37 @@ declare namespace OneNote {
         toJSON(): OneNote.Interfaces.InkAnalysisData;
     }
     /**
-     *
      * Represents ink analysis data for an identified paragraph formed by ink strokes.
      *
+     * @remarks
      * [Api set: OneNoteApi 1.1]
      */
     class InkAnalysisParagraph extends OfficeExtension.ClientObject {
         /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
         context: RequestContext;
         /**
-         *
          * Reference to the parent InkAnalysisPage. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly inkAnalysis: OneNote.InkAnalysis;
         /**
-         *
          * Gets the ink analysis lines in this ink analysis paragraph. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly lines: OneNote.InkAnalysisLineCollection;
         /**
-         *
          * Gets the ID of the InkAnalysisParagraph object. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly id: string;
-        /** Sets multiple properties of an object at the same time. You can pass either a plain object with the appropriate properties, or another API object of the same type.
-         *
-         * @remarks
-         *
-         * This method has the following additional signature:
-         *
-         * `set(properties: OneNote.InkAnalysisParagraph): void`
-         *
+        /**
+         * Sets multiple properties of an object at the same time. You can pass either a plain object with the appropriate properties, or another API object of the same type.
          * @param properties A JavaScript object with properties that are structured isomorphically to the properties of the object on which the method is called.
          * @param options Provides an option to suppress errors if the properties object tries to set any read-only properties.
          */
@@ -97130,32 +97017,32 @@ declare namespace OneNote {
         /** Sets multiple properties on the object at the same time, based on an existing loaded object. */
         set(properties: OneNote.InkAnalysisParagraph): void;
         /**
-         * Queues up a command to load the specified properties of the object. You must call "context.sync()" before reading the properties.
-         *
-         * @remarks
-         *
-         * In addition to this signature, this method has the following signatures:
-         *
-         * `load(option?: string | string[]): OneNote.InkAnalysisParagraph` - Where option is a comma-delimited string or an array of strings that specify the properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; }): OneNote.InkAnalysisParagraph` - Where option.select is a comma-delimited string that specifies the properties to load, and options.expand is a comma-delimited string that specifies the navigation properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; top?: number; skip?: number }): OneNote.InkAnalysisParagraph` - Only available on collection types. It is similar to the preceding signature. Option.top specifies the maximum number of collection items that can be included in the result. Option.skip specifies the number of items that are to be skipped and not included in the result. If option.top is specified, the result set will start after skipping the specified number of items.
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
          *
          * @param options Provides options for which properties of the object to load.
          */
-        load(option?: OneNote.Interfaces.InkAnalysisParagraphLoadOptions): OneNote.InkAnalysisParagraph;
-        load(option?: string | string[]): OneNote.InkAnalysisParagraph;
-        load(option?: {
+        load(options?: OneNote.Interfaces.InkAnalysisParagraphLoadOptions): OneNote.InkAnalysisParagraph;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): OneNote.InkAnalysisParagraph;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: {
             select?: string;
             expand?: string;
         }): OneNote.InkAnalysisParagraph;
         /**
-         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for context.trackedObjects.add(thisObject). If you are using this object across ".sync" calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
+         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for `context.trackedObjects.add(thisObject)`. If you are using this object across `.sync` calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
          */
         track(): OneNote.InkAnalysisParagraph;
         /**
-         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for context.trackedObjects.remove(thisObject). Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call "context.sync()" before the memory release takes effect.
+         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for `context.trackedObjects.remove(thisObject)`. Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call `context.sync()` before the memory release takes effect.
          */
         untrack(): OneNote.InkAnalysisParagraph;
         /**
@@ -97165,9 +97052,9 @@ declare namespace OneNote {
         toJSON(): OneNote.Interfaces.InkAnalysisParagraphData;
     }
     /**
-     *
      * Represents a collection of InkAnalysisParagraph objects.
      *
+     * @remarks
      * [Api set: OneNoteApi 1.1]
      */
     class InkAnalysisParagraphCollection extends OfficeExtension.ClientObject {
@@ -97176,54 +97063,54 @@ declare namespace OneNote {
         /** Gets the loaded child items in this collection. */
         readonly items: OneNote.InkAnalysisParagraph[];
         /**
-         *
          * Returns the number of InkAnalysisParagraphs in the page. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly count: number;
         /**
-         *
          * Gets a InkAnalysisParagraph object by ID or by its index in the collection. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param index The ID of the InkAnalysisParagraph object, or the index location of the InkAnalysisParagraph object in the collection.
          */
         getItem(index: number | string): OneNote.InkAnalysisParagraph;
         /**
-         *
          * Gets a InkAnalysisParagraph on its position in the collection.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param index Index value of the object to be retrieved. Zero-indexed.
          */
         getItemAt(index: number): OneNote.InkAnalysisParagraph;
         /**
-         * Queues up a command to load the specified properties of the object. You must call "context.sync()" before reading the properties.
-         *
-         * @remarks
-         *
-         * In addition to this signature, this method has the following signatures:
-         *
-         * `load(option?: string | string[]): OneNote.InkAnalysisParagraphCollection` - Where option is a comma-delimited string or an array of strings that specify the properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; }): OneNote.InkAnalysisParagraphCollection` - Where option.select is a comma-delimited string that specifies the properties to load, and options.expand is a comma-delimited string that specifies the navigation properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; top?: number; skip?: number }): OneNote.InkAnalysisParagraphCollection` - Only available on collection types. It is similar to the preceding signature. Option.top specifies the maximum number of collection items that can be included in the result. Option.skip specifies the number of items that are to be skipped and not included in the result. If option.top is specified, the result set will start after skipping the specified number of items.
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
          *
          * @param options Provides options for which properties of the object to load.
          */
-        load(option?: OneNote.Interfaces.InkAnalysisParagraphCollectionLoadOptions & OneNote.Interfaces.CollectionLoadOptions): OneNote.InkAnalysisParagraphCollection;
-        load(option?: string | string[]): OneNote.InkAnalysisParagraphCollection;
-        load(option?: OfficeExtension.LoadOption): OneNote.InkAnalysisParagraphCollection;
+        load(options?: OneNote.Interfaces.InkAnalysisParagraphCollectionLoadOptions & OneNote.Interfaces.CollectionLoadOptions): OneNote.InkAnalysisParagraphCollection;
         /**
-         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for context.trackedObjects.add(thisObject). If you are using this object across ".sync" calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): OneNote.InkAnalysisParagraphCollection;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: OfficeExtension.LoadOption): OneNote.InkAnalysisParagraphCollection;
+        /**
+         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for `context.trackedObjects.add(thisObject)`. If you are using this object across `.sync` calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
          */
         track(): OneNote.InkAnalysisParagraphCollection;
         /**
-         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for context.trackedObjects.remove(thisObject). Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call "context.sync()" before the memory release takes effect.
+         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for `context.trackedObjects.remove(thisObject)`. Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call `context.sync()` before the memory release takes effect.
          */
         untrack(): OneNote.InkAnalysisParagraphCollection;
         /**
@@ -97233,43 +97120,37 @@ declare namespace OneNote {
         toJSON(): OneNote.Interfaces.InkAnalysisParagraphCollectionData;
     }
     /**
-     *
      * Represents ink analysis data for an identified text line formed by ink strokes.
      *
+     * @remarks
      * [Api set: OneNoteApi 1.1]
      */
     class InkAnalysisLine extends OfficeExtension.ClientObject {
         /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
         context: RequestContext;
         /**
-         *
          * Reference to the parent InkAnalysisParagraph. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly paragraph: OneNote.InkAnalysisParagraph;
         /**
-         *
          * Gets the ink analysis words in this ink analysis line. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly words: OneNote.InkAnalysisWordCollection;
         /**
-         *
          * Gets the ID of the InkAnalysisLine object. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly id: string;
-        /** Sets multiple properties of an object at the same time. You can pass either a plain object with the appropriate properties, or another API object of the same type.
-         *
-         * @remarks
-         *
-         * This method has the following additional signature:
-         *
-         * `set(properties: OneNote.InkAnalysisLine): void`
-         *
+        /**
+         * Sets multiple properties of an object at the same time. You can pass either a plain object with the appropriate properties, or another API object of the same type.
          * @param properties A JavaScript object with properties that are structured isomorphically to the properties of the object on which the method is called.
          * @param options Provides an option to suppress errors if the properties object tries to set any read-only properties.
          */
@@ -97277,32 +97158,32 @@ declare namespace OneNote {
         /** Sets multiple properties on the object at the same time, based on an existing loaded object. */
         set(properties: OneNote.InkAnalysisLine): void;
         /**
-         * Queues up a command to load the specified properties of the object. You must call "context.sync()" before reading the properties.
-         *
-         * @remarks
-         *
-         * In addition to this signature, this method has the following signatures:
-         *
-         * `load(option?: string | string[]): OneNote.InkAnalysisLine` - Where option is a comma-delimited string or an array of strings that specify the properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; }): OneNote.InkAnalysisLine` - Where option.select is a comma-delimited string that specifies the properties to load, and options.expand is a comma-delimited string that specifies the navigation properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; top?: number; skip?: number }): OneNote.InkAnalysisLine` - Only available on collection types. It is similar to the preceding signature. Option.top specifies the maximum number of collection items that can be included in the result. Option.skip specifies the number of items that are to be skipped and not included in the result. If option.top is specified, the result set will start after skipping the specified number of items.
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
          *
          * @param options Provides options for which properties of the object to load.
          */
-        load(option?: OneNote.Interfaces.InkAnalysisLineLoadOptions): OneNote.InkAnalysisLine;
-        load(option?: string | string[]): OneNote.InkAnalysisLine;
-        load(option?: {
+        load(options?: OneNote.Interfaces.InkAnalysisLineLoadOptions): OneNote.InkAnalysisLine;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): OneNote.InkAnalysisLine;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: {
             select?: string;
             expand?: string;
         }): OneNote.InkAnalysisLine;
         /**
-         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for context.trackedObjects.add(thisObject). If you are using this object across ".sync" calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
+         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for `context.trackedObjects.add(thisObject)`. If you are using this object across `.sync` calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
          */
         track(): OneNote.InkAnalysisLine;
         /**
-         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for context.trackedObjects.remove(thisObject). Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call "context.sync()" before the memory release takes effect.
+         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for `context.trackedObjects.remove(thisObject)`. Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call `context.sync()` before the memory release takes effect.
          */
         untrack(): OneNote.InkAnalysisLine;
         /**
@@ -97312,9 +97193,9 @@ declare namespace OneNote {
         toJSON(): OneNote.Interfaces.InkAnalysisLineData;
     }
     /**
-     *
      * Represents a collection of InkAnalysisLine objects.
      *
+     * @remarks
      * [Api set: OneNoteApi 1.1]
      */
     class InkAnalysisLineCollection extends OfficeExtension.ClientObject {
@@ -97323,54 +97204,54 @@ declare namespace OneNote {
         /** Gets the loaded child items in this collection. */
         readonly items: OneNote.InkAnalysisLine[];
         /**
-         *
          * Returns the number of InkAnalysisLines in the page. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly count: number;
         /**
-         *
          * Gets a InkAnalysisLine object by ID or by its index in the collection. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param index The ID of the InkAnalysisLine object, or the index location of the InkAnalysisLine object in the collection.
          */
         getItem(index: number | string): OneNote.InkAnalysisLine;
         /**
-         *
          * Gets a InkAnalysisLine on its position in the collection.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param index Index value of the object to be retrieved. Zero-indexed.
          */
         getItemAt(index: number): OneNote.InkAnalysisLine;
         /**
-         * Queues up a command to load the specified properties of the object. You must call "context.sync()" before reading the properties.
-         *
-         * @remarks
-         *
-         * In addition to this signature, this method has the following signatures:
-         *
-         * `load(option?: string | string[]): OneNote.InkAnalysisLineCollection` - Where option is a comma-delimited string or an array of strings that specify the properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; }): OneNote.InkAnalysisLineCollection` - Where option.select is a comma-delimited string that specifies the properties to load, and options.expand is a comma-delimited string that specifies the navigation properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; top?: number; skip?: number }): OneNote.InkAnalysisLineCollection` - Only available on collection types. It is similar to the preceding signature. Option.top specifies the maximum number of collection items that can be included in the result. Option.skip specifies the number of items that are to be skipped and not included in the result. If option.top is specified, the result set will start after skipping the specified number of items.
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
          *
          * @param options Provides options for which properties of the object to load.
          */
-        load(option?: OneNote.Interfaces.InkAnalysisLineCollectionLoadOptions & OneNote.Interfaces.CollectionLoadOptions): OneNote.InkAnalysisLineCollection;
-        load(option?: string | string[]): OneNote.InkAnalysisLineCollection;
-        load(option?: OfficeExtension.LoadOption): OneNote.InkAnalysisLineCollection;
+        load(options?: OneNote.Interfaces.InkAnalysisLineCollectionLoadOptions & OneNote.Interfaces.CollectionLoadOptions): OneNote.InkAnalysisLineCollection;
         /**
-         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for context.trackedObjects.add(thisObject). If you are using this object across ".sync" calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): OneNote.InkAnalysisLineCollection;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: OfficeExtension.LoadOption): OneNote.InkAnalysisLineCollection;
+        /**
+         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for `context.trackedObjects.add(thisObject)`. If you are using this object across `.sync` calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
          */
         track(): OneNote.InkAnalysisLineCollection;
         /**
-         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for context.trackedObjects.remove(thisObject). Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call "context.sync()" before the memory release takes effect.
+         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for `context.trackedObjects.remove(thisObject)`. Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call `context.sync()` before the memory release takes effect.
          */
         untrack(): OneNote.InkAnalysisLineCollection;
         /**
@@ -97380,57 +97261,51 @@ declare namespace OneNote {
         toJSON(): OneNote.Interfaces.InkAnalysisLineCollectionData;
     }
     /**
-     *
      * Represents ink analysis data for an identified word formed by ink strokes.
      *
+     * @remarks
      * [Api set: OneNoteApi 1.1]
      */
     class InkAnalysisWord extends OfficeExtension.ClientObject {
         /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
         context: RequestContext;
         /**
-         *
          * Reference to the parent InkAnalysisLine. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly line: OneNote.InkAnalysisLine;
         /**
-         *
          * Gets the ID of the InkAnalysisWord object. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly id: string;
         /**
-         *
          * The id of the recognized language in this inkAnalysisWord. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly languageId: string;
         /**
-         *
          * Weak references to the ink strokes that were recognized as part of this ink analysis word. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly strokePointers: OneNote.InkStrokePointer[];
         /**
-         *
          * The words that were recognized in this ink word, in order of likelihood. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly wordAlternates: string[];
-        /** Sets multiple properties of an object at the same time. You can pass either a plain object with the appropriate properties, or another API object of the same type.
-         *
-         * @remarks
-         *
-         * This method has the following additional signature:
-         *
-         * `set(properties: OneNote.InkAnalysisWord): void`
-         *
+        /**
+         * Sets multiple properties of an object at the same time. You can pass either a plain object with the appropriate properties, or another API object of the same type.
          * @param properties A JavaScript object with properties that are structured isomorphically to the properties of the object on which the method is called.
          * @param options Provides an option to suppress errors if the properties object tries to set any read-only properties.
          */
@@ -97438,32 +97313,32 @@ declare namespace OneNote {
         /** Sets multiple properties on the object at the same time, based on an existing loaded object. */
         set(properties: OneNote.InkAnalysisWord): void;
         /**
-         * Queues up a command to load the specified properties of the object. You must call "context.sync()" before reading the properties.
-         *
-         * @remarks
-         *
-         * In addition to this signature, this method has the following signatures:
-         *
-         * `load(option?: string | string[]): OneNote.InkAnalysisWord` - Where option is a comma-delimited string or an array of strings that specify the properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; }): OneNote.InkAnalysisWord` - Where option.select is a comma-delimited string that specifies the properties to load, and options.expand is a comma-delimited string that specifies the navigation properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; top?: number; skip?: number }): OneNote.InkAnalysisWord` - Only available on collection types. It is similar to the preceding signature. Option.top specifies the maximum number of collection items that can be included in the result. Option.skip specifies the number of items that are to be skipped and not included in the result. If option.top is specified, the result set will start after skipping the specified number of items.
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
          *
          * @param options Provides options for which properties of the object to load.
          */
-        load(option?: OneNote.Interfaces.InkAnalysisWordLoadOptions): OneNote.InkAnalysisWord;
-        load(option?: string | string[]): OneNote.InkAnalysisWord;
-        load(option?: {
+        load(options?: OneNote.Interfaces.InkAnalysisWordLoadOptions): OneNote.InkAnalysisWord;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): OneNote.InkAnalysisWord;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: {
             select?: string;
             expand?: string;
         }): OneNote.InkAnalysisWord;
         /**
-         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for context.trackedObjects.add(thisObject). If you are using this object across ".sync" calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
+         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for `context.trackedObjects.add(thisObject)`. If you are using this object across `.sync` calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
          */
         track(): OneNote.InkAnalysisWord;
         /**
-         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for context.trackedObjects.remove(thisObject). Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call "context.sync()" before the memory release takes effect.
+         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for `context.trackedObjects.remove(thisObject)`. Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call `context.sync()` before the memory release takes effect.
          */
         untrack(): OneNote.InkAnalysisWord;
         /**
@@ -97473,9 +97348,9 @@ declare namespace OneNote {
         toJSON(): OneNote.Interfaces.InkAnalysisWordData;
     }
     /**
-     *
      * Represents a collection of InkAnalysisWord objects.
      *
+     * @remarks
      * [Api set: OneNoteApi 1.1]
      */
     class InkAnalysisWordCollection extends OfficeExtension.ClientObject {
@@ -97484,54 +97359,54 @@ declare namespace OneNote {
         /** Gets the loaded child items in this collection. */
         readonly items: OneNote.InkAnalysisWord[];
         /**
-         *
          * Returns the number of InkAnalysisWords in the page. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly count: number;
         /**
-         *
          * Gets a InkAnalysisWord object by ID or by its index in the collection. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param index The ID of the InkAnalysisWord object, or the index location of the InkAnalysisWord object in the collection.
          */
         getItem(index: number | string): OneNote.InkAnalysisWord;
         /**
-         *
          * Gets a InkAnalysisWord on its position in the collection.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param index Index value of the object to be retrieved. Zero-indexed.
          */
         getItemAt(index: number): OneNote.InkAnalysisWord;
         /**
-         * Queues up a command to load the specified properties of the object. You must call "context.sync()" before reading the properties.
-         *
-         * @remarks
-         *
-         * In addition to this signature, this method has the following signatures:
-         *
-         * `load(option?: string | string[]): OneNote.InkAnalysisWordCollection` - Where option is a comma-delimited string or an array of strings that specify the properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; }): OneNote.InkAnalysisWordCollection` - Where option.select is a comma-delimited string that specifies the properties to load, and options.expand is a comma-delimited string that specifies the navigation properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; top?: number; skip?: number }): OneNote.InkAnalysisWordCollection` - Only available on collection types. It is similar to the preceding signature. Option.top specifies the maximum number of collection items that can be included in the result. Option.skip specifies the number of items that are to be skipped and not included in the result. If option.top is specified, the result set will start after skipping the specified number of items.
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
          *
          * @param options Provides options for which properties of the object to load.
          */
-        load(option?: OneNote.Interfaces.InkAnalysisWordCollectionLoadOptions & OneNote.Interfaces.CollectionLoadOptions): OneNote.InkAnalysisWordCollection;
-        load(option?: string | string[]): OneNote.InkAnalysisWordCollection;
-        load(option?: OfficeExtension.LoadOption): OneNote.InkAnalysisWordCollection;
+        load(options?: OneNote.Interfaces.InkAnalysisWordCollectionLoadOptions & OneNote.Interfaces.CollectionLoadOptions): OneNote.InkAnalysisWordCollection;
         /**
-         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for context.trackedObjects.add(thisObject). If you are using this object across ".sync" calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): OneNote.InkAnalysisWordCollection;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: OfficeExtension.LoadOption): OneNote.InkAnalysisWordCollection;
+        /**
+         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for `context.trackedObjects.add(thisObject)`. If you are using this object across `.sync` calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
          */
         track(): OneNote.InkAnalysisWordCollection;
         /**
-         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for context.trackedObjects.remove(thisObject). Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call "context.sync()" before the memory release takes effect.
+         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for `context.trackedObjects.remove(thisObject)`. Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call `context.sync()` before the memory release takes effect.
          */
         untrack(): OneNote.InkAnalysisWordCollection;
         /**
@@ -97541,62 +97416,62 @@ declare namespace OneNote {
         toJSON(): OneNote.Interfaces.InkAnalysisWordCollectionData;
     }
     /**
-     *
      * Represents a group of ink strokes.
      *
+     * @remarks
      * [Api set: OneNoteApi 1.1]
      */
     class FloatingInk extends OfficeExtension.ClientObject {
         /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
         context: RequestContext;
         /**
-         *
          * Gets the strokes of the FloatingInk object. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly inkStrokes: OneNote.InkStrokeCollection;
         /**
-         *
          * Gets the PageContent parent of the FloatingInk object. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly pageContent: OneNote.PageContent;
         /**
-         *
          * Gets the ID of the FloatingInk object. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly id: string;
         /**
-         * Queues up a command to load the specified properties of the object. You must call "context.sync()" before reading the properties.
-         *
-         * @remarks
-         *
-         * In addition to this signature, this method has the following signatures:
-         *
-         * `load(option?: string | string[]): OneNote.FloatingInk` - Where option is a comma-delimited string or an array of strings that specify the properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; }): OneNote.FloatingInk` - Where option.select is a comma-delimited string that specifies the properties to load, and options.expand is a comma-delimited string that specifies the navigation properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; top?: number; skip?: number }): OneNote.FloatingInk` - Only available on collection types. It is similar to the preceding signature. Option.top specifies the maximum number of collection items that can be included in the result. Option.skip specifies the number of items that are to be skipped and not included in the result. If option.top is specified, the result set will start after skipping the specified number of items.
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
          *
          * @param options Provides options for which properties of the object to load.
          */
-        load(option?: OneNote.Interfaces.FloatingInkLoadOptions): OneNote.FloatingInk;
-        load(option?: string | string[]): OneNote.FloatingInk;
-        load(option?: {
+        load(options?: OneNote.Interfaces.FloatingInkLoadOptions): OneNote.FloatingInk;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): OneNote.FloatingInk;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: {
             select?: string;
             expand?: string;
         }): OneNote.FloatingInk;
         /**
-         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for context.trackedObjects.add(thisObject). If you are using this object across ".sync" calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
+         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for `context.trackedObjects.add(thisObject)`. If you are using this object across `.sync` calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
          */
         track(): OneNote.FloatingInk;
         /**
-         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for context.trackedObjects.remove(thisObject). Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call "context.sync()" before the memory release takes effect.
+         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for `context.trackedObjects.remove(thisObject)`. Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call `context.sync()` before the memory release takes effect.
          */
         untrack(): OneNote.FloatingInk;
         /**
@@ -97606,55 +97481,55 @@ declare namespace OneNote {
         toJSON(): OneNote.Interfaces.FloatingInkData;
     }
     /**
-     *
      * Represents a single stroke of ink.
      *
+     * @remarks
      * [Api set: OneNoteApi 1.1]
      */
     class InkStroke extends OfficeExtension.ClientObject {
         /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
         context: RequestContext;
         /**
-         *
          * Gets the ID of the InkStroke object. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly floatingInk: OneNote.FloatingInk;
         /**
-         *
          * Gets the ID of the InkStroke object. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly id: string;
         /**
-         * Queues up a command to load the specified properties of the object. You must call "context.sync()" before reading the properties.
-         *
-         * @remarks
-         *
-         * In addition to this signature, this method has the following signatures:
-         *
-         * `load(option?: string | string[]): OneNote.InkStroke` - Where option is a comma-delimited string or an array of strings that specify the properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; }): OneNote.InkStroke` - Where option.select is a comma-delimited string that specifies the properties to load, and options.expand is a comma-delimited string that specifies the navigation properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; top?: number; skip?: number }): OneNote.InkStroke` - Only available on collection types. It is similar to the preceding signature. Option.top specifies the maximum number of collection items that can be included in the result. Option.skip specifies the number of items that are to be skipped and not included in the result. If option.top is specified, the result set will start after skipping the specified number of items.
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
          *
          * @param options Provides options for which properties of the object to load.
          */
-        load(option?: OneNote.Interfaces.InkStrokeLoadOptions): OneNote.InkStroke;
-        load(option?: string | string[]): OneNote.InkStroke;
-        load(option?: {
+        load(options?: OneNote.Interfaces.InkStrokeLoadOptions): OneNote.InkStroke;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): OneNote.InkStroke;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: {
             select?: string;
             expand?: string;
         }): OneNote.InkStroke;
         /**
-         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for context.trackedObjects.add(thisObject). If you are using this object across ".sync" calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
+         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for `context.trackedObjects.add(thisObject)`. If you are using this object across `.sync` calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
          */
         track(): OneNote.InkStroke;
         /**
-         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for context.trackedObjects.remove(thisObject). Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call "context.sync()" before the memory release takes effect.
+         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for `context.trackedObjects.remove(thisObject)`. Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call `context.sync()` before the memory release takes effect.
          */
         untrack(): OneNote.InkStroke;
         /**
@@ -97664,9 +97539,9 @@ declare namespace OneNote {
         toJSON(): OneNote.Interfaces.InkStrokeData;
     }
     /**
-     *
      * Represents a collection of InkStroke objects.
      *
+     * @remarks
      * [Api set: OneNoteApi 1.1]
      */
     class InkStrokeCollection extends OfficeExtension.ClientObject {
@@ -97675,54 +97550,54 @@ declare namespace OneNote {
         /** Gets the loaded child items in this collection. */
         readonly items: OneNote.InkStroke[];
         /**
-         *
          * Returns the number of InkStrokes in the page. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly count: number;
         /**
-         *
          * Gets a InkStroke object by ID or by its index in the collection. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param index The ID of the InkStroke object, or the index location of the InkStroke object in the collection.
          */
         getItem(index: number | string): OneNote.InkStroke;
         /**
-         *
          * Gets a InkStroke on its position in the collection.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param index Index value of the object to be retrieved. Zero-indexed.
          */
         getItemAt(index: number): OneNote.InkStroke;
         /**
-         * Queues up a command to load the specified properties of the object. You must call "context.sync()" before reading the properties.
-         *
-         * @remarks
-         *
-         * In addition to this signature, this method has the following signatures:
-         *
-         * `load(option?: string | string[]): OneNote.InkStrokeCollection` - Where option is a comma-delimited string or an array of strings that specify the properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; }): OneNote.InkStrokeCollection` - Where option.select is a comma-delimited string that specifies the properties to load, and options.expand is a comma-delimited string that specifies the navigation properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; top?: number; skip?: number }): OneNote.InkStrokeCollection` - Only available on collection types. It is similar to the preceding signature. Option.top specifies the maximum number of collection items that can be included in the result. Option.skip specifies the number of items that are to be skipped and not included in the result. If option.top is specified, the result set will start after skipping the specified number of items.
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
          *
          * @param options Provides options for which properties of the object to load.
          */
-        load(option?: OneNote.Interfaces.InkStrokeCollectionLoadOptions & OneNote.Interfaces.CollectionLoadOptions): OneNote.InkStrokeCollection;
-        load(option?: string | string[]): OneNote.InkStrokeCollection;
-        load(option?: OfficeExtension.LoadOption): OneNote.InkStrokeCollection;
+        load(options?: OneNote.Interfaces.InkStrokeCollectionLoadOptions & OneNote.Interfaces.CollectionLoadOptions): OneNote.InkStrokeCollection;
         /**
-         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for context.trackedObjects.add(thisObject). If you are using this object across ".sync" calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): OneNote.InkStrokeCollection;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: OfficeExtension.LoadOption): OneNote.InkStrokeCollection;
+        /**
+         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for `context.trackedObjects.add(thisObject)`. If you are using this object across `.sync` calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
          */
         track(): OneNote.InkStrokeCollection;
         /**
-         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for context.trackedObjects.remove(thisObject). Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call "context.sync()" before the memory release takes effect.
+         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for `context.trackedObjects.remove(thisObject)`. Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call `context.sync()` before the memory release takes effect.
          */
         untrack(): OneNote.InkStrokeCollection;
         /**
@@ -97732,69 +97607,190 @@ declare namespace OneNote {
         toJSON(): OneNote.Interfaces.InkStrokeCollectionData;
     }
     /**
+     * Represents a single point of ink stroke
      *
+     * @remarks
+     * [Api set: OneNoteApi 1.9]
+     */
+    class Point extends OfficeExtension.ClientObject {
+        /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
+        context: RequestContext;
+        /**
+         * Gets the ID of the Point object. Read-only.
+         *
+         * @remarks
+         * [Api set: OneNoteApi 1.9]
+         */
+        readonly id: string;
+        readonly x: number;
+        readonly y: number;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param options Provides options for which properties of the object to load.
+         */
+        load(options?: OneNote.Interfaces.PointLoadOptions): OneNote.Point;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): OneNote.Point;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: {
+            select?: string;
+            expand?: string;
+        }): OneNote.Point;
+        /**
+         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for `context.trackedObjects.add(thisObject)`. If you are using this object across `.sync` calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
+         */
+        track(): OneNote.Point;
+        /**
+         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for `context.trackedObjects.remove(thisObject)`. Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call `context.sync()` before the memory release takes effect.
+         */
+        untrack(): OneNote.Point;
+        /**
+        * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
+        * Whereas the original OneNote.Point object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `OneNote.Interfaces.PointData`) that contains shallow copies of any loaded child properties from the original object.
+        */
+        toJSON(): OneNote.Interfaces.PointData;
+    }
+    /**
+     * Represents a collection of Point objects.
+     *
+     * @remarks
+     * [Api set: OneNoteApi 1.9]
+     */
+    class PointCollection extends OfficeExtension.ClientObject {
+        /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
+        context: RequestContext;
+        /** Gets the loaded child items in this collection. */
+        readonly items: OneNote.Point[];
+        /**
+         * Returns the number of Point in the stroke. Read-only.
+         *
+         * @remarks
+         * [Api set: OneNoteApi 1.9]
+         */
+        readonly count: number;
+        /**
+         * Gets a Point object by ID or by its index in the collection. Read-only.
+         *
+         * @remarks
+         * [Api set: OneNoteApi 1.9]
+         *
+         * @param index The ID of the Point object, or the index location of the Point object in the collection.
+         */
+        getItem(index: number | string): OneNote.Point;
+        /**
+         * Gets a Point on its position in the collection.
+         *
+         * @remarks
+         * [Api set: OneNoteApi 1.9]
+         *
+         * @param index Index value of the object to be retrieved. Zero-indexed.
+         */
+        getItemAt(index: number): OneNote.Point;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param options Provides options for which properties of the object to load.
+         */
+        load(options?: OneNote.Interfaces.PointCollectionLoadOptions & OneNote.Interfaces.CollectionLoadOptions): OneNote.PointCollection;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): OneNote.PointCollection;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: OfficeExtension.LoadOption): OneNote.PointCollection;
+        /**
+         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for `context.trackedObjects.add(thisObject)`. If you are using this object across `.sync` calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
+         */
+        track(): OneNote.PointCollection;
+        /**
+         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for `context.trackedObjects.remove(thisObject)`. Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call `context.sync()` before the memory release takes effect.
+         */
+        untrack(): OneNote.PointCollection;
+        /**
+        * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
+        * Whereas the original `OneNote.PointCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `OneNote.Interfaces.PointCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
+        */
+        toJSON(): OneNote.Interfaces.PointCollectionData;
+    }
+    /**
      * A container for the ink in a word in a paragraph.
      *
+     * @remarks
      * [Api set: OneNoteApi 1.1]
      */
     class InkWord extends OfficeExtension.ClientObject {
         /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
         context: RequestContext;
         /**
-         *
          * The parent paragraph containing the ink word. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly paragraph: OneNote.Paragraph;
         /**
-         *
          * Gets the ID of the InkWord object. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly id: string;
         /**
-         *
          * The id of the recognized language in this ink word. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly languageId: string;
         /**
-         *
          * The words that were recognized in this ink word, in order of likelihood. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly wordAlternates: string[];
         /**
-         * Queues up a command to load the specified properties of the object. You must call "context.sync()" before reading the properties.
-         *
-         * @remarks
-         *
-         * In addition to this signature, this method has the following signatures:
-         *
-         * `load(option?: string | string[]): OneNote.InkWord` - Where option is a comma-delimited string or an array of strings that specify the properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; }): OneNote.InkWord` - Where option.select is a comma-delimited string that specifies the properties to load, and options.expand is a comma-delimited string that specifies the navigation properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; top?: number; skip?: number }): OneNote.InkWord` - Only available on collection types. It is similar to the preceding signature. Option.top specifies the maximum number of collection items that can be included in the result. Option.skip specifies the number of items that are to be skipped and not included in the result. If option.top is specified, the result set will start after skipping the specified number of items.
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
          *
          * @param options Provides options for which properties of the object to load.
          */
-        load(option?: OneNote.Interfaces.InkWordLoadOptions): OneNote.InkWord;
-        load(option?: string | string[]): OneNote.InkWord;
-        load(option?: {
+        load(options?: OneNote.Interfaces.InkWordLoadOptions): OneNote.InkWord;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): OneNote.InkWord;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: {
             select?: string;
             expand?: string;
         }): OneNote.InkWord;
         /**
-         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for context.trackedObjects.add(thisObject). If you are using this object across ".sync" calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
+         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for `context.trackedObjects.add(thisObject)`. If you are using this object across `.sync` calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
          */
         track(): OneNote.InkWord;
         /**
-         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for context.trackedObjects.remove(thisObject). Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call "context.sync()" before the memory release takes effect.
+         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for `context.trackedObjects.remove(thisObject)`. Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call `context.sync()` before the memory release takes effect.
          */
         untrack(): OneNote.InkWord;
         /**
@@ -97804,9 +97800,9 @@ declare namespace OneNote {
         toJSON(): OneNote.Interfaces.InkWordData;
     }
     /**
-     *
      * Represents a collection of InkWord objects.
      *
+     * @remarks
      * [Api set: OneNoteApi 1.1]
      */
     class InkWordCollection extends OfficeExtension.ClientObject {
@@ -97815,54 +97811,54 @@ declare namespace OneNote {
         /** Gets the loaded child items in this collection. */
         readonly items: OneNote.InkWord[];
         /**
-         *
          * Returns the number of InkWords in the page. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly count: number;
         /**
-         *
          * Gets a InkWord object by ID or by its index in the collection. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param index The ID of the InkWord object, or the index location of the InkWord object in the collection.
          */
         getItem(index: number | string): OneNote.InkWord;
         /**
-         *
          * Gets a InkWord on its position in the collection.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param index Index value of the object to be retrieved. Zero-indexed.
          */
         getItemAt(index: number): OneNote.InkWord;
         /**
-         * Queues up a command to load the specified properties of the object. You must call "context.sync()" before reading the properties.
-         *
-         * @remarks
-         *
-         * In addition to this signature, this method has the following signatures:
-         *
-         * `load(option?: string | string[]): OneNote.InkWordCollection` - Where option is a comma-delimited string or an array of strings that specify the properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; }): OneNote.InkWordCollection` - Where option.select is a comma-delimited string that specifies the properties to load, and options.expand is a comma-delimited string that specifies the navigation properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; top?: number; skip?: number }): OneNote.InkWordCollection` - Only available on collection types. It is similar to the preceding signature. Option.top specifies the maximum number of collection items that can be included in the result. Option.skip specifies the number of items that are to be skipped and not included in the result. If option.top is specified, the result set will start after skipping the specified number of items.
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
          *
          * @param options Provides options for which properties of the object to load.
          */
-        load(option?: OneNote.Interfaces.InkWordCollectionLoadOptions & OneNote.Interfaces.CollectionLoadOptions): OneNote.InkWordCollection;
-        load(option?: string | string[]): OneNote.InkWordCollection;
-        load(option?: OfficeExtension.LoadOption): OneNote.InkWordCollection;
+        load(options?: OneNote.Interfaces.InkWordCollectionLoadOptions & OneNote.Interfaces.CollectionLoadOptions): OneNote.InkWordCollection;
         /**
-         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for context.trackedObjects.add(thisObject). If you are using this object across ".sync" calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): OneNote.InkWordCollection;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: OfficeExtension.LoadOption): OneNote.InkWordCollection;
+        /**
+         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for `context.trackedObjects.add(thisObject)`. If you are using this object across `.sync` calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
          */
         track(): OneNote.InkWordCollection;
         /**
-         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for context.trackedObjects.remove(thisObject). Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call "context.sync()" before the memory release takes effect.
+         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for `context.trackedObjects.remove(thisObject)`. Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call `context.sync()` before the memory release takes effect.
          */
         untrack(): OneNote.InkWordCollection;
         /**
@@ -97872,115 +97868,115 @@ declare namespace OneNote {
         toJSON(): OneNote.Interfaces.InkWordCollectionData;
     }
     /**
-     *
      * Represents a OneNote notebook. Notebooks contain section groups and sections.
      *
+     * @remarks
      * [Api set: OneNoteApi 1.1]
      */
     class Notebook extends OfficeExtension.ClientObject {
         /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
         context: RequestContext;
         /**
-         *
          * The section groups in the notebook. Read only
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly sectionGroups: OneNote.SectionGroupCollection;
         /**
-         *
          * The the sections of the notebook. Read only
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly sections: OneNote.SectionCollection;
         /**
-         *
          * The url of the site that this notebook is located. Read only
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly baseUrl: string;
         /**
-         *
          * The client url of the notebook. Read only
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly clientUrl: string;
         /**
-         *
          * Gets the ID of the notebook. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly id: string;
         /**
-         *
          * True if the Notebook is not created by the user (i.e. 'Misplaced Sections'). Read only
          *
+         * @remarks
          * [Api set: OneNoteApi 1.2]
          */
         readonly isVirtual: boolean;
         /**
-         *
          * Gets the name of the notebook. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly name: string;
         /**
-         *
          * Adds a new section to the end of the notebook.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param name The name of the new section.
          */
         addSection(name: string): OneNote.Section;
         /**
-         *
          * Adds a new section group to the end of the notebook.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param name The name of the new section.
          */
         addSectionGroup(name: string): OneNote.SectionGroup;
         /**
-         *
          * Gets the REST API ID.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         getRestApiId(): OfficeExtension.ClientResult<string>;
         /**
-         * Queues up a command to load the specified properties of the object. You must call "context.sync()" before reading the properties.
-         *
-         * @remarks
-         *
-         * In addition to this signature, this method has the following signatures:
-         *
-         * `load(option?: string | string[]): OneNote.Notebook` - Where option is a comma-delimited string or an array of strings that specify the properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; }): OneNote.Notebook` - Where option.select is a comma-delimited string that specifies the properties to load, and options.expand is a comma-delimited string that specifies the navigation properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; top?: number; skip?: number }): OneNote.Notebook` - Only available on collection types. It is similar to the preceding signature. Option.top specifies the maximum number of collection items that can be included in the result. Option.skip specifies the number of items that are to be skipped and not included in the result. If option.top is specified, the result set will start after skipping the specified number of items.
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
          *
          * @param options Provides options for which properties of the object to load.
          */
-        load(option?: OneNote.Interfaces.NotebookLoadOptions): OneNote.Notebook;
-        load(option?: string | string[]): OneNote.Notebook;
-        load(option?: {
+        load(options?: OneNote.Interfaces.NotebookLoadOptions): OneNote.Notebook;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): OneNote.Notebook;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: {
             select?: string;
             expand?: string;
         }): OneNote.Notebook;
         /**
-         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for context.trackedObjects.add(thisObject). If you are using this object across ".sync" calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
+         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for `context.trackedObjects.add(thisObject)`. If you are using this object across `.sync` calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
          */
         track(): OneNote.Notebook;
         /**
-         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for context.trackedObjects.remove(thisObject). Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call "context.sync()" before the memory release takes effect.
+         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for `context.trackedObjects.remove(thisObject)`. Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call `context.sync()` before the memory release takes effect.
          */
         untrack(): OneNote.Notebook;
         /**
@@ -97990,9 +97986,9 @@ declare namespace OneNote {
         toJSON(): OneNote.Interfaces.NotebookData;
     }
     /**
-     *
      * Represents a collection of notebooks.
      *
+     * @remarks
      * [Api set: OneNoteApi 1.1]
      */
     class NotebookCollection extends OfficeExtension.ClientObject {
@@ -98001,63 +97997,63 @@ declare namespace OneNote {
         /** Gets the loaded child items in this collection. */
         readonly items: OneNote.Notebook[];
         /**
-         *
          * Returns the number of notebooks in the collection. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly count: number;
         /**
-         *
          * Gets the collection of notebooks with the specified name that are open in the application instance.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param name The name of the notebook.
          */
         getByName(name: string): OneNote.NotebookCollection;
         /**
-         *
          * Gets a notebook by ID or by its index in the collection. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param index The ID of the notebook, or the index location of the notebook in the collection.
          */
         getItem(index: number | string): OneNote.Notebook;
         /**
-         *
          * Gets a notebook on its position in the collection.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param index Index value of the object to be retrieved. Zero-indexed.
          */
         getItemAt(index: number): OneNote.Notebook;
         /**
-         * Queues up a command to load the specified properties of the object. You must call "context.sync()" before reading the properties.
-         *
-         * @remarks
-         *
-         * In addition to this signature, this method has the following signatures:
-         *
-         * `load(option?: string | string[]): OneNote.NotebookCollection` - Where option is a comma-delimited string or an array of strings that specify the properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; }): OneNote.NotebookCollection` - Where option.select is a comma-delimited string that specifies the properties to load, and options.expand is a comma-delimited string that specifies the navigation properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; top?: number; skip?: number }): OneNote.NotebookCollection` - Only available on collection types. It is similar to the preceding signature. Option.top specifies the maximum number of collection items that can be included in the result. Option.skip specifies the number of items that are to be skipped and not included in the result. If option.top is specified, the result set will start after skipping the specified number of items.
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
          *
          * @param options Provides options for which properties of the object to load.
          */
-        load(option?: OneNote.Interfaces.NotebookCollectionLoadOptions & OneNote.Interfaces.CollectionLoadOptions): OneNote.NotebookCollection;
-        load(option?: string | string[]): OneNote.NotebookCollection;
-        load(option?: OfficeExtension.LoadOption): OneNote.NotebookCollection;
+        load(options?: OneNote.Interfaces.NotebookCollectionLoadOptions & OneNote.Interfaces.CollectionLoadOptions): OneNote.NotebookCollection;
         /**
-         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for context.trackedObjects.add(thisObject). If you are using this object across ".sync" calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): OneNote.NotebookCollection;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: OfficeExtension.LoadOption): OneNote.NotebookCollection;
+        /**
+         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for `context.trackedObjects.add(thisObject)`. If you are using this object across `.sync` calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
          */
         track(): OneNote.NotebookCollection;
         /**
-         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for context.trackedObjects.remove(thisObject). Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call "context.sync()" before the memory release takes effect.
+         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for `context.trackedObjects.remove(thisObject)`. Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call `context.sync()` before the memory release takes effect.
          */
         untrack(): OneNote.NotebookCollection;
         /**
@@ -98067,122 +98063,122 @@ declare namespace OneNote {
         toJSON(): OneNote.Interfaces.NotebookCollectionData;
     }
     /**
-     *
      * Represents a OneNote section group. Section groups can contain sections and other section groups.
      *
+     * @remarks
      * [Api set: OneNoteApi 1.1]
      */
     class SectionGroup extends OfficeExtension.ClientObject {
         /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
         context: RequestContext;
         /**
-         *
          * Gets the notebook that contains the section group. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly notebook: OneNote.Notebook;
         /**
-         *
          * Gets the section group that contains the section group. Throws ItemNotFound if the section group is a direct child of the notebook. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly parentSectionGroup: OneNote.SectionGroup;
         /**
-         *
          * Gets the section group that contains the section group. Returns null if the section group is a direct child of the notebook. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly parentSectionGroupOrNull: OneNote.SectionGroup;
         /**
-         *
          * The collection of section groups in the section group. Read only
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly sectionGroups: OneNote.SectionGroupCollection;
         /**
-         *
          * The collection of sections in the section group. Read only
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly sections: OneNote.SectionCollection;
         /**
-         *
          * The client url of the section group. Read only
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly clientUrl: string;
         /**
-         *
          * Gets the ID of the section group. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly id: string;
         /**
-         *
          * Gets the name of the section group. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly name: string;
         /**
-         *
          * Adds a new section to the end of the section group.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param title The name of the new section.
          */
         addSection(title: string): OneNote.Section;
         /**
-         *
          * Adds a new section group to the end of this sectionGroup.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param name The name of the new section.
          */
         addSectionGroup(name: string): OneNote.SectionGroup;
         /**
-         *
          * Gets the REST API ID.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         getRestApiId(): OfficeExtension.ClientResult<string>;
         /**
-         * Queues up a command to load the specified properties of the object. You must call "context.sync()" before reading the properties.
-         *
-         * @remarks
-         *
-         * In addition to this signature, this method has the following signatures:
-         *
-         * `load(option?: string | string[]): OneNote.SectionGroup` - Where option is a comma-delimited string or an array of strings that specify the properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; }): OneNote.SectionGroup` - Where option.select is a comma-delimited string that specifies the properties to load, and options.expand is a comma-delimited string that specifies the navigation properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; top?: number; skip?: number }): OneNote.SectionGroup` - Only available on collection types. It is similar to the preceding signature. Option.top specifies the maximum number of collection items that can be included in the result. Option.skip specifies the number of items that are to be skipped and not included in the result. If option.top is specified, the result set will start after skipping the specified number of items.
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
          *
          * @param options Provides options for which properties of the object to load.
          */
-        load(option?: OneNote.Interfaces.SectionGroupLoadOptions): OneNote.SectionGroup;
-        load(option?: string | string[]): OneNote.SectionGroup;
-        load(option?: {
+        load(options?: OneNote.Interfaces.SectionGroupLoadOptions): OneNote.SectionGroup;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): OneNote.SectionGroup;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: {
             select?: string;
             expand?: string;
         }): OneNote.SectionGroup;
         /**
-         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for context.trackedObjects.add(thisObject). If you are using this object across ".sync" calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
+         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for `context.trackedObjects.add(thisObject)`. If you are using this object across `.sync` calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
          */
         track(): OneNote.SectionGroup;
         /**
-         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for context.trackedObjects.remove(thisObject). Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call "context.sync()" before the memory release takes effect.
+         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for `context.trackedObjects.remove(thisObject)`. Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call `context.sync()` before the memory release takes effect.
          */
         untrack(): OneNote.SectionGroup;
         /**
@@ -98192,9 +98188,9 @@ declare namespace OneNote {
         toJSON(): OneNote.Interfaces.SectionGroupData;
     }
     /**
-     *
      * Represents a collection of section groups.
      *
+     * @remarks
      * [Api set: OneNoteApi 1.1]
      */
     class SectionGroupCollection extends OfficeExtension.ClientObject {
@@ -98203,63 +98199,63 @@ declare namespace OneNote {
         /** Gets the loaded child items in this collection. */
         readonly items: OneNote.SectionGroup[];
         /**
-         *
          * Returns the number of section groups in the collection. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly count: number;
         /**
-         *
          * Gets the collection of section groups with the specified name.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param name The name of the section group.
          */
         getByName(name: string): OneNote.SectionGroupCollection;
         /**
-         *
          * Gets a section group by ID or by its index in the collection. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param index The ID of the section group, or the index location of the section group in the collection.
          */
         getItem(index: number | string): OneNote.SectionGroup;
         /**
-         *
          * Gets a section group on its position in the collection.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param index Index value of the object to be retrieved. Zero-indexed.
          */
         getItemAt(index: number): OneNote.SectionGroup;
         /**
-         * Queues up a command to load the specified properties of the object. You must call "context.sync()" before reading the properties.
-         *
-         * @remarks
-         *
-         * In addition to this signature, this method has the following signatures:
-         *
-         * `load(option?: string | string[]): OneNote.SectionGroupCollection` - Where option is a comma-delimited string or an array of strings that specify the properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; }): OneNote.SectionGroupCollection` - Where option.select is a comma-delimited string that specifies the properties to load, and options.expand is a comma-delimited string that specifies the navigation properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; top?: number; skip?: number }): OneNote.SectionGroupCollection` - Only available on collection types. It is similar to the preceding signature. Option.top specifies the maximum number of collection items that can be included in the result. Option.skip specifies the number of items that are to be skipped and not included in the result. If option.top is specified, the result set will start after skipping the specified number of items.
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
          *
          * @param options Provides options for which properties of the object to load.
          */
-        load(option?: OneNote.Interfaces.SectionGroupCollectionLoadOptions & OneNote.Interfaces.CollectionLoadOptions): OneNote.SectionGroupCollection;
-        load(option?: string | string[]): OneNote.SectionGroupCollection;
-        load(option?: OfficeExtension.LoadOption): OneNote.SectionGroupCollection;
+        load(options?: OneNote.Interfaces.SectionGroupCollectionLoadOptions & OneNote.Interfaces.CollectionLoadOptions): OneNote.SectionGroupCollection;
         /**
-         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for context.trackedObjects.add(thisObject). If you are using this object across ".sync" calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): OneNote.SectionGroupCollection;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: OfficeExtension.LoadOption): OneNote.SectionGroupCollection;
+        /**
+         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for `context.trackedObjects.add(thisObject)`. If you are using this object across `.sync` calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
          */
         track(): OneNote.SectionGroupCollection;
         /**
-         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for context.trackedObjects.remove(thisObject). Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call "context.sync()" before the memory release takes effect.
+         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for `context.trackedObjects.remove(thisObject)`. Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call `context.sync()` before the memory release takes effect.
          */
         untrack(): OneNote.SectionGroupCollection;
         /**
@@ -98269,122 +98265,122 @@ declare namespace OneNote {
         toJSON(): OneNote.Interfaces.SectionGroupCollectionData;
     }
     /**
-     *
      * Represents a OneNote section. Sections can contain pages.
      *
+     * @remarks
      * [Api set: OneNoteApi 1.1]
      */
     class Section extends OfficeExtension.ClientObject {
         /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
         context: RequestContext;
         /**
-         *
          * Gets the notebook that contains the section. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly notebook: OneNote.Notebook;
         /**
-         *
          * The collection of pages in the section. Read only
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly pages: OneNote.PageCollection;
         /**
-         *
          * Gets the section group that contains the section. Throws ItemNotFound if the section is a direct child of the notebook. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly parentSectionGroup: OneNote.SectionGroup;
         /**
-         *
          * Gets the section group that contains the section. Returns null if the section is a direct child of the notebook. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly parentSectionGroupOrNull: OneNote.SectionGroup;
         /**
-         *
          * The client url of the section. Read only
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly clientUrl: string;
         /**
-         *
          * Gets the ID of the section. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly id: string;
         /**
-         *
          * True if this section is encrypted with a password. Read only
          *
+         * @remarks
          * [Api set: OneNoteApi 1.2]
          */
         readonly isEncrypted: boolean;
         /**
-         *
          * True if this section is locked. Read only
          *
+         * @remarks
          * [Api set: OneNoteApi 1.2]
          */
         readonly isLocked: boolean;
         /**
-         *
          * Gets the name of the section. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly name: string;
         /**
-         *
          * The web url of the page. Read only
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly webUrl: string;
         /**
-         *
          * Adds a new page to the end of the section.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param title The title of the new page.
          */
         addPage(title: string): OneNote.Page;
         /**
-         *
          * Copies this section to specified notebook.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param destinationNotebook The notebook to copy this section to.
          */
         copyToNotebook(destinationNotebook: OneNote.Notebook): OneNote.Section;
         /**
-         *
          * Copies this section to specified section group.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param destinationSectionGroup The section group to copy this section to.
          */
         copyToSectionGroup(destinationSectionGroup: OneNote.SectionGroup): OneNote.Section;
         /**
-         *
          * Gets the REST API ID.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         getRestApiId(): OfficeExtension.ClientResult<string>;
         /**
-         *
          * Inserts a new section before or after the current section.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param location The location of the new section relative to the current section.
@@ -98392,9 +98388,9 @@ declare namespace OneNote {
          */
         insertSectionAsSibling(location: OneNote.InsertLocation, title: string): OneNote.Section;
         /**
-         *
          * Inserts a new section before or after the current section.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param location The location of the new section relative to the current section.
@@ -98402,32 +98398,32 @@ declare namespace OneNote {
          */
         insertSectionAsSibling(location: "Before" | "After", title: string): OneNote.Section;
         /**
-         * Queues up a command to load the specified properties of the object. You must call "context.sync()" before reading the properties.
-         *
-         * @remarks
-         *
-         * In addition to this signature, this method has the following signatures:
-         *
-         * `load(option?: string | string[]): OneNote.Section` - Where option is a comma-delimited string or an array of strings that specify the properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; }): OneNote.Section` - Where option.select is a comma-delimited string that specifies the properties to load, and options.expand is a comma-delimited string that specifies the navigation properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; top?: number; skip?: number }): OneNote.Section` - Only available on collection types. It is similar to the preceding signature. Option.top specifies the maximum number of collection items that can be included in the result. Option.skip specifies the number of items that are to be skipped and not included in the result. If option.top is specified, the result set will start after skipping the specified number of items.
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
          *
          * @param options Provides options for which properties of the object to load.
          */
-        load(option?: OneNote.Interfaces.SectionLoadOptions): OneNote.Section;
-        load(option?: string | string[]): OneNote.Section;
-        load(option?: {
+        load(options?: OneNote.Interfaces.SectionLoadOptions): OneNote.Section;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): OneNote.Section;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: {
             select?: string;
             expand?: string;
         }): OneNote.Section;
         /**
-         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for context.trackedObjects.add(thisObject). If you are using this object across ".sync" calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
+         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for `context.trackedObjects.add(thisObject)`. If you are using this object across `.sync` calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
          */
         track(): OneNote.Section;
         /**
-         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for context.trackedObjects.remove(thisObject). Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call "context.sync()" before the memory release takes effect.
+         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for `context.trackedObjects.remove(thisObject)`. Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call `context.sync()` before the memory release takes effect.
          */
         untrack(): OneNote.Section;
         /**
@@ -98437,9 +98433,9 @@ declare namespace OneNote {
         toJSON(): OneNote.Interfaces.SectionData;
     }
     /**
-     *
      * Represents a collection of sections.
      *
+     * @remarks
      * [Api set: OneNoteApi 1.1]
      */
     class SectionCollection extends OfficeExtension.ClientObject {
@@ -98448,63 +98444,63 @@ declare namespace OneNote {
         /** Gets the loaded child items in this collection. */
         readonly items: OneNote.Section[];
         /**
-         *
          * Returns the number of sections in the collection. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly count: number;
         /**
-         *
          * Gets the collection of sections with the specified name.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param name The name of the section.
          */
         getByName(name: string): OneNote.SectionCollection;
         /**
-         *
          * Gets a section by ID or by its index in the collection. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param index The ID of the section, or the index location of the section in the collection.
          */
         getItem(index: number | string): OneNote.Section;
         /**
-         *
          * Gets a section on its position in the collection.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param index Index value of the object to be retrieved. Zero-indexed.
          */
         getItemAt(index: number): OneNote.Section;
         /**
-         * Queues up a command to load the specified properties of the object. You must call "context.sync()" before reading the properties.
-         *
-         * @remarks
-         *
-         * In addition to this signature, this method has the following signatures:
-         *
-         * `load(option?: string | string[]): OneNote.SectionCollection` - Where option is a comma-delimited string or an array of strings that specify the properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; }): OneNote.SectionCollection` - Where option.select is a comma-delimited string that specifies the properties to load, and options.expand is a comma-delimited string that specifies the navigation properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; top?: number; skip?: number }): OneNote.SectionCollection` - Only available on collection types. It is similar to the preceding signature. Option.top specifies the maximum number of collection items that can be included in the result. Option.skip specifies the number of items that are to be skipped and not included in the result. If option.top is specified, the result set will start after skipping the specified number of items.
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
          *
          * @param options Provides options for which properties of the object to load.
          */
-        load(option?: OneNote.Interfaces.SectionCollectionLoadOptions & OneNote.Interfaces.CollectionLoadOptions): OneNote.SectionCollection;
-        load(option?: string | string[]): OneNote.SectionCollection;
-        load(option?: OfficeExtension.LoadOption): OneNote.SectionCollection;
+        load(options?: OneNote.Interfaces.SectionCollectionLoadOptions & OneNote.Interfaces.CollectionLoadOptions): OneNote.SectionCollection;
         /**
-         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for context.trackedObjects.add(thisObject). If you are using this object across ".sync" calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): OneNote.SectionCollection;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: OfficeExtension.LoadOption): OneNote.SectionCollection;
+        /**
+         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for `context.trackedObjects.add(thisObject)`. If you are using this object across `.sync` calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
          */
         track(): OneNote.SectionCollection;
         /**
-         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for context.trackedObjects.remove(thisObject). Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call "context.sync()" before the memory release takes effect.
+         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for `context.trackedObjects.remove(thisObject)`. Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call `context.sync()` before the memory release takes effect.
          */
         untrack(): OneNote.SectionCollection;
         /**
@@ -98514,85 +98510,79 @@ declare namespace OneNote {
         toJSON(): OneNote.Interfaces.SectionCollectionData;
     }
     /**
-     *
      * Represents a OneNote page.
      *
+     * @remarks
      * [Api set: OneNoteApi 1.1]
      */
     class Page extends OfficeExtension.ClientObject {
         /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
         context: RequestContext;
         /**
-         *
          * The collection of PageContent objects on the page. Read only
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly contents: OneNote.PageContentCollection;
         /**
-         *
          * Text interpretation for the ink on the page. Returns null if there is no ink analysis information. Read only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly inkAnalysisOrNull: OneNote.InkAnalysis;
         /**
-         *
          * Gets the section that contains the page. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly parentSection: OneNote.Section;
         /**
-         *
          * Gets the ClassNotebookPageSource to the page.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly classNotebookPageSource: string;
         /**
-         *
          * The client url of the page. Read only
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly clientUrl: string;
         /**
-         *
          * Gets the ID of the page. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly id: string;
         /**
-         *
          * Gets or sets the indentation level of the page.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         pageLevel: number;
         /**
-         *
          * Gets or sets the title of the page.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         title: string;
         /**
-         *
          * The web url of the page. Read only
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly webUrl: string;
-        /** Sets multiple properties of an object at the same time. You can pass either a plain object with the appropriate properties, or another API object of the same type.
-         *
-         * @remarks
-         *
-         * This method has the following additional signature:
-         *
-         * `set(properties: OneNote.Page): void`
-         *
+        /**
+         * Sets multiple properties of an object at the same time. You can pass either a plain object with the appropriate properties, or another API object of the same type.
          * @param properties A JavaScript object with properties that are structured isomorphically to the properties of the object on which the method is called.
          * @param options Provides an option to suppress errors if the properties object tries to set any read-only properties.
          */
@@ -98600,9 +98590,9 @@ declare namespace OneNote {
         /** Sets multiple properties on the object at the same time, based on an existing loaded object. */
         set(properties: OneNote.Page): void;
         /**
-         *
          * Adds an Outline to the page at the specified position.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param left The left position of the top, left corner of the Outline.
@@ -98611,55 +98601,55 @@ declare namespace OneNote {
          */
         addOutline(left: number, top: number, html: string): OneNote.Outline;
         /**
-         *
          * Return a json string with node id and content in html format.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         analyzePage(): OfficeExtension.ClientResult<string>;
         /**
-         *
          * Inserts a new page with translated content.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param translatedContent Translated content of the page
          */
         applyTranslation(translatedContent: string): void;
         /**
-         *
          * Copies this page to specified section.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param destinationSection The section to copy this page to.
          */
         copyToSection(destinationSection: OneNote.Section): OneNote.Page;
         /**
-         *
          * Copies this page to specified section and sets ClassNotebookPageSource.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         copyToSectionAndSetClassNotebookPageSource(destinationSection: OneNote.Section): OneNote.Page;
         /**
-         *
          * Gets the REST API ID.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         getRestApiId(): OfficeExtension.ClientResult<string>;
         /**
-         *
          * Does the page has content title.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         hasTitleContent(): OfficeExtension.ClientResult<boolean>;
         /**
-         *
          * Inserts a new page before or after the current page.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param location The location of the new page relative to the current page.
@@ -98667,9 +98657,9 @@ declare namespace OneNote {
          */
         insertPageAsSibling(location: OneNote.InsertLocation, title: string): OneNote.Page;
         /**
-         *
          * Inserts a new page before or after the current page.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param location The location of the new page relative to the current page.
@@ -98677,32 +98667,32 @@ declare namespace OneNote {
          */
         insertPageAsSibling(location: "Before" | "After", title: string): OneNote.Page;
         /**
-         * Queues up a command to load the specified properties of the object. You must call "context.sync()" before reading the properties.
-         *
-         * @remarks
-         *
-         * In addition to this signature, this method has the following signatures:
-         *
-         * `load(option?: string | string[]): OneNote.Page` - Where option is a comma-delimited string or an array of strings that specify the properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; }): OneNote.Page` - Where option.select is a comma-delimited string that specifies the properties to load, and options.expand is a comma-delimited string that specifies the navigation properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; top?: number; skip?: number }): OneNote.Page` - Only available on collection types. It is similar to the preceding signature. Option.top specifies the maximum number of collection items that can be included in the result. Option.skip specifies the number of items that are to be skipped and not included in the result. If option.top is specified, the result set will start after skipping the specified number of items.
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
          *
          * @param options Provides options for which properties of the object to load.
          */
-        load(option?: OneNote.Interfaces.PageLoadOptions): OneNote.Page;
-        load(option?: string | string[]): OneNote.Page;
-        load(option?: {
+        load(options?: OneNote.Interfaces.PageLoadOptions): OneNote.Page;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): OneNote.Page;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: {
             select?: string;
             expand?: string;
         }): OneNote.Page;
         /**
-         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for context.trackedObjects.add(thisObject). If you are using this object across ".sync" calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
+         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for `context.trackedObjects.add(thisObject)`. If you are using this object across `.sync` calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
          */
         track(): OneNote.Page;
         /**
-         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for context.trackedObjects.remove(thisObject). Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call "context.sync()" before the memory release takes effect.
+         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for `context.trackedObjects.remove(thisObject)`. Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call `context.sync()` before the memory release takes effect.
          */
         untrack(): OneNote.Page;
         /**
@@ -98712,9 +98702,9 @@ declare namespace OneNote {
         toJSON(): OneNote.Interfaces.PageData;
     }
     /**
-     *
      * Represents a collection of pages.
      *
+     * @remarks
      * [Api set: OneNoteApi 1.1]
      */
     class PageCollection extends OfficeExtension.ClientObject {
@@ -98723,63 +98713,63 @@ declare namespace OneNote {
         /** Gets the loaded child items in this collection. */
         readonly items: OneNote.Page[];
         /**
-         *
          * Returns the number of pages in the collection. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly count: number;
         /**
-         *
          * Gets the collection of pages with the specified title.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param title The title of the page.
          */
         getByTitle(title: string): OneNote.PageCollection;
         /**
-         *
          * Gets a page by ID or by its index in the collection. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param index The ID of the page, or the index location of the page in the collection.
          */
         getItem(index: number | string): OneNote.Page;
         /**
-         *
          * Gets a page on its position in the collection.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param index Index value of the object to be retrieved. Zero-indexed.
          */
         getItemAt(index: number): OneNote.Page;
         /**
-         * Queues up a command to load the specified properties of the object. You must call "context.sync()" before reading the properties.
-         *
-         * @remarks
-         *
-         * In addition to this signature, this method has the following signatures:
-         *
-         * `load(option?: string | string[]): OneNote.PageCollection` - Where option is a comma-delimited string or an array of strings that specify the properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; }): OneNote.PageCollection` - Where option.select is a comma-delimited string that specifies the properties to load, and options.expand is a comma-delimited string that specifies the navigation properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; top?: number; skip?: number }): OneNote.PageCollection` - Only available on collection types. It is similar to the preceding signature. Option.top specifies the maximum number of collection items that can be included in the result. Option.skip specifies the number of items that are to be skipped and not included in the result. If option.top is specified, the result set will start after skipping the specified number of items.
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
          *
          * @param options Provides options for which properties of the object to load.
          */
-        load(option?: OneNote.Interfaces.PageCollectionLoadOptions & OneNote.Interfaces.CollectionLoadOptions): OneNote.PageCollection;
-        load(option?: string | string[]): OneNote.PageCollection;
-        load(option?: OfficeExtension.LoadOption): OneNote.PageCollection;
+        load(options?: OneNote.Interfaces.PageCollectionLoadOptions & OneNote.Interfaces.CollectionLoadOptions): OneNote.PageCollection;
         /**
-         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for context.trackedObjects.add(thisObject). If you are using this object across ".sync" calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): OneNote.PageCollection;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: OfficeExtension.LoadOption): OneNote.PageCollection;
+        /**
+         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for `context.trackedObjects.add(thisObject)`. If you are using this object across `.sync` calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
          */
         track(): OneNote.PageCollection;
         /**
-         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for context.trackedObjects.remove(thisObject). Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call "context.sync()" before the memory release takes effect.
+         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for `context.trackedObjects.remove(thisObject)`. Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call `context.sync()` before the memory release takes effect.
          */
         untrack(): OneNote.PageCollection;
         /**
@@ -98789,78 +98779,72 @@ declare namespace OneNote {
         toJSON(): OneNote.Interfaces.PageCollectionData;
     }
     /**
-     *
      * Represents a region on a page that contains top-level content types such as Outline or Image. A PageContent object can be assigned an XY position.
      *
+     * @remarks
      * [Api set: OneNoteApi 1.1]
      */
     class PageContent extends OfficeExtension.ClientObject {
         /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
         context: RequestContext;
         /**
-         *
          * Gets the Image in the PageContent object. Throws an exception if PageContentType is not Image.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly image: OneNote.Image;
         /**
-         *
          * Gets the ink in the PageContent object. Throws an exception if PageContentType is not Ink.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly ink: OneNote.FloatingInk;
         /**
-         *
          * Gets the Outline in the PageContent object. Throws an exception if PageContentType is not Outline.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly outline: OneNote.Outline;
         /**
-         *
          * Gets the page that contains the PageContent object. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly parentPage: OneNote.Page;
         /**
-         *
          * Gets the ID of the PageContent object. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly id: string;
         /**
-         *
          * Gets or sets the left (X-axis) position of the PageContent object.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         left: number;
         /**
-         *
          * Gets or sets the top (Y-axis) position of the PageContent object.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         top: number;
         /**
-         *
          * Gets the type of the PageContent object. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly type: OneNote.PageContentType | "Outline" | "Image" | "Ink" | "Other";
-        /** Sets multiple properties of an object at the same time. You can pass either a plain object with the appropriate properties, or another API object of the same type.
-         *
-         * @remarks
-         *
-         * This method has the following additional signature:
-         *
-         * `set(properties: OneNote.PageContent): void`
-         *
+        /**
+         * Sets multiple properties of an object at the same time. You can pass either a plain object with the appropriate properties, or another API object of the same type.
          * @param properties A JavaScript object with properties that are structured isomorphically to the properties of the object on which the method is called.
          * @param options Provides an option to suppress errors if the properties object tries to set any read-only properties.
          */
@@ -98868,39 +98852,39 @@ declare namespace OneNote {
         /** Sets multiple properties on the object at the same time, based on an existing loaded object. */
         set(properties: OneNote.PageContent): void;
         /**
-         *
          * Deletes the PageContent object.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         delete(): void;
         /**
-         * Queues up a command to load the specified properties of the object. You must call "context.sync()" before reading the properties.
-         *
-         * @remarks
-         *
-         * In addition to this signature, this method has the following signatures:
-         *
-         * `load(option?: string | string[]): OneNote.PageContent` - Where option is a comma-delimited string or an array of strings that specify the properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; }): OneNote.PageContent` - Where option.select is a comma-delimited string that specifies the properties to load, and options.expand is a comma-delimited string that specifies the navigation properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; top?: number; skip?: number }): OneNote.PageContent` - Only available on collection types. It is similar to the preceding signature. Option.top specifies the maximum number of collection items that can be included in the result. Option.skip specifies the number of items that are to be skipped and not included in the result. If option.top is specified, the result set will start after skipping the specified number of items.
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
          *
          * @param options Provides options for which properties of the object to load.
          */
-        load(option?: OneNote.Interfaces.PageContentLoadOptions): OneNote.PageContent;
-        load(option?: string | string[]): OneNote.PageContent;
-        load(option?: {
+        load(options?: OneNote.Interfaces.PageContentLoadOptions): OneNote.PageContent;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): OneNote.PageContent;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: {
             select?: string;
             expand?: string;
         }): OneNote.PageContent;
         /**
-         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for context.trackedObjects.add(thisObject). If you are using this object across ".sync" calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
+         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for `context.trackedObjects.add(thisObject)`. If you are using this object across `.sync` calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
          */
         track(): OneNote.PageContent;
         /**
-         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for context.trackedObjects.remove(thisObject). Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call "context.sync()" before the memory release takes effect.
+         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for `context.trackedObjects.remove(thisObject)`. Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call `context.sync()` before the memory release takes effect.
          */
         untrack(): OneNote.PageContent;
         /**
@@ -98910,9 +98894,9 @@ declare namespace OneNote {
         toJSON(): OneNote.Interfaces.PageContentData;
     }
     /**
-     *
      * Represents the contents of a page, as a collection of PageContent objects.
      *
+     * @remarks
      * [Api set: OneNoteApi 1.1]
      */
     class PageContentCollection extends OfficeExtension.ClientObject {
@@ -98921,54 +98905,54 @@ declare namespace OneNote {
         /** Gets the loaded child items in this collection. */
         readonly items: OneNote.PageContent[];
         /**
-         *
          * Returns the number of page contents in the collection. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly count: number;
         /**
-         *
          * Gets a PageContent object by ID or by its index in the collection. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param index The ID of the PageContent object, or the index location of the PageContent object in the collection.
          */
         getItem(index: number | string): OneNote.PageContent;
         /**
-         *
          * Gets a page content on its position in the collection.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param index Index value of the object to be retrieved. Zero-indexed.
          */
         getItemAt(index: number): OneNote.PageContent;
         /**
-         * Queues up a command to load the specified properties of the object. You must call "context.sync()" before reading the properties.
-         *
-         * @remarks
-         *
-         * In addition to this signature, this method has the following signatures:
-         *
-         * `load(option?: string | string[]): OneNote.PageContentCollection` - Where option is a comma-delimited string or an array of strings that specify the properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; }): OneNote.PageContentCollection` - Where option.select is a comma-delimited string that specifies the properties to load, and options.expand is a comma-delimited string that specifies the navigation properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; top?: number; skip?: number }): OneNote.PageContentCollection` - Only available on collection types. It is similar to the preceding signature. Option.top specifies the maximum number of collection items that can be included in the result. Option.skip specifies the number of items that are to be skipped and not included in the result. If option.top is specified, the result set will start after skipping the specified number of items.
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
          *
          * @param options Provides options for which properties of the object to load.
          */
-        load(option?: OneNote.Interfaces.PageContentCollectionLoadOptions & OneNote.Interfaces.CollectionLoadOptions): OneNote.PageContentCollection;
-        load(option?: string | string[]): OneNote.PageContentCollection;
-        load(option?: OfficeExtension.LoadOption): OneNote.PageContentCollection;
+        load(options?: OneNote.Interfaces.PageContentCollectionLoadOptions & OneNote.Interfaces.CollectionLoadOptions): OneNote.PageContentCollection;
         /**
-         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for context.trackedObjects.add(thisObject). If you are using this object across ".sync" calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): OneNote.PageContentCollection;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: OfficeExtension.LoadOption): OneNote.PageContentCollection;
+        /**
+         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for `context.trackedObjects.add(thisObject)`. If you are using this object across `.sync` calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
          */
         track(): OneNote.PageContentCollection;
         /**
-         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for context.trackedObjects.remove(thisObject). Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call "context.sync()" before the memory release takes effect.
+         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for `context.trackedObjects.remove(thisObject)`. Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call `context.sync()` before the memory release takes effect.
          */
         untrack(): OneNote.PageContentCollection;
         /**
@@ -98978,48 +98962,48 @@ declare namespace OneNote {
         toJSON(): OneNote.Interfaces.PageContentCollectionData;
     }
     /**
-     *
      * Represents a container for Paragraph objects.
      *
+     * @remarks
      * [Api set: OneNoteApi 1.1]
      */
     class Outline extends OfficeExtension.ClientObject {
         /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
         context: RequestContext;
         /**
-         *
          * Gets the PageContent object that contains the Outline. This object defines the position of the Outline on the page. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly pageContent: OneNote.PageContent;
         /**
-         *
          * Gets the collection of Paragraph objects in the Outline. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly paragraphs: OneNote.ParagraphCollection;
         /**
-         *
          * Gets the ID of the Outline object. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly id: string;
         /**
-         *
          * Adds the specified HTML to the bottom of the Outline.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param html The HTML string to append. See {@link https://docs.microsoft.com/office/dev/add-ins/onenote/onenote-add-ins-page-content#supported-html | Supported HTML} for the OneNote add-ins JavaScript API.
          */
         appendHtml(html: string): void;
         /**
-         *
          * Adds the specified image to the bottom of the Outline.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param base64EncodedImage HTML string to append.
@@ -99028,18 +99012,18 @@ declare namespace OneNote {
          */
         appendImage(base64EncodedImage: string, width: number, height: number): OneNote.Image;
         /**
-         *
          * Adds the specified text to the bottom of the Outline.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param paragraphText HTML string to append.
          */
         appendRichText(paragraphText: string): OneNote.RichText;
         /**
-         *
          * Adds a table with the specified number of rows and columns to the bottom of the outline.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param rowCount Required. The number of rows in the table.
@@ -99048,39 +99032,39 @@ declare namespace OneNote {
          */
         appendTable(rowCount: number, columnCount: number, values?: string[][]): OneNote.Table;
         /**
-         *
          * Check if the outline is title outline.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         isTitle(): OfficeExtension.ClientResult<boolean>;
         /**
-         * Queues up a command to load the specified properties of the object. You must call "context.sync()" before reading the properties.
-         *
-         * @remarks
-         *
-         * In addition to this signature, this method has the following signatures:
-         *
-         * `load(option?: string | string[]): OneNote.Outline` - Where option is a comma-delimited string or an array of strings that specify the properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; }): OneNote.Outline` - Where option.select is a comma-delimited string that specifies the properties to load, and options.expand is a comma-delimited string that specifies the navigation properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; top?: number; skip?: number }): OneNote.Outline` - Only available on collection types. It is similar to the preceding signature. Option.top specifies the maximum number of collection items that can be included in the result. Option.skip specifies the number of items that are to be skipped and not included in the result. If option.top is specified, the result set will start after skipping the specified number of items.
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
          *
          * @param options Provides options for which properties of the object to load.
          */
-        load(option?: OneNote.Interfaces.OutlineLoadOptions): OneNote.Outline;
-        load(option?: string | string[]): OneNote.Outline;
-        load(option?: {
+        load(options?: OneNote.Interfaces.OutlineLoadOptions): OneNote.Outline;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): OneNote.Outline;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: {
             select?: string;
             expand?: string;
         }): OneNote.Outline;
         /**
-         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for context.trackedObjects.add(thisObject). If you are using this object across ".sync" calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
+         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for `context.trackedObjects.add(thisObject)`. If you are using this object across `.sync` calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
          */
         track(): OneNote.Outline;
         /**
-         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for context.trackedObjects.remove(thisObject). Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call "context.sync()" before the memory release takes effect.
+         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for `context.trackedObjects.remove(thisObject)`. Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call `context.sync()` before the memory release takes effect.
          */
         untrack(): OneNote.Outline;
         /**
@@ -99090,106 +99074,100 @@ declare namespace OneNote {
         toJSON(): OneNote.Interfaces.OutlineData;
     }
     /**
-     *
      * A container for the visible content on a page. A Paragraph can contain any one ParagraphType type of content.
      *
+     * @remarks
      * [Api set: OneNoteApi 1.1]
      */
     class Paragraph extends OfficeExtension.ClientObject {
         /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
         context: RequestContext;
         /**
-         *
          * Gets the Image object in the Paragraph. Throws an exception if ParagraphType is not Image. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly image: OneNote.Image;
         /**
-         *
          * Gets the Ink collection in the Paragraph. Throws an exception if ParagraphType is not Ink. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly inkWords: OneNote.InkWordCollection;
         /**
-         *
          * Gets the Outline object that contains the Paragraph. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly outline: OneNote.Outline;
         /**
-         *
          * The collection of paragraphs under this paragraph. Read only
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly paragraphs: OneNote.ParagraphCollection;
         /**
-         *
          * Gets the parent paragraph object. Throws if a parent paragraph does not exist. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly parentParagraph: OneNote.Paragraph;
         /**
-         *
          * Gets the parent paragraph object. Returns null if a parent paragraph does not exist. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly parentParagraphOrNull: OneNote.Paragraph;
         /**
-         *
          * Gets the TableCell object that contains the Paragraph if one exists. If parent is not a TableCell, throws ItemNotFound. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly parentTableCell: OneNote.TableCell;
         /**
-         *
          * Gets the TableCell object that contains the Paragraph if one exists. If parent is not a TableCell, returns null. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly parentTableCellOrNull: OneNote.TableCell;
         /**
-         *
          * Gets the RichText object in the Paragraph. Throws an exception if ParagraphType is not RichText. Read-only
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly richText: OneNote.RichText;
         /**
-         *
          * Gets the Table object in the Paragraph. Throws an exception if ParagraphType is not Table. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly table: OneNote.Table;
         /**
-         *
          * Gets the ID of the Paragraph object. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly id: string;
         /**
-         *
          * Gets the type of the Paragraph object. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly type: OneNote.ParagraphType | "RichText" | "Image" | "Table" | "Ink" | "Other";
-        /** Sets multiple properties of an object at the same time. You can pass either a plain object with the appropriate properties, or another API object of the same type.
-         *
-         * @remarks
-         *
-         * This method has the following additional signature:
-         *
-         * `set(properties: OneNote.Paragraph): void`
-         *
+        /**
+         * Sets multiple properties of an object at the same time. You can pass either a plain object with the appropriate properties, or another API object of the same type.
          * @param properties A JavaScript object with properties that are structured isomorphically to the properties of the object on which the method is called.
          * @param options Provides an option to suppress errors if the properties object tries to set any read-only properties.
          */
@@ -99197,9 +99175,9 @@ declare namespace OneNote {
         /** Sets multiple properties on the object at the same time, based on an existing loaded object. */
         set(properties: OneNote.Paragraph): void;
         /**
-         *
          * Add NoteTag to the paragraph.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param type The type of the NoteTag.
@@ -99207,9 +99185,9 @@ declare namespace OneNote {
          */
         addNoteTag(type: OneNote.NoteTagType, status: OneNote.NoteTagStatus): OneNote.NoteTag;
         /**
-         *
          * Add NoteTag to the paragraph.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param type The type of the NoteTag.
@@ -99217,23 +99195,23 @@ declare namespace OneNote {
          */
         addNoteTag(type: "Unknown" | "ToDo" | "Important" | "Question" | "Contact" | "Address" | "PhoneNumber" | "Website" | "Idea" | "Critical" | "ToDoPriority1" | "ToDoPriority2", status: "Unknown" | "Normal" | "Completed" | "Disabled" | "OutlookTask" | "TaskNotSyncedYet" | "TaskRemoved"): OneNote.NoteTag;
         /**
-         *
          * Deletes the paragraph
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         delete(): void;
         /**
-         *
          * Get list information of paragraph
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         getParagraphInfo(): OfficeExtension.ClientResult<OneNote.ParagraphInfo>;
         /**
-         *
          * Inserts the specified HTML content
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param insertLocation The location of new contents relative to the current Paragraph.
@@ -99241,9 +99219,9 @@ declare namespace OneNote {
          */
         insertHtmlAsSibling(insertLocation: OneNote.InsertLocation, html: string): void;
         /**
-         *
          * Inserts the specified HTML content
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param insertLocation The location of new contents relative to the current Paragraph.
@@ -99251,9 +99229,9 @@ declare namespace OneNote {
          */
         insertHtmlAsSibling(insertLocation: "Before" | "After", html: string): void;
         /**
-         *
          * Inserts the image at the specified insert location..
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param insertLocation The location of the table relative to the current Paragraph.
@@ -99263,9 +99241,9 @@ declare namespace OneNote {
          */
         insertImageAsSibling(insertLocation: OneNote.InsertLocation, base64EncodedImage: string, width: number, height: number): OneNote.Image;
         /**
-         *
          * Inserts the image at the specified insert location..
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param insertLocation The location of the table relative to the current Paragraph.
@@ -99275,9 +99253,9 @@ declare namespace OneNote {
          */
         insertImageAsSibling(insertLocation: "Before" | "After", base64EncodedImage: string, width: number, height: number): OneNote.Image;
         /**
-         *
          * Inserts the paragraph text at the specifiec insert location.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param insertLocation The location of the table relative to the current Paragraph.
@@ -99285,9 +99263,9 @@ declare namespace OneNote {
          */
         insertRichTextAsSibling(insertLocation: OneNote.InsertLocation, paragraphText: string): OneNote.RichText;
         /**
-         *
          * Inserts the paragraph text at the specifiec insert location.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param insertLocation The location of the table relative to the current Paragraph.
@@ -99295,9 +99273,9 @@ declare namespace OneNote {
          */
         insertRichTextAsSibling(insertLocation: "Before" | "After", paragraphText: string): OneNote.RichText;
         /**
-         *
          * Adds a table with the specified number of rows and columns before or after the current paragraph.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param insertLocation The location of the table relative to the current Paragraph.
@@ -99307,9 +99285,9 @@ declare namespace OneNote {
          */
         insertTableAsSibling(insertLocation: OneNote.InsertLocation, rowCount: number, columnCount: number, values?: string[][]): OneNote.Table;
         /**
-         *
          * Adds a table with the specified number of rows and columns before or after the current paragraph.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param insertLocation The location of the table relative to the current Paragraph.
@@ -99319,32 +99297,32 @@ declare namespace OneNote {
          */
         insertTableAsSibling(insertLocation: "Before" | "After", rowCount: number, columnCount: number, values?: string[][]): OneNote.Table;
         /**
-         * Queues up a command to load the specified properties of the object. You must call "context.sync()" before reading the properties.
-         *
-         * @remarks
-         *
-         * In addition to this signature, this method has the following signatures:
-         *
-         * `load(option?: string | string[]): OneNote.Paragraph` - Where option is a comma-delimited string or an array of strings that specify the properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; }): OneNote.Paragraph` - Where option.select is a comma-delimited string that specifies the properties to load, and options.expand is a comma-delimited string that specifies the navigation properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; top?: number; skip?: number }): OneNote.Paragraph` - Only available on collection types. It is similar to the preceding signature. Option.top specifies the maximum number of collection items that can be included in the result. Option.skip specifies the number of items that are to be skipped and not included in the result. If option.top is specified, the result set will start after skipping the specified number of items.
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
          *
          * @param options Provides options for which properties of the object to load.
          */
-        load(option?: OneNote.Interfaces.ParagraphLoadOptions): OneNote.Paragraph;
-        load(option?: string | string[]): OneNote.Paragraph;
-        load(option?: {
+        load(options?: OneNote.Interfaces.ParagraphLoadOptions): OneNote.Paragraph;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): OneNote.Paragraph;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: {
             select?: string;
             expand?: string;
         }): OneNote.Paragraph;
         /**
-         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for context.trackedObjects.add(thisObject). If you are using this object across ".sync" calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
+         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for `context.trackedObjects.add(thisObject)`. If you are using this object across `.sync` calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
          */
         track(): OneNote.Paragraph;
         /**
-         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for context.trackedObjects.remove(thisObject). Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call "context.sync()" before the memory release takes effect.
+         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for `context.trackedObjects.remove(thisObject)`. Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call `context.sync()` before the memory release takes effect.
          */
         untrack(): OneNote.Paragraph;
         /**
@@ -99354,9 +99332,9 @@ declare namespace OneNote {
         toJSON(): OneNote.Interfaces.ParagraphData;
     }
     /**
-     *
      * Represents a collection of Paragraph objects.
      *
+     * @remarks
      * [Api set: OneNoteApi 1.1]
      */
     class ParagraphCollection extends OfficeExtension.ClientObject {
@@ -99365,54 +99343,54 @@ declare namespace OneNote {
         /** Gets the loaded child items in this collection. */
         readonly items: OneNote.Paragraph[];
         /**
-         *
          * Returns the number of paragraphs in the page. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly count: number;
         /**
-         *
          * Gets a Paragraph object by ID or by its index in the collection. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param index The ID of the Paragraph object, or the index location of the Paragraph object in the collection.
          */
         getItem(index: number | string): OneNote.Paragraph;
         /**
-         *
          * Gets a paragraph on its position in the collection.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param index Index value of the object to be retrieved. Zero-indexed.
          */
         getItemAt(index: number): OneNote.Paragraph;
         /**
-         * Queues up a command to load the specified properties of the object. You must call "context.sync()" before reading the properties.
-         *
-         * @remarks
-         *
-         * In addition to this signature, this method has the following signatures:
-         *
-         * `load(option?: string | string[]): OneNote.ParagraphCollection` - Where option is a comma-delimited string or an array of strings that specify the properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; }): OneNote.ParagraphCollection` - Where option.select is a comma-delimited string that specifies the properties to load, and options.expand is a comma-delimited string that specifies the navigation properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; top?: number; skip?: number }): OneNote.ParagraphCollection` - Only available on collection types. It is similar to the preceding signature. Option.top specifies the maximum number of collection items that can be included in the result. Option.skip specifies the number of items that are to be skipped and not included in the result. If option.top is specified, the result set will start after skipping the specified number of items.
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
          *
          * @param options Provides options for which properties of the object to load.
          */
-        load(option?: OneNote.Interfaces.ParagraphCollectionLoadOptions & OneNote.Interfaces.CollectionLoadOptions): OneNote.ParagraphCollection;
-        load(option?: string | string[]): OneNote.ParagraphCollection;
-        load(option?: OfficeExtension.LoadOption): OneNote.ParagraphCollection;
+        load(options?: OneNote.Interfaces.ParagraphCollectionLoadOptions & OneNote.Interfaces.CollectionLoadOptions): OneNote.ParagraphCollection;
         /**
-         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for context.trackedObjects.add(thisObject). If you are using this object across ".sync" calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): OneNote.ParagraphCollection;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: OfficeExtension.LoadOption): OneNote.ParagraphCollection;
+        /**
+         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for `context.trackedObjects.add(thisObject)`. If you are using this object across `.sync` calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
          */
         track(): OneNote.ParagraphCollection;
         /**
-         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for context.trackedObjects.remove(thisObject). Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call "context.sync()" before the memory release takes effect.
+         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for `context.trackedObjects.remove(thisObject)`. Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call `context.sync()` before the memory release takes effect.
          */
         untrack(): OneNote.ParagraphCollection;
         /**
@@ -99422,62 +99400,62 @@ declare namespace OneNote {
         toJSON(): OneNote.Interfaces.ParagraphCollectionData;
     }
     /**
-     *
      * A container for the NoteTag in a paragraph.
      *
+     * @remarks
      * [Api set: OneNoteApi 1.1]
      */
     class NoteTag extends OfficeExtension.ClientObject {
         /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
         context: RequestContext;
         /**
+         * Gets the Id of the NoteTag object. Read-only.
          *
-         * Gets the ID of the NoteTag object. Read-only.
-         *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly id: string;
         /**
-         *
          * Gets the status of the NoteTag object. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly status: OneNote.NoteTagStatus | "Unknown" | "Normal" | "Completed" | "Disabled" | "OutlookTask" | "TaskNotSyncedYet" | "TaskRemoved";
         /**
-         *
          * Gets the type of the NoteTag object. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly type: OneNote.NoteTagType | "Unknown" | "ToDo" | "Important" | "Question" | "Contact" | "Address" | "PhoneNumber" | "Website" | "Idea" | "Critical" | "ToDoPriority1" | "ToDoPriority2";
         /**
-         * Queues up a command to load the specified properties of the object. You must call "context.sync()" before reading the properties.
-         *
-         * @remarks
-         *
-         * In addition to this signature, this method has the following signatures:
-         *
-         * `load(option?: string | string[]): OneNote.NoteTag` - Where option is a comma-delimited string or an array of strings that specify the properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; }): OneNote.NoteTag` - Where option.select is a comma-delimited string that specifies the properties to load, and options.expand is a comma-delimited string that specifies the navigation properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; top?: number; skip?: number }): OneNote.NoteTag` - Only available on collection types. It is similar to the preceding signature. Option.top specifies the maximum number of collection items that can be included in the result. Option.skip specifies the number of items that are to be skipped and not included in the result. If option.top is specified, the result set will start after skipping the specified number of items.
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
          *
          * @param options Provides options for which properties of the object to load.
          */
-        load(option?: OneNote.Interfaces.NoteTagLoadOptions): OneNote.NoteTag;
-        load(option?: string | string[]): OneNote.NoteTag;
-        load(option?: {
+        load(options?: OneNote.Interfaces.NoteTagLoadOptions): OneNote.NoteTag;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): OneNote.NoteTag;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: {
             select?: string;
             expand?: string;
         }): OneNote.NoteTag;
         /**
-         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for context.trackedObjects.add(thisObject). If you are using this object across ".sync" calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
+         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for `context.trackedObjects.add(thisObject)`. If you are using this object across `.sync` calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
          */
         track(): OneNote.NoteTag;
         /**
-         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for context.trackedObjects.remove(thisObject). Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call "context.sync()" before the memory release takes effect.
+         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for `context.trackedObjects.remove(thisObject)`. Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call `context.sync()` before the memory release takes effect.
          */
         untrack(): OneNote.NoteTag;
         /**
@@ -99487,77 +99465,84 @@ declare namespace OneNote {
         toJSON(): OneNote.Interfaces.NoteTagData;
     }
     /**
-     *
      * Represents a RichText object in a Paragraph.
      *
+     * @remarks
      * [Api set: OneNoteApi 1.1]
      */
     class RichText extends OfficeExtension.ClientObject {
         /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
         context: RequestContext;
         /**
-         *
          * Gets the Paragraph object that contains the RichText object. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly paragraph: OneNote.Paragraph;
         /**
-         *
          * Gets the ID of the RichText object. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly id: string;
         /**
-         *
          * The language id of the text. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly languageId: string;
         /**
+         * Gets the text style of the RichText object. Read-only.
          *
+         * @remarks
+         * [Api set: OneNoteApi 1.8]
+         */
+        readonly style: OneNote.ParagraphStyle;
+        /**
          * Gets the text content of the RichText object. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly text: string;
         /**
-         *
          * Get the HTML of the rich text
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          * @returns The html of the rich text
          */
         getHtml(): OfficeExtension.ClientResult<string>;
         /**
-         * Queues up a command to load the specified properties of the object. You must call "context.sync()" before reading the properties.
-         *
-         * @remarks
-         *
-         * In addition to this signature, this method has the following signatures:
-         *
-         * `load(option?: string | string[]): OneNote.RichText` - Where option is a comma-delimited string or an array of strings that specify the properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; }): OneNote.RichText` - Where option.select is a comma-delimited string that specifies the properties to load, and options.expand is a comma-delimited string that specifies the navigation properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; top?: number; skip?: number }): OneNote.RichText` - Only available on collection types. It is similar to the preceding signature. Option.top specifies the maximum number of collection items that can be included in the result. Option.skip specifies the number of items that are to be skipped and not included in the result. If option.top is specified, the result set will start after skipping the specified number of items.
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
          *
          * @param options Provides options for which properties of the object to load.
          */
-        load(option?: OneNote.Interfaces.RichTextLoadOptions): OneNote.RichText;
-        load(option?: string | string[]): OneNote.RichText;
-        load(option?: {
+        load(options?: OneNote.Interfaces.RichTextLoadOptions): OneNote.RichText;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): OneNote.RichText;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: {
             select?: string;
             expand?: string;
         }): OneNote.RichText;
         /**
-         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for context.trackedObjects.add(thisObject). If you are using this object across ".sync" calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
+         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for `context.trackedObjects.add(thisObject)`. If you are using this object across `.sync` calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
          */
         track(): OneNote.RichText;
         /**
-         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for context.trackedObjects.remove(thisObject). Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call "context.sync()" before the memory release takes effect.
+         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for `context.trackedObjects.remove(thisObject)`. Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call `context.sync()` before the memory release takes effect.
          */
         untrack(): OneNote.RichText;
         /**
@@ -99567,78 +99552,72 @@ declare namespace OneNote {
         toJSON(): OneNote.Interfaces.RichTextData;
     }
     /**
-     *
      * Represents an Image. An Image can be a direct child of a PageContent object or a Paragraph object.
      *
+     * @remarks
      * [Api set: OneNoteApi 1.1]
      */
     class Image extends OfficeExtension.ClientObject {
         /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
         context: RequestContext;
         /**
-         *
          * Gets the PageContent object that contains the Image. Throws if the Image is not a direct child of a PageContent. This object defines the position of the Image on the page. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly pageContent: OneNote.PageContent;
         /**
-         *
          * Gets the Paragraph object that contains the Image. Throws if the Image is not a direct child of a Paragraph. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly paragraph: OneNote.Paragraph;
         /**
-         *
          * Gets or sets the description of the Image.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         description: string;
         /**
-         *
          * Gets or sets the height of the Image layout.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         height: number;
         /**
-         *
          * Gets or sets the hyperlink of the Image.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         hyperlink: string;
         /**
-         *
          * Gets the ID of the Image object. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly id: string;
         /**
-         *
          * Gets the data obtained by OCR (Optical Character Recognition) of this Image, such as OCR text and language.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly ocrData: OneNote.ImageOcrData;
         /**
-         *
          * Gets or sets the width of the Image layout.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         width: number;
-        /** Sets multiple properties of an object at the same time. You can pass either a plain object with the appropriate properties, or another API object of the same type.
-         *
-         * @remarks
-         *
-         * This method has the following additional signature:
-         *
-         * `set(properties: OneNote.Image): void`
-         *
+        /**
+         * Sets multiple properties of an object at the same time. You can pass either a plain object with the appropriate properties, or another API object of the same type.
          * @param properties A JavaScript object with properties that are structured isomorphically to the properties of the object on which the method is called.
          * @param options Provides an option to suppress errors if the properties object tries to set any read-only properties.
          */
@@ -99646,40 +99625,40 @@ declare namespace OneNote {
         /** Sets multiple properties on the object at the same time, based on an existing loaded object. */
         set(properties: OneNote.Image): void;
         /**
-         *
          * Gets the base64-encoded binary representation of the Image.
-            Example: data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIA...
+                    Example: data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIA...
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         getBase64Image(): OfficeExtension.ClientResult<string>;
         /**
-         * Queues up a command to load the specified properties of the object. You must call "context.sync()" before reading the properties.
-         *
-         * @remarks
-         *
-         * In addition to this signature, this method has the following signatures:
-         *
-         * `load(option?: string | string[]): OneNote.Image` - Where option is a comma-delimited string or an array of strings that specify the properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; }): OneNote.Image` - Where option.select is a comma-delimited string that specifies the properties to load, and options.expand is a comma-delimited string that specifies the navigation properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; top?: number; skip?: number }): OneNote.Image` - Only available on collection types. It is similar to the preceding signature. Option.top specifies the maximum number of collection items that can be included in the result. Option.skip specifies the number of items that are to be skipped and not included in the result. If option.top is specified, the result set will start after skipping the specified number of items.
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
          *
          * @param options Provides options for which properties of the object to load.
          */
-        load(option?: OneNote.Interfaces.ImageLoadOptions): OneNote.Image;
-        load(option?: string | string[]): OneNote.Image;
-        load(option?: {
+        load(options?: OneNote.Interfaces.ImageLoadOptions): OneNote.Image;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): OneNote.Image;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: {
             select?: string;
             expand?: string;
         }): OneNote.Image;
         /**
-         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for context.trackedObjects.add(thisObject). If you are using this object across ".sync" calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
+         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for `context.trackedObjects.add(thisObject)`. If you are using this object across `.sync` calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
          */
         track(): OneNote.Image;
         /**
-         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for context.trackedObjects.remove(thisObject). Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call "context.sync()" before the memory release takes effect.
+         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for `context.trackedObjects.remove(thisObject)`. Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call `context.sync()` before the memory release takes effect.
          */
         untrack(): OneNote.Image;
         /**
@@ -99689,64 +99668,58 @@ declare namespace OneNote {
         toJSON(): OneNote.Interfaces.ImageData;
     }
     /**
-     *
      * Represents a table in a OneNote page.
      *
+     * @remarks
      * [Api set: OneNoteApi 1.1]
      */
     class Table extends OfficeExtension.ClientObject {
         /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
         context: RequestContext;
         /**
-         *
          * Gets the Paragraph object that contains the Table object. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly paragraph: OneNote.Paragraph;
         /**
-         *
          * Gets all of the table rows. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly rows: OneNote.TableRowCollection;
         /**
-         *
          * Gets or sets whether the borders are visible or not. True if they are visible, false if they are hidden.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         borderVisible: boolean;
         /**
-         *
          * Gets the number of columns in the table.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly columnCount: number;
         /**
-         *
          * Gets the ID of the table. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly id: string;
         /**
-         *
          * Gets the number of rows in the table.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly rowCount: number;
-        /** Sets multiple properties of an object at the same time. You can pass either a plain object with the appropriate properties, or another API object of the same type.
-         *
-         * @remarks
-         *
-         * This method has the following additional signature:
-         *
-         * `set(properties: OneNote.Table): void`
-         *
+        /**
+         * Sets multiple properties of an object at the same time. You can pass either a plain object with the appropriate properties, or another API object of the same type.
          * @param properties A JavaScript object with properties that are structured isomorphically to the properties of the object on which the method is called.
          * @param options Provides an option to suppress errors if the properties object tries to set any read-only properties.
          */
@@ -99754,34 +99727,34 @@ declare namespace OneNote {
         /** Sets multiple properties on the object at the same time, based on an existing loaded object. */
         set(properties: OneNote.Table): void;
         /**
-         *
          * Adds a column to the end of the table. Values, if specified, are set in the new column. Otherwise the column is empty.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param values Optional. Strings to insert in the new column, specified as an array. Must not have more values than rows in the table.
          */
         appendColumn(values?: string[]): void;
         /**
-         *
          * Adds a row to the end of the table. Values, if specified, are set in the new row. Otherwise the row is empty.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param values Optional. Strings to insert in the new row, specified as an array. Must not have more values than columns in the table.
          */
         appendRow(values?: string[]): OneNote.TableRow;
         /**
-         *
          * Clears the contents of the table.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         clear(): void;
         /**
-         *
          * Gets the table cell at a specified row and column.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param rowIndex The index of the row.
@@ -99789,9 +99762,9 @@ declare namespace OneNote {
          */
         getCell(rowIndex: number, cellIndex: number): OneNote.TableCell;
         /**
-         *
          * Inserts a column at the given index in the table. Values, if specified, are set in the new column. Otherwise the column is empty.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param index Index where the column will be inserted in the table.
@@ -99799,9 +99772,9 @@ declare namespace OneNote {
          */
         insertColumn(index: number, values?: string[]): void;
         /**
-         *
          * Inserts a row at the given index in the table. Values, if specified, are set in the new row. Otherwise the row is empty.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param index Index where the row will be inserted in the table.
@@ -99809,40 +99782,40 @@ declare namespace OneNote {
          */
         insertRow(index: number, values?: string[]): OneNote.TableRow;
         /**
-         *
          * Sets the shading color of all cells in the table.
-            The color code to set the cells to.
+                    The color code to set the cells to.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         setShadingColor(colorCode: string): void;
         /**
-         * Queues up a command to load the specified properties of the object. You must call "context.sync()" before reading the properties.
-         *
-         * @remarks
-         *
-         * In addition to this signature, this method has the following signatures:
-         *
-         * `load(option?: string | string[]): OneNote.Table` - Where option is a comma-delimited string or an array of strings that specify the properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; }): OneNote.Table` - Where option.select is a comma-delimited string that specifies the properties to load, and options.expand is a comma-delimited string that specifies the navigation properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; top?: number; skip?: number }): OneNote.Table` - Only available on collection types. It is similar to the preceding signature. Option.top specifies the maximum number of collection items that can be included in the result. Option.skip specifies the number of items that are to be skipped and not included in the result. If option.top is specified, the result set will start after skipping the specified number of items.
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
          *
          * @param options Provides options for which properties of the object to load.
          */
-        load(option?: OneNote.Interfaces.TableLoadOptions): OneNote.Table;
-        load(option?: string | string[]): OneNote.Table;
-        load(option?: {
+        load(options?: OneNote.Interfaces.TableLoadOptions): OneNote.Table;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): OneNote.Table;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: {
             select?: string;
             expand?: string;
         }): OneNote.Table;
         /**
-         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for context.trackedObjects.add(thisObject). If you are using this object across ".sync" calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
+         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for `context.trackedObjects.add(thisObject)`. If you are using this object across `.sync` calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
          */
         track(): OneNote.Table;
         /**
-         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for context.trackedObjects.remove(thisObject). Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call "context.sync()" before the memory release takes effect.
+         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for `context.trackedObjects.remove(thisObject)`. Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call `context.sync()` before the memory release takes effect.
          */
         untrack(): OneNote.Table;
         /**
@@ -99852,60 +99825,60 @@ declare namespace OneNote {
         toJSON(): OneNote.Interfaces.TableData;
     }
     /**
-     *
      * Represents a row in a table.
      *
+     * @remarks
      * [Api set: OneNoteApi 1.1]
      */
     class TableRow extends OfficeExtension.ClientObject {
         /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
         context: RequestContext;
         /**
-         *
          * Gets the cells in the row. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly cells: OneNote.TableCellCollection;
         /**
-         *
          * Gets the parent table. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly parentTable: OneNote.Table;
         /**
-         *
          * Gets the number of cells in the row. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly cellCount: number;
         /**
-         *
          * Gets the ID of the row. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly id: string;
         /**
-         *
          * Gets the index of the row in its parent table. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly rowIndex: number;
         /**
-         *
          * Clears the contents of the row.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         clear(): void;
         /**
-         *
          * Inserts a row before or after the current row.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param insertLocation Where the new rows should be inserted relative to the current row.
@@ -99913,9 +99886,9 @@ declare namespace OneNote {
          */
         insertRowAsSibling(insertLocation: OneNote.InsertLocation, values?: string[]): OneNote.TableRow;
         /**
-         *
          * Inserts a row before or after the current row.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param insertLocation Where the new rows should be inserted relative to the current row.
@@ -99923,40 +99896,40 @@ declare namespace OneNote {
          */
         insertRowAsSibling(insertLocation: "Before" | "After", values?: string[]): OneNote.TableRow;
         /**
-         *
          * Sets the shading color of all cells in the row.
-            The color code to set the cells to.
+                    The color code to set the cells to.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         setShadingColor(colorCode: string): void;
         /**
-         * Queues up a command to load the specified properties of the object. You must call "context.sync()" before reading the properties.
-         *
-         * @remarks
-         *
-         * In addition to this signature, this method has the following signatures:
-         *
-         * `load(option?: string | string[]): OneNote.TableRow` - Where option is a comma-delimited string or an array of strings that specify the properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; }): OneNote.TableRow` - Where option.select is a comma-delimited string that specifies the properties to load, and options.expand is a comma-delimited string that specifies the navigation properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; top?: number; skip?: number }): OneNote.TableRow` - Only available on collection types. It is similar to the preceding signature. Option.top specifies the maximum number of collection items that can be included in the result. Option.skip specifies the number of items that are to be skipped and not included in the result. If option.top is specified, the result set will start after skipping the specified number of items.
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
          *
          * @param options Provides options for which properties of the object to load.
          */
-        load(option?: OneNote.Interfaces.TableRowLoadOptions): OneNote.TableRow;
-        load(option?: string | string[]): OneNote.TableRow;
-        load(option?: {
+        load(options?: OneNote.Interfaces.TableRowLoadOptions): OneNote.TableRow;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): OneNote.TableRow;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: {
             select?: string;
             expand?: string;
         }): OneNote.TableRow;
         /**
-         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for context.trackedObjects.add(thisObject). If you are using this object across ".sync" calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
+         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for `context.trackedObjects.add(thisObject)`. If you are using this object across `.sync` calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
          */
         track(): OneNote.TableRow;
         /**
-         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for context.trackedObjects.remove(thisObject). Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call "context.sync()" before the memory release takes effect.
+         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for `context.trackedObjects.remove(thisObject)`. Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call `context.sync()` before the memory release takes effect.
          */
         untrack(): OneNote.TableRow;
         /**
@@ -99966,9 +99939,9 @@ declare namespace OneNote {
         toJSON(): OneNote.Interfaces.TableRowData;
     }
     /**
-     *
      * Contains a collection of TableRow objects.
      *
+     * @remarks
      * [Api set: OneNoteApi 1.1]
      */
     class TableRowCollection extends OfficeExtension.ClientObject {
@@ -99977,54 +99950,54 @@ declare namespace OneNote {
         /** Gets the loaded child items in this collection. */
         readonly items: OneNote.TableRow[];
         /**
-         *
          * Returns the number of table rows in this collection. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly count: number;
         /**
-         *
          * Gets a table row object by ID or by its index in the collection. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param index A number that identifies the index location of a table row object.
          */
         getItem(index: number | string): OneNote.TableRow;
         /**
-         *
          * Gets a table row at its position in the collection.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param index Index value of the object to be retrieved. Zero-indexed.
          */
         getItemAt(index: number): OneNote.TableRow;
         /**
-         * Queues up a command to load the specified properties of the object. You must call "context.sync()" before reading the properties.
-         *
-         * @remarks
-         *
-         * In addition to this signature, this method has the following signatures:
-         *
-         * `load(option?: string | string[]): OneNote.TableRowCollection` - Where option is a comma-delimited string or an array of strings that specify the properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; }): OneNote.TableRowCollection` - Where option.select is a comma-delimited string that specifies the properties to load, and options.expand is a comma-delimited string that specifies the navigation properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; top?: number; skip?: number }): OneNote.TableRowCollection` - Only available on collection types. It is similar to the preceding signature. Option.top specifies the maximum number of collection items that can be included in the result. Option.skip specifies the number of items that are to be skipped and not included in the result. If option.top is specified, the result set will start after skipping the specified number of items.
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
          *
          * @param options Provides options for which properties of the object to load.
          */
-        load(option?: OneNote.Interfaces.TableRowCollectionLoadOptions & OneNote.Interfaces.CollectionLoadOptions): OneNote.TableRowCollection;
-        load(option?: string | string[]): OneNote.TableRowCollection;
-        load(option?: OfficeExtension.LoadOption): OneNote.TableRowCollection;
+        load(options?: OneNote.Interfaces.TableRowCollectionLoadOptions & OneNote.Interfaces.CollectionLoadOptions): OneNote.TableRowCollection;
         /**
-         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for context.trackedObjects.add(thisObject). If you are using this object across ".sync" calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): OneNote.TableRowCollection;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: OfficeExtension.LoadOption): OneNote.TableRowCollection;
+        /**
+         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for `context.trackedObjects.add(thisObject)`. If you are using this object across `.sync` calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
          */
         track(): OneNote.TableRowCollection;
         /**
-         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for context.trackedObjects.remove(thisObject). Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call "context.sync()" before the memory release takes effect.
+         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for `context.trackedObjects.remove(thisObject)`. Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call `context.sync()` before the memory release takes effect.
          */
         untrack(): OneNote.TableRowCollection;
         /**
@@ -100034,64 +100007,58 @@ declare namespace OneNote {
         toJSON(): OneNote.Interfaces.TableRowCollectionData;
     }
     /**
-     *
      * Represents a cell in a OneNote table.
      *
+     * @remarks
      * [Api set: OneNoteApi 1.1]
      */
     class TableCell extends OfficeExtension.ClientObject {
         /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
         context: RequestContext;
         /**
-         *
          * Gets the collection of Paragraph objects in the TableCell. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly paragraphs: OneNote.ParagraphCollection;
         /**
-         *
          * Gets the parent row of the cell. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly parentRow: OneNote.TableRow;
         /**
-         *
          * Gets the index of the cell in its row. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly cellIndex: number;
         /**
-         *
          * Gets the ID of the cell. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly id: string;
         /**
-         *
          * Gets the index of the cell's row in the table. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly rowIndex: number;
         /**
-         *
          * Gets and sets the shading color of the cell
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         shadingColor: string;
-        /** Sets multiple properties of an object at the same time. You can pass either a plain object with the appropriate properties, or another API object of the same type.
-         *
-         * @remarks
-         *
-         * This method has the following additional signature:
-         *
-         * `set(properties: OneNote.TableCell): void`
-         *
+        /**
+         * Sets multiple properties of an object at the same time. You can pass either a plain object with the appropriate properties, or another API object of the same type.
          * @param properties A JavaScript object with properties that are structured isomorphically to the properties of the object on which the method is called.
          * @param options Provides an option to suppress errors if the properties object tries to set any read-only properties.
          */
@@ -100099,18 +100066,18 @@ declare namespace OneNote {
         /** Sets multiple properties on the object at the same time, based on an existing loaded object. */
         set(properties: OneNote.TableCell): void;
         /**
-         *
          * Adds the specified HTML to the bottom of the TableCell.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param html The HTML string to append. See {@link https://docs.microsoft.com/office/dev/add-ins/onenote/onenote-add-ins-page-content#supported-html | Supported HTML} for the OneNote add-ins JavaScript API.
          */
         appendHtml(html: string): void;
         /**
-         *
          * Adds the specified image to table cell.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param base64EncodedImage HTML string to append.
@@ -100119,18 +100086,18 @@ declare namespace OneNote {
          */
         appendImage(base64EncodedImage: string, width: number, height: number): OneNote.Image;
         /**
-         *
          * Adds the specified text to table cell.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param paragraphText HTML string to append.
          */
         appendRichText(paragraphText: string): OneNote.RichText;
         /**
-         *
          * Adds a table with the specified number of rows and columns to table cell.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param rowCount Required. The number of rows in the table.
@@ -100139,39 +100106,39 @@ declare namespace OneNote {
          */
         appendTable(rowCount: number, columnCount: number, values?: string[][]): OneNote.Table;
         /**
-         *
          * Clears the contents of the cell.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         clear(): void;
         /**
-         * Queues up a command to load the specified properties of the object. You must call "context.sync()" before reading the properties.
-         *
-         * @remarks
-         *
-         * In addition to this signature, this method has the following signatures:
-         *
-         * `load(option?: string | string[]): OneNote.TableCell` - Where option is a comma-delimited string or an array of strings that specify the properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; }): OneNote.TableCell` - Where option.select is a comma-delimited string that specifies the properties to load, and options.expand is a comma-delimited string that specifies the navigation properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; top?: number; skip?: number }): OneNote.TableCell` - Only available on collection types. It is similar to the preceding signature. Option.top specifies the maximum number of collection items that can be included in the result. Option.skip specifies the number of items that are to be skipped and not included in the result. If option.top is specified, the result set will start after skipping the specified number of items.
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
          *
          * @param options Provides options for which properties of the object to load.
          */
-        load(option?: OneNote.Interfaces.TableCellLoadOptions): OneNote.TableCell;
-        load(option?: string | string[]): OneNote.TableCell;
-        load(option?: {
+        load(options?: OneNote.Interfaces.TableCellLoadOptions): OneNote.TableCell;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): OneNote.TableCell;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: {
             select?: string;
             expand?: string;
         }): OneNote.TableCell;
         /**
-         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for context.trackedObjects.add(thisObject). If you are using this object across ".sync" calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
+         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for `context.trackedObjects.add(thisObject)`. If you are using this object across `.sync` calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
          */
         track(): OneNote.TableCell;
         /**
-         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for context.trackedObjects.remove(thisObject). Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call "context.sync()" before the memory release takes effect.
+         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for `context.trackedObjects.remove(thisObject)`. Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call `context.sync()` before the memory release takes effect.
          */
         untrack(): OneNote.TableCell;
         /**
@@ -100181,9 +100148,9 @@ declare namespace OneNote {
         toJSON(): OneNote.Interfaces.TableCellData;
     }
     /**
-     *
      * Contains a collection of TableCell objects.
      *
+     * @remarks
      * [Api set: OneNoteApi 1.1]
      */
     class TableCellCollection extends OfficeExtension.ClientObject {
@@ -100192,54 +100159,54 @@ declare namespace OneNote {
         /** Gets the loaded child items in this collection. */
         readonly items: OneNote.TableCell[];
         /**
-         *
          * Returns the number of tablecells in this collection. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly count: number;
         /**
-         *
          * Gets a table cell object by ID or by its index in the collection. Read-only.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param index A number that identifies the index location of a table cell object.
          */
         getItem(index: number | string): OneNote.TableCell;
         /**
-         *
          * Gets a tablecell at its position in the collection.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          *
          * @param index Index value of the object to be retrieved. Zero-indexed.
          */
         getItemAt(index: number): OneNote.TableCell;
         /**
-         * Queues up a command to load the specified properties of the object. You must call "context.sync()" before reading the properties.
-         *
-         * @remarks
-         *
-         * In addition to this signature, this method has the following signatures:
-         *
-         * `load(option?: string | string[]): OneNote.TableCellCollection` - Where option is a comma-delimited string or an array of strings that specify the properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; }): OneNote.TableCellCollection` - Where option.select is a comma-delimited string that specifies the properties to load, and options.expand is a comma-delimited string that specifies the navigation properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; top?: number; skip?: number }): OneNote.TableCellCollection` - Only available on collection types. It is similar to the preceding signature. Option.top specifies the maximum number of collection items that can be included in the result. Option.skip specifies the number of items that are to be skipped and not included in the result. If option.top is specified, the result set will start after skipping the specified number of items.
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
          *
          * @param options Provides options for which properties of the object to load.
          */
-        load(option?: OneNote.Interfaces.TableCellCollectionLoadOptions & OneNote.Interfaces.CollectionLoadOptions): OneNote.TableCellCollection;
-        load(option?: string | string[]): OneNote.TableCellCollection;
-        load(option?: OfficeExtension.LoadOption): OneNote.TableCellCollection;
+        load(options?: OneNote.Interfaces.TableCellCollectionLoadOptions & OneNote.Interfaces.CollectionLoadOptions): OneNote.TableCellCollection;
         /**
-         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for context.trackedObjects.add(thisObject). If you are using this object across ".sync" calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): OneNote.TableCellCollection;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: OfficeExtension.LoadOption): OneNote.TableCellCollection;
+        /**
+         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for `context.trackedObjects.add(thisObject)`. If you are using this object across `.sync` calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
          */
         track(): OneNote.TableCellCollection;
         /**
-         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for context.trackedObjects.remove(thisObject). Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call "context.sync()" before the memory release takes effect.
+         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for `context.trackedObjects.remove(thisObject)`. Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call `context.sync()` before the memory release takes effect.
          */
         untrack(): OneNote.TableCellCollection;
         /**
@@ -100249,230 +100216,720 @@ declare namespace OneNote {
         toJSON(): OneNote.Interfaces.TableCellCollectionData;
     }
     /**
-     *
      * Represents data obtained by OCR (optical character recognition) of an image.
      *
+     * @remarks
      * [Api set: OneNoteApi 1.1]
      */
     interface ImageOcrData {
         /**
-         *
          * Represents the OCR language, with values such as EN-US
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         ocrLanguageId: string;
         /**
-         *
          * Represents the text obtained by OCR of the image
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         ocrText: string;
     }
     /**
-     *
      * Weak reference to an ink stroke object and its content parent.
      *
+     * @remarks
      * [Api set: OneNoteApi 1.1]
      */
     interface InkStrokePointer {
         /**
-         *
          * Represents the id of the page content object corresponding to this stroke
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         contentId: string;
         /**
-         *
          * Represents the id of the ink stroke
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         inkStrokeId: string;
     }
     /**
-     *
      * List information for paragraph.
      *
+     * @remarks
      * [Api set: OneNoteApi 1.1]
      */
     interface ParagraphInfo {
         /**
-         *
          * //
-            Bullet list type of paragraph
+                    Bullet list type of paragraph
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         bulletType: string;
         /**
-         *
          * //
-            Index of paragraph in list
+                    Level of indentation of the paragraph
          *
+         * @remarks
+         * [Api set: OneNoteApi 1.8]
+         */
+        indentationLevel: number;
+        /**
+         * //
+                    Index of paragraph in a list
+         *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         index: number;
         /**
-         *
          * //
-            Type of list in paragraph
+                    Type of list in paragraph
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         listType: OneNote.ListType | "None" | "Number" | "Bullet";
         /**
-         *
          * //
-            number list type of paragraph
+                    Numbered list type of paragraph
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         numberType: OneNote.NumberType | "None" | "Arabic" | "UCRoman" | "LCRoman" | "UCLetter" | "LCLetter" | "Ordinal" | "Cardtext" | "Ordtext" | "Hex" | "ChiManSty" | "DbNum1" | "DbNum2" | "Aiueo" | "Iroha" | "DbChar" | "SbChar" | "DbNum3" | "DbNum4" | "Circlenum" | "DArabic" | "DAiueo" | "DIroha" | "ArabicLZ" | "Bullet" | "Ganada" | "Chosung" | "GB1" | "GB2" | "GB3" | "GB4" | "Zodiac1" | "Zodiac2" | "Zodiac3" | "TpeDbNum1" | "TpeDbNum2" | "TpeDbNum3" | "TpeDbNum4" | "ChnDbNum1" | "ChnDbNum2" | "ChnDbNum3" | "ChnDbNum4" | "KorDbNum1" | "KorDbNum2" | "KorDbNum3" | "KorDbNum4" | "Hebrew1" | "Arabic1" | "Hebrew2" | "Arabic2" | "Hindi1" | "Hindi2" | "Hindi3" | "Thai1" | "Thai2" | "NumInDash" | "LCRus" | "UCRus" | "LCGreek" | "UCGreek" | "Lim" | "Custom";
     }
     /**
+     * @remarks
      * [Api set: OneNoteApi 1.1]
      */
     enum InsertLocation {
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         before = "Before",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         after = "After",
     }
     /**
+     * @remarks
      * [Api set: OneNoteApi 1.1]
      */
     enum PageContentType {
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         outline = "Outline",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         image = "Image",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         ink = "Ink",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         other = "Other",
     }
     /**
+     * @remarks
      * [Api set: OneNoteApi 1.1]
      */
     enum ParagraphType {
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         richText = "RichText",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         image = "Image",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         table = "Table",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         ink = "Ink",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         other = "Other",
     }
     /**
+     * @remarks
      * [Api set: OneNoteApi 1.1]
      */
     enum NoteTagType {
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         unknown = "Unknown",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         toDo = "ToDo",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         important = "Important",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         question = "Question",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         contact = "Contact",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         address = "Address",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         phoneNumber = "PhoneNumber",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         website = "Website",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         idea = "Idea",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         critical = "Critical",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         toDoPriority1 = "ToDoPriority1",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         toDoPriority2 = "ToDoPriority2",
     }
     /**
+     * @remarks
      * [Api set: OneNoteApi 1.1]
      */
     enum NoteTagStatus {
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         unknown = "Unknown",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         normal = "Normal",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         completed = "Completed",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         disabled = "Disabled",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         outlookTask = "OutlookTask",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         taskNotSyncedYet = "TaskNotSyncedYet",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         taskRemoved = "TaskRemoved",
     }
     /**
+     * @remarks
      * [Api set: OneNoteApi 1.1]
      */
     enum ListType {
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         none = "None",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         number = "Number",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         bullet = "Bullet",
     }
     /**
+     * @remarks
      * [Api set: OneNoteApi 1.1]
      */
     enum NumberType {
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         none = "None",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         arabic = "Arabic",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         ucroman = "UCRoman",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         lcroman = "LCRoman",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         ucletter = "UCLetter",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         lcletter = "LCLetter",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         ordinal = "Ordinal",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         cardtext = "Cardtext",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         ordtext = "Ordtext",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         hex = "Hex",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         chiManSty = "ChiManSty",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         dbNum1 = "DbNum1",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         dbNum2 = "DbNum2",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         aiueo = "Aiueo",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         iroha = "Iroha",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         dbChar = "DbChar",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         sbChar = "SbChar",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         dbNum3 = "DbNum3",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         dbNum4 = "DbNum4",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         circlenum = "Circlenum",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         darabic = "DArabic",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         daiueo = "DAiueo",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         diroha = "DIroha",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         arabicLZ = "ArabicLZ",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         bullet = "Bullet",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         ganada = "Ganada",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         chosung = "Chosung",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         gb1 = "GB1",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         gb2 = "GB2",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         gb3 = "GB3",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         gb4 = "GB4",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         zodiac1 = "Zodiac1",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         zodiac2 = "Zodiac2",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         zodiac3 = "Zodiac3",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         tpeDbNum1 = "TpeDbNum1",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         tpeDbNum2 = "TpeDbNum2",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         tpeDbNum3 = "TpeDbNum3",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         tpeDbNum4 = "TpeDbNum4",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         chnDbNum1 = "ChnDbNum1",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         chnDbNum2 = "ChnDbNum2",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         chnDbNum3 = "ChnDbNum3",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         chnDbNum4 = "ChnDbNum4",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         korDbNum1 = "KorDbNum1",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         korDbNum2 = "KorDbNum2",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         korDbNum3 = "KorDbNum3",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         korDbNum4 = "KorDbNum4",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         hebrew1 = "Hebrew1",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         arabic1 = "Arabic1",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         hebrew2 = "Hebrew2",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         arabic2 = "Arabic2",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         hindi1 = "Hindi1",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         hindi2 = "Hindi2",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         hindi3 = "Hindi3",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         thai1 = "Thai1",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         thai2 = "Thai2",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         numInDash = "NumInDash",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         lcrus = "LCRus",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         ucrus = "UCRus",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         lcgreek = "LCGreek",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         ucgreek = "UCGreek",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         lim = "Lim",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.1]
+         */
         custom = "Custom",
     }
     /**
-     * [Api set: OneNoteApi 1.3]
+     * @remarks
+     * [Api set: OneNoteApi 1.9]
      */
     enum EventType {
-        notebookChanged = "NotebookChanged",
-        stickyNotesContextMenuExecuted = "StickyNotesContextMenuExecuted",
-        sectionSelectionChanged = "SectionSelectionChanged",
-        pageSelectionChanged = "PageSelectionChanged",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.9]
+         */
+        alterationSelected = "AlterationSelected",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.9]
+         */
+        inkSelectedForCorrection = "InkSelectedForCorrection",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.9]
+         */
+        restrictionsCalculated = "RestrictionsCalculated",
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.9]
+         */
+        reset = "Reset",
+    }
+    /**
+     * @remarks
+     * [Api set: OneNoteApi 1.8]
+     */
+    enum ParagraphStyle {
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.8]
+         */
+        noStyle = 0,
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.8]
+         */
+        normal = 1,
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.8]
+         */
+        title = 2,
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.8]
+         */
+        dateTime = 3,
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.8]
+         */
+        heading1 = 4,
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.8]
+         */
+        heading2 = 5,
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.8]
+         */
+        heading3 = 6,
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.8]
+         */
+        heading4 = 7,
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.8]
+         */
+        heading5 = 8,
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.8]
+         */
+        heading6 = 9,
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.8]
+         */
+        quote = 10,
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.8]
+         */
+        citation = 11,
+        /**
+         * @remarks
+         * [Api set: OneNoteApi 1.8]
+         */
+        code = 12,
     }
     enum ErrorCodes {
+        accessDenied = "AccessDenied",
         generalException = "GeneralException",
+        invalidArgument = "InvalidArgument",
+        invalidOperation = "InvalidOperation",
+        invalidState = "InvalidState",
+        itemNotFound = "ItemNotFound",
+        notImplemented = "NotImplemented",
+        notSupported = "NotSupported",
         operationAborted = "OperationAborted",
     }
     module Interfaces {
@@ -100489,2619 +100946,2806 @@ declare namespace OneNote {
             */
             $skip?: number;
         }
-        /** An interface for updating data on the InkAnalysis object, for use in "inkAnalysis.set({ ... })". */
+        /** An interface for updating data on the Application object, for use in `application.set({ ... })`. */
+        interface ApplicationUpdateData {
+        }
+        /** An interface for updating data on the InkAnalysis object, for use in `inkAnalysis.set({ ... })`. */
         interface InkAnalysisUpdateData {
             /**
-            *
             * Gets the parent page object.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             page?: OneNote.Interfaces.PageUpdateData;
         }
-        /** An interface for updating data on the InkAnalysisParagraph object, for use in "inkAnalysisParagraph.set({ ... })". */
+        /** An interface for updating data on the InkAnalysisParagraph object, for use in `inkAnalysisParagraph.set({ ... })`. */
         interface InkAnalysisParagraphUpdateData {
             /**
-            *
             * Reference to the parent InkAnalysisPage.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             inkAnalysis?: OneNote.Interfaces.InkAnalysisUpdateData;
         }
-        /** An interface for updating data on the InkAnalysisParagraphCollection object, for use in "inkAnalysisParagraphCollection.set({ ... })". */
+        /** An interface for updating data on the InkAnalysisParagraphCollection object, for use in `inkAnalysisParagraphCollection.set({ ... })`. */
         interface InkAnalysisParagraphCollectionUpdateData {
             items?: OneNote.Interfaces.InkAnalysisParagraphData[];
         }
-        /** An interface for updating data on the InkAnalysisLine object, for use in "inkAnalysisLine.set({ ... })". */
+        /** An interface for updating data on the InkAnalysisLine object, for use in `inkAnalysisLine.set({ ... })`. */
         interface InkAnalysisLineUpdateData {
             /**
-            *
             * Reference to the parent InkAnalysisParagraph.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             paragraph?: OneNote.Interfaces.InkAnalysisParagraphUpdateData;
         }
-        /** An interface for updating data on the InkAnalysisLineCollection object, for use in "inkAnalysisLineCollection.set({ ... })". */
+        /** An interface for updating data on the InkAnalysisLineCollection object, for use in `inkAnalysisLineCollection.set({ ... })`. */
         interface InkAnalysisLineCollectionUpdateData {
             items?: OneNote.Interfaces.InkAnalysisLineData[];
         }
-        /** An interface for updating data on the InkAnalysisWord object, for use in "inkAnalysisWord.set({ ... })". */
+        /** An interface for updating data on the InkAnalysisWord object, for use in `inkAnalysisWord.set({ ... })`. */
         interface InkAnalysisWordUpdateData {
             /**
-            *
             * Reference to the parent InkAnalysisLine.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             line?: OneNote.Interfaces.InkAnalysisLineUpdateData;
         }
-        /** An interface for updating data on the InkAnalysisWordCollection object, for use in "inkAnalysisWordCollection.set({ ... })". */
+        /** An interface for updating data on the InkAnalysisWordCollection object, for use in `inkAnalysisWordCollection.set({ ... })`. */
         interface InkAnalysisWordCollectionUpdateData {
             items?: OneNote.Interfaces.InkAnalysisWordData[];
         }
-        /** An interface for updating data on the InkStrokeCollection object, for use in "inkStrokeCollection.set({ ... })". */
+        /** An interface for updating data on the InkStrokeCollection object, for use in `inkStrokeCollection.set({ ... })`. */
         interface InkStrokeCollectionUpdateData {
             items?: OneNote.Interfaces.InkStrokeData[];
         }
-        /** An interface for updating data on the InkWordCollection object, for use in "inkWordCollection.set({ ... })". */
+        /** An interface for updating data on the PointCollection object, for use in `pointCollection.set({ ... })`. */
+        interface PointCollectionUpdateData {
+            items?: OneNote.Interfaces.PointData[];
+        }
+        /** An interface for updating data on the InkWordCollection object, for use in `inkWordCollection.set({ ... })`. */
         interface InkWordCollectionUpdateData {
             items?: OneNote.Interfaces.InkWordData[];
         }
-        /** An interface for updating data on the NotebookCollection object, for use in "notebookCollection.set({ ... })". */
+        /** An interface for updating data on the NotebookCollection object, for use in `notebookCollection.set({ ... })`. */
         interface NotebookCollectionUpdateData {
             items?: OneNote.Interfaces.NotebookData[];
         }
-        /** An interface for updating data on the SectionGroupCollection object, for use in "sectionGroupCollection.set({ ... })". */
+        /** An interface for updating data on the SectionGroupCollection object, for use in `sectionGroupCollection.set({ ... })`. */
         interface SectionGroupCollectionUpdateData {
             items?: OneNote.Interfaces.SectionGroupData[];
         }
-        /** An interface for updating data on the SectionCollection object, for use in "sectionCollection.set({ ... })". */
+        /** An interface for updating data on the SectionCollection object, for use in `sectionCollection.set({ ... })`. */
         interface SectionCollectionUpdateData {
             items?: OneNote.Interfaces.SectionData[];
         }
-        /** An interface for updating data on the Page object, for use in "page.set({ ... })". */
+        /** An interface for updating data on the Page object, for use in `page.set({ ... })`. */
         interface PageUpdateData {
             /**
-            *
             * Text interpretation for the ink on the page. Returns null if there is no ink analysis information. Read only.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             inkAnalysisOrNull?: OneNote.Interfaces.InkAnalysisUpdateData;
             /**
-             *
              * Gets or sets the indentation level of the page.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             pageLevel?: number;
             /**
-             *
              * Gets or sets the title of the page.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             title?: string;
         }
-        /** An interface for updating data on the PageCollection object, for use in "pageCollection.set({ ... })". */
+        /** An interface for updating data on the PageCollection object, for use in `pageCollection.set({ ... })`. */
         interface PageCollectionUpdateData {
             items?: OneNote.Interfaces.PageData[];
         }
-        /** An interface for updating data on the PageContent object, for use in "pageContent.set({ ... })". */
+        /** An interface for updating data on the PageContent object, for use in `pageContent.set({ ... })`. */
         interface PageContentUpdateData {
             /**
-            *
             * Gets the Image in the PageContent object. Throws an exception if PageContentType is not Image.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             image?: OneNote.Interfaces.ImageUpdateData;
             /**
-             *
              * Gets or sets the left (X-axis) position of the PageContent object.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             left?: number;
             /**
-             *
              * Gets or sets the top (Y-axis) position of the PageContent object.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             top?: number;
         }
-        /** An interface for updating data on the PageContentCollection object, for use in "pageContentCollection.set({ ... })". */
+        /** An interface for updating data on the PageContentCollection object, for use in `pageContentCollection.set({ ... })`. */
         interface PageContentCollectionUpdateData {
             items?: OneNote.Interfaces.PageContentData[];
         }
-        /** An interface for updating data on the Paragraph object, for use in "paragraph.set({ ... })". */
+        /** An interface for updating data on the Paragraph object, for use in `paragraph.set({ ... })`. */
         interface ParagraphUpdateData {
             /**
-            *
             * Gets the Image object in the Paragraph. Throws an exception if ParagraphType is not Image.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             image?: OneNote.Interfaces.ImageUpdateData;
             /**
-            *
             * Gets the Table object in the Paragraph. Throws an exception if ParagraphType is not Table.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             table?: OneNote.Interfaces.TableUpdateData;
         }
-        /** An interface for updating data on the ParagraphCollection object, for use in "paragraphCollection.set({ ... })". */
+        /** An interface for updating data on the ParagraphCollection object, for use in `paragraphCollection.set({ ... })`. */
         interface ParagraphCollectionUpdateData {
             items?: OneNote.Interfaces.ParagraphData[];
         }
-        /** An interface for updating data on the Image object, for use in "image.set({ ... })". */
+        /** An interface for updating data on the Image object, for use in `image.set({ ... })`. */
         interface ImageUpdateData {
             /**
-             *
              * Gets or sets the description of the Image.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             description?: string;
             /**
-             *
              * Gets or sets the height of the Image layout.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             height?: number;
             /**
-             *
              * Gets or sets the hyperlink of the Image.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             hyperlink?: string;
             /**
-             *
              * Gets or sets the width of the Image layout.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             width?: number;
         }
-        /** An interface for updating data on the Table object, for use in "table.set({ ... })". */
+        /** An interface for updating data on the Table object, for use in `table.set({ ... })`. */
         interface TableUpdateData {
             /**
-             *
              * Gets or sets whether the borders are visible or not. True if they are visible, false if they are hidden.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             borderVisible?: boolean;
         }
-        /** An interface for updating data on the TableRowCollection object, for use in "tableRowCollection.set({ ... })". */
+        /** An interface for updating data on the TableRowCollection object, for use in `tableRowCollection.set({ ... })`. */
         interface TableRowCollectionUpdateData {
             items?: OneNote.Interfaces.TableRowData[];
         }
-        /** An interface for updating data on the TableCell object, for use in "tableCell.set({ ... })". */
+        /** An interface for updating data on the TableCell object, for use in `tableCell.set({ ... })`. */
         interface TableCellUpdateData {
             /**
-             *
              * Gets and sets the shading color of the cell
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             shadingColor?: string;
         }
-        /** An interface for updating data on the TableCellCollection object, for use in "tableCellCollection.set({ ... })". */
+        /** An interface for updating data on the TableCellCollection object, for use in `tableCellCollection.set({ ... })`. */
         interface TableCellCollectionUpdateData {
             items?: OneNote.Interfaces.TableCellData[];
         }
-        /** An interface describing the data returned by calling "application.toJSON()". */
+        /** An interface describing the data returned by calling `application.toJSON()`. */
         interface ApplicationData {
             /**
+            * Gets the collection of notebooks that are open in the OneNote application instance. In OneNote Online, only one notebook at a time is open in the application instance. Read-only.
             *
-            * Gets the collection of notebooks that are open in the OneNote application instance. In OneNote on the web, only one notebook at a time is open in the application instance. Read-only.
-            *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             notebooks?: OneNote.Interfaces.NotebookData[];
         }
-        /** An interface describing the data returned by calling "inkAnalysis.toJSON()". */
+        /** An interface describing the data returned by calling `inkAnalysis.toJSON()`. */
         interface InkAnalysisData {
             /**
-            *
             * Gets the parent page object. Read-only.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             page?: OneNote.Interfaces.PageData;
             /**
-             *
              * Gets the ID of the InkAnalysis object. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             id?: string;
         }
-        /** An interface describing the data returned by calling "inkAnalysisParagraph.toJSON()". */
+        /** An interface describing the data returned by calling `inkAnalysisParagraph.toJSON()`. */
         interface InkAnalysisParagraphData {
             /**
-            *
             * Reference to the parent InkAnalysisPage. Read-only.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             inkAnalysis?: OneNote.Interfaces.InkAnalysisData;
             /**
-            *
             * Gets the ink analysis lines in this ink analysis paragraph. Read-only.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             lines?: OneNote.Interfaces.InkAnalysisLineData[];
             /**
-             *
              * Gets the ID of the InkAnalysisParagraph object. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             id?: string;
         }
-        /** An interface describing the data returned by calling "inkAnalysisParagraphCollection.toJSON()". */
+        /** An interface describing the data returned by calling `inkAnalysisParagraphCollection.toJSON()`. */
         interface InkAnalysisParagraphCollectionData {
             items?: OneNote.Interfaces.InkAnalysisParagraphData[];
         }
-        /** An interface describing the data returned by calling "inkAnalysisLine.toJSON()". */
+        /** An interface describing the data returned by calling `inkAnalysisLine.toJSON()`. */
         interface InkAnalysisLineData {
             /**
-            *
             * Reference to the parent InkAnalysisParagraph. Read-only.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             paragraph?: OneNote.Interfaces.InkAnalysisParagraphData;
             /**
-            *
             * Gets the ink analysis words in this ink analysis line. Read-only.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             words?: OneNote.Interfaces.InkAnalysisWordData[];
             /**
-             *
              * Gets the ID of the InkAnalysisLine object. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             id?: string;
         }
-        /** An interface describing the data returned by calling "inkAnalysisLineCollection.toJSON()". */
+        /** An interface describing the data returned by calling `inkAnalysisLineCollection.toJSON()`. */
         interface InkAnalysisLineCollectionData {
             items?: OneNote.Interfaces.InkAnalysisLineData[];
         }
-        /** An interface describing the data returned by calling "inkAnalysisWord.toJSON()". */
+        /** An interface describing the data returned by calling `inkAnalysisWord.toJSON()`. */
         interface InkAnalysisWordData {
             /**
-            *
             * Reference to the parent InkAnalysisLine. Read-only.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             line?: OneNote.Interfaces.InkAnalysisLineData;
             /**
-             *
              * Gets the ID of the InkAnalysisWord object. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             id?: string;
             /**
-             *
              * The id of the recognized language in this inkAnalysisWord. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             languageId?: string;
             /**
-             *
              * Weak references to the ink strokes that were recognized as part of this ink analysis word. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             strokePointers?: OneNote.InkStrokePointer[];
             /**
-             *
              * The words that were recognized in this ink word, in order of likelihood. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             wordAlternates?: string[];
         }
-        /** An interface describing the data returned by calling "inkAnalysisWordCollection.toJSON()". */
+        /** An interface describing the data returned by calling `inkAnalysisWordCollection.toJSON()`. */
         interface InkAnalysisWordCollectionData {
             items?: OneNote.Interfaces.InkAnalysisWordData[];
         }
-        /** An interface describing the data returned by calling "floatingInk.toJSON()". */
+        /** An interface describing the data returned by calling `floatingInk.toJSON()`. */
         interface FloatingInkData {
             /**
-            *
             * Gets the strokes of the FloatingInk object. Read-only.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             inkStrokes?: OneNote.Interfaces.InkStrokeData[];
             /**
-             *
              * Gets the ID of the FloatingInk object. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             id?: string;
         }
-        /** An interface describing the data returned by calling "inkStroke.toJSON()". */
+        /** An interface describing the data returned by calling `inkStroke.toJSON()`. */
         interface InkStrokeData {
             /**
-            *
             * Gets the ID of the InkStroke object. Read-only.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             floatingInk?: OneNote.Interfaces.FloatingInkData;
             /**
-             *
              * Gets the ID of the InkStroke object. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             id?: string;
         }
-        /** An interface describing the data returned by calling "inkStrokeCollection.toJSON()". */
+        /** An interface describing the data returned by calling `inkStrokeCollection.toJSON()`. */
         interface InkStrokeCollectionData {
             items?: OneNote.Interfaces.InkStrokeData[];
         }
-        /** An interface describing the data returned by calling "inkWord.toJSON()". */
+        /** An interface describing the data returned by calling `point.toJSON()`. */
+        interface PointData {
+            /**
+             * Gets the ID of the Point object. Read-only.
+             *
+             * @remarks
+             * [Api set: OneNoteApi 1.9]
+             */
+            id?: string;
+            x?: number;
+            y?: number;
+        }
+        /** An interface describing the data returned by calling `pointCollection.toJSON()`. */
+        interface PointCollectionData {
+            items?: OneNote.Interfaces.PointData[];
+        }
+        /** An interface describing the data returned by calling `inkWord.toJSON()`. */
         interface InkWordData {
             /**
-             *
              * Gets the ID of the InkWord object. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             id?: string;
             /**
-             *
              * The id of the recognized language in this ink word. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             languageId?: string;
             /**
-             *
              * The words that were recognized in this ink word, in order of likelihood. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             wordAlternates?: string[];
         }
-        /** An interface describing the data returned by calling "inkWordCollection.toJSON()". */
+        /** An interface describing the data returned by calling `inkWordCollection.toJSON()`. */
         interface InkWordCollectionData {
             items?: OneNote.Interfaces.InkWordData[];
         }
-        /** An interface describing the data returned by calling "notebook.toJSON()". */
+        /** An interface describing the data returned by calling `notebook.toJSON()`. */
         interface NotebookData {
             /**
-            *
             * The section groups in the notebook. Read only
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             sectionGroups?: OneNote.Interfaces.SectionGroupData[];
             /**
-            *
             * The the sections of the notebook. Read only
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             sections?: OneNote.Interfaces.SectionData[];
             /**
-             *
              * The url of the site that this notebook is located. Read only
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             baseUrl?: string;
             /**
-             *
              * The client url of the notebook. Read only
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             clientUrl?: string;
             /**
-             *
              * Gets the ID of the notebook. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             id?: string;
             /**
-             *
              * True if the Notebook is not created by the user (i.e. 'Misplaced Sections'). Read only
              *
+             * @remarks
              * [Api set: OneNoteApi 1.2]
              */
             isVirtual?: boolean;
             /**
-             *
              * Gets the name of the notebook. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             name?: string;
         }
-        /** An interface describing the data returned by calling "notebookCollection.toJSON()". */
+        /** An interface describing the data returned by calling `notebookCollection.toJSON()`. */
         interface NotebookCollectionData {
             items?: OneNote.Interfaces.NotebookData[];
         }
-        /** An interface describing the data returned by calling "sectionGroup.toJSON()". */
+        /** An interface describing the data returned by calling `sectionGroup.toJSON()`. */
         interface SectionGroupData {
             /**
-            *
             * The collection of section groups in the section group. Read only
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             sectionGroups?: OneNote.Interfaces.SectionGroupData[];
             /**
-            *
             * The collection of sections in the section group. Read only
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             sections?: OneNote.Interfaces.SectionData[];
             /**
-             *
              * The client url of the section group. Read only
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             clientUrl?: string;
             /**
-             *
              * Gets the ID of the section group. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             id?: string;
             /**
-             *
              * Gets the name of the section group. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             name?: string;
         }
-        /** An interface describing the data returned by calling "sectionGroupCollection.toJSON()". */
+        /** An interface describing the data returned by calling `sectionGroupCollection.toJSON()`. */
         interface SectionGroupCollectionData {
             items?: OneNote.Interfaces.SectionGroupData[];
         }
-        /** An interface describing the data returned by calling "section.toJSON()". */
+        /** An interface describing the data returned by calling `section.toJSON()`. */
         interface SectionData {
             /**
-            *
             * The collection of pages in the section. Read only
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             pages?: OneNote.Interfaces.PageData[];
             /**
-             *
              * The client url of the section. Read only
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             clientUrl?: string;
             /**
-             *
              * Gets the ID of the section. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             id?: string;
             /**
-             *
              * True if this section is encrypted with a password. Read only
              *
+             * @remarks
              * [Api set: OneNoteApi 1.2]
              */
             isEncrypted?: boolean;
             /**
-             *
              * True if this section is locked. Read only
              *
+             * @remarks
              * [Api set: OneNoteApi 1.2]
              */
             isLocked?: boolean;
             /**
-             *
              * Gets the name of the section. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             name?: string;
             /**
-             *
              * The web url of the page. Read only
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             webUrl?: string;
         }
-        /** An interface describing the data returned by calling "sectionCollection.toJSON()". */
+        /** An interface describing the data returned by calling `sectionCollection.toJSON()`. */
         interface SectionCollectionData {
             items?: OneNote.Interfaces.SectionData[];
         }
-        /** An interface describing the data returned by calling "page.toJSON()". */
+        /** An interface describing the data returned by calling `page.toJSON()`. */
         interface PageData {
             /**
-            *
             * The collection of PageContent objects on the page. Read only
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             contents?: OneNote.Interfaces.PageContentData[];
             /**
-            *
             * Text interpretation for the ink on the page. Returns null if there is no ink analysis information. Read only.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             inkAnalysisOrNull?: OneNote.Interfaces.InkAnalysisData;
             /**
-             *
              * Gets the ClassNotebookPageSource to the page.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             classNotebookPageSource?: string;
             /**
-             *
              * The client url of the page. Read only
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             clientUrl?: string;
             /**
-             *
              * Gets the ID of the page. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             id?: string;
             /**
-             *
              * Gets or sets the indentation level of the page.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             pageLevel?: number;
             /**
-             *
              * Gets or sets the title of the page.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             title?: string;
             /**
-             *
              * The web url of the page. Read only
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             webUrl?: string;
         }
-        /** An interface describing the data returned by calling "pageCollection.toJSON()". */
+        /** An interface describing the data returned by calling `pageCollection.toJSON()`. */
         interface PageCollectionData {
             items?: OneNote.Interfaces.PageData[];
         }
-        /** An interface describing the data returned by calling "pageContent.toJSON()". */
+        /** An interface describing the data returned by calling `pageContent.toJSON()`. */
         interface PageContentData {
             /**
-            *
             * Gets the Image in the PageContent object. Throws an exception if PageContentType is not Image.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             image?: OneNote.Interfaces.ImageData;
             /**
-            *
             * Gets the ink in the PageContent object. Throws an exception if PageContentType is not Ink.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             ink?: OneNote.Interfaces.FloatingInkData;
             /**
-            *
             * Gets the Outline in the PageContent object. Throws an exception if PageContentType is not Outline.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             outline?: OneNote.Interfaces.OutlineData;
             /**
-             *
              * Gets the ID of the PageContent object. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             id?: string;
             /**
-             *
              * Gets or sets the left (X-axis) position of the PageContent object.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             left?: number;
             /**
-             *
              * Gets or sets the top (Y-axis) position of the PageContent object.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             top?: number;
             /**
-             *
              * Gets the type of the PageContent object. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             type?: OneNote.PageContentType | "Outline" | "Image" | "Ink" | "Other";
         }
-        /** An interface describing the data returned by calling "pageContentCollection.toJSON()". */
+        /** An interface describing the data returned by calling `pageContentCollection.toJSON()`. */
         interface PageContentCollectionData {
             items?: OneNote.Interfaces.PageContentData[];
         }
-        /** An interface describing the data returned by calling "outline.toJSON()". */
+        /** An interface describing the data returned by calling `outline.toJSON()`. */
         interface OutlineData {
             /**
-            *
             * Gets the collection of Paragraph objects in the Outline. Read-only.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             paragraphs?: OneNote.Interfaces.ParagraphData[];
             /**
-             *
              * Gets the ID of the Outline object. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             id?: string;
         }
-        /** An interface describing the data returned by calling "paragraph.toJSON()". */
+        /** An interface describing the data returned by calling `paragraph.toJSON()`. */
         interface ParagraphData {
             /**
-            *
             * Gets the Image object in the Paragraph. Throws an exception if ParagraphType is not Image. Read-only.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             image?: OneNote.Interfaces.ImageData;
             /**
-            *
             * Gets the Ink collection in the Paragraph. Throws an exception if ParagraphType is not Ink. Read-only.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             inkWords?: OneNote.Interfaces.InkWordData[];
             /**
-            *
             * The collection of paragraphs under this paragraph. Read only
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             paragraphs?: OneNote.Interfaces.ParagraphData[];
             /**
-            *
             * Gets the RichText object in the Paragraph. Throws an exception if ParagraphType is not RichText. Read-only
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             richText?: OneNote.Interfaces.RichTextData;
             /**
-            *
             * Gets the Table object in the Paragraph. Throws an exception if ParagraphType is not Table. Read-only.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             table?: OneNote.Interfaces.TableData;
             /**
-             *
              * Gets the ID of the Paragraph object. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             id?: string;
             /**
-             *
              * Gets the type of the Paragraph object. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             type?: OneNote.ParagraphType | "RichText" | "Image" | "Table" | "Ink" | "Other";
         }
-        /** An interface describing the data returned by calling "paragraphCollection.toJSON()". */
+        /** An interface describing the data returned by calling `paragraphCollection.toJSON()`. */
         interface ParagraphCollectionData {
             items?: OneNote.Interfaces.ParagraphData[];
         }
-        /** An interface describing the data returned by calling "noteTag.toJSON()". */
+        /** An interface describing the data returned by calling `noteTag.toJSON()`. */
         interface NoteTagData {
             /**
-             *
              * Gets the Id of the NoteTag object. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             id?: string;
             /**
-             *
              * Gets the status of the NoteTag object. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             status?: OneNote.NoteTagStatus | "Unknown" | "Normal" | "Completed" | "Disabled" | "OutlookTask" | "TaskNotSyncedYet" | "TaskRemoved";
             /**
-             *
              * Gets the type of the NoteTag object. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             type?: OneNote.NoteTagType | "Unknown" | "ToDo" | "Important" | "Question" | "Contact" | "Address" | "PhoneNumber" | "Website" | "Idea" | "Critical" | "ToDoPriority1" | "ToDoPriority2";
         }
-        /** An interface describing the data returned by calling "richText.toJSON()". */
+        /** An interface describing the data returned by calling `richText.toJSON()`. */
         interface RichTextData {
             /**
-             *
              * Gets the ID of the RichText object. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             id?: string;
             /**
-             *
              * The language id of the text. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             languageId?: string;
             /**
+             * Gets the text style of the RichText object. Read-only.
              *
+             * @remarks
+             * [Api set: OneNoteApi 1.8]
+             */
+            style?: OneNote.ParagraphStyle;
+            /**
              * Gets the text content of the RichText object. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             text?: string;
         }
-        /** An interface describing the data returned by calling "image.toJSON()". */
+        /** An interface describing the data returned by calling `image.toJSON()`. */
         interface ImageData {
             /**
-             *
              * Gets or sets the description of the Image.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             description?: string;
             /**
-             *
              * Gets or sets the height of the Image layout.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             height?: number;
             /**
-             *
              * Gets or sets the hyperlink of the Image.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             hyperlink?: string;
             /**
-             *
              * Gets the ID of the Image object. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             id?: string;
             /**
-             *
              * Gets the data obtained by OCR (Optical Character Recognition) of this Image, such as OCR text and language.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             ocrData?: OneNote.ImageOcrData;
             /**
-             *
              * Gets or sets the width of the Image layout.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             width?: number;
         }
-        /** An interface describing the data returned by calling "table.toJSON()". */
+        /** An interface describing the data returned by calling `table.toJSON()`. */
         interface TableData {
             /**
-            *
             * Gets all of the table rows. Read-only.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             rows?: OneNote.Interfaces.TableRowData[];
             /**
-             *
              * Gets or sets whether the borders are visible or not. True if they are visible, false if they are hidden.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             borderVisible?: boolean;
             /**
-             *
              * Gets the number of columns in the table.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             columnCount?: number;
             /**
-             *
              * Gets the ID of the table. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             id?: string;
             /**
-             *
              * Gets the number of rows in the table.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             rowCount?: number;
         }
-        /** An interface describing the data returned by calling "tableRow.toJSON()". */
+        /** An interface describing the data returned by calling `tableRow.toJSON()`. */
         interface TableRowData {
             /**
-            *
             * Gets the cells in the row. Read-only.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             cells?: OneNote.Interfaces.TableCellData[];
             /**
-             *
              * Gets the number of cells in the row. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             cellCount?: number;
             /**
-             *
              * Gets the ID of the row. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             id?: string;
             /**
-             *
              * Gets the index of the row in its parent table. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             rowIndex?: number;
         }
-        /** An interface describing the data returned by calling "tableRowCollection.toJSON()". */
+        /** An interface describing the data returned by calling `tableRowCollection.toJSON()`. */
         interface TableRowCollectionData {
             items?: OneNote.Interfaces.TableRowData[];
         }
-        /** An interface describing the data returned by calling "tableCell.toJSON()". */
+        /** An interface describing the data returned by calling `tableCell.toJSON()`. */
         interface TableCellData {
             /**
-            *
             * Gets the collection of Paragraph objects in the TableCell. Read-only.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             paragraphs?: OneNote.Interfaces.ParagraphData[];
             /**
-             *
              * Gets the index of the cell in its row. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             cellIndex?: number;
             /**
-             *
              * Gets the ID of the cell. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             id?: string;
             /**
-             *
              * Gets the index of the cell's row in the table. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             rowIndex?: number;
             /**
-             *
              * Gets and sets the shading color of the cell
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             shadingColor?: string;
         }
-        /** An interface describing the data returned by calling "tableCellCollection.toJSON()". */
+        /** An interface describing the data returned by calling `tableCellCollection.toJSON()`. */
         interface TableCellCollectionData {
             items?: OneNote.Interfaces.TableCellData[];
         }
         /**
-         *
          * Represents the top-level object that contains all globally addressable OneNote objects such as notebooks, the active notebook, and the active section.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         interface ApplicationLoadOptions {
+            /**
+              Specifying `$all` for the LoadOptions loads all the scalar properties (e.g.: `Range.address`) but not the navigational properties (e.g.: `Range.format.fill.color`).
+             */
             $all?: boolean;
             /**
+            * Gets the collection of notebooks that are open in the OneNote application instance. In OneNote Online, only one notebook at a time is open in the application instance.
             *
-            * Gets the collection of notebooks that are open in the OneNote application instance. In OneNote on the web, only one notebook at a time is open in the application instance.
-            *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             notebooks?: OneNote.Interfaces.NotebookCollectionLoadOptions;
         }
         /**
-         *
          * Represents ink analysis data for a given set of ink strokes.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         interface InkAnalysisLoadOptions {
+            /**
+              Specifying `$all` for the LoadOptions loads all the scalar properties (e.g.: `Range.address`) but not the navigational properties (e.g.: `Range.format.fill.color`).
+             */
             $all?: boolean;
             /**
-            *
             * Gets the parent page object.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             page?: OneNote.Interfaces.PageLoadOptions;
             /**
-             *
              * Gets the ID of the InkAnalysis object. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             id?: boolean;
         }
         /**
-         *
          * Represents ink analysis data for an identified paragraph formed by ink strokes.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         interface InkAnalysisParagraphLoadOptions {
+            /**
+              Specifying `$all` for the LoadOptions loads all the scalar properties (e.g.: `Range.address`) but not the navigational properties (e.g.: `Range.format.fill.color`).
+             */
             $all?: boolean;
             /**
-            *
             * Reference to the parent InkAnalysisPage.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             inkAnalysis?: OneNote.Interfaces.InkAnalysisLoadOptions;
             /**
-            *
             * Gets the ink analysis lines in this ink analysis paragraph.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             lines?: OneNote.Interfaces.InkAnalysisLineCollectionLoadOptions;
             /**
-             *
              * Gets the ID of the InkAnalysisParagraph object. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             id?: boolean;
         }
         /**
-         *
          * Represents a collection of InkAnalysisParagraph objects.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         interface InkAnalysisParagraphCollectionLoadOptions {
+            /**
+              Specifying `$all` for the LoadOptions loads all the scalar properties (e.g.: `Range.address`) but not the navigational properties (e.g.: `Range.format.fill.color`).
+             */
             $all?: boolean;
             /**
-            *
             * For EACH ITEM in the collection: Reference to the parent InkAnalysisPage.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             inkAnalysis?: OneNote.Interfaces.InkAnalysisLoadOptions;
             /**
-            *
             * For EACH ITEM in the collection: Gets the ink analysis lines in this ink analysis paragraph.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             lines?: OneNote.Interfaces.InkAnalysisLineCollectionLoadOptions;
             /**
-             *
              * For EACH ITEM in the collection: Gets the ID of the InkAnalysisParagraph object. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             id?: boolean;
         }
         /**
-         *
          * Represents ink analysis data for an identified text line formed by ink strokes.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         interface InkAnalysisLineLoadOptions {
+            /**
+              Specifying `$all` for the LoadOptions loads all the scalar properties (e.g.: `Range.address`) but not the navigational properties (e.g.: `Range.format.fill.color`).
+             */
             $all?: boolean;
             /**
-            *
             * Reference to the parent InkAnalysisParagraph.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             paragraph?: OneNote.Interfaces.InkAnalysisParagraphLoadOptions;
             /**
-            *
             * Gets the ink analysis words in this ink analysis line.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             words?: OneNote.Interfaces.InkAnalysisWordCollectionLoadOptions;
             /**
-             *
              * Gets the ID of the InkAnalysisLine object. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             id?: boolean;
         }
         /**
-         *
          * Represents a collection of InkAnalysisLine objects.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         interface InkAnalysisLineCollectionLoadOptions {
+            /**
+              Specifying `$all` for the LoadOptions loads all the scalar properties (e.g.: `Range.address`) but not the navigational properties (e.g.: `Range.format.fill.color`).
+             */
             $all?: boolean;
             /**
-            *
             * For EACH ITEM in the collection: Reference to the parent InkAnalysisParagraph.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             paragraph?: OneNote.Interfaces.InkAnalysisParagraphLoadOptions;
             /**
-            *
             * For EACH ITEM in the collection: Gets the ink analysis words in this ink analysis line.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             words?: OneNote.Interfaces.InkAnalysisWordCollectionLoadOptions;
             /**
-             *
              * For EACH ITEM in the collection: Gets the ID of the InkAnalysisLine object. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             id?: boolean;
         }
         /**
-         *
          * Represents ink analysis data for an identified word formed by ink strokes.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         interface InkAnalysisWordLoadOptions {
+            /**
+              Specifying `$all` for the LoadOptions loads all the scalar properties (e.g.: `Range.address`) but not the navigational properties (e.g.: `Range.format.fill.color`).
+             */
             $all?: boolean;
             /**
-            *
             * Reference to the parent InkAnalysisLine.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             line?: OneNote.Interfaces.InkAnalysisLineLoadOptions;
             /**
-             *
              * Gets the ID of the InkAnalysisWord object. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             id?: boolean;
             /**
-             *
              * The id of the recognized language in this inkAnalysisWord. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             languageId?: boolean;
             /**
-             *
              * Weak references to the ink strokes that were recognized as part of this ink analysis word. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             strokePointers?: boolean;
             /**
-             *
              * The words that were recognized in this ink word, in order of likelihood. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             wordAlternates?: boolean;
         }
         /**
-         *
          * Represents a collection of InkAnalysisWord objects.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         interface InkAnalysisWordCollectionLoadOptions {
+            /**
+              Specifying `$all` for the LoadOptions loads all the scalar properties (e.g.: `Range.address`) but not the navigational properties (e.g.: `Range.format.fill.color`).
+             */
             $all?: boolean;
             /**
-            *
             * For EACH ITEM in the collection: Reference to the parent InkAnalysisLine.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             line?: OneNote.Interfaces.InkAnalysisLineLoadOptions;
             /**
-             *
              * For EACH ITEM in the collection: Gets the ID of the InkAnalysisWord object. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             id?: boolean;
             /**
-             *
              * For EACH ITEM in the collection: The id of the recognized language in this inkAnalysisWord. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             languageId?: boolean;
             /**
-             *
              * For EACH ITEM in the collection: Weak references to the ink strokes that were recognized as part of this ink analysis word. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             strokePointers?: boolean;
             /**
-             *
              * For EACH ITEM in the collection: The words that were recognized in this ink word, in order of likelihood. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             wordAlternates?: boolean;
         }
         /**
-         *
          * Represents a group of ink strokes.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         interface FloatingInkLoadOptions {
+            /**
+              Specifying `$all` for the LoadOptions loads all the scalar properties (e.g.: `Range.address`) but not the navigational properties (e.g.: `Range.format.fill.color`).
+             */
             $all?: boolean;
             /**
-            *
             * Gets the strokes of the FloatingInk object.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             inkStrokes?: OneNote.Interfaces.InkStrokeCollectionLoadOptions;
             /**
-            *
             * Gets the PageContent parent of the FloatingInk object.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             pageContent?: OneNote.Interfaces.PageContentLoadOptions;
             /**
-             *
              * Gets the ID of the FloatingInk object. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             id?: boolean;
         }
         /**
-         *
          * Represents a single stroke of ink.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         interface InkStrokeLoadOptions {
+            /**
+              Specifying `$all` for the LoadOptions loads all the scalar properties (e.g.: `Range.address`) but not the navigational properties (e.g.: `Range.format.fill.color`).
+             */
             $all?: boolean;
             /**
-            *
             * Gets the ID of the InkStroke object.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             floatingInk?: OneNote.Interfaces.FloatingInkLoadOptions;
             /**
-             *
              * Gets the ID of the InkStroke object. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             id?: boolean;
         }
         /**
-         *
          * Represents a collection of InkStroke objects.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         interface InkStrokeCollectionLoadOptions {
+            /**
+              Specifying `$all` for the LoadOptions loads all the scalar properties (e.g.: `Range.address`) but not the navigational properties (e.g.: `Range.format.fill.color`).
+             */
             $all?: boolean;
             /**
-            *
             * For EACH ITEM in the collection: Gets the ID of the InkStroke object.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             floatingInk?: OneNote.Interfaces.FloatingInkLoadOptions;
             /**
-             *
              * For EACH ITEM in the collection: Gets the ID of the InkStroke object. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             id?: boolean;
         }
         /**
+         * Represents a single point of ink stroke
          *
+         * @remarks
+         * [Api set: OneNoteApi 1.9]
+         */
+        interface PointLoadOptions {
+            /**
+              Specifying `$all` for the LoadOptions loads all the scalar properties (e.g.: `Range.address`) but not the navigational properties (e.g.: `Range.format.fill.color`).
+             */
+            $all?: boolean;
+            /**
+             * Gets the ID of the Point object. Read-only.
+             *
+             * @remarks
+             * [Api set: OneNoteApi 1.9]
+             */
+            id?: boolean;
+            x?: boolean;
+            y?: boolean;
+        }
+        /**
+         * Represents a collection of Point objects.
+         *
+         * @remarks
+         * [Api set: OneNoteApi 1.9]
+         */
+        interface PointCollectionLoadOptions {
+            /**
+              Specifying `$all` for the LoadOptions loads all the scalar properties (e.g.: `Range.address`) but not the navigational properties (e.g.: `Range.format.fill.color`).
+             */
+            $all?: boolean;
+            /**
+             * For EACH ITEM in the collection: Gets the ID of the Point object. Read-only.
+             *
+             * @remarks
+             * [Api set: OneNoteApi 1.9]
+             */
+            id?: boolean;
+            /**
+             * For EACH ITEM in the collection: X
+             */
+            x?: boolean;
+            /**
+             * For EACH ITEM in the collection: Y
+             */
+            y?: boolean;
+        }
+        /**
          * A container for the ink in a word in a paragraph.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         interface InkWordLoadOptions {
+            /**
+              Specifying `$all` for the LoadOptions loads all the scalar properties (e.g.: `Range.address`) but not the navigational properties (e.g.: `Range.format.fill.color`).
+             */
             $all?: boolean;
             /**
-            *
             * The parent paragraph containing the ink word.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             paragraph?: OneNote.Interfaces.ParagraphLoadOptions;
             /**
-             *
              * Gets the ID of the InkWord object. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             id?: boolean;
             /**
-             *
              * The id of the recognized language in this ink word. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             languageId?: boolean;
             /**
-             *
              * The words that were recognized in this ink word, in order of likelihood. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             wordAlternates?: boolean;
         }
         /**
-         *
          * Represents a collection of InkWord objects.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         interface InkWordCollectionLoadOptions {
+            /**
+              Specifying `$all` for the LoadOptions loads all the scalar properties (e.g.: `Range.address`) but not the navigational properties (e.g.: `Range.format.fill.color`).
+             */
             $all?: boolean;
             /**
-            *
             * For EACH ITEM in the collection: The parent paragraph containing the ink word.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             paragraph?: OneNote.Interfaces.ParagraphLoadOptions;
             /**
-             *
              * For EACH ITEM in the collection: Gets the ID of the InkWord object. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             id?: boolean;
             /**
-             *
              * For EACH ITEM in the collection: The id of the recognized language in this ink word. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             languageId?: boolean;
             /**
-             *
              * For EACH ITEM in the collection: The words that were recognized in this ink word, in order of likelihood. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             wordAlternates?: boolean;
         }
         /**
-         *
          * Represents a OneNote notebook. Notebooks contain section groups and sections.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         interface NotebookLoadOptions {
+            /**
+              Specifying `$all` for the LoadOptions loads all the scalar properties (e.g.: `Range.address`) but not the navigational properties (e.g.: `Range.format.fill.color`).
+             */
             $all?: boolean;
             /**
-            *
             * The section groups in the notebook. Read only
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             sectionGroups?: OneNote.Interfaces.SectionGroupCollectionLoadOptions;
             /**
-            *
             * The the sections of the notebook. Read only
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             sections?: OneNote.Interfaces.SectionCollectionLoadOptions;
             /**
-             *
              * The url of the site that this notebook is located. Read only
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             baseUrl?: boolean;
             /**
-             *
              * The client url of the notebook. Read only
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             clientUrl?: boolean;
             /**
-             *
              * Gets the ID of the notebook. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             id?: boolean;
             /**
-             *
              * True if the Notebook is not created by the user (i.e. 'Misplaced Sections'). Read only
              *
+             * @remarks
              * [Api set: OneNoteApi 1.2]
              */
             isVirtual?: boolean;
             /**
-             *
              * Gets the name of the notebook. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             name?: boolean;
         }
         /**
-         *
          * Represents a collection of notebooks.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         interface NotebookCollectionLoadOptions {
+            /**
+              Specifying `$all` for the LoadOptions loads all the scalar properties (e.g.: `Range.address`) but not the navigational properties (e.g.: `Range.format.fill.color`).
+             */
             $all?: boolean;
             /**
-            *
             * For EACH ITEM in the collection: The section groups in the notebook. Read only
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             sectionGroups?: OneNote.Interfaces.SectionGroupCollectionLoadOptions;
             /**
-            *
             * For EACH ITEM in the collection: The the sections of the notebook. Read only
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             sections?: OneNote.Interfaces.SectionCollectionLoadOptions;
             /**
-             *
              * For EACH ITEM in the collection: The url of the site that this notebook is located. Read only
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             baseUrl?: boolean;
             /**
-             *
              * For EACH ITEM in the collection: The client url of the notebook. Read only
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             clientUrl?: boolean;
             /**
-             *
              * For EACH ITEM in the collection: Gets the ID of the notebook. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             id?: boolean;
             /**
-             *
              * For EACH ITEM in the collection: True if the Notebook is not created by the user (i.e. 'Misplaced Sections'). Read only
              *
+             * @remarks
              * [Api set: OneNoteApi 1.2]
              */
             isVirtual?: boolean;
             /**
-             *
              * For EACH ITEM in the collection: Gets the name of the notebook. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             name?: boolean;
         }
         /**
-         *
          * Represents a OneNote section group. Section groups can contain sections and other section groups.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         interface SectionGroupLoadOptions {
+            /**
+              Specifying `$all` for the LoadOptions loads all the scalar properties (e.g.: `Range.address`) but not the navigational properties (e.g.: `Range.format.fill.color`).
+             */
             $all?: boolean;
             /**
-            *
             * Gets the notebook that contains the section group.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             notebook?: OneNote.Interfaces.NotebookLoadOptions;
             /**
-            *
             * Gets the section group that contains the section group. Throws ItemNotFound if the section group is a direct child of the notebook.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             parentSectionGroup?: OneNote.Interfaces.SectionGroupLoadOptions;
             /**
-            *
             * Gets the section group that contains the section group. Returns null if the section group is a direct child of the notebook.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             parentSectionGroupOrNull?: OneNote.Interfaces.SectionGroupLoadOptions;
             /**
-            *
             * The collection of section groups in the section group. Read only
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             sectionGroups?: OneNote.Interfaces.SectionGroupCollectionLoadOptions;
             /**
-            *
             * The collection of sections in the section group. Read only
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             sections?: OneNote.Interfaces.SectionCollectionLoadOptions;
             /**
-             *
              * The client url of the section group. Read only
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             clientUrl?: boolean;
             /**
-             *
              * Gets the ID of the section group. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             id?: boolean;
             /**
-             *
              * Gets the name of the section group. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             name?: boolean;
         }
         /**
-         *
          * Represents a collection of section groups.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         interface SectionGroupCollectionLoadOptions {
+            /**
+              Specifying `$all` for the LoadOptions loads all the scalar properties (e.g.: `Range.address`) but not the navigational properties (e.g.: `Range.format.fill.color`).
+             */
             $all?: boolean;
             /**
-            *
             * For EACH ITEM in the collection: Gets the notebook that contains the section group.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             notebook?: OneNote.Interfaces.NotebookLoadOptions;
             /**
-            *
             * For EACH ITEM in the collection: Gets the section group that contains the section group. Throws ItemNotFound if the section group is a direct child of the notebook.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             parentSectionGroup?: OneNote.Interfaces.SectionGroupLoadOptions;
             /**
-            *
             * For EACH ITEM in the collection: Gets the section group that contains the section group. Returns null if the section group is a direct child of the notebook.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             parentSectionGroupOrNull?: OneNote.Interfaces.SectionGroupLoadOptions;
             /**
-            *
             * For EACH ITEM in the collection: The collection of section groups in the section group. Read only
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             sectionGroups?: OneNote.Interfaces.SectionGroupCollectionLoadOptions;
             /**
-            *
             * For EACH ITEM in the collection: The collection of sections in the section group. Read only
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             sections?: OneNote.Interfaces.SectionCollectionLoadOptions;
             /**
-             *
              * For EACH ITEM in the collection: The client url of the section group. Read only
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             clientUrl?: boolean;
             /**
-             *
              * For EACH ITEM in the collection: Gets the ID of the section group. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             id?: boolean;
             /**
-             *
              * For EACH ITEM in the collection: Gets the name of the section group. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             name?: boolean;
         }
         /**
-         *
          * Represents a OneNote section. Sections can contain pages.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         interface SectionLoadOptions {
+            /**
+              Specifying `$all` for the LoadOptions loads all the scalar properties (e.g.: `Range.address`) but not the navigational properties (e.g.: `Range.format.fill.color`).
+             */
             $all?: boolean;
             /**
-            *
             * Gets the notebook that contains the section.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             notebook?: OneNote.Interfaces.NotebookLoadOptions;
             /**
-            *
             * The collection of pages in the section. Read only
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             pages?: OneNote.Interfaces.PageCollectionLoadOptions;
             /**
-            *
             * Gets the section group that contains the section. Throws ItemNotFound if the section is a direct child of the notebook.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             parentSectionGroup?: OneNote.Interfaces.SectionGroupLoadOptions;
             /**
-            *
             * Gets the section group that contains the section. Returns null if the section is a direct child of the notebook.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             parentSectionGroupOrNull?: OneNote.Interfaces.SectionGroupLoadOptions;
             /**
-             *
              * The client url of the section. Read only
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             clientUrl?: boolean;
             /**
-             *
              * Gets the ID of the section. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             id?: boolean;
             /**
-             *
              * True if this section is encrypted with a password. Read only
              *
+             * @remarks
              * [Api set: OneNoteApi 1.2]
              */
             isEncrypted?: boolean;
             /**
-             *
              * True if this section is locked. Read only
              *
+             * @remarks
              * [Api set: OneNoteApi 1.2]
              */
             isLocked?: boolean;
             /**
-             *
              * Gets the name of the section. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             name?: boolean;
             /**
-             *
              * The web url of the page. Read only
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             webUrl?: boolean;
         }
         /**
-         *
          * Represents a collection of sections.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         interface SectionCollectionLoadOptions {
+            /**
+              Specifying `$all` for the LoadOptions loads all the scalar properties (e.g.: `Range.address`) but not the navigational properties (e.g.: `Range.format.fill.color`).
+             */
             $all?: boolean;
             /**
-            *
             * For EACH ITEM in the collection: Gets the notebook that contains the section.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             notebook?: OneNote.Interfaces.NotebookLoadOptions;
             /**
-            *
             * For EACH ITEM in the collection: The collection of pages in the section. Read only
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             pages?: OneNote.Interfaces.PageCollectionLoadOptions;
             /**
-            *
             * For EACH ITEM in the collection: Gets the section group that contains the section. Throws ItemNotFound if the section is a direct child of the notebook.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             parentSectionGroup?: OneNote.Interfaces.SectionGroupLoadOptions;
             /**
-            *
             * For EACH ITEM in the collection: Gets the section group that contains the section. Returns null if the section is a direct child of the notebook.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             parentSectionGroupOrNull?: OneNote.Interfaces.SectionGroupLoadOptions;
             /**
-             *
              * For EACH ITEM in the collection: The client url of the section. Read only
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             clientUrl?: boolean;
             /**
-             *
              * For EACH ITEM in the collection: Gets the ID of the section. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             id?: boolean;
             /**
-             *
              * For EACH ITEM in the collection: True if this section is encrypted with a password. Read only
              *
+             * @remarks
              * [Api set: OneNoteApi 1.2]
              */
             isEncrypted?: boolean;
             /**
-             *
              * For EACH ITEM in the collection: True if this section is locked. Read only
              *
+             * @remarks
              * [Api set: OneNoteApi 1.2]
              */
             isLocked?: boolean;
             /**
-             *
              * For EACH ITEM in the collection: Gets the name of the section. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             name?: boolean;
             /**
-             *
              * For EACH ITEM in the collection: The web url of the page. Read only
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             webUrl?: boolean;
         }
         /**
-         *
          * Represents a OneNote page.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         interface PageLoadOptions {
+            /**
+              Specifying `$all` for the LoadOptions loads all the scalar properties (e.g.: `Range.address`) but not the navigational properties (e.g.: `Range.format.fill.color`).
+             */
             $all?: boolean;
             /**
-            *
             * The collection of PageContent objects on the page. Read only
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             contents?: OneNote.Interfaces.PageContentCollectionLoadOptions;
             /**
-            *
             * Text interpretation for the ink on the page. Returns null if there is no ink analysis information. Read only.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             inkAnalysisOrNull?: OneNote.Interfaces.InkAnalysisLoadOptions;
             /**
-            *
             * Gets the section that contains the page.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             parentSection?: OneNote.Interfaces.SectionLoadOptions;
             /**
-             *
              * Gets the ClassNotebookPageSource to the page.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             classNotebookPageSource?: boolean;
             /**
-             *
              * The client url of the page. Read only
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             clientUrl?: boolean;
             /**
-             *
              * Gets the ID of the page. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             id?: boolean;
             /**
-             *
              * Gets or sets the indentation level of the page.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             pageLevel?: boolean;
             /**
-             *
              * Gets or sets the title of the page.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             title?: boolean;
             /**
-             *
              * The web url of the page. Read only
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             webUrl?: boolean;
         }
         /**
-         *
          * Represents a collection of pages.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         interface PageCollectionLoadOptions {
+            /**
+              Specifying `$all` for the LoadOptions loads all the scalar properties (e.g.: `Range.address`) but not the navigational properties (e.g.: `Range.format.fill.color`).
+             */
             $all?: boolean;
             /**
-            *
             * For EACH ITEM in the collection: The collection of PageContent objects on the page. Read only
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             contents?: OneNote.Interfaces.PageContentCollectionLoadOptions;
             /**
-            *
             * For EACH ITEM in the collection: Text interpretation for the ink on the page. Returns null if there is no ink analysis information. Read only.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             inkAnalysisOrNull?: OneNote.Interfaces.InkAnalysisLoadOptions;
             /**
-            *
             * For EACH ITEM in the collection: Gets the section that contains the page.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             parentSection?: OneNote.Interfaces.SectionLoadOptions;
             /**
-             *
              * For EACH ITEM in the collection: Gets the ClassNotebookPageSource to the page.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             classNotebookPageSource?: boolean;
             /**
-             *
              * For EACH ITEM in the collection: The client url of the page. Read only
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             clientUrl?: boolean;
             /**
-             *
              * For EACH ITEM in the collection: Gets the ID of the page. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             id?: boolean;
             /**
-             *
              * For EACH ITEM in the collection: Gets or sets the indentation level of the page.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             pageLevel?: boolean;
             /**
-             *
              * For EACH ITEM in the collection: Gets or sets the title of the page.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             title?: boolean;
             /**
-             *
              * For EACH ITEM in the collection: The web url of the page. Read only
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             webUrl?: boolean;
         }
         /**
-         *
          * Represents a region on a page that contains top-level content types such as Outline or Image. A PageContent object can be assigned an XY position.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         interface PageContentLoadOptions {
+            /**
+              Specifying `$all` for the LoadOptions loads all the scalar properties (e.g.: `Range.address`) but not the navigational properties (e.g.: `Range.format.fill.color`).
+             */
             $all?: boolean;
             /**
-            *
             * Gets the Image in the PageContent object. Throws an exception if PageContentType is not Image.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             image?: OneNote.Interfaces.ImageLoadOptions;
             /**
-            *
             * Gets the ink in the PageContent object. Throws an exception if PageContentType is not Ink.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             ink?: OneNote.Interfaces.FloatingInkLoadOptions;
             /**
-            *
             * Gets the Outline in the PageContent object. Throws an exception if PageContentType is not Outline.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             outline?: OneNote.Interfaces.OutlineLoadOptions;
             /**
-            *
             * Gets the page that contains the PageContent object.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             parentPage?: OneNote.Interfaces.PageLoadOptions;
             /**
-             *
              * Gets the ID of the PageContent object. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             id?: boolean;
             /**
-             *
              * Gets or sets the left (X-axis) position of the PageContent object.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             left?: boolean;
             /**
-             *
              * Gets or sets the top (Y-axis) position of the PageContent object.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             top?: boolean;
             /**
-             *
              * Gets the type of the PageContent object. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             type?: boolean;
         }
         /**
-         *
          * Represents the contents of a page, as a collection of PageContent objects.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         interface PageContentCollectionLoadOptions {
+            /**
+              Specifying `$all` for the LoadOptions loads all the scalar properties (e.g.: `Range.address`) but not the navigational properties (e.g.: `Range.format.fill.color`).
+             */
             $all?: boolean;
             /**
-            *
             * For EACH ITEM in the collection: Gets the Image in the PageContent object. Throws an exception if PageContentType is not Image.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             image?: OneNote.Interfaces.ImageLoadOptions;
             /**
-            *
             * For EACH ITEM in the collection: Gets the ink in the PageContent object. Throws an exception if PageContentType is not Ink.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             ink?: OneNote.Interfaces.FloatingInkLoadOptions;
             /**
-            *
             * For EACH ITEM in the collection: Gets the Outline in the PageContent object. Throws an exception if PageContentType is not Outline.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             outline?: OneNote.Interfaces.OutlineLoadOptions;
             /**
-            *
             * For EACH ITEM in the collection: Gets the page that contains the PageContent object.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             parentPage?: OneNote.Interfaces.PageLoadOptions;
             /**
-             *
              * For EACH ITEM in the collection: Gets the ID of the PageContent object. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             id?: boolean;
             /**
-             *
              * For EACH ITEM in the collection: Gets or sets the left (X-axis) position of the PageContent object.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             left?: boolean;
             /**
-             *
              * For EACH ITEM in the collection: Gets or sets the top (Y-axis) position of the PageContent object.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             top?: boolean;
             /**
-             *
              * For EACH ITEM in the collection: Gets the type of the PageContent object. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             type?: boolean;
         }
         /**
-         *
          * Represents a container for Paragraph objects.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         interface OutlineLoadOptions {
+            /**
+              Specifying `$all` for the LoadOptions loads all the scalar properties (e.g.: `Range.address`) but not the navigational properties (e.g.: `Range.format.fill.color`).
+             */
             $all?: boolean;
             /**
-            *
             * Gets the PageContent object that contains the Outline. This object defines the position of the Outline on the page.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             pageContent?: OneNote.Interfaces.PageContentLoadOptions;
             /**
-            *
             * Gets the collection of Paragraph objects in the Outline.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             paragraphs?: OneNote.Interfaces.ParagraphCollectionLoadOptions;
             /**
-             *
              * Gets the ID of the Outline object. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             id?: boolean;
         }
         /**
-         *
          * A container for the visible content on a page. A Paragraph can contain any one ParagraphType type of content.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         interface ParagraphLoadOptions {
+            /**
+              Specifying `$all` for the LoadOptions loads all the scalar properties (e.g.: `Range.address`) but not the navigational properties (e.g.: `Range.format.fill.color`).
+             */
             $all?: boolean;
             /**
-            *
             * Gets the Image object in the Paragraph. Throws an exception if ParagraphType is not Image.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             image?: OneNote.Interfaces.ImageLoadOptions;
             /**
-            *
             * Gets the Ink collection in the Paragraph. Throws an exception if ParagraphType is not Ink.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             inkWords?: OneNote.Interfaces.InkWordCollectionLoadOptions;
             /**
-            *
             * Gets the Outline object that contains the Paragraph.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             outline?: OneNote.Interfaces.OutlineLoadOptions;
             /**
-            *
             * The collection of paragraphs under this paragraph. Read only
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             paragraphs?: OneNote.Interfaces.ParagraphCollectionLoadOptions;
             /**
-            *
             * Gets the parent paragraph object. Throws if a parent paragraph does not exist.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             parentParagraph?: OneNote.Interfaces.ParagraphLoadOptions;
             /**
-            *
             * Gets the parent paragraph object. Returns null if a parent paragraph does not exist.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             parentParagraphOrNull?: OneNote.Interfaces.ParagraphLoadOptions;
             /**
-            *
             * Gets the TableCell object that contains the Paragraph if one exists. If parent is not a TableCell, throws ItemNotFound.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             parentTableCell?: OneNote.Interfaces.TableCellLoadOptions;
             /**
-            *
             * Gets the TableCell object that contains the Paragraph if one exists. If parent is not a TableCell, returns null.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             parentTableCellOrNull?: OneNote.Interfaces.TableCellLoadOptions;
             /**
-            *
             * Gets the RichText object in the Paragraph. Throws an exception if ParagraphType is not RichText.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             richText?: OneNote.Interfaces.RichTextLoadOptions;
             /**
-            *
             * Gets the Table object in the Paragraph. Throws an exception if ParagraphType is not Table.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             table?: OneNote.Interfaces.TableLoadOptions;
             /**
-             *
              * Gets the ID of the Paragraph object. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             id?: boolean;
             /**
-             *
              * Gets the type of the Paragraph object. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             type?: boolean;
         }
         /**
-         *
          * Represents a collection of Paragraph objects.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         interface ParagraphCollectionLoadOptions {
+            /**
+              Specifying `$all` for the LoadOptions loads all the scalar properties (e.g.: `Range.address`) but not the navigational properties (e.g.: `Range.format.fill.color`).
+             */
             $all?: boolean;
             /**
-            *
             * For EACH ITEM in the collection: Gets the Image object in the Paragraph. Throws an exception if ParagraphType is not Image.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             image?: OneNote.Interfaces.ImageLoadOptions;
             /**
-            *
             * For EACH ITEM in the collection: Gets the Ink collection in the Paragraph. Throws an exception if ParagraphType is not Ink.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             inkWords?: OneNote.Interfaces.InkWordCollectionLoadOptions;
             /**
-            *
             * For EACH ITEM in the collection: Gets the Outline object that contains the Paragraph.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             outline?: OneNote.Interfaces.OutlineLoadOptions;
             /**
-            *
             * For EACH ITEM in the collection: The collection of paragraphs under this paragraph. Read only
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             paragraphs?: OneNote.Interfaces.ParagraphCollectionLoadOptions;
             /**
-            *
             * For EACH ITEM in the collection: Gets the parent paragraph object. Throws if a parent paragraph does not exist.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             parentParagraph?: OneNote.Interfaces.ParagraphLoadOptions;
             /**
-            *
             * For EACH ITEM in the collection: Gets the parent paragraph object. Returns null if a parent paragraph does not exist.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             parentParagraphOrNull?: OneNote.Interfaces.ParagraphLoadOptions;
             /**
-            *
             * For EACH ITEM in the collection: Gets the TableCell object that contains the Paragraph if one exists. If parent is not a TableCell, throws ItemNotFound.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             parentTableCell?: OneNote.Interfaces.TableCellLoadOptions;
             /**
-            *
             * For EACH ITEM in the collection: Gets the TableCell object that contains the Paragraph if one exists. If parent is not a TableCell, returns null.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             parentTableCellOrNull?: OneNote.Interfaces.TableCellLoadOptions;
             /**
-            *
             * For EACH ITEM in the collection: Gets the RichText object in the Paragraph. Throws an exception if ParagraphType is not RichText.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             richText?: OneNote.Interfaces.RichTextLoadOptions;
             /**
-            *
             * For EACH ITEM in the collection: Gets the Table object in the Paragraph. Throws an exception if ParagraphType is not Table.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             table?: OneNote.Interfaces.TableLoadOptions;
             /**
-             *
              * For EACH ITEM in the collection: Gets the ID of the Paragraph object. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             id?: boolean;
             /**
-             *
              * For EACH ITEM in the collection: Gets the type of the Paragraph object. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             type?: boolean;
         }
         /**
-         *
          * A container for the NoteTag in a paragraph.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         interface NoteTagLoadOptions {
+            /**
+              Specifying `$all` for the LoadOptions loads all the scalar properties (e.g.: `Range.address`) but not the navigational properties (e.g.: `Range.format.fill.color`).
+             */
             $all?: boolean;
             /**
-             *
              * Gets the Id of the NoteTag object. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             id?: boolean;
             /**
-             *
              * Gets the status of the NoteTag object. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             status?: boolean;
             /**
-             *
              * Gets the type of the NoteTag object. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             type?: boolean;
         }
         /**
-         *
          * Represents a RichText object in a Paragraph.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         interface RichTextLoadOptions {
+            /**
+              Specifying `$all` for the LoadOptions loads all the scalar properties (e.g.: `Range.address`) but not the navigational properties (e.g.: `Range.format.fill.color`).
+             */
             $all?: boolean;
             /**
-            *
             * Gets the Paragraph object that contains the RichText object.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             paragraph?: OneNote.Interfaces.ParagraphLoadOptions;
             /**
-             *
              * Gets the ID of the RichText object. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             id?: boolean;
             /**
-             *
              * The language id of the text. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             languageId?: boolean;
             /**
+             * Gets the text style of the RichText object. Read-only.
              *
+             * @remarks
+             * [Api set: OneNoteApi 1.8]
+             */
+            style?: boolean;
+            /**
              * Gets the text content of the RichText object. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             text?: boolean;
         }
         /**
-         *
          * Represents an Image. An Image can be a direct child of a PageContent object or a Paragraph object.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         interface ImageLoadOptions {
+            /**
+              Specifying `$all` for the LoadOptions loads all the scalar properties (e.g.: `Range.address`) but not the navigational properties (e.g.: `Range.format.fill.color`).
+             */
             $all?: boolean;
             /**
-            *
             * Gets the PageContent object that contains the Image. Throws if the Image is not a direct child of a PageContent. This object defines the position of the Image on the page.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             pageContent?: OneNote.Interfaces.PageContentLoadOptions;
             /**
-            *
             * Gets the Paragraph object that contains the Image. Throws if the Image is not a direct child of a Paragraph.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             paragraph?: OneNote.Interfaces.ParagraphLoadOptions;
             /**
-             *
              * Gets or sets the description of the Image.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             description?: boolean;
             /**
-             *
              * Gets or sets the height of the Image layout.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             height?: boolean;
             /**
-             *
              * Gets or sets the hyperlink of the Image.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             hyperlink?: boolean;
             /**
-             *
              * Gets the ID of the Image object. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             id?: boolean;
             /**
-             *
              * Gets the data obtained by OCR (Optical Character Recognition) of this Image, such as OCR text and language.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             ocrData?: boolean;
             /**
-             *
              * Gets or sets the width of the Image layout.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             width?: boolean;
         }
         /**
-         *
          * Represents a table in a OneNote page.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         interface TableLoadOptions {
+            /**
+              Specifying `$all` for the LoadOptions loads all the scalar properties (e.g.: `Range.address`) but not the navigational properties (e.g.: `Range.format.fill.color`).
+             */
             $all?: boolean;
             /**
-            *
             * Gets the Paragraph object that contains the Table object.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             paragraph?: OneNote.Interfaces.ParagraphLoadOptions;
             /**
-            *
             * Gets all of the table rows.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             rows?: OneNote.Interfaces.TableRowCollectionLoadOptions;
             /**
-             *
              * Gets or sets whether the borders are visible or not. True if they are visible, false if they are hidden.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             borderVisible?: boolean;
             /**
-             *
              * Gets the number of columns in the table.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             columnCount?: boolean;
             /**
-             *
              * Gets the ID of the table. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             id?: boolean;
             /**
-             *
              * Gets the number of rows in the table.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             rowCount?: boolean;
         }
         /**
-         *
          * Represents a row in a table.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         interface TableRowLoadOptions {
+            /**
+              Specifying `$all` for the LoadOptions loads all the scalar properties (e.g.: `Range.address`) but not the navigational properties (e.g.: `Range.format.fill.color`).
+             */
             $all?: boolean;
             /**
-            *
             * Gets the cells in the row.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             cells?: OneNote.Interfaces.TableCellCollectionLoadOptions;
             /**
-            *
             * Gets the parent table.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             parentTable?: OneNote.Interfaces.TableLoadOptions;
             /**
-             *
              * Gets the number of cells in the row. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             cellCount?: boolean;
             /**
-             *
              * Gets the ID of the row. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             id?: boolean;
             /**
-             *
              * Gets the index of the row in its parent table. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             rowIndex?: boolean;
         }
         /**
-         *
          * Contains a collection of TableRow objects.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         interface TableRowCollectionLoadOptions {
+            /**
+              Specifying `$all` for the LoadOptions loads all the scalar properties (e.g.: `Range.address`) but not the navigational properties (e.g.: `Range.format.fill.color`).
+             */
             $all?: boolean;
             /**
-            *
             * For EACH ITEM in the collection: Gets the cells in the row.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             cells?: OneNote.Interfaces.TableCellCollectionLoadOptions;
             /**
-            *
             * For EACH ITEM in the collection: Gets the parent table.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             parentTable?: OneNote.Interfaces.TableLoadOptions;
             /**
-             *
              * For EACH ITEM in the collection: Gets the number of cells in the row. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             cellCount?: boolean;
             /**
-             *
              * For EACH ITEM in the collection: Gets the ID of the row. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             id?: boolean;
             /**
-             *
              * For EACH ITEM in the collection: Gets the index of the row in its parent table. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             rowIndex?: boolean;
         }
         /**
-         *
          * Represents a cell in a OneNote table.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         interface TableCellLoadOptions {
+            /**
+              Specifying `$all` for the LoadOptions loads all the scalar properties (e.g.: `Range.address`) but not the navigational properties (e.g.: `Range.format.fill.color`).
+             */
             $all?: boolean;
             /**
-            *
             * Gets the collection of Paragraph objects in the TableCell.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             paragraphs?: OneNote.Interfaces.ParagraphCollectionLoadOptions;
             /**
-            *
             * Gets the parent row of the cell.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             parentRow?: OneNote.Interfaces.TableRowLoadOptions;
             /**
-             *
              * Gets the index of the cell in its row. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             cellIndex?: boolean;
             /**
-             *
              * Gets the ID of the cell. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             id?: boolean;
             /**
-             *
              * Gets the index of the cell's row in the table. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             rowIndex?: boolean;
             /**
-             *
              * Gets and sets the shading color of the cell
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             shadingColor?: boolean;
         }
         /**
-         *
          * Contains a collection of TableCell objects.
          *
+         * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         interface TableCellCollectionLoadOptions {
+            /**
+              Specifying `$all` for the LoadOptions loads all the scalar properties (e.g.: `Range.address`) but not the navigational properties (e.g.: `Range.format.fill.color`).
+             */
             $all?: boolean;
             /**
-            *
             * For EACH ITEM in the collection: Gets the collection of Paragraph objects in the TableCell.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             paragraphs?: OneNote.Interfaces.ParagraphCollectionLoadOptions;
             /**
-            *
             * For EACH ITEM in the collection: Gets the parent row of the cell.
             *
+            * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             parentRow?: OneNote.Interfaces.TableRowLoadOptions;
             /**
-             *
              * For EACH ITEM in the collection: Gets the index of the cell in its row. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             cellIndex?: boolean;
             /**
-             *
              * For EACH ITEM in the collection: Gets the ID of the cell. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             id?: boolean;
             /**
-             *
              * For EACH ITEM in the collection: Gets the index of the cell's row in the table. Read-only.
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             rowIndex?: boolean;
             /**
-             *
              * For EACH ITEM in the collection: Gets and sets the shading color of the cell
              *
+             * @remarks
              * [Api set: OneNoteApi 1.1]
              */
             shadingColor?: boolean;
@@ -103150,91 +103794,32 @@ declare namespace OneNote {
 declare namespace Visio {
     /**
      *
-     * Provides information about the shape that raised the ShapeMouseEnter event.
+     * Provides information about the document that raised the ShapeAdded event.
      *
      * [Api set:  1.1]
      */
-    interface ShapeMouseEnterEventArgs {
+    interface ShapeAddedEventArgs {
         /**
          *
-         * Gets the name of the page which has the shape object that raised the ShapeMouseEnter event.
+         * Gets the type of the event. See Visio.EventType for details.
          *
          * [Api set:  1.1]
          */
-        pageName: string;
+        type: "ShapeAdded";
         /**
          *
-         * Gets the name of the shape object that raised the ShapeMouseEnter event.
+         * ID of the page the shape belongs to.
          *
          * [Api set:  1.1]
          */
-        shapeName: string;
-    }
-    /**
-     *
-     * Provides information about the shape that raised the ShapeMouseLeave event.
-     *
-     * [Api set:  1.1]
-     */
-    interface ShapeMouseLeaveEventArgs {
+        pageId: string;
         /**
          *
-         * Gets the name of the page which has the shape object that raised the ShapeMouseLeave event.
+         * ID of the shape.
          *
          * [Api set:  1.1]
          */
-        pageName: string;
-        /**
-         *
-         * Gets the name of the shape object that raised the ShapeMouseLeave event.
-         *
-         * [Api set:  1.1]
-         */
-        shapeName: string;
-    }
-    /**
-     *
-     * Provides information about the page that raised the PageLoadComplete event.
-     *
-     * [Api set:  1.1]
-     */
-    interface PageLoadCompleteEventArgs {
-        /**
-         *
-         * Gets the name of the page that raised the PageLoad event.
-         *
-         * [Api set:  1.1]
-         */
-        pageName: string;
-        /**
-         *
-         * Gets the success or failure of the PageLoadComplete event.
-         *
-         * [Api set:  1.1]
-         */
-        success: boolean;
-    }
-    /**
-     *
-     * Provides information about the document that raised the DataRefreshComplete event.
-     *
-     * [Api set:  1.1]
-     */
-    interface DataRefreshCompleteEventArgs {
-        /**
-         *
-         * Gets the document object that raised the DataRefreshComplete event.
-         *
-         * [Api set:  1.1]
-         */
-        document: Visio.Document;
-        /**
-         *
-         * Gets the success or failure of the DataRefreshComplete event.
-         *
-         * [Api set:  1.1]
-         */
-        success: boolean;
+        shapeId: string;
     }
     /**
      *
@@ -103245,60 +103830,20 @@ declare namespace Visio {
     interface SelectionChangedEventArgs {
         /**
          *
-         * Gets the name of the page which has the ShapeCollection object that raised the SelectionChanged event.
+         * Gets the page ID that raised the SelectionChanged event.
          *
          * [Api set:  1.1]
          */
-        pageName: string;
+        pageID: number;
         /**
          *
-         * Gets the array of shape names that raised the SelectionChanged event.
+         * Gets the array of shape IDs that raised the SelectionChanged event.
          *
          * [Api set:  1.1]
          */
-        shapeNames: string[];
+        shapeIDs: number[];
     }
     /**
-     *
-     * Provides information about the success or failure of the DocumentLoadComplete event.
-     *
-     * [Api set:  1.1]
-     */
-    interface DocumentLoadCompleteEventArgs {
-        /**
-         *
-         * Gets the success or failure of the DocumentLoadComplete event.
-         *
-         * [Api set:  1.1]
-         */
-        success: boolean;
-    }
-    /**
-     *
-     * Provides information about the page that raised the PageRenderComplete event.
-     *
-     * [Api set:  1.1]
-     */
-    interface PageRenderCompleteEventArgs {
-        /**
-         *
-         * Gets the name of the page that raised the PageLoad event.
-         *
-         * [Api set:  1.1]
-         */
-        pageName: string;
-        /**
-         *
-         * Gets the success/failure of the PageRender event.
-         *
-         * [Api set:  1.1]
-         */
-        success: boolean;
-    }
-    /**
-     *
-     * Represents the Application.
-     *
      * [Api set:  1.1]
      */
     class Application extends OfficeExtension.ClientObject {
@@ -103306,25 +103851,47 @@ declare namespace Visio {
         context: RequestContext;
         /**
          *
-         * Show or hide the iFrame application borders.
+         * Returns the active document. Read-only.
          *
          * [Api set:  1.1]
          */
-        showBorders: boolean;
+        readonly activeDocument: Visio.Document;
         /**
          *
-         * Show or hide the standard toolbars.
+         * Returns the active page. Read-only.
          *
          * [Api set:  1.1]
          */
-        showToolbars: boolean;
+        readonly activePage: Visio.Page;
+        /**
+         *
+         * Returns the Documents collection for a Microsoft Visio instance. Read-only.
+         *
+         * [Api set:  1.1]
+         */
+        readonly documents: Visio.DocumentCollection;
+        /**
+         *
+         * Gets or sets if the application is visible.
+         *
+         * [Api set:  1.1]
+         */
+        isVisible: boolean;
+        /**
+         *
+         * Specifies the name of the application. Read-only.
+         *
+         * [Api set:  1.1]
+         */
+        readonly name: string;
+        /**
+         *
+         * Gets or sets the user name of the application.
+         *
+         * [Api set:  1.1]
+         */
+        userName: string;
         /** Sets multiple properties of an object at the same time. You can pass either a plain object with the appropriate properties, or another API object of the same type.
-         *
-         * @remarks
-         *
-         * This method has the following additional signature:
-         *
-         * `set(properties: Visio.Application): void`
          *
          * @param properties A JavaScript object with properties that are structured isomorphically to the properties of the object on which the method is called.
          * @param options Provides an option to suppress errors if the properties object tries to set any read-only properties.
@@ -103334,42 +103901,32 @@ declare namespace Visio {
         set(properties: Visio.Application): void;
         /**
          *
-         * Sets the visibility of a specific toolbar in the application.
+         * Get the stencil information.
          *
          * [Api set:  1.1]
          *
-         * @param id The type of the Toolbar
-         * @param show Whether the toolbar is visibile or not.
+         * @param stencilName StencilName represents file name of a stencil.
+         * @param includeHiddenMasters Specifies whether to Include Masters which are Hidden from Visio's UI(like Shapes Panel).The default value is false.
          */
-        showToolbar(id: Visio.ToolBarType, show: boolean): void;
+        getStencilInfo(stencilName: string, includeHiddenMasters?: boolean): OfficeExtension.ClientResult<Visio.StencilInfo>;
         /**
-         *
-         * Sets the visibility of a specific toolbar in the application.
-         *
-         * [Api set:  1.1]
-         *
-         * @param id The type of the Toolbar
-         * @param show Whether the toolbar is visibile or not.
-         */
-        showToolbar(id: "CommandBar" | "PageNavigationBar" | "StatusBar", show: boolean): void;
-        /**
-         * Queues up a command to load the specified properties of the object. You must call "context.sync()" before reading the properties.
-         *
-         * @remarks
-         *
-         * In addition to this signature, this method has the following signatures:
-         *
-         * `load(option?: string | string[]): Visio.Application` - Where option is a comma-delimited string or an array of strings that specify the properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; }): Visio.Application` - Where option.select is a comma-delimited string that specifies the properties to load, and options.expand is a comma-delimited string that specifies the navigation properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; top?: number; skip?: number }): Visio.Application` - Only available on collection types. It is similar to the preceding signature. Option.top specifies the maximum number of collection items that can be included in the result. Option.skip specifies the number of items that are to be skipped and not included in the result. If option.top is specified, the result set will start after skipping the specified number of items.
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
          *
          * @param options Provides options for which properties of the object to load.
          */
-        load(option?: Visio.Interfaces.ApplicationLoadOptions): Visio.Application;
-        load(option?: string | string[]): Visio.Application;
-        load(option?: {
+        load(options?: Visio.Interfaces.ApplicationLoadOptions): Visio.Application;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): Visio.Application;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: {
             select?: string;
             expand?: string;
         }): Visio.Application;
@@ -103380,9 +103937,6 @@ declare namespace Visio {
         toJSON(): Visio.Interfaces.ApplicationData;
     }
     /**
-     *
-     * Represents the Document class.
-     *
      * [Api set:  1.1]
      */
     class Document extends OfficeExtension.ClientObject {
@@ -103404,18 +103958,40 @@ declare namespace Visio {
         readonly pages: Visio.PageCollection;
         /**
          *
-         * Returns the DocumentView object. Read-only.
+         * Gets or sets the description of the document.
          *
          * [Api set:  1.1]
          */
-        readonly view: Visio.DocumentView;
+        description: string;
+        /**
+         *
+         * Returns the name of the document, including the drive and path. Read-only.
+         *
+         * [Api set:  1.1]
+         */
+        readonly fullName: string;
+        /**
+         *
+         * Returns the ID of the document. Read-only.
+         *
+         * [Api set:  1.1]
+         */
+        readonly id: string;
+        /**
+         *
+         * Returns the ordinal position of a Document object in the Documents Collection. Read-only.
+         *
+         * [Api set:  1.1]
+         */
+        readonly index: number;
+        /**
+         *
+         * Returns the name of the document.
+         *
+         * [Api set:  1.1]
+         */
+        readonly name: string;
         /** Sets multiple properties of an object at the same time. You can pass either a plain object with the appropriate properties, or another API object of the same type.
-         *
-         * @remarks
-         *
-         * This method has the following additional signature:
-         *
-         * `set(properties: Visio.Document): void`
          *
          * @param properties A JavaScript object with properties that are structured isomorphically to the properties of the object on which the method is called.
          * @param options Provides an option to suppress errors if the properties object tries to set any read-only properties.
@@ -103423,6 +103999,13 @@ declare namespace Visio {
         set(properties: Interfaces.DocumentUpdateData, options?: OfficeExtension.UpdateOptions): void;
         /** Sets multiple properties on the object at the same time, based on an existing loaded object. */
         set(properties: Visio.Document): void;
+        /**
+         *
+         * Closes a document.
+         *
+         * [Api set:  1.1]
+         */
+        close(): void;
         /**
          *
          * Returns the Active Page of the document.
@@ -103436,64 +104019,62 @@ declare namespace Visio {
          *
          * [Api set:  1.1]
          *
-         * @param PageName Name of the page
+         * @param PageName Name of the page.
          */
         setActivePage(PageName: string): void;
         /**
          *
-         * Triggers the refresh of the data in the Diagram, for all pages.
+         * Show or Hide a TaskPane.
+            This will be consumed by the DV Excel Add-In/Other third-party apps who embed the visio drawing to show/hide the task pane.
          *
          * [Api set:  1.1]
+         *
+         * @param taskPaneType Type of the 1st Party TaskPane. It can take values from enum TaskPaneType.
+         * @param initialProps Optional Parameter. This is a generic data structure which would be filled with initial data required to initialize the content of the Taskpane.
+         * @param show Optional Parameter. If it is set to false, it will hide the specified taskpane.
          */
-        startDataRefresh(): void;
+        showTaskPane(taskPaneType: Visio.TaskPaneType, initialProps?: any, show?: boolean): void;
         /**
-         * Queues up a command to load the specified properties of the object. You must call "context.sync()" before reading the properties.
          *
-         * @remarks
+         * Show or Hide a TaskPane.
+            This will be consumed by the DV Excel Add-In/Other third-party apps who embed the visio drawing to show/hide the task pane.
          *
-         * In addition to this signature, this method has the following signatures:
+         * [Api set:  1.1]
          *
-         * `load(option?: string | string[]): Visio.Document` - Where option is a comma-delimited string or an array of strings that specify the properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; }): Visio.Document` - Where option.select is a comma-delimited string that specifies the properties to load, and options.expand is a comma-delimited string that specifies the navigation properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; top?: number; skip?: number }): Visio.Document` - Only available on collection types. It is similar to the preceding signature. Option.top specifies the maximum number of collection items that can be included in the result. Option.skip specifies the number of items that are to be skipped and not included in the result. If option.top is specified, the result set will start after skipping the specified number of items.
+         * @param taskPaneType Type of the 1st Party TaskPane. It can take values from enum TaskPaneType.
+         * @param initialProps Optional Parameter. This is a generic data structure which would be filled with initial data required to initialize the content of the Taskpane.
+         * @param show Optional Parameter. If it is set to false, it will hide the specified taskpane.
+         */
+        showTaskPane(taskPaneType: "None" | "DataVisualizerProcessMappings" | "DataVisualizerOrgChartMappings", initialProps?: any, show?: boolean): void;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
          *
          * @param options Provides options for which properties of the object to load.
          */
-        load(option?: Visio.Interfaces.DocumentLoadOptions): Visio.Document;
-        load(option?: string | string[]): Visio.Document;
-        load(option?: {
+        load(options?: Visio.Interfaces.DocumentLoadOptions): Visio.Document;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): Visio.Document;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: {
             select?: string;
             expand?: string;
         }): Visio.Document;
         /**
          *
-         * Occurs when the data is refreshed in the diagram.
+         * Event raised when a data visualizer diagram is created or updated with new mappings and/or data.
          *
          * [Api set:  1.1]
          *
          * @eventproperty
          */
-        readonly onDataRefreshComplete: OfficeExtension.EventHandlers<Visio.DataRefreshCompleteEventArgs>;
-        /**
-         *
-         * Occurs when the Document is loaded, refreshed, or changed.
-         *
-         * [Api set:  1.1]
-         *
-         * @eventproperty
-         */
-        readonly onDocumentLoadComplete: OfficeExtension.EventHandlers<Visio.DocumentLoadCompleteEventArgs>;
-        /**
-         *
-         * Occurs when the page is finished loading.
-         *
-         * [Api set:  1.1]
-         *
-         * @eventproperty
-         */
-        readonly onPageLoadComplete: OfficeExtension.EventHandlers<Visio.PageLoadCompleteEventArgs>;
         /**
          *
          * Occurs when the current selection of shapes changes.
@@ -103505,22 +104086,13 @@ declare namespace Visio {
         readonly onSelectionChanged: OfficeExtension.EventHandlers<Visio.SelectionChangedEventArgs>;
         /**
          *
-         * Occurs when the user moves the mouse pointer into the bounding box of a shape.
+         * Occurs when the shape is added.
          *
          * [Api set:  1.1]
          *
          * @eventproperty
          */
-        readonly onShapeMouseEnter: OfficeExtension.EventHandlers<Visio.ShapeMouseEnterEventArgs>;
-        /**
-         *
-         * Occurs when the user moves the mouse out of the bounding box of a shape.
-         *
-         * [Api set:  1.1]
-         *
-         * @eventproperty
-         */
-        readonly onShapeMouseLeave: OfficeExtension.EventHandlers<Visio.ShapeMouseLeaveEventArgs>;
+        readonly onShapeAdded: OfficeExtension.EventHandlers<Visio.ShapeAddedEventArgs>;
         /**
         * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
         * Whereas the original Visio.Document object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Visio.Interfaces.DocumentData`) that contains shallow copies of any loaded child properties from the original object.
@@ -103528,94 +104100,67 @@ declare namespace Visio {
         toJSON(): Visio.Interfaces.DocumentData;
     }
     /**
-     *
-     * Represents the DocumentView class.
-     *
      * [Api set:  1.1]
      */
-    class DocumentView extends OfficeExtension.ClientObject {
+    class DocumentCollection extends OfficeExtension.ClientObject {
         /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
         context: RequestContext;
+        /** Gets the loaded child items in this collection. */
+        readonly items: Visio.Document[];
         /**
          *
-         * Disable Hyperlinks.
+         * Adds a new Document object to the Documents collection.
          *
          * [Api set:  1.1]
+         *
+         * @param FileName
+         * @returns
          */
-        disableHyperlinks: boolean;
+        add(FileName: string): Visio.Document;
         /**
          *
-         * Disable Pan.
+         * Returns the number of Documents in Document Collection.
          *
          * [Api set:  1.1]
+         * @returns
          */
-        disablePan: boolean;
+        getCount(): OfficeExtension.ClientResult<number>;
+        getItem(key: number | string): Visio.Document;
         /**
          *
-         * Disable PanZoomWindow.
+         * Returns an item from a collection.
          *
          * [Api set:  1.1]
+         *
+         * @param index
+         * @returns
          */
-        disablePanZoomWindow: boolean;
+        getItemOrNullObject(index: number): Visio.Document;
         /**
-         *
-         * Disable Zoom.
-         *
-         * [Api set:  1.1]
-         */
-        disableZoom: boolean;
-        /**
-         *
-         * Hide Diagram Boundary.
-         *
-         * [Api set:  1.1]
-         */
-        hideDiagramBoundary: boolean;
-        /** Sets multiple properties of an object at the same time. You can pass either a plain object with the appropriate properties, or another API object of the same type.
-         *
-         * @remarks
-         *
-         * This method has the following additional signature:
-         *
-         * `set(properties: Visio.DocumentView): void`
-         *
-         * @param properties A JavaScript object with properties that are structured isomorphically to the properties of the object on which the method is called.
-         * @param options Provides an option to suppress errors if the properties object tries to set any read-only properties.
-         */
-        set(properties: Interfaces.DocumentViewUpdateData, options?: OfficeExtension.UpdateOptions): void;
-        /** Sets multiple properties on the object at the same time, based on an existing loaded object. */
-        set(properties: Visio.DocumentView): void;
-        /**
-         * Queues up a command to load the specified properties of the object. You must call "context.sync()" before reading the properties.
-         *
-         * @remarks
-         *
-         * In addition to this signature, this method has the following signatures:
-         *
-         * `load(option?: string | string[]): Visio.DocumentView` - Where option is a comma-delimited string or an array of strings that specify the properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; }): Visio.DocumentView` - Where option.select is a comma-delimited string that specifies the properties to load, and options.expand is a comma-delimited string that specifies the navigation properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; top?: number; skip?: number }): Visio.DocumentView` - Only available on collection types. It is similar to the preceding signature. Option.top specifies the maximum number of collection items that can be included in the result. Option.skip specifies the number of items that are to be skipped and not included in the result. If option.top is specified, the result set will start after skipping the specified number of items.
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
          *
          * @param options Provides options for which properties of the object to load.
          */
-        load(option?: Visio.Interfaces.DocumentViewLoadOptions): Visio.DocumentView;
-        load(option?: string | string[]): Visio.DocumentView;
-        load(option?: {
-            select?: string;
-            expand?: string;
-        }): Visio.DocumentView;
+        load(options?: Visio.Interfaces.DocumentCollectionLoadOptions & Visio.Interfaces.CollectionLoadOptions): Visio.DocumentCollection;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): Visio.DocumentCollection;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: OfficeExtension.LoadOption): Visio.DocumentCollection;
         /**
         * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
-        * Whereas the original Visio.DocumentView object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Visio.Interfaces.DocumentViewData`) that contains shallow copies of any loaded child properties from the original object.
+        * Whereas the original `Visio.DocumentCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Visio.Interfaces.DocumentCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
         */
-        toJSON(): Visio.Interfaces.DocumentViewData;
+        toJSON(): Visio.Interfaces.DocumentCollectionData;
     }
     /**
-     *
-     * Represents the Page class.
-     *
      * [Api set:  1.1]
      */
     class Page extends OfficeExtension.ClientObject {
@@ -103623,53 +104168,39 @@ declare namespace Visio {
         context: RequestContext;
         /**
          *
-         * All shapes in the Page, including subshapes. Read-only.
+         * Returns the instance of Microsoft Visio that is associated with an object. Read-only.
          *
          * [Api set:  1.1]
          */
-        readonly allShapes: Visio.ShapeCollection;
+        readonly application: Visio.Application;
         /**
          *
-         * Returns the Comments Collection.  Read-only.
+         * Gets the document object that is assocaited with the page. Read-only.
          *
          * [Api set:  1.1]
          */
-        readonly comments: Visio.CommentCollection;
+        readonly document: Visio.Document;
         /**
          *
-         * All top-level shapes in the Page.Read-only.
+         * Shapes at root level, in the page. Read-only.
          *
          * [Api set:  1.1]
          */
         readonly shapes: Visio.ShapeCollection;
         /**
          *
-         * Returns the view of the page. Read-only.
+         * Returns the ID of the page. Read-only
          *
          * [Api set:  1.1]
          */
-        readonly view: Visio.PageView;
+        readonly id: number;
         /**
          *
-         * Returns the height of the page. Read-only.
-         *
-         * [Api set:  1.1]
-         */
-        readonly height: number;
-        /**
-         *
-         * Index of the Page. Read-only.
+         * Index of the Page.
          *
          * [Api set:  1.1]
          */
         readonly index: number;
-        /**
-         *
-         * Whether the page is a background page or not. Read-only.
-         *
-         * [Api set:  1.1]
-         */
-        readonly isBackground: boolean;
         /**
          *
          * Page name. Read-only.
@@ -103677,20 +104208,7 @@ declare namespace Visio {
          * [Api set:  1.1]
          */
         readonly name: string;
-        /**
-         *
-         * Returns the width of the page. Read-only.
-         *
-         * [Api set:  1.1]
-         */
-        readonly width: number;
         /** Sets multiple properties of an object at the same time. You can pass either a plain object with the appropriate properties, or another API object of the same type.
-         *
-         * @remarks
-         *
-         * This method has the following additional signature:
-         *
-         * `set(properties: Visio.Page): void`
          *
          * @param properties A JavaScript object with properties that are structured isomorphically to the properties of the object on which the method is called.
          * @param options Provides an option to suppress errors if the properties object tries to set any read-only properties.
@@ -103700,29 +104218,35 @@ declare namespace Visio {
         set(properties: Visio.Page): void;
         /**
          *
-         * Set the page as Active Page of the document.
+         * Returns a rectangle that tightly encloses the shapes of a page.
          *
          * [Api set:  1.1]
+         *
+         * @param Flags
+         * @param lpr8Left
+         * @param lpr8Bottom
+         * @param lpr8Right
+         * @param lpr8Top
          */
-        activate(): void;
+        boundingBox(Flags: number, lpr8Left: number, lpr8Bottom: number, lpr8Right: number, lpr8Top: number): void;
         /**
-         * Queues up a command to load the specified properties of the object. You must call "context.sync()" before reading the properties.
-         *
-         * @remarks
-         *
-         * In addition to this signature, this method has the following signatures:
-         *
-         * `load(option?: string | string[]): Visio.Page` - Where option is a comma-delimited string or an array of strings that specify the properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; }): Visio.Page` - Where option.select is a comma-delimited string that specifies the properties to load, and options.expand is a comma-delimited string that specifies the navigation properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; top?: number; skip?: number }): Visio.Page` - Only available on collection types. It is similar to the preceding signature. Option.top specifies the maximum number of collection items that can be included in the result. Option.skip specifies the number of items that are to be skipped and not included in the result. If option.top is specified, the result set will start after skipping the specified number of items.
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
          *
          * @param options Provides options for which properties of the object to load.
          */
-        load(option?: Visio.Interfaces.PageLoadOptions): Visio.Page;
-        load(option?: string | string[]): Visio.Page;
-        load(option?: {
+        load(options?: Visio.Interfaces.PageLoadOptions): Visio.Page;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): Visio.Page;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: {
             select?: string;
             expand?: string;
         }): Visio.Page;
@@ -103734,112 +104258,7 @@ declare namespace Visio {
     }
     /**
      *
-     * Represents the PageView class.
-     *
-     * [Api set:  1.1]
-     */
-    class PageView extends OfficeExtension.ClientObject {
-        /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
-        context: RequestContext;
-        /**
-         *
-         * Get and set Page's Zoom level. The value can be between 10 and 400 and denotes the percentage of zoom.
-         *
-         * [Api set:  1.1]
-         */
-        zoom: number;
-        /** Sets multiple properties of an object at the same time. You can pass either a plain object with the appropriate properties, or another API object of the same type.
-         *
-         * @remarks
-         *
-         * This method has the following additional signature:
-         *
-         * `set(properties: Visio.PageView): void`
-         *
-         * @param properties A JavaScript object with properties that are structured isomorphically to the properties of the object on which the method is called.
-         * @param options Provides an option to suppress errors if the properties object tries to set any read-only properties.
-         */
-        set(properties: Interfaces.PageViewUpdateData, options?: OfficeExtension.UpdateOptions): void;
-        /** Sets multiple properties on the object at the same time, based on an existing loaded object. */
-        set(properties: Visio.PageView): void;
-        /**
-         *
-         * Pans the Visio drawing to place the specified shape in the center of the view.
-         *
-         * [Api set:  1.1]
-         *
-         * @param ShapeId ShapeId to be seen in the center.
-         */
-        centerViewportOnShape(ShapeId: number): void;
-        /**
-         *
-         * Fit Page to current window.
-         *
-         * [Api set:  1.1]
-         */
-        fitToWindow(): void;
-        /**
-         *
-         * Returns the position object that specifies the position of the page in the view.
-         *
-         * [Api set:  1.1]
-         */
-        getPosition(): OfficeExtension.ClientResult<Visio.Position>;
-        /**
-         *
-         * Represents the Selection in the page.
-         *
-         * [Api set:  1.1]
-         */
-        getSelection(): Visio.Selection;
-        /**
-         *
-         * To check if the shape is in view of the page or not.
-         *
-         * [Api set:  1.1]
-         *
-         * @param Shape Shape to be checked.
-         */
-        isShapeInViewport(Shape: Visio.Shape): OfficeExtension.ClientResult<boolean>;
-        /**
-         *
-         * Sets the position of the page in the view.
-         *
-         * [Api set:  1.1]
-         *
-         * @param Position Position object that specifies the new position of the page in the view.
-         */
-        setPosition(Position: Visio.Position): void;
-        /**
-         * Queues up a command to load the specified properties of the object. You must call "context.sync()" before reading the properties.
-         *
-         * @remarks
-         *
-         * In addition to this signature, this method has the following signatures:
-         *
-         * `load(option?: string | string[]): Visio.PageView` - Where option is a comma-delimited string or an array of strings that specify the properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; }): Visio.PageView` - Where option.select is a comma-delimited string that specifies the properties to load, and options.expand is a comma-delimited string that specifies the navigation properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; top?: number; skip?: number }): Visio.PageView` - Only available on collection types. It is similar to the preceding signature. Option.top specifies the maximum number of collection items that can be included in the result. Option.skip specifies the number of items that are to be skipped and not included in the result. If option.top is specified, the result set will start after skipping the specified number of items.
-         *
-         * @param options Provides options for which properties of the object to load.
-         */
-        load(option?: Visio.Interfaces.PageViewLoadOptions): Visio.PageView;
-        load(option?: string | string[]): Visio.PageView;
-        load(option?: {
-            select?: string;
-            expand?: string;
-        }): Visio.PageView;
-        /**
-        * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
-        * Whereas the original Visio.PageView object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Visio.Interfaces.PageViewData`) that contains shallow copies of any loaded child properties from the original object.
-        */
-        toJSON(): Visio.Interfaces.PageViewData;
-    }
-    /**
-     *
-     * Represents a collection of Page objects that are part of the document.
+     * Represents a collection of Page objects that are part of the Document.
      *
      * [Api set:  1.1]
      */
@@ -103850,94 +104269,55 @@ declare namespace Visio {
         readonly items: Visio.Page[];
         /**
          *
+         * Adds a new page to a collection.
+         *
+         * [Api set:  1.1]
+         *
+         * @param FileName
+         * @returns
+         */
+        add(FileName: string): Visio.Page;
+        /**
+         *
          * Gets the number of pages in the collection.
          *
          * [Api set:  1.1]
          */
         getCount(): OfficeExtension.ClientResult<number>;
+        getItem(key: number | string): Visio.Page;
         /**
          *
-         * Gets a page using its key (name or Id).
+         * Returns an item from a collection.
          *
          * [Api set:  1.1]
          *
-         * @param key Key is the name or Id of the page to be retrieved.
+         * @param index
+         * @returns
          */
-        getItem(key: number | string): Visio.Page;
+        getItemOrNullObject(index: number): Visio.Page;
         /**
-         * Queues up a command to load the specified properties of the object. You must call "context.sync()" before reading the properties.
-         *
-         * @remarks
-         *
-         * In addition to this signature, this method has the following signatures:
-         *
-         * `load(option?: string | string[]): Visio.PageCollection` - Where option is a comma-delimited string or an array of strings that specify the properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; }): Visio.PageCollection` - Where option.select is a comma-delimited string that specifies the properties to load, and options.expand is a comma-delimited string that specifies the navigation properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; top?: number; skip?: number }): Visio.PageCollection` - Only available on collection types. It is similar to the preceding signature. Option.top specifies the maximum number of collection items that can be included in the result. Option.skip specifies the number of items that are to be skipped and not included in the result. If option.top is specified, the result set will start after skipping the specified number of items.
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
          *
          * @param options Provides options for which properties of the object to load.
          */
-        load(option?: Visio.Interfaces.PageCollectionLoadOptions & Visio.Interfaces.CollectionLoadOptions): Visio.PageCollection;
-        load(option?: string | string[]): Visio.PageCollection;
-        load(option?: OfficeExtension.LoadOption): Visio.PageCollection;
+        load(options?: Visio.Interfaces.PageCollectionLoadOptions & Visio.Interfaces.CollectionLoadOptions): Visio.PageCollection;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): Visio.PageCollection;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: OfficeExtension.LoadOption): Visio.PageCollection;
         /**
         * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
         * Whereas the original `Visio.PageCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Visio.Interfaces.PageCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
         */
         toJSON(): Visio.Interfaces.PageCollectionData;
-    }
-    /**
-     *
-     * Represents the Shape Collection.
-     *
-     * [Api set:  1.1]
-     */
-    class ShapeCollection extends OfficeExtension.ClientObject {
-        /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
-        context: RequestContext;
-        /** Gets the loaded child items in this collection. */
-        readonly items: Visio.Shape[];
-        /**
-         *
-         * Gets the number of Shapes in the collection.
-         *
-         * [Api set:  1.1]
-         */
-        getCount(): OfficeExtension.ClientResult<number>;
-        /**
-         *
-         * Gets a Shape using its key (name or Index).
-         *
-         * [Api set:  1.1]
-         *
-         * @param key Key is the Name or Index of the shape to be retrieved.
-         */
-        getItem(key: number | string): Visio.Shape;
-        /**
-         * Queues up a command to load the specified properties of the object. You must call "context.sync()" before reading the properties.
-         *
-         * @remarks
-         *
-         * In addition to this signature, this method has the following signatures:
-         *
-         * `load(option?: string | string[]): Visio.ShapeCollection` - Where option is a comma-delimited string or an array of strings that specify the properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; }): Visio.ShapeCollection` - Where option.select is a comma-delimited string that specifies the properties to load, and options.expand is a comma-delimited string that specifies the navigation properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; top?: number; skip?: number }): Visio.ShapeCollection` - Only available on collection types. It is similar to the preceding signature. Option.top specifies the maximum number of collection items that can be included in the result. Option.skip specifies the number of items that are to be skipped and not included in the result. If option.top is specified, the result set will start after skipping the specified number of items.
-         *
-         * @param options Provides options for which properties of the object to load.
-         */
-        load(option?: Visio.Interfaces.ShapeCollectionLoadOptions & Visio.Interfaces.CollectionLoadOptions): Visio.ShapeCollection;
-        load(option?: string | string[]): Visio.ShapeCollection;
-        load(option?: OfficeExtension.LoadOption): Visio.ShapeCollection;
-        /**
-        * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
-        * Whereas the original `Visio.ShapeCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Visio.Interfaces.ShapeCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
-        */
-        toJSON(): Visio.Interfaces.ShapeCollectionData;
     }
     /**
      *
@@ -103950,74 +104330,69 @@ declare namespace Visio {
         context: RequestContext;
         /**
          *
-         * Returns the Comments Collection. Read-only.
+         * Returns the instance of Microsoft Visio that is associated with an object. Read-only.
          *
          * [Api set:  1.1]
          */
-        readonly comments: Visio.CommentCollection;
+        readonly application: Visio.Application;
         /**
          *
-         * Returns the Hyperlinks collection for a Shape object. Read-only.
+         * Gets the document object that is assocaited with the shape. Read-only.
          *
          * [Api set:  1.1]
          */
-        readonly hyperlinks: Visio.HyperlinkCollection;
+        readonly document: Visio.Document;
         /**
          *
-         * Returns the Shape's Data Section. Read-only.
-         *
-         * [Api set:  1.1]
-         */
-        readonly shapeDataItems: Visio.ShapeDataItemCollection;
-        /**
-         *
-         * Gets SubShape Collection. Read-only.
-         *
-         * [Api set:  1.1]
-         */
-        readonly subShapes: Visio.ShapeCollection;
-        /**
-         *
-         * Returns the view of the shape. Read-only.
-         *
-         * [Api set:  1.1]
-         */
-        readonly view: Visio.ShapeView;
-        /**
-         *
-         * Shape's identifier. Read-only.
+         * Shape's identifier.
          *
          * [Api set:  1.1]
          */
         readonly id: number;
         /**
          *
-         * Shape's name. Read-only.
+         * Indicates whether the shape is a callout shape. Read-only.
+         *
+         * [Api set:  1.1]
+         */
+        readonly isCallout: boolean;
+        /**
+         *
+         * Specifes whether a shape is a data graphic callout. Read-only.
+         *
+         * [Api set:  1.1]
+         */
+        readonly isDataGraphicCallout: boolean;
+        /**
+         *
+         * Indicates whether a shape is currently open for interactive text editing. Read-only.
+         *
+         * [Api set:  1.1]
+         */
+        readonly isOpenForTextEdit: boolean;
+        /**
+         *
+         * Shape's name.
          *
          * [Api set:  1.1]
          */
         readonly name: string;
         /**
          *
-         * Returns true, if shape is selected. User can set true to select the shape explicitly.
+         * Returns the type of the object. Read-only.(Shape_Type will give OACR Warning :61721)
          *
          * [Api set:  1.1]
          */
-        select: boolean;
+        readonly objType: number;
         /**
          *
-         * Shape's text. Read-only.
+         * Shape's Text.
          *
          * [Api set:  1.1]
          */
         readonly text: string;
         /** Sets multiple properties of an object at the same time. You can pass either a plain object with the appropriate properties, or another API object of the same type.
          *
-         * @remarks
-         *
-         * This method has the following additional signature:
-         *
-         * `set(properties: Visio.Shape): void`
          *
          * @param properties A JavaScript object with properties that are structured isomorphically to the properties of the object on which the method is called.
          * @param options Provides an option to suppress errors if the properties object tries to set any read-only properties.
@@ -104027,29 +104402,35 @@ declare namespace Visio {
         set(properties: Visio.Shape): void;
         /**
          *
-         * Returns the BoundingBox object that specifies bounding box of the shape.
+         * Returns a rectangle that tightly encloses a shape.
          *
          * [Api set:  1.1]
+         *
+         * @param Flags
+         * @param left
+         * @param bottom
+         * @param right
+         * @param top
          */
-        getBounds(): OfficeExtension.ClientResult<Visio.BoundingBox>;
+        boundingBox(Flags: number, left: number, bottom: number, right: number, top: number): void;
         /**
-         * Queues up a command to load the specified properties of the object. You must call "context.sync()" before reading the properties.
-         *
-         * @remarks
-         *
-         * In addition to this signature, this method has the following signatures:
-         *
-         * `load(option?: string | string[]): Visio.Shape` - Where option is a comma-delimited string or an array of strings that specify the properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; }): Visio.Shape` - Where option.select is a comma-delimited string that specifies the properties to load, and options.expand is a comma-delimited string that specifies the navigation properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; top?: number; skip?: number }): Visio.Shape` - Only available on collection types. It is similar to the preceding signature. Option.top specifies the maximum number of collection items that can be included in the result. Option.skip specifies the number of items that are to be skipped and not included in the result. If option.top is specified, the result set will start after skipping the specified number of items.
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
          *
          * @param options Provides options for which properties of the object to load.
          */
-        load(option?: Visio.Interfaces.ShapeLoadOptions): Visio.Shape;
-        load(option?: string | string[]): Visio.Shape;
-        load(option?: {
+        load(options?: Visio.Interfaces.ShapeLoadOptions): Visio.Shape;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): Visio.Shape;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: {
             select?: string;
             expand?: string;
         }): Visio.Shape;
@@ -104061,683 +104442,720 @@ declare namespace Visio {
     }
     /**
      *
-     * Represents the ShapeView class.
+     * Represents the Shape collection.
      *
      * [Api set:  1.1]
      */
-    class ShapeView extends OfficeExtension.ClientObject {
-        /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
-        context: RequestContext;
-        /**
-         *
-         * Represents the highlight around the shape.
-         *
-         * [Api set:  1.1]
-         */
-        highlight: Visio.Highlight;
-        /** Sets multiple properties of an object at the same time. You can pass either a plain object with the appropriate properties, or another API object of the same type.
-         *
-         * @remarks
-         *
-         * This method has the following additional signature:
-         *
-         * `set(properties: Visio.ShapeView): void`
-         *
-         * @param properties A JavaScript object with properties that are structured isomorphically to the properties of the object on which the method is called.
-         * @param options Provides an option to suppress errors if the properties object tries to set any read-only properties.
-         */
-        set(properties: Interfaces.ShapeViewUpdateData, options?: OfficeExtension.UpdateOptions): void;
-        /** Sets multiple properties on the object at the same time, based on an existing loaded object. */
-        set(properties: Visio.ShapeView): void;
-        /**
-         *
-         * Adds an overlay on top of the shape.
-         *
-         * [Api set:  1.1]
-         *
-         * @param OverlayType An Overlay Type. Can be 'Text' or 'Image'.
-         * @param Content Content of Overlay.
-         * @param OverlayHorizontalAlignment Horizontal Alignment of Overlay. Can be 'Left', 'Center', or 'Right'.
-         * @param OverlayVerticalAlignment Vertical Alignment of Overlay. Can be 'Top', 'Middle', 'Bottom'.
-         * @param Width Overlay Width.
-         * @param Height Overlay Height.
-         */
-        addOverlay(OverlayType: Visio.OverlayType, Content: string, OverlayHorizontalAlignment: Visio.OverlayHorizontalAlignment, OverlayVerticalAlignment: Visio.OverlayVerticalAlignment, Width: number, Height: number): OfficeExtension.ClientResult<number>;
-        /**
-         *
-         * Adds an overlay on top of the shape.
-         *
-         * [Api set:  1.1]
-         *
-         * @param OverlayType An Overlay Type. Can be 'Text' or 'Image'.
-         * @param Content Content of Overlay.
-         * @param OverlayHorizontalAlignment Horizontal Alignment of Overlay. Can be 'Left', 'Center', or 'Right'.
-         * @param OverlayVerticalAlignment Vertical Alignment of Overlay. Can be 'Top', 'Middle', 'Bottom'.
-         * @param Width Overlay Width.
-         * @param Height Overlay Height.
-         */
-        addOverlay(OverlayType: "Text" | "Image" | "Html", Content: string, OverlayHorizontalAlignment: "Left" | "Center" | "Right", OverlayVerticalAlignment: "Top" | "Middle" | "Bottom", Width: number, Height: number): OfficeExtension.ClientResult<number>;
-        /**
-         *
-         * Removes particular overlay or all overlays on the Shape.
-         *
-         * [Api set:  1.1]
-         *
-         * @param OverlayId An Overlay Id. Removes the specific overlay id from the shape.
-         */
-        removeOverlay(OverlayId: number): void;
-        /**
-         * Queues up a command to load the specified properties of the object. You must call "context.sync()" before reading the properties.
-         *
-         * @remarks
-         *
-         * In addition to this signature, this method has the following signatures:
-         *
-         * `load(option?: string | string[]): Visio.ShapeView` - Where option is a comma-delimited string or an array of strings that specify the properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; }): Visio.ShapeView` - Where option.select is a comma-delimited string that specifies the properties to load, and options.expand is a comma-delimited string that specifies the navigation properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; top?: number; skip?: number }): Visio.ShapeView` - Only available on collection types. It is similar to the preceding signature. Option.top specifies the maximum number of collection items that can be included in the result. Option.skip specifies the number of items that are to be skipped and not included in the result. If option.top is specified, the result set will start after skipping the specified number of items.
-         *
-         * @param options Provides options for which properties of the object to load.
-         */
-        load(option?: Visio.Interfaces.ShapeViewLoadOptions): Visio.ShapeView;
-        load(option?: string | string[]): Visio.ShapeView;
-        load(option?: {
-            select?: string;
-            expand?: string;
-        }): Visio.ShapeView;
-        /**
-        * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
-        * Whereas the original Visio.ShapeView object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Visio.Interfaces.ShapeViewData`) that contains shallow copies of any loaded child properties from the original object.
-        */
-        toJSON(): Visio.Interfaces.ShapeViewData;
-    }
-    /**
-     *
-     * Represents the Position of the object in the view.
-     *
-     * [Api set:  1.1]
-     */
-    interface Position {
-        /**
-         *
-         * An integer that specifies the x-coordinate of the object, which is the signed value of the distance in pixels from the viewport's center to the left boundary of the page.
-         *
-         * [Api set:  1.1]
-         */
-        x: number;
-        /**
-         *
-         * An integer that specifies the y-coordinate of the object, which is the signed value of the distance in pixels from the viewport's center to the top boundary of the page.
-         *
-         * [Api set:  1.1]
-         */
-        y: number;
-    }
-    /**
-     *
-     * Represents the BoundingBox of the shape.
-     *
-     * [Api set:  1.1]
-     */
-    interface BoundingBox {
-        /**
-         *
-         * The distance between the top and bottom edges of the bounding box of the shape, excluding any data graphics associated with the shape.
-         *
-         * [Api set:  1.1]
-         */
-        height: number;
-        /**
-         *
-         * The distance between the left and right edges of the bounding box of the shape, excluding any data graphics associated with the shape.
-         *
-         * [Api set:  1.1]
-         */
-        width: number;
-        /**
-         *
-         * An integer that specifies the x-coordinate of the bounding box.
-         *
-         * [Api set:  1.1]
-         */
-        x: number;
-        /**
-         *
-         * An integer that specifies the y-coordinate of the bounding box.
-         *
-         * [Api set:  1.1]
-         */
-        y: number;
-    }
-    /**
-     *
-     * Represents the highlight data added to the shape.
-     *
-     * [Api set:  1.1]
-     */
-    interface Highlight {
-        /**
-         *
-         * A string that specifies the color of the highlight. It must have the form "#RRGGBB", where each letter represents a hexadecimal digit between 0 and F, and where RR is the red value between 0 and 0xFF (255), GG the green value between 0 and 0xFF (255), and BB is the blue value between 0 and 0xFF (255).
-         *
-         * [Api set:  1.1]
-         */
-        color: string;
-        /**
-         *
-         * A positive integer that specifies the width of the highlight's stroke in pixels.
-         *
-         * [Api set:  1.1]
-         */
-        width: number;
-    }
-    /**
-     *
-     * Represents the ShapeDataItemCollection for a given Shape.
-     *
-     * [Api set:  1.1]
-     */
-    class ShapeDataItemCollection extends OfficeExtension.ClientObject {
+    class ShapeCollection extends OfficeExtension.ClientObject {
         /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
         context: RequestContext;
         /** Gets the loaded child items in this collection. */
-        readonly items: Visio.ShapeDataItem[];
+        readonly items: Visio.Shape[];
         /**
          *
-         * Gets the number of Shape Data Items.
+         * Adds a new shape to a collection.
+         *
+         * [Api set:  1.1]
+         *
+         * @param FileName
+         * @returns
+         */
+        add(FileName: string): Visio.Shape;
+        /**
+         *
+         * Gets the number of Shapes in the collection.
          *
          * [Api set:  1.1]
          */
         getCount(): OfficeExtension.ClientResult<number>;
+        getItem(key: number | string): Visio.Shape;
         /**
          *
-         * Gets the ShapeDataItem using its name.
+         * Returns an item from a collection.
          *
          * [Api set:  1.1]
          *
-         * @param key Key is the name of the ShapeDataItem to be retrieved.
+         * @param index
+         * @returns
          */
-        getItem(key: string): Visio.ShapeDataItem;
+        getItemOrNullObject(index: number): Visio.Shape;
         /**
-         * Queues up a command to load the specified properties of the object. You must call "context.sync()" before reading the properties.
-         *
-         * @remarks
-         *
-         * In addition to this signature, this method has the following signatures:
-         *
-         * `load(option?: string | string[]): Visio.ShapeDataItemCollection` - Where option is a comma-delimited string or an array of strings that specify the properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; }): Visio.ShapeDataItemCollection` - Where option.select is a comma-delimited string that specifies the properties to load, and options.expand is a comma-delimited string that specifies the navigation properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; top?: number; skip?: number }): Visio.ShapeDataItemCollection` - Only available on collection types. It is similar to the preceding signature. Option.top specifies the maximum number of collection items that can be included in the result. Option.skip specifies the number of items that are to be skipped and not included in the result. If option.top is specified, the result set will start after skipping the specified number of items.
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
          *
          * @param options Provides options for which properties of the object to load.
          */
-        load(option?: Visio.Interfaces.ShapeDataItemCollectionLoadOptions & Visio.Interfaces.CollectionLoadOptions): Visio.ShapeDataItemCollection;
-        load(option?: string | string[]): Visio.ShapeDataItemCollection;
-        load(option?: OfficeExtension.LoadOption): Visio.ShapeDataItemCollection;
+        load(options?: Visio.Interfaces.ShapeCollectionLoadOptions & Visio.Interfaces.CollectionLoadOptions): Visio.ShapeCollection;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): Visio.ShapeCollection;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: OfficeExtension.LoadOption): Visio.ShapeCollection;
         /**
         * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
-        * Whereas the original `Visio.ShapeDataItemCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Visio.Interfaces.ShapeDataItemCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
+        * Whereas the original `Visio.ShapeCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Visio.Interfaces.ShapeCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
         */
-        toJSON(): Visio.Interfaces.ShapeDataItemCollectionData;
+        toJSON(): Visio.Interfaces.ShapeCollectionData;
     }
     /**
      *
-     * Represents the ShapeDataItem.
+     * Master information.
      *
      * [Api set:  1.1]
      */
-    class ShapeDataItem extends OfficeExtension.ClientObject {
-        /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
-        context: RequestContext;
+    interface MasterInfo {
         /**
          *
-         * A string that specifies the format of the shape data item. Read-only.
+         * Localised display name of the Master.
          *
          * [Api set:  1.1]
          */
-        readonly format: string;
+        name: string;
         /**
          *
-         * A string that specifies the formatted value of the shape data item. Read-only.
+         * Master name.
          *
          * [Api set:  1.1]
          */
-        readonly formattedValue: string;
-        /**
-         *
-         * A string that specifies the label of the shape data item. Read-only.
-         *
-         * [Api set:  1.1]
-         */
-        readonly label: string;
-        /**
-         *
-         * A string that specifies the value of the shape data item. Read-only.
-         *
-         * [Api set:  1.1]
-         */
-        readonly value: string;
-        /**
-         * Queues up a command to load the specified properties of the object. You must call "context.sync()" before reading the properties.
-         *
-         * @remarks
-         *
-         * In addition to this signature, this method has the following signatures:
-         *
-         * `load(option?: string | string[]): Visio.ShapeDataItem` - Where option is a comma-delimited string or an array of strings that specify the properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; }): Visio.ShapeDataItem` - Where option.select is a comma-delimited string that specifies the properties to load, and options.expand is a comma-delimited string that specifies the navigation properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; top?: number; skip?: number }): Visio.ShapeDataItem` - Only available on collection types. It is similar to the preceding signature. Option.top specifies the maximum number of collection items that can be included in the result. Option.skip specifies the number of items that are to be skipped and not included in the result. If option.top is specified, the result set will start after skipping the specified number of items.
-         *
-         * @param options Provides options for which properties of the object to load.
-         */
-        load(option?: Visio.Interfaces.ShapeDataItemLoadOptions): Visio.ShapeDataItem;
-        load(option?: string | string[]): Visio.ShapeDataItem;
-        load(option?: {
-            select?: string;
-            expand?: string;
-        }): Visio.ShapeDataItem;
-        /**
-        * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
-        * Whereas the original Visio.ShapeDataItem object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Visio.Interfaces.ShapeDataItemData`) that contains shallow copies of any loaded child properties from the original object.
-        */
-        toJSON(): Visio.Interfaces.ShapeDataItemData;
+        nameU: string;
     }
     /**
      *
-     * Represents the Hyperlink Collection.
+     * Stencil information.
      *
      * [Api set:  1.1]
      */
-    class HyperlinkCollection extends OfficeExtension.ClientObject {
-        /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
-        context: RequestContext;
-        /** Gets the loaded child items in this collection. */
-        readonly items: Visio.Hyperlink[];
+    interface StencilInfo {
         /**
          *
-         * Gets the number of hyperlinks.
+         * List of MasterInfo.
          *
          * [Api set:  1.1]
          */
-        getCount(): OfficeExtension.ClientResult<number>;
+        mastersInfo: Visio.MasterInfo[];
         /**
          *
-         * Gets a Hyperlink using its key (name or Id).
+         * Name represents file name of a stencil.
          *
          * [Api set:  1.1]
-         *
-         * @param Key Key is the name or index of the Hyperlink to be retrieved.
          */
-        getItem(Key: number | string): Visio.Hyperlink;
+        name: string;
         /**
-         * Queues up a command to load the specified properties of the object. You must call "context.sync()" before reading the properties.
          *
-         * @remarks
+         * Title represents display name of the stencil.
          *
-         * In addition to this signature, this method has the following signatures:
-         *
-         * `load(option?: string | string[]): Visio.HyperlinkCollection` - Where option is a comma-delimited string or an array of strings that specify the properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; }): Visio.HyperlinkCollection` - Where option.select is a comma-delimited string that specifies the properties to load, and options.expand is a comma-delimited string that specifies the navigation properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; top?: number; skip?: number }): Visio.HyperlinkCollection` - Only available on collection types. It is similar to the preceding signature. Option.top specifies the maximum number of collection items that can be included in the result. Option.skip specifies the number of items that are to be skipped and not included in the result. If option.top is specified, the result set will start after skipping the specified number of items.
-         *
-         * @param options Provides options for which properties of the object to load.
+         * [Api set:  1.1]
          */
-        load(option?: Visio.Interfaces.HyperlinkCollectionLoadOptions & Visio.Interfaces.CollectionLoadOptions): Visio.HyperlinkCollection;
-        load(option?: string | string[]): Visio.HyperlinkCollection;
-        load(option?: OfficeExtension.LoadOption): Visio.HyperlinkCollection;
-        /**
-        * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
-        * Whereas the original `Visio.HyperlinkCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Visio.Interfaces.HyperlinkCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
-        */
-        toJSON(): Visio.Interfaces.HyperlinkCollectionData;
+        title: string;
     }
     /**
      *
-     * Represents the Hyperlink.
+     * Message category.
      *
      * [Api set:  1.1]
      */
-    class Hyperlink extends OfficeExtension.ClientObject {
-        /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
-        context: RequestContext;
+    enum MessageCategory {
         /**
          *
-         * Gets the address of the Hyperlink object. Read-only.
+         * None category.
          *
-         * [Api set:  1.1]
          */
-        readonly address: string;
+        none = 0,
         /**
          *
-         * Gets the description of a hyperlink. Read-only.
+         * Event category.
          *
-         * [Api set:  1.1]
          */
-        readonly description: string;
-        /**
-         *
-         * Gets the extra URL request information used to resolve the hyperlink's URL. Read-only.
-         *
-         * [Api set:  1.1]
-         */
-        readonly extraInfo: string;
-        /**
-         *
-         * Gets the sub-address of the Hyperlink object. Read-only.
-         *
-         * [Api set:  1.1]
-         */
-        readonly subAddress: string;
-        /**
-         * Queues up a command to load the specified properties of the object. You must call "context.sync()" before reading the properties.
-         *
-         * @remarks
-         *
-         * In addition to this signature, this method has the following signatures:
-         *
-         * `load(option?: string | string[]): Visio.Hyperlink` - Where option is a comma-delimited string or an array of strings that specify the properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; }): Visio.Hyperlink` - Where option.select is a comma-delimited string that specifies the properties to load, and options.expand is a comma-delimited string that specifies the navigation properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; top?: number; skip?: number }): Visio.Hyperlink` - Only available on collection types. It is similar to the preceding signature. Option.top specifies the maximum number of collection items that can be included in the result. Option.skip specifies the number of items that are to be skipped and not included in the result. If option.top is specified, the result set will start after skipping the specified number of items.
-         *
-         * @param options Provides options for which properties of the object to load.
-         */
-        load(option?: Visio.Interfaces.HyperlinkLoadOptions): Visio.Hyperlink;
-        load(option?: string | string[]): Visio.Hyperlink;
-        load(option?: {
-            select?: string;
-            expand?: string;
-        }): Visio.Hyperlink;
-        /**
-        * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
-        * Whereas the original Visio.Hyperlink object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Visio.Interfaces.HyperlinkData`) that contains shallow copies of any loaded child properties from the original object.
-        */
-        toJSON(): Visio.Interfaces.HyperlinkData;
+        event = 65536,
     }
     /**
      *
-     * Represents the CommentCollection for a given Shape.
+     * MessageType represents the type of message when event is fired from Host.
      *
      * [Api set:  1.1]
      */
-    class CommentCollection extends OfficeExtension.ClientObject {
-        /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
-        context: RequestContext;
-        /** Gets the loaded child items in this collection. */
-        readonly items: Visio.Comment[];
+    enum MessageType {
         /**
          *
-         * Gets the number of Comments.
+         * None type.
          *
-         * [Api set:  1.1]
          */
-        getCount(): OfficeExtension.ClientResult<number>;
+        none = 0,
         /**
          *
-         * Gets the Comment using its name.
+         * Shape Added Event Message.
          *
-         * [Api set:  1.1]
-         *
-         * @param key Key is the name of the Comment to be retrieved.
          */
-        getItem(key: string): Visio.Comment;
+        shapeAddedEvent = 1,
         /**
-         * Queues up a command to load the specified properties of the object. You must call "context.sync()" before reading the properties.
          *
-         * @remarks
+         * Selection Changed Event Message.
          *
-         * In addition to this signature, this method has the following signatures:
-         *
-         * `load(option?: string | string[]): Visio.CommentCollection` - Where option is a comma-delimited string or an array of strings that specify the properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; }): Visio.CommentCollection` - Where option.select is a comma-delimited string that specifies the properties to load, and options.expand is a comma-delimited string that specifies the navigation properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; top?: number; skip?: number }): Visio.CommentCollection` - Only available on collection types. It is similar to the preceding signature. Option.top specifies the maximum number of collection items that can be included in the result. Option.skip specifies the number of items that are to be skipped and not included in the result. If option.top is specified, the result set will start after skipping the specified number of items.
-         *
-         * @param options Provides options for which properties of the object to load.
          */
-        load(option?: Visio.Interfaces.CommentCollectionLoadOptions & Visio.Interfaces.CollectionLoadOptions): Visio.CommentCollection;
-        load(option?: string | string[]): Visio.CommentCollection;
-        load(option?: OfficeExtension.LoadOption): Visio.CommentCollection;
+        selectionChangedEvent = 2,
         /**
-        * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
-        * Whereas the original `Visio.CommentCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Visio.Interfaces.CommentCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
-        */
-        toJSON(): Visio.Interfaces.CommentCollectionData;
+         *
+         * DataVisualizer diagram operation complete Event Message.
+         *
+         */
+        dataVisualizerDiagramOperationCompletedEvent = 3,
     }
     /**
      *
-     * Represents the Comment.
+     * EventType represents the type of the events Host supports.
      *
      * [Api set:  1.1]
      */
-    class Comment extends OfficeExtension.ClientObject {
-        /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
-        context: RequestContext;
+    enum EventType {
         /**
          *
-         * A string that specifies the name of the author of the comment.
+         * Shape Added Event.
          *
-         * [Api set:  1.1]
          */
-        author: string;
+        shapeAdded = "ShapeAdded",
         /**
          *
-         * A string that specifies the date when the comment was created.
+         * Selection Changed Event.
          *
-         * [Api set:  1.1]
          */
-        date: string;
+        selectionChanged = "SelectionChanged",
         /**
          *
-         * A string that contains the comment text.
+         * DataVisualizer diagram operation complete Event.
          *
-         * [Api set:  1.1]
          */
-        text: string;
-        /** Sets multiple properties of an object at the same time. You can pass either a plain object with the appropriate properties, or another API object of the same type.
-         *
-         * @remarks
-         *
-         * This method has the following additional signature:
-         *
-         * `set(properties: Visio.Comment): void`
-         *
-         * @param properties A JavaScript object with properties that are structured isomorphically to the properties of the object on which the method is called.
-         * @param options Provides an option to suppress errors if the properties object tries to set any read-only properties.
-         */
-        set(properties: Interfaces.CommentUpdateData, options?: OfficeExtension.UpdateOptions): void;
-        /** Sets multiple properties on the object at the same time, based on an existing loaded object. */
-        set(properties: Visio.Comment): void;
-        /**
-         * Queues up a command to load the specified properties of the object. You must call "context.sync()" before reading the properties.
-         *
-         * @remarks
-         *
-         * In addition to this signature, this method has the following signatures:
-         *
-         * `load(option?: string | string[]): Visio.Comment` - Where option is a comma-delimited string or an array of strings that specify the properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; }): Visio.Comment` - Where option.select is a comma-delimited string that specifies the properties to load, and options.expand is a comma-delimited string that specifies the navigation properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; top?: number; skip?: number }): Visio.Comment` - Only available on collection types. It is similar to the preceding signature. Option.top specifies the maximum number of collection items that can be included in the result. Option.skip specifies the number of items that are to be skipped and not included in the result. If option.top is specified, the result set will start after skipping the specified number of items.
-         *
-         * @param options Provides options for which properties of the object to load.
-         */
-        load(option?: Visio.Interfaces.CommentLoadOptions): Visio.Comment;
-        load(option?: string | string[]): Visio.Comment;
-        load(option?: {
-            select?: string;
-            expand?: string;
-        }): Visio.Comment;
-        /**
-        * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
-        * Whereas the original Visio.Comment object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Visio.Interfaces.CommentData`) that contains shallow copies of any loaded child properties from the original object.
-        */
-        toJSON(): Visio.Interfaces.CommentData;
+        dataVisualizerDiagramOperationCompleted = "DataVisualizerDiagramOperationCompleted",
     }
     /**
      *
-     * Represents the Selection in the page.
+     * TaskPaneType represents the types of the First Party TaskPanes that are supported by Host through APIs. Used in case of Show TaskPane API/ TaskPane State Changed Event etc.
      *
      * [Api set:  1.1]
      */
-    class Selection extends OfficeExtension.ClientObject {
-        /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
-        context: RequestContext;
+    enum TaskPaneType {
         /**
          *
-         * Gets the Shapes of the Selection. Read-only.
+         * None type.
          *
-         * [Api set:  1.1]
          */
-        readonly shapes: Visio.ShapeCollection;
+        none = "None",
         /**
-         * Queues up a command to load the specified properties of the object. You must call "context.sync()" before reading the properties.
          *
-         * @remarks
+         * Data Visualizer Process Mapping Pane.
          *
-         * In addition to this signature, this method has the following signatures:
-         *
-         * `load(option?: string | string[]): Visio.Selection` - Where option is a comma-delimited string or an array of strings that specify the properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; }): Visio.Selection` - Where option.select is a comma-delimited string that specifies the properties to load, and options.expand is a comma-delimited string that specifies the navigation properties to load.
-         *
-         * `load(option?: { select?: string; expand?: string; top?: number; skip?: number }): Visio.Selection` - Only available on collection types. It is similar to the preceding signature. Option.top specifies the maximum number of collection items that can be included in the result. Option.skip specifies the number of items that are to be skipped and not included in the result. If option.top is specified, the result set will start after skipping the specified number of items.
-         *
-         * @param options Provides options for which properties of the object to load.
          */
-        load(option?: string | string[]): Visio.Selection;
-        load(option?: {
-            select?: string;
-            expand?: string;
-        }): Visio.Selection;
+        dataVisualizerProcessMappings = "DataVisualizerProcessMappings",
         /**
-        * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
-        * Whereas the original Visio.Selection object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Visio.Interfaces.SelectionData`) that contains shallow copies of any loaded child properties from the original object.
-        */
-        toJSON(): Visio.Interfaces.SelectionData;
+         *
+         * Data Visualizer Organisation Mapping Pane.
+         *
+         */
+        dataVisualizerOrgChartMappings = "DataVisualizerOrgChartMappings",
     }
     /**
      *
-     * Represents the Horizontal Alignment of the Overlay relative to the shape.
+     * Result of Data Visualizer Diagram operations.
      *
      * [Api set:  1.1]
      */
-    enum OverlayHorizontalAlignment {
+    enum DataVisualizerDiagramResultType {
         /**
          *
-         * left
+         * Operation is success.
          *
          */
-        left = "Left",
+        success = "Success",
         /**
          *
-         * center
+         * Unexpected error during operation.
          *
          */
-        center = "Center",
+        unexpected = "Unexpected",
         /**
          *
-         * right
+         * Validation error in operation.
          *
          */
-        right = "Right",
+        validationError = "ValidationError",
+        /**
+         *
+         * Conflict error in operation.
+         *
+         */
+        conflictError = "ConflictError",
     }
     /**
      *
-     * Represents the Vertical Alignment of the Overlay relative to the shape.
+     * Type of the Data Visualizer Diagram operation.
      *
      * [Api set:  1.1]
      */
-    enum OverlayVerticalAlignment {
+    enum DataVisualizerDiagramOperationType {
         /**
          *
-         * top
+         * unknown operation type.
          *
          */
-        top = "Top",
+        unknown = "Unknown",
         /**
          *
-         * middle
+         * Creation operation.
          *
          */
-        middle = "Middle",
+        create = "Create",
         /**
          *
-         * bottom
+         * Update Mappings operation.
          *
          */
-        bottom = "Bottom",
+        updateMappings = "UpdateMappings",
+        /**
+         *
+         * Update data associated with diagram.
+         *
+         */
+        updateData = "UpdateData",
+        /**
+         *
+         * Update both data and mappings.
+         *
+         */
+        update = "Update",
+        /**
+         *
+         * Delete the diagram content.
+         *
+         */
+        delete = "Delete",
     }
     /**
      *
-     * Represents the type of the overlay.
+     * DiagramType for Data Visualizer diagrams.
      *
      * [Api set:  1.1]
      */
-    enum OverlayType {
+    enum DataVisualizerDiagramType {
         /**
          *
-         * text
+         * Unknown.
          *
          */
-        text = "Text",
+        unknown = "Unknown",
         /**
          *
-         * image
+         * Basic Flowchart.
          *
          */
-        image = "Image",
+        basicFlowchart = "BasicFlowchart",
         /**
          *
-         * html
+         * Horizontal Cross-Functional Flowchart.
          *
          */
-        html = "Html",
+        crossFunctionalFlowchart_Horizontal = "CrossFunctionalFlowchart_Horizontal",
+        /**
+         *
+         * Vertical Cross-Functional Flowchart.
+         *
+         */
+        crossFunctionalFlowchart_Vertical = "CrossFunctionalFlowchart_Vertical",
+        /**
+         *
+         * Audit.
+         *
+         */
+        audit = "Audit",
+        /**
+         *
+         * OrgChart.
+         *
+         */
+        orgChart = "OrgChart",
+        /**
+         *
+         * Network.
+         *
+         */
+        network = "Network",
     }
     /**
      *
-     * Toolbar IDs of the app
+     * Represents the type of column values.
      *
      * [Api set:  1.1]
      */
-    enum ToolBarType {
+    enum ColumnType {
         /**
          *
-         * CommandBar
+         * Other.
          *
          */
-        commandBar = "CommandBar",
+        unknown = "Unknown",
         /**
          *
-         * PageNavigationBar
+         * String values.
          *
          */
-        pageNavigationBar = "PageNavigationBar",
+        string = "String",
         /**
          *
-         * StatusBar
+         * Numerical values.
          *
          */
-        statusBar = "StatusBar",
+        number = "Number",
+        /**
+         *
+         * Date.
+         *
+         */
+        date = "Date",
+        /**
+         *
+         * Currency.
+         *
+         */
+        currency = "Currency",
+    }
+    /**
+     *
+     * Represents the type of source for the data connection.
+     *
+     * [Api set:  1.1]
+     */
+    enum DataSourceType {
+        /**
+         *
+         * Unknown Data Source.
+         *
+         */
+        unknown = "Unknown",
+        /**
+         *
+         * Microsoft Excel workbook.
+         *
+         */
+        excel = "Excel",
+    }
+    /**
+     *
+     * Represents the orientation of the Cross Functional Flowchart diagram.
+     *
+     * [Api set:  1.1]
+     */
+    enum CrossFunctionalFlowchartOrientation {
+        /**
+         *
+         * Horizontal Cross Functional Flowchart.
+         *
+         */
+        horizontal = "Horizontal",
+        /**
+         *
+         * Vertical Cross Functional Flowchart.
+         *
+         */
+        vertical = "Vertical",
+    }
+    /**
+     *
+     * Represents the type of layout.
+             Make sure that this enum is same as DVSupportedLayouts visio/Engine/inc/databindingtypes.h
+     *
+     * [Api set:  1.1]
+     */
+    enum LayoutVariant {
+        /**
+         *
+         * Invalid layout.
+         *
+         */
+        unknown = "Unknown",
+        /**
+         *
+         * Use the Page default layout.
+         *
+         */
+        pageDefault = "PageDefault",
+        /**
+         *
+         * Use Flowchart with TopToBottom orientation.
+         *
+         */
+        flowchart_TopToBottom = "Flowchart_TopToBottom",
+        /**
+         *
+         * Use Flowchart with LeftToRight orientation.
+         *
+         */
+        flowchart_LeftToRight = "Flowchart_LeftToRight",
+        /**
+         *
+         * Use Radial Layout.
+         *
+         */
+        radial = "Radial",
+        /**
+         *
+         * Use Flowchart with BottomToTop orientation.
+         *
+         */
+        flowchart_BottomToTop = "Flowchart_BottomToTop",
+        /**
+         *
+         * Use Flowchart with RightToLeft orientation.
+         *
+         */
+        flowchart_RightToLeft = "Flowchart_RightToLeft",
+        /**
+         *
+         * Use Circular layout.
+         *
+         */
+        circular = "Circular",
+        /**
+         *
+         * Use WideTree with DownThenRight orientation.
+         *
+         */
+        wideTree_DownThenRight = "WideTree_DownThenRight",
+        /**
+         *
+         * Use WideTree with RightThenDown orientation.
+         *
+         */
+        wideTree_RightThenDown = "WideTree_RightThenDown",
+        /**
+         *
+         * Use WideTree with RightThenUp orientation.
+         *
+         */
+        wideTree_RightThenUp = "WideTree_RightThenUp",
+        /**
+         *
+         * Use WideTree with UpThenRight orientation.
+         *
+         */
+        wideTree_UpThenRight = "WideTree_UpThenRight",
+        /**
+         *
+         * Use WideTree with UpThenLeft orientation.
+         *
+         */
+        wideTree_UpThenLeft = "WideTree_UpThenLeft",
+        /**
+         *
+         * Use WideTree with LeftThenUp orientation.
+         *
+         */
+        wideTree_LeftThenUp = "WideTree_LeftThenUp",
+        /**
+         *
+         * Use WideTree with LeftThenDown orientation.
+         *
+         */
+        wideTree_LeftThenDown = "WideTree_LeftThenDown",
+        /**
+         *
+         * Use WideTree with DownThenLeft orientation.
+         *
+         */
+        wideTree_DownThenLeft = "WideTree_DownThenLeft",
+        /**
+         *
+         * Use ParentDefault layout.
+         *
+         */
+        parentDefault = "ParentDefault",
+        /**
+         *
+         * Use Hierarchy TopToBottomLeft orientation.
+         *
+         */
+        hierarchy_TopToBottomLeft = "Hierarchy_TopToBottomLeft",
+        /**
+         *
+         * Use Hierarchy TopToBottomCenter orientation.
+         *
+         */
+        hierarchy_TopToBottomCenter = "Hierarchy_TopToBottomCenter",
+        /**
+         *
+         * Use Hierarchy TopToBottomRight orientation.
+         *
+         */
+        hierarchy_TopToBottomRight = "Hierarchy_TopToBottomRight",
+        /**
+         *
+         * Use Hierarchy BottomToTopLeft orientation.
+         *
+         */
+        hierarchy_BottomToTopLeft = "Hierarchy_BottomToTopLeft",
+        /**
+         *
+         * Use Hierarchy BottomToTopCenter orientation.
+         *
+         */
+        hierarchy_BottomToTopCenter = "Hierarchy_BottomToTopCenter",
+        /**
+         *
+         * Use Hierarchy BottomToTopRight orientation.
+         *
+         */
+        hierarchy_BottomToTopRight = "Hierarchy_BottomToTopRight",
+        /**
+         *
+         * Use Hierarchy LeftToRightTop orientation.
+         *
+         */
+        hierarchy_LeftToRightTop = "Hierarchy_LeftToRightTop",
+        /**
+         *
+         * Use Hierarchy LeftToRightMiddle orientation.
+         *
+         */
+        hierarchy_LeftToRightMiddle = "Hierarchy_LeftToRightMiddle",
+        /**
+         *
+         * Use Hierarchy LeftToRightBottom orientation.
+         *
+         */
+        hierarchy_LeftToRightBottom = "Hierarchy_LeftToRightBottom",
+        /**
+         *
+         * Use Hierarchy RightToLeftTop orientation.
+         *
+         */
+        hierarchy_RightToLeftTop = "Hierarchy_RightToLeftTop",
+        /**
+         *
+         * Use Hierarchy RightToLeftMiddle orientation.
+         *
+         */
+        hierarchy_RightToLeftMiddle = "Hierarchy_RightToLeftMiddle",
+        /**
+         *
+         * Use Hierarchy RightToLeftBottom orientation.
+         *
+         */
+        hierarchy_RightToLeftBottom = "Hierarchy_RightToLeftBottom",
+        /**
+         *
+         * Use OrgChart with HorizontalCenter orientation.
+         *
+         */
+        orgChart_HorizontalCenter = "OrgChart_HorizontalCenter",
+        /**
+         *
+         * Use OrgChart with HorizontalCenter LeftToRight orientation.
+         *
+         */
+        orgChart_HorizontalCenter_LeftToRight = "OrgChart_HorizontalCenter_LeftToRight",
+        /**
+         *
+         * Use OrgChart with Hybrid HorizontalCenter and VerticalRight orientation.
+         *
+         */
+        orgChart_Hybrid_HorizontalCenter_VerticalRight = "OrgChart_Hybrid_HorizontalCenter_VerticalRight",
+        /**
+         *
+         * Use OrgChart with SideBySide orientation.
+         *
+         */
+        orgChart_SideBySide = "OrgChart_SideBySide",
+    }
+    /**
+     *
+     * Represents the types of data validation error.
+     *
+     * [Api set:  1.1]
+     */
+    enum DataValidationErrorType {
+        /**
+         *
+         * No error.
+         *
+         */
+        none = "None",
+        /**
+         *
+         * Data does not have one of the mapped column.
+         *
+         */
+        columnNotMapped = "ColumnNotMapped",
+        /**
+         *
+         * UniqueId column has error.
+         *
+         */
+        uniqueIdColumnError = "UniqueIdColumnError",
+        /**
+         *
+         * Swim-lane column is empty.
+         *
+         */
+        swimlaneColumnError = "SwimlaneColumnError",
+        /**
+         *
+         * Delimiter can not have more then one character.
+         *
+         */
+        delimiterError = "DelimiterError",
+        /**
+         *
+         * Connector column has error.
+         *
+         */
+        connectorColumnError = "ConnectorColumnError",
+        /**
+         *
+         * Connector column is already mapped
+            to another setting.
+         *
+         */
+        connectorColumnMappedElsewhere = "ConnectorColumnMappedElsewhere",
+        /**
+         *
+         * Connector label column already mapped
+            to other setting.
+         *
+         */
+        connectorLabelColumnMappedElsewhere = "ConnectorLabelColumnMappedElsewhere",
+        /**
+         *
+         * Connector column and connector label column are
+            already mapped to other setting.
+         *
+         */
+        connectorColumnAndConnectorLabelMappedElsewhere = "ConnectorColumnAndConnectorLabelMappedElsewhere",
+    }
+    /**
+     *
+     * Direction of connector in DataVisualizer diagram.
+     *
+     * [Api set:  1.1]
+     */
+    enum ConnectorDirection {
+        /**
+         *
+         * Direction will be from target to source shape.
+         *
+         */
+        fromTarget = "FromTarget",
+        /**
+         *
+         * Direction will be from source to target shape.
+         *
+         */
+        toTarget = "ToTarget",
     }
     enum ErrorCodes {
-        accessDenied = "AccessDenied",
         generalException = "GeneralException",
-        invalidArgument = "InvalidArgument",
-        itemNotFound = "ItemNotFound",
-        notImplemented = "NotImplemented",
-        unsupportedOperation = "UnsupportedOperation",
     }
     module Interfaces {
         /**
@@ -104753,24 +105171,38 @@ declare namespace Visio {
             */
             $skip?: number;
         }
-        /** An interface for updating data on the Application object, for use in "application.set({ ... })". */
+        /** An interface for updating data on the Application object, for use in `application.set({ ... })`. */
         interface ApplicationUpdateData {
             /**
-             *
-             * Show or hide the iFrame application borders.
-             *
-             * [Api set:  1.1]
-             */
-            showBorders?: boolean;
+            *
+            * Returns the Active Document.
+            *
+            * [Api set:  1.1]
+            */
+            activeDocument?: Visio.Interfaces.DocumentUpdateData;
+            /**
+            *
+            * Returns the Active Page.
+            *
+            * [Api set:  1.1]
+            */
+            activePage?: Visio.Interfaces.PageUpdateData;
             /**
              *
-             * Show or hide the standard toolbars.
+             * Gets or sets if the application is visible.
              *
              * [Api set:  1.1]
              */
-            showToolbars?: boolean;
+            isVisible?: boolean;
+            /**
+             *
+             * Gets or sets the user name of the application.
+             *
+             * [Api set:  1.1]
+             */
+            userName?: string;
         }
-        /** An interface for updating data on the Document object, for use in "document.set({ ... })". */
+        /** An interface for updating data on the Document object, for use in `document.set({ ... })`. */
         interface DocumentUpdateData {
             /**
             *
@@ -104780,160 +105212,105 @@ declare namespace Visio {
             */
             application?: Visio.Interfaces.ApplicationUpdateData;
             /**
-            *
-            * Returns the DocumentView object.
-            *
-            * [Api set:  1.1]
-            */
-            view?: Visio.Interfaces.DocumentViewUpdateData;
+             *
+             * Gets or sets the description of the document.
+             *
+             * [Api set:  1.1]
+             */
+            description?: string;
         }
-        /** An interface for updating data on the DocumentView object, for use in "documentView.set({ ... })". */
-        interface DocumentViewUpdateData {
-            /**
-             *
-             * Disable Hyperlinks.
-             *
-             * [Api set:  1.1]
-             */
-            disableHyperlinks?: boolean;
-            /**
-             *
-             * Disable Pan.
-             *
-             * [Api set:  1.1]
-             */
-            disablePan?: boolean;
-            /**
-             *
-             * Disable PanZoomWindow.
-             *
-             * [Api set:  1.1]
-             */
-            disablePanZoomWindow?: boolean;
-            /**
-             *
-             * Disable Zoom.
-             *
-             * [Api set:  1.1]
-             */
-            disableZoom?: boolean;
-            /**
-             *
-             * Hide Diagram Boundary.
-             *
-             * [Api set:  1.1]
-             */
-            hideDiagramBoundary?: boolean;
+        /** An interface for updating data on the DocumentCollection object, for use in `documentCollection.set({ ... })`. */
+        interface DocumentCollectionUpdateData {
+            items?: Visio.Interfaces.DocumentData[];
         }
-        /** An interface for updating data on the Page object, for use in "page.set({ ... })". */
+        /** An interface for updating data on the Page object, for use in `page.set({ ... })`. */
         interface PageUpdateData {
             /**
             *
-            * Returns the view of the page.
+            * Returns the instance of Microsoft Visio that is associated with an object.
             *
             * [Api set:  1.1]
             */
-            view?: Visio.Interfaces.PageViewUpdateData;
-        }
-        /** An interface for updating data on the PageView object, for use in "pageView.set({ ... })". */
-        interface PageViewUpdateData {
+            application?: Visio.Interfaces.ApplicationUpdateData;
             /**
-             *
-             * Get and set Page's Zoom level. The value can be between 10 and 400 and denotes the percentage of zoom.
-             *
-             * [Api set:  1.1]
-             */
-            zoom?: number;
+            *
+            * Gets the document object that is assocaited with the page.
+            *
+            * [Api set:  1.1]
+            */
+            document?: Visio.Interfaces.DocumentUpdateData;
         }
-        /** An interface for updating data on the PageCollection object, for use in "pageCollection.set({ ... })". */
+        /** An interface for updating data on the PageCollection object, for use in `pageCollection.set({ ... })`. */
         interface PageCollectionUpdateData {
             items?: Visio.Interfaces.PageData[];
         }
-        /** An interface for updating data on the ShapeCollection object, for use in "shapeCollection.set({ ... })". */
-        interface ShapeCollectionUpdateData {
-            items?: Visio.Interfaces.ShapeData[];
-        }
-        /** An interface for updating data on the Shape object, for use in "shape.set({ ... })". */
+        /** An interface for updating data on the Shape object, for use in `shape.set({ ... })`. */
         interface ShapeUpdateData {
             /**
             *
-            * Returns the view of the shape.
+            * Returns the instance of Microsoft Visio that is associated with an object.
             *
             * [Api set:  1.1]
             */
-            view?: Visio.Interfaces.ShapeViewUpdateData;
+            application?: Visio.Interfaces.ApplicationUpdateData;
             /**
-             *
-             * Returns true, if shape is selected. User can set true to select the shape explicitly.
-             *
-             * [Api set:  1.1]
-             */
-            select?: boolean;
+            *
+            * Gets the document object that is assocaited with the shape.
+            *
+            * [Api set:  1.1]
+            */
+            document?: Visio.Interfaces.DocumentUpdateData;
         }
-        /** An interface for updating data on the ShapeView object, for use in "shapeView.set({ ... })". */
-        interface ShapeViewUpdateData {
-            /**
-             *
-             * Represents the highlight around the shape.
-             *
-             * [Api set:  1.1]
-             */
-            highlight?: Visio.Highlight;
+        /** An interface for updating data on the ShapeCollection object, for use in `shapeCollection.set({ ... })`. */
+        interface ShapeCollectionUpdateData {
+            items?: Visio.Interfaces.ShapeData[];
         }
-        /** An interface for updating data on the ShapeDataItemCollection object, for use in "shapeDataItemCollection.set({ ... })". */
-        interface ShapeDataItemCollectionUpdateData {
-            items?: Visio.Interfaces.ShapeDataItemData[];
-        }
-        /** An interface for updating data on the HyperlinkCollection object, for use in "hyperlinkCollection.set({ ... })". */
-        interface HyperlinkCollectionUpdateData {
-            items?: Visio.Interfaces.HyperlinkData[];
-        }
-        /** An interface for updating data on the CommentCollection object, for use in "commentCollection.set({ ... })". */
-        interface CommentCollectionUpdateData {
-            items?: Visio.Interfaces.CommentData[];
-        }
-        /** An interface for updating data on the Comment object, for use in "comment.set({ ... })". */
-        interface CommentUpdateData {
-            /**
-             *
-             * A string that specifies the name of the author of the comment.
-             *
-             * [Api set:  1.1]
-             */
-            author?: string;
-            /**
-             *
-             * A string that specifies the date when the comment was created.
-             *
-             * [Api set:  1.1]
-             */
-            date?: string;
-            /**
-             *
-             * A string that contains the comment text.
-             *
-             * [Api set:  1.1]
-             */
-            text?: string;
-        }
-        /** An interface describing the data returned by calling "application.toJSON()". */
+        /** An interface describing the data returned by calling `application.toJSON()`. */
         interface ApplicationData {
             /**
-             *
-             * Show or hide the iFrame application borders.
-             *
-             * [Api set:  1.1]
-             */
-            showBorders?: boolean;
+            *
+            * Returns the Active Document. Read-only.
+            *
+            * [Api set:  1.1]
+            */
+            activeDocument?: Visio.Interfaces.DocumentData;
+            /**
+            *
+            * Returns the Active Page. Read-only.
+            *
+            * [Api set:  1.1]
+            */
+            activePage?: Visio.Interfaces.PageData;
+            /**
+            *
+            * Returns the Documents collection for a Microsoft Visio instance. Read-only.
+            *
+            * [Api set:  1.1]
+            */
+            documents?: Visio.Interfaces.DocumentData[];
             /**
              *
-             * Show or hide the standard toolbars.
+             * Gets or sets if the application is visible.
              *
              * [Api set:  1.1]
              */
-            showToolbars?: boolean;
+            isVisible?: boolean;
+            /**
+             *
+             * Specifies the name of the application. Read-only.
+             *
+             * [Api set:  1.1]
+             */
+            name?: string;
+            /**
+             *
+             * Gets or sets the user name of the application.
+             *
+             * [Api set:  1.1]
+             */
+            userName?: string;
         }
-        /** An interface describing the data returned by calling "document.toJSON()". */
+        /** An interface describing the data returned by calling `document.toJSON()`. */
         interface DocumentData {
             /**
             *
@@ -104950,102 +105327,82 @@ declare namespace Visio {
             */
             pages?: Visio.Interfaces.PageData[];
             /**
-            *
-            * Returns the DocumentView object. Read-only.
-            *
-            * [Api set:  1.1]
-            */
-            view?: Visio.Interfaces.DocumentViewData;
-        }
-        /** An interface describing the data returned by calling "documentView.toJSON()". */
-        interface DocumentViewData {
-            /**
              *
-             * Disable Hyperlinks.
+             * Gets or sets the description of the document.
              *
              * [Api set:  1.1]
              */
-            disableHyperlinks?: boolean;
+            description?: string;
             /**
              *
-             * Disable Pan.
+             * Returns the name of the document, including the drive and path. Read-only.
              *
              * [Api set:  1.1]
              */
-            disablePan?: boolean;
+            fullName?: string;
             /**
              *
-             * Disable PanZoomWindow.
-             *
-             * [Api set:  1.1]
-             */
-            disablePanZoomWindow?: boolean;
-            /**
-             *
-             * Disable Zoom.
+             * Returns the ID of the document. Read-only
              *
              * [Api set:  1.1]
              */
-            disableZoom?: boolean;
+            id?: string;
             /**
              *
-             * Hide Diagram Boundary.
-             *
-             * [Api set:  1.1]
-             */
-            hideDiagramBoundary?: boolean;
-        }
-        /** An interface describing the data returned by calling "page.toJSON()". */
-        interface PageData {
-            /**
-            *
-            * All shapes in the Page, including subshapes. Read-only.
-            *
-            * [Api set:  1.1]
-            */
-            allShapes?: Visio.Interfaces.ShapeData[];
-            /**
-            *
-            * Returns the Comments Collection.  Read-only.
-            *
-            * [Api set:  1.1]
-            */
-            comments?: Visio.Interfaces.CommentData[];
-            /**
-            *
-            * All top-level shapes in the Page.Read-only.
-            *
-            * [Api set:  1.1]
-            */
-            shapes?: Visio.Interfaces.ShapeData[];
-            /**
-            *
-            * Returns the view of the page. Read-only.
-            *
-            * [Api set:  1.1]
-            */
-            view?: Visio.Interfaces.PageViewData;
-            /**
-             *
-             * Returns the height of the page. Read-only.
-             *
-             * [Api set:  1.1]
-             */
-            height?: number;
-            /**
-             *
-             * Index of the Page. Read-only.
+             * Returns the ordinal position of a Document object in the Documents Collection. Read-only.
              *
              * [Api set:  1.1]
              */
             index?: number;
             /**
              *
-             * Whether the page is a background page or not. Read-only.
+             * Returns the name of the document.
              *
              * [Api set:  1.1]
              */
-            isBackground?: boolean;
+            name?: string;
+        }
+        /** An interface describing the data returned by calling `documentCollection.toJSON()`. */
+        interface DocumentCollectionData {
+            items?: Visio.Interfaces.DocumentData[];
+        }
+        /** An interface describing the data returned by calling `page.toJSON()`. */
+        interface PageData {
+            /**
+            *
+            * Returns the instance of Microsoft Visio that is associated with an object. Read-only.
+            *
+            * [Api set:  1.1]
+            */
+            application?: Visio.Interfaces.ApplicationData;
+            /**
+            *
+            * Gets the document object that is assocaited with the page. Read-only.
+            *
+            * [Api set:  1.1]
+            */
+            document?: Visio.Interfaces.DocumentData;
+            /**
+            *
+            * Shapes at root level, in the page. Read-only.
+            *
+            * [Api set:  1.1]
+            */
+            shapes?: Visio.Interfaces.ShapeData[];
+            /**
+             *
+             * Returns the ID of the page. Read-only
+             *
+             * [Api set:  1.1]
+             */
+            id?: number;
+            /**
+             *
+             * Index of the Page.
+             *
+             * [Api set:  1.1]
+             */
+            index?: number;
             /**
              *
              * Page name. Read-only.
@@ -105053,246 +105410,132 @@ declare namespace Visio {
              * [Api set:  1.1]
              */
             name?: string;
-            /**
-             *
-             * Returns the width of the page. Read-only.
-             *
-             * [Api set:  1.1]
-             */
-            width?: number;
         }
-        /** An interface describing the data returned by calling "pageView.toJSON()". */
-        interface PageViewData {
-            /**
-             *
-             * Get and set Page's Zoom level. The value can be between 10 and 400 and denotes the percentage of zoom.
-             *
-             * [Api set:  1.1]
-             */
-            zoom?: number;
-        }
-        /** An interface describing the data returned by calling "pageCollection.toJSON()". */
+        /** An interface describing the data returned by calling `pageCollection.toJSON()`. */
         interface PageCollectionData {
             items?: Visio.Interfaces.PageData[];
         }
-        /** An interface describing the data returned by calling "shapeCollection.toJSON()". */
-        interface ShapeCollectionData {
-            items?: Visio.Interfaces.ShapeData[];
-        }
-        /** An interface describing the data returned by calling "shape.toJSON()". */
+        /** An interface describing the data returned by calling `shape.toJSON()`. */
         interface ShapeData {
             /**
             *
-            * Returns the Comments Collection. Read-only.
+            * Returns the instance of Microsoft Visio that is associated with an object. Read-only.
             *
             * [Api set:  1.1]
             */
-            comments?: Visio.Interfaces.CommentData[];
+            application?: Visio.Interfaces.ApplicationData;
             /**
             *
-            * Returns the Hyperlinks collection for a Shape object. Read-only.
+            * Gets the document object that is assocaited with the shape. Read-only.
             *
             * [Api set:  1.1]
             */
-            hyperlinks?: Visio.Interfaces.HyperlinkData[];
-            /**
-            *
-            * Returns the Shape's Data Section. Read-only.
-            *
-            * [Api set:  1.1]
-            */
-            shapeDataItems?: Visio.Interfaces.ShapeDataItemData[];
-            /**
-            *
-            * Gets SubShape Collection. Read-only.
-            *
-            * [Api set:  1.1]
-            */
-            subShapes?: Visio.Interfaces.ShapeData[];
-            /**
-            *
-            * Returns the view of the shape. Read-only.
-            *
-            * [Api set:  1.1]
-            */
-            view?: Visio.Interfaces.ShapeViewData;
+            document?: Visio.Interfaces.DocumentData;
             /**
              *
-             * Shape's identifier. Read-only.
+             * Shape's Identifier.
              *
              * [Api set:  1.1]
              */
             id?: number;
             /**
              *
-             * Shape's name. Read-only.
+             * Indicates whether the shape is a callout shape. Read-only.
+             *
+             * [Api set:  1.1]
+             */
+            isCallout?: boolean;
+            /**
+             *
+             * Specifes whether a shape is a data graphic callout. Read-only.
+             *
+             * [Api set:  1.1]
+             */
+            isDataGraphicCallout?: boolean;
+            /**
+             *
+             * Indicates whether a shape is currently open for interactive text editing. Read-only.
+             *
+             * [Api set:  1.1]
+             */
+            isOpenForTextEdit?: boolean;
+            /**
+             *
+             * Shape's name.
              *
              * [Api set:  1.1]
              */
             name?: string;
             /**
              *
-             * Returns true, if shape is selected. User can set true to select the shape explicitly.
+             * Returns the type of the object. Read-only.(Shape_Type will give OACR Warning :61721)
              *
              * [Api set:  1.1]
              */
-            select?: boolean;
+            objType?: number;
             /**
              *
-             * Shape's text. Read-only.
-             *
-             * [Api set:  1.1]
-             */
-            text?: string;
-        }
-        /** An interface describing the data returned by calling "shapeView.toJSON()". */
-        interface ShapeViewData {
-            /**
-             *
-             * Represents the highlight around the shape.
-             *
-             * [Api set:  1.1]
-             */
-            highlight?: Visio.Highlight;
-        }
-        /** An interface describing the data returned by calling "shapeDataItemCollection.toJSON()". */
-        interface ShapeDataItemCollectionData {
-            items?: Visio.Interfaces.ShapeDataItemData[];
-        }
-        /** An interface describing the data returned by calling "shapeDataItem.toJSON()". */
-        interface ShapeDataItemData {
-            /**
-             *
-             * A string that specifies the format of the shape data item. Read-only.
-             *
-             * [Api set:  1.1]
-             */
-            format?: string;
-            /**
-             *
-             * A string that specifies the formatted value of the shape data item. Read-only.
-             *
-             * [Api set:  1.1]
-             */
-            formattedValue?: string;
-            /**
-             *
-             * A string that specifies the label of the shape data item. Read-only.
-             *
-             * [Api set:  1.1]
-             */
-            label?: string;
-            /**
-             *
-             * A string that specifies the value of the shape data item. Read-only.
-             *
-             * [Api set:  1.1]
-             */
-            value?: string;
-        }
-        /** An interface describing the data returned by calling "hyperlinkCollection.toJSON()". */
-        interface HyperlinkCollectionData {
-            items?: Visio.Interfaces.HyperlinkData[];
-        }
-        /** An interface describing the data returned by calling "hyperlink.toJSON()". */
-        interface HyperlinkData {
-            /**
-             *
-             * Gets the address of the Hyperlink object. Read-only.
-             *
-             * [Api set:  1.1]
-             */
-            address?: string;
-            /**
-             *
-             * Gets the description of a hyperlink. Read-only.
-             *
-             * [Api set:  1.1]
-             */
-            description?: string;
-            /**
-             *
-             * Gets the extra URL request information used to resolve the hyperlink's URL. Read-only.
-             *
-             * [Api set:  1.1]
-             */
-            extraInfo?: string;
-            /**
-             *
-             * Gets the sub-address of the Hyperlink object. Read-only.
-             *
-             * [Api set:  1.1]
-             */
-            subAddress?: string;
-        }
-        /** An interface describing the data returned by calling "commentCollection.toJSON()". */
-        interface CommentCollectionData {
-            items?: Visio.Interfaces.CommentData[];
-        }
-        /** An interface describing the data returned by calling "comment.toJSON()". */
-        interface CommentData {
-            /**
-             *
-             * A string that specifies the name of the author of the comment.
-             *
-             * [Api set:  1.1]
-             */
-            author?: string;
-            /**
-             *
-             * A string that specifies the date when the comment was created.
-             *
-             * [Api set:  1.1]
-             */
-            date?: string;
-            /**
-             *
-             * A string that contains the comment text.
+             * Shape's Text.
              *
              * [Api set:  1.1]
              */
             text?: string;
         }
-        /** An interface describing the data returned by calling "selection.toJSON()". */
-        interface SelectionData {
-            /**
-            *
-            * Gets the Shapes of the Selection. Read-only.
-            *
-            * [Api set:  1.1]
-            */
-            shapes?: Visio.Interfaces.ShapeData[];
+        /** An interface describing the data returned by calling `shapeCollection.toJSON()`. */
+        interface ShapeCollectionData {
+            items?: Visio.Interfaces.ShapeData[];
         }
         /**
-         *
-         * Represents the Application.
-         *
          * [Api set:  1.1]
          */
         interface ApplicationLoadOptions {
+            /**
+              Specifying `$all` for the LoadOptions loads all the scalar properties (e.g.: `Range.address`) but not the navigational properties (e.g.: `Range.format.fill.color`).
+             */
             $all?: boolean;
             /**
-             *
-             * Show or hide the iFrame application borders.
-             *
-             * [Api set:  1.1]
-             */
-            showBorders?: boolean;
+            *
+            * Returns the Active Document.
+            *
+            * [Api set:  1.1]
+            */
+            activeDocument?: Visio.Interfaces.DocumentLoadOptions;
+            /**
+            *
+            * Returns the Active Page.
+            *
+            * [Api set:  1.1]
+            */
+            activePage?: Visio.Interfaces.PageLoadOptions;
             /**
              *
-             * Show or hide the standard toolbars.
+             * Gets or sets if the application is visible.
              *
              * [Api set:  1.1]
              */
-            showToolbars?: boolean;
+            isVisible?: boolean;
+            /**
+             *
+             * Specifies the name of the application. Read-only.
+             *
+             * [Api set:  1.1]
+             */
+            name?: boolean;
+            /**
+             *
+             * Gets or sets the user name of the application.
+             *
+             * [Api set:  1.1]
+             */
+            userName?: boolean;
         }
         /**
-         *
-         * Represents the Document class.
-         *
          * [Api set:  1.1]
          */
         interface DocumentLoadOptions {
+            /**
+              Specifying `$all` for the LoadOptions loads all the scalar properties (e.g.: `Range.address`) but not the navigational properties (e.g.: `Range.format.fill.color`).
+             */
             $all?: boolean;
             /**
             *
@@ -105302,93 +105545,128 @@ declare namespace Visio {
             */
             application?: Visio.Interfaces.ApplicationLoadOptions;
             /**
-            *
-            * Returns the DocumentView object.
-            *
-            * [Api set:  1.1]
-            */
-            view?: Visio.Interfaces.DocumentViewLoadOptions;
-        }
-        /**
-         *
-         * Represents the DocumentView class.
-         *
-         * [Api set:  1.1]
-         */
-        interface DocumentViewLoadOptions {
-            $all?: boolean;
-            /**
              *
-             * Disable Hyperlinks.
+             * Gets or sets the description of the document.
              *
              * [Api set:  1.1]
              */
-            disableHyperlinks?: boolean;
+            description?: boolean;
             /**
              *
-             * Disable Pan.
+             * Returns the name of the document, including the drive and path. Read-only.
              *
              * [Api set:  1.1]
              */
-            disablePan?: boolean;
+            fullName?: boolean;
             /**
              *
-             * Disable PanZoomWindow.
+             * Returns the ID of the document. Read-only
              *
              * [Api set:  1.1]
              */
-            disablePanZoomWindow?: boolean;
+            id?: boolean;
             /**
              *
-             * Disable Zoom.
-             *
-             * [Api set:  1.1]
-             */
-            disableZoom?: boolean;
-            /**
-             *
-             * Hide Diagram Boundary.
-             *
-             * [Api set:  1.1]
-             */
-            hideDiagramBoundary?: boolean;
-        }
-        /**
-         *
-         * Represents the Page class.
-         *
-         * [Api set:  1.1]
-         */
-        interface PageLoadOptions {
-            $all?: boolean;
-            /**
-            *
-            * Returns the view of the page.
-            *
-            * [Api set:  1.1]
-            */
-            view?: Visio.Interfaces.PageViewLoadOptions;
-            /**
-             *
-             * Returns the height of the page. Read-only.
-             *
-             * [Api set:  1.1]
-             */
-            height?: boolean;
-            /**
-             *
-             * Index of the Page. Read-only.
+             * Returns the ordinal position of a Document object in the Documents Collection. Read-only.
              *
              * [Api set:  1.1]
              */
             index?: boolean;
             /**
              *
-             * Whether the page is a background page or not. Read-only.
+             * Returns the name of the document.
              *
              * [Api set:  1.1]
              */
-            isBackground?: boolean;
+            name?: boolean;
+        }
+        /**
+         * [Api set:  1.1]
+         */
+        interface DocumentCollectionLoadOptions {
+            /**
+              Specifying `$all` for the LoadOptions loads all the scalar properties (e.g.: `Range.address`) but not the navigational properties (e.g.: `Range.format.fill.color`).
+             */
+            $all?: boolean;
+            /**
+            *
+            * For EACH ITEM in the collection: Represents a Visio application instance that contains this document.
+            *
+            * [Api set:  1.1]
+            */
+            application?: Visio.Interfaces.ApplicationLoadOptions;
+            /**
+             *
+             * For EACH ITEM in the collection: Gets or sets the description of the document.
+             *
+             * [Api set:  1.1]
+             */
+            description?: boolean;
+            /**
+             *
+             * For EACH ITEM in the collection: Returns the name of the document, including the drive and path. Read-only.
+             *
+             * [Api set:  1.1]
+             */
+            fullName?: boolean;
+            /**
+             *
+             * For EACH ITEM in the collection: Returns the ID of the document. Read-only
+             *
+             * [Api set:  1.1]
+             */
+            id?: boolean;
+            /**
+             *
+             * For EACH ITEM in the collection: Returns the ordinal position of a Document object in the Documents Collection. Read-only.
+             *
+             * [Api set:  1.1]
+             */
+            index?: boolean;
+            /**
+             *
+             * For EACH ITEM in the collection: Returns the name of the document.
+             *
+             * [Api set:  1.1]
+             */
+            name?: boolean;
+        }
+        /**
+         * [Api set:  1.1]
+         */
+        interface PageLoadOptions {
+            /**
+              Specifying `$all` for the LoadOptions loads all the scalar properties (e.g.: `Range.address`) but not the navigational properties (e.g.: `Range.format.fill.color`).
+             */
+            $all?: boolean;
+            /**
+            *
+            * Returns the instance of Microsoft Visio that is associated with an object.
+            *
+            * [Api set:  1.1]
+            */
+            application?: Visio.Interfaces.ApplicationLoadOptions;
+            /**
+            *
+            * Gets the document object that is assocaited with the page.
+            *
+            * [Api set:  1.1]
+            */
+            document?: Visio.Interfaces.DocumentLoadOptions;
+            /**
+             *
+             * Returns the ID of the page. Read-only
+             *
+             * [Api set:  1.1]
+             */
+            id?: boolean;
+            /**
+             *
+             * Index of the Page.
+             *
+             * [Api set:  1.1]
+             */
+            index?: boolean;
             /**
              *
              * Page name. Read-only.
@@ -105396,66 +105674,46 @@ declare namespace Visio {
              * [Api set:  1.1]
              */
             name?: boolean;
-            /**
-             *
-             * Returns the width of the page. Read-only.
-             *
-             * [Api set:  1.1]
-             */
-            width?: boolean;
         }
         /**
          *
-         * Represents the PageView class.
-         *
-         * [Api set:  1.1]
-         */
-        interface PageViewLoadOptions {
-            $all?: boolean;
-            /**
-             *
-             * Get and set Page's Zoom level. The value can be between 10 and 400 and denotes the percentage of zoom.
-             *
-             * [Api set:  1.1]
-             */
-            zoom?: boolean;
-        }
-        /**
-         *
-         * Represents a collection of Page objects that are part of the document.
+         * Represents a collection of Page objects that are part of the Document.
          *
          * [Api set:  1.1]
          */
         interface PageCollectionLoadOptions {
+            /**
+              Specifying `$all` for the LoadOptions loads all the scalar properties (e.g.: `Range.address`) but not the navigational properties (e.g.: `Range.format.fill.color`).
+             */
             $all?: boolean;
             /**
             *
-            * For EACH ITEM in the collection: Returns the view of the page.
+            * For EACH ITEM in the collection: Returns the instance of Microsoft Visio that is associated with an object.
             *
             * [Api set:  1.1]
             */
-            view?: Visio.Interfaces.PageViewLoadOptions;
+            application?: Visio.Interfaces.ApplicationLoadOptions;
+            /**
+            *
+            * For EACH ITEM in the collection: Gets the document object that is assocaited with the page.
+            *
+            * [Api set:  1.1]
+            */
+            document?: Visio.Interfaces.DocumentLoadOptions;
             /**
              *
-             * For EACH ITEM in the collection: Returns the height of the page. Read-only.
+             * For EACH ITEM in the collection: Returns the ID of the page. Read-only
              *
              * [Api set:  1.1]
              */
-            height?: boolean;
+            id?: boolean;
             /**
              *
-             * For EACH ITEM in the collection: Index of the Page. Read-only.
+             * For EACH ITEM in the collection: Index of the Page.
              *
              * [Api set:  1.1]
              */
             index?: boolean;
-            /**
-             *
-             * For EACH ITEM in the collection: Whether the page is a background page or not. Read-only.
-             *
-             * [Api set:  1.1]
-             */
-            isBackground?: boolean;
             /**
              *
              * For EACH ITEM in the collection: Page name. Read-only.
@@ -105463,57 +105721,6 @@ declare namespace Visio {
              * [Api set:  1.1]
              */
             name?: boolean;
-            /**
-             *
-             * For EACH ITEM in the collection: Returns the width of the page. Read-only.
-             *
-             * [Api set:  1.1]
-             */
-            width?: boolean;
-        }
-        /**
-         *
-         * Represents the Shape Collection.
-         *
-         * [Api set:  1.1]
-         */
-        interface ShapeCollectionLoadOptions {
-            $all?: boolean;
-            /**
-            *
-            * For EACH ITEM in the collection: Returns the view of the shape.
-            *
-            * [Api set:  1.1]
-            */
-            view?: Visio.Interfaces.ShapeViewLoadOptions;
-            /**
-             *
-             * For EACH ITEM in the collection: Shape's identifier. Read-only.
-             *
-             * [Api set:  1.1]
-             */
-            id?: boolean;
-            /**
-             *
-             * For EACH ITEM in the collection: Shape's name. Read-only.
-             *
-             * [Api set:  1.1]
-             */
-            name?: boolean;
-            /**
-             *
-             * For EACH ITEM in the collection: Returns true, if shape is selected. User can set true to select the shape explicitly.
-             *
-             * [Api set:  1.1]
-             */
-            select?: boolean;
-            /**
-             *
-             * For EACH ITEM in the collection: Shape's text. Read-only.
-             *
-             * [Api set:  1.1]
-             */
-            text?: boolean;
         }
         /**
          *
@@ -105522,232 +105729,76 @@ declare namespace Visio {
          * [Api set:  1.1]
          */
         interface ShapeLoadOptions {
+            /**
+              Specifying `$all` for the LoadOptions loads all the scalar properties (e.g.: `Range.address`) but not the navigational properties (e.g.: `Range.format.fill.color`).
+             */
             $all?: boolean;
             /**
             *
-            * Returns the view of the shape.
+            * Returns the instance of Microsoft Visio that is associated with an object.
             *
             * [Api set:  1.1]
             */
-            view?: Visio.Interfaces.ShapeViewLoadOptions;
+            application?: Visio.Interfaces.ApplicationLoadOptions;
+            /**
+            *
+            * Gets the document object that is assocaited with the shape.
+            *
+            * [Api set:  1.1]
+            */
+            document?: Visio.Interfaces.DocumentLoadOptions;
             /**
              *
-             * Shape's identifier. Read-only.
+             * Shape's Identifier.
              *
              * [Api set:  1.1]
              */
             id?: boolean;
             /**
              *
-             * Shape's name. Read-only.
+             * Returns true if the shape is bound to data and is part of Data Visualizer diagram. Read-only.
+             *
+             * [Api set:  1.1]
+             */
+            isBoundToData?: boolean;
+            /**
+             *
+             * Indicates whether the shape is a callout shape. Read-only.
+             *
+             * [Api set:  1.1]
+             */
+            isCallout?: boolean;
+            /**
+             *
+             * Specifes whether a shape is a data graphic callout. Read-only.
+             *
+             * [Api set:  1.1]
+             */
+            isDataGraphicCallout?: boolean;
+            /**
+             *
+             * Indicates whether a shape is currently open for interactive text editing. Read-only.
+             *
+             * [Api set:  1.1]
+             */
+            isOpenForTextEdit?: boolean;
+            /**
+             *
+             * Shape's name.
              *
              * [Api set:  1.1]
              */
             name?: boolean;
             /**
              *
-             * Returns true, if shape is selected. User can set true to select the shape explicitly.
+             * Returns the type of the object. Read-only.(Shape_Type will give OACR Warning :61721)
              *
              * [Api set:  1.1]
              */
-            select?: boolean;
+            objType?: boolean;
             /**
              *
-             * Shape's text. Read-only.
-             *
-             * [Api set:  1.1]
-             */
-            text?: boolean;
-        }
-        /**
-         *
-         * Represents the ShapeView class.
-         *
-         * [Api set:  1.1]
-         */
-        interface ShapeViewLoadOptions {
-            $all?: boolean;
-            /**
-             *
-             * Represents the highlight around the shape.
-             *
-             * [Api set:  1.1]
-             */
-            highlight?: boolean;
-        }
-        /**
-         *
-         * Represents the ShapeDataItemCollection for a given Shape.
-         *
-         * [Api set:  1.1]
-         */
-        interface ShapeDataItemCollectionLoadOptions {
-            $all?: boolean;
-            /**
-             *
-             * For EACH ITEM in the collection: A string that specifies the format of the shape data item. Read-only.
-             *
-             * [Api set:  1.1]
-             */
-            format?: boolean;
-            /**
-             *
-             * For EACH ITEM in the collection: A string that specifies the formatted value of the shape data item. Read-only.
-             *
-             * [Api set:  1.1]
-             */
-            formattedValue?: boolean;
-            /**
-             *
-             * For EACH ITEM in the collection: A string that specifies the label of the shape data item. Read-only.
-             *
-             * [Api set:  1.1]
-             */
-            label?: boolean;
-            /**
-             *
-             * For EACH ITEM in the collection: A string that specifies the value of the shape data item. Read-only.
-             *
-             * [Api set:  1.1]
-             */
-            value?: boolean;
-        }
-        /**
-         *
-         * Represents the ShapeDataItem.
-         *
-         * [Api set:  1.1]
-         */
-        interface ShapeDataItemLoadOptions {
-            $all?: boolean;
-            /**
-             *
-             * A string that specifies the format of the shape data item. Read-only.
-             *
-             * [Api set:  1.1]
-             */
-            format?: boolean;
-            /**
-             *
-             * A string that specifies the formatted value of the shape data item. Read-only.
-             *
-             * [Api set:  1.1]
-             */
-            formattedValue?: boolean;
-            /**
-             *
-             * A string that specifies the label of the shape data item. Read-only.
-             *
-             * [Api set:  1.1]
-             */
-            label?: boolean;
-            /**
-             *
-             * A string that specifies the value of the shape data item. Read-only.
-             *
-             * [Api set:  1.1]
-             */
-            value?: boolean;
-        }
-        /**
-         *
-         * Represents the Hyperlink Collection.
-         *
-         * [Api set:  1.1]
-         */
-        interface HyperlinkCollectionLoadOptions {
-            $all?: boolean;
-            /**
-             *
-             * For EACH ITEM in the collection: Gets the address of the Hyperlink object. Read-only.
-             *
-             * [Api set:  1.1]
-             */
-            address?: boolean;
-            /**
-             *
-             * For EACH ITEM in the collection: Gets the description of a hyperlink. Read-only.
-             *
-             * [Api set:  1.1]
-             */
-            description?: boolean;
-            /**
-             *
-             * For EACH ITEM in the collection: Gets the extra URL request information used to resolve the hyperlink's URL. Read-only.
-             *
-             * [Api set:  1.1]
-             */
-            extraInfo?: boolean;
-            /**
-             *
-             * For EACH ITEM in the collection: Gets the sub-address of the Hyperlink object. Read-only.
-             *
-             * [Api set:  1.1]
-             */
-            subAddress?: boolean;
-        }
-        /**
-         *
-         * Represents the Hyperlink.
-         *
-         * [Api set:  1.1]
-         */
-        interface HyperlinkLoadOptions {
-            $all?: boolean;
-            /**
-             *
-             * Gets the address of the Hyperlink object. Read-only.
-             *
-             * [Api set:  1.1]
-             */
-            address?: boolean;
-            /**
-             *
-             * Gets the description of a hyperlink. Read-only.
-             *
-             * [Api set:  1.1]
-             */
-            description?: boolean;
-            /**
-             *
-             * Gets the extra URL request information used to resolve the hyperlink's URL. Read-only.
-             *
-             * [Api set:  1.1]
-             */
-            extraInfo?: boolean;
-            /**
-             *
-             * Gets the sub-address of the Hyperlink object. Read-only.
-             *
-             * [Api set:  1.1]
-             */
-            subAddress?: boolean;
-        }
-        /**
-         *
-         * Represents the CommentCollection for a given Shape.
-         *
-         * [Api set:  1.1]
-         */
-        interface CommentCollectionLoadOptions {
-            $all?: boolean;
-            /**
-             *
-             * For EACH ITEM in the collection: A string that specifies the name of the author of the comment.
-             *
-             * [Api set:  1.1]
-             */
-            author?: boolean;
-            /**
-             *
-             * For EACH ITEM in the collection: A string that specifies the date when the comment was created.
-             *
-             * [Api set:  1.1]
-             */
-            date?: boolean;
-            /**
-             *
-             * For EACH ITEM in the collection: A string that contains the comment text.
+             * Shape's Text.
              *
              * [Api set:  1.1]
              */
@@ -105755,29 +105806,81 @@ declare namespace Visio {
         }
         /**
          *
-         * Represents the Comment.
+         * Represents the Shape Collection.
          *
          * [Api set:  1.1]
          */
-        interface CommentLoadOptions {
+        interface ShapeCollectionLoadOptions {
+            /**
+              Specifying `$all` for the LoadOptions loads all the scalar properties (e.g.: `Range.address`) but not the navigational properties (e.g.: `Range.format.fill.color`).
+             */
             $all?: boolean;
             /**
+            *
+            * For EACH ITEM in the collection: Returns the instance of Microsoft Visio that is associated with an object.
+            *
+            * [Api set:  1.1]
+            */
+            application?: Visio.Interfaces.ApplicationLoadOptions;
+            /**
+            *
+            * For EACH ITEM in the collection: Gets the document object that is assocaited with the shape.
+            *
+            * [Api set:  1.1]
+            */
+            document?: Visio.Interfaces.DocumentLoadOptions;
+            /**
              *
-             * A string that specifies the name of the author of the comment.
+             * For EACH ITEM in the collection: Shape's Identifier.
              *
              * [Api set:  1.1]
              */
-            author?: boolean;
+            id?: boolean;
             /**
              *
-             * A string that specifies the date when the comment was created.
+             * For EACH ITEM in the collection: Returns true if the shape is bound to data and is part of Data Visualizer diagram. Read-only.
              *
              * [Api set:  1.1]
              */
-            date?: boolean;
+            isBoundToData?: boolean;
             /**
              *
-             * A string that contains the comment text.
+             * For EACH ITEM in the collection: Indicates whether the shape is a callout shape. Read-only.
+             *
+             * [Api set:  1.1]
+             */
+            isCallout?: boolean;
+            /**
+             *
+             * For EACH ITEM in the collection: Specifes whether a shape is a data graphic callout. Read-only.
+             *
+             * [Api set:  1.1]
+             */
+            isDataGraphicCallout?: boolean;
+            /**
+             *
+             * For EACH ITEM in the collection: Indicates whether a shape is currently open for interactive text editing. Read-only.
+             *
+             * [Api set:  1.1]
+             */
+            isOpenForTextEdit?: boolean;
+            /**
+             *
+             * For EACH ITEM in the collection: Shape's name.
+             *
+             * [Api set:  1.1]
+             */
+            name?: boolean;
+            /**
+             *
+             * For EACH ITEM in the collection: Returns the type of the object. Read-only.(Shape_Type will give OACR Warning :61721)
+             *
+             * [Api set:  1.1]
+             */
+            objType?: boolean;
+            /**
+             *
+             * For EACH ITEM in the collection: Shape's Text.
              *
              * [Api set:  1.1]
              */

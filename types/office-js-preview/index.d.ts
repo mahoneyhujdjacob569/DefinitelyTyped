@@ -1767,7 +1767,7 @@ declare namespace Office {
      */
     interface GetFileOptions {
         /**
-         * The the size of the slices in bytes. The maximum (and the default) is 4194304 (4MB).
+         * The size of the slices in bytes. The maximum (and the default) is 4194304 (4MB).
          */
         sliceSize?: number
         /**
@@ -27488,7 +27488,7 @@ declare namespace Excel {
             expand?: string;
         }): Excel.Workbook;
         /**
-         * Occurs when the the workbook is activated. Note: This event will not fire when the workbook is opened.
+         * Occurs when the workbook is activated. Note: This event will not fire when the workbook is opened.
          *
          * @remarks
          * [Api set: ExcelApi 1.13]
@@ -29977,7 +29977,7 @@ declare namespace Excel {
          */
         readonly dataValidation: Excel.DataValidation;
         /**
-         * Returns a `RangeFormat` object, encapsulating the the font, fill, borders, alignment, and other properties for all ranges in the `RangeAreas` object.
+         * Returns a `RangeFormat` object, encapsulating the font, fill, borders, alignment, and other properties for all ranges in the `RangeAreas` object.
          *
          * @remarks
          * [Api set: ExcelApi 1.9]
@@ -42522,7 +42522,7 @@ declare namespace Excel {
         type: Excel.ConditionalTopBottomCriterionType | "Invalid" | "TopItems" | "TopPercent" | "BottomItems" | "BottomPercent";
     }
     /**
-     * Represents the the preset criteria conditional format such as above average, below average, unique values, contains blank, nonblank, error, and noerror.
+     * Represents the preset criteria conditional format such as above average, below average, unique values, contains blank, nonblank, error, and noerror.
      *
      * @remarks
      * [Api set: ExcelApi 1.6]
@@ -59121,7 +59121,7 @@ declare namespace Excel {
             */
             dataValidation?: Excel.Interfaces.DataValidationUpdateData;
             /**
-            * Returns a `RangeFormat` object, encapsulating the the font, fill, borders, alignment, and other properties for all ranges in the `RangeAreas` object.
+            * Returns a `RangeFormat` object, encapsulating the font, fill, borders, alignment, and other properties for all ranges in the `RangeAreas` object.
             *
             * @remarks
             * [Api set: ExcelApi 1.9]
@@ -64800,7 +64800,7 @@ declare namespace Excel {
             */
             dataValidation?: Excel.Interfaces.DataValidationData;
             /**
-            * Returns a `RangeFormat` object, encapsulating the the font, fill, borders, alignment, and other properties for all ranges in the `RangeAreas` object.
+            * Returns a `RangeFormat` object, encapsulating the font, fill, borders, alignment, and other properties for all ranges in the `RangeAreas` object.
             *
             * @remarks
             * [Api set: ExcelApi 1.9]
@@ -72163,7 +72163,7 @@ declare namespace Excel {
             */
             dataValidation?: Excel.Interfaces.DataValidationLoadOptions;
             /**
-            * Returns a `RangeFormat` object, encapsulating the the font, fill, borders, alignment, and other properties for all ranges in the `RangeAreas` object.
+            * Returns a `RangeFormat` object, encapsulating the font, fill, borders, alignment, and other properties for all ranges in the `RangeAreas` object.
             *
             * @remarks
             * [Api set: ExcelApi 1.9]
@@ -78974,7 +78974,7 @@ declare namespace Excel {
             rule?: boolean;
         }
         /**
-         * Represents the the preset criteria conditional format such as above average, below average, unique values, contains blank, nonblank, error, and noerror.
+         * Represents the preset criteria conditional format such as above average, below average, unique values, contains blank, nonblank, error, and noerror.
          *
          * @remarks
          * [Api set: ExcelApi 1.6]
@@ -80373,7 +80373,7 @@ declare namespace Excel {
             */
             dataValidation?: Excel.Interfaces.DataValidationLoadOptions;
             /**
-            * For EACH ITEM in the collection: Returns a `RangeFormat` object, encapsulating the the font, fill, borders, alignment, and other properties for all ranges in the `RangeAreas` object.
+            * For EACH ITEM in the collection: Returns a `RangeFormat` object, encapsulating the font, fill, borders, alignment, and other properties for all ranges in the `RangeAreas` object.
             *
             * @remarks
             * [Api set: ExcelApi 1.9]
@@ -97884,14 +97884,14 @@ declare namespace OneNote {
          */
         readonly sectionGroups: OneNote.SectionGroupCollection;
         /**
-         * The the sections of the notebook. Read only
+         * The sections of the notebook. Read only
          *
          * @remarks
          * [Api set: OneNoteApi 1.1]
          */
         readonly sections: OneNote.SectionCollection;
         /**
-         * The url of the site that this notebook is located. Read only
+         * The url of the site where this notebook is located. Read only
          *
          * @remarks
          * [Api set: OneNoteApi 1.1]
@@ -97912,7 +97912,7 @@ declare namespace OneNote {
          */
         readonly id: string;
         /**
-         * True if the Notebook is not created by the user (i.e. 'Misplaced Sections'). Read only
+         * True if the notebook is not created by the user (i.e., 'Misplaced Sections'). Read only
          *
          * @remarks
          * [Api set: OneNoteApi 1.2]
@@ -98526,7 +98526,7 @@ declare namespace OneNote {
          */
         readonly contents: OneNote.PageContentCollection;
         /**
-         * Text interpretation for the ink on the page. Returns null if there is no ink analysis information. Read only.
+         * Text interpretation for the ink on the page. Returns null if there is no ink analysis information.
          *
          * @remarks
          * [Api set: OneNoteApi 1.1]
@@ -101028,7 +101028,7 @@ declare namespace OneNote {
         /** An interface for updating data on the Page object, for use in `page.set({ ... })`. */
         interface PageUpdateData {
             /**
-            * Text interpretation for the ink on the page. Returns null if there is no ink analysis information. Read only.
+            * Text interpretation for the ink on the page. Returns null if there is no ink analysis information.
             *
             * @remarks
             * [Api set: OneNoteApi 1.1]
@@ -101378,14 +101378,14 @@ declare namespace OneNote {
             */
             sectionGroups?: OneNote.Interfaces.SectionGroupData[];
             /**
-            * The the sections of the notebook. Read only
+            * The sections of the notebook. Read only
             *
             * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             sections?: OneNote.Interfaces.SectionData[];
             /**
-             * The url of the site that this notebook is located. Read only
+             * The url of the site where this notebook is located. Read only
              *
              * @remarks
              * [Api set: OneNoteApi 1.1]
@@ -101406,7 +101406,7 @@ declare namespace OneNote {
              */
             id?: string;
             /**
-             * True if the Notebook is not created by the user (i.e. 'Misplaced Sections'). Read only
+             * True if the notebook is not created by the user (i.e., 'Misplaced Sections'). Read only
              *
              * @remarks
              * [Api set: OneNoteApi 1.2]
@@ -101532,7 +101532,7 @@ declare namespace OneNote {
             */
             contents?: OneNote.Interfaces.PageContentData[];
             /**
-            * Text interpretation for the ink on the page. Returns null if there is no ink analysis information. Read only.
+            * Text interpretation for the ink on the page. Returns null if there is no ink analysis information.
             *
             * @remarks
             * [Api set: OneNoteApi 1.1]
@@ -102432,14 +102432,14 @@ declare namespace OneNote {
             */
             sectionGroups?: OneNote.Interfaces.SectionGroupCollectionLoadOptions;
             /**
-            * The the sections of the notebook. Read only
+            * The sections of the notebook. Read only
             *
             * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             sections?: OneNote.Interfaces.SectionCollectionLoadOptions;
             /**
-             * The url of the site that this notebook is located. Read only
+             * The url of the site where this notebook is located. Read only
              *
              * @remarks
              * [Api set: OneNoteApi 1.1]
@@ -102460,7 +102460,7 @@ declare namespace OneNote {
              */
             id?: boolean;
             /**
-             * True if the Notebook is not created by the user (i.e. 'Misplaced Sections'). Read only
+             * True if the notebook is not created by the user (i.e., 'Misplaced Sections'). Read only
              *
              * @remarks
              * [Api set: OneNoteApi 1.2]
@@ -102493,14 +102493,14 @@ declare namespace OneNote {
             */
             sectionGroups?: OneNote.Interfaces.SectionGroupCollectionLoadOptions;
             /**
-            * For EACH ITEM in the collection: The the sections of the notebook. Read only
+            * For EACH ITEM in the collection: The sections of the notebook. Read only
             *
             * @remarks
             * [Api set: OneNoteApi 1.1]
             */
             sections?: OneNote.Interfaces.SectionCollectionLoadOptions;
             /**
-             * For EACH ITEM in the collection: The url of the site that this notebook is located. Read only
+             * For EACH ITEM in the collection: The url of the site where this notebook is located. Read only
              *
              * @remarks
              * [Api set: OneNoteApi 1.1]
@@ -102521,7 +102521,7 @@ declare namespace OneNote {
              */
             id?: boolean;
             /**
-             * For EACH ITEM in the collection: True if the Notebook is not created by the user (i.e. 'Misplaced Sections'). Read only
+             * For EACH ITEM in the collection: True if the notebook is not created by the user (i.e., 'Misplaced Sections'). Read only
              *
              * @remarks
              * [Api set: OneNoteApi 1.2]
@@ -102854,7 +102854,7 @@ declare namespace OneNote {
             */
             contents?: OneNote.Interfaces.PageContentCollectionLoadOptions;
             /**
-            * Text interpretation for the ink on the page. Returns null if there is no ink analysis information. Read only.
+            * Text interpretation for the ink on the page. Returns null if there is no ink analysis information.
             *
             * @remarks
             * [Api set: OneNoteApi 1.1]
@@ -102929,7 +102929,7 @@ declare namespace OneNote {
             */
             contents?: OneNote.Interfaces.PageContentCollectionLoadOptions;
             /**
-            * For EACH ITEM in the collection: Text interpretation for the ink on the page. Returns null if there is no ink analysis information. Read only.
+            * For EACH ITEM in the collection: Text interpretation for the ink on the page. Returns null if there is no ink analysis information.
             *
             * @remarks
             * [Api set: OneNoteApi 1.1]

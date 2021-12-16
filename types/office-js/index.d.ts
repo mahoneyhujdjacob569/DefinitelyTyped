@@ -334,7 +334,7 @@ declare namespace Office {
      */
     const addin: Addin;
     /**
-     * Represents the Auth interface
+     * Represents the Auth interface.
      */
     const auth: Auth;
     /**

@@ -40377,7 +40377,7 @@ declare namespace Windows {
                     supportedFeatures: Windows.Media.Protection.PlayReady.NDCertificateFeature;
                 }
             }
-            abstract class ProtectionCapabilities {
+            class ProtectionCapabilities {
                 isTypeSupported: any; /* unmapped type */
             }
             namespace ProtectionCapabilityResult {
@@ -54841,7 +54841,7 @@ declare namespace Windows {
                 /** Gets the status of the calling app's access to the Remote Systems feature. This method should always be called before an app attempts to discover or otherwise interact with remote systems. */
                 static requestAccessAsync(): Windows.Foundation.IPromiseWithIAsyncOperation<RemoteSystemAccessStatus>;
             }
-        }        
+        }
         /** Provides access to information on an app's memory usage. */
         abstract class MemoryManager {
             /** Gets the app's current memory usage. */

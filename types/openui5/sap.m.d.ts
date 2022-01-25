@@ -1,4 +1,4 @@
-// For Library Version: 1.97.0
+// For Library Version: 1.98.0
 
 declare module "sap/f/library" {
   export interface IShellBar {
@@ -2161,6 +2161,195 @@ declare module "sap/m/library" {
      * Master will always be shown but in a compressed version when in portrait mode.
      */
     StretchCompressMode = "StretchCompressMode",
+  }
+  /**
+   * @EXPERIMENTAL (since 1.92)
+   *
+   * The option keys of all the standard options of a DynamicDateRange control.
+   */
+  export enum StandardDynamicDateRangeKeys {
+    /**
+     * The date will be selected from a calendar.
+     */
+    DATE = "DATE",
+    /**
+     * The range will be selected from a calendar.
+     */
+    DATERANGE = "DATERANGE",
+    /**
+     * The range will start from the date selected from a calendar and ends with the last day of the current
+     * year.
+     */
+    DATETOYEAR = "DATETOYEAR",
+    /**
+     * The date will be the first day of the current month.
+     */
+    FIRSTDAYMONTH = "FIRSTDAYMONTH",
+    /**
+     * The date will be the first day of the current quarter.
+     */
+    FIRSTDAYQUARTER = "FIRSTDAYQUARTER",
+    /**
+     * The date will be the first day of the current week.
+     */
+    FIRSTDAYWEEK = "FIRSTDAYWEEK",
+    /**
+     * The date will be the first day of the current year.
+     */
+    FIRSTDAYYEAR = "FIRSTDAYYEAR",
+    /**
+     * The range will start from a date selected from a calendar.
+     */
+    FROM = "FROM",
+    /**
+     * The date will be the last day of the current month.
+     */
+    LASTDAYMONTH = "LASTDAYMONTH",
+    /**
+     * The date will be the last day of the current quarter.
+     */
+    LASTDAYQUARTER = "LASTDAYQUARTER",
+    /**
+     * The range will contain the last X days. The count of the days is selected from a StepInput.
+     */
+    LASTDAYS = "LASTDAYS",
+    /**
+     * The date will be the last day of the current week.
+     */
+    LASTDAYWEEK = "LASTDAYWEEK",
+    /**
+     * The date will be the last day of the current year.
+     */
+    LASTDAYYEAR = "LASTDAYYEAR",
+    /**
+     * The range will contain the days in the last month.
+     */
+    LASTMONTH = "LASTMONTH",
+    /**
+     * The range will contain the last X months. The count of the months is selected from a StepInput.
+     */
+    LASTMONTHS = "LASTMONTHS",
+    /**
+     * The range will contain the days in the last quarter.
+     */
+    LASTQUARTER = "LASTQUARTER",
+    /**
+     * The range will contain the last X quarters. The count of the quarters is selected from a StepInput.
+     */
+    LASTQUARTERS = "LASTQUARTERS",
+    /**
+     * The range will contain the days of the last week.
+     */
+    LASTWEEK = "LASTWEEK",
+    /**
+     * The range will contain the last X weeks. The count of the weeks is selected from a StepInput.
+     */
+    LASTWEEKS = "LASTWEEKS",
+    /**
+     * The range will contain the days in the last year.
+     */
+    LASTYEAR = "LASTYEAR",
+    /**
+     * The range will contain the last X years. The count of the years is selected from a StepInput.
+     */
+    LASTYEARS = "LASTYEARS",
+    /**
+     * The range will contain the next X days. The count of the days is selected from a StepInput.
+     */
+    NEXTDAYS = "NEXTDAYS",
+    /**
+     * The range will contain the days in the next month.
+     */
+    NEXTMONTH = "NEXTMONTH",
+    /**
+     * The range will contain the next X months. The count of the months is selected from a StepInput.
+     */
+    NEXTMONTHS = "NEXTMONTHS",
+    /**
+     * The range will contain the days in the next quarter.
+     */
+    NEXTQUARTER = "NEXTQUARTER",
+    /**
+     * The range will contain the next X quarters. The count of the quarters is selected from a StepInput.
+     */
+    NEXTQUARTERS = "NEXTQUARTERS",
+    /**
+     * The range will contain the days of the next week.
+     */
+    NEXTWEEK = "NEXTWEEK",
+    /**
+     * The range will contain the next X weeks. The count of the weeks is selected from a StepInput.
+     */
+    NEXTWEEKS = "NEXTWEEKS",
+    /**
+     * The range will contain the days in the next year.
+     */
+    NEXTYEAR = "NEXTYEAR",
+    /**
+     * The range will contain the next X years. The count of the years is selected from a StepInput.
+     */
+    NEXTYEARS = "NEXTYEARS",
+    /**
+     * The range will contain the days in the first quarter.
+     */
+    QUARTER1 = "QUARTER1",
+    /**
+     * The range will contain the days in the second quarter.
+     */
+    QUARTER2 = "QUARTER2",
+    /**
+     * The range will contain the days in the third quarter.
+     */
+    QUARTER3 = "QUARTER3",
+    /**
+     * The range will contain the days in the fourth quarter.
+     */
+    QUARTER4 = "QUARTER4",
+    /**
+     * The range will contain a month selected from a MonthPicker.
+     */
+    SPECIFICMONTH = "SPECIFICMONTH",
+    /**
+     * The range will contain the days in the current month.
+     */
+    THISMONTH = "THISMONTH",
+    /**
+     * The range will contain the days in the current quarter.
+     */
+    THISQUARTER = "THISQUARTER",
+    /**
+     * The range will contain the days of the current week.
+     */
+    THISWEEK = "THISWEEK",
+    /**
+     * The range will contain the days in the current year.
+     */
+    THISYEAR = "THISYEAR",
+    /**
+     * The range will end in a date selected from a calendar.
+     */
+    TO = "TO",
+    /**
+     * The date will be the day of selection.
+     */
+    TODAY = "TODAY",
+    /**
+     * The range will contain the last X days and the next Y days. The count of the days is selected from a
+     * StepInput.
+     */
+    TODAYFROMTO = "TODAYFROMTO",
+    /**
+     * The date will be the day after the day of selection.
+     */
+    TOMORROW = "TOMORROW",
+    /**
+     * The range will start from the first day of the current year and ends with the date selected from a calendar.
+     */
+    YEARTODATE = "YEARTODATE",
+    /**
+     * The date will be the day before the day of selection.
+     */
+    YESTERDAY = "YESTERDAY",
   }
   /**
    * Types for StandardTile.
@@ -10498,15 +10687,16 @@ declare module "sap/m/ColorPalettePopover" {
 declare module "sap/m/Column" {
   import { default as UI5Element, $ElementSettings } from "sap/ui/core/Element";
 
-  import Control from "sap/ui/core/Control";
-
   import {
+    IColumnHeaderMenu,
     TextAlign,
     Priority,
     SortOrder,
     VerticalAlign,
     CSSSize,
   } from "sap/ui/core/library";
+
+  import Control from "sap/ui/core/Control";
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
@@ -10610,6 +10800,13 @@ declare module "sap/m/Column" {
      * Default value is `8`.
      */
     getAutoPopinWidth(): float;
+    /**
+     * @SINCE 1.98.0
+     *
+     * Returns the `sap.ui.core.IColumnHeaderMenu<\code>, which is the current target of the association columnHeaderMenu`,
+     * or null.
+     */
+    getColumnHeaderMenu(): IColumnHeaderMenu;
     /**
      * Returns CSS alignment according to column hAlign setting or given parameter for Begin/End values checks
      * the locale settings
@@ -15882,6 +16079,16 @@ declare module "sap/m/DateTimePicker" {
      */
     getSecondsStep(): int;
     /**
+     * @SINCE 1.98
+     *
+     * Gets current value of property {@link #getShowCurrentTimeButton showCurrentTimeButton}.
+     *
+     * Determines whether there is a shortcut navigation to current time.
+     *
+     * Default value is `false`.
+     */
+    getShowCurrentTimeButton(): boolean;
+    /**
      * @SINCE 1.56
      *
      * Sets a new value for property {@link #getMinutesStep minutesStep}.
@@ -15917,6 +16124,23 @@ declare module "sap/m/DateTimePicker" {
        */
       iSecondsStep?: int
     ): this;
+    /**
+     * @SINCE 1.98
+     *
+     * Sets a new value for property {@link #getShowCurrentTimeButton showCurrentTimeButton}.
+     *
+     * Determines whether there is a shortcut navigation to current time.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `false`.
+     */
+    setShowCurrentTimeButton(
+      /**
+       * New value for property `showCurrentTimeButton`
+       */
+      bShowCurrentTimeButton?: boolean
+    ): this;
   }
 
   export interface $DateTimePickerSettings extends $DatePickerSettings {
@@ -15935,6 +16159,13 @@ declare module "sap/m/DateTimePicker" {
      * seconds clock is populated only by multiples of the step.
      */
     secondsStep?: int | PropertyBindingInfo;
+
+    /**
+     * @SINCE 1.98
+     *
+     * Determines whether there is a shortcut navigation to current time.
+     */
+    showCurrentTimeButton?: boolean | PropertyBindingInfo;
   }
 }
 
@@ -17434,7 +17665,7 @@ declare module "sap/m/Dialog" {
      * In the Dialog focus is set first on the `beginButton` and then on `endButton`, when available. If another
      * control needs to get the focus, set the `initialFocus` with the control which should be focused on. Setting
      * `initialFocus` to input controls doesn't open the On-Screen keyboard on mobile device as, due to browser
-     * limitation, the On-Screen keyboard can't be opened with JavaScript code. The opening of On-Screen keyboard
+     * restriction, the On-Screen keyboard can't be opened with JavaScript code. The opening of On-Screen keyboard
      * must be triggered by real user action.
      */
     initialFocus?: Control | string;
@@ -18445,7 +18676,12 @@ declare module "sap/m/DynamicDateRange" {
      *
      * Array of standard and custom option keys
      *
-     * Default value is `[]`.
+     * Default value is `["DATE", "TODAY", "YESTERDAY", "TOMORROW", "FIRSTDAYWEEK", "LASTDAYWEEK", "FIRSTDAYMONTH",
+     * "LASTDAYMONTH", "FIRSTDAYQUARTER", "LASTDAYQUARTER", "FIRSTDAYYEAR", "LASTDAYYEAR", "DATERANGE", "FROM",
+     * "TO", "YEARTODATE", "DATETOYEAR", "LASTDAYS", "LASTWEEKS", "LASTMONTHS", "LASTQUARTERS", "LASTYEARS",
+     * "NEXTDAYS", "NEXTWEEKS", "NEXTMONTHS", "NEXTQUARTERS", "NEXTYEARS", "TODAYFROMTO", "THISWEEK", "LASTWEEK",
+     * "NEXTWEEK", "SPECIFICMONTH", "THISMONTH", "LASTMONTH", "NEXTMONTH", "THISQUARTER", "LASTQUARTER", "NEXTQUARTER",
+     * "QUARTER1", "QUARTER2", "QUARTER3", "QUARTER4", "THISYEAR", "LASTYEAR", "NEXTYEAR"]`.
      */
     getOptions(): string[];
     /**
@@ -18638,7 +18874,12 @@ declare module "sap/m/DynamicDateRange" {
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
-     * Default value is `[]`.
+     * Default value is `["DATE", "TODAY", "YESTERDAY", "TOMORROW", "FIRSTDAYWEEK", "LASTDAYWEEK", "FIRSTDAYMONTH",
+     * "LASTDAYMONTH", "FIRSTDAYQUARTER", "LASTDAYQUARTER", "FIRSTDAYYEAR", "LASTDAYYEAR", "DATERANGE", "FROM",
+     * "TO", "YEARTODATE", "DATETOYEAR", "LASTDAYS", "LASTWEEKS", "LASTMONTHS", "LASTQUARTERS", "LASTYEARS",
+     * "NEXTDAYS", "NEXTWEEKS", "NEXTMONTHS", "NEXTQUARTERS", "NEXTYEARS", "TODAYFROMTO", "THISWEEK", "LASTWEEK",
+     * "NEXTWEEK", "SPECIFICMONTH", "THISMONTH", "LASTMONTH", "NEXTMONTH", "THISQUARTER", "LASTQUARTER", "NEXTQUARTER",
+     * "QUARTER1", "QUARTER2", "QUARTER3", "QUARTER4", "THISYEAR", "LASTYEAR", "NEXTYEAR"]`.
      */
     setOptions(
       /**
@@ -18896,6 +19137,10 @@ declare module "sap/m/DynamicDateUtil" {
       sKey: string
     ): DynamicDateOption;
     /**
+     * Gets sorted array of all standard keys.
+     */
+    getStandardKeys(): string[];
+    /**
      * Parses a string to an array of objects in the DynamicDateRange's value format. Uses the provided formatter.
      */
     parse(
@@ -18997,6 +19242,12 @@ declare module "sap/m/DynamicDateValueHelpUIType" {
      */
     static getMetadata(): ElementMetadata;
     /**
+     * Gets current value of property {@link #getAdditionalText additionalText}.
+     *
+     * A text for an additional label that describes the interactive UI and is placed after the UI element.
+     */
+    getAdditionalText(): string;
+    /**
      * Gets current value of property {@link #getOptions options}.
      *
      * Describes the options in a radio button group.
@@ -19005,7 +19256,7 @@ declare module "sap/m/DynamicDateValueHelpUIType" {
     /**
      * Gets current value of property {@link #getText text}.
      *
-     * A text for an additional label describing the interactive UI.
+     * A text for an additional label that describes the interactive UI and is placed before the UI element.
      */
     getText(): string;
     /**
@@ -19015,6 +19266,19 @@ declare module "sap/m/DynamicDateValueHelpUIType" {
      * or input.
      */
     getType(): string;
+    /**
+     * Sets a new value for property {@link #getAdditionalText additionalText}.
+     *
+     * A text for an additional label that describes the interactive UI and is placed after the UI element.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     */
+    setAdditionalText(
+      /**
+       * New value for property `additionalText`
+       */
+      sAdditionalText: string
+    ): this;
     /**
      * Sets a new value for property {@link #getOptions options}.
      *
@@ -19031,7 +19295,7 @@ declare module "sap/m/DynamicDateValueHelpUIType" {
     /**
      * Sets a new value for property {@link #getText text}.
      *
-     * A text for an additional label describing the interactive UI.
+     * A text for an additional label that describes the interactive UI and is placed before the UI element.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      */
@@ -19066,9 +19330,14 @@ declare module "sap/m/DynamicDateValueHelpUIType" {
     type?: string | PropertyBindingInfo;
 
     /**
-     * A text for an additional label describing the interactive UI.
+     * A text for an additional label that describes the interactive UI and is placed before the UI element.
      */
     text?: string | PropertyBindingInfo;
+
+    /**
+     * A text for an additional label that describes the interactive UI and is placed after the UI element.
+     */
+    additionalText?: string | PropertyBindingInfo;
 
     /**
      * Describes the options in a radio button group.
@@ -28263,7 +28532,6 @@ declare module "sap/m/IconTabFilter" {
     ): this;
     /**
      * @SINCE 1.77
-     * @EXPERIMENTAL (since 1.77)
      *
      * Adds some item to the aggregation {@link #getItems items}.
      */
@@ -28281,7 +28549,6 @@ declare module "sap/m/IconTabFilter" {
     destroyContent(): this;
     /**
      * @SINCE 1.77
-     * @EXPERIMENTAL (since 1.77)
      *
      * Destroys all the items in the aggregation {@link #getItems items}.
      */
@@ -28346,7 +28613,6 @@ declare module "sap/m/IconTabFilter" {
     getIconDensityAware(): boolean;
     /**
      * @SINCE 1.77
-     * @EXPERIMENTAL (since 1.77)
      *
      * Gets content of aggregation {@link #getItems items}.
      *
@@ -28387,7 +28653,6 @@ declare module "sap/m/IconTabFilter" {
     ): int;
     /**
      * @SINCE 1.77
-     * @EXPERIMENTAL (since 1.77)
      *
      * Checks for the provided `sap.m.IconTab` in the aggregation {@link #getItems items}. and returns its index
      * if found or -1 otherwise.
@@ -28417,7 +28682,6 @@ declare module "sap/m/IconTabFilter" {
     ): this;
     /**
      * @SINCE 1.77
-     * @EXPERIMENTAL (since 1.77)
      *
      * Inserts a item into the aggregation {@link #getItems items}.
      */
@@ -28443,7 +28707,6 @@ declare module "sap/m/IconTabFilter" {
     removeAllContent(): Control[];
     /**
      * @SINCE 1.77
-     * @EXPERIMENTAL (since 1.77)
      *
      * Removes all the controls from the aggregation {@link #getItems items}.
      *
@@ -28463,7 +28726,6 @@ declare module "sap/m/IconTabFilter" {
     ): Control;
     /**
      * @SINCE 1.77
-     * @EXPERIMENTAL (since 1.77)
      *
      * Removes a item from the aggregation {@link #getItems items}.
      */
@@ -28695,7 +28957,6 @@ declare module "sap/m/IconTabFilter" {
 
     /**
      * @SINCE 1.77
-     * @EXPERIMENTAL (since 1.77)
      *
      * The sub items of this filter (optional).
      */
@@ -29587,6 +29848,898 @@ declare module "sap/m/IconTabSeparator" {
      */
     iconDensityAware?: boolean | PropertyBindingInfo;
   }
+}
+
+declare module "sap/m/IllustratedMessage" {
+  import { default as Control, $ControlSettings } from "sap/ui/core/Control";
+
+  import Button from "sap/m/Button";
+
+  import IllustratedMessageSize from "sap/m/IllustratedMessageSize";
+
+  import ElementMetadata from "sap/ui/core/ElementMetadata";
+
+  import {
+    PropertyBindingInfo,
+    AggregationBindingInfo,
+  } from "sap/ui/base/ManagedObject";
+
+  /**
+   * @SINCE 1.98
+   *
+   * A combination of message and illustration to represent an empty or a success state.
+   *
+   * Overview:
+   *
+   * An `IllustratedMessage` is a recommended combination of a solution-oriented message, an engaging illustration,
+   * and conversational tone to better communicate an empty or a success state than just show a message alone.
+   * Empty states are moments in the user experience where there’s no data to display. Success states are
+   * occasions to celebrate and reward a user’s special accomplishment or the completion of an important task.
+   *
+   * The `IllustratedMessage` control is meant to be used inside container controls, for example a `Card`,
+   * a `Dialog`, or a `Page`.
+   *
+   * Structure:
+   *
+   * The `IllustratedMessage` consists of the following elements, which are displayed below each other in
+   * the following order:
+   * 	 - Illustration
+   * 	 - Title
+   * 	 - Description
+   * 	 - Additional Content
+   *
+   * Responsive Behavior:
+   *
+   * The `IllustratedMessage` control can adapt depending on the API settings provided by the app developer
+   * and the available space of its parent container. Some of the structural elements are displayed differently
+   * or are omitted in the different breakpoint sizes (XS, S, M, L).
+   */
+  export default class IllustratedMessage extends Control {
+    /**
+     * Constructor for a new `IllustratedMessage`.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor(
+      /**
+       * Initial settings for the new control
+       */
+      mSettings?: $IllustratedMessageSettings
+    );
+    /**
+     * Constructor for a new `IllustratedMessage`.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor(
+      /**
+       * ID for the new control, generated automatically if no ID is given
+       */
+      sId?: string,
+      /**
+       * Initial settings for the new control
+       */
+      mSettings?: $IllustratedMessageSettings
+    );
+
+    /**
+     * Creates a new subclass of class sap.m.IllustratedMessage with name `sClassName` and enriches it with
+     * the information contained in `oClassInfo`.
+     *
+     * `oClassInfo` might contain the same kind of information as described in {@link sap.ui.core.Control.extend}.
+     */
+    static extend<T extends Record<string, unknown>>(
+      /**
+       * Name of the class being created
+       */
+      sClassName: string,
+      /**
+       * Object literal with information about the class
+       */
+      oClassInfo?: sap.ClassInfo<T, IllustratedMessage>,
+      /**
+       * Constructor function for the metadata object; if not given, it defaults to the metadata implementation
+       * used by this class
+       */
+      FNMetaImpl?: Function
+    ): Function;
+    /**
+     * Returns a metadata object for class sap.m.IllustratedMessage.
+     */
+    static getMetadata(): ElementMetadata;
+    /**
+     * @SINCE 1.98
+     *
+     * Adds some additionalContent to the aggregation {@link #getAdditionalContent additionalContent}.
+     */
+    addAdditionalContent(
+      /**
+       * The additionalContent to add; if empty, nothing is inserted
+       */
+      oAdditionalContent: Button
+    ): this;
+    /**
+     * @SINCE 1.98
+     *
+     * Destroys all the additionalContent in the aggregation {@link #getAdditionalContent additionalContent}.
+     */
+    destroyAdditionalContent(): this;
+    /**
+     * @SINCE 1.98.0
+     *
+     * Returns object with ID references of the title and description containers.
+     *
+     * **Note:** Changing the value of the `enableFormattedText` property changes the references of of title
+     * and description containers.
+     */
+    getAccessibilityReferences(): object;
+    /**
+     * @SINCE 1.98
+     *
+     * Gets content of aggregation {@link #getAdditionalContent additionalContent}.
+     *
+     * Defines the controls placed below the description as additional content.
+     *
+     * **Note:** Not displayed when `illustrationSize` is set to `Base`.
+     */
+    getAdditionalContent(): Button[];
+    /**
+     * @SINCE 1.98
+     *
+     * Gets current value of property {@link #getDescription description}.
+     *
+     * Defines the description displayed below the title.
+     *
+     * If there is no initial input from the app developer and the default illustration set is being used, a
+     * default description for the current illustration type is going to be displayed. The default description
+     * is stored in the `sap.m` resource bundle.
+     *
+     * Default value is `empty string`.
+     */
+    getDescription(): string;
+    /**
+     * @SINCE 1.98
+     *
+     * Gets current value of property {@link #getEnableFormattedText enableFormattedText}.
+     *
+     * Defines whether the value set in the `description` property is displayed as formatted text in HTML format.
+     *
+     * For details regarding supported HTML tags, see {@link sap.m.FormattedText}.
+     *
+     * Default value is `false`.
+     */
+    getEnableFormattedText(): boolean;
+    /**
+     * @SINCE 1.98
+     *
+     * Gets current value of property {@link #getIllustrationSize illustrationSize}.
+     *
+     * Determines which illustration breakpoint variant is used.
+     *
+     * As `IllustratedMessage` adapts itself around the `Illustration`, the other elements of the control are
+     * displayed differently on the different breakpoints/illustration sizes.
+     *
+     * Default value is `Auto`.
+     */
+    getIllustrationSize():
+      | IllustratedMessageSize
+      | keyof typeof IllustratedMessageSize;
+    /**
+     * @SINCE 1.98
+     *
+     * Gets current value of property {@link #getIllustrationType illustrationType}.
+     *
+     * Determines which illustration type is displayed.
+     *
+     * **Note:** The {@link sap.m.IllustratedMessageType} enumeration contains a default illustration set. If
+     * you want to use another illustration set, you have to register it in the {@link sap.m.IllustrationPool}.
+     *
+     * Example input for the `illustrationType` property is `sapIllus-UnableToLoad`. The logic behind this format
+     * is as follows:
+     * 	 - First is the the illustration set - sapIllus
+     * 	 - Second is the illustration type - UnableToLoad
+     *
+     * Default value is `IllustratedMessageType.NoSearchResults`.
+     */
+    getIllustrationType(): string;
+    /**
+     * @SINCE 1.98
+     *
+     * Gets current value of property {@link #getTitle title}.
+     *
+     * Defines the title that is displayed below the illustration.
+     *
+     * If there is no initial input from the app developer and the default illustration set is being used, a
+     * default title is displayed corresponding to the current `illustrationType`.
+     *
+     * Default value is `empty string`.
+     */
+    getTitle(): string;
+    /**
+     * @SINCE 1.98
+     *
+     * Checks for the provided `sap.m.Button` in the aggregation {@link #getAdditionalContent additionalContent}.
+     * and returns its index if found or -1 otherwise.
+     */
+    indexOfAdditionalContent(
+      /**
+       * The additionalContent whose index is looked for
+       */
+      oAdditionalContent: Button
+    ): int;
+    /**
+     * @SINCE 1.98
+     *
+     * Inserts a additionalContent into the aggregation {@link #getAdditionalContent additionalContent}.
+     */
+    insertAdditionalContent(
+      /**
+       * The additionalContent to insert; if empty, nothing is inserted
+       */
+      oAdditionalContent: Button,
+      /**
+       * The `0`-based index the additionalContent should be inserted at; for a negative value of `iIndex`, the
+       * additionalContent is inserted at position 0; for a value greater than the current size of the aggregation,
+       * the additionalContent is inserted at the last position
+       */
+      iIndex: int
+    ): this;
+    /**
+     * @SINCE 1.98
+     *
+     * Removes a additionalContent from the aggregation {@link #getAdditionalContent additionalContent}.
+     */
+    removeAdditionalContent(
+      /**
+       * The additionalContent to remove or its index or id
+       */
+      vAdditionalContent: int | string | Button
+    ): Button;
+    /**
+     * @SINCE 1.98
+     *
+     * Removes all the controls from the aggregation {@link #getAdditionalContent additionalContent}.
+     *
+     * Additionally, it unregisters them from the hosting UIArea.
+     */
+    removeAllAdditionalContent(): Button[];
+    /**
+     * @SINCE 1.98
+     *
+     * Sets a new value for property {@link #getDescription description}.
+     *
+     * Defines the description displayed below the title.
+     *
+     * If there is no initial input from the app developer and the default illustration set is being used, a
+     * default description for the current illustration type is going to be displayed. The default description
+     * is stored in the `sap.m` resource bundle.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `empty string`.
+     */
+    setDescription(
+      /**
+       * New value for property `description`
+       */
+      sDescription?: string
+    ): this;
+    /**
+     * @SINCE 1.98
+     *
+     * Sets a new value for property {@link #getEnableFormattedText enableFormattedText}.
+     *
+     * Defines whether the value set in the `description` property is displayed as formatted text in HTML format.
+     *
+     * For details regarding supported HTML tags, see {@link sap.m.FormattedText}.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `false`.
+     */
+    setEnableFormattedText(
+      /**
+       * New value for property `enableFormattedText`
+       */
+      bEnableFormattedText?: boolean
+    ): this;
+    /**
+     * @SINCE 1.98
+     *
+     * Sets a new value for property {@link #getIllustrationSize illustrationSize}.
+     *
+     * Determines which illustration breakpoint variant is used.
+     *
+     * As `IllustratedMessage` adapts itself around the `Illustration`, the other elements of the control are
+     * displayed differently on the different breakpoints/illustration sizes.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `Auto`.
+     */
+    setIllustrationSize(
+      /**
+       * New value for property `illustrationSize`
+       */
+      sIllustrationSize?:
+        | IllustratedMessageSize
+        | keyof typeof IllustratedMessageSize
+    ): this;
+    /**
+     * @SINCE 1.98
+     *
+     * Sets a new value for property {@link #getTitle title}.
+     *
+     * Defines the title that is displayed below the illustration.
+     *
+     * If there is no initial input from the app developer and the default illustration set is being used, a
+     * default title is displayed corresponding to the current `illustrationType`.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `empty string`.
+     */
+    setTitle(
+      /**
+       * New value for property `title`
+       */
+      sTitle?: string
+    ): this;
+  }
+
+  export interface $IllustratedMessageSettings extends $ControlSettings {
+    /**
+     * @SINCE 1.98
+     *
+     * Defines the description displayed below the title.
+     *
+     * If there is no initial input from the app developer and the default illustration set is being used, a
+     * default description for the current illustration type is going to be displayed. The default description
+     * is stored in the `sap.m` resource bundle.
+     */
+    description?: string | PropertyBindingInfo;
+
+    /**
+     * @SINCE 1.98
+     *
+     * Defines whether the value set in the `description` property is displayed as formatted text in HTML format.
+     *
+     * For details regarding supported HTML tags, see {@link sap.m.FormattedText}.
+     */
+    enableFormattedText?: boolean | PropertyBindingInfo;
+
+    /**
+     * @SINCE 1.98
+     *
+     * Determines which illustration breakpoint variant is used.
+     *
+     * As `IllustratedMessage` adapts itself around the `Illustration`, the other elements of the control are
+     * displayed differently on the different breakpoints/illustration sizes.
+     */
+    illustrationSize?:
+      | (IllustratedMessageSize | keyof typeof IllustratedMessageSize)
+      | PropertyBindingInfo;
+
+    /**
+     * @SINCE 1.98
+     *
+     * Determines which illustration type is displayed.
+     *
+     * **Note:** The {@link sap.m.IllustratedMessageType} enumeration contains a default illustration set. If
+     * you want to use another illustration set, you have to register it in the {@link sap.m.IllustrationPool}.
+     *
+     * Example input for the `illustrationType` property is `sapIllus-UnableToLoad`. The logic behind this format
+     * is as follows:
+     * 	 - First is the the illustration set - sapIllus
+     * 	 - Second is the illustration type - UnableToLoad
+     */
+    illustrationType?: string | PropertyBindingInfo;
+
+    /**
+     * @SINCE 1.98
+     *
+     * Defines the title that is displayed below the illustration.
+     *
+     * If there is no initial input from the app developer and the default illustration set is being used, a
+     * default title is displayed corresponding to the current `illustrationType`.
+     */
+    title?: string | PropertyBindingInfo;
+
+    /**
+     * @SINCE 1.98
+     *
+     * Defines the controls placed below the description as additional content.
+     *
+     * **Note:** Not displayed when `illustrationSize` is set to `Base`.
+     */
+    additionalContent?: Button[] | Button | AggregationBindingInfo;
+  }
+}
+
+declare module "sap/m/IllustratedMessageSize" {
+  /**
+   * @SINCE 1.98
+   *
+   * Available `Illustration` sizes for the {@link sap.m.IllustratedMessage} control.
+   */
+  enum IllustratedMessageSize {
+    /**
+     * Automatically decides the `Illustration` size (`Base`, `Spot`, `Dialog`, or `Scene`) depending on the
+     * `IllustratedMessage` container width.
+     *
+     * **Note:** `Auto` is the only option where the illustration size is changed according to the available
+     * container width. If any other `IllustratedMessageSize` is chosen, it remains until changed by the app
+     * developer.
+     */
+    Auto = "Auto",
+    /**
+     * Base `Illustration` size (XS breakpoint). Suitable for cards (two columns).
+     *
+     * **Note:** When `Base` is in use, no illustration is displayed.
+     */
+    Base = "Base",
+    /**
+     * Dialog `Illustration` size (M breakpoint). Suitable for dialogs.
+     */
+    Dialog = "Dialog",
+    /**
+     * Scene `Illustration` size (L breakpoint). Suitable for a `Page` or a table.
+     */
+    Scene = "Scene",
+    /**
+     * Spot `Illustration` size (S breakpoint). Suitable for cards (four columns).
+     */
+    Spot = "Spot",
+  }
+  export default IllustratedMessageSize;
+}
+
+declare module "sap/m/IllustratedMessageType" {
+  /**
+   * @SINCE 1.98
+   *
+   * Available `Illustration` types for the {@link sap.f.IllustratedMessage} control.
+   */
+  enum IllustratedMessageType {
+    /**
+     * "Add Column" illustration type.
+     */
+    AddColumn = "sapIllus-AddColumn",
+    /**
+     * "Add People" illustration type.
+     */
+    AddPeople = "sapIllus-AddPeople",
+    /**
+     * "Balloon Sky" illustration type.
+     */
+    BalloonSky = "sapIllus-BalloonSky",
+    /**
+     * "Before Search" illustration type.
+     */
+    BeforeSearch = "sapIllus-BeforeSearch",
+    /**
+     * "Connection" illustration type.
+     */
+    Connection = "sapIllus-Connection",
+    /**
+     * "Empty Calendar" illustration type.
+     */
+    EmptyCalendar = "sapIllus-EmptyCalendar",
+    /**
+     * "Empty List" illustration type.
+     */
+    EmptyList = "sapIllus-EmptyList",
+    /**
+     * "Empty Planning Calendar" illustration type.
+     */
+    EmptyPlanningCalendar = "sapIllus-EmptyPlanningCalendar",
+    /**
+     * "Error Screen" illustration type.
+     */
+    ErrorScreen = "sapIllus-ErrorScreen",
+    /**
+     * "Filter Table" illustration type.
+     */
+    FilterTable = "sapIllus-FilterTable",
+    /**
+     * "Group Table" illustration type.
+     */
+    GroupTable = "sapIllus-GroupTable",
+    /**
+     * "No Activities" illustration type.
+     */
+    NoActivities = "sapIllus-NoActivities",
+    /**
+     * "No Data" illustration type.
+     */
+    NoData = "sapIllus-NoData",
+    /**
+     * "No Entries" illustration type.
+     */
+    NoEntries = "sapIllus-NoEntries",
+    /**
+     * "No Filter Results" illustration type.
+     */
+    NoFilterResults = "sapIllus-NoFilterResults",
+    /**
+     * "No Email" illustration type.
+     */
+    NoMail = "sapIllus-NoMail",
+    /**
+     * "No Email v1" illustration type.
+     */
+    NoMailV1 = "sapIllus-NoMail_v1",
+    /**
+     * "No Notifications" illustration type.
+     */
+    NoNotifications = "sapIllus-NoNotifications",
+    /**
+     * "No Saved Items" illustration type.
+     */
+    NoSavedItems = "sapIllus-NoSavedItems",
+    /**
+     * "No Saved Items v1" illustration type.
+     */
+    NoSavedItemsV1 = "sapIllus-NoSavedItems_v1",
+    /**
+     * "No Search Results" illustration type.
+     */
+    NoSearchResults = "sapIllus-NoSearchResults",
+    /**
+     * "No Tasks" illustration type.
+     */
+    NoTasks = "sapIllus-NoTasks",
+    /**
+     * "No Tasks v1" illustration type.
+     */
+    NoTasksV1 = "sapIllus-NoTasks_v1",
+    /**
+     * "Page Not Found" illustration type.
+     */
+    PageNotFound = "sapIllus-PageNotFound",
+    /**
+     * "Reload Screen" illustration type.
+     */
+    ReloadScreen = "sapIllus-ReloadScreen",
+    /**
+     * "Resize Column" illustration type.
+     */
+    ResizeColumn = "sapIllus-ResizeColumn",
+    /**
+     * "Search Earth" illustration type.
+     */
+    SearchEarth = "sapIllus-SearchEarth",
+    /**
+     * "Search Folder" illustration type.
+     */
+    SearchFolder = "sapIllus-SearchFolder",
+    /**
+     * "Simple Balloon" illustration type.
+     */
+    SimpleBalloon = "sapIllus-SimpleBalloon",
+    /**
+     * "Simple Bell" illustration type.
+     */
+    SimpleBell = "sapIllus-SimpleBell",
+    /**
+     * "Simple Calendar" illustration type.
+     */
+    SimpleCalendar = "sapIllus-SimpleCalendar",
+    /**
+     * "Simple Checkmark" illustration type.
+     */
+    SimpleCheckmark = "sapIllus-SimpleCheckmark",
+    /**
+     * "Simple Connection" illustration type.
+     */
+    SimpleConnection = "sapIllus-SimpleConnection",
+    /**
+     * "Simple Empty Doc" illustration type.
+     */
+    SimpleEmptyDoc = "sapIllus-SimpleEmptyDoc",
+    /**
+     * "Simple Empty List" illustration type.
+     */
+    SimpleEmptyList = "sapIllus-SimpleEmptyList",
+    /**
+     * "Simple Error" illustration type.
+     */
+    SimpleError = "sapIllus-SimpleError",
+    /**
+     * "Simple Magnifier" illustration type.
+     */
+    SimpleMagnifier = "sapIllus-SimpleMagnifier",
+    /**
+     * "Simple Mail" illustration type.
+     */
+    SimpleMail = "sapIllus-SimpleMail",
+    /**
+     * "Simple No Saved Items" illustration type.
+     */
+    SimpleNoSavedItems = "sapIllus-SimpleNoSavedItems",
+    /**
+     * "Simple Not Found Magnifier" illustration type.
+     */
+    SimpleNotFoundMagnifier = "sapIllus-SimpleNotFoundMagnifier",
+    /**
+     * "Simple Reload" illustration type.
+     */
+    SimpleReload = "sapIllus-SimpleReload",
+    /**
+     * "Simple Task" illustration type.
+     */
+    SimpleTask = "sapIllus-SimpleTask",
+    /**
+     * "Sleeping Bell" illustration type.
+     */
+    SleepingBell = "sapIllus-SleepingBell",
+    /**
+     * "Sort Column" illustration type.
+     */
+    SortColumn = "sapIllus-SortColumn",
+    /**
+     * "Success Screen" illustration type.
+     */
+    SuccessScreen = "sapIllus-SuccessScreen",
+    /**
+     * "Tent" illustration type.
+     */
+    Tent = "sapIllus-Tent",
+    /**
+     * "Unable To Load" illustration type.
+     */
+    UnableToLoad = "sapIllus-UnableToLoad",
+    /**
+     * "Unable To Upload" illustration type.
+     */
+    UnableToUpload = "sapIllus-UnableToUpload",
+    /**
+     * "Upload Collection" illustration type.
+     */
+    UploadCollection = "sapIllus-UploadCollection",
+  }
+  export default IllustratedMessageType;
+}
+
+declare module "sap/m/Illustration" {
+  import { default as Control, $ControlSettings } from "sap/ui/core/Control";
+
+  import ElementMetadata from "sap/ui/core/ElementMetadata";
+
+  import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
+
+  /**
+   * @SINCE 1.98
+   *
+   * A simple control which uses a Symbol ID to visualize an SVG which has already been loaded in the {@link
+   * sap.m.IllustrationPool}.
+   *
+   * To build a Symbol ID, all of the `Illustration` properties must be populated with data.
+   */
+  export default class Illustration extends Control {
+    /**
+     * Constructor for a new `Illustration`.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor(
+      /**
+       * Initial settings for the new control
+       */
+      mSettings?: $IllustrationSettings
+    );
+    /**
+     * Constructor for a new `Illustration`.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor(
+      /**
+       * ID for the new control, generated automatically if no ID is given
+       */
+      sId?: string,
+      /**
+       * Initial settings for the new control
+       */
+      mSettings?: $IllustrationSettings
+    );
+
+    /**
+     * Creates a new subclass of class sap.m.Illustration with name `sClassName` and enriches it with the information
+     * contained in `oClassInfo`.
+     *
+     * `oClassInfo` might contain the same kind of information as described in {@link sap.ui.core.Control.extend}.
+     */
+    static extend<T extends Record<string, unknown>>(
+      /**
+       * Name of the class being created
+       */
+      sClassName: string,
+      /**
+       * Object literal with information about the class
+       */
+      oClassInfo?: sap.ClassInfo<T, Illustration>,
+      /**
+       * Constructor function for the metadata object; if not given, it defaults to the metadata implementation
+       * used by this class
+       */
+      FNMetaImpl?: Function
+    ): Function;
+    /**
+     * Returns a metadata object for class sap.m.Illustration.
+     */
+    static getMetadata(): ElementMetadata;
+    /**
+     * @SINCE 1.98
+     *
+     * Gets current value of property {@link #getMedia media}.
+     *
+     * Defines which media/breakpoint should be used when building the Symbol ID.
+     */
+    getMedia(): string;
+    /**
+     * @SINCE 1.98
+     *
+     * Gets current value of property {@link #getSet set}.
+     *
+     * Defines which illustration set should be used when building the Symbol ID.
+     */
+    getSet(): string;
+    /**
+     * @SINCE 1.98
+     *
+     * Gets current value of property {@link #getType type}.
+     *
+     * Defines which illustration type should be used when building the Symbol ID.
+     */
+    getType(): string;
+    /**
+     * @SINCE 1.98
+     *
+     * Sets a new value for property {@link #getMedia media}.
+     *
+     * Defines which media/breakpoint should be used when building the Symbol ID.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     */
+    setMedia(
+      /**
+       * New value for property `media`
+       */
+      sMedia?: string
+    ): this;
+    /**
+     * @SINCE 1.98
+     *
+     * Sets a new value for property {@link #getSet set}.
+     *
+     * Defines which illustration set should be used when building the Symbol ID.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     */
+    setSet(
+      /**
+       * New value for property `set`
+       */
+      sSet?: string
+    ): this;
+    /**
+     * @SINCE 1.98
+     *
+     * Sets a new value for property {@link #getType type}.
+     *
+     * Defines which illustration type should be used when building the Symbol ID.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     */
+    setType(
+      /**
+       * New value for property `type`
+       */
+      sType?: string
+    ): this;
+  }
+
+  export interface $IllustrationSettings extends $ControlSettings {
+    /**
+     * @SINCE 1.98
+     *
+     * Defines which illustration set should be used when building the Symbol ID.
+     */
+    set?: string | PropertyBindingInfo;
+
+    /**
+     * @SINCE 1.98
+     *
+     * Defines which media/breakpoint should be used when building the Symbol ID.
+     */
+    media?: string | PropertyBindingInfo;
+
+    /**
+     * @SINCE 1.98
+     *
+     * Defines which illustration type should be used when building the Symbol ID.
+     */
+    type?: string | PropertyBindingInfo;
+  }
+}
+
+declare module "sap/m/IllustrationPool" {
+  /**
+   * @SINCE 1.98
+   *
+   * `IllustrationPool` loads the illustration assets (SVGs) via XMLHttpRequest requests.
+   *
+   * The successfully loaded data is kept in the DOM (div with ID `sap-illustration-pool`) in the `sap-ui-static`
+   * DOM element.
+   *
+   * To load a given asset, register its illustration set through the {@link sap.m.IllustrationPool.registerIllustrationSet
+   * registerIllustrationSet} API of `IllustrationPool`. The exception being the `sapIllus`, which is the
+   * default illustration set that is registered by default.
+   *
+   * The default behavior of `IllustrationPool` is to load/require an asset only when it's needed by using
+   * the {@link sap.m.IllustrationPool.loadAsset} API. When registering the new illustration set, you are
+   * given the option to load all of its assets.
+   *
+   * If some of the assets are not loaded initially, you can load the rest of them on a later state with the
+   * {@link sap.m.IllustrationPool.loadRestOfTheAssets} API.
+   */
+  interface IllustrationPool {
+    /**
+     * Loads an SVG asset depending on the input asset ID.
+     */
+    loadAsset(
+      /**
+       * The string ID of the asset being loaded
+       */
+      sAssetId: string,
+      /**
+       * the ID of the Illustration instance which is requiring the asset
+       */
+      sInstanceId: string
+    ): void;
+    /**
+     * Loads the rest of the SVG assets for a given illustration set.
+     */
+    loadRestOfTheAssets(
+      /**
+       * The illustration set, the rest of the assets should be loaded for
+       */
+      sIllustrationSet: string
+    ): void;
+    /**
+     * Registers an illustration set, which is needed before loading any of its assets.
+     */
+    registerIllustrationSet(
+      /**
+       * object containing the name and the path of the Illustration Set
+       */
+      oConfig: {
+        /**
+         * Name of the Illustration Set
+         */
+        setFamily: string;
+        /**
+         * URL Path of the Illustration Set
+         */
+        setURI: string;
+      },
+      /**
+       * whether or not all of the assets for the Illustration Set should be loaded once the metadata is loaded
+       */
+      bLoadAllResources: boolean
+    ): void;
+  }
+  const IllustrationPool: IllustrationPool;
+  export default IllustrationPool;
 }
 
 declare module "sap/m/Image" {
@@ -31922,7 +33075,7 @@ declare module "sap/m/Input" {
      *
      * If set to true, direct text input is disabled and the control will trigger the event "valueHelpRequest"
      * for all user interactions. The properties "showValueHelp", "editable", and "enabled" must be set to true,
-     * otherwise the property will have no effect
+     * otherwise the property will have no effect. In this scenario, the `showItems` API will not work.
      *
      * Default value is `false`.
      */
@@ -32635,7 +33788,7 @@ declare module "sap/m/Input" {
      *
      * If set to true, direct text input is disabled and the control will trigger the event "valueHelpRequest"
      * for all user interactions. The properties "showValueHelp", "editable", and "enabled" must be set to true,
-     * otherwise the property will have no effect
+     * otherwise the property will have no effect. In this scenario, the `showItems` API will not work.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -32684,10 +33837,20 @@ declare module "sap/m/Input" {
       sValueStateText: string
     ): this;
     /**
+     * A helper function calculating if the SuggestionsPopover should be opened on mobile.
+     */
+    shouldSuggetionsPopoverOpenOnMobile(
+      /**
+       * Ontap event.
+       */
+      oEvent: jQuery.Event
+    ): Boolean;
+    /**
      * @SINCE 1.64
      * @EXPERIMENTAL (since 1.64)
      *
-     * Opens the `SuggestionsPopover` with the available items.
+     * Opens the `SuggestionsPopover` with the available items. **Note:** When `valueHelpOnly` property is set
+     * to true, the `SuggestionsPopover` will not open.
      */
     showItems(
       /**
@@ -32776,7 +33939,7 @@ declare module "sap/m/Input" {
      *
      * If set to true, direct text input is disabled and the control will trigger the event "valueHelpRequest"
      * for all user interactions. The properties "showValueHelp", "editable", and "enabled" must be set to true,
-     * otherwise the property will have no effect
+     * otherwise the property will have no effect. In this scenario, the `showItems` API will not work.
      */
     valueHelpOnly?: boolean | PropertyBindingInfo;
 
@@ -34491,6 +35654,20 @@ declare module "sap/m/Label" {
      */
     getRequired(): boolean;
     /**
+     * @SINCE 1.98
+     *
+     * Gets current value of property {@link #getShowColon showColon}.
+     *
+     * Defines whether a colon (:) character is added to the label.
+     *
+     * **Note:** By default when the `Label` is in the `sap.ui.layout.form.Form` and `sap.ui.layout.form.SimpleForm`
+     * controls the colon (:) character is displayed automatically regardless of the value of the `showColon`
+     * property.
+     *
+     * Default value is `false`.
+     */
+    getShowColon(): boolean;
+    /**
      * Gets current value of property {@link #getText text}.
      *
      * Determines the Label text to be displayed.
@@ -34613,6 +35790,27 @@ declare module "sap/m/Label" {
        * New value for property `required`
        */
       bRequired?: boolean
+    ): this;
+    /**
+     * @SINCE 1.98
+     *
+     * Sets a new value for property {@link #getShowColon showColon}.
+     *
+     * Defines whether a colon (:) character is added to the label.
+     *
+     * **Note:** By default when the `Label` is in the `sap.ui.layout.form.Form` and `sap.ui.layout.form.SimpleForm`
+     * controls the colon (:) character is displayed automatically regardless of the value of the `showColon`
+     * property.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `false`.
+     */
+    setShowColon(
+      /**
+       * New value for property `showColon`
+       */
+      bShowColon?: boolean
     ): this;
     /**
      * Sets a new value for property {@link #getText text}.
@@ -34798,6 +35996,17 @@ declare module "sap/m/Label" {
      * Specifies the vertical alignment of the `Label` related to the tallest and lowest element on the line.
      */
     vAlign?: (VerticalAlign | keyof typeof VerticalAlign) | PropertyBindingInfo;
+
+    /**
+     * @SINCE 1.98
+     *
+     * Defines whether a colon (:) character is added to the label.
+     *
+     * **Note:** By default when the `Label` is in the `sap.ui.layout.form.Form` and `sap.ui.layout.form.SimpleForm`
+     * controls the colon (:) character is displayed automatically regardless of the value of the `showColon`
+     * property.
+     */
+    showColon?: boolean | PropertyBindingInfo;
 
     /**
      * Association to the labeled control. By default the label set the for attribute to the ID of the labeled
@@ -49813,9 +51022,9 @@ declare module "sap/m/ObjectAttribute" {
 
   import Event from "sap/ui/base/Event";
 
-  import ElementMetadata from "sap/ui/core/ElementMetadata";
+  import { aria, TextDirection } from "sap/ui/core/library";
 
-  import { TextDirection } from "sap/ui/core/library";
+  import ElementMetadata from "sap/ui/core/ElementMetadata";
 
   import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
 
@@ -49973,6 +51182,25 @@ declare module "sap/m/ObjectAttribute" {
      */
     getActive(): boolean;
     /**
+     * @SINCE 1.97.0
+     *
+     * Gets current value of property {@link #getAriaHasPopup ariaHasPopup}.
+     *
+     * Specifies the value of the `aria-haspopup` attribute
+     *
+     * If the value is `None`, the attribute will not be rendered. Otherwise it will be rendered with the selected
+     * value.
+     *
+     * NOTE: Use this property only when an `sap.m.ObjectAttribute` instance is active and related to a popover/popup.
+     * The value needs to be equal to the main/root role of the popup - e.g. dialog, menu or list (examples:
+     * if you have dialog -> dialog, if you have menu -> menu; if you have list -> list; if you have dialog
+     * containing a list -> dialog). Do not use it, if you open a standard sap.m.Dialog, MessageBox or other
+     * type of modal dialogs.
+     *
+     * Default value is `None`.
+     */
+    getAriaHasPopup(): aria.HasPopup | keyof typeof aria.HasPopup;
+    /**
      * Gets content of aggregation {@link #getCustomContent customContent}.
      *
      * When the aggregation is set, it replaces the `text`, `active` and `textDirection` properties. This also
@@ -50023,6 +51251,32 @@ declare module "sap/m/ObjectAttribute" {
        * New value for property `active`
        */
       bActive?: boolean
+    ): this;
+    /**
+     * @SINCE 1.97.0
+     *
+     * Sets a new value for property {@link #getAriaHasPopup ariaHasPopup}.
+     *
+     * Specifies the value of the `aria-haspopup` attribute
+     *
+     * If the value is `None`, the attribute will not be rendered. Otherwise it will be rendered with the selected
+     * value.
+     *
+     * NOTE: Use this property only when an `sap.m.ObjectAttribute` instance is active and related to a popover/popup.
+     * The value needs to be equal to the main/root role of the popup - e.g. dialog, menu or list (examples:
+     * if you have dialog -> dialog, if you have menu -> menu; if you have list -> list; if you have dialog
+     * containing a list -> dialog). Do not use it, if you open a standard sap.m.Dialog, MessageBox or other
+     * type of modal dialogs.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `None`.
+     */
+    setAriaHasPopup(
+      /**
+       * New value for property `ariaHasPopup`
+       */
+      sAriaHasPopup?: aria.HasPopup | keyof typeof aria.HasPopup
     ): this;
     /**
      * Sets the aggregated {@link #getCustomContent customContent}.
@@ -50105,6 +51359,24 @@ declare module "sap/m/ObjectAttribute" {
      */
     textDirection?:
       | (TextDirection | keyof typeof TextDirection)
+      | PropertyBindingInfo;
+
+    /**
+     * @SINCE 1.97.0
+     *
+     * Specifies the value of the `aria-haspopup` attribute
+     *
+     * If the value is `None`, the attribute will not be rendered. Otherwise it will be rendered with the selected
+     * value.
+     *
+     * NOTE: Use this property only when an `sap.m.ObjectAttribute` instance is active and related to a popover/popup.
+     * The value needs to be equal to the main/root role of the popup - e.g. dialog, menu or list (examples:
+     * if you have dialog -> dialog, if you have menu -> menu; if you have list -> list; if you have dialog
+     * containing a list -> dialog). Do not use it, if you open a standard sap.m.Dialog, MessageBox or other
+     * type of modal dialogs.
+     */
+    ariaHasPopup?:
+      | (aria.HasPopup | keyof typeof aria.HasPopup)
       | PropertyBindingInfo;
 
     /**
@@ -55234,6 +56506,893 @@ declare module "sap/m/OverflowToolbarToggleButton" {
     extends $ToggleButtonSettings {}
 }
 
+declare module "sap/m/p13n/GroupPanel" {
+  import ElementMetadata from "sap/ui/core/ElementMetadata";
+
+  import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
+
+  /**
+   * P13n `GroupItem` object type.
+   */
+  export type GroupItem = {
+    /**
+     * The unique key of the item
+     */
+    name: String;
+    /**
+     * The label describing the personalization item
+     */
+    label: String;
+    /**
+     * Defines the grouping state of the personalization item
+     */
+    grouped: Boolean;
+  };
+
+  /**
+   * @SINCE 1.96
+   * @EXPERIMENTAL (since 1.96)
+   *
+   * This control can be used to customize personalization content for grouping for an associated control
+   * instance.
+   */
+  export default class GroupPanel
+    /* was: sap.m.p13n.QueryPanel */ extends Object {
+    /**
+     * Constructor for a new `GroupPanel`.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor(
+      /**
+       * Initial settings for the new control
+       */
+      mSettings?: $GroupPanelSettings
+    );
+    /**
+     * Constructor for a new `GroupPanel`.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor(
+      /**
+       * ID for the new control, generated automatically if no ID is given
+       */
+      sId?: string,
+      /**
+       * Initial settings for the new control
+       */
+      mSettings?: $GroupPanelSettings
+    );
+
+    /**
+     * Creates a new subclass of class sap.m.p13n.GroupPanel with name `sClassName` and enriches it with the
+     * information contained in `oClassInfo`.
+     *
+     * `oClassInfo` might contain the same kind of information as described in {@link sap.m.p13n.QueryPanel.extend}.
+     */
+    static extend<T extends Record<string, unknown>>(
+      /**
+       * Name of the class being created
+       */
+      sClassName: string,
+      /**
+       * Object literal with information about the class
+       */
+      oClassInfo?: sap.ClassInfo<T, GroupPanel>,
+      /**
+       * Constructor function for the metadata object; if not given, it defaults to the metadata implementation
+       * used by this class
+       */
+      FNMetaImpl?: Function
+    ): Function;
+    /**
+     * Returns a metadata object for class sap.m.p13n.GroupPanel.
+     */
+    static getMetadata(): ElementMetadata;
+    /**
+     * Sets the personalization state of the panel instance.
+     */
+    static setP13nData(
+      /**
+       * An array containing the personalization state
+       */
+      aP13nData: GroupItem
+    ): GroupPanel;
+    /**
+     * Gets current value of property {@link #getEnableShowField enableShowField}.
+     *
+     * Toggles an additional checkbox in the group panel to define whether items are made visible.
+     *
+     * Default value is `false`.
+     */
+    getEnableShowField(): boolean;
+    /**
+     * Sets a new value for property {@link #getEnableShowField enableShowField}.
+     *
+     * Toggles an additional checkbox in the group panel to define whether items are made visible.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `false`.
+     */
+    setEnableShowField(
+      /**
+       * New value for property `enableShowField`
+       */
+      bEnableShowField?: boolean
+    ): this;
+  }
+
+  export interface $GroupPanelSettings
+    extends /* was: sap.m.p13n.$QueryPanelSettings */ Object {
+    /**
+     * Toggles an additional checkbox in the group panel to define whether items are made visible.
+     */
+    enableShowField?: boolean | PropertyBindingInfo;
+  }
+}
+
+declare module "sap/m/p13n/BasePanel" {
+  /**
+   * P13n `Item` object type.
+   */
+  export type Item = {
+    /**
+     * The unique key of the item
+     */
+    name: string;
+    /**
+     * The label describing the personalization item
+     */
+    label: string;
+    /**
+     * Defines the selection state of the personalization item
+     */
+    visible: boolean;
+  };
+}
+
+declare module "sap/m/p13n/Popup" {
+  import { default as Control, $ControlSettings } from "sap/ui/core/Control";
+
+  import Button from "sap/m/Button";
+
+  import Event from "sap/ui/base/Event";
+
+  import ElementMetadata from "sap/ui/core/ElementMetadata";
+
+  import { P13nPopupMode } from "sap/m/library";
+
+  import { CSSSize } from "sap/ui/core/library";
+
+  import {
+    PropertyBindingInfo,
+    AggregationBindingInfo,
+  } from "sap/ui/base/ManagedObject";
+
+  /**
+   * @SINCE 1.97
+   * @EXPERIMENTAL (since 1.97)
+   *
+   * This control can be used to show personalization-related content in different popup controls.
+   */
+  export default class Popup extends Control {
+    /**
+     * Constructor for a new `Popup`.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor(
+      /**
+       * Initial settings for the new control
+       */
+      mSettings?: $PopupSettings
+    );
+    /**
+     * Constructor for a new `Popup`.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor(
+      /**
+       * ID for the new control, generated automatically if no ID is given
+       */
+      sId?: string,
+      /**
+       * Initial settings for the new control
+       */
+      mSettings?: $PopupSettings
+    );
+
+    /**
+     * Creates a new subclass of class sap.m.p13n.Popup with name `sClassName` and enriches it with the information
+     * contained in `oClassInfo`.
+     *
+     * `oClassInfo` might contain the same kind of information as described in {@link sap.ui.core.Control.extend}.
+     */
+    static extend<T extends Record<string, unknown>>(
+      /**
+       * Name of the class being created
+       */
+      sClassName: string,
+      /**
+       * Object literal with information about the class
+       */
+      oClassInfo?: sap.ClassInfo<T, Popup>,
+      /**
+       * Constructor function for the metadata object; if not given, it defaults to the metadata implementation
+       * used by this class
+       */
+      FNMetaImpl?: Function
+    ): Function;
+    /**
+     * Returns a metadata object for class sap.m.p13n.Popup.
+     */
+    static getMetadata(): ElementMetadata;
+    /**
+     * Adds some additionalButton to the aggregation {@link #getAdditionalButtons additionalButtons}.
+     */
+    addAdditionalButton(
+      /**
+       * The additionalButton to add; if empty, nothing is inserted
+       */
+      oAdditionalButton: Button
+    ): this;
+    /**
+     * Adds a new panel to the `panels` aggregation.
+     */
+    addPanel(
+      /**
+       * The panel instance
+       */
+      oPanel: /* was: sap.m.p13n.IContent */ any
+    ): Popup;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:close close} event of this `sap.m.p13n.Popup`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.p13n.Popup` itself.
+     *
+     * This event is fired after the dialog has been closed.
+     */
+    attachClose(
+      /**
+       * An application-specific payload object that will be passed to the event handler along with the event
+       * object when firing the event
+       */
+      oData: object,
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.p13n.Popup` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:close close} event of this `sap.m.p13n.Popup`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.p13n.Popup` itself.
+     *
+     * This event is fired after the dialog has been closed.
+     */
+    attachClose(
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.p13n.Popup` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Destroys all the additionalButtons in the aggregation {@link #getAdditionalButtons additionalButtons}.
+     */
+    destroyAdditionalButtons(): this;
+    /**
+     * Destroys all the panels in the aggregation {@link #getPanels panels}.
+     */
+    destroyPanels(): this;
+    /**
+     * Detaches event handler `fnFunction` from the {@link #event:close close} event of this `sap.m.p13n.Popup`.
+     *
+     * The passed function and listener object must match the ones used for event registration.
+     */
+    detachClose(
+      /**
+       * The function to be called, when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object on which the given function had to be called
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Fires event {@link #event:close close} to attached listeners.
+     */
+    fireClose(
+      /**
+       * Parameters to pass along with the event
+       */
+      mParameters?: object
+    ): this;
+    /**
+     * Gets content of aggregation {@link #getAdditionalButtons additionalButtons}.
+     *
+     * Additional set of `sap.m.Button` controls that are added to the existing Ok and Cancel buttons.
+     */
+    getAdditionalButtons(): Button[];
+    /**
+     * Gets current value of property {@link #getMode mode}.
+     *
+     * Describes the corresponding popup mode, see also {@link sap.m.P13nPopupMode}.
+     *
+     * Default value is `Dialog`.
+     */
+    getMode(): P13nPopupMode | keyof typeof P13nPopupMode;
+    /**
+     * Removes the current panels in the `panels` aggregation.
+     */
+    getPanels(): /* was: sap.m.p13n.IContent */ any[];
+    /**
+     * Gets current value of property {@link #getReset reset}.
+     *
+     * A callback that will be executed once a reset has been triggered. **Note:** The Reset button will only
+     * be shown in case this callback is provided.
+     */
+    getReset(): Function;
+    /**
+     * Gets current value of property {@link #getTitle title}.
+     *
+     * Text describing the personalization popup.
+     */
+    getTitle(): string;
+    /**
+     * Gets current value of property {@link #getWarningText warningText}.
+     *
+     * Warning text which appears as a message prior to executing the rest callback. **Note:** The `warningText`
+     * may only be used in case the `reset` callback has been provided.
+     */
+    getWarningText(): string;
+    /**
+     * Checks for the provided `sap.m.Button` in the aggregation {@link #getAdditionalButtons additionalButtons}.
+     * and returns its index if found or -1 otherwise.
+     */
+    indexOfAdditionalButton(
+      /**
+       * The additionalButton whose index is looked for
+       */
+      oAdditionalButton: Button
+    ): int;
+    /**
+     * Checks for the provided `sap.m.p13n.IContent` in the aggregation {@link #getPanels panels}. and returns
+     * its index if found or -1 otherwise.
+     */
+    indexOfPanel(
+      /**
+       * The panel whose index is looked for
+       */
+      oPanel: /* was: sap.m.p13n.IContent */ any
+    ): int;
+    /**
+     * Inserts a additionalButton into the aggregation {@link #getAdditionalButtons additionalButtons}.
+     */
+    insertAdditionalButton(
+      /**
+       * The additionalButton to insert; if empty, nothing is inserted
+       */
+      oAdditionalButton: Button,
+      /**
+       * The `0`-based index the additionalButton should be inserted at; for a negative value of `iIndex`, the
+       * additionalButton is inserted at position 0; for a value greater than the current size of the aggregation,
+       * the additionalButton is inserted at the last position
+       */
+      iIndex: int
+    ): this;
+    /**
+     * Inserts a panel into the aggregation {@link #getPanels panels}.
+     */
+    insertPanel(
+      /**
+       * The panel to insert; if empty, nothing is inserted
+       */
+      oPanel: /* was: sap.m.p13n.IContent */ any,
+      /**
+       * The `0`-based index the panel should be inserted at; for a negative value of `iIndex`, the panel is inserted
+       * at position 0; for a value greater than the current size of the aggregation, the panel is inserted at
+       * the last position
+       */
+      iIndex: int
+    ): this;
+    /**
+     * Checks whether there is an open `Popup` control.
+     */
+    isOpen(): boolean;
+    /**
+     * Opens the `Popup` control.
+     */
+    open(
+      /**
+       * The referenced control instance (used as anchor, for example, on popovers)
+       */
+      oSource: Control,
+      /**
+       * Configuration for the related popup container
+       */
+      mSettings?: {
+        /**
+         * Height configuration for the related popup container
+         */
+        contentHeight?: CSSSize;
+        /**
+         * Width configuration for the related popup container
+         */
+        contentWidth?: CSSSize;
+      }
+    ): void;
+    /**
+     * Removes a additionalButton from the aggregation {@link #getAdditionalButtons additionalButtons}.
+     */
+    removeAdditionalButton(
+      /**
+       * The additionalButton to remove or its index or id
+       */
+      vAdditionalButton: int | string | Button
+    ): Button;
+    /**
+     * Removes all the controls from the aggregation {@link #getAdditionalButtons additionalButtons}.
+     *
+     * Additionally, it unregisters them from the hosting UIArea.
+     */
+    removeAllAdditionalButtons(): Button[];
+    /**
+     * Removes all the controls from the aggregation {@link #getPanels panels}.
+     *
+     * Additionally, it unregisters them from the hosting UIArea.
+     */
+    removeAllPanels(): /* was: sap.m.p13n.IContent */ any[];
+    /**
+     * Removes a panel instance.
+     */
+    removePanel(
+      /**
+       * The panel instance
+       */
+      oPanel: /* was: sap.m.p13n.IContent */ any
+    ): Popup;
+    /**
+     * Sets the desired popup mode, see also {@link sap.m.P13nPopupMode}.
+     */
+    setMode(
+      /**
+       * The mode used for the popup creation
+       */
+      sMode: P13nPopupMode | keyof typeof P13nPopupMode
+    ): Popup;
+    /**
+     * Sets a new value for property {@link #getReset reset}.
+     *
+     * A callback that will be executed once a reset has been triggered. **Note:** The Reset button will only
+     * be shown in case this callback is provided.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     */
+    setReset(
+      /**
+       * New value for property `reset`
+       */
+      fnReset: Function
+    ): this;
+    /**
+     * Sets a new value for property {@link #getTitle title}.
+     *
+     * Text describing the personalization popup.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     */
+    setTitle(
+      /**
+       * New value for property `title`
+       */
+      sTitle: string
+    ): this;
+    /**
+     * Sets a new value for property {@link #getWarningText warningText}.
+     *
+     * Warning text which appears as a message prior to executing the rest callback. **Note:** The `warningText`
+     * may only be used in case the `reset` callback has been provided.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     */
+    setWarningText(
+      /**
+       * New value for property `warningText`
+       */
+      sWarningText: string
+    ): this;
+  }
+
+  export interface $PopupSettings extends $ControlSettings {
+    /**
+     * Text describing the personalization popup.
+     */
+    title?: string | PropertyBindingInfo;
+
+    /**
+     * Describes the corresponding popup mode, see also {@link sap.m.P13nPopupMode}.
+     */
+    mode?: (P13nPopupMode | keyof typeof P13nPopupMode) | PropertyBindingInfo;
+
+    /**
+     * Warning text which appears as a message prior to executing the rest callback. **Note:** The `warningText`
+     * may only be used in case the `reset` callback has been provided.
+     */
+    warningText?: string | PropertyBindingInfo;
+
+    /**
+     * A callback that will be executed once a reset has been triggered. **Note:** The Reset button will only
+     * be shown in case this callback is provided.
+     */
+    reset?: Function | PropertyBindingInfo;
+
+    /**
+     * The panels that are displayed by the `sap.m.p13n.Popup`.
+     */
+    panels?: /* was: sap.m.p13n.IContent */
+      | any[]
+      | /* was: sap.m.p13n.IContent */ any
+      | AggregationBindingInfo;
+
+    /**
+     * Additional set of `sap.m.Button` controls that are added to the existing Ok and Cancel buttons.
+     */
+    additionalButtons?: Button[] | Button | AggregationBindingInfo;
+
+    /**
+     * This event is fired after the dialog has been closed.
+     */
+    close?: (oEvent: Event) => void;
+  }
+}
+
+declare module "sap/m/p13n/SelectionPanel" {
+  import ElementMetadata from "sap/ui/core/ElementMetadata";
+
+  import { Item } from "sap/m/p13n/BasePanel";
+
+  import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
+
+  /**
+   * @SINCE 1.96
+   * @EXPERIMENTAL (since 1.96)
+   *
+   * This control can be used to customize personalization content for adding/removing items for an associated
+   * control instance.
+   */
+  export default class SelectionPanel
+    /* was: sap.m.p13n.BasePanel */ extends Object {
+    /**
+     * Constructor for a new `SelectionPanel`.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor(
+      /**
+       * Initial settings for the new control
+       */
+      mSettings?: $SelectionPanelSettings
+    );
+    /**
+     * Constructor for a new `SelectionPanel`.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor(
+      /**
+       * ID for the new control, generated automatically if no ID is given
+       */
+      sId?: string,
+      /**
+       * Initial settings for the new control
+       */
+      mSettings?: $SelectionPanelSettings
+    );
+
+    /**
+     * Creates a new subclass of class sap.m.p13n.SelectionPanel with name `sClassName` and enriches it with
+     * the information contained in `oClassInfo`.
+     *
+     * `oClassInfo` might contain the same kind of information as described in {@link sap.m.p13n.BasePanel.extend}.
+     */
+    static extend<T extends Record<string, unknown>>(
+      /**
+       * Name of the class being created
+       */
+      sClassName: string,
+      /**
+       * Object literal with information about the class
+       */
+      oClassInfo?: sap.ClassInfo<T, SelectionPanel>,
+      /**
+       * Constructor function for the metadata object; if not given, it defaults to the metadata implementation
+       * used by this class
+       */
+      FNMetaImpl?: Function
+    ): Function;
+    /**
+     * Returns a metadata object for class sap.m.p13n.SelectionPanel.
+     */
+    static getMetadata(): ElementMetadata;
+    /**
+     * Gets current value of property {@link #getActiveColumn activeColumn}.
+     *
+     * The second column in the panel showing the move buttons for reordering.
+     *
+     * Default value is `empty string`.
+     */
+    getActiveColumn(): string;
+    /**
+     * Gets current value of property {@link #getEnableCount enableCount}.
+     *
+     * Enables a count for selected items compared to available items, for example, Currency (3/12), in addition
+     * to the first column text.
+     *
+     * Default value is `false`.
+     */
+    getEnableCount(): boolean;
+    /**
+     * Gets current value of property {@link #getFieldColumn fieldColumn}.
+     *
+     * The first column in the panel describing the selectable fields.
+     *
+     * Default value is `...see text or source`.
+     */
+    getFieldColumn(): string;
+    /**
+     * Gets current value of property {@link #getItemFactory itemFactory}.
+     *
+     * An optional callback that may be used to display additional custom content in each selectable item. This
+     * factory can be toggled by executing the {@link sap.m.p13n.SelectionPanel#showFactory} method.
+     */
+    getItemFactory(): Function;
+    /**
+     * Gets current value of property {@link #getShowHeader showHeader}.
+     *
+     * Shows an additional header with a search field and the Show Selected button.
+     *
+     * Default value is `false`.
+     */
+    getShowHeader(): boolean;
+    /**
+     * Sets a new value for property {@link #getActiveColumn activeColumn}.
+     *
+     * The second column in the panel showing the move buttons for reordering.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `empty string`.
+     */
+    setActiveColumn(
+      /**
+       * New value for property `activeColumn`
+       */
+      sActiveColumn?: string
+    ): this;
+    /**
+     * Sets a new value for property {@link #getEnableCount enableCount}.
+     *
+     * Enables a count for selected items compared to available items, for example, Currency (3/12), in addition
+     * to the first column text.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `false`.
+     */
+    setEnableCount(
+      /**
+       * New value for property `enableCount`
+       */
+      bEnableCount?: boolean
+    ): this;
+    /**
+     * Sets a new value for property {@link #getFieldColumn fieldColumn}.
+     *
+     * The first column in the panel describing the selectable fields.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `...see text or source`.
+     */
+    setFieldColumn(
+      /**
+       * New value for property `fieldColumn`
+       */
+      sFieldColumn?: string
+    ): this;
+    /**
+     * Sets a new value for property {@link #getItemFactory itemFactory}.
+     *
+     * An optional callback that may be used to display additional custom content in each selectable item. This
+     * factory can be toggled by executing the {@link sap.m.p13n.SelectionPanel#showFactory} method.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     */
+    setItemFactory(
+      /**
+       * New value for property `itemFactory`
+       */
+      fnItemFactory: Function
+    ): this;
+    /**
+     * Sets the personalization state of the panel instance.
+     */
+    setP13nData(
+      /**
+       * An array containing the personalization state that is represented by the `SelectionPanel`.
+       */
+      aP13nData: Item
+    ): void;
+    /**
+     * Sets a new value for property {@link #getShowHeader showHeader}.
+     *
+     * Shows an additional header with a search field and the Show Selected button.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `false`.
+     */
+    setShowHeader(
+      /**
+       * New value for property `showHeader`
+       */
+      bShowHeader?: boolean
+    ): this;
+  }
+
+  export interface $SelectionPanelSettings
+    extends /* was: sap.m.p13n.$BasePanelSettings */ Object {
+    /**
+     * Shows an additional header with a search field and the Show Selected button.
+     */
+    showHeader?: boolean | PropertyBindingInfo;
+
+    /**
+     * Enables a count for selected items compared to available items, for example, Currency (3/12), in addition
+     * to the first column text.
+     */
+    enableCount?: boolean | PropertyBindingInfo;
+
+    /**
+     * The first column in the panel describing the selectable fields.
+     */
+    fieldColumn?: string | PropertyBindingInfo;
+
+    /**
+     * The second column in the panel showing the move buttons for reordering.
+     */
+    activeColumn?: string | PropertyBindingInfo;
+
+    /**
+     * An optional callback that may be used to display additional custom content in each selectable item. This
+     * factory can be toggled by executing the {@link sap.m.p13n.SelectionPanel#showFactory} method.
+     */
+    itemFactory?: Function | PropertyBindingInfo;
+  }
+}
+
+declare module "sap/m/p13n/SortPanel" {
+  import ElementMetadata from "sap/ui/core/ElementMetadata";
+
+  /**
+   * P13n `SortItem` object type.
+   */
+  export type SortItem = {
+    /**
+     * The unique key of the item
+     */
+    name: String;
+    /**
+     * The label describing the personalization item
+     */
+    label: String;
+    /**
+     * Defines the sorting state of the personalization item
+     */
+    sorted: Boolean;
+    /**
+     * Defines the descending state of the personalization item
+     */
+    descending: Boolean;
+  };
+
+  /**
+   * @SINCE 1.96
+   * @EXPERIMENTAL (since 1.96)
+   *
+   * This control can be used to customize personalization content for sorting for an associated control instance.
+   */
+  export default class SortPanel
+    /* was: sap.m.p13n.QueryPanel */ extends Object {
+    /**
+     * Constructor for a new `SortPanel`.
+     */
+    constructor(
+      /**
+       * Initial settings for the new control
+       */
+      mSettings?: $SortPanelSettings
+    );
+    /**
+     * Constructor for a new `SortPanel`.
+     */
+    constructor(
+      /**
+       * ID for the new control, generated automatically if no ID is given
+       */
+      sId?: string,
+      /**
+       * Initial settings for the new control
+       */
+      mSettings?: $SortPanelSettings
+    );
+
+    /**
+     * Creates a new subclass of class sap.m.p13n.SortPanel with name `sClassName` and enriches it with the
+     * information contained in `oClassInfo`.
+     *
+     * `oClassInfo` might contain the same kind of information as described in {@link sap.m.p13n.QueryPanel.extend}.
+     */
+    static extend<T extends Record<string, unknown>>(
+      /**
+       * Name of the class being created
+       */
+      sClassName: string,
+      /**
+       * Object literal with information about the class
+       */
+      oClassInfo?: sap.ClassInfo<T, SortPanel>,
+      /**
+       * Constructor function for the metadata object; if not given, it defaults to the metadata implementation
+       * used by this class
+       */
+      FNMetaImpl?: Function
+    ): Function;
+    /**
+     * Returns a metadata object for class sap.m.p13n.SortPanel.
+     */
+    static getMetadata(): ElementMetadata;
+    /**
+     * Sets the personalization state of the panel instance.
+     */
+    static setP13nData(
+      /**
+       * An array containing the personalization state
+       */
+      aP13nData: SortItem
+    ): SortPanel;
+  }
+
+  export interface $SortPanelSettings
+    extends /* was: sap.m.p13n.$QueryPanelSettings */ Object {}
+}
+
 declare module "sap/m/P13nColumnsItem" {
   import { default as Item, $ItemSettings } from "sap/ui/core/Item";
 
@@ -55474,6 +57633,7 @@ declare module "sap/m/P13nColumnsPanel" {
 
   /**
    * @SINCE 1.26.0
+   * @deprecated (since 1.98) - Use the {@link sap.m.p13n.SelectionPanel} instead.
    *
    * The `P13nColumnsPanel` control is used to define column-specific settings for table personalization.
    */
@@ -56631,6 +58791,7 @@ declare module "sap/m/P13nDialog" {
 
   /**
    * @SINCE 1.26.0
+   * @deprecated (since 1.98) - Use the {@link sap.m.p13n.Popup} instead.
    *
    * The P13nDialog control provides a dialog that contains one or more panels. On each of the panels, one
    * or more changes with regards to a table can be processed. For example, a panel to set a column to invisible,
@@ -58825,6 +60986,7 @@ declare module "sap/m/P13nGroupPanel" {
 
   /**
    * @SINCE 1.26.0
+   * @deprecated (since 1.98) - Use the {@link sap.m.p13n.GroupPanel} instead.
    *
    * The P13nGroupPanel control is used to define group-specific settings for table personalization.
    */
@@ -60526,6 +62688,7 @@ declare module "sap/m/P13nSortPanel" {
 
   /**
    * @SINCE 1.26.0
+   * @deprecated (since 1.98) - Use the {@link sap.m.p13n.SortPanel} instead.
    *
    * The P13nSortPanel control is used to define settings for sorting in table personalization.
    */
@@ -76418,9 +78581,8 @@ declare module "sap/m/routing/Router" {
   /**
    * @SINCE 1.28.1
    *
-   * SAPUI5 mobile `Router`. The difference to the {@link sap.ui.core.routing.Router} are the `viewLevel`,
-   * `transition`, and `transitionParameters` properties that you can specify in every Route or Target created
-   * by this router.
+   * SAPUI5 mobile `Router`. The difference to the {@link sap.ui.core.routing.Router} are the `level`, `transition`,
+   * and `transitionParameters` properties that you can specify in every Route or Target created by this router.
    */
   export default class Router extends Router1 {
     /**
@@ -76589,7 +78751,7 @@ declare module "sap/m/routing/Router" {
        *     ],
        *     // Default values shared by routes and Targets
        *     {
-       *         viewNamespace: "my.application.namespace",
+       *         path: "my.application.namespace",
        *         viewType: "XML"
        *     },
        *     // You should only use this constructor when you are not using a router with a component.
@@ -76601,7 +78763,8 @@ declare module "sap/m/routing/Router" {
        *          //same name as in the route called 'startRoute'
        *          welcome: {
        *              // All properties for creating and placing a view go here or in the config
-       *              viewName: "Welcome",
+       *              type: "View",
+       *              name: "Welcome",
        *              controlId: "app",
        *              controlAggregation: "pages"
        *          }
@@ -76733,7 +78896,7 @@ declare module "sap/m/routing/Targets" {
    *
    * The mobile extension of `Targets` also handles the triggering of page navigation when the target control
    * is an `{@link sap.m.SplitContainer}`, an `{@link sap.m.NavContainer}` or a control which extends one
-   * of these. Other controls are also allowed, but the extra parameters `viewLevel`, `transition` and `transitionParameters`
+   * of these. Other controls are also allowed, but the extra parameters `level`, `transition` and `transitionParameters`
    * are ignored and it behaves as `{@link sap.ui.core.routing.Targets}`.
    *
    * When a target is displayed, dialogs will be closed. To change this use `{@link #getTargetHandler}` and
@@ -76745,7 +78908,7 @@ declare module "sap/m/routing/Targets" {
      */
     constructor(oOptions: {
       /**
-       * the views instance will create the views of all the targets defined, so if 2 targets have the same viewName,
+       * the views instance will create the views of all the targets defined, so if 2 targets have the same name,
        * the same instance of the view will be displayed.
        */
       views: Views;
@@ -76824,13 +78987,15 @@ declare module "sap/m/routing/Targets" {
          * {
          *     targets: {
          *         welcome: {
-         *             viewName: "Welcome",
+         *             type: "View",
+         *             name: "Welcome",
          *             viewType: "XML",
          *             ....
          *             // Other target parameters
          *         },
          *         goodbye: {
-         *             viewName: "Bye",
+         *             type: "View",
+         *             name: "Bye",
          *             viewType: "JS",
          *             ....
          *             // Other target parameters
@@ -76846,8 +79011,14 @@ declare module "sap/m/routing/Targets" {
          */
         anyName: {
           /**
-           * The name of a view that will be created. To place the view into a Control use the controlAggregation
-           * and controlId. Views will only be created once per viewName.
+           * Defines whether the target creates an instance of 'View' or 'Component'.
+           */
+          type: string;
+          /**
+           * Defines the name of the View or Component that will be created. For type 'Component', use option `usage`
+           * instead if an owner component exists. To place the view or component into a Control, use the options
+           * `controlAggregation` and `controlId`. Instance of View or Component will only be created once per `name`
+           * or `usage` combined with `id`.
            * ```javascript
            *
            *
@@ -76855,14 +79026,16 @@ declare module "sap/m/routing/Targets" {
            *     targets: {
            *         // If display("masterWelcome") is called, the master view will be placed in the 'MasterPages' of a control with the id splitContainter
            *         masterWelcome: {
-           *             viewName: "Welcome",
+           *             type: "View",
+           *             name: "Welcome",
            *             controlId: "splitContainer",
            *             controlAggregation: "masterPages"
            *         },
            *         // If display("detailWelcome") is called after the masterWelcome, the view will be removed from the master pages and added to the detail pages, since the same instance is used. Also the controls inside of the view will have the same state.
            *         detailWelcome: {
            *             // same view here, that's why the same instance is used
-           *             viewName: "Welcome",
+           *             type: "View",
+           *             name: "Welcome",
            *             controlId: "splitContainer",
            *             controlAggregation: "detailPages"
            *         }
@@ -76872,28 +79045,28 @@ declare module "sap/m/routing/Targets" {
            * ```
            *
            *
-           * If you want to have a second instance of the welcome view you can use the following:
+           * If you want to have a second instance of the welcome view you can assign the targets with different ids:
            *
            *
            * ```javascript
            *
            *
-           * // Some code you execute before you display the taget named 'detailWelcome':
-           * var oView = sap.ui.view(({ viewName : "Welcome", type : sap.ui.core.mvc.ViewType.XML});
-           * oTargets.getViews().setView("WelcomeWithAlias", oView)
-           *
            * {
            *     targets: {
-           *         // If display("masterWelcome") is called, the master viewName will be placed in the 'MasterPages' of a control with the id splitContainter
+           *         // If display("masterWelcome") is called, the "masterWelcome" view will be placed in the 'MasterPages' of a control with the id splitContainter
            *         masterWelcome: {
-           *             viewName: "Welcome",
+           *             type: "View",
+           *             name: "Welcome",
+           *             id: "masterWelcome",
            *             controlId: "splitContainer",
            *             controlAggregation: "masterPages"
            *         },
-           *         // If display("detailWelcome") is called after the masterWelcome, a second instance with an own controller instance will be added in the detail pages.
+           *         // If display("detailWelcome") is called after the "masterWelcome", a second instance with an own controller instance will be added in the detail pages.
            *         detailWelcome: {
-           *             // same viewName here, that's why the same instance is used
-           *             viewName: "WelcomeWithAlias",
+           *             type: "View",
+           *             name: "Welcome",
+           *             // another instance will be created because a different id is used
+           *             id: "detailWelcome",
            *             controlId: "splitContainer",
            *             controlAggregation: "detailPages"
            *         }
@@ -76902,23 +79075,28 @@ declare module "sap/m/routing/Targets" {
            *
            * ```
            */
-          viewName: string;
+          name?: string;
+          /**
+           * Defines the 'usage' name for 'Component' target which refers to the '/sap.ui5/componentUsages' entry
+           * in the owner component's manifest.
+           */
+          usage?: string;
           /**
            * The type of the view that is going to be created. These are the supported types: {@link sap.ui.core.mvc.ViewType}.
            * You always have to provide a viewType except if `oOptions.config.viewType` is set or using {@link sap.ui.core.routing.Views#setView}.
            */
           viewType?: string;
           /**
-           * A prefix that will be prepended in front of the viewName.
-           *  **Example:** viewName is set to "myView" and viewPath is set to "myApp" - the created viewName will
-           * be "myApp.myView".
+           * A prefix that will be prepended in front of the `name`.
+           *  **Example:** `name` is set to "myView" and `path` is set to "myApp" - the created view's name will be
+           * "myApp.myView".
            */
-          viewPath?: string;
+          path?: string;
           /**
-           * The id of the created view. This is will be prefixed with the id of the component set to the views instance
-           * provided in oOptions.views. For details see {@link sap.ui.core.routing.Views#getView}.
+           * The id of the created view or component. This is will be prefixed with the id of the component set to
+           * the views instance provided in oOptions.views. For details see {@link sap.ui.core.routing.Views#getView}.
            */
-          viewId?: string;
+          id?: string;
           /**
            * The id of the parent of the controlId - This should be the id of the view that contains your controlId,
            * since the target control will be retrieved by calling the {@link sap.ui.core.mvc.View#byId} function
@@ -77001,11 +79179,13 @@ declare module "sap/m/routing/Targets" {
            *             // a reference to the app control in the rootView created by our UIComponent
            *             controlId: 'myApp',
            *             // An app has a pages aggregation where the views need to be put into
-           *             controlAggregation: 'pages'
+           *             controlAggregation: 'pages',
+           *             // all targets have type "View"
+           *             type: "View"
            *         },
            *         targets: {
            *             detail: {
-           *                 viewName: 'Detail'
+           *                 name: 'Detail'
            *             },
            *             secondTabContent: {
            *                 // A reference to the detail target defined above
@@ -77015,7 +79195,7 @@ declare module "sap/m/routing/Targets" {
            *                 // An IconTabFilter has an aggregation called content so we need to overwrite the pages set in the config as default.
            *                 controlAggregation: 'content',
            *                 // A view containing the content
-           *                 viewName: 'SecondTabContent'
+           *                 name: 'SecondTabContent'
            *             }
            *         }
            *     });
@@ -77032,11 +79212,11 @@ declare module "sap/m/routing/Targets" {
           /**
            * If you are having an application that has a logical order of views (eg: a create account process, first
            * provide user data, then review and confirm them). You always want to show a backwards transition if a
-           * navigation from the confirm to the userData page takes place. Therefore you may use the viewLevel. The
-           * viewLevel has to be an integer. The user data page should have a lower number than the confirm page.
-           * These levels should represent the user process of your application and they do not have to match the
-           * container structure of your Targets. If the user navigates between views with the same viewLevel, a forward
-           * transition is taken. If you pass a direction into the display function, the viewLevel will be ignored.
+           * navigation from the confirm to the userData page takes place. Therefore you may use the `level`. The
+           * `level` has to be an integer. The user data page should have a lower number than the confirm page. These
+           * levels should represent the user process of your application and they do not have to match the container
+           * structure of your Targets. If the user navigates between targets with the same `level`, a forward transition
+           * is taken. If you pass a direction into the display function, the `level` will be ignored.
            *  **Example:**
            *
            * ```javascript
@@ -77045,15 +79225,15 @@ declare module "sap/m/routing/Targets" {
            *     {
            *         targets: {
            *             startPage: {
-           *                 viewLevel: 0
+           *                 level: 0
            *                 // more properties
            *             },
            *             userData: {
-           *                 viewLevel: 1
+           *                 level: 1
            *                 // more properties
            *             },
            *             confirmRegistration: {
-           *                 viewLevel: 2
+           *                 level: 2
            *                 // more properties
            *             },
            *             settings: {
@@ -77066,14 +79246,14 @@ declare module "sap/m/routing/Targets" {
            *
            *
            * Currently the 'userData' target is displayed.
-           * 	 -  If we navigate to 'startPage' the navContainer will show a backwards navigation, since the viewLevel
+           * 	 -  If we navigate to 'startPage' the navContainer will show a backwards navigation, since the `level`
            * 			is lower.
-           * 	 -  If we navigate to 'userData' the navContainer will show a forwards navigation, since the viewLevel
+           * 	 -  If we navigate to 'userData' the navContainer will show a forwards navigation, since the `level`
            * 			is higher.
-           * 	 -  If we navigate to 'settings' the navContainer will show a forwards navigation, since the viewLevel
+           * 	 -  If we navigate to 'settings' the navContainer will show a forwards navigation, since the `level`
            * 			is not defined and cannot be compared.
            */
-          viewLevel?: int;
+          level?: int;
           /**
            * define which transition of the {@link sap.m.NavContainer} will be applied when navigating. If it is not
            * defined, the nav container will take its default transition.
@@ -81247,7 +83427,7 @@ declare module "sap/m/SelectDialog" {
      * user inputs, set this flag to `true`.
      *
      * **Note:** The sap.m.SelectDialog uses {@link sap.m.ListBase#rememberSelections this} property of the
-     * ListBase and therefore its limitations also apply here.
+     * ListBase and therefore its behavior and restrictions also apply here.
      *
      * Default value is `false`.
      */
@@ -81487,7 +83667,7 @@ declare module "sap/m/SelectDialog" {
      * user inputs, set this flag to `true`.
      *
      * **Note:** The sap.m.SelectDialog uses {@link sap.m.ListBase#rememberSelections this} property of the
-     * ListBase and therefore its limitations also apply here.
+     * ListBase and therefore its behavior and restrictions also apply here.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -81611,7 +83791,7 @@ declare module "sap/m/SelectDialog" {
      * user inputs, set this flag to `true`.
      *
      * **Note:** The sap.m.SelectDialog uses {@link sap.m.ListBase#rememberSelections this} property of the
-     * ListBase and therefore its limitations also apply here.
+     * ListBase and therefore its behavior and restrictions also apply here.
      */
     rememberSelections?: boolean | PropertyBindingInfo;
 
@@ -90042,7 +92222,7 @@ declare module "sap/m/Shell" {
      * 'phone@2':'phone-retina_114x114.png', 'tablet':'tablet-icon_72x72.png', 'tablet@2':'tablet-retina_144x144.png',
      * 'precomposed':true, 'favicon':'favicon.ico' }
      *
-     * See jQuery.sap.setIcons() for full documentation.
+     * See {@link module:sap/ui/util/Mobile.setIcons} for full documentation.
      */
     getHomeIcon(): object;
     /**
@@ -90210,7 +92390,7 @@ declare module "sap/m/Shell" {
      * 'phone@2':'phone-retina_114x114.png', 'tablet':'tablet-icon_72x72.png', 'tablet@2':'tablet-retina_144x144.png',
      * 'precomposed':true, 'favicon':'favicon.ico' }
      *
-     * See jQuery.sap.setIcons() for full documentation.
+     * See {@link module:sap/ui/util/Mobile.setIcons} for full documentation.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      */
@@ -90371,7 +92551,7 @@ declare module "sap/m/Shell" {
      * 'phone@2':'phone-retina_114x114.png', 'tablet':'tablet-icon_72x72.png', 'tablet@2':'tablet-retina_144x144.png',
      * 'precomposed':true, 'favicon':'favicon.ico' }
      *
-     * See jQuery.sap.setIcons() for full documentation.
+     * See {@link module:sap/ui/util/Mobile.setIcons} for full documentation.
      */
     homeIcon?: object | PropertyBindingInfo;
 
@@ -91354,6 +93534,20 @@ declare module "sap/m/SinglePlanningCalendar" {
      */
     getEndHour(): int;
     /**
+     * @SINCE 1.98
+     *
+     * Gets current value of property {@link #getFirstDayOfWeek firstDayOfWeek}.
+     *
+     * If set, the first day of the displayed week is this day. Valid values are 0 to 6 starting on Sunday.
+     * If there is no valid value set, the default of the used locale is used.
+     *
+     * Note: This property will only have effect in Week view and Month view of the SinglePlanningCalendar,
+     * but it wouldn't have effect in WorkWeek view.
+     *
+     * Default value is `-1`.
+     */
+    getFirstDayOfWeek(): int;
+    /**
      * Gets current value of property {@link #getFullDay fullDay}.
      *
      * Determines if all of the hours in a day are displayed. If set to `false`, the hours shown are between
@@ -91697,6 +93891,27 @@ declare module "sap/m/SinglePlanningCalendar" {
       iEndHour?: int
     ): this;
     /**
+     * @SINCE 1.98
+     *
+     * Sets a new value for property {@link #getFirstDayOfWeek firstDayOfWeek}.
+     *
+     * If set, the first day of the displayed week is this day. Valid values are 0 to 6 starting on Sunday.
+     * If there is no valid value set, the default of the used locale is used.
+     *
+     * Note: This property will only have effect in Week view and Month view of the SinglePlanningCalendar,
+     * but it wouldn't have effect in WorkWeek view.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `-1`.
+     */
+    setFirstDayOfWeek(
+      /**
+       * New value for property `firstDayOfWeek`
+       */
+      iFirstDayOfWeek?: int
+    ): this;
+    /**
      * Sets a new value for property {@link #getFullDay fullDay}.
      *
      * Determines if all of the hours in a day are displayed. If set to `false`, the hours shown are between
@@ -91882,6 +94097,17 @@ declare module "sap/m/SinglePlanningCalendar" {
      * snapping
      */
     enableAppointmentsCreate?: boolean | PropertyBindingInfo;
+
+    /**
+     * @SINCE 1.98
+     *
+     * If set, the first day of the displayed week is this day. Valid values are 0 to 6 starting on Sunday.
+     * If there is no valid value set, the default of the used locale is used.
+     *
+     * Note: This property will only have effect in Week view and Month view of the SinglePlanningCalendar,
+     * but it wouldn't have effect in WorkWeek view.
+     */
+    firstDayOfWeek?: int | PropertyBindingInfo;
 
     /**
      * The controls to be passed to the toolbar.
@@ -92243,6 +94469,20 @@ declare module "sap/m/SinglePlanningCalendarView" {
      */
     getEntityCount(): void;
     /**
+     * @SINCE 1.98
+     *
+     * Gets current value of property {@link #getFirstDayOfWeek firstDayOfWeek}.
+     *
+     * If set, the first day of the displayed week is this day. Valid values are 0 to 6 starting on Sunday.
+     * If there is no valid value set, the default of the used locale is used.
+     *
+     * Note: This property will only have effect in Week view and Month view of the SinglePlanningCalendar,
+     * but it wouldn't have effect in WorkWeek view.
+     *
+     * Default value is `-1`.
+     */
+    getFirstDayOfWeek(): int;
+    /**
      * Gets current value of property {@link #getKey key}.
      *
      * Indicates a unique key for the view
@@ -92261,6 +94501,27 @@ declare module "sap/m/SinglePlanningCalendarView" {
      * Adds a title for the view
      */
     getTitle(): string;
+    /**
+     * @SINCE 1.98
+     *
+     * Sets a new value for property {@link #getFirstDayOfWeek firstDayOfWeek}.
+     *
+     * If set, the first day of the displayed week is this day. Valid values are 0 to 6 starting on Sunday.
+     * If there is no valid value set, the default of the used locale is used.
+     *
+     * Note: This property will only have effect in Week view and Month view of the SinglePlanningCalendar,
+     * but it wouldn't have effect in WorkWeek view.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `-1`.
+     */
+    setFirstDayOfWeek(
+      /**
+       * New value for property `firstDayOfWeek`
+       */
+      iFirstDayOfWeek?: int
+    ): this;
     /**
      * Sets a new value for property {@link #getKey key}.
      *
@@ -92300,6 +94561,17 @@ declare module "sap/m/SinglePlanningCalendarView" {
      * Adds a title for the view
      */
     title?: string | PropertyBindingInfo;
+
+    /**
+     * @SINCE 1.98
+     *
+     * If set, the first day of the displayed week is this day. Valid values are 0 to 6 starting on Sunday.
+     * If there is no valid value set, the default of the used locale is used.
+     *
+     * Note: This property will only have effect in Week view and Month view of the SinglePlanningCalendar,
+     * but it wouldn't have effect in WorkWeek view.
+     */
+    firstDayOfWeek?: int | PropertyBindingInfo;
   }
 }
 
@@ -96263,6 +98535,8 @@ declare module "sap/m/StandardListItem" {
 
   import { URI, ValueState, TextDirection } from "sap/ui/core/library";
 
+  import Avatar from "sap/m/Avatar";
+
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
   import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
@@ -96332,6 +98606,12 @@ declare module "sap/m/StandardListItem" {
      */
     static getMetadata(): ElementMetadata;
     /**
+     * @SINCE 1.98
+     *
+     * Destroys the avatar in the aggregation {@link #getAvatar avatar}.
+     */
+    destroyAvatar(): this;
+    /**
      * Gets current value of property {@link #getActiveIcon activeIcon}.
      *
      * Defines the icon that is shown while the list item is pressed.
@@ -96349,6 +98629,19 @@ declare module "sap/m/StandardListItem" {
      * Default value is `true`.
      */
     getAdaptTitleSize(): boolean;
+    /**
+     * @SINCE 1.98
+     *
+     * Gets content of aggregation {@link #getAvatar avatar}.
+     *
+     * A `sap.m.Avatar` control instance that, if set, is used instead of an icon or image.
+     *
+     * The size of the `Avatar` control depends on the `insetIcon` property of `StandardListItem`. The `displaySize`
+     * property of the `Avatar` control is not supported. If the `insetIcon` property of `StandardListItem`
+     * is set to `true`, the size of the `Avatar` control is set to XS; if the `insetIcon` property of `StandardListItem`
+     * is set to `false`, the size of the `Avatar` control is set to "S".
+     */
+    getAvatar(): Avatar;
     /**
      * Gets current value of property {@link #getDescription description}.
      *
@@ -96503,6 +98796,17 @@ declare module "sap/m/StandardListItem" {
        * New value for property `adaptTitleSize`
        */
       bAdaptTitleSize?: boolean
+    ): this;
+    /**
+     * @SINCE 1.98
+     *
+     * Sets the aggregated {@link #getAvatar avatar}.
+     */
+    setAvatar(
+      /**
+       * The avatar to set
+       */
+      oAvatar: Avatar
     ): this;
     /**
      * Sets a new value for property {@link #getDescription description}.
@@ -96826,6 +99130,18 @@ declare module "sap/m/StandardListItem" {
      * 0 or a positive integer must be used for this property.
      */
     wrapCharLimit?: int | PropertyBindingInfo;
+
+    /**
+     * @SINCE 1.98
+     *
+     * A `sap.m.Avatar` control instance that, if set, is used instead of an icon or image.
+     *
+     * The size of the `Avatar` control depends on the `insetIcon` property of `StandardListItem`. The `displaySize`
+     * property of the `Avatar` control is not supported. If the `insetIcon` property of `StandardListItem`
+     * is set to `true`, the size of the `Avatar` control is set to XS; if the `insetIcon` property of `StandardListItem`
+     * is set to `false`, the size of the `Avatar` control is set to "S".
+     */
+    avatar?: Avatar;
   }
 }
 
@@ -100093,6 +102409,28 @@ declare module "sap/m/Table" {
       }
     ): this;
     /**
+     * Sets the focus on the stored focus DOM reference.
+     *
+     * If {@param oFocusInfo.targetInfo} is of type {@type sap.ui.core.message.Message}, the focus will be set
+     * as accurately as possible according to the information provided by {@type sap.ui.core.message.Message}.
+     */
+    focus(
+      /**
+       * Options for setting the focus
+       */
+      oFocusInfo?: {
+        /**
+         * @since 1.60 If set to `true`, the focused element won't be moved into the viewport if it's not completely
+         * visible before the focus is set
+         */
+        preventScroll?: boolean;
+        /**
+         * @since 1.98 Further control-specific setting of the focus target within the control
+         */
+        targetInfo?: any;
+      }
+    ): void;
+    /**
      * @SINCE 1.52
      *
      * Gets current value of property {@link #getAlternateRowColors alternateRowColors}.
@@ -101715,8 +104053,8 @@ declare module "sap/m/TableSelectDialog" {
    * 			(remain fixed on top when scrolling). This feature is not supported in all browsers. The TableSelectDialog
    * 			is usually displayed at the center of the screen. Its size and position can be changed by the user. To
    * 			enable this you need to set the `resizable` and `draggable` properties. Both properties are available
-   * 			only in desktop mode. For more information on browser support limitations, you can refer to the {@link
-   * 			sap.m.ListBase sap.m.ListBase} `sticky` property.  Responsive Behavior:
+   * 			only in desktop mode. For more information on current restrictions, you can refer to the {@link sap.m.ListBase
+   * 			sap.m.ListBase} `sticky` property.  Responsive Behavior:
    * 	 - On smaller screens, the columns of the table wrap and build a list that shows all the information.
    * 			 When using the `sap.m.TableSelectDialog` in SAP Quartz themes, the breakpoints and layout paddings
    * 			could be determined by the dialog's width. To enable this concept and add responsive paddings to an element
@@ -105147,6 +107485,16 @@ declare module "sap/m/TimePicker" {
      */
     getSecondsStep(): int;
     /**
+     * @SINCE 1.98
+     *
+     * Gets current value of property {@link #getShowCurrentTimeButton showCurrentTimeButton}.
+     *
+     * Determines whether there is a shortcut navigation to current time.
+     *
+     * Default value is `false`.
+     */
+    getShowCurrentTimeButton(): boolean;
+    /**
      * @SINCE 1.54
      *
      * Gets current value of property {@link #getSupport2400 support2400}.
@@ -105383,6 +107731,23 @@ declare module "sap/m/TimePicker" {
       step: int
     ): this;
     /**
+     * @SINCE 1.98
+     *
+     * Sets a new value for property {@link #getShowCurrentTimeButton showCurrentTimeButton}.
+     *
+     * Determines whether there is a shortcut navigation to current time.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `false`.
+     */
+    setShowCurrentTimeButton(
+      /**
+       * New value for property `showCurrentTimeButton`
+       */
+      bShowCurrentTimeButton?: boolean
+    ): this;
+    /**
      * Sets `support2400` of the control.
      *
      * Allows the control to use 24-hour format. Recommended usage is to not use it with am/pm format.
@@ -105480,6 +107845,13 @@ declare module "sap/m/TimePicker" {
      * Picker"), and also aria-haspopup attribute with value of `sap.ui.core.aria.HasPopup.Dialog`.
      */
     hideInput?: boolean | PropertyBindingInfo;
+
+    /**
+     * @SINCE 1.98
+     *
+     * Determines whether there is a shortcut navigation to current time.
+     */
+    showCurrentTimeButton?: boolean | PropertyBindingInfo;
 
     /**
      * A list of validation rules (one rule per mask character).
@@ -109821,6 +112193,21 @@ declare module "sap/m/upload/Uploader" {
          * The item that was uploaded.
          */
         item?: UploadSetItem;
+        /**
+         * A JSON object containing the additional response parameters like response, responseXML, readyState, status
+         * and headers. Sample response object:
+         * ```javascript
+         *
+         * {
+         *    response: "\n...\n",
+         *    responseXML: null,
+         *    readyState: 2,
+         *    status: 404,
+         *    headers: "allow: GET, HEAD"
+         * }
+         * ```
+         */
+        responseXHR?: object;
       }
     ): this;
     /**
@@ -110532,6 +112919,7 @@ declare module "sap/m/upload/UploadSet" {
      * 			in the `maxFileNameLength` property.
      * 	 - When the file name length restriction changes, and the file to be uploaded fails to meet the new
      * 			restriction.
+     * 	 - Listeners can use the item parameter to remove the incomplete item that failed to meet the restriction
      */
     attachFileNameLengthExceeded(
       /**
@@ -110560,6 +112948,7 @@ declare module "sap/m/upload/UploadSet" {
      * 			in the `maxFileNameLength` property.
      * 	 - When the file name length restriction changes, and the file to be uploaded fails to meet the new
      * 			restriction.
+     * 	 - Listeners can use the item parameter to remove the incomplete item that failed to meet the restriction
      */
     attachFileNameLengthExceeded(
       /**
@@ -110582,6 +112971,8 @@ declare module "sap/m/upload/UploadSet" {
      * 	 - When a file that is selected to be uploaded fails to meet the file size restriction specified in
      * 			the `maxFileSize` property.
      * 	 - When the file size restriction changes, and the file to be uploaded fails to meet the new restriction.
+     *
+     * 	 - Listeners can use the item parameter to remove the incomplete item that failed to meet the restriction
      */
     attachFileSizeExceeded(
       /**
@@ -110609,6 +113000,8 @@ declare module "sap/m/upload/UploadSet" {
      * 	 - When a file that is selected to be uploaded fails to meet the file size restriction specified in
      * 			the `maxFileSize` property.
      * 	 - When the file size restriction changes, and the file to be uploaded fails to meet the new restriction.
+     *
+     * 	 - Listeners can use the item parameter to remove the incomplete item that failed to meet the restriction
      */
     attachFileSizeExceeded(
       /**
@@ -111324,6 +113717,46 @@ declare module "sap/m/upload/UploadSet" {
          * The file whose upload has just been completed.
          */
         item?: UploadSetItem;
+        /**
+         * Response message which comes from the server.
+         *
+         * On the server side this response has to be put within the "body" tags of the response document
+         * of the iFrame. It can consist of a return code and an optional message. This does not work in cross-domain
+         * scenarios.
+         */
+        response?: string;
+        /**
+         * ReadyState of the XHR request.
+         *
+         * Required for receiving a `readyState` is to set the property `sendXHR` to true. This property is not
+         * supported by Internet Explorer 9.
+         */
+        readyState?: string;
+        /**
+         * Status of the XHR request.
+         *
+         * Required for receiving a `status` is to set the property `sendXHR` to true. This property is not supported
+         * by Internet Explorer 9.
+         */
+        status?: string;
+        /**
+         * Http-Response which comes from the server.
+         *
+         * Required for receiving `responseXML` is to set the property `sendXHR` to true.
+         *
+         * This property is not supported by Internet Explorer 9.
+         */
+        responseXML?: string;
+        /**
+         * Http-Response-Headers which come from the server.
+         *
+         * Provided as a JSON-map, i.e. each header-field is reflected by a property in the `headers` object, with
+         * the property value reflecting the header-field's content.
+         *
+         * Required for receiving `headers` is to set the property `sendXHR` to true. This property is not supported
+         * by Internet Explorer 9.
+         */
+        headers?: object;
       }
     ): this;
     /**
@@ -111546,7 +113979,7 @@ declare module "sap/m/upload/UploadSet" {
     ): this;
     /**
      * Attaches all necessary handlers to the given uploader instance, so that the progress and status of the
-     * upload can be displayed and monitored.
+     * upload can be displayed and monitored. This is necessary in case when custom uploader is used.
      */
     registerUploaderEvents(
       /**
@@ -111972,6 +114405,7 @@ declare module "sap/m/upload/UploadSet" {
      * 			in the `maxFileNameLength` property.
      * 	 - When the file name length restriction changes, and the file to be uploaded fails to meet the new
      * 			restriction.
+     * 	 - Listeners can use the item parameter to remove the incomplete item that failed to meet the restriction
      */
     fileNameLengthExceeded?: (oEvent: Event) => void;
 
@@ -111980,6 +114414,8 @@ declare module "sap/m/upload/UploadSet" {
      * 	 - When a file that is selected to be uploaded fails to meet the file size restriction specified in
      * 			the `maxFileSize` property.
      * 	 - When the file size restriction changes, and the file to be uploaded fails to meet the new restriction.
+     *
+     * 	 - Listeners can use the item parameter to remove the incomplete item that failed to meet the restriction
      */
     fileSizeExceeded?: (oEvent: Event) => void;
 
@@ -112496,6 +114932,13 @@ declare module "sap/m/upload/UploadSetItem" {
        */
       iIndex: int
     ): this;
+    /**
+     * @SINCE 1.98
+     *
+     * Validates if the item is restricted, which means that it is restricted for the file type, media type,
+     * maximum file name length and maximum file size limit.
+     */
+    isRestricted(): boolean;
     /**
      * Removes all the controls from the aggregation {@link #getAttributes attributes}.
      *
@@ -118949,10 +121392,10 @@ declare module "sap/m/Wizard" {
    *
    * Enables users to accomplish a single goal which consists of multiple dependable sub-tasks. Overview:
    * The sap.m.Wizard helps users complete a complex and unfamiliar task by dividing it into sections and
-   * guiding the user through it. The wizard has two main areas - a navigation area at the top showing the
-   * step sequence and a content area below it. Structure: Navigation Area: The top most area of the wizard
-   * is occupied by the navigation area. It shows the sequence of {@link sap.m.WizardStep wizard steps}.
-   *
+   * guiding the user through it. The wizard has a mandatory title and two main areas - a navigation area
+   * at the top showing the step sequence, and a content area below. Structure: Title: The wizard's title
+   * defines its purpose. Navigation Area: The navigation area shows the sequence of {@link sap.m.WizardStep
+   * wizard steps}.
    * 	 - The minimum number of steps is 3 and the maximum is 8 and are stored in the `steps` aggregation.
    *
    * 	 - Steps can be branching depending on choices the user made in their input - this is set by the `enableBranching`
@@ -120039,13 +122482,6 @@ declare namespace sap {
    */
   namespace m {
     /**
-     * @EXPERIMENTAL (since 1.92)
-     *
-     * The option keys of all the standard options of a DynamicDateRange control.
-     */
-    export const StandardDynamicDateRangeKeys: undefined;
-
-    /**
      * @SINCE 1.11.0
      *
      *
@@ -120550,6 +122986,16 @@ declare namespace sap {
 
     "sap/m/IconTabSeparator": undefined;
 
+    "sap/m/IllustratedMessage": undefined;
+
+    "sap/m/IllustratedMessageSize": undefined;
+
+    "sap/m/IllustratedMessageType": undefined;
+
+    "sap/m/Illustration": undefined;
+
+    "sap/m/IllustrationPool": undefined;
+
     "sap/m/Image": undefined;
 
     "sap/m/ImageContent": undefined;
@@ -120645,6 +123091,10 @@ declare namespace sap {
     "sap/m/OverflowToolbarLayoutData": undefined;
 
     "sap/m/OverflowToolbarToggleButton": undefined;
+
+    "sap/m/p13n/AbstractContainer": undefined;
+
+    "sap/m/p13n/AbstractContainerItem": undefined;
 
     "sap/m/p13n/BasePanel": undefined;
 

@@ -1,4 +1,4 @@
-// For Library Version: 1.98.0
+// For Library Version: 1.99.0
 
 declare module "sap/f/library" {
   export interface IShellBar {
@@ -2177,6 +2177,14 @@ declare module "sap/m/library" {
      */
     DATERANGE = "DATERANGE",
     /**
+     * The date and time will be selected from a calendar and time picker.
+     */
+    DATETIME = "DATETIME",
+    /**
+     * The range will be selected from two DateTimePicker controls.
+     */
+    DATETIMERANGE = "DATETIMERANGE",
+    /**
      * The range will start from the date selected from a calendar and ends with the last day of the current
      * year.
      */
@@ -2201,6 +2209,10 @@ declare module "sap/m/library" {
      * The range will start from a date selected from a calendar.
      */
     FROM = "FROM",
+    /**
+     * The range will start from a date and time selected from a calendar and time picker.
+     */
+    FROMDATETIME = "FROMDATETIME",
     /**
      * The date will be the last day of the current month.
      */
@@ -2310,6 +2322,10 @@ declare module "sap/m/library" {
      */
     SPECIFICMONTH = "SPECIFICMONTH",
     /**
+     * The range will contain a month in exact year selected from a MonthPicker.
+     */
+    SPECIFICMONTHINYEAR = "SPECIFICMONTHINYEAR",
+    /**
      * The range will contain the days in the current month.
      */
     THISMONTH = "THISMONTH",
@@ -2329,6 +2345,10 @@ declare module "sap/m/library" {
      * The range will end in a date selected from a calendar.
      */
     TO = "TO",
+    /**
+     * The range will end in a date and time selected from a calendar and time picker.
+     */
+    TODATETIME = "TODATETIME",
     /**
      * The date will be the day of selection.
      */
@@ -4681,7 +4701,7 @@ declare module "sap/m/App" {
 declare module "sap/m/Avatar" {
   import { default as Control, $ControlSettings } from "sap/ui/core/Control";
 
-  import { ID, URI, CSSSize } from "sap/ui/core/library";
+  import { ID, aria, URI, CSSSize } from "sap/ui/core/library";
 
   import Event from "sap/ui/base/Event";
 
@@ -4892,6 +4912,25 @@ declare module "sap/m/Avatar" {
      */
     getAriaDescribedBy(): ID[];
     /**
+     * @SINCE 1.99.0
+     *
+     * Gets current value of property {@link #getAriaHasPopup ariaHasPopup}.
+     *
+     * Specifies the value of the `aria-haspopup` attribute
+     *
+     * If the value is `None`, the attribute will not be rendered. Otherwise it will be rendered with the selected
+     * value.
+     *
+     * NOTE: Use this property only when an avatar is related to a popover/popup. The value needs to be equal
+     * to the main/root role of the popup - e.g. dialog, menu or list (examples: if you have dialog -> dialog,
+     * if you have menu -> menu; if you have list -> list; if you have dialog containing a list -> dialog).
+     * Do not use it, if you open a standard sap.m.Dialog, MessageBox or other type of dialogs displayed as
+     * on overlay over the application.
+     *
+     * Default value is `None`.
+     */
+    getAriaHasPopup(): aria.HasPopup | keyof typeof aria.HasPopup;
+    /**
      * Returns array of IDs of the elements which are the current targets of the association {@link #getAriaLabelledBy
      * ariaLabelledBy}.
      */
@@ -5052,6 +5091,32 @@ declare module "sap/m/Avatar" {
        */
       vAriaLabelledBy: int | ID | Control
     ): ID;
+    /**
+     * @SINCE 1.99.0
+     *
+     * Sets a new value for property {@link #getAriaHasPopup ariaHasPopup}.
+     *
+     * Specifies the value of the `aria-haspopup` attribute
+     *
+     * If the value is `None`, the attribute will not be rendered. Otherwise it will be rendered with the selected
+     * value.
+     *
+     * NOTE: Use this property only when an avatar is related to a popover/popup. The value needs to be equal
+     * to the main/root role of the popup - e.g. dialog, menu or list (examples: if you have dialog -> dialog,
+     * if you have menu -> menu; if you have list -> list; if you have dialog containing a list -> dialog).
+     * Do not use it, if you open a standard sap.m.Dialog, MessageBox or other type of dialogs displayed as
+     * on overlay over the application.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `None`.
+     */
+    setAriaHasPopup(
+      /**
+       * New value for property `ariaHasPopup`
+       */
+      sAriaHasPopup?: aria.HasPopup | keyof typeof aria.HasPopup
+    ): this;
     /**
      * Sets a new value for property {@link #getBackgroundColor backgroundColor}.
      *
@@ -5375,6 +5440,24 @@ declare module "sap/m/Avatar" {
      * **Note:** This property doesn't take effect if `sap.m.Avatar` has a `press` handler.
      */
     decorative?: boolean | PropertyBindingInfo;
+
+    /**
+     * @SINCE 1.99.0
+     *
+     * Specifies the value of the `aria-haspopup` attribute
+     *
+     * If the value is `None`, the attribute will not be rendered. Otherwise it will be rendered with the selected
+     * value.
+     *
+     * NOTE: Use this property only when an avatar is related to a popover/popup. The value needs to be equal
+     * to the main/root role of the popup - e.g. dialog, menu or list (examples: if you have dialog -> dialog,
+     * if you have menu -> menu; if you have list -> list; if you have dialog containing a list -> dialog).
+     * Do not use it, if you open a standard sap.m.Dialog, MessageBox or other type of dialogs displayed as
+     * on overlay over the application.
+     */
+    ariaHasPopup?:
+      | (aria.HasPopup | keyof typeof aria.HasPopup)
+      | PropertyBindingInfo;
 
     /**
      * A `sap.m.LightBox` instance, that will be opened automatically when the user interacts with the `Avatar`
@@ -16089,6 +16172,25 @@ declare module "sap/m/DateTimePicker" {
      */
     getShowCurrentTimeButton(): boolean;
     /**
+     * @SINCE 1.99
+     *
+     * Gets current value of property {@link #getShowTimezone showTimezone}.
+     *
+     * Determines whether to show the timezone or not.
+     */
+    getShowTimezone(): boolean;
+    /**
+     * @SINCE 1.99
+     *
+     * Gets current value of property {@link #getTimezone timezone}.
+     *
+     * The IANA timezone ID, e.g `"Europe/Berlin"`. Date and time are displayed in this timezone. The `value`
+     * property string is treated as if it is formatted in this timezone. However, the `dateValue` property
+     * is a JS Date object, which is the same point in time as the `value`, but in the local timezone. Thus,
+     * it is adjusted when the `timezone` changes.
+     */
+    getTimezone(): string;
+    /**
      * @SINCE 1.56
      *
      * Sets a new value for property {@link #getMinutesStep minutesStep}.
@@ -16141,6 +16243,39 @@ declare module "sap/m/DateTimePicker" {
        */
       bShowCurrentTimeButton?: boolean
     ): this;
+    /**
+     * @SINCE 1.99
+     *
+     * Sets a new value for property {@link #getShowTimezone showTimezone}.
+     *
+     * Determines whether to show the timezone or not.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     */
+    setShowTimezone(
+      /**
+       * New value for property `showTimezone`
+       */
+      bShowTimezone: boolean
+    ): this;
+    /**
+     * @SINCE 1.99
+     *
+     * Sets a new value for property {@link #getTimezone timezone}.
+     *
+     * The IANA timezone ID, e.g `"Europe/Berlin"`. Date and time are displayed in this timezone. The `value`
+     * property string is treated as if it is formatted in this timezone. However, the `dateValue` property
+     * is a JS Date object, which is the same point in time as the `value`, but in the local timezone. Thus,
+     * it is adjusted when the `timezone` changes.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     */
+    setTimezone(
+      /**
+       * New value for property `timezone`
+       */
+      sTimezone: string
+    ): this;
   }
 
   export interface $DateTimePickerSettings extends $DatePickerSettings {
@@ -16166,6 +16301,23 @@ declare module "sap/m/DateTimePicker" {
      * Determines whether there is a shortcut navigation to current time.
      */
     showCurrentTimeButton?: boolean | PropertyBindingInfo;
+
+    /**
+     * @SINCE 1.99
+     *
+     * Determines whether to show the timezone or not.
+     */
+    showTimezone?: boolean | PropertyBindingInfo;
+
+    /**
+     * @SINCE 1.99
+     *
+     * The IANA timezone ID, e.g `"Europe/Berlin"`. Date and time are displayed in this timezone. The `value`
+     * property string is treated as if it is formatted in this timezone. However, the `dateValue` property
+     * is a JS Date object, which is the same point in time as the `value`, but in the local timezone. Thus,
+     * it is adjusted when the `timezone` changes.
+     */
+    timezone?: string | PropertyBindingInfo;
   }
 }
 
@@ -18164,7 +18316,11 @@ declare module "sap/m/DynamicDateFormat" {
       /**
        * String value to be parsed
        */
-      sValue: string
+      sValue: string,
+      /**
+       * String value of the key we will parse for
+       */
+      sKey: string
     ): object;
   }
 }
@@ -18677,11 +18833,12 @@ declare module "sap/m/DynamicDateRange" {
      * Array of standard and custom option keys
      *
      * Default value is `["DATE", "TODAY", "YESTERDAY", "TOMORROW", "FIRSTDAYWEEK", "LASTDAYWEEK", "FIRSTDAYMONTH",
-     * "LASTDAYMONTH", "FIRSTDAYQUARTER", "LASTDAYQUARTER", "FIRSTDAYYEAR", "LASTDAYYEAR", "DATERANGE", "FROM",
-     * "TO", "YEARTODATE", "DATETOYEAR", "LASTDAYS", "LASTWEEKS", "LASTMONTHS", "LASTQUARTERS", "LASTYEARS",
-     * "NEXTDAYS", "NEXTWEEKS", "NEXTMONTHS", "NEXTQUARTERS", "NEXTYEARS", "TODAYFROMTO", "THISWEEK", "LASTWEEK",
-     * "NEXTWEEK", "SPECIFICMONTH", "THISMONTH", "LASTMONTH", "NEXTMONTH", "THISQUARTER", "LASTQUARTER", "NEXTQUARTER",
-     * "QUARTER1", "QUARTER2", "QUARTER3", "QUARTER4", "THISYEAR", "LASTYEAR", "NEXTYEAR"]`.
+     * "LASTDAYMONTH", "FIRSTDAYQUARTER", "LASTDAYQUARTER", "FIRSTDAYYEAR", "LASTDAYYEAR", "DATERANGE", "DATETIMERANGE",
+     * "FROM", "TO", "FROMDATETIME", "TODATETIME", "YEARTODATE", "DATETOYEAR", "LASTDAYS", "LASTWEEKS", "LASTMONTHS",
+     * "LASTQUARTERS", "LASTYEARS", "NEXTDAYS", "NEXTWEEKS", "NEXTMONTHS", "NEXTQUARTERS", "NEXTYEARS", "TODAYFROMTO",
+     * "THISWEEK", "LASTWEEK", "NEXTWEEK", "SPECIFICMONTH", "SPECIFICMONTHINYEAR", "THISMONTH", "LASTMONTH",
+     * "NEXTMONTH", "THISQUARTER", "LASTQUARTER", "NEXTQUARTER", "QUARTER1", "QUARTER2", "QUARTER3", "QUARTER4",
+     * "THISYEAR", "LASTYEAR", "NEXTYEAR", "DATETIME"]`.
      */
     getOptions(): string[];
     /**
@@ -18875,11 +19032,12 @@ declare module "sap/m/DynamicDateRange" {
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
      * Default value is `["DATE", "TODAY", "YESTERDAY", "TOMORROW", "FIRSTDAYWEEK", "LASTDAYWEEK", "FIRSTDAYMONTH",
-     * "LASTDAYMONTH", "FIRSTDAYQUARTER", "LASTDAYQUARTER", "FIRSTDAYYEAR", "LASTDAYYEAR", "DATERANGE", "FROM",
-     * "TO", "YEARTODATE", "DATETOYEAR", "LASTDAYS", "LASTWEEKS", "LASTMONTHS", "LASTQUARTERS", "LASTYEARS",
-     * "NEXTDAYS", "NEXTWEEKS", "NEXTMONTHS", "NEXTQUARTERS", "NEXTYEARS", "TODAYFROMTO", "THISWEEK", "LASTWEEK",
-     * "NEXTWEEK", "SPECIFICMONTH", "THISMONTH", "LASTMONTH", "NEXTMONTH", "THISQUARTER", "LASTQUARTER", "NEXTQUARTER",
-     * "QUARTER1", "QUARTER2", "QUARTER3", "QUARTER4", "THISYEAR", "LASTYEAR", "NEXTYEAR"]`.
+     * "LASTDAYMONTH", "FIRSTDAYQUARTER", "LASTDAYQUARTER", "FIRSTDAYYEAR", "LASTDAYYEAR", "DATERANGE", "DATETIMERANGE",
+     * "FROM", "TO", "FROMDATETIME", "TODATETIME", "YEARTODATE", "DATETOYEAR", "LASTDAYS", "LASTWEEKS", "LASTMONTHS",
+     * "LASTQUARTERS", "LASTYEARS", "NEXTDAYS", "NEXTWEEKS", "NEXTMONTHS", "NEXTQUARTERS", "NEXTYEARS", "TODAYFROMTO",
+     * "THISWEEK", "LASTWEEK", "NEXTWEEK", "SPECIFICMONTH", "SPECIFICMONTHINYEAR", "THISMONTH", "LASTMONTH",
+     * "NEXTMONTH", "THISQUARTER", "LASTQUARTER", "NEXTQUARTER", "QUARTER1", "QUARTER2", "QUARTER3", "QUARTER4",
+     * "THISYEAR", "LASTYEAR", "NEXTYEAR", "DATETIME"]`.
      */
     setOptions(
       /**
@@ -27094,6 +27252,17 @@ declare module "sap/m/HeaderContainer" {
      */
     getContent(): Control[];
     /**
+     * @SINCE 1.99
+     * @EXPERIMENTAL (since 1.99)
+     *
+     * Gets current value of property {@link #getGridLayout gridLayout}.
+     *
+     * Enables grid layout in mobile view.
+     *
+     * Default value is `false`.
+     */
+    getGridLayout(): boolean;
+    /**
      * Gets current value of property {@link #getHeight height}.
      *
      * The height of the whole HeaderContainer. If not specified, it is rendered as 'auto' in horizontal orientation
@@ -27230,6 +27399,24 @@ declare module "sap/m/HeaderContainer" {
        * New value for property `backgroundDesign`
        */
       sBackgroundDesign?: BackgroundDesign | keyof typeof BackgroundDesign
+    ): this;
+    /**
+     * @SINCE 1.99
+     * @EXPERIMENTAL (since 1.99)
+     *
+     * Sets a new value for property {@link #getGridLayout gridLayout}.
+     *
+     * Enables grid layout in mobile view.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `false`.
+     */
+    setGridLayout(
+      /**
+       * New value for property `gridLayout`
+       */
+      bGridLayout?: boolean
     ): this;
     /**
      * Sets a new value for property {@link #getHeight height}.
@@ -27409,6 +27596,14 @@ declare module "sap/m/HeaderContainer" {
      * and as '100%' in vertical orientation.
      */
     height?: CSSSize | PropertyBindingInfo;
+
+    /**
+     * @SINCE 1.99
+     * @EXPERIMENTAL (since 1.99)
+     *
+     * Enables grid layout in mobile view.
+     */
+    gridLayout?: boolean | PropertyBindingInfo;
 
     /**
      * Content to add to HeaderContainer.
@@ -30430,9 +30625,9 @@ declare module "sap/m/IllustratedMessageType" {
      */
     SimpleCalendar = "sapIllus-SimpleCalendar",
     /**
-     * "Simple Checkmark" illustration type.
+     * "Simple CheckMark" illustration type.
      */
-    SimpleCheckmark = "sapIllus-SimpleCheckmark",
+    SimpleCheckMark = "sapIllus-SimpleCheckMark",
     /**
      * "Simple Connection" illustration type.
      */
@@ -30482,6 +30677,18 @@ declare module "sap/m/IllustratedMessageType" {
      */
     SortColumn = "sapIllus-SortColumn",
     /**
+     * "Success Balloon" illustration type.
+     */
+    SuccessBalloon = "sapIllus-SuccessBalloon",
+    /**
+     * "Success CheckMark" illustration type.
+     */
+    SuccessCheckMark = "sapIllus-SuccessCheckMark",
+    /**
+     * "Success HighFive" illustration type.
+     */
+    SuccessHighFive = "sapIllus-SuccessHighFive",
+    /**
      * "Success Screen" illustration type.
      */
     SuccessScreen = "sapIllus-SuccessScreen",
@@ -30493,6 +30700,10 @@ declare module "sap/m/IllustratedMessageType" {
      * "Unable To Load" illustration type.
      */
     UnableToLoad = "sapIllus-UnableToLoad",
+    /**
+     * "Unable To Load Image" illustration type.
+     */
+    UnableToLoadImage = "sapIllus-UnableToLoadImage",
     /**
      * "Unable To Upload" illustration type.
      */
@@ -33844,7 +34055,7 @@ declare module "sap/m/Input" {
        * Ontap event.
        */
       oEvent: jQuery.Event
-    ): Boolean;
+    ): boolean;
     /**
      * @SINCE 1.64
      * @EXPERIMENTAL (since 1.64)
@@ -35046,6 +35257,413 @@ declare module "sap/m/InputBase" {
   }
 }
 
+declare module "sap/m/InputBaseRenderer" {
+  import RenderManager from "sap/ui/core/RenderManager";
+
+  import InputBase from "sap/m/InputBase";
+
+  /**
+   * InputBase renderer.
+   */
+  interface InputBaseRenderer {
+    /**
+     * This method is reserved for derived class to set width inline style
+     */
+    addControlWidth(
+      /**
+       * The RenderManager that can be used for writing to the render output buffer.
+       */
+      oRm: RenderManager,
+      /**
+       * An object representation of the control that should be rendered.
+       */
+      oControl: InputBase
+    ): void;
+    /**
+     * Add cursor class to input container.
+     */
+    addCursorClass(
+      /**
+       * The RenderManager that can be used for writing to the render output buffer.
+       */
+      oRm: RenderManager,
+      /**
+       * An object representation of the control that should be rendered.
+       */
+      oControl: InputBase
+    ): void;
+    /**
+     * This method is reserved for derived classes to add extra classes for input element.
+     */
+    addInnerClasses(
+      /**
+       * The RenderManager that can be used for writing to the render output buffer.
+       */
+      oRm: RenderManager,
+      /**
+       * An object representation of the control that should be rendered.
+       */
+      oControl: InputBase
+    ): void;
+    /**
+     * This method is reserved for derived classes to add extra styles for input element.
+     */
+    addInnerStyles(
+      /**
+       * The RenderManager that can be used for writing to the render output buffer.
+       */
+      oRm: RenderManager,
+      /**
+       * An object representation of the control that should be rendered.
+       */
+      oControl: InputBase
+    ): void;
+    /**
+     * This method is reserved for derived classes to add extra classes for input container.
+     */
+    addOuterClasses(
+      /**
+       * The RenderManager that can be used for writing to the render output buffer.
+       */
+      oRm: RenderManager,
+      /**
+       * An object representation of the control that should be rendered.
+       */
+      oControl: InputBase
+    ): void;
+    /**
+     * This method is reserved for derived class to add extra styles for input container.
+     */
+    addOuterStyles(
+      /**
+       * The RenderManager that can be used for writing to the render output buffer.
+       */
+      oRm: RenderManager,
+      /**
+       * An object representation of the control that should be rendered.
+       */
+      oControl: InputBase
+    ): void;
+    /**
+     * Add a padding class to input container. May be overwritten by subclasses.
+     */
+    addPaddingClass(
+      /**
+       * The RenderManager that can be used for writing to the render output buffer.
+       */
+      oRm: RenderManager,
+      /**
+       * An object representation of the control that should be rendered.
+       */
+      oControl: InputBase
+    ): void;
+    /**
+     * @deprecated
+     *
+     * Adds custom placeholder classes, if native placeholder is not used. To be overwritten by subclasses.
+     * Note that this method should not be used anymore as native placeholder is used on all browsers
+     */
+    addPlaceholderClasses(
+      /**
+       * The RenderManager that can be used for writing to the render output buffer.
+       */
+      oRm: RenderManager,
+      /**
+       * An object representation of the control that should be rendered.
+       */
+      oControl: InputBase
+    ): void;
+    /**
+     * @deprecated
+     *
+     * This method is reserved for derived classes to add extra styles for the placeholder, if rendered as label.
+     */
+    addPlaceholderStyles(
+      /**
+       * The RenderManager that can be used for writing to the render output buffer.
+       */
+      oRm: RenderManager,
+      /**
+       * An object representation of the control that should be rendered.
+       */
+      oControl: InputBase
+    ): void;
+    /**
+     * Add the CSS value state classes to the control's root element using the provided {@link sap.ui.core.RenderManager}.
+     * To be overwritten by subclasses.
+     */
+    addValueStateClasses(
+      /**
+       * The RenderManager that can be used for writing to the render output buffer.
+       */
+      oRm: RenderManager,
+      /**
+       * An object representation of the control that should be rendered.
+       */
+      oControl: InputBase
+    ): void;
+    /**
+     * This method is reserved for derived classes to add extra styles for input element.
+     */
+    addWrapperStyles(
+      /**
+       * The RenderManager that can be used for writing to the render output buffer.
+       */
+      oRm: RenderManager,
+      /**
+       * An object representation of the control that should be rendered.
+       */
+      oControl: InputBase
+    ): void;
+    /**
+     * Write the closing tag name of the input.
+     */
+    closeInputTag(
+      /**
+       * The RenderManager that can be used for writing to the render output buffer.
+       */
+      oRm: RenderManager,
+      /**
+       * An object representation of the control that should be rendered.
+       */
+      oControl: InputBase
+    ): void;
+    /**
+     * Ends opened input tag.
+     */
+    endInputTag(
+      /**
+       * The RenderManager that can be used for writing to the render output buffer.
+       */
+      oRm: RenderManager,
+      /**
+       * An object representation of the control that should be rendered.
+       */
+      oControl: InputBase
+    ): void;
+    /**
+     * Returns the accessibility state of the control. Hook for the subclasses.
+     */
+    getAccessibilityState(
+      /**
+       * an object representation of the control.
+       */
+      oControl: InputBase
+    ): Object;
+    /**
+     * Returns the inner aria describedby ids for the accessibility. Hook for the subclasses.
+     */
+    getAriaDescribedBy(
+      /**
+       * an object representation of the control.
+       */
+      oControl: InputBase
+    ): string | undefined;
+    /**
+     * Returns the inner aria labelledby ids for the accessibility. Hook for the subclasses.
+     */
+    getAriaLabelledBy(
+      /**
+       * an object representation of the control.
+       */
+      oControl: InputBase
+    ): string | undefined;
+    /**
+     * Returns aria accessibility role for the control. Hook for the subclasses.
+     */
+    getAriaRole(
+      /**
+       * an object representation of the control
+       */
+      oControl: InputBase
+    ): string;
+    /**
+     * Returns the inner aria describedby announcement texts for the accessibility. Hook for the subclasses.
+     */
+    getDescribedByAnnouncement(
+      /**
+       * an object representation of the control.
+       */
+      oControl: InputBase
+    ): string;
+    /**
+     * Defines the ID suffix of the inner element
+     */
+    getInnerSuffix(): string;
+    /**
+     * Returns the inner aria labelledby announcement texts for the accessibility. Hook for the subclasses.
+     */
+    getLabelledByAnnouncement(
+      /**
+       * an object representation of the control.
+       */
+      oControl: InputBase
+    ): string;
+    /**
+     * Write the opening tag name of the input.
+     */
+    openInputTag(
+      /**
+       * The RenderManager that can be used for writing to the render output buffer.
+       */
+      oRm: RenderManager,
+      /**
+       * An object representation of the control that should be rendered.
+       */
+      oControl: InputBase
+    ): void;
+    /**
+     * This method is reserved for derived classes to prepend inner content.
+     */
+    prependInnerContent(
+      /**
+       * The RenderManager that can be used for writing to the render output buffer.
+       */
+      oRm: RenderManager,
+      /**
+       * An object representation of the control that should be rendered.
+       */
+      oControl: InputBase
+    ): void;
+    /**
+     * Renders the hidden aria labelledby node for the accessibility. Hook for the subclasses.
+     */
+    renderAriaDescribedBy(
+      /**
+       * The RenderManager that can be used for writing to the render output buffer.
+       */
+      oRm: RenderManager,
+      /**
+       * An object representation of the control that should be rendered.
+       */
+      oControl: InputBase
+    ): void;
+    /**
+     * Renders the hidden aria labelledby node for the accessibility. Hook for the subclasses.
+     */
+    renderAriaLabelledBy(
+      /**
+       * The RenderManager that can be used for writing to the render output buffer.
+       */
+      oRm: RenderManager,
+      /**
+       * An object representation of the control that should be rendered.
+       */
+      oControl: InputBase
+    ): void;
+    /**
+     * Renders the hidden aria describedby and errormessage nodes for the accessibility.
+     */
+    renderValueStateAccDom(
+      /**
+       * The RenderManager that can be used for writing to the render output buffer.
+       */
+      oRm: RenderManager,
+      /**
+       * An object representation of the control that should be rendered.
+       */
+      oControl: InputBase
+    ): void;
+    /**
+     * Writes the accessibility state of the control. Hook for the subclasses.
+     */
+    writeAccessibilityState(
+      /**
+       * The RenderManager that can be used for writing to the render output buffer.
+       */
+      oRm: RenderManager,
+      /**
+       * An object representation of the control that should be rendered.
+       */
+      oControl: InputBase
+    ): void;
+    /**
+     * Write the decorations of the input - description and value-help icon.
+     */
+    writeDecorations(
+      /**
+       * The RenderManager that can be used for writing to the render output buffer.
+       */
+      oRm: RenderManager,
+      /**
+       * An object representation of the control that should be rendered.
+       */
+      oControl: InputBase
+    ): void;
+    /**
+     * Renders icons from the icon aggregations.
+     */
+    writeIcons(
+      /**
+       * The RenderManager that can be used for writing to the render output buffer.
+       */
+      oRm: RenderManager,
+      /**
+       * An object representation of the control that should be rendered.
+       */
+      oControl: InputBase,
+      /**
+       * An aggregation from which the icon should be rendered - begin or end.
+       */
+      sPosition: string
+    ): void;
+    /**
+     * This method is reserved for derived classes to add extra attributes for the input element.
+     */
+    writeInnerAttributes(
+      /**
+       * The RenderManager that can be used for writing to the render output buffer.
+       */
+      oRm: RenderManager,
+      /**
+       * An object representation of the control that should be rendered.
+       */
+      oControl: InputBase
+    ): void;
+    /**
+     * Write the value of the input.
+     */
+    writeInnerContent(
+      /**
+       * The RenderManager that can be used for writing to the render output buffer.
+       */
+      oRm: RenderManager,
+      /**
+       * An object representation of the control that should be rendered.
+       */
+      oControl: InputBase
+    ): void;
+    /**
+     * Write the value of the input.
+     */
+    writeInnerValue(
+      /**
+       * The RenderManager that can be used for writing to the render output buffer.
+       */
+      oRm: RenderManager,
+      /**
+       * An object representation of the control that should be rendered.
+       */
+      oControl: InputBase
+    ): void;
+    /**
+     * This method is reserved for derived class to add extra attributes for input container.
+     */
+    writeOuterAttributes(
+      /**
+       * The RenderManager that can be used for writing to the render output buffer.
+       */
+      oRm: RenderManager,
+      /**
+       * An object representation of the control that should be rendered.
+       */
+      oControl: InputBase
+    ): void;
+  }
+  const InputBaseRenderer: InputBaseRenderer;
+  export default InputBaseRenderer;
+}
+
 declare module "sap/m/InputListItem" {
   import {
     default as ListItemBase,
@@ -35273,6 +35891,105 @@ declare module "sap/m/InputListItem" {
      */
     content?: Control[] | Control | AggregationBindingInfo;
   }
+}
+
+declare module "sap/m/InputRenderer" {
+  import RenderManager from "sap/ui/core/RenderManager";
+
+  import Input from "sap/m/Input";
+
+  /**
+   * Input renderer.
+   *
+   * InputRenderer extends the InputBaseRenderer
+   */
+  interface InputRenderer {
+    /**
+     * Adds inner css classes to the input field
+     */
+    addInnerClasses(
+      /**
+       * the RenderManager that can be used for writing to the render output buffer
+       */
+      oRm: RenderManager,
+      /**
+       * an object representation of the control that should be rendered
+       */
+      oControl: Input
+    ): void;
+    /**
+     * Adds control specific class
+     */
+    addOuterClasses(
+      /**
+       * the RenderManager that can be used for writing to the render output buffer
+       */
+      oRm: RenderManager,
+      /**
+       * an object representation of the control that should be rendered
+       */
+      oControl: Input
+    ): void;
+    /**
+     * Adds extra styles to the wrapper of the input field.
+     */
+    addWrapperStyles(
+      /**
+       * The RenderManager that can be used for writing to the render output buffer.
+       */
+      oRm: RenderManager,
+      /**
+       * An object representation of the control that should be rendered.
+       */
+      oControl: Input
+    ): void;
+    /**
+     * Returns the inner aria describedby ids for the accessibility.
+     */
+    getAriaDescribedBy(
+      /**
+       * an object representation of the control.
+       */
+      oControl: Input
+    ): string | undefined;
+    /**
+     * Returns aria accessibility role for the control. Hook for the subclasses.
+     */
+    getAriaRole(
+      /**
+       * an object representation of the control
+       */
+      oControl: Input
+    ): string;
+    /**
+     * Write the decorations of the input - description and value-help icon.
+     */
+    writeDecorations(
+      /**
+       * The RenderManager that can be used for writing to the render output buffer.
+       */
+      oRm: RenderManager,
+      /**
+       * An object representation of the control that should be rendered.
+       */
+      oControl: Input
+    ): void;
+    /**
+     * add extra attributes to Input
+     */
+    writeInnerAttributes(
+      /**
+       * the RenderManager that can be used for writing to the render output buffer
+       */
+      oRm: RenderManager,
+      /**
+       * an object representation of the control that should be rendered
+       */
+      oControl: Input
+    ): void;
+  }
+  const InputRenderer: InputRenderer;
+  export default InputRenderer;
 }
 
 declare module "sap/m/InstanceManager" {
@@ -36009,7 +36726,7 @@ declare module "sap/m/Label" {
     showColon?: boolean | PropertyBindingInfo;
 
     /**
-     * Association to the labeled control. By default the label set the for attribute to the ID of the labeled
+     * Association to the labelled control. By default, the label sets the for attribute to the ID of the labelled
      * control. This can be changed by implementing the function getIdForLabel on the labelled control.
      */
     labelFor?: Control | string;
@@ -36378,7 +37095,7 @@ declare module "sap/m/LightBoxItem" {
       /**
        * The image subtitle
        */
-      subtitleText: string
+      sSubtitleText: string
     ): this;
     /**
      * Sets the title of the image.
@@ -39267,7 +39984,7 @@ declare module "sap/m/ListBase" {
        * This callback function is called with two parameters(swipedListItem and swipedContent) after swipe-out
        * animation is finished.
        */
-      oCallback: any
+      callback: Function
     ): this;
     /**
      * Unbinds aggregation {@link #getItems items} from model data.
@@ -40341,6 +41058,15 @@ declare module "sap/m/MaskInput" {
    * The `sap.m.MaskInput` control allows users to easily enter data in a certain format and in a fixed-width
    * input (for example: date, time, phone number, credit card number, currency, IP address, MAC address,
    * and others).
+   *
+   * When focused, the masked input field is formatted and prefilled. The `placeholderSymbol` property value
+   * is reserved for a placeholder. The value that has to be entered in this field is in the `mask` property
+   * value format where every symbol corresponds to a rule. A rule is a set of characters that are allowed
+   * for their particular position. Symbols that do not have a rule are immutable characters and are part
+   * of the value formatting.
+   *
+   *  Descriptive text as `placeholder` property value should be added, in order guide users what
+   * input is expected based on the particular control configuration.
    */
   export default class MaskInput extends InputBase {
     /**
@@ -45055,6 +45781,8 @@ declare module "sap/m/MessagePopover" {
      */
     getAsyncURLHandler(): any;
     /**
+     * @SINCE 1.73
+     *
      * Gets current value of property {@link #getGroupItems groupItems}.
      *
      * Defines whether the MessageItems are grouped or not.
@@ -45181,6 +45909,8 @@ declare module "sap/m/MessagePopover" {
       oAsyncURLHandler?: any
     ): this;
     /**
+     * @SINCE 1.73
+     *
      * Sets a new value for property {@link #getGroupItems groupItems}.
      *
      * Defines whether the MessageItems are grouped or not.
@@ -45280,6 +46010,8 @@ declare module "sap/m/MessagePopover" {
     initiallyExpanded?: boolean | PropertyBindingInfo;
 
     /**
+     * @SINCE 1.73
+     *
      * Defines whether the MessageItems are grouped or not.
      */
     groupItems?: boolean | PropertyBindingInfo;
@@ -52001,6 +52733,9 @@ declare module "sap/m/ObjectHeader" {
      *
      * Determines the alternative text of the `ObjectHeader` icon. The text is displayed if the image for the
      * icon is not available, or cannot be displayed.
+     *
+     * **Note:** Provide an empty string value for the `iconAlt` property in case you want to use the icon for
+     * decoration only.
      */
     getIconAlt(): string;
     /**
@@ -52591,18 +53326,13 @@ declare module "sap/m/ObjectHeader" {
       bIconActive?: boolean
     ): this;
     /**
-     * Sets a new value for property {@link #getIconAlt iconAlt}.
-     *
-     * Determines the alternative text of the `ObjectHeader` icon. The text is displayed if the image for the
-     * icon is not available, or cannot be displayed.
-     *
-     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     * Sets the alternative text of the `ObjectHeader` icon.
      */
     setIconAlt(
       /**
-       * New value for property `iconAlt`
+       * the alternative icon text
        */
-      sIconAlt?: string
+      sIconAlt: boolean
     ): this;
     /**
      * Sets a new value for property {@link #getIconDensityAware iconDensityAware}.
@@ -53014,6 +53744,9 @@ declare module "sap/m/ObjectHeader" {
     /**
      * Determines the alternative text of the `ObjectHeader` icon. The text is displayed if the image for the
      * icon is not available, or cannot be displayed.
+     *
+     * **Note:** Provide an empty string value for the `iconAlt` property in case you want to use the icon for
+     * decoration only.
      */
     iconAlt?: string | PropertyBindingInfo;
 
@@ -56518,15 +57251,15 @@ declare module "sap/m/p13n/GroupPanel" {
     /**
      * The unique key of the item
      */
-    name: String;
+    name: string;
     /**
      * The label describing the personalization item
      */
-    label: String;
+    label: string;
     /**
      * Defines the grouping state of the personalization item
      */
-    grouped: Boolean;
+    grouped: boolean;
   };
 
   /**
@@ -57247,7 +57980,7 @@ declare module "sap/m/p13n/SelectionPanel" {
       /**
        * An array containing the personalization state that is represented by the `SelectionPanel`.
        */
-      aP13nData: Item
+      aP13nData: Item[]
     ): void;
     /**
      * Sets a new value for property {@link #getShowHeader showHeader}.
@@ -57307,19 +58040,19 @@ declare module "sap/m/p13n/SortPanel" {
     /**
      * The unique key of the item
      */
-    name: String;
+    name: string;
     /**
      * The label describing the personalization item
      */
-    label: String;
+    label: string;
     /**
      * Defines the sorting state of the personalization item
      */
-    sorted: Boolean;
+    sorted: boolean;
     /**
      * Defines the descending state of the personalization item
      */
-    descending: Boolean;
+    descending: boolean;
   };
 
   /**
@@ -67037,6 +67770,8 @@ declare module "sap/m/PlanningCalendar" {
      */
     getCustomAppointmentsSorterCallback(): appointmentsSorterCallback;
     /**
+     * @SINCE 1.87
+     *
      * Getter for the end point in time of the shown interval
      */
     getEndDate(): Date;
@@ -76556,12 +77291,7 @@ declare module "sap/m/RangeSlider" {
     /**
      * Updates values of the advanced tooltips.
      */
-    updateAdvancedTooltipDom(
-      /**
-       * The new value
-       */
-      sNewValue: string
-    ): void;
+    updateAdvancedTooltipDom(): void;
   }
 
   export interface $RangeSliderSettings extends $SliderSettings {
@@ -93563,6 +94293,18 @@ declare module "sap/m/SinglePlanningCalendar" {
      */
     getLegend(): ID;
     /**
+     * @SINCE 1.99
+     *
+     * Gets current value of property {@link #getScaleFactor scaleFactor}.
+     *
+     * Determines scale factor for the appointments.
+     *
+     * Acceptable range is from 1 to 6.
+     *
+     * Default value is `1`.
+     */
+    getScaleFactor(): float;
+    /**
      * @SINCE 1.62
      *
      * Holds the selected appointments. If no appointments are selected, an empty array is returned.
@@ -93940,6 +94682,25 @@ declare module "sap/m/SinglePlanningCalendar" {
       oLegend: ID | PlanningCalendarLegend
     ): this;
     /**
+     * @SINCE 1.99
+     *
+     * Sets a new value for property {@link #getScaleFactor scaleFactor}.
+     *
+     * Determines scale factor for the appointments.
+     *
+     * Acceptable range is from 1 to 6.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `1`.
+     */
+    setScaleFactor(
+      /**
+       * New value for property `scaleFactor`
+       */
+      fScaleFactor?: float
+    ): this;
+    /**
      * Sets the associated {@link #getSelectedView selectedView}.
      */
     setSelectedView(
@@ -94065,6 +94826,15 @@ declare module "sap/m/SinglePlanningCalendar" {
     stickyMode?:
       | (PlanningCalendarStickyMode | keyof typeof PlanningCalendarStickyMode)
       | PropertyBindingInfo;
+
+    /**
+     * @SINCE 1.99
+     *
+     * Determines scale factor for the appointments.
+     *
+     * Acceptable range is from 1 to 6.
+     */
+    scaleFactor?: float | PropertyBindingInfo;
 
     /**
      * @SINCE 1.64
@@ -97040,8 +97810,8 @@ declare module "sap/m/SplitContainer" {
        * NOTE: it depends on the transition function how the object should be structured and which parameters
        * are actually used to influence the transition.
        */
-      oTransitionParameter: object
-    ): this;
+      oTransitionParameters: object
+    ): void;
     /**
      * Navigates back to the previous master page which is found in the history.
      */
@@ -97071,8 +97841,8 @@ declare module "sap/m/SplitContainer" {
        * NOTE: it depends on the transition function how the object should be structured and which parameters
        * are actually used to influence the transition.
        */
-      oTransitionParameter: object
-    ): this;
+      oTransitionParameters: object
+    ): void;
     /**
      * @SINCE 1.10.0
      *
@@ -97118,7 +97888,7 @@ declare module "sap/m/SplitContainer" {
        * are actually used to influence the transition.
        */
       oTransitionParameters: object
-    ): this;
+    ): void;
     /**
      * Navigates back to the initial/top level of Detail (this is the element aggregated as initialPage, or
      * the first added element). NOTE: If already on the initial page, nothing happens. The transition effect
@@ -97150,8 +97920,8 @@ declare module "sap/m/SplitContainer" {
        * NOTE: it depends on the transition function how the object should be structured and which parameters
        * are actually used to influence the transition.
        */
-      oTransitionParameter: object
-    ): Control;
+      oTransitionParameters: object
+    ): void;
     /**
      * Navigates back to the initial/top level of Master (this is the element aggregated as "initialPage", or
      * the first added element). NOTE: If already on the initial page, nothing happens. The transition effect
@@ -97183,8 +97953,8 @@ declare module "sap/m/SplitContainer" {
        * NOTE: it depends on the transition function how the object should be structured and which parameters
        * are actually used to influence the transition.
        */
-      oTransitionParameter: object
-    ): Control;
+      oTransitionParameters: object
+    ): void;
     /**
      * Destroys all the detailPages in the aggregation {@link #getDetailPages detailPages}.
      */
@@ -97692,7 +98462,7 @@ declare module "sap/m/SplitContainer" {
        * The ID of the page that needs to be fetched.
        */
       sId: string
-    ): Control;
+    ): Control | null;
     /**
      * Gets content of aggregation {@link #getDetailPages detailPages}.
      *
@@ -97744,7 +98514,7 @@ declare module "sap/m/SplitContainer" {
        * The ID of the page that needs to be fetched
        */
       sId: string
-    ): Control;
+    ): Control | null;
     /**
      * Gets content of aggregation {@link #getMasterPages masterPages}.
      *
@@ -97774,13 +98544,13 @@ declare module "sap/m/SplitContainer" {
       /**
        * The ID of the page that needs to be fetched
        */
-      sId: string,
+      pageId: string,
       /**
        * If the page with given ID should be fetched from the master area. If it's set to false, the page will
        * be fetched from detail area.
        */
       bMaster: boolean
-    ): Control;
+    ): Control | null;
     /**
      * Returns the previous page (the page, from which the user drilled down to the current page with to()).
      * Note: this is not the page, which the user has seen before, but the page which is the target of the next
@@ -97895,10 +98665,11 @@ declare module "sap/m/SplitContainer" {
     /**
      * @SINCE 1.16.5
      *
-     * Returns whether master area is currently displayed on the screen. In desktop browser or tablet, this
-     * method returns true when master area is displayed on the screen, regardless if in portrait or landscape
-     * mode. On mobile phone devices, this method returns true when the currently displayed page is from the
-     * pages, which are added to the master area, otherwise, it returns false.
+     * Returns whether master area is currently displayed on the screen.
+     *
+     * In desktop browser or tablet, this method returns true when master area is displayed on the screen, regardless
+     * if in portrait or landscape mode. On mobile phone devices, this method returns true when the currently
+     * displayed page is from the pages, which are added to the master area, otherwise, it returns false.
      */
     isMasterShown(): boolean;
     /**
@@ -98114,7 +98885,7 @@ declare module "sap/m/SplitContainer" {
     /**
      * Used to make the master page visible when in ShowHideMode and the device is in portrait mode.
      */
-    showMaster(): this;
+    showMaster(): void;
     /**
      * @SINCE 1.10.0
      *
@@ -98157,7 +98928,7 @@ declare module "sap/m/SplitContainer" {
        * any parameter.
        */
       oTransitionParameters: object
-    ): this;
+    ): void;
     /**
      * @SINCE 1.10.0
      *
@@ -98193,7 +98964,7 @@ declare module "sap/m/SplitContainer" {
        * any parameter.
        */
       oTransitionParameters: object
-    ): this;
+    ): void;
     /**
      * Navigates to a given detail page.
      */
@@ -98229,8 +99000,8 @@ declare module "sap/m/SplitContainer" {
        * are actually used to influence the transition. The "show", "slide" and "fade" transitions do not use
        * any parameter.
        */
-      oTransitionParameter: object
-    ): this;
+      oTransitionParameters: object
+    ): void;
     /**
      * Navigates to a given master page.
      */
@@ -98270,7 +99041,7 @@ declare module "sap/m/SplitContainer" {
        * any parameter.
        */
       oTransitionParameters: object
-    ): this;
+    ): void;
   }
 
   export interface $SplitContainerSettings extends $ControlSettings {
@@ -104762,9 +105533,9 @@ declare module "sap/m/TableSelectDialog" {
      */
     setBusy(
       /**
-       * for enabling busy indicator
+       * flag for enabling busy indicator
        */
-      flag: boolean
+      bBusy: boolean
     ): this;
     /**
      * Sets the busyIndicatorDelay value to the internal table
@@ -104841,7 +105612,7 @@ declare module "sap/m/TableSelectDialog" {
       /**
        * The optional model name
        */
-      sName?: string
+      sModelName?: string
     ): this;
     /**
      * Enables/Disables multi selection mode.
@@ -113063,6 +113834,96 @@ declare module "sap/m/upload/UploadSet" {
       oListener?: object
     ): this;
     /**
+     * @SINCE 1.99
+     *
+     * Attaches event handler `fnFunction` to the {@link #event:itemDragStart itemDragStart} event of this `sap.m.upload.UploadSet`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.upload.UploadSet` itself.
+     *
+     * This event is fired when the user starts dragging an uploaded item.
+     */
+    attachItemDragStart(
+      /**
+       * An application-specific payload object that will be passed to the event handler along with the event
+       * object when firing the event
+       */
+      oData: object,
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.upload.UploadSet` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * @SINCE 1.99
+     *
+     * Attaches event handler `fnFunction` to the {@link #event:itemDragStart itemDragStart} event of this `sap.m.upload.UploadSet`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.upload.UploadSet` itself.
+     *
+     * This event is fired when the user starts dragging an uploaded item.
+     */
+    attachItemDragStart(
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.upload.UploadSet` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * @SINCE 1.99
+     *
+     * Attaches event handler `fnFunction` to the {@link #event:itemDrop itemDrop} event of this `sap.m.upload.UploadSet`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.upload.UploadSet` itself.
+     *
+     * This event is fired when an uploaded item is dropped on the new list position.
+     */
+    attachItemDrop(
+      /**
+       * An application-specific payload object that will be passed to the event handler along with the event
+       * object when firing the event
+       */
+      oData: object,
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.upload.UploadSet` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * @SINCE 1.99
+     *
+     * Attaches event handler `fnFunction` to the {@link #event:itemDrop itemDrop} event of this `sap.m.upload.UploadSet`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.upload.UploadSet` itself.
+     *
+     * This event is fired when an uploaded item is dropped on the new list position.
+     */
+    attachItemDrop(
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.upload.UploadSet` itself
+       */
+      oListener?: object
+    ): this;
+    /**
      * Attaches event handler `fnFunction` to the {@link #event:mediaTypeMismatch mediaTypeMismatch} event of
      * this `sap.m.upload.UploadSet`.
      *
@@ -113441,6 +114302,41 @@ declare module "sap/m/upload/UploadSet" {
       oListener?: object
     ): this;
     /**
+     * @SINCE 1.99
+     *
+     * Detaches event handler `fnFunction` from the {@link #event:itemDragStart itemDragStart} event of this
+     * `sap.m.upload.UploadSet`.
+     *
+     * The passed function and listener object must match the ones used for event registration.
+     */
+    detachItemDragStart(
+      /**
+       * The function to be called, when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object on which the given function had to be called
+       */
+      oListener?: object
+    ): this;
+    /**
+     * @SINCE 1.99
+     *
+     * Detaches event handler `fnFunction` from the {@link #event:itemDrop itemDrop} event of this `sap.m.upload.UploadSet`.
+     *
+     * The passed function and listener object must match the ones used for event registration.
+     */
+    detachItemDrop(
+      /**
+       * The function to be called, when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object on which the given function had to be called
+       */
+      oListener?: object
+    ): this;
+    /**
      * Detaches event handler `fnFunction` from the {@link #event:mediaTypeMismatch mediaTypeMismatch} event
      * of this `sap.m.upload.UploadSet`.
      *
@@ -113678,6 +114574,28 @@ declare module "sap/m/upload/UploadSet" {
       }
     ): this;
     /**
+     * @SINCE 1.99
+     *
+     * Fires event {@link #event:itemDragStart itemDragStart} to attached listeners.
+     */
+    fireItemDragStart(
+      /**
+       * Parameters to pass along with the event
+       */
+      mParameters?: object
+    ): this;
+    /**
+     * @SINCE 1.99
+     *
+     * Fires event {@link #event:itemDrop itemDrop} to attached listeners.
+     */
+    fireItemDrop(
+      /**
+       * Parameters to pass along with the event
+       */
+      mParameters?: object
+    ): this;
+    /**
      * Fires event {@link #event:mediaTypeMismatch mediaTypeMismatch} to attached listeners.
      */
     fireMediaTypeMismatch(
@@ -113882,6 +114800,16 @@ declare module "sap/m/upload/UploadSet" {
      * Main toolbar of the `UploadSet` control.
      */
     getToolbar(): OverflowToolbar;
+    /**
+     * @SINCE 1.99.0
+     *
+     * Gets current value of property {@link #getUploadButtonInvisible uploadButtonInvisible}.
+     *
+     * If set to true, the button used for uploading files become invisible.
+     *
+     * Default value is `false`.
+     */
+    getUploadButtonInvisible(): boolean;
     /**
      * Gets current value of property {@link #getUploadEnabled uploadEnabled}.
      *
@@ -114187,6 +115115,23 @@ declare module "sap/m/upload/UploadSet" {
       oToolbar: OverflowToolbar
     ): this;
     /**
+     * @SINCE 1.99.0
+     *
+     * Sets a new value for property {@link #getUploadButtonInvisible uploadButtonInvisible}.
+     *
+     * If set to true, the button used for uploading files become invisible.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `false`.
+     */
+    setUploadButtonInvisible(
+      /**
+       * New value for property `uploadButtonInvisible`
+       */
+      bUploadButtonInvisible?: boolean
+    ): this;
+    /**
      * Sets a new value for property {@link #getUploadEnabled uploadEnabled}.
      *
      * Defines whether the upload action is allowed.
@@ -114302,6 +115247,13 @@ declare module "sap/m/upload/UploadSet" {
      * URL where the uploaded files will be stored.
      */
     uploadUrl?: string | PropertyBindingInfo;
+
+    /**
+     * @SINCE 1.99.0
+     *
+     * If set to true, the button used for uploading files become invisible.
+     */
+    uploadButtonInvisible?: boolean | PropertyBindingInfo;
 
     /**
      * @SINCE 1.90
@@ -114431,6 +115383,20 @@ declare module "sap/m/upload/UploadSet" {
      * This event is fired simultaneously with the respective event in the inner {@link sap.m.List} control.
      */
     selectionChanged?: (oEvent: Event) => void;
+
+    /**
+     * @SINCE 1.99
+     *
+     * This event is fired when the user starts dragging an uploaded item.
+     */
+    itemDragStart?: (oEvent: Event) => void;
+
+    /**
+     * @SINCE 1.99
+     *
+     * This event is fired when an uploaded item is dropped on the new list position.
+     */
+    itemDrop?: (oEvent: Event) => void;
   }
 }
 
@@ -123004,7 +123970,11 @@ declare namespace sap {
 
     "sap/m/InputBase": undefined;
 
+    "sap/m/InputBaseRenderer": undefined;
+
     "sap/m/InputListItem": undefined;
+
+    "sap/m/InputRenderer": undefined;
 
     "sap/m/InstanceManager": undefined;
 

@@ -2255,7 +2255,11 @@ declare namespace Office {
          */
         Text,
         /**
-         * Returns the entire document (.pptx, .docx, or .xlsx) in Office Open XML (OOXML) format as a byte array.
+         * Returns the entire document (.pptx, .docx, .xlsx, or .xlsm) in Office Open XML (OOXML) format as a byte array.
+         * 
+         * Note: The .xslm file type is supported in Excel on Windows and Mac. It's not supported in Excel on the web.
+         * In Excel on Windows, the file slices from the `getFileAsync` method include the VBA signature files for .xslm file types. The VBA signature files are vbaProjectSignature.bin, vbaProbjectSignatureAgile.bin, and vbaProjectSignatureV3.bin. 
+         * In Excel on Mac, the file slices from the `getFileAsync` method don't include the VBA signature files, because this platform doesn't support the VBA signature feature.
          */
         Compressed,
         /**
@@ -4007,7 +4011,7 @@ declare namespace Office {
          *     <td>`Office.CoercionType.SlideRange`</td>
          *   </tr>
          *   <tr>
-         *     <td>Excel, PowerPoint, and Word</td>
+         *     <td>Excel on Windows and Mac, PowerPoint on Windows, Mac, and the web, and Word on Windows and Mac</td>
          *     <td>`Office.CoercionType.XmlSvg`</td>
          *   </tr>
          * </table>
@@ -4099,7 +4103,7 @@ declare namespace Office {
          *     <td>`Office.CoercionType.SlideRange`</td>
          *   </tr>
          *   <tr>
-         *     <td>Excel, PowerPoint, and Word</td>
+         *     <td>Excel on Windows and Mac, PowerPoint on Windows, Mac, and the web, and Word on Windows and Mac</td>
          *     <td>`Office.CoercionType.XmlSvg`</td>
          *   </tr>
          * </table>
@@ -4339,7 +4343,7 @@ declare namespace Office {
          *     <td>`Office.CoercionType.SlideRange`</td>
          *   </tr>
          *   <tr>
-         *     <td>Excel, PowerPoint, and Word</td>
+         *     <td>Excel on Windows and Mac, PowerPoint on Windows, Mac, and the web, and Word on Windows and Mac</td>
          *     <td>`Office.CoercionType.XmlSvg`</td>
          *   </tr>
          * </table>
@@ -4528,7 +4532,7 @@ declare namespace Office {
          *     <td>`Office.CoercionType.SlideRange`</td>
          *   </tr>
          *   <tr>
-         *     <td>Excel, PowerPoint, and Word</td>
+         *     <td>Excel on Windows and Mac, PowerPoint on Windows, Mac, and the web, and Word on Windows and Mac</td>
          *     <td>`Office.CoercionType.XmlSvg`</td>
          *   </tr>
          * </table>

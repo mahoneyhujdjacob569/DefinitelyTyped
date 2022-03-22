@@ -1,4 +1,4 @@
-// For Library Version: 1.99.0
+// For Library Version: 1.100.0
 
 declare module "sap/f/library" {
   export interface IShellBar {
@@ -774,12 +774,14 @@ declare module "sap/m/library" {
      */
     HeaderMode = "HeaderMode",
     /**
+     * @SINCE 1.96
      * @EXPERIMENTAL (since 1.96)
      *
      * Icon mode.
      *
-     * GenericTile displays a combination of icon and header title. It is applicable only for the OneByOne FrameType
-     * and TwoByHalf FrameType.
+     * GenericTile displays a combination of icon and header title.
+     *
+     * It is applicable only for the OneByOne FrameType and TwoByHalf FrameType.
      */
     IconMode = "IconMode",
     /**
@@ -3019,7 +3021,7 @@ declare module "sap/m/library" {
       /**
        * The image to update. If undefined, a new image will be created.
        */
-      oImageControl: Image,
+      oImage: Image,
       /**
        * oImageControl's parentControl.
        */
@@ -35262,6 +35264,8 @@ declare module "sap/m/InputBaseRenderer" {
 
   import InputBase from "sap/m/InputBase";
 
+  import Icon from "sap/ui/core/Icon";
+
   /**
    * InputBase renderer.
    */
@@ -35599,13 +35603,9 @@ declare module "sap/m/InputBaseRenderer" {
        */
       oRm: RenderManager,
       /**
-       * An object representation of the control that should be rendered.
+       * List of icons to render
        */
-      oControl: InputBase,
-      /**
-       * An aggregation from which the icon should be rendered - begin or end.
-       */
-      sPosition: string
+      aIcons: Icon[]
     ): void;
     /**
      * This method is reserved for derived classes to add extra attributes for the input element.
@@ -48885,8 +48885,8 @@ declare module "sap/m/NavContainer" {
        * using the given data. For back navigation this can be used e.g. when returning from a detail page to
        * transfer any settings done there.
        *
-       * When the "transitionParameters" object is used, this "data" object must also be given (either as object
-       * or as null) in order to have a proper parameter order.
+       * When the `oTransitionParameters` parameter is used, this `backData` parameter must also be given (either
+       * as object or as `null` or `undefined`) in order to have a proper parameter order.
        */
       backData?: object,
       /**
@@ -48894,8 +48894,8 @@ declare module "sap/m/NavContainer" {
        * like the DOM element which triggered the transition or the desired transition duration. The animation
        * type can NOT be selected here - it is always the inverse of the "to" navigation.
        *
-       * In order to use the "transitionParameters" property, the "data" property must be used (at least "null"
-       * must be given) for a proper parameter order.
+       * In order to use the `oTransitionParameters parameter, the backData` parameter must be used
+       * (at least `null` or `undefined` must be given) for a proper parameter order.
        *
        * NOTE: it depends on the transition function how the object should be structured and which parameters
        * are actually used to influence the transition.
@@ -48927,22 +48927,22 @@ declare module "sap/m/NavContainer" {
        * the "backToPage" navigation. The event on the target page will contain this data object as "backData"
        * property.
        *
-       * When the "transitionParameters" object is used, this "data" object must also be given (either as object
-       * or as null) in order to have a proper parameter order.
+       * When the `oTransitionParameters` parameter is used, this `backData` parameter must also be given (either
+       * as object or as `null` or `undefined`) in order to have a proper parameter order.
        */
-      backData: object,
+      backData?: object,
       /**
        * This optional object can give additional information to the transition function, like the DOM element
        * which triggered the transition or the desired transition duration. The animation type can NOT be selected
        * here - it is always the inverse of the "to" navigation.
        *
-       * In order to use the "transitionParameters" property, the "data" property must be used (at least "null"
-       * must be given) for a proper parameter order.
+       * In order to use the `oTransitionParameters parameter, the backData` parameter must be used
+       * (at least `null` or `undefined` must be given) for a proper parameter order.
        *
        * NOTE: it depends on the transition function how the object should be structured and which parameters
        * are actually used to influence the transition.
        */
-      oTransitionParameters: object
+      oTransitionParameters?: object
     ): this;
     /**
      * @SINCE 1.7.1
@@ -48963,8 +48963,8 @@ declare module "sap/m/NavContainer" {
        * the "backToTop" navigation. The event on the target page will contain this data object as "backData"
        * property.
        *
-       * When the "transitionParameters" object is used, this "data" object must also be given (either as object
-       * or as null) in order to have a proper parameter order.
+       * When the `oTransitionParameters` parameter is used, this `backData` parameter must also be given (either
+       * as object or as `null` or `undefined`) in order to have a proper parameter order.
        */
       backData?: object,
       /**
@@ -48972,8 +48972,8 @@ declare module "sap/m/NavContainer" {
        * which triggered the transition or the desired transition duration. The animation type can NOT be selected
        * here - it is always the inverse of the "to" navigation.
        *
-       * In order to use the "transitionParameters" property, the "data" property must be used (at least "null"
-       * must be given) for a proper parameter order.
+       * In order to use the `oTransitionParameters parameter, the backData` parameter must be used
+       * (at least `null` or `undefined` must be given) for a proper parameter order.
        *
        * NOTE: it depends on the transition function how the object should be structured and which parameters
        * are actually used to influence the transition.
@@ -49460,7 +49460,7 @@ declare module "sap/m/NavContainer" {
        *
        * None of the standard transitions is currently making use of any given transition parameters.
        */
-      transitionName: string,
+      transitionName?: string,
       /**
        * Since version 1.7.1. This optional object can carry any payload data which should be made available to
        * the target page. The "BeforeShow" event on the target page will contain this data object as "data" property.
@@ -49468,68 +49468,22 @@ declare module "sap/m/NavContainer" {
        * the target page, it can fill this object and the target page itself (or a listener on it) can take over
        * the initialization, using the given data.
        *
-       * When the "transitionParameters" object is used, this "data" object must also be given (either as object
-       * or as null) in order to have a proper parameter order.
+       * When the `oTransitionParameters` parameter is used, this `data` parameter must also be given (either
+       * as object or as `null` or `undefined`) in order to have a proper parameter order.
        */
-      data: object,
+      data?: object,
       /**
        * Since version 1.7.1. This optional object can contain additional information for the transition function,
        * like the DOM element which triggered the transition or the desired transition duration.
        *
-       * For a proper parameter order, the "data" parameter must be given when the "transitionParameters" parameter
-       * is used. (it can be given as "null")
+       * For a proper parameter order, the `data` parameter must be given when the `oTransitionParameters` parameter
+       * is used (it can be given as `null` or `undefined`).
        *
        * NOTE: it depends on the transition function how the object should be structured and which parameters
        * are actually used to influence the transition. The "show", "slide", "baseSlide" and "fade" transitions
        * do not use any parameter.
        */
-      oTransitionParameters: object
-    ): this;
-    /**
-     * Navigates to the next page (with drill-down semantic) with the given (or default) animation. This creates
-     * a new history item inside the NavContainer and allows going back.
-     *
-     * Note that any modifications to the target page (like setting its title, or anything else that could cause
-     * a re-rendering) should be done BEFORE calling to(), in order to avoid unwanted side effects, e.g. related
-     * to the page animation.
-     *
-     * Available transitions currently include "slide" (default), "baseSlide", "fade", "flip", and "show". None
-     * of these is currently making use of any given transitionParameters.
-     *
-     * Calling this navigation method triggers first the (cancelable) "navigate" event on the NavContainer,
-     * then the "BeforeHide" pseudo event on the source page and "BeforeFirstShow" (if applicable) and"BeforeShow"
-     * on the target page. Later - after the transition has completed - the "AfterShow" pseudo event is triggered
-     * on the target page and "AfterHide" on the page which has been left. The given data object is available
-     * in the "BeforeFirstShow", "BeforeShow" and "AfterShow" event object as "data" property.
-     */
-    to(
-      /**
-       * The screen to which drilldown should happen. The ID or the control itself can be given.
-       */
-      pageId: string,
-      /**
-       * Since version 1.7.1. This optional object can carry any payload data which should be made available to
-       * the target page. The "BeforeShow" event on the target page will contain this data object as "data" property.
-       * Use case: in scenarios where the entity triggering the navigation can or should not directly initialize
-       * the target page, it can fill this object and the target page itself (or a listener on it) can take over
-       * the initialization, using the given data.
-       *
-       * When the "transitionParameters" object is used, this "data" object must also be given (either as object
-       * or as null) in order to have a proper parameter order.
-       */
-      data: object,
-      /**
-       * Since version 1.7.1. This optional object can contain additional information for the transition function,
-       * like the DOM element which triggered the transition or the desired transition duration.
-       *
-       * For a proper parameter order, the "data" parameter must be given when the "transitionParameters" parameter
-       * is used. (it can be given as "null")
-       *
-       * NOTE: it depends on the transition function how the object should be structured and which parameters
-       * are actually used to influence the transition. The "show", "slide", "baseSlide" and "fade" transitions
-       * do not use any parameter.
-       */
-      oTransitionParameters: object
+      oTransitionParameters?: object
     ): this;
   }
   /**
@@ -77837,7 +77791,7 @@ declare module "sap/m/RatingIndicator" {
       /**
        * The rating value to be set.
        */
-      fValue: float
+      vValue: float | string
     ): this;
     /**
      * Sets a new value for property {@link #getVisualMode visualMode}.
@@ -82582,6 +82536,61 @@ declare module "sap/m/Select" {
       oListener?: object
     ): this;
     /**
+     * @SINCE 1.100
+     *
+     * Attaches event handler `fnFunction` to the {@link #event:liveChange liveChange} event of this `sap.m.Select`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.Select` itself.
+     *
+     * Fires when the user navigates through the `Select` items. It's also fired on revert of the currently
+     * selected item.
+     *
+     * **Note:** Revert occurs in some of the following actions:
+     * 	 - The user clicks outside of the `Select`
+     * 	 - The Escape key is pressed
+     */
+    attachLiveChange(
+      /**
+       * An application-specific payload object that will be passed to the event handler along with the event
+       * object when firing the event
+       */
+      oData: object,
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.Select` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * @SINCE 1.100
+     *
+     * Attaches event handler `fnFunction` to the {@link #event:liveChange liveChange} event of this `sap.m.Select`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.Select` itself.
+     *
+     * Fires when the user navigates through the `Select` items. It's also fired on revert of the currently
+     * selected item.
+     *
+     * **Note:** Revert occurs in some of the following actions:
+     * 	 - The user clicks outside of the `Select`
+     * 	 - The Escape key is pressed
+     */
+    attachLiveChange(
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.Select` itself
+       */
+      oListener?: object
+    ): this;
+    /**
      * Binds aggregation {@link #getItems items} to model data.
      *
      * See {@link sap.ui.base.ManagedObject#bindAggregation ManagedObject.bindAggregation} for a detailed description
@@ -82628,6 +82637,23 @@ declare module "sap/m/Select" {
       oListener?: object
     ): this;
     /**
+     * @SINCE 1.100
+     *
+     * Detaches event handler `fnFunction` from the {@link #event:liveChange liveChange} event of this `sap.m.Select`.
+     *
+     * The passed function and listener object must match the ones used for event registration.
+     */
+    detachLiveChange(
+      /**
+       * The function to be called, when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object on which the given function had to be called
+       */
+      oListener?: object
+    ): this;
+    /**
      * Fires event {@link #event:change change} to attached listeners.
      */
     fireChange(
@@ -82643,6 +82669,22 @@ declare module "sap/m/Select" {
          * The previous selected item.
          */
         previousSelectedItem?: Item;
+      }
+    ): this;
+    /**
+     * @SINCE 1.100
+     *
+     * Fires event {@link #event:liveChange liveChange} to attached listeners.
+     */
+    fireLiveChange(
+      /**
+       * Parameters to pass along with the event
+       */
+      mParameters?: {
+        /**
+         * The selected item.
+         */
+        selectedItem?: Item;
       }
     ): this;
     /**
@@ -83249,8 +83291,8 @@ declare module "sap/m/Select" {
        * `sKey` is an empty string `""` or `undefined`, the value of `sKey` is changed to match the `key` of the
        * first enabled item and the first enabled item is selected (if any items exist).
        *
-       * In the case that an item has the default key value, it is selected instead. If duplicate keys exist,
-       * the first item matching the key is selected.
+       * In the case that an item has the default key value and `forceSelection` property is set to `true`, it
+       * is selected instead. If duplicate keys exist, the first item matching the key is selected.
        */
       sKey: string
     ): this;
@@ -83599,6 +83641,18 @@ declare module "sap/m/Select" {
      * 	 - The item is pressed
      */
     change?: (oEvent: Event) => void;
+
+    /**
+     * @SINCE 1.100
+     *
+     * Fires when the user navigates through the `Select` items. It's also fired on revert of the currently
+     * selected item.
+     *
+     * **Note:** Revert occurs in some of the following actions:
+     * 	 - The user clicks outside of the `Select`
+     * 	 - The Escape key is pressed
+     */
+    liveChange?: (oEvent: Event) => void;
   }
 }
 
@@ -98461,7 +98515,7 @@ declare module "sap/m/SplitContainer" {
       /**
        * The ID of the page that needs to be fetched.
        */
-      sId: string
+      pageId: string
     ): Control | null;
     /**
      * Gets content of aggregation {@link #getDetailPages detailPages}.
@@ -98513,7 +98567,7 @@ declare module "sap/m/SplitContainer" {
       /**
        * The ID of the page that needs to be fetched
        */
-      sId: string
+      pageId: string
     ): Control | null;
     /**
      * Gets content of aggregation {@link #getMasterPages masterPages}.
@@ -107618,7 +107672,7 @@ declare module "sap/m/TileContent" {
     PropertyBindingInfo,
   } from "sap/ui/base/ManagedObject";
 
-  import { ValueColor, FrameType, Size } from "sap/m/library";
+  import { ValueColor, FrameType, Size, LoadState } from "sap/m/library";
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
@@ -107763,6 +107817,16 @@ declare module "sap/m/TileContent" {
      */
     getSize(): Size | keyof typeof Size;
     /**
+     * @SINCE 1.100.0
+     *
+     * Gets current value of property {@link #getState state}.
+     *
+     * The load status.
+     *
+     * Default value is `Loaded`.
+     */
+    getState(): LoadState | keyof typeof LoadState;
+    /**
      * Gets current value of property {@link #getUnit unit}.
      *
      * The percent sign, the currency symbol, or the unit of measure.
@@ -107894,6 +107958,23 @@ declare module "sap/m/TileContent" {
       sSize?: Size | keyof typeof Size
     ): this;
     /**
+     * @SINCE 1.100.0
+     *
+     * Sets a new value for property {@link #getState state}.
+     *
+     * The load status.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `Loaded`.
+     */
+    setState(
+      /**
+       * New value for property `state`
+       */
+      sState?: LoadState | keyof typeof LoadState
+    ): this;
+    /**
      * Sets a new value for property {@link #getUnit unit}.
      *
      * The percent sign, the currency symbol, or the unit of measure.
@@ -107955,6 +108036,13 @@ declare module "sap/m/TileContent" {
      * Adds a priority badge before the content. Works only in Generic Tile ActionMode.
      */
     priority?: (Priority | keyof typeof Priority) | PropertyBindingInfo;
+
+    /**
+     * @SINCE 1.100.0
+     *
+     * The load status.
+     */
+    state?: (LoadState | keyof typeof LoadState) | PropertyBindingInfo;
 
     /**
      * The switchable view that depends on the tile type.
@@ -113221,6 +113309,8 @@ declare module "sap/m/upload/UploadSet" {
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
+  import { ListMode } from "sap/m/library";
+
   import OverflowToolbar from "sap/m/OverflowToolbar";
 
   import Uploader from "sap/m/upload/Uploader";
@@ -113722,6 +113812,51 @@ declare module "sap/m/upload/UploadSet" {
      * 	 - Listeners can use the item parameter to remove the incomplete item that failed to meet the restriction
      */
     attachFileNameLengthExceeded(
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.upload.UploadSet` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * @SINCE 1.100.0
+     *
+     * Attaches event handler `fnFunction` to the {@link #event:fileRenamed fileRenamed} event of this `sap.m.upload.UploadSet`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.upload.UploadSet` itself.
+     *
+     * The event is triggered when the file name is changed.
+     */
+    attachFileRenamed(
+      /**
+       * An application-specific payload object that will be passed to the event handler along with the event
+       * object when firing the event
+       */
+      oData: object,
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.upload.UploadSet` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * @SINCE 1.100.0
+     *
+     * Attaches event handler `fnFunction` to the {@link #event:fileRenamed fileRenamed} event of this `sap.m.upload.UploadSet`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.upload.UploadSet` itself.
+     *
+     * The event is triggered when the file name is changed.
+     */
+    attachFileRenamed(
       /**
        * The function to be called when the event occurs
        */
@@ -114270,6 +114405,23 @@ declare module "sap/m/upload/UploadSet" {
       oListener?: object
     ): this;
     /**
+     * @SINCE 1.100.0
+     *
+     * Detaches event handler `fnFunction` from the {@link #event:fileRenamed fileRenamed} event of this `sap.m.upload.UploadSet`.
+     *
+     * The passed function and listener object must match the ones used for event registration.
+     */
+    detachFileRenamed(
+      /**
+       * The function to be called, when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object on which the given function had to be called
+       */
+      oListener?: object
+    ): this;
+    /**
      * Detaches event handler `fnFunction` from the {@link #event:fileSizeExceeded fileSizeExceeded} event of
      * this `sap.m.upload.UploadSet`.
      *
@@ -114546,6 +114698,22 @@ declare module "sap/m/upload/UploadSet" {
       }
     ): this;
     /**
+     * @SINCE 1.100.0
+     *
+     * Fires event {@link #event:fileRenamed fileRenamed} to attached listeners.
+     */
+    fireFileRenamed(
+      /**
+       * Parameters to pass along with the event
+       */
+      mParameters?: {
+        /**
+         * The renamed UI element as an UploadSetItem.
+         */
+        item?: UploadSetItem;
+      }
+    ): this;
+    /**
      * Fires event {@link #event:fileSizeExceeded fileSizeExceeded} to attached listeners.
      */
     fireFileSizeExceeded(
@@ -114767,6 +114935,31 @@ declare module "sap/m/upload/UploadSet" {
      */
     getMediaTypes(): string[];
     /**
+     * @SINCE 1.100.0
+     *
+     * Gets current value of property {@link #getMode mode}.
+     *
+     * Defines the selection mode of the control (e.g. None, SingleSelect, MultiSelect, SingleSelectLeft, SingleSelectMaster).
+     * Since the UploadSet reacts like a list for attachments, the API is close to the ListBase Interface. sap.m.ListMode.Delete
+     * mode is not supported and will be automatically set to sap.m.ListMode.None. In addition, if instant upload
+     * is set to false the mode sap.m.ListMode.MultiSelect is not supported and will be automatically set to
+     * sap.m.ListMode.None.
+     *
+     * Default value is `MultiSelect`.
+     */
+    getMode(): ListMode | keyof typeof ListMode;
+    /**
+     * Gets current value of property {@link #getMultiple multiple}.
+     *
+     * Lets the user select multiple files from the same folder and then upload them.
+     *
+     * If multiple property is set to false, the control shows an error message if more than one file is chosen
+     * for drag & drop.
+     *
+     * Default value is `false`.
+     */
+    getMultiple(): boolean;
+    /**
      * Gets current value of property {@link #getNoDataDescription noDataDescription}.
      *
      * Defines custom text for the 'No data' description label.
@@ -114778,6 +114971,29 @@ declare module "sap/m/upload/UploadSet" {
      * Defines custom text for the 'No data' text label.
      */
     getNoDataText(): string;
+    /**
+     * @SINCE 1.100.0
+     *
+     * Gets current value of property {@link #getSameFilenameAllowed sameFilenameAllowed}.
+     *
+     * Allows the user to use the same name for a file while editing the file name. 'Same name' refers to an
+     * already existing file name in the list.
+     *
+     * Default value is `false`.
+     */
+    getSameFilenameAllowed(): boolean;
+    /**
+     * @SINCE 1.100.0
+     *
+     * Retrieves the currently selected UploadSetItem.
+     */
+    getSelectedItem(): /* was: sap.m.UploadSetItem */ any | null;
+    /**
+     * @SINCE 1.100.0
+     *
+     * Returns an array containing the selected UploadSetItems.
+     */
+    getSelectedItems(): /* was: sap.m.UploadSetItem */ any[];
     /**
      * Gets current value of property {@link #getShowIcons showIcons}.
      *
@@ -114961,6 +115177,12 @@ declare module "sap/m/upload/UploadSet" {
       vItem: int | string | UploadSetItem
     ): UploadSetItem;
     /**
+     * @SINCE 1.100.0
+     *
+     * Select all items in "MultiSelection" mode.
+     */
+    selectAll(): this;
+    /**
      * Sets a new value for property {@link #getFileTypes fileTypes}.
      *
      * Allowed file types for files to be uploaded.
@@ -115050,6 +115272,45 @@ declare module "sap/m/upload/UploadSet" {
       sMediaTypes?: string[]
     ): this;
     /**
+     * @SINCE 1.100.0
+     *
+     * Sets a new value for property {@link #getMode mode}.
+     *
+     * Defines the selection mode of the control (e.g. None, SingleSelect, MultiSelect, SingleSelectLeft, SingleSelectMaster).
+     * Since the UploadSet reacts like a list for attachments, the API is close to the ListBase Interface. sap.m.ListMode.Delete
+     * mode is not supported and will be automatically set to sap.m.ListMode.None. In addition, if instant upload
+     * is set to false the mode sap.m.ListMode.MultiSelect is not supported and will be automatically set to
+     * sap.m.ListMode.None.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `MultiSelect`.
+     */
+    setMode(
+      /**
+       * New value for property `mode`
+       */
+      sMode?: ListMode | keyof typeof ListMode
+    ): this;
+    /**
+     * Sets a new value for property {@link #getMultiple multiple}.
+     *
+     * Lets the user select multiple files from the same folder and then upload them.
+     *
+     * If multiple property is set to false, the control shows an error message if more than one file is chosen
+     * for drag & drop.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `false`.
+     */
+    setMultiple(
+      /**
+       * New value for property `multiple`
+       */
+      bMultiple?: boolean
+    ): this;
+    /**
      * Sets a new value for property {@link #getNoDataDescription noDataDescription}.
      *
      * Defines custom text for the 'No data' description label.
@@ -115074,6 +115335,55 @@ declare module "sap/m/upload/UploadSet" {
        * New value for property `noDataText`
        */
       sNoDataText?: string
+    ): this;
+    /**
+     * @SINCE 1.100.0
+     *
+     * Sets a new value for property {@link #getSameFilenameAllowed sameFilenameAllowed}.
+     *
+     * Allows the user to use the same name for a file while editing the file name. 'Same name' refers to an
+     * already existing file name in the list.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `false`.
+     */
+    setSameFilenameAllowed(
+      /**
+       * New value for property `sameFilenameAllowed`
+       */
+      bSameFilenameAllowed?: boolean
+    ): this;
+    /**
+     * @SINCE 1.100.0
+     *
+     * Selects or deselects the given list item.
+     */
+    setSelectedItem(
+      /**
+       * The item whose selection is to be changed. This parameter is mandatory.
+       */
+      uploadSetItem: /* was: sap.m.UploadSetItem */ any,
+      /**
+       * The selection state of the item.
+       */
+      select?: boolean
+    ): this;
+    /**
+     * @SINCE 1.100.0
+     *
+     * Sets an UploadSetItem to be selected by ID. In single selection mode, the method removes the previous
+     * selection.
+     */
+    setSelectedItemById(
+      /**
+       * The ID of the item whose selection is to be changed.
+       */
+      id: string,
+      /**
+       * The selection state of the item.
+       */
+      select?: boolean
     ): this;
     /**
      * Sets a new value for property {@link #getShowIcons showIcons}.
@@ -115256,11 +115566,38 @@ declare module "sap/m/upload/UploadSet" {
     uploadButtonInvisible?: boolean | PropertyBindingInfo;
 
     /**
+     * @SINCE 1.100.0
+     *
+     * Allows the user to use the same name for a file while editing the file name. 'Same name' refers to an
+     * already existing file name in the list.
+     */
+    sameFilenameAllowed?: boolean | PropertyBindingInfo;
+
+    /**
      * @SINCE 1.90
      *
      * HTTP request method chosen for file upload.
      */
     httpRequestMethod?: UploaderHttpRequestMethod | PropertyBindingInfo;
+
+    /**
+     * Lets the user select multiple files from the same folder and then upload them.
+     *
+     * If multiple property is set to false, the control shows an error message if more than one file is chosen
+     * for drag & drop.
+     */
+    multiple?: boolean | PropertyBindingInfo;
+
+    /**
+     * @SINCE 1.100.0
+     *
+     * Defines the selection mode of the control (e.g. None, SingleSelect, MultiSelect, SingleSelectLeft, SingleSelectMaster).
+     * Since the UploadSet reacts like a list for attachments, the API is close to the ListBase Interface. sap.m.ListMode.Delete
+     * mode is not supported and will be automatically set to sap.m.ListMode.None. In addition, if instant upload
+     * is set to false the mode sap.m.ListMode.MultiSelect is not supported and will be automatically set to
+     * sap.m.ListMode.None.
+     */
+    mode?: (ListMode | keyof typeof ListMode) | PropertyBindingInfo;
 
     /**
      * Items representing files that have already been uploaded.
@@ -115291,6 +115628,13 @@ declare module "sap/m/upload/UploadSet" {
      * This event is fired when a new file is added to the set of items to be uploaded.
      */
     afterItemAdded?: (oEvent: Event) => void;
+
+    /**
+     * @SINCE 1.100.0
+     *
+     * The event is triggered when the file name is changed.
+     */
+    fileRenamed?: (oEvent: Event) => void;
 
     /**
      * @SINCE 1.83
@@ -115745,6 +116089,16 @@ declare module "sap/m/upload/UploadSetItem" {
      */
     getMediaType(): string;
     /**
+     * @SINCE 1.100.0
+     *
+     * Gets current value of property {@link #getSelected selected}.
+     *
+     * Defines the selected state of the UploadSetItem.
+     *
+     * Default value is `false`.
+     */
+    getSelected(): boolean;
+    /**
      * Gets content of aggregation {@link #getStatuses statuses}.
      *
      * Statuses of the item.
@@ -116035,6 +116389,23 @@ declare module "sap/m/upload/UploadSetItem" {
       iProgress: int
     ): this;
     /**
+     * @SINCE 1.100.0
+     *
+     * Sets a new value for property {@link #getSelected selected}.
+     *
+     * Defines the selected state of the UploadSetItem.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `false`.
+     */
+    setSelected(
+      /**
+       * New value for property `selected`
+       */
+      bSelected?: boolean
+    ): this;
+    /**
      * Sets a new value for property {@link #getThumbnailUrl thumbnailUrl}.
      *
      * Specifies the URL where the thumbnail of the file is located. Can also be set to an SAPUI5 icon URL.
@@ -116178,6 +116549,13 @@ declare module "sap/m/upload/UploadSetItem" {
      * URL where the uploaded files will be stored. If empty, uploadUrl from the uploader is considered.
      */
     uploadUrl?: string | PropertyBindingInfo;
+
+    /**
+     * @SINCE 1.100.0
+     *
+     * Defines the selected state of the UploadSetItem.
+     */
+    selected?: boolean | PropertyBindingInfo;
 
     /**
      * Attributes of the item.
@@ -120925,11 +121303,11 @@ declare module "sap/m/ViewSettingsDialog" {
       oSelectedFilterKeys: object
     ): this;
     /**
-     * Sets the selected group item (either by key or by item).
+     * Sets the selected group item (either by key, item id or item instance).
      */
     setSelectedGroupItem(
       /**
-       * The selected item or the item's key string
+       * The selected item, the item's string key or the item id
        */
       vItemOrKey: ViewSettingsItem | string
     ): this;
@@ -120943,11 +121321,11 @@ declare module "sap/m/ViewSettingsDialog" {
       vItemOrKey: ViewSettingsItem | string | null
     ): this;
     /**
-     * Sets the selected sort item (either by key or by item).
+     * Sets the selected sort item (either by key, item id or item instance).
      */
     setSelectedSortItem(
       /**
-       * The selected item or the item's key string
+       * The selected item, the item's string key or the item id
        */
       vItemOrKey: ViewSettingsItem | string
     ): this;
@@ -123624,7 +124002,7 @@ declare namespace sap {
         /**
          * The image to update. If undefined, a new image will be created.
          */
-        oImageControl: import("sap/m/Image").default,
+        oImage: import("sap/m/Image").default,
         /**
          * oImageControl's parentControl.
          */

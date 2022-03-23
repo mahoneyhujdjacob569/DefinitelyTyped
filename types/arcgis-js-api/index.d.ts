@@ -1,4 +1,4 @@
-// Type definitions for ArcGIS API for JavaScript 4.22
+// Type definitions for ArcGIS API for JavaScript 4.23
 // Project: http://js.arcgis.com
 // Definitions by: Esri <https://github.com/Esri>
 //                 Bjorn Svensson <https://github.com/bsvensson>
@@ -110,6 +110,7 @@ declare namespace __esri {
 
     readonly length: number;
 
+    at(index: number): T;
     add(item: T, index?: number): void;
     addMany(items: T[] | Collection<T>, index?: number): void;
     clone(): Collection<T>;
@@ -160,6 +161,34 @@ declare namespace __esri {
   }
 
   type DateProperties = number | string | Date;
+
+  interface ReactionOptions {
+    initial?: boolean;
+    sync?: boolean;
+    once?: boolean;
+  }
+
+  interface ReactiveListenerOptions<Target> {
+    sync?: boolean;
+    once?: boolean;
+    onListenerAdd?: (target: Target) => void;
+    onListenerRemove?: (target: Target) => void;
+  }
+
+  interface reactiveUtils {
+    watch<T>(getValue: () => T, callback: (newValue?: T, oldValue?: T) => void, options?: ReactionOptions): IHandle;
+    when<T>(getValue: () => T, callback: (newValue?: T, oldValue?: T) => void, options?: ReactionOptions): IHandle;
+    on<T extends Evented | EventTarget>(
+      getTarget: () => T | null | undefined,
+      eventName: string,
+      callback: (value: any) => void,
+      options?: ReactiveListenerOptions<T>
+    ): IHandle;
+    once<T>(getValue: () => T, signal?: AbortSignal | { signal?: AbortSignal } | null): Promise<T>;
+    whenOnce<T>(getValue: () => T, signal?: AbortSignal | { signal?: AbortSignal } | null): Promise<T>;
+  }
+
+  export const reactiveUtils: reactiveUtils;
 
   /**
    * An object describing the parameter values for the [attributeParameterValues](global.html#attributeParameterValues) property of [RouteParameters](https://developers.arcgis.com/javascript/latest/api-reference/esri-tasks-support-RouteParameters.html).
@@ -331,6 +360,309 @@ declare namespace __esri {
 
   export type MapImageLayerRefreshEventHandler = (event: MapImageLayerRefreshEvent) => void;
 
+  interface AreaMeasurementAnalysis {
+    /**
+     * Polygon whose area is to be computed and displayed in the view.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-analysis-AreaMeasurementAnalysis.html#geometry)
+     */
+    geometry: Polygon;
+    /**
+     * Unit system (imperial, metric) or specific unit used for displaying the computed area in the view.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-analysis-AreaMeasurementAnalysis.html#unit)
+     */
+    unit: SystemOrAreaUnit;
+
+    /**
+     * Creates a deep clone of this object.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-analysis-AreaMeasurementAnalysis.html#clone)
+     */
+    clone(): this;
+  }
+
+  interface AreaMeasurementAnalysisConstructor {
+    /**
+     * AreaMeasurementAnalysis computes the area of a polygonal region and displays the measurement in a 3D [SceneView](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-SceneView.html).
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-analysis-AreaMeasurementAnalysis.html)
+     */
+
+    new (properties?: any): AreaMeasurementAnalysis;
+  }
+
+  export const AreaMeasurementAnalysis: AreaMeasurementAnalysisConstructor;
+
+  interface DirectLineMeasurementAnalysis {
+    /**
+     * Ending point for the measurement.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-analysis-DirectLineMeasurementAnalysis.html#endPoint)
+     */
+    endPoint: Point;
+    /**
+     * Starting point for the measurement.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-analysis-DirectLineMeasurementAnalysis.html#startPoint)
+     */
+    startPoint: Point;
+    /**
+     * Unit system (imperial, metric) or specific unit used for computing the distance.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-analysis-DirectLineMeasurementAnalysis.html#unit)
+     */
+    unit: SystemOrLengthUnit;
+
+    /**
+     * Creates a deep clone of this object.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-analysis-DirectLineMeasurementAnalysis.html#clone)
+     */
+    clone(): this;
+  }
+
+  interface DirectLineMeasurementAnalysisConstructor {
+    /**
+     * DirectLineMeasurementAnalysis computes the distance between two points and displays the measurement in a 3D [SceneView](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-SceneView.html).
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-analysis-DirectLineMeasurementAnalysis.html)
+     */
+
+    new (properties?: any): DirectLineMeasurementAnalysis;
+  }
+
+  export const DirectLineMeasurementAnalysis: DirectLineMeasurementAnalysisConstructor;
+
+  interface LineOfSightAnalysis {
+    /**
+     * Observer location.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-analysis-LineOfSightAnalysis.html#observer)
+     */
+    observer: LineOfSightAnalysisObserver;
+    /**
+     * Target locations.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-analysis-LineOfSightAnalysis.html#targets)
+     */
+    targets: Collection<LineOfSightAnalysisTarget>;
+
+    /**
+     * Creates a deep clone of this object.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-analysis-LineOfSightAnalysis.html#clone)
+     */
+    clone(): this;
+  }
+
+  interface LineOfSightAnalysisConstructor {
+    /**
+     * LineOfSightAnalysis computes the line of sight from a single observer position towards a set of targets.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-analysis-LineOfSightAnalysis.html)
+     */
+
+    new (properties?: any): LineOfSightAnalysis;
+  }
+
+  export const LineOfSightAnalysis: LineOfSightAnalysisConstructor;
+
+  interface LineOfSightAnalysisObserver {
+    /**
+     * A [Point](https://developers.arcgis.com/javascript/latest/api-reference/esri-geometry-Point.html) representing the position of the observer.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-analysis-LineOfSightAnalysisObserver.html#position)
+     */
+    position: Point;
+
+    /**
+     * Creates a deep clone of this object.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-analysis-LineOfSightAnalysisObserver.html#clone)
+     */
+    clone(): this;
+  }
+
+  interface LineOfSightAnalysisObserverConstructor {
+    /**
+     * The LineOfSightAnalysisObserver represents an observer of a [LineOfSightAnalysis](https://developers.arcgis.com/javascript/latest/api-reference/esri-analysis-LineOfSightAnalysis.html).
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-analysis-LineOfSightAnalysisObserver.html)
+     */
+
+    new (properties?: any): LineOfSightAnalysisObserver;
+  }
+
+  export const LineOfSightAnalysisObserver: LineOfSightAnalysisObserverConstructor;
+
+  interface LineOfSightAnalysisTarget {
+    /**
+     * A [Point](https://developers.arcgis.com/javascript/latest/api-reference/esri-geometry-Point.html) representing the position of the target.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-analysis-LineOfSightAnalysisTarget.html#position)
+     */
+    position: Point;
+
+    /**
+     * Creates a deep clone of this object.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-analysis-LineOfSightAnalysisTarget.html#clone)
+     */
+    clone(): this;
+  }
+
+  interface LineOfSightAnalysisTargetConstructor {
+    /**
+     * The LineOfSightAnalysisTarget represents a target of a [LineOfSightAnalysis](https://developers.arcgis.com/javascript/latest/api-reference/esri-analysis-LineOfSightAnalysis.html).
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-analysis-LineOfSightAnalysisTarget.html)
+     */
+
+    new (properties?: any): LineOfSightAnalysisTarget;
+  }
+
+  export const LineOfSightAnalysisTarget: LineOfSightAnalysisTargetConstructor;
+
+  interface SliceAnalysis {
+    /**
+     * The shape used to slice elements in a 3D scene.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-analysis-SliceAnalysis.html#shape)
+     */
+    shape: SlicePlane;
+
+    readonly type: "slice";
+
+    /**
+     * Creates a deep clone of this object.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-analysis-SliceAnalysis.html#clone)
+     */
+    clone(): this;
+  }
+
+  interface SliceAnalysisConstructor {
+    /**
+     * SliceAnalysis can be used to programmatically create a plane that slices through 3D features in a 3D [SceneView](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-SceneView.html).
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-analysis-SliceAnalysis.html)
+     */
+
+    new (properties?: any): SliceAnalysis;
+  }
+
+  export const SliceAnalysis: SliceAnalysisConstructor;
+
+  interface SlicePlane extends Accessor, JSONSupport {
+    /**
+     * The heading angle (in degrees) of the slice plane.
+     *
+     * @default 0
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-analysis-SlicePlane.html#heading)
+     */
+    heading: number;
+    /**
+     * The height of the slice plane.
+     *
+     * @default 10
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-analysis-SlicePlane.html#height)
+     */
+    height: number;
+    /**
+     * A point specifying the position of the center of the plane.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-analysis-SlicePlane.html#position)
+     */
+    position: Point;
+    /**
+     * The tilt angle (in degrees) of the slice plane.
+     *
+     * @default 0
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-analysis-SlicePlane.html#tilt)
+     */
+    tilt: number;
+    /**
+     * The string value representing the type of the slice shape.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-analysis-SlicePlane.html#type)
+     */
+    readonly type: "plane";
+    /**
+     * The width of the slice plane.
+     *
+     * @default 10
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-analysis-SlicePlane.html#width)
+     */
+    width: number;
+
+    /**
+     * Creates a deep clone of this object.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-analysis-SlicePlane.html#clone)
+     */
+    clone(): this;
+  }
+
+  interface SlicePlaneConstructor {
+    /**
+     * Provides the shape definition of a slice plane for a [Slice](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Slice.html) widget or [SliceAnalysis](https://developers.arcgis.com/javascript/latest/api-reference/esri-analysis-SliceAnalysis.html).
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-analysis-SlicePlane.html)
+     */
+
+    new (properties?: SlicePlaneProperties): SlicePlane;
+
+    fromJSON(json: any): SlicePlane;
+  }
+
+  export const SlicePlane: SlicePlaneConstructor;
+
+  interface SlicePlaneProperties {
+    /**
+     * The heading angle (in degrees) of the slice plane.
+     *
+     * @default 0
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-analysis-SlicePlane.html#heading)
+     */
+    heading?: number;
+    /**
+     * The height of the slice plane.
+     *
+     * @default 10
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-analysis-SlicePlane.html#height)
+     */
+    height?: number;
+    /**
+     * A point specifying the position of the center of the plane.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-analysis-SlicePlane.html#position)
+     */
+    position?: PointProperties;
+    /**
+     * The tilt angle (in degrees) of the slice plane.
+     *
+     * @default 0
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-analysis-SlicePlane.html#tilt)
+     */
+    tilt?: number;
+    /**
+     * The width of the slice plane.
+     *
+     * @default 10
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-analysis-SlicePlane.html#width)
+     */
+    width?: number;
+  }
+
   /**
    * Note: reserved for internal use only, this is not part of the stable public API.
    *
@@ -340,15 +672,15 @@ declare namespace __esri {
     /**
      * Note: reserved for internal use only, this is not part of the stable public API.
      *
-     * Get number of pending features in the batch create workflow.
-     */
-    batchCreateGetNumPendingFeatures(viewModel: EditorViewModel): number;
-    /**
-     * Note: reserved for internal use only, this is not part of the stable public API.
-     *
      * Checks for relative urls and returns whether or not this webscene allows the `saveAs()` operation.
      */
     canSaveAs(webscene: WebScene): boolean;
+    /**
+     * Note: reserved for internal use only, this is not part of the stable public API.
+     *
+     * Returns the number of pending features of an active [CreateFeaturesWorkflow](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor-CreateFeaturesWorkflow.html).
+     */
+    createFeaturesWorkflowGetNumPendingFeatures(viewModel: EditorViewModel): number;
     /**
      * Note: reserved for internal use only, this is not part of the stable public API.
      *
@@ -362,7 +694,7 @@ declare namespace __esri {
       | "awaiting-feature-to-create"
       | "awaiting-feature-to-update"
       | "awaiting-update-feature-candidate"
-      | "batch-creating-features"
+      | "creating-features"
       | "disabled"
       | "editing-attachment"
       | "editing-existing-feature"
@@ -373,7 +705,13 @@ declare namespace __esri {
      *
      * Get the active workflow type.
      */
-    getActiveWorkflowType(viewModel: EditorViewModel): "create" | "batch-create" | "update";
+    getActiveWorkflowType(viewModel: EditorViewModel): "create" | "create-features" | "update";
+    /**
+     * Note: reserved for internal use only, this is not part of the stable public API.
+     *
+     * Generates if necessary an equivalent tileinfo but with a different pixel size (256 or 512).
+     */
+    getOrCreateCompatibleTileInfo(TileInfo: TileInfo, expectedTileSize: number, resolutionModifier: number): any;
 
     isHostedAgolServiceUrl(url: string): boolean;
     /**
@@ -403,9 +741,9 @@ declare namespace __esri {
     /**
      * Note: reserved for internal use only, this is not part of the stable public API.
      *
-     * Starts a batch create workflow on the given editor view model
+     * Starts a create features workflow on the given editor view model
      */
-    startBatchCreateWorkflow(editorVM: EditorViewModel, creationInfo: CreationInfo, startAt: string): Promise<void>;
+    startCreateFeaturesWorkflow(editorVM: EditorViewModel, creationInfo: CreationInfo, startAt: string): Promise<void>;
   }
 
   export const sceneViewerUtils: sceneViewerUtils;
@@ -581,11 +919,11 @@ declare namespace __esri {
     tilt: number;
 
     /**
-     * Creates a deep clone of the camera object.
+     * Creates a deep clone of this object.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-Camera.html#clone)
      */
-    clone(): Camera;
+    clone(): this;
   }
 
   interface CameraConstructor {
@@ -827,6 +1165,14 @@ declare namespace __esri {
      */
     request: configRequest;
     /**
+     * The default routing service used by the [RouteLayer](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-RouteLayer.html) and the [Directions](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Directions.html) widget.
+     *
+     * @default "https://route-api.arcgis.com/arcgis/rest/services/World/Route/NAServer/Route_World"
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-config.html#routeServiceUrl)
+     */
+    routeServiceUrl: string;
+    /**
      * An object with properties that control various aspects of [the workers framework](https://developers.arcgis.com/javascript/latest/api-reference/esri-core-workers.html).
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-config.html#workers)
@@ -1038,7 +1384,7 @@ declare namespace __esri {
   export type WatchCallback = (newValue: any, oldValue: any, propertyName: string, target: Accessor) => void;
 
   /**
-   * Represents a watch created when an object invokes [watch()](https://developers.arcgis.com/javascript/latest/api-reference/esri-core-Accessor.html#watch).
+   * Represents a watch or event handler which can be removed.
    *
    * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-core-Accessor.html#WatchHandle)
    */
@@ -1549,6 +1895,78 @@ declare namespace __esri {
   export type RejectCallback = (error?: any) => void;
 
   export type ResolveCallback = (value?: any | Promise<any>) => void;
+
+  /**
+   * Quantity type used to represent measurements across the JS API.
+   *
+   * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-core-quantity.html)
+   */
+  interface quantity {}
+
+  export const quantity: quantity;
+
+  export interface Angle extends Object {
+    /**
+     * Scalar value representing a angle.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-core-quantity.html#Angle)
+     */
+    value: number;
+    /**
+     * Any unit which represents an angle.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-core-quantity.html#Angle)
+     */
+    unit: AngleUnit;
+    /**
+     * Unit type.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-core-quantity.html#Angle)
+     */
+    type: "angle";
+  }
+
+  export interface Area extends Object {
+    /**
+     * Scalar value representing a area.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-core-quantity.html#Area)
+     */
+    value: number;
+    /**
+     * Any unit which represents area.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-core-quantity.html#Area)
+     */
+    unit: AreaUnit;
+    /**
+     * Unit type.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-core-quantity.html#Area)
+     */
+    type: "area";
+  }
+
+  export interface Length extends Object {
+    /**
+     * Scalar value representing a length.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-core-quantity.html#Length)
+     */
+    value: number;
+    /**
+     * Any unit which represents length.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-core-quantity.html#Length)
+     */
+    unit: LengthUnit;
+    /**
+     * Unit type.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-core-quantity.html#Length)
+     */
+    type: "length";
+  }
 
   /**
    * Various utilities and convenience functions for executing code at various phases of browser frames.
@@ -2262,13 +2680,19 @@ declare namespace __esri {
      */
     domain: CodedValueDomain | RangeDomain;
     /**
-     * Indicates whether the field can be edited.
+     * A Boolean determining whether users can edit this form element.
      *
      * @default true
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-form-elements-FieldElement.html#editable)
      */
     editable: boolean;
+    /**
+     * A reference to an Arcade expression that returns a boolean value.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-form-elements-FieldElement.html#editableExpression)
+     */
+    editableExpression: string;
     /**
      * The field name as defined by the feature layer.
      *
@@ -2306,6 +2730,12 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-form-elements-FieldElement.html#type)
      */
     readonly type: "field";
+    /**
+     * A reference to an Arcade expression that returns a date, number, or string value.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-form-elements-FieldElement.html#valueExpression)
+     */
+    valueExpression: string;
 
     /**
      * Creates a deep clone of the FieldElement class.
@@ -2337,13 +2767,19 @@ declare namespace __esri {
      */
     domain?: (CodedValueDomainProperties & { type: "coded-value" }) | (RangeDomainProperties & { type: "range" });
     /**
-     * Indicates whether the field can be edited.
+     * A Boolean determining whether users can edit this form element.
      *
      * @default true
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-form-elements-FieldElement.html#editable)
      */
     editable?: boolean;
+    /**
+     * A reference to an Arcade expression that returns a boolean value.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-form-elements-FieldElement.html#editableExpression)
+     */
+    editableExpression?: string;
     /**
      * The field name as defined by the feature layer.
      *
@@ -2375,6 +2811,12 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-form-elements-FieldElement.html#requiredExpression)
      */
     requiredExpression?: string;
+    /**
+     * A reference to an Arcade expression that returns a date, number, or string value.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-form-elements-FieldElement.html#valueExpression)
+     */
+    valueExpression?: string;
   }
 
   interface GroupElement extends Element {
@@ -2862,7 +3304,7 @@ declare namespace __esri {
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-form-ExpressionInfo.html#returnType)
      */
-    returnType: "boolean";
+    returnType: "boolean" | "date" | "number" | "string";
     /**
      * The title used to describe the value returned by the expression.
      *
@@ -2910,7 +3352,7 @@ declare namespace __esri {
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-form-ExpressionInfo.html#returnType)
      */
-    returnType?: "boolean";
+    returnType?: "boolean" | "date" | "number" | "string";
     /**
      * The title used to describe the value returned by the expression.
      *
@@ -3739,11 +4181,11 @@ declare namespace __esri {
      */
     geodesicLength(geometry: Geometry, unit?: LinearUnits): number;
     /**
-     * Creates a new geometry through intersection between two geometries.
+     * Creates new geometries from the intersections between two geometries.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-geometry-geometryEngine.html#intersect)
      */
-    intersect(geometry: Geometry | Geometry[], intersector: Geometry): Geometry | Geometry[];
+    intersect(geometry1: Geometry | Geometry[], geometry2: Geometry): Geometry | Geometry[];
     /**
      * Indicates if one geometry intersects another geometry.
      *
@@ -3823,7 +4265,7 @@ declare namespace __esri {
      */
     rotate(geometry: Geometry, angle: number, rotationOrigin?: Point): Geometry;
     /**
-     * Performs the simplify operation on the geometry which alters the given geometries to make their definitions topologically legal with respect to their geometry type.
+     * Performs the simplify operation on the geometry, which alters the given geometries to make their definitions topologically legal with respect to their geometry type.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-geometry-geometryEngine.html#simplify)
      */
@@ -4089,11 +4531,11 @@ declare namespace __esri {
      */
     geodesicLength(geometry: Geometry, unit?: LinearUnits): Promise<number>;
     /**
-     * Creates a new geometry through intersection between two geometries.
+     * Creates new geometries from the intersections between two geometries.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-geometry-geometryEngineAsync.html#intersect)
      */
-    intersect(geometry: Geometry | Geometry[], intersector: Geometry): Promise<Geometry>;
+    intersect(geometry1: Geometry | Geometry[], geometry2: Geometry): Promise<Geometry>;
     /**
      * Indicates if one geometry intersects another geometry.
      *
@@ -4173,7 +4615,7 @@ declare namespace __esri {
      */
     rotate(geometry: Geometry, angle: number, rotationOrigin?: Point): Promise<Geometry>;
     /**
-     * Performs the simplify operation on the geometry which alters the given geometries to make their definitions topologically legal with respect to their geometry type.
+     * Performs the simplify operation on the geometry, which alters the given geometries to make their definitions topologically legal with respect to their geometry type.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-geometry-geometryEngineAsync.html#simplify)
      */
@@ -5409,7 +5851,7 @@ declare namespace __esri {
 
   interface SpatialReferenceConstructor {
     /**
-     * Defines the spatial reference of a view, layer, or task parameters.
+     * Defines the spatial reference of a view, layer, or method parameters.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-geometry-SpatialReference.html)
      */
@@ -6300,6 +6742,12 @@ declare namespace __esri {
 
   interface Graphic extends Accessor, JSONSupport {
     /**
+     * The aggregateGeometries contains spatial aggregation geometries when [statistics](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-StatisticDefinition.html#statisticType) query is executed with `envelope-aggregate`, `centroid-aggregate` and/or `convex-hull-aggregate` statistics type.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-Graphic.html#aggregateGeometries)
+     */
+    aggregateGeometries: any;
+    /**
      * Name-value pairs of fields and field values associated with the graphic.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-Graphic.html#attributes)
@@ -6345,11 +6793,11 @@ declare namespace __esri {
     visible: boolean;
 
     /**
-     * Creates a deep clone of the graphic object.
+     * Creates a deep clone of this object.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-Graphic.html#clone)
      */
-    clone(): Graphic;
+    clone(): this;
     /**
      * Returns the value of the specified attribute.
      *
@@ -6391,6 +6839,12 @@ declare namespace __esri {
   export const Graphic: GraphicConstructor;
 
   interface GraphicProperties {
+    /**
+     * The aggregateGeometries contains spatial aggregation geometries when [statistics](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-StatisticDefinition.html#statisticType) query is executed with `envelope-aggregate`, `centroid-aggregate` and/or `convex-hull-aggregate` statistics type.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-Graphic.html#aggregateGeometries)
+     */
+    aggregateGeometries?: any;
     /**
      * Name-value pairs of fields and field values associated with the graphic.
      *
@@ -6660,7 +7114,7 @@ declare namespace __esri {
     source: ElevationLayer;
   }
 
-  interface Credential extends Accessor {
+  interface Credential extends Accessor, Evented {
     /**
      * Token expiration time specified as number of milliseconds since 1 January 1970 00:00:00 UTC.
      *
@@ -7055,7 +7509,15 @@ declare namespace __esri {
      */
     expiration: number;
     /**
-     * Set this property to `true` to force the user to sign in with the id in `userId`.
+     * Set this property to specify the type of authentication to use.
+     *
+     * @default auto
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-identity-OAuthInfo.html#flowType)
+     */
+    flowType: "auto" | "authorization-code" | "implicit";
+    /**
+     * Set this property to `true` to force the user to sign in with the id in [userId](https://developers.arcgis.com/javascript/latest/api-reference/esri-identity-OAuthInfo.html#userId).
      *
      * @default false
      *
@@ -7063,7 +7525,7 @@ declare namespace __esri {
      */
     forceUserId: boolean;
     /**
-     * The locale for the OAuth sign in page.
+     * The locale for the OAuth sign-in page.
      *
      * @default Based on your browser/OS and the organization locale.
      *
@@ -7071,7 +7533,7 @@ declare namespace __esri {
      */
     locale: string;
     /**
-     * The minimum time in minutes before a saved token is due to expire that it should still be considered valid for use.
+     * The minimum time in minutes before a saved token is due to expire that should still be considered valid for use.
      *
      * @default 30
      *
@@ -7079,7 +7541,7 @@ declare namespace __esri {
      */
     minTimeUntilExpiration: number;
     /**
-     * Set to `true` to show the OAuth sign in page in a popup window.
+     * Set to `true` to show the OAuth sign-in page in a popup window.
      *
      * @default false
      *
@@ -7171,7 +7633,15 @@ declare namespace __esri {
      */
     expiration?: number;
     /**
-     * Set this property to `true` to force the user to sign in with the id in `userId`.
+     * Set this property to specify the type of authentication to use.
+     *
+     * @default auto
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-identity-OAuthInfo.html#flowType)
+     */
+    flowType?: "auto" | "authorization-code" | "implicit";
+    /**
+     * Set this property to `true` to force the user to sign in with the id in [userId](https://developers.arcgis.com/javascript/latest/api-reference/esri-identity-OAuthInfo.html#userId).
      *
      * @default false
      *
@@ -7179,7 +7649,7 @@ declare namespace __esri {
      */
     forceUserId?: boolean;
     /**
-     * The locale for the OAuth sign in page.
+     * The locale for the OAuth sign-in page.
      *
      * @default Based on your browser/OS and the organization locale.
      *
@@ -7187,7 +7657,7 @@ declare namespace __esri {
      */
     locale?: string;
     /**
-     * The minimum time in minutes before a saved token is due to expire that it should still be considered valid for use.
+     * The minimum time in minutes before a saved token is due to expire that should still be considered valid for use.
      *
      * @default 30
      *
@@ -7195,7 +7665,7 @@ declare namespace __esri {
      */
     minTimeUntilExpiration?: number;
     /**
-     * Set to `true` to show the OAuth sign in page in a popup window.
+     * Set to `true` to show the OAuth sign-in page in a popup window.
      *
      * @default false
      *
@@ -7250,7 +7720,7 @@ declare namespace __esri {
      */
     adminTokenServiceUrl: string;
     /**
-     * Version of the ArcGIS Server deployed on this server.
+     * Version of the ArcGIS Server or Portal deployed on the server.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-identity-ServerInfo.html#currentVersion)
      */
@@ -7285,6 +7755,12 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-identity-ServerInfo.html#tokenServiceUrl)
      */
     tokenServiceUrl: string;
+    /**
+     * Indicates whether the server is configured to work with web tier authentication.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-identity-ServerInfo.html#webTierAuth)
+     */
+    webTierAuth: boolean;
   }
 
   interface ServerInfoConstructor {
@@ -7309,7 +7785,7 @@ declare namespace __esri {
      */
     adminTokenServiceUrl?: string;
     /**
-     * Version of the ArcGIS Server deployed on this server.
+     * Version of the ArcGIS Server or Portal deployed on the server.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-identity-ServerInfo.html#currentVersion)
      */
@@ -7344,6 +7820,12 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-identity-ServerInfo.html#tokenServiceUrl)
      */
     tokenServiceUrl?: string;
+    /**
+     * Indicates whether the server is configured to work with web tier authentication.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-identity-ServerInfo.html#webTierAuth)
+     */
+    webTierAuth?: boolean;
   }
 
   /**
@@ -9888,7 +10370,13 @@ declare namespace __esri {
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#applyEdits)
      */
-    applyEdits(edits: FeatureLayerApplyEditsEdits, options?: FeatureLayerApplyEditsOptions): Promise<any>;
+    applyEdits(edits: FeatureLayerApplyEditsEdits, options?: FeatureLayerApplyEditsOptions): Promise<EditsResult>;
+    /**
+     * Creates a deep clone of this object.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#clone)
+     */
+    clone(): this;
     /**
      * Creates a popup template for the layer, populated with all the fields of the layer.
      *
@@ -9906,7 +10394,7 @@ declare namespace __esri {
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#deleteAttachments)
      */
-    deleteAttachments(feature: Graphic, attachmentIds: number[]): Promise<FeatureEditResult>;
+    deleteAttachments(feature: Graphic, attachmentIds: number[]): Promise<FeatureEditResult[]>;
     /**
      * Returns a [FeatureType](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-support-FeatureType.html) describing the feature's type.
      *
@@ -10403,6 +10891,62 @@ declare namespace __esri {
   }
 
   /**
+   * Results returned from the [applyEdits](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#applyEdits) method.
+   *
+   * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#EditsResult)
+   */
+  export interface EditsResult extends Object {
+    /**
+     * An array of successfully added features.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#EditsResult)
+     */
+    addedFeatures: FeatureEditResult[];
+    /**
+     * An array of successfully updated features.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#EditsResult)
+     */
+    updatedFeatures: FeatureEditResult[];
+    /**
+     * An array of successfully deleted features.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#EditsResult)
+     */
+    deletedFeatures: FeatureEditResult[];
+    /**
+     * An array of successfully added attachments.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#EditsResult)
+     */
+    addedAttachments: FeatureEditResult[];
+    /**
+     * An array of successfully updated attachments.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#EditsResult)
+     */
+    updatedAttachments: FeatureEditResult[];
+    /**
+     * An array of successfully deleted attachments.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#EditsResult)
+     */
+    deletedAttachments: FeatureEditResult[];
+    /**
+     * Edited features as result of editing a feature that participates in composite relationships in a database.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#EditsResult)
+     */
+    editedFeatures?: EditedFeatureResult[];
+    /**
+     * The time edits were applied to the feature service.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#EditsResult)
+     */
+    editMoment?: number;
+  }
+
+  /**
    * FeatureEditResult represents the result of adding, updating or deleting a feature or an attachment.
    *
    * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#FeatureEditResult)
@@ -10547,6 +11091,24 @@ declare namespace __esri {
 
   export interface FeatureLayerCapabilitiesAttachment extends Object {
     /**
+     * Indicates if the attachments can be [queried](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-AttachmentQuery.html) by their content types.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#capabilities)
+     */
+    supportsContentType: boolean;
+    /**
+     * Indicates if the attachment [queries](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-AttachmentQuery.html) support `exifInfo`.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#capabilities)
+     */
+    supportsExifInfo: boolean;
+    /**
+     * Indicates if the attachments can be [queried](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-AttachmentQuery.html) by their keywords.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#capabilities)
+     */
+    supportsKeywords: boolean;
+    /**
      * Indicates if the attachments can be [queried](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-AttachmentQuery.html) by their names.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#capabilities)
@@ -10558,24 +11120,6 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#capabilities)
      */
     supportsSize: boolean;
-    /**
-     * Indicates if the attachments can be [queried](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-AttachmentQuery.html) by their content types.
-     *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#capabilities)
-     */
-    supportsContentType: boolean;
-    /**
-     * Indicates if the attachments can be [queried](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-AttachmentQuery.html) by their keywords.
-     *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#capabilities)
-     */
-    supportsKeywords: boolean;
-    /**
-     * Indicates if the attachment [queries](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-AttachmentQuery.html) support `exifInfo`.
-     *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#capabilities)
-     */
-    supportsExifInfo: boolean;
   }
 
   export interface FeatureLayerCapabilitiesData extends Object {
@@ -10649,17 +11193,17 @@ declare namespace __esri {
      */
     supportsUpdateByOthers: boolean;
     /**
-     * Indicates if `m-values` must be provided when updating features.
-     *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#capabilities)
-     */
-    supportsUpdateWithoutM: boolean;
-    /**
      * Indicates if the layer supports uploading attachments by [UploadId](https://developers.arcgis.com/rest/services-reference/item.htm).
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#capabilities)
      */
     supportsUploadWithItemId: boolean;
+    /**
+     * Indicates if `m-values` must be provided when updating features.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#capabilities)
+     */
+    supportsUpdateWithoutM: boolean;
   }
 
   export interface FeatureLayerCapabilitiesMetadata extends Object {
@@ -10679,17 +11223,17 @@ declare namespace __esri {
      */
     supportsAdd: boolean;
     /**
+     * Indicates if values of one or more field values in the layer can be updated.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#capabilities)
+     */
+    supportsCalculate: boolean;
+    /**
      * Indicates if features can be [deleted](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#applyEdits) from the layer.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#capabilities)
      */
     supportsDelete: boolean;
-    /**
-     * Indicates if features in the layer can be [updated](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#applyEdits).
-     *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#capabilities)
-     */
-    supportsUpdate: boolean;
     /**
      * Indicates if features in the layer can be [edited](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#applyEdits).
      *
@@ -10697,35 +11241,35 @@ declare namespace __esri {
      */
     supportsEditing: boolean;
     /**
-     * Indicates if values of one or more field values in the layer can be updated.
-     *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#capabilities)
-     */
-    supportsCalculate: boolean;
-    /**
      * Indicates if features in the layer can be [queried](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#queryFeatures).
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#capabilities)
      */
     supportsQuery: boolean;
     /**
-     * Indicates if the layer supports [REST API queryAttachments](https://developers.arcgis.com/rest/services-reference/query-attachments-feature-service-layer-.htm) operation, which is supported with hosted feature services at version 10.5 and greater.
+     * Indicates if the layer supports [REST API queryAttachments](https://developers.arcgis.com/rest/services-reference/query-attachments-feature-service-layer-.htm) operation.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#capabilities)
      */
     supportsQueryAttachments: boolean;
-    /**
-     * Indicates if the layer supports a SQL-92 expression or where clause.
-     *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#capabilities)
-     */
-    supportsValidateSql: boolean;
     /**
      * Indicates if resized attachments are supported in the feature layer.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#capabilities)
      */
     supportsResizeAttachments: boolean;
+    /**
+     * Indicates if features in the layer can be [updated](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#applyEdits).
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#capabilities)
+     */
+    supportsUpdate: boolean;
+    /**
+     * Indicates if the layer supports a SQL-92 expression or where clause.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#capabilities)
+     */
+    supportsValidateSql: boolean;
   }
 
   export interface FeatureLayerCapabilitiesQuery extends Object {
@@ -10736,11 +11280,23 @@ declare namespace __esri {
      */
     maxRecordCount: number;
     /**
+     * Indicates if the query operation supports a [cache hint](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-Query.html#cacheHint).
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#capabilities)
+     */
+    supportsCacheHint: boolean;
+    /**
      * Indicates if the geometry centroid associated with each polygon feature can be returned.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#capabilities)
      */
     supportsCentroid: boolean;
+    /**
+     * Indicates if the query operation supports `disjoint` [spatial relationship](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-Query.html#spatialRelationship).
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#capabilities)
+     */
+    supportsDisjointSpatialRelationship: boolean;
     /**
      * Indicates if the layer's query operation supports a buffer distance for input geometries.
      *
@@ -10753,18 +11309,6 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#capabilities)
      */
     supportsDistinct: boolean;
-    /**
-     * Indicates if the query operation supports `disjoint` [spatial relationship](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-Query.html#spatialRelationship).
-     *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#capabilities)
-     */
-    supportsDisjointSpatialRelationship: boolean;
-    /**
-     * Indicates if the query operation supports a [cache hint](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-Query.html#cacheHint).
-     *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#capabilities)
-     */
-    supportsCacheHint: boolean;
     /**
      * Indicates if the layer's query response includes the extent of features.
      *
@@ -10784,6 +11328,12 @@ declare namespace __esri {
      */
     supportsHavingClause: boolean;
     /**
+     * Indicates if the layer supports historic moment query.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#capabilities)
+     */
+    supportsHistoricMoment: boolean;
+    /**
      * Indicates if features returned in the query response can be ordered by one or more fields.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#capabilities)
@@ -10802,12 +11352,6 @@ declare namespace __esri {
      */
     supportsPercentileStatistics: boolean;
     /**
-     * Indicates if the query response includes the [query geometry](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-FeatureSet.html#queryGeometry).
-     *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#capabilities)
-     */
-    supportsQueryGeometry: boolean;
-    /**
      * Indicates if the query operation supports the projection of geometries onto a virtual grid.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#capabilities)
@@ -10820,19 +11364,19 @@ declare namespace __esri {
      */
     supportsQuantizationEditMode: boolean;
     /**
+     * Indicates if the query response includes the [query geometry](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-FeatureSet.html#queryGeometry).
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#capabilities)
+     */
+    supportsQueryGeometry: boolean;
+    /**
      * Indicates if the number of features returned by the query operation can be controlled.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#capabilities)
      */
     supportsResultType: boolean;
     /**
-     * Indicates if the query operation supports SQL expressions.
-     *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#capabilities)
-     */
-    supportsSqlExpression: boolean;
-    /**
-     * Indicates if the query operation supports using standardized queries.
+     * Indicates if the layer supports using standardized queries.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#capabilities)
      */
@@ -10844,11 +11388,23 @@ declare namespace __esri {
      */
     supportsStatistics: boolean;
     /**
-     * Indicates if the layer supports historic moment query.
+     * Indicates if the layer supports SQL expressions.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#capabilities)
      */
-    supportsHistoricMoment: boolean;
+    supportsSqlExpression: boolean;
+    /**
+     * Indicates if the layer supports spatial extent, center or convex hull to be returned for each distinct group when [groupByFieldsForStatistics](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-Query.html#groupByFieldsForStatistics) is used.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#capabilities)
+     */
+    supportsSpatialAggregationStatistics: boolean;
+    /**
+     * List of supported aggregated geometries returned for each distinct group when [groupByFieldsForStatistics](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-Query.html#groupByFieldsForStatistics) is used.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#capabilities)
+     */
+    supportedSpatialStatisticAggregations: FeatureLayerCapabilitiesQuerySupportedSpatialStatisticAggregations;
   }
 
   export interface FeatureLayerCapabilitiesQueryRelated extends Object {
@@ -10870,6 +11426,27 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#capabilities)
      */
     supportsPagination: boolean;
+  }
+
+  export interface FeatureLayerCapabilitiesQuerySupportedSpatialStatisticAggregations extends Object {
+    /**
+     * Indicates if the layer can return centroid for each distinct group for [groupByFieldsForStatistics](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-Query.html#groupByFieldsForStatistics).
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#capabilities)
+     */
+    centroid: boolean;
+    /**
+     * Indicates if the layer can return extent for each distinct group for [groupByFieldsForStatistics](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-Query.html#groupByFieldsForStatistics).
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#capabilities)
+     */
+    envelope: boolean;
+    /**
+     * Indicates if the layer can return convex hull for each distinct group for [groupByFieldsForStatistics](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-Query.html#groupByFieldsForStatistics).
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#capabilities)
+     */
+    convexHull: boolean;
   }
 
   export interface FeatureLayerElevationInfo extends Object {
@@ -12453,7 +13030,7 @@ declare namespace __esri {
 
   interface ImageryLayerConstructor {
     /**
-     * Represents an [image service resource](https://developers.arcgis.com/rest/services-reference/image-service.htm) as a layer.
+     * Represents a dynamic [image service resource](https://developers.arcgis.com/rest/services-reference/image-service.htm) as a layer.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-ImageryLayer.html)
      */
@@ -12749,6 +13326,12 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-ImageryTileLayer.html#createPopupTemplate)
      */
     createPopupTemplate(options?: CreatePopupTemplateOptions): PopupTemplate;
+    /**
+     * This method fetches a tile for the given level, row and column present in the view.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-ImageryTileLayer.html#fetchTile)
+     */
+    fetchTile(level: number, row: number, col: number, options?: ImageryTileLayerFetchTileOptions): Promise<any>;
   }
 
   interface ImageryTileLayerConstructor {
@@ -12849,6 +13432,15 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-ImageryTileLayer.html#useViewTime)
      */
     useViewTime?: boolean;
+  }
+
+  export interface ImageryTileLayerFetchTileOptions extends Object {
+    /**
+     * Signal object that can be used to abort the asynchronous task.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-ImageryTileLayer.html#fetchTile)
+     */
+    signal?: AbortSignal;
   }
 
   /**
@@ -13857,7 +14449,7 @@ declare namespace __esri {
       | RasterShadedReliefRenderer
       | RasterColormapRenderer
       | VectorFieldRenderer
-      | AnimatedFlowRenderer;
+      | FlowRenderer;
     /**
      * Specifies the rule for how the requested image should be rendered.
      *
@@ -14138,7 +14730,7 @@ declare namespace __esri {
       | (RasterShadedReliefRendererProperties & { type: "raster-shaded-relief" })
       | (RasterColormapRendererProperties & { type: "raster-colormap" })
       | (VectorFieldRendererProperties & { type: "vector-field" })
-      | (AnimatedFlowRendererProperties & { type: "animated-flow" });
+      | (FlowRendererProperties & { type: "flow" });
     /**
      * Specifies the rule for how the requested image should be rendered.
      *
@@ -14188,7 +14780,7 @@ declare namespace __esri {
      */
     supportsExportImage: void;
     /**
-     * Indicates if the layer supports an [identify](https://developers.arcgis.com/javascript/latest/api-reference/esri-tasks-ImageIdentifyTask.html) operation on pixel values.
+     * Indicates if the layer supports an [identify](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-identify.html#identify) operation on pixel values.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-mixins-ArcGISImageService.html#capabilities)
      */
@@ -14421,6 +15013,12 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-mixins-ArcGISMapService.html#capabilities)
      */
     supportsSublayerVisibility: boolean;
+    /**
+     * _Since 4.23_ Indicates if [CIMSymbol](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html) can be used in a sublayer's [renderer](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-support-Sublayer.html#renderer).
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-mixins-ArcGISMapService.html#capabilities)
+     */
+    supportsCIMSymbols: boolean;
   }
 
   export interface ArcGISMapServiceCapabilitiesExportTiles extends Object {
@@ -14650,7 +15248,7 @@ declare namespace __esri {
       | RasterShadedReliefRenderer
       | RasterColormapRenderer
       | VectorFieldRenderer
-      | AnimatedFlowRenderer;
+      | FlowRenderer;
     /**
      * The URL of the REST endpoint of the layer.
      *
@@ -14669,12 +15267,6 @@ declare namespace __esri {
       height: number,
       options?: ImageryTileMixinFetchPixelsOptions
     ): Promise<any>;
-    /**
-     * This method fetches a tile for the given level, row and column present in the view.
-     *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-mixins-ImageryTileMixin.html#fetchTile)
-     */
-    fetchTile(level: number, row: number, col: number, options?: any): Promise<any>;
     /**
      * Identify pixel values at a given location.
      *
@@ -14720,7 +15312,7 @@ declare namespace __esri {
       | (RasterShadedReliefRendererProperties & { type: "raster-shaded-relief" })
       | (RasterColormapRendererProperties & { type: "raster-colormap" })
       | (VectorFieldRendererProperties & { type: "vector-field" })
-      | (AnimatedFlowRendererProperties & { type: "animated-flow" });
+      | (FlowRendererProperties & { type: "flow" });
     /**
      * The URL of the REST endpoint of the layer.
      *
@@ -14730,6 +15322,12 @@ declare namespace __esri {
   }
 
   export interface ImageryTileMixinFetchPixelsOptions extends Object {
+    /**
+     * Added at version 4.23.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-mixins-ImageryTileMixin.html#fetchPixels)
+     */
+    interpolation?: "nearest" | "bilinear" | "cubic" | "majority";
     /**
      * An [AbortSignal](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal) to abort the request.
      *
@@ -16029,6 +16627,239 @@ declare namespace __esri {
     signal?: AbortSignal;
   }
 
+  interface RouteLayer extends Layer, BlendLayer, PortalLayer, ScaleRangeLayer {
+    /**
+     * A collection of [DirectionLine](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-DirectionLine.html) that represent the linear path between [directionPoints](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-RouteLayer.html#directionPoints) of the solved route.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-RouteLayer.html#directionLines)
+     */
+    readonly directionLines: Collection<DirectionLine>;
+    /**
+     * A collection of [DirectionPoint](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-DirectionPoint.html) that represent the turn-by-turn directions along a solved route.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-RouteLayer.html#directionPoints)
+     */
+    readonly directionPoints: Collection<DirectionPoint>;
+    /**
+     * A collection of [PointBarrier](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-PointBarrier.html) are used to prevent navigation through the street network.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-RouteLayer.html#pointBarriers)
+     */
+    pointBarriers: Collection<PointBarrier>;
+    /**
+     * A collection of [PolygonBarrier](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-PolygonBarrier.html) are used to prevent navigation through the street network.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-RouteLayer.html#polygonBarriers)
+     */
+    polygonBarriers: Collection<PolygonBarrier>;
+    /**
+     * A collection of [PolylineBarrier](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-PolylineBarrier.html) are used to prevent navigation through the street network.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-RouteLayer.html#polylineBarriers)
+     */
+    polylineBarriers: Collection<PolylineBarrier>;
+    /**
+     * This property contains the solved route's geometry and other route information like overall time and distance.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-RouteLayer.html#routeInfo)
+     */
+    readonly routeInfo: RouteInfo;
+    /**
+     * A collection of [Stop](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-Stop.html)s define the start, end, waypoint, or break of the route.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-RouteLayer.html#stops)
+     */
+    stops: Collection<Stop>;
+
+    readonly type: "route";
+    /**
+     * The URL of the REST endpoint of the Route service.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-RouteLayer.html#url)
+     */
+    url: string;
+
+    /**
+     * Update the currently assigned [portal item](https://developers.arcgis.com/javascript/latest/api-reference/esri-portal-PortalItem.html) using information in this RouteLayer.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-RouteLayer.html#save)
+     */
+    save(): Promise<PortalItem>;
+    /**
+     * Saves the route layer to a new [portal item](https://developers.arcgis.com/javascript/latest/api-reference/esri-portal-PortalItem.html).
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-RouteLayer.html#saveAs)
+     */
+    saveAs(portalItem: Promise<PortalItem>, options?: RouteLayerSaveAsOptions): Promise<PortalItem>;
+    /**
+     * This method will solve the route using the route service referenced by [routeServiceUrl](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-RouteLayer.html#routeServiceUrl) and the network objects [pointBarriers](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-RouteLayer.html#pointBarriers), [polylineBarriers](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-RouteLayer.html#polylineBarriers), [polygonBarriers](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-RouteLayer.html#polygonBarriers), and [stops](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-RouteLayer.html#stops).
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-RouteLayer.html#solve)
+     */
+    solve(routeParameters: RouteParameters, requestOptions?: any): Promise<RouteLayerSolveResult>;
+    /**
+     * Updates the layer with the results from a solved route layer.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-RouteLayer.html#update)
+     */
+    update(routeLayerSolveResult: RouteLayerUpdateRouteLayerSolveResult): void;
+  }
+
+  interface RouteLayerConstructor {
+    /**
+     * RouteLayer is a layer for solving advanced routing problems.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-RouteLayer.html)
+     */
+
+    new (properties?: RouteLayerProperties): RouteLayer;
+
+    fromJSON(json: any): RouteLayer;
+  }
+
+  export const RouteLayer: RouteLayerConstructor;
+
+  interface RouteLayerProperties
+    extends LayerProperties,
+      BlendLayerProperties,
+      PortalLayerProperties,
+      ScaleRangeLayerProperties {
+    /**
+     * A collection of [PointBarrier](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-PointBarrier.html) are used to prevent navigation through the street network.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-RouteLayer.html#pointBarriers)
+     */
+    pointBarriers?: CollectionProperties<PointBarrierProperties>;
+    /**
+     * A collection of [PolygonBarrier](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-PolygonBarrier.html) are used to prevent navigation through the street network.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-RouteLayer.html#polygonBarriers)
+     */
+    polygonBarriers?: CollectionProperties<PolygonBarrierProperties>;
+    /**
+     * A collection of [PolylineBarrier](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-PolylineBarrier.html) are used to prevent navigation through the street network.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-RouteLayer.html#polylineBarriers)
+     */
+    polylineBarriers?: CollectionProperties<PolylineBarrierProperties>;
+    /**
+     * A collection of [Stop](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-Stop.html)s define the start, end, waypoint, or break of the route.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-RouteLayer.html#stops)
+     */
+    stops?: CollectionProperties<StopProperties>;
+    /**
+     * The URL of the REST endpoint of the Route service.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-RouteLayer.html#url)
+     */
+    url?: string;
+  }
+
+  export interface RouteLayerSaveAsOptions extends Object {
+    /**
+     * The folder in which to save the item.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-RouteLayer.html#saveAs)
+     */
+    folder?: PortalFolder;
+  }
+
+  /**
+   * The results of computing a route and directions.
+   *
+   * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-RouteLayer.html#RouteLayerSolveResult)
+   */
+  export interface RouteLayerSolveResult extends Object {
+    /**
+     * Represents polyline segments associated with individual direction items.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-RouteLayer.html#RouteLayerSolveResult)
+     */
+    directionLines: Collection<DirectionLine>;
+    /**
+     * Represents direction items as points with various display information.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-RouteLayer.html#RouteLayerSolveResult)
+     */
+    directionPoints: Collection<DirectionPoint>;
+    /**
+     * Point barrier(s) to restrict travel along a street network when using a [RouteLayer](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-RouteLayer.html).
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-RouteLayer.html#RouteLayerSolveResult)
+     */
+    pointBarriers?: Collection<PointBarrier>;
+    /**
+     * Polygon barrier(s) to restrict travel along a street network when using a [RouteLayer](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-RouteLayer.html).
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-RouteLayer.html#RouteLayerSolveResult)
+     */
+    polygonBarriers?: Collection<PolygonBarrier>;
+    /**
+     * Polyline barrier(s) to restrict travel along a street network when using a [RouteLayer](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-RouteLayer.html).
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-RouteLayer.html#RouteLayerSolveResult)
+     */
+    polylineBarriers?: Collection<PolylineBarrier>;
+    /**
+     * Contains information about a solved route including the routes geometry and overall distance and time.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-RouteLayer.html#RouteLayerSolveResult)
+     */
+    routeInfo: RouteInfo;
+    /**
+     * Respresents the start, end, or midpoint of a route created using the [RouteLayer](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-RouteLayer.html).
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-RouteLayer.html#RouteLayerSolveResult)
+     */
+    stops: Collection<Stop>;
+  }
+
+  export interface RouteLayerUpdateRouteLayerSolveResult extends Object {
+    /**
+     * Collection of direction polylines associated with line segments between turns.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-RouteLayer.html#update)
+     */
+    directionLines: Collection<DirectionLine>;
+    /**
+     * Collection of direction items as points with various display information.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-RouteLayer.html#update)
+     */
+    directionPoints: Collection<DirectionPoint>;
+    /**
+     * Collection of point barriers.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-RouteLayer.html#update)
+     */
+    readPointBarriers: Collection<PointBarrier>;
+    /**
+     * Collection of polygon barriers.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-RouteLayer.html#update)
+     */
+    polygonBarriers: Collection<PolygonBarrier>;
+    /**
+     * Collection of polyline barriers.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-RouteLayer.html#update)
+     */
+    polylineBarriers: Collection<PolylineBarrier>;
+    /**
+     * Information about a solved route including the routes geometry and overall distance and time.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-RouteLayer.html#update)
+     */
+    routeInfo: RouteInfo;
+    /**
+     * Collection of stops.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-RouteLayer.html#update)
+     */
+    stops: Collection<Stop>;
+  }
+
   interface SceneLayer extends Layer, SceneService, PortalLayer, ScaleRangeLayer, APIKeyMixin {
     /**
      * Describes the layer's supported capabilities.
@@ -16048,6 +16879,12 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-SceneLayer.html#elevationInfo)
      */
     elevationInfo: SceneLayerElevationInfo;
+    /**
+     * List of object ids to exclude from rendering.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-SceneLayer.html#excludeObjectIds)
+     */
+    excludeObjectIds: Collection<number>;
     /**
      * Configures the method for decluttering overlapping features in the view.
      *
@@ -16245,6 +17082,12 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-SceneLayer.html#elevationInfo)
      */
     elevationInfo?: SceneLayerElevationInfo;
+    /**
+     * List of object ids to exclude from rendering.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-SceneLayer.html#excludeObjectIds)
+     */
+    excludeObjectIds?: CollectionProperties<number>;
     /**
      * Configures the method for decluttering overlapping features in the view.
      *
@@ -18705,12 +19548,6 @@ declare namespace __esri {
     readonly noDataValue: number;
 
     /**
-     * Registers an event handler on the instance.
-     *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-support-ElevationSampler.html#on)
-     */
-    on(type: string | string[], handler?: Function): any;
-    /**
      * Query elevation for a [Point](https://developers.arcgis.com/javascript/latest/api-reference/esri-geometry-Point.html), [Polyline](https://developers.arcgis.com/javascript/latest/api-reference/esri-geometry-Polyline.html) or [Multipoint](https://developers.arcgis.com/javascript/latest/api-reference/esri-geometry-Multipoint.html) geometry.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-support-ElevationSampler.html#queryElevation)
@@ -19871,7 +20708,7 @@ declare namespace __esri {
 
   interface ImageParametersConstructor {
     /**
-     * Represents the image parameter options used when calling [Geoprocessor.getResultImage()](https://developers.arcgis.com/javascript/latest/api-reference/esri-tasks-Geoprocessor.html#getResultImage) and Geoprocessor.getResultImageLayer().
+     * Represents the image parameter options used when calling [JobInfo.fetchResultImage()](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-JobInfo.html#fetchResultImage) and [JobInfo.fetchResultMapImageLayer()](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-JobInfo.html#fetchResultMapImageLayer).
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-support-ImageParameters.html)
      */
@@ -21179,6 +22016,8 @@ declare namespace __esri {
       | "u4"
       | "u8"
       | "unknown";
+
+    rasterFunctionDefinition: any;
     /**
      * The variable name for the raster function.
      *
@@ -21236,6 +22075,8 @@ declare namespace __esri {
       | "u4"
       | "u8"
       | "unknown";
+
+    rasterFunctionDefinition?: any;
     /**
      * The variable name for the raster function.
      *
@@ -22096,7 +22937,7 @@ declare namespace __esri {
      */
     getFieldDomain(fieldName: string, options?: SublayerGetFieldDomainOptions): Domain;
     /**
-     * Executes a [query](https://developers.arcgis.com/javascript/latest/api-reference/esri-tasks-QueryTask.html) against features in the sublayer.
+     * Executes a [query](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-query.html) against features in the sublayer.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-support-Sublayer.html#queryFeatures)
      */
@@ -22477,7 +23318,7 @@ declare namespace __esri {
     alias: string;
   }
 
-  interface SubtypeSublayer extends CustomParametersMixin {
+  interface SubtypeSublayer {
     /**
      * The label definition for this layer, specified as an array of [LabelClass](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-support-LabelClass.html).
      *
@@ -22583,6 +23424,8 @@ declare namespace __esri {
     /**
      * The dots per inch (DPI) of the tiling scheme.
      *
+     * @default 96
+     *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-support-TileInfo.html#dpi)
      */
     dpi: number;
@@ -22605,7 +23448,8 @@ declare namespace __esri {
       | "svg"
       | "svgz"
       | "mixed"
-      | "lerc";
+      | "lerc"
+      | "pbf";
     /**
      * Indicates if the tiling scheme supports wrap around.
      *
@@ -22653,7 +23497,7 @@ declare namespace __esri {
 
   interface TileInfoConstructor {
     /**
-     * Contains information about the tiling scheme for [TileLayers](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-TileLayer.html), [ElevationLayers](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-ElevationLayer.html) and [WebTileLayers](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-WebTileLayer.html).
+     * Contains information about the tiling scheme for [TileLayers](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-TileLayer.html), [ElevationLayers](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-ElevationLayer.html), [ImageryTileLayers](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-ImageryTileLayer.html), [VectorTileLayers](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-VectorTileLayer.html), and [WebTileLayers](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-WebTileLayer.html).
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-support-TileInfo.html)
      */
@@ -22675,6 +23519,8 @@ declare namespace __esri {
   interface TileInfoProperties {
     /**
      * The dots per inch (DPI) of the tiling scheme.
+     *
+     * @default 96
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-support-TileInfo.html#dpi)
      */
@@ -22698,7 +23544,8 @@ declare namespace __esri {
       | "svg"
       | "svgz"
       | "mixed"
-      | "lerc";
+      | "lerc"
+      | "pbf";
     /**
      * Indicates if the tiling scheme supports wrap around.
      *
@@ -23864,6 +24711,12 @@ declare namespace __esri {
      */
     setPaintProperties(layerId: string, painter: any): void;
     /**
+     * Changes the sprite source associated with the VectorTileLayer's [current style](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-VectorTileLayer.html#currentStyleInfo).
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-VectorTileLayer.html#setSpriteSource)
+     */
+    setSpriteSource(spriteUrl: string): Promise<SpriteSource>;
+    /**
      * Changes the layer properties of the specified [style layer](https://www.mapbox.com/mapbox-gl-js/style-spec/#layers).
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-VectorTileLayer.html#setStyleLayer)
@@ -23934,6 +24787,44 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-VectorTileLayer.html#url)
      */
     url?: string;
+  }
+
+  /**
+   * The sprite source returned from the [setSpriteSource](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-VectorTileLayer.html#setSpriteSource) method.
+   *
+   * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-VectorTileLayer.html#SpriteSource)
+   */
+  export interface SpriteSource extends Object {
+    /**
+     * The base URL of the sprites source.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-VectorTileLayer.html#SpriteSource)
+     */
+    baseUrl: string;
+    /**
+     * Indicates whether the sprite source is loaded successfully.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-VectorTileLayer.html#SpriteSource)
+     */
+    loadStatus: any | any | any | any;
+    /**
+     * The device pixel ratio of the sprite source.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-VectorTileLayer.html#SpriteSource)
+     */
+    devicePixelRatio: number;
+    /**
+     * The height in pixels of the sprite source.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-VectorTileLayer.html#SpriteSource)
+     */
+    height: number;
+    /**
+     * The width in pixels of the sprite source.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-VectorTileLayer.html#SpriteSource)
+     */
+    width: number;
   }
 
   export interface VectorTileLayerCapabilities extends Object {
@@ -26207,11 +27098,147 @@ declare namespace __esri {
 
   export const TraceConfiguration: TraceConfigurationConstructor;
 
+  interface UNTraceConfiguration {
+    /**
+     * Specifies the name of the domain network where the trace will be run.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-networks-support-UNTraceConfiguration.html#domainNetworkName)
+     */
+    domainNetworkName: string;
+    /**
+     * An array of objects representing specific categories or network attributes where the trace will stop.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-networks-support-UNTraceConfiguration.html#filterBarriers)
+     */
+    filterBarriers: any[];
+    /**
+     * Ensures the trace results include any bit that is set in the starting points for the network attribute.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-networks-support-UNTraceConfiguration.html#filterBitsetNetworkAttributeName)
+     */
+    filterBitsetNetworkAttributeName: string;
+    /**
+     * An array of objects representing filter function barriers.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-networks-support-UNTraceConfiguration.html#filterFunctionBarriers)
+     */
+    filterFunctionBarriers: any[];
+    /**
+     * Specifies where the filter will be applied.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-networks-support-UNTraceConfiguration.html#filterScope)
+     */
+    filterScope: "junctions" | "edges" | "junctionsAndEdges";
+    /**
+     * Specifies if the container features will be included in the trace results.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-networks-support-UNTraceConfiguration.html#includeContainers)
+     */
+    includeContainers: boolean;
+    /**
+     * Specifies if the content in containers will be included in the results.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-networks-support-UNTraceConfiguration.html#includeContent)
+     */
+    includeContent: boolean;
+    /**
+     * Specifies whether to include isolated features for an isolation trace.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-networks-support-UNTraceConfiguration.html#includeIsolated)
+     */
+    includeIsolated: boolean;
+    /**
+     * Specifies if structure features and objects will be included in the trace results.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-networks-support-UNTraceConfiguration.html#includeStructures)
+     */
+    includeStructures: boolean;
+    /**
+     * Specifies whether to limit the containers returned to include only those encountered up to, and including, the first spatial container for each network element in the trace results.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-networks-support-UNTraceConfiguration.html#includeUpToFirstSpatialContainer)
+     */
+    includeUpToFirstSpatialContainer: boolean;
+    /**
+     * Specifies the parameters needed for calculating nearest neighbors.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-networks-support-UNTraceConfiguration.html#nearestNeighbor)
+     */
+    nearestNeighbor: any;
+    /**
+     * An array of objects representing the output filter categories.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-networks-support-UNTraceConfiguration.html#outputFilterCategories)
+     */
+    outputFilterCategories: any[];
+    /**
+     * An array of objects used to control what is returned in the results of a trace.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-networks-support-UNTraceConfiguration.html#outputFilters)
+     */
+    outputFilters: any[];
+    /**
+     * A propagator defines the propagation of a network attribute along a traversal and provides a filter to stop traversal.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-networks-support-UNTraceConfiguration.html#propagators)
+     */
+    propagators: any[];
+    /**
+     * Specifies the name of the [subnetwork](https://pro.arcgis.com/en/pro-app/latest/help/data/utility-network/subnetworks.htm) where the trace will be run.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-networks-support-UNTraceConfiguration.html#subnetworkName)
+     */
+    subnetworkName: string;
+    /**
+     * Specifies the name of the tier where an upstream or downstream trace ends.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-networks-support-UNTraceConfiguration.html#targetTierName)
+     */
+    targetTierName: string;
+    /**
+     * Specifies the name of the tier where the trace will be run.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-networks-support-UNTraceConfiguration.html#tierName)
+     */
+    tierName: string;
+    /**
+     * Specifies if its necessary to validate whether traversed junction or edge objects have the necessary containment, attachment, or connectivity association in their association hierarchy.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-networks-support-UNTraceConfiguration.html#validateLocatability)
+     */
+    validateLocatability: boolean;
+  }
+
+  interface UNTraceConfigurationConstructor {
+    /**
+     * The UNTraceConfiguration class contains properties required to define objects than can be used to run custom traces on utility networks.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-networks-support-UNTraceConfiguration.html)
+     */
+
+    new (properties?: any): UNTraceConfiguration;
+  }
+
+  export const UNTraceConfiguration: UNTraceConfigurationConstructor;
+
   interface UtilityNetwork {
-    readonly DomainNetworkNames: string[];
-
+    /**
+     * Returns all the [domain networks](https://pro.arcgis.com/en/pro-app/latest/help/data/utility-network/domain-network.htm) in the utility network.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-networks-UtilityNetwork.html#domainNetworkNames)
+     */
+    readonly domainNetworkNames: string[];
+    /**
+     * The layer id of the service containing the utility network rules table.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-networks-UtilityNetwork.html#rulesTableId)
+     */
     readonly rulesTableId: number;
-
+    /**
+     * The service url containing the utility network rules table.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-networks-UtilityNetwork.html#rulesTableUrl)
+     */
     readonly rulesTableUrl: string;
     /**
      * The layer id of the service territory class used to define the extent of the utility network.
@@ -26225,6 +27252,18 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-networks-UtilityNetwork.html#sharedNamedTraceConfigurations)
      */
     sharedNamedTraceConfigurations: NamedTraceConfiguration[];
+    /**
+     * The layer id of the service containing the utility network's [Subnetworks table](https://pro.arcgis.com/en/pro-app/latest/help/data/utility-network/subnetworks-table.htm).
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-networks-UtilityNetwork.html#subnetworksTableId)
+     */
+    readonly subnetworksTableId: number;
+    /**
+     * The service url containing the utility network's [Subnetworks table](https://pro.arcgis.com/en/pro-app/latest/help/data/utility-network/subnetworks-table.htm).
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-networks-UtilityNetwork.html#subnetworksTableUrl)
+     */
+    readonly subnetworksTableUrl: string;
     /**
      * Returns all the terminal configurations on the utility network.
      *
@@ -26246,6 +27285,12 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-networks-UtilityNetwork.html#getTerminalConfiguration)
      */
     getTerminalConfiguration(feature: Graphic): TerminalConfiguration;
+    /**
+     * Takes the name of a domain network and returns an array with the names of its tiers.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-networks-UtilityNetwork.html#getTierNames)
+     */
+    getTierNames(domainNetworkName: string): string[];
     /**
      * Triggers the loading of the UtilityNetwork instance.
      *
@@ -26433,6 +27478,8 @@ declare namespace __esri {
     /**
      * A string value indicating how to display an attachment.
      *
+     * @default "auto"
+     *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-popup-content-AttachmentsContent.html#displayType)
      */
     displayType: "auto" | "preview" | "list";
@@ -26475,6 +27522,8 @@ declare namespace __esri {
     description?: string;
     /**
      * A string value indicating how to display an attachment.
+     *
+     * @default "auto"
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-popup-content-AttachmentsContent.html#displayType)
      */
@@ -27715,6 +28764,7 @@ declare namespace __esri {
       | "default"
       | "short-date"
       | "short-date-short-time"
+      | "short-date-short-time-24"
       | "short-date-long-time"
       | "short-date-long-time-24"
       | "long-month-day-year"
@@ -27782,6 +28832,7 @@ declare namespace __esri {
       | "default"
       | "short-date"
       | "short-date-short-time"
+      | "short-date-short-time-24"
       | "short-date-long-time"
       | "short-date-long-time-24"
       | "long-month-day-year"
@@ -28531,6 +29582,12 @@ declare namespace __esri {
      */
     fetchRegions(options?: PortalFetchRegionsOptions): Promise<any[]>;
     /**
+     * Fetches and returns the portal settings as seen by the current user(s), whether anonymous or signed in.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-portal-Portal.html#fetchSettings)
+     */
+    fetchSettings(options?: PortalFetchSettingsOptions): Promise<any>;
+    /**
      * Executes a query against the Portal to return an array of [PortalGroup](https://developers.arcgis.com/javascript/latest/api-reference/esri-portal-PortalGroup.html) objects that match the input query.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-portal-Portal.html#queryGroups)
@@ -29014,6 +30071,15 @@ declare namespace __esri {
      * Signal object that can be used to abort the asynchronous task.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-portal-Portal.html#fetchRegions)
+     */
+    signal?: AbortSignal;
+  }
+
+  export interface PortalFetchSettingsOptions extends Object {
+    /**
+     * Signal object that can be used to abort the asynchronous task.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-portal-Portal.html#fetchSettings)
      */
     signal?: AbortSignal;
   }
@@ -30753,12 +31819,12 @@ declare namespace __esri {
    */
   namespace rasterRenderers {
     /**
-     * AnimatedFlowRenderer.
+     * FlowRenderer.
      *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rasterRenderers.html#AnimatedFlowRenderer)
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rasterRenderers.html#FlowRenderer)
      */
-    export type AnimatedFlowRenderer = __esri.AnimatedFlowRenderer;
-    export const AnimatedFlowRenderer: typeof __esri.AnimatedFlowRenderer;
+    export type FlowRenderer = __esri.FlowRenderer;
+    export const FlowRenderer: typeof __esri.FlowRenderer;
 
     /**
      * ClassBreaksRenderer.
@@ -30810,18 +31876,18 @@ declare namespace __esri {
   }
 
   /**
-   * AnimatedFlowRenderer.
-   *
-   * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rasterRenderers.html#AnimatedFlowRenderer)
-   */
-  export type rasterRenderersAnimatedFlowRenderer = AnimatedFlowRenderer;
-
-  /**
    * ClassBreaksRenderer.
    *
    * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rasterRenderers.html#ClassBreaksRenderer)
    */
   export type rasterRenderersClassBreaksRenderer = ClassBreaksRenderer;
+
+  /**
+   * FlowRenderer.
+   *
+   * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rasterRenderers.html#FlowRenderer)
+   */
+  export type rasterRenderersFlowRenderer = FlowRenderer;
 
   /**
    * RasterColormapRenderer.
@@ -30930,128 +31996,6 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers.html#Renderer)
      */
     export type Renderer = __esri.HeatmapRenderer | __esri.RendererWithVisualVariables;
-  }
-
-  interface AnimatedFlowRenderer extends Accessor, JSONSupport {
-    /**
-     * The density of the animated streamlines.
-     *
-     * @default 0.8
-     *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-AnimatedFlowRenderer.html#density)
-     */
-    density: number;
-    /**
-     * The time it takes for the streamline to fade.
-     *
-     * @default 100
-     *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-AnimatedFlowRenderer.html#fadeDuration)
-     */
-    fadeDuration: number;
-    /**
-     * The color of the animated streamlines.
-     *
-     * @default [255, 255, 255]
-     *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-AnimatedFlowRenderer.html#lineColor)
-     */
-    lineColor: Color;
-    /**
-     * The maximum length animated streamlines will travel in points.
-     *
-     * @default 200
-     *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-AnimatedFlowRenderer.html#lineLength)
-     */
-    lineLength: number;
-    /**
-     * The speed of the animated streamlines, relative to the simulation time.
-     *
-     * @default 10
-     *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-AnimatedFlowRenderer.html#lineSpeed)
-     */
-    lineSpeed: number;
-    /**
-     * The width of the animated streamlines in points.
-     *
-     * @default 1.5
-     *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-AnimatedFlowRenderer.html#lineWidth)
-     */
-    lineWidth: number;
-    /**
-     * The type of Renderer.
-     *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-AnimatedFlowRenderer.html#type)
-     */
-    readonly type: "animated-flow";
-  }
-
-  interface AnimatedFlowRendererConstructor {
-    /**
-     * The AnimatedFlowRenderer allows you to visualize your raster data with animated streamlines.
-     *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-AnimatedFlowRenderer.html)
-     */
-
-    new (properties?: AnimatedFlowRendererProperties): AnimatedFlowRenderer;
-
-    fromJSON(json: any): AnimatedFlowRenderer;
-  }
-
-  export const AnimatedFlowRenderer: AnimatedFlowRendererConstructor;
-
-  interface AnimatedFlowRendererProperties {
-    /**
-     * The density of the animated streamlines.
-     *
-     * @default 0.8
-     *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-AnimatedFlowRenderer.html#density)
-     */
-    density?: number;
-    /**
-     * The time it takes for the streamline to fade.
-     *
-     * @default 100
-     *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-AnimatedFlowRenderer.html#fadeDuration)
-     */
-    fadeDuration?: number;
-    /**
-     * The color of the animated streamlines.
-     *
-     * @default [255, 255, 255]
-     *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-AnimatedFlowRenderer.html#lineColor)
-     */
-    lineColor?: Color;
-    /**
-     * The maximum length animated streamlines will travel in points.
-     *
-     * @default 200
-     *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-AnimatedFlowRenderer.html#lineLength)
-     */
-    lineLength?: number | string;
-    /**
-     * The speed of the animated streamlines, relative to the simulation time.
-     *
-     * @default 10
-     *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-AnimatedFlowRenderer.html#lineSpeed)
-     */
-    lineSpeed?: number;
-    /**
-     * The width of the animated streamlines in points.
-     *
-     * @default 1.5
-     *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-AnimatedFlowRenderer.html#lineWidth)
-     */
-    lineWidth?: number | string;
   }
 
   interface ClassBreaksRenderer extends Renderer, VisualVariablesMixin {
@@ -31375,6 +32319,14 @@ declare namespace __esri {
      */
     dotBlendingEnabled: boolean;
     /**
+     * Defines the size of the dots in points.
+     *
+     * @default 1
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-DotDensityRenderer.html#dotSize)
+     */
+    dotSize: number;
+    /**
      * Defines the initial dot value used for visualizing density.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-DotDensityRenderer.html#dotValue)
@@ -31471,6 +32423,14 @@ declare namespace __esri {
      */
     dotBlendingEnabled?: boolean;
     /**
+     * Defines the size of the dots in points.
+     *
+     * @default 1
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-DotDensityRenderer.html#dotSize)
+     */
+    dotSize?: number;
+    /**
      * Defines the initial dot value used for visualizing density.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-DotDensityRenderer.html#dotValue)
@@ -31519,6 +32479,196 @@ declare namespace __esri {
     unit?: string;
   }
 
+  interface FlowRenderer extends Accessor, JSONSupport {
+    /**
+     * Contains metadata about renderers generated from the [flowRendererCreator.createRenderer()](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-raster-renderers-flow.html#createRenderer) method, including information for setting UI elements such as sliders and themes.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-FlowRenderer.html#authoringInfo)
+     */
+    authoringInfo: AuthoringInfo;
+    /**
+     * The color of the animated streamlines.
+     *
+     * @default [255, 255, 255, 1]
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-FlowRenderer.html#color)
+     */
+    color: Color;
+    /**
+     * The density of the streamlines.
+     *
+     * @default 0.8
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-FlowRenderer.html#density)
+     */
+    density: number;
+    /**
+     * Defines the flow direction of the data.
+     *
+     * @default "flow-from"
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-FlowRenderer.html#flowRepresentation)
+     */
+    flowRepresentation: "flow-from" | "flow-to";
+    /**
+     * The speed of the animated streamlines, relative to the simulation time.
+     *
+     * @default 10
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-FlowRenderer.html#flowSpeed)
+     */
+    flowSpeed: number;
+    /**
+     * An object providing options for displaying the renderer in the Legend.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-FlowRenderer.html#legendOptions)
+     */
+    legendOptions: FlowRendererLegendOptions;
+    /**
+     * The maximum path length streamlines will travel in points.
+     *
+     * @default 200
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-FlowRenderer.html#maxPathLength)
+     */
+    maxPathLength: number;
+    /**
+     * The approximate visible length of the streamline in points.
+     *
+     * @default 100
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-FlowRenderer.html#trailLength)
+     */
+    trailLength: number;
+    /**
+     * The width of the streamline trail in points.
+     *
+     * @default 1.5
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-FlowRenderer.html#trailWidth)
+     */
+    trailWidth: number;
+    /**
+     * The type of Renderer.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-FlowRenderer.html#type)
+     */
+    readonly type: "flow";
+    /**
+     * An array of [VisualVariable](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-visualVariables-VisualVariable.html) objects.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-FlowRenderer.html#visualVariables)
+     */
+    visualVariables: VisualVariable[];
+
+    /**
+     * Creates a deep clone of the renderer.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-FlowRenderer.html#clone)
+     */
+    clone(): FlowRenderer;
+  }
+
+  interface FlowRendererConstructor {
+    /**
+     * The FlowRenderer allows you to visualize your raster data with animated streamlines.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-FlowRenderer.html)
+     */
+
+    new (properties?: FlowRendererProperties): FlowRenderer;
+
+    fromJSON(json: any): FlowRenderer;
+  }
+
+  export const FlowRenderer: FlowRendererConstructor;
+
+  interface FlowRendererProperties {
+    /**
+     * Contains metadata about renderers generated from the [flowRendererCreator.createRenderer()](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-raster-renderers-flow.html#createRenderer) method, including information for setting UI elements such as sliders and themes.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-FlowRenderer.html#authoringInfo)
+     */
+    authoringInfo?: AuthoringInfoProperties;
+    /**
+     * The color of the animated streamlines.
+     *
+     * @default [255, 255, 255, 1]
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-FlowRenderer.html#color)
+     */
+    color?: Color;
+    /**
+     * The density of the streamlines.
+     *
+     * @default 0.8
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-FlowRenderer.html#density)
+     */
+    density?: number;
+    /**
+     * Defines the flow direction of the data.
+     *
+     * @default "flow-from"
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-FlowRenderer.html#flowRepresentation)
+     */
+    flowRepresentation?: "flow-from" | "flow-to";
+    /**
+     * The speed of the animated streamlines, relative to the simulation time.
+     *
+     * @default 10
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-FlowRenderer.html#flowSpeed)
+     */
+    flowSpeed?: number;
+    /**
+     * An object providing options for displaying the renderer in the Legend.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-FlowRenderer.html#legendOptions)
+     */
+    legendOptions?: FlowRendererLegendOptions;
+    /**
+     * The maximum path length streamlines will travel in points.
+     *
+     * @default 200
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-FlowRenderer.html#maxPathLength)
+     */
+    maxPathLength?: number | string;
+    /**
+     * The approximate visible length of the streamline in points.
+     *
+     * @default 100
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-FlowRenderer.html#trailLength)
+     */
+    trailLength?: number;
+    /**
+     * The width of the streamline trail in points.
+     *
+     * @default 1.5
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-FlowRenderer.html#trailWidth)
+     */
+    trailWidth?: number | string;
+    /**
+     * An array of [VisualVariable](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-visualVariables-VisualVariable.html) objects.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-FlowRenderer.html#visualVariables)
+     */
+    visualVariables?: VisualVariableProperties[];
+  }
+
+  export interface FlowRendererLegendOptions extends Object {
+    /**
+     * Describes the variable driving the visualization.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-FlowRenderer.html#legendOptions)
+     */
+    title?: string;
+  }
+
   interface HeatmapRenderer extends Renderer {
     /**
      * The area of influence for each point in the layer.
@@ -31556,6 +32706,14 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-HeatmapRenderer.html#minPixelIntensity)
      */
     minPixelIntensity: number;
+    /**
+     * Optional reference scale to make the heatmap visualization static (to fix each point's influence radius to a real-world range that doesn't change depending on the zoom level).
+     *
+     * @default 0
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-HeatmapRenderer.html#referenceScale)
+     */
+    referenceScale: number;
     /**
      * The type of renderer.
      *
@@ -31622,6 +32780,14 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-HeatmapRenderer.html#minPixelIntensity)
      */
     minPixelIntensity?: number;
+    /**
+     * Optional reference scale to make the heatmap visualization static (to fix each point's influence radius to a real-world range that doesn't change depending on the zoom level).
+     *
+     * @default 0
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-HeatmapRenderer.html#referenceScale)
+     */
+    referenceScale?: number;
   }
 
   interface VisualVariablesMixin {
@@ -32465,7 +33631,7 @@ declare namespace __esri {
 
   interface RasterStretchRendererConstructor {
     /**
-     * RasterStretchRenderer defines the symbology with a gradual ramp of colors for each pixel in a [ImageryLayer](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-ImageryLayer.html) based on the pixel value.
+     * RasterStretchRenderer defines the symbology with a gradual ramp of colors for each pixel in a [ImageryLayer](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-ImageryLayer.html), [ImageryTileLayer](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-ImageryTileLayer.html), and [WCSLayer](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-WCSLayer.html) based on the pixel value.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-RasterStretchRenderer.html)
      */
@@ -32813,6 +33979,12 @@ declare namespace __esri {
      */
     fields: string[];
     /**
+     * Only applicable to flow renderers.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-support-AuthoringInfo.html#flowTheme)
+     */
+    flowTheme: "flow-line" | "wave-front";
+    /**
      * The focus of a [relationship renderer](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-renderers-relationship.html).
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-support-AuthoringInfo.html#focus)
@@ -32875,6 +34047,7 @@ declare namespace __esri {
       | "class-breaks-color"
       | "classed-color"
       | "classed-size"
+      | "flow"
       | "predominance"
       | "relationship"
       | "univariate-color-size";
@@ -32969,6 +34142,12 @@ declare namespace __esri {
      */
     fields?: string[];
     /**
+     * Only applicable to flow renderers.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-support-AuthoringInfo.html#flowTheme)
+     */
+    flowTheme?: "flow-line" | "wave-front";
+    /**
      * The focus of a [relationship renderer](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-renderers-relationship.html).
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-support-AuthoringInfo.html#focus)
@@ -33031,6 +34210,7 @@ declare namespace __esri {
       | "class-breaks-color"
       | "classed-color"
       | "classed-size"
+      | "flow"
       | "predominance"
       | "relationship"
       | "univariate-color-size";
@@ -34325,6 +35505,12 @@ declare namespace __esri {
    */
   export interface RealWorldSize extends Object {
     /**
+     * See [axis](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-visualVariables-SizeVariable.html#axis).
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-visualVariables-SizeVariable.html#RealWorldSize)
+     */
+    axis?: string;
+    /**
      * Value must be `size`.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-visualVariables-SizeVariable.html#RealWorldSize)
@@ -34353,7 +35539,7 @@ declare namespace __esri {
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-visualVariables-SizeVariable.html#RealWorldSize)
      */
-    valueUnit: string;
+    valueUnit?: string;
     /**
      * See [valueRepresentation](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-visualVariables-SizeVariable.html#valueRepresentation).
      *
@@ -35445,6 +36631,7 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-imageService.html#computeAngles)
      */
     computeAngles(
+      url: string,
       parameters: ImageAngleParameters | ImageAngleParametersProperties,
       requestOptions?: any
     ): Promise<ImageAngleResult>;
@@ -35454,6 +36641,7 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-imageService.html#computeHistograms)
      */
     computeHistograms(
+      url: string,
       parameters: ImageHistogramParameters | ImageHistogramParametersProperties,
       requestOptions?: any
     ): Promise<any>;
@@ -35463,6 +36651,7 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-imageService.html#computePixelSpaceLocations)
      */
     computePixelSpaceLocations(
+      url: string,
       parameters: ImagePixelLocationParameters,
       requestOptions?: any
     ): Promise<ImagePixelLocationResult>;
@@ -35472,21 +36661,26 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-imageService.html#computeStatisticsHistograms)
      */
     computeStatisticsHistograms(
+      url: string,
       parameters: ImageHistogramParameters | ImageHistogramParametersProperties,
       requestOptions?: any
     ): Promise<any>;
     /**
-     * Get samples from an image service based on the provided [ImageSampleParameters](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-ImageSampleParameters.html).
+     * Returns sample point locations, pixel values and corresponding resolutions of the source data for a given geometry.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-imageService.html#getSamples)
      */
-    getSamples(parameters: ImageSampleParameters | ImageSampleParametersProperties, requestOptions?: any): Promise<any>;
+    getSamples(
+      url: string,
+      parameters: ImageSampleParameters | ImageSampleParametersProperties,
+      requestOptions?: any
+    ): Promise<ImageSampleResult>;
     /**
      * Sends a request to the ArcGIS REST image service resource to identify content based on the [ImageIdentifyParameters](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-ImageIdentifyParameters.html) specified in the `params` argument.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-imageService.html#identify)
      */
-    identify(params: ImageIdentifyParameters, requestOptions?: any): Promise<ImageIdentifyResult>;
+    identify(url: string, params: ImageIdentifyParameters, requestOptions?: any): Promise<ImageIdentifyResult>;
   }
 
   export const imageService: imageService;
@@ -35536,7 +36730,7 @@ declare namespace __esri {
       url: string,
       params: locatorSuggestLocationsParams,
       requestOptions?: any
-    ): Promise<LocatorSuggestionResult[]>;
+    ): Promise<SuggestionResult[]>;
   }
 
   export const locator: locator;
@@ -35905,9 +37099,9 @@ declare namespace __esri {
     /**
      * The name of the function result.
      *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-networks-support-FunctionResult.html#name)
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-networks-support-FunctionResult.html#networkAttributeName)
      */
-    readonly name: string;
+    readonly networkAttributeName: string;
     /**
      * Actual result of the aggregate function.
      *
@@ -36100,9 +37294,9 @@ declare namespace __esri {
      *
      * @default false
      *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-networks-support-SynthesizeAssociationGeometriesParameters.html#returnContainerAssociations)
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-networks-support-SynthesizeAssociationGeometriesParameters.html#returnContainmentAssociations)
      */
-    returnContainerAssociations: boolean;
+    returnContainmentAssociations: boolean;
   }
 
   interface SynthesizeAssociationGeometriesParametersConstructor {
@@ -36171,9 +37365,9 @@ declare namespace __esri {
      *
      * @default false
      *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-networks-support-SynthesizeAssociationGeometriesParameters.html#returnContainerAssociations)
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-networks-support-SynthesizeAssociationGeometriesParameters.html#returnContainmentAssociations)
      */
-    returnContainerAssociations?: boolean;
+    returnContainmentAssociations?: boolean;
   }
 
   interface TraceLocation extends Accessor, JSONSupport {
@@ -36192,7 +37386,7 @@ declare namespace __esri {
      */
     isFilterBarrier: boolean;
     /**
-     * This double parameter of value of 0-1 indicates a percentage along the line of where the starting location is placed.
+     * This double parameter of value of 0-1 indicates a percentage along the line of where the trace location is placed.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-networks-support-TraceLocation.html#percentAlong)
      */
@@ -36241,7 +37435,7 @@ declare namespace __esri {
      */
     isFilterBarrier?: boolean;
     /**
-     * This double parameter of value of 0-1 indicates a percentage along the line of where the starting location is placed.
+     * This double parameter of value of 0-1 indicates a percentage along the line of where the trace location is placed.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-networks-support-TraceLocation.html#percentAlong)
      */
@@ -36863,7 +38057,7 @@ declare namespace __esri {
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-route.html#solve)
      */
-    solve(url: string, params: RouteParameters, requestOptions?: any): Promise<RouteResult>;
+    solve(url: string, params: RouteParameters, requestOptions?: any): Promise<RouteSolveResult>;
   }
 
   export const route: route;
@@ -37002,7 +38196,7 @@ declare namespace __esri {
 
   interface AlgorithmicColorRampConstructor {
     /**
-     * Create an algorithmic color ramp to define the range of colors used in the renderer generated by the GenerateRendererTask.
+     * Creates a color ramp for use in a raster renderer.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-AlgorithmicColorRamp.html)
      */
@@ -38293,6 +39487,272 @@ declare namespace __esri {
     maxSegmentLength?: number;
   }
 
+  interface DirectionLine extends Accessor, JSONSupport {
+    /**
+     * The type of line which is defined by esriDirectionLineType.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-DirectionLine.html#directionLineType)
+     */
+    directionLineType:
+      | "unknown"
+      | "segment"
+      | "maneuver-segment"
+      | "restriction-violation"
+      | "scaled-cost-barrier"
+      | "heavy-traffic"
+      | "slow-traffic"
+      | "moderate-traffic";
+    /**
+     * Length of the line measured in meters.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-DirectionLine.html#distance)
+     */
+    distance: number;
+    /**
+     * Time of the line measured in minutes.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-DirectionLine.html#duration)
+     */
+    duration: number;
+    /**
+     * Polyline representing the direction's location.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-DirectionLine.html#geometry)
+     */
+    geometry: Polyline;
+  }
+
+  interface DirectionLineConstructor {
+    /**
+     * The DirectionLine represents polylines associated with individual direction items.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-DirectionLine.html)
+     */
+
+    new (properties?: DirectionLineProperties): DirectionLine;
+
+    fromJSON(json: any): DirectionLine;
+  }
+
+  export const DirectionLine: DirectionLineConstructor;
+
+  interface DirectionLineProperties {
+    /**
+     * The type of line which is defined by esriDirectionLineType.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-DirectionLine.html#directionLineType)
+     */
+    directionLineType?:
+      | "unknown"
+      | "segment"
+      | "maneuver-segment"
+      | "restriction-violation"
+      | "scaled-cost-barrier"
+      | "heavy-traffic"
+      | "slow-traffic"
+      | "moderate-traffic";
+    /**
+     * Length of the line measured in meters.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-DirectionLine.html#distance)
+     */
+    distance?: number;
+    /**
+     * Time of the line measured in minutes.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-DirectionLine.html#duration)
+     */
+    duration?: number;
+    /**
+     * Polyline representing the direction's location.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-DirectionLine.html#geometry)
+     */
+    geometry?: PolylineProperties;
+  }
+
+  interface DirectionPoint extends Accessor, JSONSupport {
+    /**
+     * Time when the action happens.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-DirectionPoint.html#arrivalTime)
+     */
+    arrivalTime: Date;
+    /**
+     * The type of directions event or maneuver described by the point.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-DirectionPoint.html#directionPointType)
+     */
+    directionPointType:
+      | "header"
+      | "arrive"
+      | "depart"
+      | "straight"
+      | "on-ferry"
+      | "off-ferry"
+      | "central-fork"
+      | "roundabout"
+      | "u-turn"
+      | "door"
+      | "stairs"
+      | "elevator"
+      | "escalator"
+      | "pedestrian-ramp"
+      | "left-fork"
+      | "left-ramp"
+      | "clockwise-roundabout"
+      | "left-handed-u-turn"
+      | "bear-left"
+      | "left-turn"
+      | "sharp-left"
+      | "left-turn-and-immediate-left-turn"
+      | "left-turn-and-immediate-right-turn"
+      | "right-fork"
+      | "right-ramp"
+      | "counter-clockwise-roundabout"
+      | "right-handed-u-turn"
+      | "bear-right"
+      | "right-turn"
+      | "sharp-right"
+      | "right-turn-and-immediate-left-turn"
+      | "right-turn-and-immediate-right-turn"
+      | "up-elevator"
+      | "up-escalator"
+      | "up-stairs"
+      | "down-elevator"
+      | "down-escalator"
+      | "down-stairs"
+      | "general-event"
+      | "landmark"
+      | "time-zone-change"
+      | "traffic-event"
+      | "scaled-cost-barrier-event"
+      | "boundary-crossing"
+      | "restriction-violation";
+    /**
+     * The direction item text to dispay on the screen.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-DirectionPoint.html#displayText)
+     */
+    displayText: string;
+    /**
+     * The local time offset (in minutes) for the arrival time.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-DirectionPoint.html#endTimeOffset)
+     */
+    endTimeOffset: number;
+    /**
+     * Point representing the direction's location.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-DirectionPoint.html#geometry)
+     */
+    geometry: Point;
+    /**
+     * Sequence of the Direction items, starting with 1.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-DirectionPoint.html#sequence)
+     */
+    sequence: number;
+  }
+
+  interface DirectionPointConstructor {
+    /**
+     * The DirectionPoint represents direction items as points with various display information.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-DirectionPoint.html)
+     */
+
+    new (properties?: DirectionPointProperties): DirectionPoint;
+
+    fromJSON(json: any): DirectionPoint;
+  }
+
+  export const DirectionPoint: DirectionPointConstructor;
+
+  interface DirectionPointProperties {
+    /**
+     * Time when the action happens.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-DirectionPoint.html#arrivalTime)
+     */
+    arrivalTime?: DateProperties;
+    /**
+     * The type of directions event or maneuver described by the point.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-DirectionPoint.html#directionPointType)
+     */
+    directionPointType?:
+      | "header"
+      | "arrive"
+      | "depart"
+      | "straight"
+      | "on-ferry"
+      | "off-ferry"
+      | "central-fork"
+      | "roundabout"
+      | "u-turn"
+      | "door"
+      | "stairs"
+      | "elevator"
+      | "escalator"
+      | "pedestrian-ramp"
+      | "left-fork"
+      | "left-ramp"
+      | "clockwise-roundabout"
+      | "left-handed-u-turn"
+      | "bear-left"
+      | "left-turn"
+      | "sharp-left"
+      | "left-turn-and-immediate-left-turn"
+      | "left-turn-and-immediate-right-turn"
+      | "right-fork"
+      | "right-ramp"
+      | "counter-clockwise-roundabout"
+      | "right-handed-u-turn"
+      | "bear-right"
+      | "right-turn"
+      | "sharp-right"
+      | "right-turn-and-immediate-left-turn"
+      | "right-turn-and-immediate-right-turn"
+      | "up-elevator"
+      | "up-escalator"
+      | "up-stairs"
+      | "down-elevator"
+      | "down-escalator"
+      | "down-stairs"
+      | "general-event"
+      | "landmark"
+      | "time-zone-change"
+      | "traffic-event"
+      | "scaled-cost-barrier-event"
+      | "boundary-crossing"
+      | "restriction-violation";
+    /**
+     * The direction item text to dispay on the screen.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-DirectionPoint.html#displayText)
+     */
+    displayText?: string;
+    /**
+     * The local time offset (in minutes) for the arrival time.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-DirectionPoint.html#endTimeOffset)
+     */
+    endTimeOffset?: number;
+    /**
+     * Point representing the direction's location.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-DirectionPoint.html#geometry)
+     */
+    geometry?: PointProperties;
+    /**
+     * Sequence of the Direction items, starting with 1.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-DirectionPoint.html#sequence)
+     */
+    sequence?: number;
+  }
+
   interface DirectionsFeatureSet extends FeatureSet, Accessor {
     /**
      * The extent of the route.
@@ -39050,7 +40510,7 @@ declare namespace __esri {
      */
     spatialReference: SpatialReference;
     /**
-     * An [Collection](/api-reference/esri-core-Collection.html) of [Sublayer](/api-reference/esri-layers-support-Sublayer.html) objects used to change the layer ordering and/or rendering, or redefine the map.
+     * An [Collection](esri-core-Collection.html) of [Sublayer](esri-layers-support-Sublayer.html) objects used to change the layer ordering and/or rendering, or redefine the map.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-IdentifyParameters.html#sublayers)
      */
@@ -39199,7 +40659,7 @@ declare namespace __esri {
      */
     spatialReference?: SpatialReferenceProperties;
     /**
-     * An [Collection](/api-reference/esri-core-Collection.html) of [Sublayer](/api-reference/esri-layers-support-Sublayer.html) objects used to change the layer ordering and/or rendering, or redefine the map.
+     * An [Collection](esri-core-Collection.html) of [Sublayer](esri-layers-support-Sublayer.html) objects used to change the layer ordering and/or rendering, or redefine the map.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-IdentifyParameters.html#sublayers)
      */
@@ -39528,6 +40988,14 @@ declare namespace __esri {
      */
     pixelSize: PixelSize;
     /**
+     * When `true`, the request is processed for all variables and dimensions.
+     *
+     * @default false
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-ImageIdentifyParameters.html#processAsMultidimensional)
+     */
+    processAsMultidimensional: boolean;
+    /**
      * Specifies the rendering rule for how the requested image should be rendered.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-ImageIdentifyParameters.html#renderingRule)
@@ -39606,6 +41074,14 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-ImageIdentifyParameters.html#pixelSize)
      */
     pixelSize?: PixelSize;
+    /**
+     * When `true`, the request is processed for all variables and dimensions.
+     *
+     * @default false
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-ImageIdentifyParameters.html#processAsMultidimensional)
+     */
+    processAsMultidimensional?: boolean;
     /**
      * Specifies the rendering rule for how the requested image should be rendered.
      *
@@ -40529,7 +42005,7 @@ declare namespace __esri {
 
   interface MultipartColorRampConstructor {
     /**
-     * Create a multipart color ramp to concatenate multiple color ramps for use in the renderer generated by the GenerateRendererTask.
+     * Creates a multipart color ramp to combine multiple continuous color ramps for use in raster renderers.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-MultipartColorRamp.html)
      */
@@ -40834,6 +42310,198 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-ParameterValue.html#value)
      */
     value?: any;
+  }
+
+  interface PointBarrier extends Accessor, JSONSupport {
+    /**
+     * Specify if the point barrier restricts travel completely or adds time or distance when it is crossed.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-PointBarrier.html#barrierType)
+     */
+    barrierType: "restriction" | "added-cost";
+    /**
+     * The side of the vehicle the curb is on when arriving at the stop.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-PointBarrier.html#curbApproach)
+     */
+    curbApproach: "either-side-of-vehicle" | "right-side-of-vehicle" | "left-side-of-vehicle" | "no-u-turn";
+    /**
+     * Point barriers are applied to the edge elements during the analysis.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-PointBarrier.html#fullEdge)
+     */
+    fullEdge: "permit" | "restrict";
+    /**
+     * The point location of the barrier.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-PointBarrier.html#geometry)
+     */
+    geometry: Point;
+    /**
+     * The name of the barrier.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-PointBarrier.html#name)
+     */
+    name: string;
+  }
+
+  interface PointBarrierConstructor {
+    /**
+     * A point barrier to restrict travel along a street network when using a [RouteLayer](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-RouteLayer.html).
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-PointBarrier.html)
+     */
+
+    new (properties?: PointBarrierProperties): PointBarrier;
+
+    fromJSON(json: any): PointBarrier;
+  }
+
+  export const PointBarrier: PointBarrierConstructor;
+
+  interface PointBarrierProperties {
+    /**
+     * Specify if the point barrier restricts travel completely or adds time or distance when it is crossed.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-PointBarrier.html#barrierType)
+     */
+    barrierType?: "restriction" | "added-cost";
+    /**
+     * The side of the vehicle the curb is on when arriving at the stop.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-PointBarrier.html#curbApproach)
+     */
+    curbApproach?: "either-side-of-vehicle" | "right-side-of-vehicle" | "left-side-of-vehicle" | "no-u-turn";
+    /**
+     * Point barriers are applied to the edge elements during the analysis.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-PointBarrier.html#fullEdge)
+     */
+    fullEdge?: "permit" | "restrict";
+    /**
+     * The point location of the barrier.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-PointBarrier.html#geometry)
+     */
+    geometry?: PointProperties;
+    /**
+     * The name of the barrier.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-PointBarrier.html#name)
+     */
+    name?: string;
+  }
+
+  interface PolygonBarrier extends Accessor, JSONSupport {
+    /**
+     * Specify if the point barrier restricts travel completely or adds time or distance when it is crossed.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-PolygonBarrier.html#barrierType)
+     */
+    barrierType: "restriction" | "added-cost";
+    /**
+     * The point location of the barrier.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-PolygonBarrier.html#geometry)
+     */
+    geometry: Polygon;
+    /**
+     * The name of the barrier.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-PolygonBarrier.html#name)
+     */
+    name: string;
+  }
+
+  interface PolygonBarrierConstructor {
+    /**
+     * A polygon barrier to restrict travel along a street network when using a [RouteLayer](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-RouteLayer.html).
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-PolygonBarrier.html)
+     */
+
+    new (properties?: PolygonBarrierProperties): PolygonBarrier;
+
+    fromJSON(json: any): PolygonBarrier;
+  }
+
+  export const PolygonBarrier: PolygonBarrierConstructor;
+
+  interface PolygonBarrierProperties {
+    /**
+     * Specify if the point barrier restricts travel completely or adds time or distance when it is crossed.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-PolygonBarrier.html#barrierType)
+     */
+    barrierType?: "restriction" | "added-cost";
+    /**
+     * The point location of the barrier.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-PolygonBarrier.html#geometry)
+     */
+    geometry?: PolygonProperties;
+    /**
+     * The name of the barrier.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-PolygonBarrier.html#name)
+     */
+    name?: string;
+  }
+
+  interface PolylineBarrier extends Accessor, JSONSupport {
+    /**
+     * Specify if the point barrier restricts travel completely or adds time or distance when it is crossed.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-PolylineBarrier.html#barrierType)
+     */
+    barrierType: "restriction" | "added-cost";
+    /**
+     * The point location of the barrier.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-PolylineBarrier.html#geometry)
+     */
+    geometry: Point;
+    /**
+     * The name of the barrier.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-PolylineBarrier.html#name)
+     */
+    name: string;
+  }
+
+  interface PolylineBarrierConstructor {
+    /**
+     * A polyline barrier to restrict travel along a street network when using a [RouteLayer](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-RouteLayer.html).
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-PolylineBarrier.html)
+     */
+
+    new (properties?: PolylineBarrierProperties): PolylineBarrier;
+
+    fromJSON(json: any): PolylineBarrier;
+  }
+
+  export const PolylineBarrier: PolylineBarrierConstructor;
+
+  interface PolylineBarrierProperties {
+    /**
+     * Specify if the point barrier restricts travel completely or adds time or distance when it is crossed.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-PolylineBarrier.html#barrierType)
+     */
+    barrierType?: "restriction" | "added-cost";
+    /**
+     * The point location of the barrier.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-PolylineBarrier.html#geometry)
+     */
+    geometry?: PointProperties;
+    /**
+     * The name of the barrier.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-PolylineBarrier.html#name)
+     */
+    name?: string;
   }
 
   interface PrintParameters extends Accessor {
@@ -42195,6 +43863,122 @@ declare namespace __esri {
     where?: string;
   }
 
+  interface RouteInfo extends Accessor, JSONSupport {
+    /**
+     * The end time of the route.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-RouteInfo.html#endTime)
+     */
+    endTime: Date;
+    /**
+     * The local time offset (in minutes) for the end time.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-RouteInfo.html#endTimeOffset)
+     */
+    endTimeOffset: number;
+    /**
+     * Polyline representing the route's geometry.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-RouteInfo.html#geometry)
+     */
+    geometry: Polyline;
+    /**
+     * User specified route name.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-RouteInfo.html#name)
+     */
+    name: string;
+    /**
+     * The start time of the route.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-RouteInfo.html#startTime)
+     */
+    startTime: Date;
+    /**
+     * The local time offset (in minutes) for the start time.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-RouteInfo.html#startTimeOffset)
+     */
+    startTimeOffset: number;
+    /**
+     * Total distance traveled in meters.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-RouteInfo.html#totalDistance)
+     */
+    totalDistance: number;
+    /**
+     * Total time in minutes.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-RouteInfo.html#totalDuration)
+     */
+    totalDuration: number;
+  }
+
+  interface RouteInfoConstructor {
+    /**
+     * A RouteInfo contains information about a solved route including the routes geometry and overall distance and time.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-RouteInfo.html)
+     */
+
+    new (properties?: RouteInfoProperties): RouteInfo;
+
+    fromJSON(json: any): RouteInfo;
+  }
+
+  export const RouteInfo: RouteInfoConstructor;
+
+  interface RouteInfoProperties {
+    /**
+     * The end time of the route.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-RouteInfo.html#endTime)
+     */
+    endTime?: DateProperties;
+    /**
+     * The local time offset (in minutes) for the end time.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-RouteInfo.html#endTimeOffset)
+     */
+    endTimeOffset?: number;
+    /**
+     * Polyline representing the route's geometry.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-RouteInfo.html#geometry)
+     */
+    geometry?: PolylineProperties;
+    /**
+     * User specified route name.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-RouteInfo.html#name)
+     */
+    name?: string;
+    /**
+     * The start time of the route.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-RouteInfo.html#startTime)
+     */
+    startTime?: DateProperties;
+    /**
+     * The local time offset (in minutes) for the start time.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-RouteInfo.html#startTimeOffset)
+     */
+    startTimeOffset?: number;
+    /**
+     * Total distance traveled in meters.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-RouteInfo.html#totalDistance)
+     */
+    totalDistance?: number;
+    /**
+     * Total time in minutes.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-RouteInfo.html#totalDuration)
+     */
+    totalDuration?: number;
+  }
+
   interface RouteParameters extends Accessor, JSONSupport {
     /**
      * The list of network attribute names to be accumulated with the analysis.
@@ -42243,7 +44027,13 @@ declare namespace __esri {
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-RouteParameters.html#directionsOutputType)
      */
-    directionsOutputType: "complete" | "complete-no-events" | "instructions-only" | "standard" | "summary-only";
+    directionsOutputType:
+      | "complete"
+      | "complete-no-events"
+      | "featuresets"
+      | "instructions-only"
+      | "standard"
+      | "summary-only";
     /**
      * The style to be used when returning directions.
      *
@@ -42317,19 +44107,19 @@ declare namespace __esri {
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-RouteParameters.html#pointBarriers)
      */
-    pointBarriers: DataLayer | FeatureSet | NetworkFeatureSet | NetworkUrl;
+    pointBarriers: Collection<PointBarrier> | DataLayer | FeatureSet | NetworkFeatureSet | NetworkUrl;
     /**
      * The set of polygon barriers loaded as network locations during analysis.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-RouteParameters.html#polygonBarriers)
      */
-    polygonBarriers: DataLayer | FeatureSet | NetworkFeatureSet | NetworkUrl;
+    polygonBarriers: Collection<PolygonBarrier> | DataLayer | FeatureSet | NetworkFeatureSet | NetworkUrl;
     /**
      * The set of polyline barriers loaded as network locations during analysis.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-RouteParameters.html#polylineBarriers)
      */
-    polylineBarriers: DataLayer | FeatureSet | NetworkFeatureSet | NetworkUrl;
+    polylineBarriers: Collection<PolylineBarrier> | DataLayer | FeatureSet | NetworkFeatureSet | NetworkUrl;
     /**
      * If `true`, keeps the first stop fixed in the sequence even when `findBestSequence = true`.
      *
@@ -42355,7 +44145,7 @@ declare namespace __esri {
      */
     restrictUTurns: "allow-backtrack" | "at-dead-ends-only" | "no-backtrack" | "at-dead-ends-and-intersections";
     /**
-     * If `true`, barriers are returned with the [RouteResult](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-RouteResult.html).
+     * If `true`, point barriers will be returned in the [RouteSolveResult](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-RouteSolveResult.html) returned by the [route.solve()](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-route.html#solve) method.
      *
      * @default false
      *
@@ -42371,7 +44161,7 @@ declare namespace __esri {
      */
     returnDirections: boolean;
     /**
-     * If `true`, polygon barriers are returned in the [RouteResult](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-RouteResult.html).
+     * If `true`, polygon barriers will be returned in the [RouteSolveResult](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-RouteSolveResult.html) returned by the [route.solve()](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-route.html#solve) method.
      *
      * @default false
      *
@@ -42379,7 +44169,7 @@ declare namespace __esri {
      */
     returnPolygonBarriers: boolean;
     /**
-     * If `true`, polyline barriers are returned in the [RouteResult](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-RouteResult.html).
+     * If `true`, polyline barriers will be returned in the [RouteSolveResult](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-RouteSolveResult.html) returned by the [route.solve()](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-route.html#solve) method.
      *
      * @default false
      *
@@ -42429,7 +44219,7 @@ declare namespace __esri {
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-RouteParameters.html#stops)
      */
-    stops: DataLayer | FeatureSet | NetworkFeatureSet | NetworkUrl;
+    stops: Collection<Stop> | DataLayer | FeatureSet | NetworkFeatureSet | NetworkUrl;
     /**
      * A travel mode represents a means of transportation, such as driving or walking.
      *
@@ -42523,7 +44313,13 @@ declare namespace __esri {
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-RouteParameters.html#directionsOutputType)
      */
-    directionsOutputType?: "complete" | "complete-no-events" | "instructions-only" | "standard" | "summary-only";
+    directionsOutputType?:
+      | "complete"
+      | "complete-no-events"
+      | "featuresets"
+      | "instructions-only"
+      | "standard"
+      | "summary-only";
     /**
      * The style to be used when returning directions.
      *
@@ -42598,6 +44394,7 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-RouteParameters.html#pointBarriers)
      */
     pointBarriers?:
+      | CollectionProperties<PointBarrierProperties>
       | (DataLayerProperties & { type: "layer" })
       | FeatureSetProperties
       | NetworkFeatureSetProperties
@@ -42608,6 +44405,7 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-RouteParameters.html#polygonBarriers)
      */
     polygonBarriers?:
+      | CollectionProperties<PolygonBarrierProperties>
       | (DataLayerProperties & { type: "layer" })
       | FeatureSetProperties
       | NetworkFeatureSetProperties
@@ -42618,6 +44416,7 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-RouteParameters.html#polylineBarriers)
      */
     polylineBarriers?:
+      | CollectionProperties<PolylineBarrierProperties>
       | (DataLayerProperties & { type: "layer" })
       | FeatureSetProperties
       | NetworkFeatureSetProperties
@@ -42647,7 +44446,7 @@ declare namespace __esri {
      */
     restrictUTurns?: "allow-backtrack" | "at-dead-ends-only" | "no-backtrack" | "at-dead-ends-and-intersections";
     /**
-     * If `true`, barriers are returned with the [RouteResult](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-RouteResult.html).
+     * If `true`, point barriers will be returned in the [RouteSolveResult](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-RouteSolveResult.html) returned by the [route.solve()](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-route.html#solve) method.
      *
      * @default false
      *
@@ -42663,7 +44462,7 @@ declare namespace __esri {
      */
     returnDirections?: boolean;
     /**
-     * If `true`, polygon barriers are returned in the [RouteResult](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-RouteResult.html).
+     * If `true`, polygon barriers will be returned in the [RouteSolveResult](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-RouteSolveResult.html) returned by the [route.solve()](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-route.html#solve) method.
      *
      * @default false
      *
@@ -42671,7 +44470,7 @@ declare namespace __esri {
      */
     returnPolygonBarriers?: boolean;
     /**
-     * If `true`, polyline barriers are returned in the [RouteResult](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-RouteResult.html).
+     * If `true`, polyline barriers will be returned in the [RouteSolveResult](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-RouteSolveResult.html) returned by the [route.solve()](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-route.html#solve) method.
      *
      * @default false
      *
@@ -42722,6 +44521,7 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-RouteParameters.html#stops)
      */
     stops?:
+      | CollectionProperties<StopProperties>
       | (DataLayerProperties & { type: "layer" })
       | FeatureSetProperties
       | NetworkFeatureSetProperties
@@ -42778,7 +44578,19 @@ declare namespace __esri {
 
   interface RouteResult extends Accessor, JSONSupport {
     /**
-     * Route directions are returned if `RouteParameters.returnDirections = true`.
+     * Direction lines contains a set of line features for each segment of the route.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-RouteResult.html#directionLines)
+     */
+    directionLines: FeatureSet;
+    /**
+     * Direction points contains a set of point features representing the direction maneuvers such as arriving to or departing from a stop, turning left or right, and other events along your route.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-RouteResult.html#directionPoints)
+     */
+    directionPoints: FeatureSet;
+    /**
+     * Route directions are returned if `RouteParameters.returnDirections = true` and `RouteParameters.directionsOutputType` is not set to "featuresets"`.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-RouteResult.html#directions)
      */
@@ -42805,7 +44617,7 @@ declare namespace __esri {
 
   interface RouteResultConstructor {
     /**
-     * The result from [route](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-route.html).
+     * The route result from [route.solve()](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-route.html#solve) as part of a [RouteSolveResult](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-RouteSolveResult.html).
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-RouteResult.html)
      */
@@ -42819,7 +44631,19 @@ declare namespace __esri {
 
   interface RouteResultProperties {
     /**
-     * Route directions are returned if `RouteParameters.returnDirections = true`.
+     * Direction lines contains a set of line features for each segment of the route.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-RouteResult.html#directionLines)
+     */
+    directionLines?: FeatureSetProperties;
+    /**
+     * Direction points contains a set of point features representing the direction maneuvers such as arriving to or departing from a stop, turning left or right, and other events along your route.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-RouteResult.html#directionPoints)
+     */
+    directionPoints?: FeatureSetProperties;
+    /**
+     * Route directions are returned if `RouteParameters.returnDirections = true` and `RouteParameters.directionsOutputType` is not set to "featuresets"`.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-RouteResult.html#directions)
      */
@@ -42842,6 +44666,86 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-RouteResult.html#stops)
      */
     stops?: GraphicProperties[];
+  }
+
+  interface RouteSolveResult extends Accessor, JSONSupport {
+    /**
+     * Message received when the solve is complete.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-RouteSolveResult.html#messages)
+     */
+    messages: NAMessage[];
+    /**
+     * Point barriers are an array of graphics with point geometry.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-RouteSolveResult.html#pointBarriers)
+     */
+    pointBarriers: Graphic[];
+    /**
+     * Polygon barriers are an array of graphics with polygon geometry.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-RouteSolveResult.html#polygonBarriers)
+     */
+    polygonBarriers: Graphic[];
+    /**
+     * Polyline barriers are an array of graphics with polyline geometry.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-RouteSolveResult.html#polylineBarriers)
+     */
+    polylineBarriers: Graphic[];
+    /**
+     * An array of route results.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-RouteSolveResult.html#routeResults)
+     */
+    routeResults: RouteResult[];
+  }
+
+  interface RouteSolveResultConstructor {
+    /**
+     * The results from [route.solve()](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-route.html#solve) method.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-RouteSolveResult.html)
+     */
+
+    new (properties?: RouteSolveResultProperties): RouteSolveResult;
+
+    fromJSON(json: any): RouteSolveResult;
+  }
+
+  export const RouteSolveResult: RouteSolveResultConstructor;
+
+  interface RouteSolveResultProperties {
+    /**
+     * Message received when the solve is complete.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-RouteSolveResult.html#messages)
+     */
+    messages?: NAMessageProperties[];
+    /**
+     * Point barriers are an array of graphics with point geometry.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-RouteSolveResult.html#pointBarriers)
+     */
+    pointBarriers?: GraphicProperties[];
+    /**
+     * Polygon barriers are an array of graphics with polygon geometry.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-RouteSolveResult.html#polygonBarriers)
+     */
+    polygonBarriers?: GraphicProperties[];
+    /**
+     * Polyline barriers are an array of graphics with polyline geometry.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-RouteSolveResult.html#polylineBarriers)
+     */
+    polylineBarriers?: GraphicProperties[];
+    /**
+     * An array of route results.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-RouteSolveResult.html#routeResults)
+     */
+    routeResults?: RouteResultProperties[];
   }
 
   interface ServiceAreaParameters extends Accessor, JSONSupport {
@@ -43503,7 +45407,10 @@ declare namespace __esri {
       | "stddev"
       | "var"
       | "percentile-continuous"
-      | "percentile-discrete";
+      | "percentile-discrete"
+      | "envelope-aggregate"
+      | "centroid-aggregate"
+      | "convex-hull-aggregate";
 
     /**
      * Creates a deep clone of StatisticDefinition object.
@@ -43562,7 +45469,10 @@ declare namespace __esri {
       | "stddev"
       | "var"
       | "percentile-continuous"
-      | "percentile-discrete";
+      | "percentile-discrete"
+      | "envelope-aggregate"
+      | "centroid-aggregate"
+      | "convex-hull-aggregate";
   }
 
   export interface StatisticDefinitionStatisticParameters extends Object {
@@ -43578,6 +45488,178 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-StatisticDefinition.html#statisticParameters)
      */
     orderBy?: "ASC" | "DESC";
+  }
+
+  interface Stop extends Accessor, JSONSupport {
+    /**
+     * The date and time value indicating the arrival time at the stop.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-Stop.html#arriveTime)
+     */
+    arriveTime: Date;
+    /**
+     * The local time offset (in minutes) for the arrival time.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-Stop.html#arriveTimeOffset)
+     */
+    arriveTimeOffset: number;
+    /**
+     * Specify the direction a vehicle may arrive at and depart from the stop.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-Stop.html#curbApproach)
+     */
+    curbApproach: "either-side-of-vehicle" | "right-side-of-vehicle" | "left-side-of-vehicle" | "no-u-turn";
+    /**
+     * The date and time value indicating the departure time from the stop.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-Stop.html#departTime)
+     */
+    departTime: Date;
+    /**
+     * The local time offset in minutes for the departure time.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-Stop.html#departTimeOffset)
+     */
+    departTimeOffset: number;
+    /**
+     * The point location of the stop.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-Stop.html#geometry)
+     */
+    geometry: Point;
+
+    locationType: "stop" | "waypoint" | "break";
+    /**
+     * The name of the stop.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-Stop.html#name)
+     */
+    name: string;
+    /**
+     * If the findBestSequence parameter is set to false, the output routes will visit the stops in the order you specify with this attribute.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-Stop.html#sequence)
+     */
+    sequence: number;
+    /**
+     * Indicates the status of the point with respect to its location on the network and the outcome of the analysis.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-Stop.html#status)
+     */
+    status:
+      | "ok"
+      | "not-located"
+      | "network-element-not-located"
+      | "element-not-traversable"
+      | "invalid-field-values"
+      | "not-reached"
+      | "time-window-violation"
+      | "not-located-on-closest";
+    /**
+     * The latest time the route can visit the stop.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-Stop.html#timeWindowEnd)
+     */
+    timeWindowEnd: Date;
+    /**
+     * The earliest time the route can visit the stop.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-Stop.html#timeWindowStart)
+     */
+    timeWindowStart: Date;
+  }
+
+  interface StopConstructor {
+    /**
+     * A stop respresents the start, end, or midpoint of a route in [RouteLayer](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-RouteLayer.html#stops) or [RouteParameters](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-RouteParameters.html#stops).
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-Stop.html)
+     */
+
+    new (properties?: StopProperties): Stop;
+
+    fromJSON(json: any): Stop;
+  }
+
+  export const Stop: StopConstructor;
+
+  interface StopProperties {
+    /**
+     * The date and time value indicating the arrival time at the stop.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-Stop.html#arriveTime)
+     */
+    arriveTime?: DateProperties;
+    /**
+     * The local time offset (in minutes) for the arrival time.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-Stop.html#arriveTimeOffset)
+     */
+    arriveTimeOffset?: number;
+    /**
+     * Specify the direction a vehicle may arrive at and depart from the stop.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-Stop.html#curbApproach)
+     */
+    curbApproach?: "either-side-of-vehicle" | "right-side-of-vehicle" | "left-side-of-vehicle" | "no-u-turn";
+    /**
+     * The date and time value indicating the departure time from the stop.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-Stop.html#departTime)
+     */
+    departTime?: DateProperties;
+    /**
+     * The local time offset in minutes for the departure time.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-Stop.html#departTimeOffset)
+     */
+    departTimeOffset?: number;
+    /**
+     * The point location of the stop.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-Stop.html#geometry)
+     */
+    geometry?: PointProperties;
+
+    locationType?: "stop" | "waypoint" | "break";
+    /**
+     * The name of the stop.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-Stop.html#name)
+     */
+    name?: string;
+    /**
+     * If the findBestSequence parameter is set to false, the output routes will visit the stops in the order you specify with this attribute.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-Stop.html#sequence)
+     */
+    sequence?: number;
+    /**
+     * Indicates the status of the point with respect to its location on the network and the outcome of the analysis.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-Stop.html#status)
+     */
+    status?:
+      | "ok"
+      | "not-located"
+      | "network-element-not-located"
+      | "element-not-traversable"
+      | "invalid-field-values"
+      | "not-reached"
+      | "time-window-violation"
+      | "not-located-on-closest";
+    /**
+     * The latest time the route can visit the stop.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-Stop.html#timeWindowEnd)
+     */
+    timeWindowEnd?: DateProperties;
+    /**
+     * The earliest time the route can visit the stop.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-Stop.html#timeWindowStart)
+     */
+    timeWindowStart?: DateProperties;
   }
 
   interface TopFeaturesQuery extends Accessor, JSONSupport {
@@ -44002,6 +46084,7 @@ declare namespace __esri {
       | "millimeters"
       | "nautical-miles"
       | "points"
+      | "unknown"
       | "yards";
     /**
      * Indicates the time-based cost attribute for reporting directions.
@@ -44116,6 +46199,7 @@ declare namespace __esri {
       | "millimeters"
       | "nautical-miles"
       | "points"
+      | "unknown"
       | "yards";
     /**
      * Indicates the time-based cost attribute for reporting directions.
@@ -44714,6 +46798,152 @@ declare namespace __esri {
   }
 
   /**
+   * This object contains helper methods for generating a [FlowRenderer](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-FlowRenderer.html) for a `Vector-UV` or `Vector-MagDir` [ImageryLayer](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-ImageryLayer.html) or [ImageryTileLayer](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-ImageryTileLayer.html).
+   *
+   * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-raster-renderers-flow.html)
+   */
+  interface flow {
+    /**
+     * Generates a [FlowRenderer](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-FlowRenderer.html) to display raster data with stream lines.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-raster-renderers-flow.html#createRenderer)
+     */
+    createRenderer(params: flowCreateRendererParams): Promise<FlowRendererResult>;
+  }
+
+  export const flow: flow;
+
+  export interface flowCreateRendererParams extends Object {
+    /**
+     * The input layer for which the renderer is generated.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-raster-renderers-flow.html#createRenderer)
+     */
+    layer: ImageryLayer | ImageryTileLayer;
+    /**
+     * The view where the input layer is rendered.
+     *
+     * [Read more...](global.html)
+     */
+    view?: MapView;
+    /**
+     * Determines how flow lines will render.
+     *
+     * @default "flow-line"
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-raster-renderers-flow.html#createRenderer)
+     */
+    theme?: "flow-line" | "wave-front";
+    /**
+     * When `true`, the color of stream lines will vary depending on the magnitude of the data.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-raster-renderers-flow.html#createRenderer)
+     */
+    includeColorVariable?: boolean;
+    /**
+     * When `true`, the width of stream lines will vary depending on the magnitude of the data.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-raster-renderers-flow.html#createRenderer)
+     */
+    includeSizeVariable?: boolean;
+    /**
+     * When `true`, the opacity of stream lines will vary depending on the magnitude of the data.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-raster-renderers-flow.html#createRenderer)
+     */
+    includeOpacityVariable?: boolean;
+    /**
+     * Provides options for setting a title to the renderer in the [Legend](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Legend.html).
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-raster-renderers-flow.html#createRenderer)
+     */
+    legendOptions?: flowCreateRendererParamsLegendOptions;
+    /**
+     * The flow scheme used to set colors and sizes to the flow lines.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-raster-renderers-flow.html#createRenderer)
+     */
+    flowScheme?: FlowScheme;
+    /**
+     * Specifies the rule for how the requested image should be rendered.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-raster-renderers-flow.html#createRenderer)
+     */
+    renderingRule?: RasterFunction;
+    /**
+     * Defines the flow direction of the data.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-raster-renderers-flow.html#createRenderer)
+     */
+    flowRepresentation?: "flow-from" | "flow-to";
+    /**
+     * Allows for cancelable requests.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-raster-renderers-flow.html#createRenderer)
+     */
+    signal?: AbortSignal;
+  }
+
+  export interface flowCreateRendererParamsLegendOptions extends Object {
+    /**
+     * The title used to represent the data in the [Legend](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Legend.html).
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-raster-renderers-flow.html#createRenderer)
+     */
+    title?: string;
+  }
+
+  /**
+   * The result object of the [createRenderer()](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-raster-renderers-flow.html#createRenderer) method.
+   *
+   * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-raster-renderers-flow.html#FlowRendererResult)
+   */
+  export interface FlowRendererResult extends Object {
+    /**
+     * The FlowRenderer renderer to apply to the input layer.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-raster-renderers-flow.html#FlowRendererResult)
+     */
+    renderer: FlowRenderer;
+    /**
+     * The flow scheme used to set colors and sizes to the flow lines.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-raster-renderers-flow.html#FlowRendererResult)
+     */
+    flowScheme: FlowScheme;
+    /**
+     * Visual variables included in the output renderer.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-raster-renderers-flow.html#FlowRendererResult)
+     */
+    visualVariables: VisualVariable[];
+    /**
+     * Summary statistics of the raster layer.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-raster-renderers-flow.html#FlowRendererResult)
+     */
+    statistics: SummaryStatisticsResult;
+    /**
+     * The ID of the basemap used to determine the optimal color of the flow lines.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-raster-renderers-flow.html#FlowRendererResult)
+     */
+    basemapId: string;
+    /**
+     * Indicates whether the average color of the input view's basemap is `light` or `dark`.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-raster-renderers-flow.html#FlowRendererResult)
+     */
+    basemapTheme: string;
+    /**
+     * A suggested layer effect to apply to the input layer.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-raster-renderers-flow.html#FlowRendererResult)
+     */
+    layerEffect: string;
+  }
+
+  /**
    * This object contains helper methods for generating an RGB [stretch visualization](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-RasterStretchRenderer.html) for raster layers (i.e.
    *
    * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-raster-renderers-rgb.html)
@@ -45058,7 +47288,7 @@ declare namespace __esri {
   }
 
   /**
-   * This object contains helper methods for generating a [VectorFieldRenderer](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-VectorFieldRenderer.html) for raster layers (i.e.
+   * This object contains helper methods for generating a [VectorFieldRenderer](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-VectorFieldRenderer.html) for a `Vector-UV` or `Vector-MagDir` [ImageryLayer](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-ImageryLayer.html) or [ImageryTileLayer](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-ImageryTileLayer.html).
    *
    * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-raster-renderers-vectorField.html)
    */
@@ -45079,7 +47309,7 @@ declare namespace __esri {
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-raster-renderers-vectorField.html#createRenderer)
      */
-    layer: ImageryLayer | ImageryTileLayer | WCSLayer;
+    layer: ImageryLayer | ImageryTileLayer;
     /**
      * Specifies the rule for how the requested image should be rendered.
      *
@@ -45176,7 +47406,8 @@ declare namespace __esri {
       | UniqueValueRenderer
       | RasterStretchRenderer
       | VectorFieldRenderer
-      | RasterShadedReliefRenderer;
+      | RasterShadedReliefRenderer
+      | FlowRenderer;
     /**
      * A list of supported renderer types that may be applied to the input layer.
      *
@@ -45197,7 +47428,8 @@ declare namespace __esri {
     | "raster-class-breaks"
     | "raster-colormap"
     | "raster-shaded-relief"
-    | "raster-vector-field";
+    | "raster-vector-field"
+    | "raster-flow";
 
   export interface utilsGetDefaultBandCombinationParams extends Object {
     /**
@@ -46352,7 +48584,7 @@ declare namespace __esri {
      *
      * [Read more...](global.html)
      */
-    view: MapView;
+    view: MapView | SceneView;
     /**
      * The name of the field whose data will be queried for statistics and used for the basis of the data-driven visualization.
      *
@@ -48997,6 +51229,12 @@ declare namespace __esri {
      */
     features?: Graphic[];
     /**
+     * Only applicable when the input `layer` is a service-backed FeatureLayer.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-statistics-classBreaks.html#classBreaks)
+     */
+    useFeaturesInView?: boolean;
+    /**
      * Allows for cancelable requests.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-statistics-classBreaks.html#classBreaks)
@@ -49246,6 +51484,12 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-statistics-histogram.html#histogram)
      */
     features?: Graphic[];
+    /**
+     * Only applicable when the input `layer` is a service-backed FeatureLayer.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-statistics-histogram.html#histogram)
+     */
+    useFeaturesInView?: boolean;
     /**
      * Allows for cancelable requests.
      *
@@ -49520,6 +51764,12 @@ declare namespace __esri {
      */
     features?: Graphic[];
     /**
+     * Only applicable when the input `layer` is a service-backed FeatureLayer.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-statistics-summaryStatistics.html#summaryStatistics)
+     */
+    useFeaturesInView?: boolean;
+    /**
      * Allows for cancelable requests.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-statistics-summaryStatistics.html#summaryStatistics)
@@ -49655,6 +51905,132 @@ declare namespace __esri {
   }
 
   /**
+   * Provides utility functions for generating [Arcade](https://developers.arcgis.com/javascript/latest/arcade/) and SQL expressions intended for use in an [predominance renderer](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-renderers-predominance.html).
+   *
+   * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-statistics-support-predominanceUtils.html)
+   */
+  interface predominanceUtils {
+    /**
+     * Returns [Arcade](https://developers.arcgis.com/javascript/latest/arcade/) and SQL expressions used for visualizing the predominant category (or field) among a set of competing fields.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-statistics-support-predominanceUtils.html#getPredominanceExpressions)
+     */
+    getPredominanceExpressions(
+      layer: FeatureLayer | SceneLayer | CSVLayer | GeoJSONLayer | WFSLayer | OGCFeatureLayer,
+      fieldNames: string[]
+    ): PredominantExpressions;
+  }
+
+  export const predominanceUtils: predominanceUtils;
+
+  /**
+   * Contains the Arcade and SQL expressions used to query feature services and client-side layers for the strength of the predominant category compared with all other categories.
+   *
+   * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-statistics-support-predominanceUtils.html#OpacityExpressionInfo)
+   */
+  export interface OpacityExpressionInfo extends Object {
+    /**
+     * An [Arcade](https://developers.arcgis.com/javascript/latest/arcade/) expression following the specification defined by the [Arcade Visualization Profile](https://developers.arcgis.com/javascript/latest/arcade/#visualization).
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-statistics-support-predominanceUtils.html#OpacityExpressionInfo)
+     */
+    valueExpression: string;
+    /**
+     * The SQL expressions used for querying the percentage the predominant value comprises among of a set of fields.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-statistics-support-predominanceUtils.html#OpacityExpressionInfo)
+     */
+    statisticsQuery: SQLExpressionInfo;
+    /**
+     * The SQL expressions used for querying the histogram using the percentage the predominant value comprises among of a set of fields.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-statistics-support-predominanceUtils.html#OpacityExpressionInfo)
+     */
+    histogramQuery: SQLExpressionInfo;
+  }
+
+  /**
+   * The result object returned from the [getAgeExpressions()](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-statistics-support-predominanceUtils.html#getAgeExpressions) method.
+   *
+   * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-statistics-support-predominanceUtils.html#PredominantExpressions)
+   */
+  export interface PredominantExpressions extends Object {
+    /**
+     * The Arcade expression used to get the predominant category among a set of fields.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-statistics-support-predominanceUtils.html#PredominantExpressions)
+     */
+    predominantCategory: PredominantExpressionsPredominantCategory;
+    /**
+     * The Arcade and SQL expressions used to query the server or client-side layer for statistics of the sum of all competing fields considered for the predominance visualization.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-statistics-support-predominanceUtils.html#PredominantExpressions)
+     */
+    size: SizeExpressionInfo;
+    /**
+     * The Arcade and SQL expressions used to query the server or client-side layer for statistics of the percentage among all competing fields comprised by the predominant category.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-statistics-support-predominanceUtils.html#PredominantExpressions)
+     */
+    opacity: OpacityExpressionInfo;
+  }
+
+  /**
+   * Contains the Arcade and SQL expressions used to query feature services and client-side layers for the sum of all values considered in a predominance visualization.
+   *
+   * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-statistics-support-predominanceUtils.html#SizeExpressionInfo)
+   */
+  export interface SizeExpressionInfo extends Object {
+    /**
+     * An [Arcade](https://developers.arcgis.com/javascript/latest/arcade/) expression following the specification defined by the [Arcade Visualization Profile](https://developers.arcgis.com/javascript/latest/arcade/#visualization).
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-statistics-support-predominanceUtils.html#SizeExpressionInfo)
+     */
+    valueExpression: string;
+    /**
+     * The SQL expressions used for querying the sum of a set of fields.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-statistics-support-predominanceUtils.html#SizeExpressionInfo)
+     */
+    statisticsQuery: SQLExpressionInfo;
+    /**
+     * The SQL expressions used for querying the histogram for the sum of a set of fields.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-statistics-support-predominanceUtils.html#SizeExpressionInfo)
+     */
+    histogramQuery: SQLExpressionInfo;
+  }
+
+  /**
+   * SQL expressions used to query feature services for predominant values and related statistics given a set of fields.
+   *
+   * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-statistics-support-predominanceUtils.html#SQLExpressionInfo)
+   */
+  export interface SQLExpressionInfo extends Object {
+    /**
+     * The SQL expression used for querying the predominant category given a set of fields.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-statistics-support-predominanceUtils.html#SQLExpressionInfo)
+     */
+    sqlExpression: string;
+    /**
+     * The SQL where clause used to query the predominant value.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-statistics-support-predominanceUtils.html#SQLExpressionInfo)
+     */
+    sqlWhere: string;
+  }
+
+  export interface PredominantExpressionsPredominantCategory extends Object {
+    /**
+     * valueExpression - An [Arcade](https://developers.arcgis.com/javascript/latest/arcade/) expression following the specification defined by the [Arcade Visualization Profile](https://developers.arcgis.com/javascript/latest/arcade/#visualization).
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-statistics-support-predominanceUtils.html#PredominantExpressions)
+     */
+    valueExpression: string;
+  }
+
+  /**
    * A function that queries for unique values from a field in a [Layer](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-Layer.html).
    *
    * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-statistics-uniqueValues.html)
@@ -49734,6 +52110,12 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-statistics-uniqueValues.html#uniqueValues)
      */
     features?: Graphic[];
+    /**
+     * Only applicable when the input `layer` is a service-backed FeatureLayer.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-statistics-uniqueValues.html#uniqueValues)
+     */
+    useFeaturesInView?: boolean;
     /**
      * Allows for cancelable requests.
      *
@@ -50003,7 +52385,7 @@ declare namespace __esri {
      */
     tags: string[];
     /**
-     * The unique id of the color scheme to usee in the visualization.
+     * The unique id of the color scheme to use in the visualization.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-symbology-color.html#ColorSchemeForMesh)
      */
@@ -50059,7 +52441,7 @@ declare namespace __esri {
      */
     tags: string[];
     /**
-     * The unique id of the color scheme to usee in the visualization.
+     * The unique id of the color scheme to use in the visualization.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-symbology-color.html#ColorSchemeForPoint)
      */
@@ -50127,7 +52509,7 @@ declare namespace __esri {
      */
     tags: string[];
     /**
-     * The unique id of the color scheme to usee in the visualization.
+     * The unique id of the color scheme to use in the visualization.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-symbology-color.html#ColorSchemeForPolygon)
      */
@@ -50189,7 +52571,7 @@ declare namespace __esri {
      */
     tags: string[];
     /**
-     * The unique id of the color scheme to usee in the visualization.
+     * The unique id of the color scheme to use in the visualization.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-symbology-color.html#ColorSchemeForPolyline)
      */
@@ -50584,6 +52966,295 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-symbology-dotDensity.html#DotDensityScheme)
      */
     width: number;
+  }
+
+  /**
+   * Object containing helper methods for generating optimal settings for [FlowRenderer](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-FlowRenderer.html).
+   *
+   * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-symbology-flow.html)
+   */
+  interface symbologyFlow {
+    /**
+     * Clones a flow scheme object.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-symbology-flow.html#cloneScheme)
+     */
+    cloneScheme(scheme: FlowScheme): FlowScheme;
+    /**
+     * Returns the flow scheme with the given name.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-symbology-flow.html#getSchemeByName)
+     */
+    getSchemeByName(params: flowGetSchemeByNameParams): FlowScheme;
+    /**
+     * Returns a primary scheme and secondary schemes defining properties for flow visualizations in a [ImageryLayer](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-ImageryLayer.html) and [ImageryTileLayer](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-ImageryTileLayer.html).
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-symbology-flow.html#getSchemes)
+     */
+    getSchemes(params: flowGetSchemesParams): FlowSchemes;
+    /**
+     * Returns the flow schemes filtered by tags included and excluded from the paramters.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-symbology-flow.html#getSchemesByTag)
+     */
+    getSchemesByTag(params: flowGetSchemesByTagParams): FlowScheme[];
+    /**
+     * Returns metadata for the available themes.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-symbology-flow.html#getThemes)
+     */
+    getThemes(basemap?: string | Basemap): flowTheme[];
+  }
+
+  export const symbologyFlow: symbologyFlow;
+
+  export interface flowGetSchemeByNameParams extends Object {
+    /**
+     * The name of the desired scheme.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-symbology-flow.html#getSchemeByName)
+     */
+    name: string;
+    /**
+     * Determines how flow lines will render.
+     *
+     * @default "flow-line"
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-symbology-flow.html#getSchemeByName)
+     */
+    theme?: "flow-line" | "wave-front";
+    /**
+     * The Esri basemap to pair with the visualization.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-symbology-flow.html#getSchemeByName)
+     */
+    basemap?: string | Basemap;
+    /**
+     * If you have a non-Esri basemap (e.g.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-symbology-flow.html#getSchemeByName)
+     */
+    basemapTheme?: "light" | "dark";
+  }
+
+  export interface flowGetSchemesByTagParams extends Object {
+    /**
+     * When provided, only schemes containing all the matching tags will be returned.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-symbology-flow.html#getSchemesByTag)
+     */
+    includedTags?: string[];
+    /**
+     * When provided, only schemes excluding all the provided tags will be returned.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-symbology-flow.html#getSchemesByTag)
+     */
+    excludedTags?: string[];
+    /**
+     * Determines how flow lines will render.
+     *
+     * @default "flow-line"
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-symbology-flow.html#getSchemesByTag)
+     */
+    theme?: "flow-line" | "wave-front";
+    /**
+     * The Esri basemap to pair with the visualization.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-symbology-flow.html#getSchemesByTag)
+     */
+    basemap?: string | Basemap;
+    /**
+     * If you have a non-Esri basemap (e.g.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-symbology-flow.html#getSchemesByTag)
+     */
+    basemapTheme?: "light" | "dark";
+  }
+
+  export interface flowGetSchemesParams extends Object {
+    /**
+     * Determines how flow lines will render.
+     *
+     * @default "flow-line"
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-symbology-flow.html#getSchemes)
+     */
+    theme?: "flow-line" | "wave-front";
+    /**
+     * The Esri basemap to pair with the visualization.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-symbology-flow.html#getSchemes)
+     */
+    basemap?: string | Basemap;
+    /**
+     * If you have a non-Esri basemap (e.g.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-symbology-flow.html#getSchemes)
+     */
+    basemapTheme?: "light" | "dark";
+  }
+
+  /**
+   * Suggested property values for defining the scheme used to visualize flow lines.
+   *
+   * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-symbology-flow.html#FlowScheme)
+   */
+  export interface FlowScheme extends Object {
+    /**
+     * The unique name of the scheme.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-symbology-flow.html#FlowScheme)
+     */
+    name: string;
+    /**
+     * Tags associated with the scheme.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-symbology-flow.html#FlowScheme)
+     */
+    tags: string[];
+    /**
+     * The unique id of the color scheme to use in the visualization.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-symbology-flow.html#FlowScheme)
+     */
+    id: string;
+    /**
+     * Determines how flow lines will render.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-symbology-flow.html#FlowScheme)
+     */
+    theme: "flow-line" | "wave-front";
+    /**
+     * The suggested color of the flow lines if a color visual variable is not desired.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-symbology-flow.html#FlowScheme)
+     */
+    color: Color;
+    /**
+     * The suggested colors to use if a [ColorVariable](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-visualVariables-ColorVariable.html) is set on the flow renderer.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-symbology-flow.html#FlowScheme)
+     */
+    colors: Color[];
+    /**
+     * The suggested [density](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-FlowRenderer.html#density) of the stream lines.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-symbology-flow.html#FlowScheme)
+     */
+    density: number;
+    /**
+     * The suggested [flowSpeed](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-FlowRenderer.html#flowSpeed) of the stream lines.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-symbology-flow.html#FlowScheme)
+     */
+    flowSpeed: number;
+    /**
+     * The suggested [length](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-FlowRenderer.html#trailLength) of the stream lines.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-symbology-flow.html#FlowScheme)
+     */
+    trailLength: number;
+    /**
+     * The suggested [width](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-FlowRenderer.html#trailWidth) of the stream lines.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-symbology-flow.html#FlowScheme)
+     */
+    trailWidth: number;
+    /**
+     * The suggested [effect](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-ImageryTileLayer.html#effect) to apply to the input layer.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-symbology-flow.html#FlowScheme)
+     */
+    layerEffect: string;
+    /**
+     * The suggested size to apply to small magnitude values if a [SizeVariable](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-visualVariables-SizeVariable.html) is set on the flow renderer.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-symbology-flow.html#FlowScheme)
+     */
+    minWidth: number;
+    /**
+     * The suggested size to apply to large magnitude values if a [SizeVariable](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-visualVariables-SizeVariable.html) is set on the flow renderer.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-symbology-flow.html#FlowScheme)
+     */
+    maxWidth: number;
+    /**
+     * The suggested opacity to apply to small magnitude values if an [OpacityVariable](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-visualVariables-OpacityVariable.html) is set on the flow renderer.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-symbology-flow.html#FlowScheme)
+     */
+    minOpacity: number;
+    /**
+     * The suggested opacity to apply to large magnitude values if an [OpacityVariable](https://developers.arcgis.com/javascript/latest/api-reference/esri-renderers-visualVariables-OpacityVariable.html) is set on the flow renderer.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-symbology-flow.html#FlowScheme)
+     */
+    maxOpacity: number;
+  }
+
+  /**
+   * The return object of the [getSchemes()](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-symbology-flow.html#getSchemes) method.
+   *
+   * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-symbology-flow.html#FlowSchemes)
+   */
+  export interface FlowSchemes extends Object {
+    /**
+     * The flow scheme best suited for the given basemap.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-symbology-flow.html#FlowSchemes)
+     */
+    primaryScheme: FlowScheme;
+    /**
+     * Additional flow schemes that may be used to visualize stream lines overlaid on the given basemap or basemap theme.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-symbology-flow.html#FlowSchemes)
+     */
+    secondarySchemes: FlowScheme[];
+    /**
+     * The ID of the basemap associated with the given schemes.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-symbology-flow.html#FlowSchemes)
+     */
+    basemapId: string;
+    /**
+     * Indicates whether the average basemap color is `light` or `dark`.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-symbology-flow.html#FlowSchemes)
+     */
+    basemapTheme: string;
+  }
+
+  /**
+   * Describes a theme that pairs well with the given basemaps.
+   *
+   * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-symbology-flow.html#Theme)
+   */
+  export interface flowTheme extends Object {
+    /**
+     * The name of the theme.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-symbology-flow.html#Theme)
+     */
+    name: string;
+    /**
+     * The label identifying the theme in UI elements.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-symbology-flow.html#Theme)
+     */
+    label: string;
+    /**
+     * Text describing the theme in the UI.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-symbology-flow.html#Theme)
+     */
+    description: string;
+    /**
+     * The Esri basemaps that pair well with the given theme.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-smartMapping-symbology-flow.html#Theme)
+     */
+    basemaps: string[];
   }
 
   /**
@@ -53645,7 +56316,7 @@ declare namespace __esri {
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#data)
      */
-    data: CIM.CIMSymbolReference;
+    data: CIMSymbolReference;
     /**
      * The symbol type.
      *
@@ -53663,7 +56334,7 @@ declare namespace __esri {
 
   interface CIMSymbolConstructor {
     /**
-     * CIMSymbols are used to display multi-layer vector symbols for features and graphics.
+     * CIMSymbols are high quality, scalable, multi-layer vector symbols for features and graphics.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html)
      */
@@ -53681,7 +56352,1651 @@ declare namespace __esri {
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#data)
      */
-    data?: CIM.CIMSymbolReference;
+    data?: CIMSymbolReference;
+  }
+
+  /**
+   * Represents color substitution, an ordered list of color substitutes.
+   *
+   * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMColorSubstitution)
+   */
+  export interface CIMColorSubstitution extends Object {
+    /**
+     * The old color (the color that will be substituted).
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMColorSubstitution)
+     */
+    oldColor: number[];
+    /**
+     * The new color that will replace the old color.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMColorSubstitution)
+     */
+    newColor: number[];
+  }
+
+  /**
+   * Represents a geometric effect.
+   *
+   * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMGeometricEffect)
+   */
+  export type CIMGeometricEffect =
+    | CIMGeometricEffectArrow
+    | CIMGeometricEffectBuffer
+    | CIMGeometricEffectControlMeasureLine
+    | CIMGeometricEffectCut
+    | CIMGeometricEffectDashes
+    | CIMGeometricEffectJog
+    | CIMGeometricEffectMove
+    | CIMGeometricEffectOffset
+    | CIMGeometricEffectRotate
+    | CIMGeometricEffectScale
+    | CIMGeometricEffectWave;
+
+  /**
+   * Represents the arrow geometric effect which creates a dynamic line along a line feature with an arrow of a specified arrow type and width.
+   *
+   * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMGeometricEffectArrow)
+   */
+  export interface CIMGeometricEffectArrow extends Object {
+    type: "CIMGeometricEffectArrow";
+    /**
+     * The primitive name.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMGeometricEffectArrow)
+     */
+    primitiveName?: string;
+    /**
+     * The type of arrow to be displayed.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMGeometricEffectArrow)
+     */
+    geometricEffectArrowType: "OpenEnded" | "Block" | "Crossed";
+    /**
+     * The distance between the lines that construct the body of the arrow.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMGeometricEffectArrow)
+     */
+    width: number;
+  }
+
+  /**
+   * Represents the buffer geometric effect which creates a dynamic polygon with a specified distance around features.
+   *
+   * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMGeometricEffectBuffer)
+   */
+  export interface CIMGeometricEffectBuffer extends Object {
+    type: "CIMGeometricEffectBuffer";
+    /**
+     * The primitive name.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMGeometricEffectBuffer)
+     */
+    primitiveName?: string;
+    /**
+     * The distance from the feature.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMGeometricEffectBuffer)
+     */
+    size: number;
+  }
+
+  /**
+   * Represents the control measure line geometric effect.
+   *
+   * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMGeometricEffectControlMeasureLine)
+   */
+  export interface CIMGeometricEffectControlMeasureLine extends Object {
+    type: "CIMGeometricEffectControlMeasureLine";
+    /**
+     * The primitive name.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMGeometricEffectControlMeasureLine)
+     */
+    primitiveName?: string;
+    /**
+     * The style of effect.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMGeometricEffectControlMeasureLine)
+     */
+    rule: string;
+  }
+
+  /**
+   * Represents the cut geometric effect which creates a dynamic line that is shorter on one or both ends than the line feature or polygon outline.
+   *
+   * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMGeometricEffectCut)
+   */
+  export interface CIMGeometricEffectCut extends Object {
+    type: "CIMGeometricEffectCut";
+    /**
+     * The primitive name.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMGeometricEffectCut)
+     */
+    primitiveName?: string;
+    /**
+     * The distance from the beginning of a line that the display of the stroke starts.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMGeometricEffectCut)
+     */
+    beginCut?: number;
+    /**
+     * The distance from the end of a line that the display of the stroke ends.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMGeometricEffectCut)
+     */
+    endCut?: number;
+    /**
+     * The distance around the middle of a line that the display of the stroke is interrupted.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMGeometricEffectCut)
+     */
+    middleCut?: number;
+    /**
+     * A value indicating whether the effect should be applied in the opposite manner.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMGeometricEffectCut)
+     */
+    invert?: boolean;
+  }
+
+  /**
+   * Represents the dashes geometric effect which creates a dynamic multipart line geometry from a line feature or the outline of a polygon based on a template.
+   *
+   * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMGeometricEffectDashes)
+   */
+  export interface CIMGeometricEffectDashes extends Object {
+    type: "CIMGeometricEffectDashes";
+    /**
+     * The primitive name.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMGeometricEffectDashes)
+     */
+    primitiveName?: string;
+    /**
+     * Where the pattern should end relative to the ending point of the geometry.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMGeometricEffectDashes)
+     */
+    customEndingOffset?: number;
+    /**
+     * The distance for each dash and gap.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMGeometricEffectDashes)
+     */
+    dashTemplate: number[];
+    /**
+     * The setting which determines how the strokes with dash patterns are handled at the end points of the line geometry's segments.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMGeometricEffectDashes)
+     */
+    lineDashEnding: "NoConstraint" | "HalfPattern" | "HalfGap" | "FullPattern" | "FullGap" | "Custom";
+    /**
+     * The position where the pattern should begin relative to the starting point of the geometry.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMGeometricEffectDashes)
+     */
+    offsetAlongLine: number;
+  }
+
+  /**
+   * Represents the jog geometric effect which creates a dynamic line with a jog of a specified angle, position, and width in the line.
+   *
+   * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMGeometricEffectJog)
+   */
+  export interface CIMGeometricEffectJog extends Object {
+    type: "CIMGeometricEffectJog";
+    /**
+     * The primitive name.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMGeometricEffectJog)
+     */
+    primitiveName?: string;
+    /**
+     * The angle of the job in the line which is measured in degrees.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMGeometricEffectJog)
+     */
+    angle: number;
+    /**
+     * The length of the segment that forms the jog in the line.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMGeometricEffectJog)
+     */
+    length: number;
+    /**
+     * The location of the center of the jog, as a percentage measured from the start of the input geometry.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMGeometricEffectJog)
+     */
+    position: number;
+  }
+
+  /**
+   * Represents the move geometric effect which creates a point, line or polygon that is offset a specified distance in X and Y.
+   *
+   * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMGeometricEffectMove)
+   */
+  export interface CIMGeometricEffectMove extends Object {
+    type: "CIMGeometricEffectMove";
+    /**
+     * The primitive name.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMGeometricEffectMove)
+     */
+    primitiveName?: string;
+    /**
+     * The distance to move the symbol along the X-axis of the feature geometry.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMGeometricEffectMove)
+     */
+    offsetX?: number;
+    /**
+     * The distance to move the symbol along the Y-axis of the feature geometry.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMGeometricEffectMove)
+     */
+    offsetY?: number;
+  }
+
+  /**
+   * Represents the offset geometric effect which creates a dynamic line or polygon offset at a specified distance perpendicularly from a feature.
+   *
+   * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMGeometricEffectOffset)
+   */
+  export interface CIMGeometricEffectOffset extends Object {
+    type: "CIMGeometricEffectOffset";
+    /**
+     * The primitive name.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMGeometricEffectOffset)
+     */
+    primitiveName?: string;
+    /**
+     * The way strokes or fills are displayed at corners.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMGeometricEffectOffset)
+     */
+    method: "Mitered" | "Bevelled" | "Rounded" | "Square";
+    /**
+     * The distance of the symbol perpendicular to the feature geometry.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMGeometricEffectOffset)
+     */
+    offset: number;
+    /**
+     * The way the symbol handles complex geometries.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMGeometricEffectOffset)
+     */
+    option: "Fast" | "Accurate";
+  }
+
+  /**
+   * Represents the rotate geometric effect which creates a dynamic line or polygon rotated a specified angle from the feature.
+   *
+   * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMGeometricEffectRotate)
+   */
+  export interface CIMGeometricEffectRotate extends Object {
+    type: "CIMGeometricEffectRotate";
+    /**
+     * The primitive name.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMGeometricEffectRotate)
+     */
+    primitiveName?: string;
+    /**
+     * The amount of rotation for the symbol.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMGeometricEffectRotate)
+     */
+    angle: number;
+  }
+
+  /**
+   * Represents the rotate geometric effect which creates a dynamic line or polygon scaled by a specified factor.
+   *
+   * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMGeometricEffectScale)
+   */
+  export interface CIMGeometricEffectScale extends Object {
+    type: "CIMGeometricEffectScale";
+    /**
+     * The primitive name.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMGeometricEffectScale)
+     */
+    primitiveName?: string;
+    /**
+     * The amount of change in size of a symbol in the x-axis.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMGeometricEffectScale)
+     */
+    XScaleFactor: number;
+    /**
+     * The amount of change in size of a symbol in the x-axis.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMGeometricEffectScale)
+     */
+    YScaleFactor: number;
+  }
+
+  /**
+   * Represents the wave geometric effect which creates a dynamic line or polygon along a feature with a repeating wave pattern.
+   *
+   * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMGeometricEffectWave)
+   */
+  export interface CIMGeometricEffectWave extends Object {
+    type: "CIMGeometricEffectWave";
+    /**
+     * The primitive name.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMGeometricEffectWave)
+     */
+    primitiveName?: string;
+    /**
+     * The distance perpendicular to a feature to display the curves for the symbol.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMGeometricEffectWave)
+     */
+    amplitude: number;
+    /**
+     * The distance along the line or polygon to display the curves for the symbol.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMGeometricEffectWave)
+     */
+    period: number;
+    /**
+     * The starting value for generating a random number.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMGeometricEffectWave)
+     */
+    seed?: number;
+    /**
+     * The shape of the curves to be displayed along the symbol.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMGeometricEffectWave)
+     */
+    waveform: "Sinus" | "Square" | "Triangle" | "Random";
+  }
+
+  /**
+   * Represents a hatch fill which fills polygonal geometry with a uniform series of parallel line symbols.
+   *
+   * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMHatchFill)
+   */
+  export interface CIMHatchFill extends Object {
+    type: "CIMHatchFill";
+    /**
+     * The geometric effects applied to the symbol layer.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMHatchFill)
+     */
+    effects?: CIMGeometricEffect[];
+    /**
+     * A value indicating whether the symbol layer is visible.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMHatchFill)
+     */
+    enable: boolean;
+    /**
+     * A value indicating whether the color can be changed for this symbol layer.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMHatchFill)
+     */
+    colorLocked?: boolean;
+    /**
+     * The primitive name of the symbol.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMHatchFill)
+     */
+    primitiveName?: string;
+    /**
+     * The line symbol that is used to draw the hatch lines in the fill.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMHatchFill)
+     */
+    lineSymbol: CIMLineSymbol;
+    /**
+     * How much to move the stroke to a new X-position.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMHatchFill)
+     */
+    offsetX?: number;
+    /**
+     * How much to move the stroke to a new Y-position.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMHatchFill)
+     */
+    offsetY?: number;
+    /**
+     * The angle of rotation for all the strokes, in degrees.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMHatchFill)
+     */
+    rotation?: number;
+    /**
+     * The distance between the line symbols in the hatch pattern.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMHatchFill)
+     */
+    separation: number;
+  }
+
+  /**
+   * Represents a line symbol used to draw polyline features and graphics.
+   *
+   * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMLineSymbol)
+   */
+  export interface CIMLineSymbol extends Object {
+    type: "CIMLineSymbol";
+    /**
+     * The symbol layers.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMLineSymbol)
+     */
+    symbolLayers: CIMSymbolLayer[];
+    /**
+     * The geometric effects applied to the symbol.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMLineSymbol)
+     */
+    effects?: CIMGeometricEffect[];
+    /**
+     * A value indicating whether the symbol size properties are rendered using real world units or page units.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMLineSymbol)
+     */
+    useRealWorldSymbolSizes?: boolean;
+  }
+
+  /**
+   * Represents a marker graphic which is used to define vector graphics in a vector marker.
+   *
+   * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMMarkerGraphic)
+   */
+  export interface CIMMarkerGraphic extends Object {
+    type: "CIMMarkerGraphic";
+    /**
+     * The geometry of the marker.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMMarkerGraphic)
+     */
+    geometry: any;
+    /**
+     * The symbol used to draw the marker graphic.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMMarkerGraphic)
+     */
+    symbol: CIMPointSymbol | CIMLineSymbol | CIMPolygonSymbol | CIMTextSymbol;
+    /**
+     * The text that is defined within the marker if drawn with a text symbol.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMMarkerGraphic)
+     */
+    textString: string;
+    /**
+     * The primitive name.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMMarkerGraphic)
+     */
+    primitiveName: string;
+  }
+
+  /**
+   * Represents marker placement along the line which places markers that are the same size evenly along a line or polygon outline.
+   *
+   * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMMarkerPlacementAlongLineSameSize)
+   */
+  export interface CIMMarkerPlacementAlongLineSameSize extends Object {
+    type: "CIMMarkerPlacementAlongLineSameSize";
+    /**
+     * The primitive name.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMMarkerPlacementAlongLineSameSize)
+     */
+    primitiveName?: string;
+    /**
+     * A value indicating whether to consider individual geometry parts or the whole geometry.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMMarkerPlacementAlongLineSameSize)
+     */
+    placePerPart?: boolean;
+    /**
+     * A value indicating whether to angle the marker to the line.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMMarkerPlacementAlongLineSameSize)
+     */
+    angleToLine?: boolean;
+    /**
+     * The offset.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMMarkerPlacementAlongLineSameSize)
+     */
+    offset?: number;
+    /**
+     * Where the pattern should end relative to the ending point of the geometry.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMMarkerPlacementAlongLineSameSize)
+     */
+    customEndingOffset?: number;
+    /**
+     * How markers are placed at the end points of a line.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMMarkerPlacementAlongLineSameSize)
+     */
+    endings?: "NoConstraint" | "WithMarkers" | "WithFullGap" | "WithHalfGap" | "Custom";
+    /**
+     * Where the pattern should begin relative to the starting point of the geometry.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMMarkerPlacementAlongLineSameSize)
+     */
+    offsetAlongLine?: number;
+    /**
+     * The numeric pattern that defines the sequence of placed markers and the length of space between them.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMMarkerPlacementAlongLineSameSize)
+     */
+    placementTemplate: number[];
+  }
+
+  /**
+   * Represents marker placement at extremities which places markers at only one or both endpoints of a line.
+   *
+   * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMMarkerPlacementAtExtremities)
+   */
+  export interface CIMMarkerPlacementAtExtremities extends Object {
+    type: "CIMMarkerPlacementAtExtremities";
+    /**
+     * The primitive name.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMMarkerPlacementAtExtremities)
+     */
+    primitiveName?: string;
+    /**
+     * A value indicating whether to consider individual geometry parts or the whole geometry.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMMarkerPlacementAtExtremities)
+     */
+    placePerPart?: boolean;
+    /**
+     * A value indicating whether to angle the marker to the line.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMMarkerPlacementAtExtremities)
+     */
+    angleToLine?: boolean;
+    /**
+     * The offset.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMMarkerPlacementAtExtremities)
+     */
+    offset?: number;
+    /**
+     * Which ends of the line a marker will be placed.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMMarkerPlacementAtExtremities)
+     */
+    extremityPlacement?: "Both" | "JustBegin" | "JustEnd" | "None";
+    /**
+     * The distance from the ends of a line that the marker will be placed.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMMarkerPlacementAtExtremities)
+     */
+    offsetAlongLine: number;
+  }
+
+  /**
+   * Represents marker placement at ratio positions which places a set number of markers along the line or the outline of a polygon.
+   *
+   * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMMarkerPlacementAtRatioPositions)
+   */
+  export interface CIMMarkerPlacementAtRatioPositions extends Object {
+    type: "CIMMarkerPlacementAtRatioPositions";
+    /**
+     * The primitive name.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMMarkerPlacementAtRatioPositions)
+     */
+    primitiveName?: string;
+    /**
+     * A value indicating whether to consider individual geometry parts or the whole geometry.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMMarkerPlacementAtRatioPositions)
+     */
+    placePerPart?: boolean;
+    /**
+     * A value indicating whether to angle the marker to the line.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMMarkerPlacementAtRatioPositions)
+     */
+    angleToLine?: boolean;
+    /**
+     * The offset.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMMarkerPlacementAtRatioPositions)
+     */
+    offset?: number;
+    /**
+     * The distance from the beginning of a line that the marker will be placed.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMMarkerPlacementAtRatioPositions)
+     */
+    beginPosition?: number;
+    /**
+     * The distance from the end of a line that the marker will be placed.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMMarkerPlacementAtRatioPositions)
+     */
+    endPosition?: number;
+    /**
+     * A value indicating whether only the first marker will be rotated 180 degrees.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMMarkerPlacementAtRatioPositions)
+     */
+    flipFirst?: boolean;
+    /**
+     * The array of positions.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMMarkerPlacementAtRatioPositions)
+     */
+    positionArray: number[];
+  }
+
+  /**
+   * Represents marker placement inside a polygon which defines how a polygon is filled with a pattern of markers.
+   *
+   * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMMarkerPlacementInsidePolygon)
+   */
+  export interface CIMMarkerPlacementInsidePolygon extends Object {
+    type: "CIMMarkerPlacementInsidePolygon";
+    /**
+     * The primitive name.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMMarkerPlacementInsidePolygon)
+     */
+    primitiveName?: string;
+    /**
+     * A value indicating whether to consider individual geometry parts or the whole geometry.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMMarkerPlacementInsidePolygon)
+     */
+    placePerPart?: boolean;
+    /**
+     * The orientation angle that the markers are placed on within the polygon.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMMarkerPlacementInsidePolygon)
+     */
+    gridAngle?: number;
+    /**
+     * The grid type which defines how markers are placed.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMMarkerPlacementInsidePolygon)
+     */
+    gridType?: "Fixed";
+    /**
+     * The marker row offset horizontally.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMMarkerPlacementInsidePolygon)
+     */
+    offsetX?: number;
+    /**
+     * The marker row offset vertically.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMMarkerPlacementInsidePolygon)
+     */
+    offsetY?: number;
+    /**
+     * A value indicating whether every other row of markers should be shifted to create an offset grid.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMMarkerPlacementInsidePolygon)
+     */
+    shiftOddRows?: boolean;
+    /**
+     * The distance between each marker on the X-axis of the grid.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMMarkerPlacementInsidePolygon)
+     */
+    stepX?: number;
+    /**
+     * The distance between each marker on the Y-axis of the grid.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMMarkerPlacementInsidePolygon)
+     */
+    stepY?: number;
+    /**
+     * The clipping option which specifies how markers should be clipped at the polygon boundary.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMMarkerPlacementInsidePolygon)
+     */
+    clipping?: "ClipAtBoundary" | "RemoveIfCenterOutsideBoundary" | "DoNotTouchBoundary" | "DoNotClip";
+  }
+
+  /**
+   * Represents a marker placement on the line.
+   *
+   * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMMarkerPlacementOnLine)
+   */
+  export interface CIMMarkerPlacementOnLine extends Object {
+    type: "CIMMarkerPlacementOnLine";
+    /**
+     * The primitive name.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMMarkerPlacementOnLine)
+     */
+    primitiveName?: string;
+    /**
+     * A value indicating whether to consider individual geometry parts or the whole geometry.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMMarkerPlacementOnLine)
+     */
+    placePerPart?: boolean;
+    /**
+     * A value indicating whether to angle the marker to the line.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMMarkerPlacementOnLine)
+     */
+    angleToLine?: boolean;
+    /**
+     * The offset.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMMarkerPlacementOnLine)
+     */
+    offset?: number;
+    /**
+     * The location on a line where a marker will be placed.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMMarkerPlacementOnLine)
+     */
+    relativeTo: "LineMiddle" | "LineBeginning" | "LineEnd" | "SegmentMidpoint";
+    /**
+     * The distances from a specified location on a line that a marker will be placed.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMMarkerPlacementOnLine)
+     */
+    startPointOffset?: number;
+  }
+
+  /**
+   * Represents a marker placement on vertices which places a single marker on a line or polygon outline at a set distance from the middle or one of the endpoints.
+   *
+   * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMMarkerPlacementOnVertices)
+   */
+  export interface CIMMarkerPlacementOnVertices extends Object {
+    type: "CIMMarkerPlacementOnVertices";
+    /**
+     * The primitive name.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMMarkerPlacementOnVertices)
+     */
+    primitiveName?: string;
+    /**
+     * A value indicating whether to consider individual geometry parts or the whole geometry.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMMarkerPlacementOnVertices)
+     */
+    placePerPart?: boolean;
+    /**
+     * A value indicating whether to angle the marker to the line.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMMarkerPlacementOnVertices)
+     */
+    angleToLine?: boolean;
+    /**
+     * The offset.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMMarkerPlacementOnVertices)
+     */
+    offset?: number;
+    /**
+     * A value indicating whether a marker will be placed on the control points of the line.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMMarkerPlacementOnVertices)
+     */
+    placeOnControlPoints?: boolean;
+    /**
+     * A value indicating whether a marker will be placed on the endpoints of the line.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMMarkerPlacementOnVertices)
+     */
+    placeOnEndPoints?: boolean;
+    /**
+     * A value indicating whether a marker will be placed on the vertices of the line.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMMarkerPlacementOnVertices)
+     */
+    placeOnRegularVertices?: boolean;
+  }
+
+  /**
+   * Represents marker placement polygon center which defines how a single marker will be placed within the polygon.
+   *
+   * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMMarkerPlacementPolygonCenter)
+   */
+  export interface CIMMarkerPlacementPolygonCenter extends Object {
+    type: "CIMMarkerPlacementPolygonCenter";
+    /**
+     * The primitive name.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMMarkerPlacementPolygonCenter)
+     */
+    primitiveName?: string;
+    /**
+     * A value indicating whether to consider individual geometry parts or the whole geometry.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMMarkerPlacementPolygonCenter)
+     */
+    placePerPart?: boolean;
+    /**
+     * The method used to determine the polygon center.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMMarkerPlacementPolygonCenter)
+     */
+    method?: "OnPolygon" | "CenterOfMass" | "BoundingBoxCenter";
+    /**
+     * The value which offsets the marker horizontally from the center.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMMarkerPlacementPolygonCenter)
+     */
+    offsetX?: number;
+    /**
+     * The value which offsets the marker vertically from the center.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMMarkerPlacementPolygonCenter)
+     */
+    offsetY?: number;
+    /**
+     * A value indicating whether the marker should be clipped if it extends pasts the boundary of the polygon.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMMarkerPlacementPolygonCenter)
+     */
+    clipAtBoundary?: boolean;
+  }
+
+  /**
+   * Represents a picture fill which fills polygonal geometry with a picture.
+   *
+   * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMPictureFill)
+   */
+  export interface CIMPictureFill extends Object {
+    type: "CIMPictureFill";
+    /**
+     * The geometric effects applied to the symbol layer.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMPictureFill)
+     */
+    effects?: CIMGeometricEffect[];
+    /**
+     * A value indicating whether the symbol layer is visible.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMPictureFill)
+     */
+    enable: boolean;
+    /**
+     * A value indicating whether the color can be changed for this symbol layer.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMPictureFill)
+     */
+    colorLocked?: boolean;
+    /**
+     * The primitive name of the symbol.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMPictureFill)
+     */
+    primitiveName?: string;
+    /**
+     * The URL of the image.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMPictureFill)
+     */
+    URL: string;
+    /**
+     * The distance that the image is offset in the horizontal direction.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMPictureFill)
+     */
+    offsetX?: number;
+    /**
+     * The distance that the image is offset in the vertical direction.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMPictureFill)
+     */
+    offsetY?: number;
+    /**
+     * The angle of the image within the fill.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMPictureFill)
+     */
+    rotation?: number;
+    /**
+     * The width of the symbol without changing the height, as a ratio.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMPictureFill)
+     */
+    scaleX?: number;
+    /**
+     * The height of the image.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMPictureFill)
+     */
+    height?: number;
+    /**
+     * The color substitutions which allows colors in the image to be substituted with a different color.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMPictureFill)
+     */
+    colorSubstitutions?: CIMColorSubstitution[];
+    /**
+     * The color that is applied as a tint to the image.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMPictureFill)
+     */
+    tintColor?: number[];
+  }
+
+  /**
+   * Represents a picture marker created from a raster (bitmapped) image file.
+   *
+   * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMPictureMarker)
+   */
+  export interface CIMPictureMarker extends Object {
+    type: "CIMPictureMarker";
+    /**
+     * A value indicating whether the symbol layer is visible.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMPictureMarker)
+     */
+    enable: boolean;
+    /**
+     * The URL of the image.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMPictureMarker)
+     */
+    URL: string;
+    /**
+     * The height of the marker.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMPictureMarker)
+     */
+    size: number;
+    /**
+     * A value indicating whether the color can be changed for this symbol layer.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMPictureMarker)
+     */
+    colorLocked?: boolean;
+    /**
+     * The geometric effects applied to the symbol layer.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMPictureMarker)
+     */
+    effects?: CIMGeometricEffect[];
+    /**
+     * The primitive name of the symbol.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMPictureMarker)
+     */
+    primitiveName?: string;
+    /**
+     * The specified location where all transformation property operations originate.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMPictureMarker)
+     */
+    anchorPoint?: CIMPictureMarkerAnchorPoint;
+    /**
+     * The distance that the image is offset in the horizontal direction.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMPictureMarker)
+     */
+    offsetX?: number;
+    /**
+     * The distance that the image is offset in the vertical direction.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMPictureMarker)
+     */
+    offsetY?: number;
+    /**
+     * A value indicating whether the rotation is applied clockwise or counterclockwise to the marker layer.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMPictureMarker)
+     */
+    rotateClockwise?: boolean;
+    /**
+     * The angle of the image within the fill.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMPictureMarker)
+     */
+    rotation?: number;
+    /**
+     * Determines how markers are placed along a line or within a polygon.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMPictureMarker)
+     */
+    markerPlacement?: MarkerPlacement;
+    /**
+     * The width of the symbol without changing the height, as a ratio.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMPictureMarker)
+     */
+    scaleX?: number;
+    /**
+     * The height of the image.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMPictureMarker)
+     */
+    height?: number;
+    /**
+     * The color substitutions which allows colors in the image to be substituted with a different color.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMPictureMarker)
+     */
+    colorSubstitutions?: CIMColorSubstitution[];
+    /**
+     * The color that is applied as a tint to the image.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMPictureMarker)
+     */
+    tintColor?: number[];
+  }
+
+  /**
+   * Represents a picture stroke which draws linear geometry with a repeating image file.
+   *
+   * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMPictureStroke)
+   */
+  export interface CIMPictureStroke extends Object {
+    type: "CIMPictureStroke";
+    /**
+     * The geometric effects applied to the symbol layer.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMPictureStroke)
+     */
+    effects?: CIMGeometricEffect[];
+    /**
+     * A value indicating whether the symbol layer is visible.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMPictureStroke)
+     */
+    enable: boolean;
+    /**
+     * A value indicating whether the color can be changed for this symbol layer.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMPictureStroke)
+     */
+    colorLocked?: boolean;
+    /**
+     * The primitive name of the symbol.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMPictureStroke)
+     */
+    primitiveName?: string;
+    /**
+     * The URL of the image.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMPictureStroke)
+     */
+    URL: string;
+    /**
+     * The color substitutions which allows colors in the image to be substituted with a different color.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMPictureStroke)
+     */
+    colorSubstitutions?: CIMColorSubstitution[];
+    /**
+     * The color that is applied as a tint to the image.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMPictureStroke)
+     */
+    tintColor?: number[];
+    /**
+     * The width of the stroke.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMPictureStroke)
+     */
+    width: number;
+    /**
+     * Determines how the stroke should draw at the ends of the geometries.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMPictureStroke)
+     */
+    capStyle?: "Butt" | "Round" | "Square";
+    /**
+     * Determines how the symbol is drawn at the stroke segment connections.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMPictureStroke)
+     */
+    joinStyle?: "Bevel" | "Round" | "Miter";
+  }
+
+  /**
+   * Represents a point symbol used to draw point features and graphics.
+   *
+   * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMPointSymbol)
+   */
+  export interface CIMPointSymbol extends Object {
+    type: "CIMPointSymbol";
+    /**
+     * The symbol layers.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMPointSymbol)
+     */
+    symbolLayers: CIMSymbolLayer[];
+    /**
+     * The amount of variation applied to the symbol, measured in degrees, propagated cumulatively to all marker symbols.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMPointSymbol)
+     */
+    angle?: number;
+    /**
+     * The geometric effects applied to the symbol.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMPointSymbol)
+     */
+    effects?: CIMGeometricEffect[];
+    /**
+     * The primitive name of the symbol.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMPointSymbol)
+     */
+    primitiveName?: string;
+    /**
+     * The X scale which changes the width of the symbol without changing the height, as a ratio.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMPointSymbol)
+     */
+    scaleX?: number;
+    /**
+     * A value indicating whether the symbol size properties are rendered using real world units or page units.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMPointSymbol)
+     */
+    useRealWorldSymbolSizes?: boolean;
+  }
+
+  /**
+   * Represents a polygon symbol used to draw polygon features and graphics.
+   *
+   * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMPolygonSymbol)
+   */
+  export interface CIMPolygonSymbol extends Object {
+    type: "CIMPolygonSymbol";
+    /**
+     * The symbol layers.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMPolygonSymbol)
+     */
+    symbolLayers: CIMSymbolLayer[];
+    /**
+     * The geometric effects applied to the symbol.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMPolygonSymbol)
+     */
+    effects?: CIMGeometricEffect[];
+    /**
+     * A value indicating whether the symbol size properties are rendered using real world units or page units.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMPolygonSymbol)
+     */
+    useRealWorldSymbolSizes?: boolean;
+  }
+
+  /**
+   * Represents a solid fill which fills polygonal geometry with a single solid color.
+   *
+   * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMSolidFill)
+   */
+  export interface CIMSolidFill extends Object {
+    type: "CIMSolidFill";
+    /**
+     * The geometric effects applied to the symbol layer.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMSolidFill)
+     */
+    effects?: CIMGeometricEffect[];
+    /**
+     * A value indicating whether the symbol layer is visible.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMSolidFill)
+     */
+    enable: boolean;
+    /**
+     * A value indicating whether the color can be changed for this symbol layer.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMSolidFill)
+     */
+    colorLocked?: boolean;
+    /**
+     * The primitive name of the symbol.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMSolidFill)
+     */
+    primitiveName?: string;
+    /**
+     * The color that is applied to the fill.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMSolidFill)
+     */
+    color: number[];
+  }
+
+  /**
+   * Represents a solid stroke which draws linear geometry with a single solid color.
+   *
+   * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMSolidStroke)
+   */
+  export interface CIMSolidStroke extends Object {
+    type: "CIMSolidStroke";
+    /**
+     * The geometric effects applied to the symbol layer.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMSolidStroke)
+     */
+    effects?: CIMGeometricEffect[];
+    /**
+     * A value indicating whether the symbol layer is visible.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMSolidStroke)
+     */
+    enable: boolean;
+    /**
+     * A value indicating whether the color can be changed for this symbol layer.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMSolidStroke)
+     */
+    colorLocked?: boolean;
+    /**
+     * The primitive name of the symbol.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMSolidStroke)
+     */
+    primitiveName?: string;
+    /**
+     * The color that is applied to the fill.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMSolidStroke)
+     */
+    color: number[];
+    /**
+     * The width of the stroke.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMSolidStroke)
+     */
+    width: number;
+    /**
+     * Determines how the stroke should draw at the ends of the geometries.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMSolidStroke)
+     */
+    capStyle?: "Butt" | "Round" | "Square";
+    /**
+     * Determines how the symbol is drawn at the stroke segment connections.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMSolidStroke)
+     */
+    joinStyle?: "Bevel" | "Round" | "Miter";
+  }
+
+  /**
+   * Represents a symbol layer.
+   *
+   * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMSymbolLayer)
+   */
+  export type CIMSymbolLayer =
+    | CIMHatchFill
+    | CIMPictureFill
+    | CIMPictureMarker
+    | CIMPictureStroke
+    | CIMSolidFill
+    | CIMSolidStroke
+    | CIMVectorMarker;
+
+  /**
+   * Represents a symbol reference from the [data](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#data) property.
+   *
+   * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMSymbolReference)
+   */
+  export interface CIMSymbolReference extends Object {
+    type: "CIMSymbolReference";
+    /**
+     * The primitive overrides.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMSymbolReference)
+     */
+    primitiveOverrides?: PrimitiveOverride[];
+    /**
+     * The symbol.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMSymbolReference)
+     */
+    symbol: CIMPointSymbol | CIMLineSymbol | CIMPolygonSymbol;
+    /**
+     * _Since 4.20_ The minimum scale the symbol reference should be displayed.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMSymbolReference)
+     */
+    minScale?: number;
+    /**
+     * _Since 4.20_ The maximum scale the symbol reference should be displayed.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMSymbolReference)
+     */
+    maxScale?: number;
+  }
+
+  /**
+   * Represents a text symbol which is used to draw text graphics.
+   *
+   * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMTextSymbol)
+   */
+  export interface CIMTextSymbol extends Object {
+    type: "CIMTextSymbol";
+    /**
+     * The amount of rotation applied to the text symbol, measured in degrees, around the geometry.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMTextSymbol)
+     */
+    angle?: number;
+    /**
+     * The font family name of the font (e.g.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMTextSymbol)
+     */
+    fontFamilyName: string;
+    /**
+     * The style name for the font family.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMTextSymbol)
+     */
+    fontStyleName?: "Regular" | "Bold" | "Italic";
+    /**
+     * The size of the halo that extends beyond the symbol shape.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMTextSymbol)
+     */
+    haloSize?: number;
+    /**
+     * The polygon symbol that is used to draw the halo for a text symbol.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMTextSymbol)
+     */
+    haloSymbol: CIMPolygonSymbol;
+    /**
+     * The size of the text in points.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMTextSymbol)
+     */
+    height: number;
+    /**
+     * The alignment type used to align the text to the geometry horizontally.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMTextSymbol)
+     */
+    horizontalAlignment?: "Left" | "Right" | "Center";
+    /**
+     * The X offset.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMTextSymbol)
+     */
+    offsetX?: number;
+    /**
+     * The Y offset.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMTextSymbol)
+     */
+    offsetY?: number;
+    /**
+     * A value indicating whether to draw the text with a strike through it.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMTextSymbol)
+     */
+    strikethrough?: boolean;
+    /**
+     * The polygon symbol that is used to draw the glyphs of the text.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMTextSymbol)
+     */
+    symbol: CIMPolygonSymbol;
+    /**
+     * A value indicating whether to draw the text with an underline.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMTextSymbol)
+     */
+    underline?: boolean;
+    /**
+     * The vertical alignment of the text.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMTextSymbol)
+     */
+    verticalAlignment?: "Top" | "Center" | "Baseline" | "Bottom";
+  }
+
+  /**
+   * Represents a vector marker which can represent vector graphics.
+   *
+   * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMVectorMarker)
+   */
+  export interface CIMVectorMarker extends Object {
+    type: "CIMVectorMarker";
+    /**
+     * The geometric effects applied to the symbol layer.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMVectorMarker)
+     */
+    effects?: CIMGeometricEffect[];
+    /**
+     * A value indicating whether the symbol layer is visible.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMVectorMarker)
+     */
+    enable: boolean;
+    /**
+     * A value indicating whether the color can be changed for this symbol layer.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMVectorMarker)
+     */
+    colorLocked?: boolean;
+    /**
+     * The primitive name of the symbol.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMVectorMarker)
+     */
+    primitiveName?: string;
+    /**
+     * The height of the marker.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMVectorMarker)
+     */
+    size: number;
+    /**
+     * The specified location where all transformation property operations originate.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMVectorMarker)
+     */
+    anchorPoint?: CIMVectorMarkerAnchorPoint;
+    /**
+     * The distance that the image is offset in the horizontal direction.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMVectorMarker)
+     */
+    offsetX?: number;
+    /**
+     * The distance that the image is offset in the vertical direction.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMVectorMarker)
+     */
+    offsetY?: number;
+    /**
+     * A value indicating whether the rotation is applied clockwise or counterclockwise to the marker layer.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMVectorMarker)
+     */
+    rotateClockwise?: boolean;
+    /**
+     * The angle of the image within the fill.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMVectorMarker)
+     */
+    rotation?: number;
+    /**
+     * Determines how markers are placed along a line or within a polygon.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMVectorMarker)
+     */
+    markerPlacement?: MarkerPlacement;
+    /**
+     * The outer boundary of the entire vector marker.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMVectorMarker)
+     */
+    frame: Envelope;
+    /**
+     * The vector graphics that define the shape of the marker.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMVectorMarker)
+     */
+    markerGraphics: CIMMarkerGraphic[];
+    /**
+     * A value indicating whether the strokes and or fills of a marker are scaled proportionally when the symbol size is changed.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMVectorMarker)
+     */
+    scaleSymbolsProportionally?: boolean;
+    /**
+     * A value indicating whether the frame of the vector marker should be honored when drawing the marker.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMVectorMarker)
+     */
+    respectFrame?: boolean;
+  }
+
+  /**
+   * An envelope is a rectangle defined by a range of values for each coordinate and attribute.
+   *
+   * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#Envelope)
+   */
+  export interface Envelope extends Object {
+    /**
+     * The minimum X value in the area of the envelope.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#Envelope)
+     */
+    xmin: number;
+    /**
+     * The maximum X value in the area of the envelope.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#Envelope)
+     */
+    xmax: number;
+    /**
+     * The minimum Y value in the area of the envelope.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#Envelope)
+     */
+    ymin: number;
+    /**
+     * The maximum Y value in the area of the envelope.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#Envelope)
+     */
+    ymax: number;
+  }
+
+  /**
+   * Represents a marker placement.
+   *
+   * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#MarkerPlacement)
+   */
+  export type MarkerPlacement =
+    | CIMMarkerPlacementAlongLineSameSize
+    | CIMMarkerPlacementAtExtremities
+    | CIMMarkerPlacementAtRatioPositions
+    | CIMMarkerPlacementInsidePolygon
+    | CIMMarkerPlacementOnLine
+    | CIMMarkerPlacementOnVertices
+    | CIMMarkerPlacementPolygonCenter;
+
+  /**
+   * Represents a primitive override.
+   *
+   * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#PrimitiveOverride)
+   */
+  export interface PrimitiveOverride extends Object {
+    type: "CIMPrimitiveOverride";
+    /**
+     * The primitive name this override applies to.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#PrimitiveOverride)
+     */
+    primitiveName: string;
+    /**
+     * The name of the property in the primitive this override applies to (e.g.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#PrimitiveOverride)
+     */
+    propertyName: string;
+    /**
+     * Contains the Arcade expression that returns a value to be applied to the property on the primitive.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#PrimitiveOverride)
+     */
+    valueExpressionInfo: PrimitiveOverrideValueExpressionInfo;
+  }
+
+  export interface CIMPictureMarkerAnchorPoint extends Object {
+    /**
+     * The x coordinate of the anchor point, measured along the east/west axis.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMPictureMarker)
+     */
+    x?: any;
+    /**
+     * The y coordinate of the anchor point, measured along the north/south axis.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMPictureMarker)
+     */
+    y?: any;
+  }
+
+  export interface CIMVectorMarkerAnchorPoint extends Object {
+    /**
+     * The x coordinate of the anchor point, measured along the east/west axis.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMVectorMarker)
+     */
+    x?: any;
+    /**
+     * The y coordinate of the anchor point, measured along the north/south axis.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#CIMVectorMarker)
+     */
+    y?: any;
+  }
+
+  export interface PrimitiveOverrideValueExpressionInfo extends Object {
+    type: "CIMExpressionInfo";
+    /**
+     * The human readable text that describes the expression.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#PrimitiveOverride)
+     */
+    title?: string;
+    /**
+     * An [Arcade](https://developers.arcgis.com/javascript/latest/arcade/) expression following the specification defined by the [Arcade Visualization Profile](https://developers.arcgis.com/javascript/latest/arcade/#visualization).
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#PrimitiveOverride)
+     */
+    expression: string;
+    /**
+     * The name of the expression.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#PrimitiveOverride)
+     */
+    name?: string;
+    /**
+     * The return type of the expression.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-CIMSymbol.html#PrimitiveOverride)
+     */
+    returnType?: "Default" | "String" | "Numeric";
   }
 
   interface Edges3D extends Accessor, JSONSupport {
@@ -54207,7 +58522,7 @@ declare namespace __esri {
      *
      * @default sans-serif
      *
-     * The font family of the text. The possible values are dependent upon the layer type, and if you working with a [MapView](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html) or a [SceneView](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-SceneView.html). See the [Labeling guide page](https://developers.arcgis.com/javascript/latest/labeling/) for detailed explanation, or click the `Read more` below.  >>> esri-read-more **Font families for 3D SceneViews**  The supported font families for 3D [SceneViews](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-SceneView.html) are dependent upon the fonts installed on the user's computer and web browser. If an app uses a font that is not installed, the Font class implements a fallback mechanism that will use the default font family value, which is `sans-serif`.  **Font families for 2D MapImageLayer**  The supported font families for [MapImageLayers](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-MapImageLayer.html) in a [MapView](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html) are dependent upon the fonts installed on the [ArcGIS Server](https://enterprise.arcgis.com/en/server/latest/get-started/windows/what-is-arcgis-for-server-.htm) that published the layer. If an app uses a font that is not installed, the Font class implements a fallback mechanism that will use the default font family value, which is `sans-serif`.  **Font families for 2D FeatureLayer**, CSVLayer, StreamLayer, and TextSymbol  The supported font families are based on hosted fonts files in `.pbf` format. By default, the fonts available are mostly the same ones used by the Esri Vector Basemaps. These fonts are available via `https://static.arcgis.com/fonts`. The URL can be configured to point to your own font resources by setting the [esriConfig.fontsUrl](https://developers.arcgis.com/javascript/latest/api-reference/esri-config.html#fontsUrl) property. If an app uses a font that is not installed, the Font class implements a fallback mechanism that will use the default font family value, which is `sans-serif`. This uses the `Arial Unicode MS` font file.  > A preview of the fonts listed in the following table are available in the [Labeling](https://developers.arcgis.com/javascript/latest/labeling/) overview page.  List of currently supported fonts:  [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-Font.html#family)
+     * The font family of the text. The possible values are dependent upon the layer type, and if you are working with a [MapView](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html) or a [SceneView](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-SceneView.html). See the [Labeling guide page](https://developers.arcgis.com/javascript/latest/labeling/) for detailed explanation, or click the `Read more` below.  >>> esri-read-more **Font families for 3D SceneViews**  The supported font families for 3D [SceneViews](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-SceneView.html) are dependent upon the fonts installed on the user's computer and web browser. If an app uses a font that is not installed, the Font class implements a fallback mechanism that will use the default font family value, which is `sans-serif`. See these references for instructions on how to install a new font on [Windows](https://support.microsoft.com/en-us/help/314960/how-to-install-or-remove-a-font-in-windows) or [Mac](https://support.apple.com/en-us/ht201749).  Fonts that are not installed locally can also be loaded from a url by defining a [@font-face](https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face) in a css file and referencing it from the `family` property in a symbol layer.  **Font families for 2D MapImageLayer**  The supported font families for [MapImageLayers](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-MapImageLayer.html) in a [MapView](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html) are dependent upon the fonts installed on the [ArcGIS Server](https://enterprise.arcgis.com/en/server/latest/get-started/windows/what-is-arcgis-for-server-.htm) that published the layer. If an app uses a font that is not installed, the Font class implements a fallback mechanism that will use the default font family value, which is `sans-serif`.  **Font families for 2D FeatureLayer**, CSVLayer, StreamLayer, and TextSymbol  The supported font families are based on hosted fonts files in `.pbf` format. By default, the fonts available are mostly the same ones used by the Esri Vector Basemaps. These fonts are available via `https://static.arcgis.com/fonts`. The URL can be configured to point to your own font resources by setting the [esriConfig.fontsUrl](https://developers.arcgis.com/javascript/latest/api-reference/esri-config.html#fontsUrl) property. If an app uses a font that is not installed, the Font class implements a fallback mechanism that will use the default font family value, which is `sans-serif`. This uses the `Arial Unicode MS` font file.  > A preview of the fonts listed in the following table are available in the [Labeling](https://developers.arcgis.com/javascript/latest/labeling/) overview page.  List of fonts currently supported in a 2D MapView:  [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-Font.html#family)
      */
     family: string;
     /**
@@ -54271,7 +58586,7 @@ declare namespace __esri {
      *
      * @default sans-serif
      *
-     * The font family of the text. The possible values are dependent upon the layer type, and if you working with a [MapView](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html) or a [SceneView](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-SceneView.html). See the [Labeling guide page](https://developers.arcgis.com/javascript/latest/labeling/) for detailed explanation, or click the `Read more` below.  >>> esri-read-more **Font families for 3D SceneViews**  The supported font families for 3D [SceneViews](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-SceneView.html) are dependent upon the fonts installed on the user's computer and web browser. If an app uses a font that is not installed, the Font class implements a fallback mechanism that will use the default font family value, which is `sans-serif`.  **Font families for 2D MapImageLayer**  The supported font families for [MapImageLayers](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-MapImageLayer.html) in a [MapView](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html) are dependent upon the fonts installed on the [ArcGIS Server](https://enterprise.arcgis.com/en/server/latest/get-started/windows/what-is-arcgis-for-server-.htm) that published the layer. If an app uses a font that is not installed, the Font class implements a fallback mechanism that will use the default font family value, which is `sans-serif`.  **Font families for 2D FeatureLayer**, CSVLayer, StreamLayer, and TextSymbol  The supported font families are based on hosted fonts files in `.pbf` format. By default, the fonts available are mostly the same ones used by the Esri Vector Basemaps. These fonts are available via `https://static.arcgis.com/fonts`. The URL can be configured to point to your own font resources by setting the [esriConfig.fontsUrl](https://developers.arcgis.com/javascript/latest/api-reference/esri-config.html#fontsUrl) property. If an app uses a font that is not installed, the Font class implements a fallback mechanism that will use the default font family value, which is `sans-serif`. This uses the `Arial Unicode MS` font file.  > A preview of the fonts listed in the following table are available in the [Labeling](https://developers.arcgis.com/javascript/latest/labeling/) overview page.  List of currently supported fonts:  [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-Font.html#family)
+     * The font family of the text. The possible values are dependent upon the layer type, and if you are working with a [MapView](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html) or a [SceneView](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-SceneView.html). See the [Labeling guide page](https://developers.arcgis.com/javascript/latest/labeling/) for detailed explanation, or click the `Read more` below.  >>> esri-read-more **Font families for 3D SceneViews**  The supported font families for 3D [SceneViews](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-SceneView.html) are dependent upon the fonts installed on the user's computer and web browser. If an app uses a font that is not installed, the Font class implements a fallback mechanism that will use the default font family value, which is `sans-serif`. See these references for instructions on how to install a new font on [Windows](https://support.microsoft.com/en-us/help/314960/how-to-install-or-remove-a-font-in-windows) or [Mac](https://support.apple.com/en-us/ht201749).  Fonts that are not installed locally can also be loaded from a url by defining a [@font-face](https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face) in a css file and referencing it from the `family` property in a symbol layer.  **Font families for 2D MapImageLayer**  The supported font families for [MapImageLayers](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-MapImageLayer.html) in a [MapView](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html) are dependent upon the fonts installed on the [ArcGIS Server](https://enterprise.arcgis.com/en/server/latest/get-started/windows/what-is-arcgis-for-server-.htm) that published the layer. If an app uses a font that is not installed, the Font class implements a fallback mechanism that will use the default font family value, which is `sans-serif`.  **Font families for 2D FeatureLayer**, CSVLayer, StreamLayer, and TextSymbol  The supported font families are based on hosted fonts files in `.pbf` format. By default, the fonts available are mostly the same ones used by the Esri Vector Basemaps. These fonts are available via `https://static.arcgis.com/fonts`. The URL can be configured to point to your own font resources by setting the [esriConfig.fontsUrl](https://developers.arcgis.com/javascript/latest/api-reference/esri-config.html#fontsUrl) property. If an app uses a font that is not installed, the Font class implements a fallback mechanism that will use the default font family value, which is `sans-serif`. This uses the `Arial Unicode MS` font file.  > A preview of the fonts listed in the following table are available in the [Labeling](https://developers.arcgis.com/javascript/latest/labeling/) overview page.  List of fonts currently supported in a 2D MapView:  [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-Font.html#family)
      */
     family?: string;
     /**
@@ -54602,7 +58917,7 @@ declare namespace __esri {
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-LabelSymbol3D.html#verticalOffset)
      */
-    screenLength?: number;
+    screenLength?: number | string;
     /**
      * The minimum vertical symbol offset in world units.
      *
@@ -54636,6 +58951,91 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-LabelSymbol3D.html#verticalOffset)
      */
     maxWorldLength?: number;
+  }
+
+  interface LineStyleMarker3D extends Accessor {
+    /**
+     * The color of the marker.
+     *
+     * @default null
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-LineStyleMarker3D.html#color)
+     */
+    color: Color;
+    /**
+     * Indicates where the marker is placed.
+     *
+     * @default "begin-end"
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-LineStyleMarker3D.html#placement)
+     */
+    placement: "begin" | "end" | "begin-end";
+    /**
+     * Style of the marker.
+     *
+     * @default "arrow"
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-LineStyleMarker3D.html#style)
+     */
+    style: "arrow" | "circle" | "square" | "diamond" | "cross" | "x";
+    /**
+     * The type of marker applied to a line.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-LineStyleMarker3D.html#type)
+     */
+    readonly type: "style";
+
+    /**
+     * Creates a deep clone of this object.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-LineStyleMarker3D.html#clone)
+     */
+    clone(): this;
+  }
+
+  interface LineStyleMarker3DConstructor {
+    /**
+     * LineStyleMarker3D is used for rendering a simple marker graphic on a [LineSymbol3DLayer](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-LineSymbol3DLayer.html).
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-LineStyleMarker3D.html)
+     */
+
+    new (properties?: LineStyleMarker3DProperties): LineStyleMarker3D;
+  }
+
+  export const LineStyleMarker3D: LineStyleMarker3DConstructor;
+
+  interface LineStyleMarker3DProperties {
+    /**
+     * The color of the marker.
+     *
+     * @default null
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-LineStyleMarker3D.html#color)
+     */
+    color?: Color | number[] | string;
+    /**
+     * Indicates where the marker is placed.
+     *
+     * @default "begin-end"
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-LineStyleMarker3D.html#placement)
+     */
+    placement?: "begin" | "end" | "begin-end";
+    /**
+     * Style of the marker.
+     *
+     * @default "arrow"
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-LineStyleMarker3D.html#style)
+     */
+    style?: "arrow" | "circle" | "square" | "diamond" | "cross" | "x";
+    /**
+     * The type of marker applied to a line.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-LineStyleMarker3D.html#type)
+     */
+    type?: "style";
   }
 
   interface LineSymbol extends Symbol {
@@ -54751,6 +59151,12 @@ declare namespace __esri {
      */
     join: "miter" | "round" | "bevel";
     /**
+     * Optional markers to be placed at the start and/or end of each line geometry.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-LineSymbol3DLayer.html#marker)
+     */
+    marker: LineStyleMarker3D;
+    /**
      * The material used to shade the line.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-LineSymbol3DLayer.html#material)
@@ -54816,6 +59222,12 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-LineSymbol3DLayer.html#join)
      */
     join?: "miter" | "round" | "bevel";
+    /**
+     * Optional markers to be placed at the start and/or end of each line geometry.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-LineSymbol3DLayer.html#marker)
+     */
+    marker?: LineStyleMarker3DProperties;
     /**
      * The material used to shade the line.
      *
@@ -56309,7 +60721,7 @@ declare namespace __esri {
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-support-cimSymbolUtils.html#applyCIMSymbolColor)
      */
-    applyCIMSymbolColor(symbol: CIMSymbol, color: Color): void;
+    applyCIMSymbolColor(symbol: CIMSymbol, color: Color, options?: cimSymbolUtilsApplyCIMSymbolColorOptions): void;
     /**
      * Sets the rotation value of a CIMSymbol.
      *
@@ -56339,12 +60751,21 @@ declare namespace __esri {
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-support-cimSymbolUtils.html#scaleCIMSymbolTo)
      */
-    scaleCIMSymbolTo(symbol: CIMSymbol, size: number, scaleOptions?: cimSymbolUtilsScaleCIMSymbolToScaleOptions): void;
+    scaleCIMSymbolTo(symbol: CIMSymbol, size: number, options?: cimSymbolUtilsScaleCIMSymbolToOptions): void;
   }
 
   export const cimSymbolUtils: cimSymbolUtils;
 
-  export interface cimSymbolUtilsScaleCIMSymbolToScaleOptions extends Object {
+  export interface cimSymbolUtilsApplyCIMSymbolColorOptions extends Object {
+    /**
+     * The symbol layers to apply the color to.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-support-cimSymbolUtils.html#applyCIMSymbolColor)
+     */
+    layersToColor?: "fill" | "outline" | "fill-and-outline";
+  }
+
+  export interface cimSymbolUtilsScaleCIMSymbolToOptions extends Object {
     /**
      * When `true`, this property will preserve the outline width of the symbol.
      *
@@ -56508,11 +60929,11 @@ declare namespace __esri {
      */
     node?: HTMLElement;
     /**
-     * The size of the symbol preview in points.
+     * Use a number to set the size (in points) of the symbol preview for any symbol representing a point.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-support-symbolUtils.html#renderPreviewHTML)
      */
-    size?: number;
+    size?: number | symbolUtilsRenderPreviewHTMLOptionsSize;
     /**
      * The maximum size of the symbol preview in points.
      *
@@ -56544,13 +60965,28 @@ declare namespace __esri {
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-support-symbolUtils.html#renderPreviewHTML)
      */
-    symbolConfig?: string | symbolUtilsRenderPreviewHTMLOptionsSymbolConfig;
+    symbolConfig?: "tall" | symbolUtilsRenderPreviewHTMLOptionsSymbolConfig;
     /**
      * The rotation of the symbol.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-support-symbolUtils.html#renderPreviewHTML)
      */
     rotation?: number;
+  }
+
+  export interface symbolUtilsRenderPreviewHTMLOptionsSize extends Object {
+    /**
+     * The width of the SimpleLineSymbol or SimpleFillSymbol preview in points.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-support-symbolUtils.html#renderPreviewHTML)
+     */
+    width?: number;
+    /**
+     * The height of the SimpleLineSymbol or SimpleFillSymbol preview in points.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-support-symbolUtils.html#renderPreviewHTML)
+     */
+    height?: number;
   }
 
   export interface symbolUtilsRenderPreviewHTMLOptionsSymbolConfig extends Object {
@@ -56816,7 +61252,7 @@ declare namespace __esri {
     /**
      * Adjusts the vertical alignment of the text.
      *
-     * @default baseline
+     * @default "baseline"
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-TextSymbol.html#verticalAlignment)
      */
@@ -56954,7 +61390,7 @@ declare namespace __esri {
     /**
      * Adjusts the vertical alignment of the text.
      *
-     * @default baseline
+     * @default "baseline"
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-TextSymbol.html#verticalAlignment)
      */
@@ -56979,6 +61415,12 @@ declare namespace __esri {
 
   interface TextSymbol3DLayer extends Symbol3DLayer {
     /**
+     * The background of the text.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-TextSymbol3DLayer.html#background)
+     */
+    background: TextSymbol3DLayerBackground;
+    /**
      * The font of the text label.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-TextSymbol3DLayer.html#font)
@@ -56990,6 +61432,22 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-TextSymbol3DLayer.html#halo)
      */
     halo: TextSymbol3DLayerHalo;
+    /**
+     * Adjusts the horizontal alignment of the text in multi-lines.
+     *
+     * @default "center"
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-TextSymbol3DLayer.html#horizontalAlignment)
+     */
+    horizontalAlignment: "left" | "right" | "center";
+    /**
+     * The height of the space between each line of text.
+     *
+     * @default 1.0
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-TextSymbol3DLayer.html#lineHeight)
+     */
+    lineHeight: number;
     /**
      * The material used to color the text.
      *
@@ -57016,6 +61474,14 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-TextSymbol3DLayer.html#type)
      */
     readonly type: "text";
+    /**
+     * Adjusts the vertical alignment of the text.
+     *
+     * @default "baseline"
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-TextSymbol3DLayer.html#verticalAlignment)
+     */
+    verticalAlignment: "baseline" | "top" | "middle" | "bottom";
 
     /**
      * Creates a deep clone of the symbol layer.
@@ -57041,6 +61507,12 @@ declare namespace __esri {
 
   interface TextSymbol3DLayerProperties extends Symbol3DLayerProperties {
     /**
+     * The background of the text.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-TextSymbol3DLayer.html#background)
+     */
+    background?: TextSymbol3DLayerBackgroundProperties;
+    /**
      * The font of the text label.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-TextSymbol3DLayer.html#font)
@@ -57052,6 +61524,22 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-TextSymbol3DLayer.html#halo)
      */
     halo?: TextSymbol3DLayerHaloProperties;
+    /**
+     * Adjusts the horizontal alignment of the text in multi-lines.
+     *
+     * @default "center"
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-TextSymbol3DLayer.html#horizontalAlignment)
+     */
+    horizontalAlignment?: "left" | "right" | "center";
+    /**
+     * The height of the space between each line of text.
+     *
+     * @default 1.0
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-TextSymbol3DLayer.html#lineHeight)
+     */
+    lineHeight?: number;
     /**
      * The material used to color the text.
      *
@@ -57072,6 +61560,32 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-TextSymbol3DLayer.html#text)
      */
     text?: string;
+    /**
+     * Adjusts the vertical alignment of the text.
+     *
+     * @default "baseline"
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-TextSymbol3DLayer.html#verticalAlignment)
+     */
+    verticalAlignment?: "baseline" | "top" | "middle" | "bottom";
+  }
+
+  export interface TextSymbol3DLayerBackgroundProperties extends Object {
+    /**
+     * The color of the background.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-TextSymbol3DLayer.html#background)
+     */
+    color?: Color | number[] | string;
+  }
+
+  export interface TextSymbol3DLayerBackground extends AnonymousAccessor {
+    /**
+     * The color of the background.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-TextSymbol3DLayer.html#background)
+     */
+    color?: Color;
   }
 
   export interface TextSymbol3DLayerHaloProperties extends Object {
@@ -58410,7 +62924,7 @@ declare namespace __esri {
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-tasks-RouteTask.html#solve)
      */
-    solve(params: RouteParameters, requestOptions?: any): Promise<RouteResult>;
+    solve(params: RouteParameters, requestOptions?: any): Promise<RouteSolveResult>;
   }
 
   interface RouteTaskConstructor {
@@ -62931,7 +67445,13 @@ declare namespace __esri {
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-tasks-support-RouteParameters.html#directionsOutputType)
      */
-    directionsOutputType: "complete" | "complete-no-events" | "instructions-only" | "standard" | "summary-only";
+    directionsOutputType:
+      | "complete"
+      | "complete-no-events"
+      | "featuresets"
+      | "instructions-only"
+      | "standard"
+      | "summary-only";
     /**
      * The style to be used when returning directions.
      *
@@ -63005,19 +67525,19 @@ declare namespace __esri {
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-tasks-support-RouteParameters.html#pointBarriers)
      */
-    pointBarriers: FeatureSet | NetworkFeatureSet | NetworkUrl;
+    pointBarriers: Collection<PointBarrier> | DataLayer | FeatureSet | NetworkFeatureSet | NetworkUrl;
     /**
      * The set of polygon barriers loaded as network locations during analysis.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-tasks-support-RouteParameters.html#polygonBarriers)
      */
-    polygonBarriers: DataLayer | FeatureSet | NetworkFeatureSet | NetworkUrl;
+    polygonBarriers: Collection<PolygonBarrier> | DataLayer | FeatureSet | NetworkFeatureSet | NetworkUrl;
     /**
      * The set of polyline barriers loaded as network locations during analysis.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-tasks-support-RouteParameters.html#polylineBarriers)
      */
-    polylineBarriers: DataLayer | FeatureSet | NetworkFeatureSet | NetworkUrl;
+    polylineBarriers: Collection<PolylineBarrier> | DataLayer | FeatureSet | NetworkFeatureSet | NetworkUrl;
     /**
      * If `true`, keeps the first stop fixed in the sequence even when `findBestSequence = true`.
      *
@@ -63117,7 +67637,7 @@ declare namespace __esri {
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-tasks-support-RouteParameters.html#stops)
      */
-    stops: DataLayer | FeatureSet | NetworkFeatureSet | NetworkUrl;
+    stops: Collection<Stop> | DataLayer | FeatureSet | NetworkFeatureSet | NetworkUrl;
     /**
      * A travel mode represents a means of transportation, such as driving or walking.
      *
@@ -63205,7 +67725,13 @@ declare namespace __esri {
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-tasks-support-RouteParameters.html#directionsOutputType)
      */
-    directionsOutputType?: "complete" | "complete-no-events" | "instructions-only" | "standard" | "summary-only";
+    directionsOutputType?:
+      | "complete"
+      | "complete-no-events"
+      | "featuresets"
+      | "instructions-only"
+      | "standard"
+      | "summary-only";
     /**
      * The style to be used when returning directions.
      *
@@ -63279,13 +67805,19 @@ declare namespace __esri {
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-tasks-support-RouteParameters.html#pointBarriers)
      */
-    pointBarriers?: FeatureSetProperties | NetworkFeatureSetProperties | NetworkUrlProperties;
+    pointBarriers?:
+      | CollectionProperties<PointBarrierProperties>
+      | (DataLayerProperties & { type: "layer" })
+      | FeatureSetProperties
+      | NetworkFeatureSetProperties
+      | NetworkUrlProperties;
     /**
      * The set of polygon barriers loaded as network locations during analysis.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-tasks-support-RouteParameters.html#polygonBarriers)
      */
     polygonBarriers?:
+      | CollectionProperties<PolygonBarrierProperties>
       | (DataLayerProperties & { type: "layer" })
       | FeatureSetProperties
       | NetworkFeatureSetProperties
@@ -63296,6 +67828,7 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-tasks-support-RouteParameters.html#polylineBarriers)
      */
     polylineBarriers?:
+      | CollectionProperties<PolylineBarrierProperties>
       | (DataLayerProperties & { type: "layer" })
       | FeatureSetProperties
       | NetworkFeatureSetProperties
@@ -63400,6 +67933,7 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-tasks-support-RouteParameters.html#stops)
      */
     stops?:
+      | CollectionProperties<StopProperties>
       | (DataLayerProperties & { type: "layer" })
       | FeatureSetProperties
       | NetworkFeatureSetProperties
@@ -63429,6 +67963,18 @@ declare namespace __esri {
   }
 
   interface supportRouteResult extends Accessor, JSONSupport {
+    /**
+     * Direction lines contains a set of line features for each segment of the route.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-tasks-support-RouteResult.html#directionLines)
+     */
+    directionLines: FeatureSet;
+    /**
+     * Direction points contains a set of point features representing the direction maneuvers such as arriving to or departing from a stop, turning left or right, and other events along your route.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-tasks-support-RouteResult.html#directionPoints)
+     */
+    directionPoints: FeatureSet;
     /**
      * Route directions are returned if `RouteParameters.returnDirections = true`.
      *
@@ -63465,6 +68011,18 @@ declare namespace __esri {
 
   interface supportRouteResultProperties {
     /**
+     * Direction lines contains a set of line features for each segment of the route.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-tasks-support-RouteResult.html#directionLines)
+     */
+    directionLines?: FeatureSetProperties;
+    /**
+     * Direction points contains a set of point features representing the direction maneuvers such as arriving to or departing from a stop, turning left or right, and other events along your route.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-tasks-support-RouteResult.html#directionPoints)
+     */
+    directionPoints?: FeatureSetProperties;
+    /**
      * Route directions are returned if `RouteParameters.returnDirections = true`.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-tasks-support-RouteResult.html#directions)
@@ -63488,6 +68046,80 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-tasks-support-RouteResult.html#stops)
      */
     stops?: GraphicProperties[];
+  }
+
+  interface supportRouteSolveResult extends Accessor, JSONSupport {
+    /**
+     * An array of route results.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-tasks-support-RouteSolveResult.html#directions)
+     */
+    directions: RouteResult[];
+    /**
+     * Message received when the solve is complete.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-tasks-support-RouteSolveResult.html#messages)
+     */
+    messages: NAMessage[];
+    /**
+     * The point barriers are an array of points.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-tasks-support-RouteSolveResult.html#pointBarriers)
+     */
+    pointBarriers: Graphic[];
+    /**
+     * The polygon barriers are an array of polygons.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-tasks-support-RouteSolveResult.html#polygonBarriers)
+     */
+    polygonBarriers: Graphic[];
+    /**
+     * The polyline barriers are an array of polylines.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-tasks-support-RouteSolveResult.html#polylineBarriers)
+     */
+    polylineBarriers: Graphic[];
+  }
+
+  interface supportRouteSolveResultConstructor {
+    new (properties?: supportRouteSolveResultProperties): supportRouteSolveResult;
+
+    fromJSON(json: any): supportRouteSolveResult;
+  }
+
+  export const supportRouteSolveResult: supportRouteSolveResultConstructor;
+
+  interface supportRouteSolveResultProperties {
+    /**
+     * An array of route results.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-tasks-support-RouteSolveResult.html#directions)
+     */
+    directions?: RouteResultProperties[];
+    /**
+     * Message received when the solve is complete.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-tasks-support-RouteSolveResult.html#messages)
+     */
+    messages?: NAMessageProperties[];
+    /**
+     * The point barriers are an array of points.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-tasks-support-RouteSolveResult.html#pointBarriers)
+     */
+    pointBarriers?: GraphicProperties[];
+    /**
+     * The polygon barriers are an array of polygons.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-tasks-support-RouteSolveResult.html#polygonBarriers)
+     */
+    polygonBarriers?: GraphicProperties[];
+    /**
+     * The polyline barriers are an array of polylines.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-tasks-support-RouteSolveResult.html#polylineBarriers)
+     */
+    polylineBarriers?: GraphicProperties[];
   }
 
   interface supportServiceAreaParameters extends Accessor, JSONSupport {
@@ -65177,6 +69809,199 @@ declare namespace __esri {
 
   interface ViewStateProperties {}
 
+  interface AreaMeasurementAnalysisView3D {
+    /**
+     * Result of the area measurement.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-3d-analysis-AreaMeasurementAnalysisView3D.html#result)
+     */
+    result: AreaMeasurementAnalysisResult;
+
+    /**
+     * Creates a deep clone of this object.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-3d-analysis-AreaMeasurementAnalysisView3D.html#clone)
+     */
+    clone(): this;
+  }
+
+  interface AreaMeasurementAnalysisView3DConstructor {
+    /**
+     * Represents the esri/views/3d/analysis/AnalysisView3D of an [AreaMeasurementAnalysis](https://developers.arcgis.com/javascript/latest/api-reference/esri-analysis-AreaMeasurementAnalysis.html) after it has been added to [SceneView.analyses](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-SceneView.html#analyses).
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-3d-analysis-AreaMeasurementAnalysisView3D.html)
+     */
+
+    new (properties?: any): AreaMeasurementAnalysisView3D;
+  }
+
+  export const AreaMeasurementAnalysisView3D: AreaMeasurementAnalysisView3DConstructor;
+
+  /**
+   * Result obtained from an [AreaMeasurementAnalysis](https://developers.arcgis.com/javascript/latest/api-reference/esri-analysis-AreaMeasurementAnalysis.html).
+   *
+   * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-3d-analysis-AreaMeasurementAnalysisView3D.html#AreaMeasurementAnalysisResult)
+   */
+  export interface AreaMeasurementAnalysisResult extends Object {
+    /**
+     * Describes the mode in which the measurement was taken.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-3d-analysis-AreaMeasurementAnalysisView3D.html#AreaMeasurementAnalysisResult)
+     */
+    mode: "euclidean" | "geodesic";
+    /**
+     * Measured area quantity.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-3d-analysis-AreaMeasurementAnalysisView3D.html#AreaMeasurementAnalysisResult)
+     */
+    area: Area;
+    /**
+     * Measured circumference of the measured area.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-3d-analysis-AreaMeasurementAnalysisView3D.html#AreaMeasurementAnalysisResult)
+     */
+    pathLength: Length;
+  }
+
+  interface DirectLineMeasurementAnalysisView3D {
+    /**
+     * Result of the direct line measurement.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-3d-analysis-DirectLineMeasurementAnalysisView3D.html#result)
+     */
+    result: DirectLineMeasurementAnalysisResult;
+  }
+
+  interface DirectLineMeasurementAnalysisView3DConstructor {
+    /**
+     * Represents the analysis view of a [DirectLineMeasurementAnalysis](https://developers.arcgis.com/javascript/latest/api-reference/esri-analysis-DirectLineMeasurementAnalysis.html) after it has been added to [SceneView.analyses](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-SceneView.html#analyses).
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-3d-analysis-DirectLineMeasurementAnalysisView3D.html)
+     */
+
+    new (properties?: any): DirectLineMeasurementAnalysisView3D;
+  }
+
+  export const DirectLineMeasurementAnalysisView3D: DirectLineMeasurementAnalysisView3DConstructor;
+
+  /**
+   * Result obtained from a [DirectLineMeasurementAnalysis](https://developers.arcgis.com/javascript/latest/api-reference/esri-analysis-DirectLineMeasurementAnalysis.html).
+   *
+   * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-3d-analysis-DirectLineMeasurementAnalysisView3D.html#DirectLineMeasurementAnalysisResult)
+   */
+  export interface DirectLineMeasurementAnalysisResult extends Object {
+    /**
+     * Specifies whether the `distance` measurement uses euclidean or geodesic units.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-3d-analysis-DirectLineMeasurementAnalysisView3D.html#DirectLineMeasurementAnalysisResult)
+     */
+    mode: "euclidean" | "geodesic";
+    /**
+     * Measured distance between start and endpoint.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-3d-analysis-DirectLineMeasurementAnalysisView3D.html#DirectLineMeasurementAnalysisResult)
+     */
+    distance: Length;
+    /**
+     * Horizontal distance measured as the euclidean distance between the point with higher elevation and the other point with its elevation changed to match the first point's elevation (moved along surface normal).
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-3d-analysis-DirectLineMeasurementAnalysisView3D.html#DirectLineMeasurementAnalysisResult)
+     */
+    horizontalDistance: Length;
+    /**
+     * Vertical distance measured as the absolute difference of the elevation of the two points.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-3d-analysis-DirectLineMeasurementAnalysisView3D.html#DirectLineMeasurementAnalysisResult)
+     */
+    verticalDistance: Length;
+  }
+
+  interface LineOfSightAnalysisResult {
+    /**
+     * Intersected graphic, if any.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-3d-analysis-LineOfSightAnalysisResult.html#intersectedGraphic)
+     */
+    intersectedGraphic: Graphic;
+    /**
+     * Intersected location, if any.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-3d-analysis-LineOfSightAnalysisResult.html#intersectedLocation)
+     */
+    intersectedLocation: Point;
+    /**
+     * Represents a target in a [LineOfSightAnalysis](https://developers.arcgis.com/javascript/latest/api-reference/esri-analysis-LineOfSightAnalysis.html) which is used to calculate the visibility from the [LineOfSightAnalysis](https://developers.arcgis.com/javascript/latest/api-reference/esri-analysis-LineOfSightAnalysis.html#observer).
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-3d-analysis-LineOfSightAnalysisResult.html#target)
+     */
+    target: LineOfSightAnalysisTarget;
+  }
+
+  interface LineOfSightAnalysisResultConstructor {
+    /**
+     * Contains the result for a line of sight analysis from a [LineOfSightAnalysis](https://developers.arcgis.com/javascript/latest/api-reference/esri-analysis-LineOfSightAnalysis.html).
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-3d-analysis-LineOfSightAnalysisResult.html)
+     */
+
+    new (properties?: any): LineOfSightAnalysisResult;
+  }
+
+  export const LineOfSightAnalysisResult: LineOfSightAnalysisResultConstructor;
+
+  interface LineOfSightAnalysisView3D {
+    /**
+     * Analysis results for each target.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-3d-analysis-LineOfSightAnalysisView3D.html#results)
+     */
+    readonly results: Collection<LineOfSightAnalysisResult>;
+
+    /**
+     * Creates a deep clone of this object.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-3d-analysis-LineOfSightAnalysisView3D.html#clone)
+     */
+    clone(): this;
+  }
+
+  interface LineOfSightAnalysisView3DConstructor {
+    /**
+     * Represents the analysis view of a [LineOfSightAnalysis](https://developers.arcgis.com/javascript/latest/api-reference/esri-analysis-LineOfSightAnalysis.html) after it has been added to [SceneView.analyses](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-SceneView.html#analyses).
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-3d-analysis-LineOfSightAnalysisView3D.html)
+     */
+
+    new (properties?: any): LineOfSightAnalysisView3D;
+  }
+
+  export const LineOfSightAnalysisView3D: LineOfSightAnalysisView3DConstructor;
+
+  interface SliceAnalysisView3D {
+    /**
+     * Only one [SliceAnalysis](https://developers.arcgis.com/javascript/latest/api-reference/esri-analysis-SliceAnalysis.html) at a time can be active in a [SceneView](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-SceneView.html).
+     *
+     * @default true
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-3d-analysis-SliceAnalysisView3D.html#active)
+     */
+    active: boolean;
+
+    readonly type: "slice-view";
+  }
+
+  interface SliceAnalysisView3DConstructor {
+    /**
+     * Represents the analysis view of a [SliceAnalysis](https://developers.arcgis.com/javascript/latest/api-reference/esri-analysis-SliceAnalysis.html) after it has been added to [SceneView.analyses](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-SceneView.html#analyses).
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-3d-analysis-SliceAnalysisView3D.html)
+     */
+
+    new (properties?: any): SliceAnalysisView3D;
+  }
+
+  export const SliceAnalysisView3D: SliceAnalysisView3DConstructor;
+
   interface CloudyWeather extends Accessor {
     /**
      * Specifies the amount of cloud cover in the sky for a certain weather type.
@@ -65318,6 +70143,81 @@ declare namespace __esri {
     cloudCover?: number;
   }
 
+  interface SunLighting extends Lighting {
+    /**
+     * Indicates whether to show ambient occlusion shading.
+     *
+     * @default false
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-3d-environment-SunLighting.html#ambientOcclusionEnabled)
+     */
+    ambientOcclusionEnabled: boolean;
+    /**
+     * Indicates whether the date and time of the simulated sun is automatically updated to maintain the current time of day while the camera changes.
+     *
+     * @default true
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-3d-environment-SunLighting.html#cameraTrackingEnabled)
+     */
+    cameraTrackingEnabled: boolean;
+
+    readonly type: "sun";
+    /**
+     * Indicates whether [WaterSymbol3DLayer](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-WaterSymbol3DLayer.html) display reflections of surrounding terrain, buildings and other 3D objects.
+     *
+     * @default false
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-3d-environment-SunLighting.html#waterReflectionEnabled)
+     */
+    waterReflectionEnabled: boolean;
+
+    /**
+     * Create a clone of this while partially applying the provided webscene lighting settings.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-3d-environment-SunLighting.html#cloneWithWebsceneLighting)
+     */
+    cloneWithWebsceneLighting(): void;
+  }
+
+  interface SunLightingConstructor {
+    /**
+     * The SunLighting class allows you to change the lighting in the scene to sunlight.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-3d-environment-SunLighting.html)
+     */
+
+    new (properties?: SunLightingProperties): SunLighting;
+  }
+
+  export const SunLighting: SunLightingConstructor;
+
+  interface SunLightingProperties extends LightingProperties {
+    /**
+     * Indicates whether to show ambient occlusion shading.
+     *
+     * @default false
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-3d-environment-SunLighting.html#ambientOcclusionEnabled)
+     */
+    ambientOcclusionEnabled?: boolean;
+    /**
+     * Indicates whether the date and time of the simulated sun is automatically updated to maintain the current time of day while the camera changes.
+     *
+     * @default true
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-3d-environment-SunLighting.html#cameraTrackingEnabled)
+     */
+    cameraTrackingEnabled?: boolean;
+    /**
+     * Indicates whether [WaterSymbol3DLayer](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-WaterSymbol3DLayer.html) display reflections of surrounding terrain, buildings and other 3D objects.
+     *
+     * @default false
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-3d-environment-SunLighting.html#waterReflectionEnabled)
+     */
+    waterReflectionEnabled?: boolean;
+  }
+
   interface SunnyWeather extends Accessor {
     /**
      * Specifies the amount of cloud cover in the sky for a certain weather type.
@@ -65363,6 +70263,65 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-3d-environment-SunnyWeather.html#cloudCover)
      */
     cloudCover?: number;
+  }
+
+  interface VirtualLighting extends Lighting {
+    /**
+     * Indicates whether to show ambient occlusion shading.
+     *
+     * @default false
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-3d-environment-VirtualLighting.html#ambientOcclusionEnabled)
+     */
+    ambientOcclusionEnabled: boolean;
+
+    readonly type: "virtual";
+    /**
+     * Indicates whether [WaterSymbol3DLayer](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-WaterSymbol3DLayer.html) display reflections of surrounding terrain, buildings and other 3D objects.
+     *
+     * @default false
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-3d-environment-VirtualLighting.html#waterReflectionEnabled)
+     */
+    waterReflectionEnabled: boolean;
+
+    /**
+     * Create a clone of this while partially applying the provided webscene lighting settings.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-3d-environment-VirtualLighting.html#cloneWithWebsceneLighting)
+     */
+    cloneWithWebsceneLighting(): void;
+  }
+
+  interface VirtualLightingConstructor {
+    /**
+     * The VirtualLighting class allows you to change the lighting in the scene to virtual light.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-3d-environment-VirtualLighting.html)
+     */
+
+    new (properties?: VirtualLightingProperties): VirtualLighting;
+  }
+
+  export const VirtualLighting: VirtualLightingConstructor;
+
+  interface VirtualLightingProperties extends LightingProperties {
+    /**
+     * Indicates whether to show ambient occlusion shading.
+     *
+     * @default false
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-3d-environment-VirtualLighting.html#ambientOcclusionEnabled)
+     */
+    ambientOcclusionEnabled?: boolean;
+    /**
+     * Indicates whether [WaterSymbol3DLayer](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-WaterSymbol3DLayer.html) display reflections of surrounding terrain, buildings and other 3D objects.
+     *
+     * @default false
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-3d-environment-VirtualLighting.html#waterReflectionEnabled)
+     */
+    waterReflectionEnabled?: boolean;
   }
 
   /**
@@ -66275,15 +71234,6 @@ declare namespace __esri {
 
   interface PointDrawAction extends DrawAction {
     /**
-     * An array of x,y coordinates for the [point](https://developers.arcgis.com/javascript/latest/api-reference/esri-geometry-Point.html) geometry.
-     *
-     * @deprecated since version 4.19. Use [vertices](#vertices) instead.
-     *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-draw-PointDrawAction.html#coordinates)
-     */
-    readonly coordinates: number[];
-
-    /**
      * Completes drawing the [point](https://developers.arcgis.com/javascript/latest/api-reference/esri-geometry-Point.html) geometry and fires the [draw-complete](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-draw-PointDrawAction.html#event-draw-complete) event.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-draw-PointDrawAction.html#complete)
@@ -66823,6 +71773,17 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-interactive-snapping-FeatureSnappingLayerSource.html#enabled)
      */
     enabled?: boolean;
+    /**
+     * The source layer used for snapping.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-interactive-snapping-FeatureSnappingLayerSource.html#layer)
+     */
+    layer?:
+      | (FeatureLayerProperties & { type: "feature" })
+      | (GraphicsLayerProperties & { type: "graphics" })
+      | (GeoJSONLayerProperties & { type: "geojson" })
+      | (CSVLayerProperties & { type: "csv" })
+      | (WFSLayerProperties & { type: "wfs" });
   }
 
   interface SnappingOptions extends Accessor {
@@ -67600,6 +72561,13 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-layers-ImageryLayerView.html#pixelData)
      */
     pixelData: PixelData;
+
+    /**
+     * Highlights the given feature(s).
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-layers-ImageryLayerView.html#highlight)
+     */
+    highlight(target?: Graphic | Graphic[]): Handle;
   }
 
   interface ImageryLayerViewConstructor {
@@ -67691,6 +72659,12 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-layers-LayerView.html#layer)
      */
     readonly layer: Layer;
+    /**
+     * Indicates if the  [spatialReference](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html#spatialReference) of the [MapView](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html) is supported by the layer view.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-layers-LayerView.html#spatialReferenceSupported)
+     */
+    readonly spatialReferenceSupported: boolean;
     /**
      * Value is `true` if the layer is suspended (i.e., layer will not redraw or update itself when the extent changes).
      *
@@ -67814,12 +72788,6 @@ declare namespace __esri {
   }
 
   interface OGCFeatureLayerViewConstructor {
-    /**
-     * Represents the [LayerView](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-layers-LayerView.html) of a [OGCFeatureLayer](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-OGCFeatureLayer.html) after it has been added to a [Map](https://developers.arcgis.com/javascript/latest/api-reference/esri-Map.html) in either a [MapView](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html) or [SceneView](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-SceneView.html).
-     *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-layers-OGCFeatureLayerView.html)
-     */
-
     new (properties?: OGCFeatureLayerViewProperties): OGCFeatureLayerView;
   }
 
@@ -68476,29 +73444,29 @@ declare namespace __esri {
      */
     highlight(target?: Graphic | Graphic[] | number | number[]): Handle;
     /**
-     * Executes a [Query](https://developers.arcgis.com/javascript/latest/api-reference/esri-tasks-support-Query.html) against features available for drawing in the layerView and returns the [Extent](https://developers.arcgis.com/javascript/latest/api-reference/esri-geometry-Extent.html) of features that satisfy the query.
+     * Executes a [Query](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-Query.html) against features available for drawing in the layerView and returns the [Extent](https://developers.arcgis.com/javascript/latest/api-reference/esri-geometry-Extent.html) of features that satisfy the query.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-layers-WFSLayerView.html#queryExtent)
      */
-    queryExtent(query?: Query, options?: WFSLayerViewQueryExtentOptions): Promise<any>;
+    queryExtent(query?: Query | QueryProperties, options?: WFSLayerViewQueryExtentOptions): Promise<any>;
     /**
-     * Executes a [Query](https://developers.arcgis.com/javascript/latest/api-reference/esri-tasks-support-Query.html) against features available for drawing in the layerView and returns the number of features that satisfy the query.
+     * Executes a [Query](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-Query.html) against features available for drawing in the layerView and returns the number of features that satisfy the query.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-layers-WFSLayerView.html#queryFeatureCount)
      */
-    queryFeatureCount(query?: Query, options?: WFSLayerViewQueryFeatureCountOptions): Promise<number>;
+    queryFeatureCount(query?: Query | QueryProperties, options?: WFSLayerViewQueryFeatureCountOptions): Promise<number>;
     /**
-     * Executes a [Query](https://developers.arcgis.com/javascript/latest/api-reference/esri-tasks-support-Query.html) against features available for drawing in the layerView and returns a [FeatureSet](https://developers.arcgis.com/javascript/latest/api-reference/esri-tasks-support-FeatureSet.html).
+     * Executes a [Query](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-Query.html) against features available for drawing in the layerView and returns a [FeatureSet](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-FeatureSet.html).
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-layers-WFSLayerView.html#queryFeatures)
      */
-    queryFeatures(query?: Query, options?: WFSLayerViewQueryFeaturesOptions): Promise<FeatureSet>;
+    queryFeatures(query?: Query | QueryProperties, options?: WFSLayerViewQueryFeaturesOptions): Promise<FeatureSet>;
     /**
-     * Executes a [Query](https://developers.arcgis.com/javascript/latest/api-reference/esri-tasks-support-Query.html) against features available for drawing in the layerView and returns array of the ObjectIDs of features that satisfy the input query.
+     * Executes a [Query](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-Query.html) against features available for drawing in the layerView and returns array of the ObjectIDs of features that satisfy the input query.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-layers-WFSLayerView.html#queryObjectIds)
      */
-    queryObjectIds(query?: Query, options?: WFSLayerViewQueryObjectIdsOptions): Promise<number[]>;
+    queryObjectIds(query?: Query | QueryProperties, options?: WFSLayerViewQueryObjectIdsOptions): Promise<number[]>;
   }
 
   interface WFSLayerViewProperties extends LayerViewProperties {
@@ -68750,7 +73718,7 @@ declare namespace __esri {
     y: number;
   }
 
-  interface MapView extends View, MapViewBase, BreakpointsOwner {
+  interface MapView extends View, BreakpointsOwner {
     /**
      * The background color of the MapView.
      *
@@ -68823,6 +73791,14 @@ declare namespace __esri {
      */
     scale: number;
     /**
+     * Indicates if the MapView's [spatialReference](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html#spatialReference) can be changed after it is initialized.
+     *
+     * @default false
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html#spatialReferenceLocked)
+     */
+    spatialReferenceLocked: boolean;
+    /**
      * The dimension of the view.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html#type)
@@ -68842,7 +73818,13 @@ declare namespace __esri {
     zoom: number;
 
     /**
-     * Returns the topmost feature from each layer that intersects the specified screen coordinates.
+     * Sets the view to a given target.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html#goTo)
+     */
+    goTo(target: GoToTarget2D, options?: GoToOptions2D): Promise<any>;
+    /**
+     * Returns features from each layer that intersect the specified screen coordinates.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html#hitTest)
      */
@@ -68957,6 +73939,14 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html#scale)
      */
     scale?: number;
+    /**
+     * Indicates if the MapView's [spatialReference](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html#spatialReference) can be changed after it is initialized.
+     *
+     * @default false
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html#spatialReferenceLocked)
+     */
+    spatialReferenceLocked?: boolean;
     /**
      * Represents the current view as a [Viewpoint](https://developers.arcgis.com/javascript/latest/api-reference/esri-Viewpoint.html) or point of observation on the view.
      *
@@ -69328,21 +74318,6 @@ declare namespace __esri {
     data: ImageData;
   }
 
-  interface MapViewBase {
-    /**
-     * Sets the view to a given target.
-     *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapViewBase.html#goTo)
-     */
-    goTo(target: GoToTarget2D, options?: GoToOptions2D): Promise<any>;
-  }
-
-  interface MapViewBaseConstructor {
-    new (): MapViewBase;
-  }
-
-  export const MapViewBase: MapViewBaseConstructor;
-
   export interface HitTestResultResults extends Object {
     /**
      * A graphic representing a feature in the view that intersects the input screen coordinates.
@@ -69528,6 +74503,12 @@ declare namespace __esri {
      */
     alphaCompositingEnabled: boolean;
     /**
+     * Allows for adding analyses directly to the default analyses in the View.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-SceneView.html#analyses)
+     */
+    analyses: Collection<DirectLineMeasurementAnalysis | AreaMeasurementAnalysis | SliceAnalysis | LineOfSightAnalysis>;
+    /**
      * The observation point from which the visible portion (or perspective) of the SceneView is determined.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-SceneView.html#camera)
@@ -69667,6 +74648,19 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-SceneView.html#toScreen)
      */
     toScreen(point: Point): SceneViewScreenPoint;
+    /**
+     * Gets the analysis view created for the given analysis object.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-SceneView.html#whenAnalysisView)
+     */
+    whenAnalysisView(
+      analysis: DirectLineMeasurementAnalysis | AreaMeasurementAnalysis | SliceAnalysis | LineOfSightAnalysis
+    ): Promise<
+      | DirectLineMeasurementAnalysisView3D
+      | AreaMeasurementAnalysisView3D
+      | SliceAnalysisView3D
+      | LineOfSightAnalysisView3D
+    >;
   }
 
   interface SceneViewConstructor {
@@ -69690,6 +74684,17 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-SceneView.html#alphaCompositingEnabled)
      */
     alphaCompositingEnabled?: boolean;
+    /**
+     * Allows for adding analyses directly to the default analyses in the View.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-SceneView.html#analyses)
+     */
+    analyses?: CollectionProperties<
+      | DirectLineMeasurementAnalysis
+      | AreaMeasurementAnalysis
+      | (SliceAnalysis & { type: "slice" })
+      | LineOfSightAnalysis
+    >;
     /**
      * The observation point from which the visible portion (or perspective) of the SceneView is determined.
      *
@@ -70047,11 +75052,13 @@ declare namespace __esri {
      */
     background?: BackgroundProperties;
     /**
-     * Lighting conditions of the scene.
+     * Indicates the type of lighting in the scene.
+     *
+     * @default SunLighting
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-SceneView.html#environment)
      */
-    lighting?: SceneViewEnvironmentLightingProperties;
+    lighting?: (SunLightingProperties & { type?: "sun" }) | (VirtualLightingProperties & { type: "virtual" });
     /**
      * Indicates whether atmosphere visualization is enabled.
      *
@@ -70096,11 +75103,13 @@ declare namespace __esri {
      */
     background?: Background;
     /**
-     * Lighting conditions of the scene.
+     * Indicates the type of lighting in the scene.
+     *
+     * @default SunLighting
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-SceneView.html#environment)
      */
-    lighting?: SceneViewEnvironmentLighting;
+    lighting?: SunLighting | VirtualLighting;
     /**
      * Indicates whether atmosphere visualization is enabled.
      *
@@ -70153,80 +75162,6 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-SceneView.html#environment)
      */
     quality?: "low" | "high";
-  }
-
-  export interface SceneViewEnvironmentLightingProperties extends Object {
-    /**
-     * The current date and time of the simulated sun.
-     *
-     * @default new Date("March 15, 2019 12:00:00 UTC")
-     *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-SceneView.html#environment)
-     */
-    date?: DateProperties;
-    /**
-     * Indicates whether polygons that use [WaterSymbol3DLayer](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-WaterSymbol3DLayer.html) display reflections of surrounding terrain, buildings and other 3D objects.
-     *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-SceneView.html#environment)
-     */
-    waterReflectionEnabled?: boolean;
-    /**
-     * Indicates whether to show shadows cast by the sun.
-     *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-SceneView.html#environment)
-     */
-    directShadowsEnabled?: boolean;
-    /**
-     * Indicates whether to show ambient occlusion shading.
-     *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-SceneView.html#environment)
-     */
-    ambientOcclusionEnabled?: boolean;
-    /**
-     * Indicates whether the date and time of the simulated sun is automatically updated to maintain the current time of day while the camera changes.
-     *
-     * @default true
-     *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-SceneView.html#environment)
-     */
-    cameraTrackingEnabled?: boolean;
-  }
-
-  export interface SceneViewEnvironmentLighting extends AnonymousAccessor {
-    /**
-     * The current date and time of the simulated sun.
-     *
-     * @default new Date("March 15, 2019 12:00:00 UTC")
-     *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-SceneView.html#environment)
-     */
-    date?: Date;
-    /**
-     * Indicates whether polygons that use [WaterSymbol3DLayer](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-WaterSymbol3DLayer.html) display reflections of surrounding terrain, buildings and other 3D objects.
-     *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-SceneView.html#environment)
-     */
-    waterReflectionEnabled?: boolean;
-    /**
-     * Indicates whether to show shadows cast by the sun.
-     *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-SceneView.html#environment)
-     */
-    directShadowsEnabled?: boolean;
-    /**
-     * Indicates whether to show ambient occlusion shading.
-     *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-SceneView.html#environment)
-     */
-    ambientOcclusionEnabled?: boolean;
-    /**
-     * Indicates whether the date and time of the simulated sun is automatically updated to maintain the current time of day while the camera changes.
-     *
-     * @default true
-     *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-SceneView.html#environment)
-     */
-    cameraTrackingEnabled?: boolean;
   }
 
   export interface SceneViewHighlightOptionsProperties extends Object {
@@ -70952,12 +75887,6 @@ declare namespace __esri {
      */
     focus(): void;
     /**
-     * Registers an event handler on the instance.
-     *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-View.html#on)
-     */
-    on(type: string | string[], modifiersOrHandler: string[] | Function, handler?: Function): any;
-    /**
      * Call this method to clear any [fatal errors](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-View.html#fatalError) resulting from a lost WebGL context.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-View.html#tryFatalErrorRecovery)
@@ -71032,23 +75961,11 @@ declare namespace __esri {
 
     on(name: "resize", eventHandler: ViewResizeEventHandler): IHandle;
 
-    on(name: "resize", modifiers: string[], eventHandler: ViewResizeEventHandler): IHandle;
-
     on(name: "layerview-create", eventHandler: ViewLayerviewCreateEventHandler): IHandle;
-
-    on(name: "layerview-create", modifiers: string[], eventHandler: ViewLayerviewCreateEventHandler): IHandle;
 
     on(name: "layerview-create-error", eventHandler: ViewLayerviewCreateErrorEventHandler): IHandle;
 
-    on(
-      name: "layerview-create-error",
-      modifiers: string[],
-      eventHandler: ViewLayerviewCreateErrorEventHandler
-    ): IHandle;
-
     on(name: "layerview-destroy", eventHandler: ViewLayerviewDestroyEventHandler): IHandle;
-
-    on(name: "layerview-destroy", modifiers: string[], eventHandler: ViewLayerviewDestroyEventHandler): IHandle;
 
     on(name: "click", eventHandler: ViewClickEventHandler): IHandle;
 
@@ -71112,11 +76029,7 @@ declare namespace __esri {
 
     on(name: "focus", eventHandler: ViewFocusEventHandler): IHandle;
 
-    on(name: "focus", modifiers: string[], eventHandler: ViewFocusEventHandler): IHandle;
-
     on(name: "blur", eventHandler: ViewBlurEventHandler): IHandle;
-
-    on(name: "blur", modifiers: string[], eventHandler: ViewBlurEventHandler): IHandle;
   }
 
   interface ViewConstructor {
@@ -73192,7 +78105,7 @@ declare namespace __esri {
 
   interface Lighting extends Accessor, corePromise {
     /**
-     * The time and date for which the sun position and light direction is computed.
+     * The current date and time of the simulated sun.
      *
      * @default null
      *
@@ -73226,7 +78139,7 @@ declare namespace __esri {
 
   interface LightingConstructor {
     /**
-     * The lighting object is part of the [Environment](https://developers.arcgis.com/javascript/latest/api-reference/esri-webscene-Environment.html) and contains information relating to how a [SceneView](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-SceneView.html) is lit.
+     * The lighting object is part of the [Environment](https://developers.arcgis.com/javascript/latest/api-reference/esri-webscene-Environment.html) and contains information relating to how a [SceneView](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-SceneView.html) is lit by the sun.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-webscene-Lighting.html)
      */
@@ -73238,7 +78151,7 @@ declare namespace __esri {
 
   interface LightingProperties {
     /**
-     * The time and date for which the sun position and light direction is computed.
+     * The current date and time of the simulated sun.
      *
      * @default null
      *
@@ -74007,6 +78920,12 @@ declare namespace __esri {
 
   interface AreaMeasurement3D extends Widget {
     /**
+     * The area measurement analysis object being created or modified by the widget.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-AreaMeasurement3D.html#analysis)
+     */
+    readonly analysis: AreaMeasurementAnalysis;
+    /**
      * The widget's default CSS icon class.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-AreaMeasurement3D.html#iconClass)
@@ -74051,6 +78970,12 @@ declare namespace __esri {
   export const AreaMeasurement3D: AreaMeasurement3DConstructor;
 
   interface AreaMeasurement3DProperties extends WidgetProperties {
+    /**
+     * The area measurement analysis object being created or modified by the widget.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-AreaMeasurement3D.html#analysis)
+     */
+    analysis?: AreaMeasurementAnalysis;
     /**
      * The widget's default CSS icon class.
      *
@@ -74116,6 +79041,12 @@ declare namespace __esri {
 
   interface AreaMeasurement3DViewModel extends Accessor {
     /**
+     * The area measurement analysis object being created or modified by the view model.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-AreaMeasurement3D-AreaMeasurement3DViewModel.html#analysis)
+     */
+    readonly analysis: AreaMeasurementAnalysis;
+    /**
      * The current measurement of the area.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-AreaMeasurement3D-AreaMeasurement3DViewModel.html#measurement)
@@ -74175,6 +79106,12 @@ declare namespace __esri {
   export const AreaMeasurement3DViewModel: AreaMeasurement3DViewModelConstructor;
 
   interface AreaMeasurement3DViewModelProperties {
+    /**
+     * The area measurement analysis object being created or modified by the view model.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-AreaMeasurement3D-AreaMeasurement3DViewModel.html#analysis)
+     */
+    analysis?: AreaMeasurementAnalysis;
     /**
      * Unit system (imperial, metric) or specific unit used for displaying the area values.
      *
@@ -76379,13 +81316,21 @@ declare namespace __esri {
      */
     orientation: "auto" | "expand-up" | "expand-down";
     /**
-     * If this property is set to `true`, sessionStorage will be used to hydrate and persist the CoordinateConversion widget's state within the same session.
+     * If this property is set to `true`, sessionStorage or localStorage (depending on [storageType](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-CoordinateConversion.html#storageType)) will be used to hydrate and persist the CoordinateConversion widget's state.
      *
      * @default true
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-CoordinateConversion.html#storageEnabled)
      */
     storageEnabled: boolean;
+    /**
+     * This property determines whether sessionStorage or localStorage will be used to store widget state.
+     *
+     * @default "session"
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-CoordinateConversion.html#storageType)
+     */
+    storageType: "session" | "local";
     /**
      * A reference to the [MapView](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html) or [SceneView](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-SceneView.html).
      *
@@ -76485,13 +81430,21 @@ declare namespace __esri {
      */
     orientation?: "auto" | "expand-up" | "expand-down";
     /**
-     * If this property is set to `true`, sessionStorage will be used to hydrate and persist the CoordinateConversion widget's state within the same session.
+     * If this property is set to `true`, sessionStorage or localStorage (depending on [storageType](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-CoordinateConversion.html#storageType)) will be used to hydrate and persist the CoordinateConversion widget's state.
      *
      * @default true
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-CoordinateConversion.html#storageEnabled)
      */
     storageEnabled?: boolean;
+    /**
+     * This property determines whether sessionStorage or localStorage will be used to store widget state.
+     *
+     * @default "session"
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-CoordinateConversion.html#storageType)
+     */
+    storageType?: "session" | "local";
     /**
      * A reference to the [MapView](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html) or [SceneView](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-SceneView.html).
      *
@@ -76554,13 +81507,21 @@ declare namespace __esri {
      */
     readonly state: "ready" | "loading" | "disabled";
     /**
-     * If this property is set to `true`, sessionStorage will be used to hydrate and persist the CoordinateConversion widget's state within the same session.
+     * If this property is set to `true`, sessionStorage or localStorage (depending on [storageType](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-CoordinateConversion-CoordinateConversionViewModel.html#storageType)) will be used to hydrate and persist the CoordinateConversion widget's state.
      *
      * @default true
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-CoordinateConversion-CoordinateConversionViewModel.html#storageEnabled)
      */
     storageEnabled: boolean;
+    /**
+     * This property determines whether sessionStorage or localStorage will be used to store widget state.
+     *
+     * @default "session"
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-CoordinateConversion-CoordinateConversionViewModel.html#storageType)
+     */
+    storageType: "session" | "local";
     /**
      * A reference to the [MapView](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html) or [SceneView](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-SceneView.html).
      *
@@ -76636,13 +81597,21 @@ declare namespace __esri {
      */
     mode?: "live" | "capture";
     /**
-     * If this property is set to `true`, sessionStorage will be used to hydrate and persist the CoordinateConversion widget's state within the same session.
+     * If this property is set to `true`, sessionStorage or localStorage (depending on [storageType](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-CoordinateConversion-CoordinateConversionViewModel.html#storageType)) will be used to hydrate and persist the CoordinateConversion widget's state.
      *
      * @default true
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-CoordinateConversion-CoordinateConversionViewModel.html#storageEnabled)
      */
     storageEnabled?: boolean;
+    /**
+     * This property determines whether sessionStorage or localStorage will be used to store widget state.
+     *
+     * @default "session"
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-CoordinateConversion-CoordinateConversionViewModel.html#storageType)
+     */
+    storageType?: "session" | "local";
     /**
      * A reference to the [MapView](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html) or [SceneView](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-SceneView.html).
      *
@@ -77287,8 +82256,6 @@ declare namespace __esri {
     /**
      * The URL of the REST endpoint of the Route service.
      *
-     * @default "https://route.arcgis.com/arcgis/rest/services/World/Route/NAServer/Route_World"
-     *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Directions.html#routeServiceUrl)
      */
     routeServiceUrl: string;
@@ -77326,11 +82293,11 @@ declare namespace __esri {
     viewModel: DirectionsViewModel;
 
     /**
-     * Calculate the route to the input locations and display the list of directions.
+     * Computes a route and directions.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Directions.html#getDirections)
      */
-    getDirections(): Promise<RouteResult>;
+    getDirections(): Promise<RouteLayerSolveResult>;
     /**
      * Zoom so that the full route is displayed within the current map extent.
      *
@@ -77383,8 +82350,6 @@ declare namespace __esri {
     /**
      * The URL of the REST endpoint of the Route service.
      *
-     * @default "https://route.arcgis.com/arcgis/rest/services/World/Route/NAServer/Route_World"
-     *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Directions.html#routeServiceUrl)
      */
     routeServiceUrl?: string;
@@ -77434,7 +82399,7 @@ declare namespace __esri {
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Directions-DirectionsViewModel.html#impedanceAttribute)
      */
-    impedanceAttribute: string;
+    readonly impedanceAttribute: DirectionsViewModelImpedanceAttribute;
     /**
      * The most recent route result.
      *
@@ -77459,8 +82424,6 @@ declare namespace __esri {
     routeParameters: RouteParameters;
     /**
      * The URL of the REST endpoint of the Route service.
-     *
-     * @default "https://route-api.arcgis.com/arcgis/rest/services/World/Route/NAServer/Route_World"
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Directions-DirectionsViewModel.html#routeServiceUrl)
      */
@@ -77500,7 +82463,7 @@ declare namespace __esri {
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Directions-DirectionsViewModel.html#stops)
      */
-    stops: Collection<Graphic>;
+    stops: Collection<Stop>;
     /**
      * The default stop symbols used to display locations between the origin and final destination.
      *
@@ -77545,17 +82508,17 @@ declare namespace __esri {
      */
     clearResults(): void;
     /**
-     * Returns cost attribute name specific to a particular route service.
+     * Returns the cost attribute associated with the parsed name.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Directions-DirectionsViewModel.html#getCostAttribute)
      */
-    getCostAttribute(attributeName: string): string;
+    getCostAttribute(attributeName: string): any;
     /**
-     * Calculate the route to the input locations and display the list of directions.
+     * Computes a route and directions.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Directions-DirectionsViewModel.html#getDirections)
      */
-    getDirections(): Promise<RouteResult>;
+    getDirections(): Promise<RouteLayerSolveResult>;
     /**
      * Highlights the specified route segment on the map.
      *
@@ -77602,12 +82565,6 @@ declare namespace __esri {
      */
     apiKey?: string;
     /**
-     * The network attribute name to be used as the impedance attribute in the analysis.
-     *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Directions-DirectionsViewModel.html#impedanceAttribute)
-     */
-    impedanceAttribute?: string;
-    /**
      * The maximum number of stops allowed for routing.
      *
      * @default 50
@@ -77623,8 +82580,6 @@ declare namespace __esri {
     routeParameters?: RouteParametersProperties;
     /**
      * The URL of the REST endpoint of the Route service.
-     *
-     * @default "https://route-api.arcgis.com/arcgis/rest/services/World/Route/NAServer/Route_World"
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Directions-DirectionsViewModel.html#routeServiceUrl)
      */
@@ -77648,7 +82603,7 @@ declare namespace __esri {
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Directions-DirectionsViewModel.html#stops)
      */
-    stops?: CollectionProperties<GraphicProperties>;
+    stops?: CollectionProperties<StopProperties> | CollectionProperties<GraphicProperties>;
     /**
      * The default stop symbols used to display locations between the origin and final destination.
      *
@@ -77663,52 +82618,64 @@ declare namespace __esri {
     view?: (MapViewProperties & { type: "2d" }) | (SceneViewProperties & { type: "3d" });
   }
 
-  export interface DirectionsViewModelLastRoute extends Object {
+  export interface DirectionsViewModelImpedanceAttribute extends Object {
     /**
-     * Array of graphics representing the point barriers.
+     * Name of the impedance network attribute.
      *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Directions-DirectionsViewModel.html#lastRoute)
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Directions-DirectionsViewModel.html#impedanceAttribute)
      */
-    barriers: Graphic[];
+    name: string;
     /**
-     * An array of messages serialized to JSON.
+     * Units of this network attribute.
      *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Directions-DirectionsViewModel.html#lastRoute)
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Directions-DirectionsViewModel.html#impedanceAttribute)
      */
-    messages: DirectionsViewModelLastRouteMessages[];
-    /**
-     * Array of graphics representing the polygon barriers.
-     *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Directions-DirectionsViewModel.html#lastRoute)
-     */
-    polygonBarriers: Graphic[];
-    /**
-     * Array of graphics representing the polygon barriers.
-     *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Directions-DirectionsViewModel.html#lastRoute)
-     */
-    polylineBarriers: Graphic[];
-    /**
-     * An array of [RouteResults](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-RouteResult.html).
-     *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Directions-DirectionsViewModel.html#lastRoute)
-     */
-    routeResults: RouteResult;
+    units: string;
   }
 
-  export interface DirectionsViewModelLastRouteMessages extends Object {
+  export interface DirectionsViewModelLastRoute extends RouteLayerSolveResult {
     /**
-     * A descriptive message of the returned mesage.
+     * Collection of direction polylines associated with line segments between turns.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Directions-DirectionsViewModel.html#lastRoute)
      */
-    description: string;
+    directionLines: Collection<DirectionLine>;
     /**
-     * Number indicating the message type returned from the service.
+     * Collection of direction items as points with various display information.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Directions-DirectionsViewModel.html#lastRoute)
      */
-    type: number;
+    directionPoints: Collection<DirectionPoint>;
+    /**
+     * Collection of point barriers.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Directions-DirectionsViewModel.html#lastRoute)
+     */
+    pointBarriers: Collection<PointBarrier>;
+    /**
+     * Collection of polygon barriers.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Directions-DirectionsViewModel.html#lastRoute)
+     */
+    polygonBarriers: Collection<PolygonBarrier>;
+    /**
+     * Collection of polyline barriers.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Directions-DirectionsViewModel.html#lastRoute)
+     */
+    polylineBarriers: Collection<PolylineBarrier>;
+    /**
+     * Information about a solved route including the route's geometry and overall distance and time.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Directions-DirectionsViewModel.html#lastRoute)
+     */
+    routeInfo: RouteInfo;
+    /**
+     * Collection of stops.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Directions-DirectionsViewModel.html#lastRoute)
+     */
+    stops: Collection<Stop>;
   }
 
   export interface DirectionsViewModelServiceDescription extends Object {
@@ -77777,55 +82744,52 @@ declare namespace __esri {
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Directions-DirectionsViewModel.html#timeAttribute)
      */
-    units?: "feet" | "kilometers" | "meters" | "miles" | "nautical-miles" | "yards";
+    units: string;
   }
 
-  export interface DirectionsLastRoute extends Object {
+  export interface DirectionsLastRoute extends RouteLayerSolveResult {
     /**
-     * Array of graphics representing the point barriers.
+     * Collection of direction polylines associated with line segments between turns.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Directions.html#lastRoute)
      */
-    barriers: Graphic[];
+    directionLines: Collection<DirectionLine>;
     /**
-     * An array of messages serialized to JSON.
+     * Collection of direction items as points with various display information.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Directions.html#lastRoute)
      */
-    messages: DirectionsLastRouteMessages[];
+    directionPoints: Collection<DirectionPoint>;
     /**
-     * Array of graphics representing the polygon barriers.
+     * Collection of point barriers.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Directions.html#lastRoute)
      */
-    polygonBarriers: Graphic[];
+    pointBarriers: Collection<PointBarrier>;
     /**
-     * Array of graphics representing the polygon barriers.
+     * Collection of polygon barriers.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Directions.html#lastRoute)
      */
-    polylineBarriers: Graphic[];
+    polygonBarriers: Collection<PolygonBarrier>;
     /**
-     * An array of [RouteResults](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-RouteResult.html).
+     * Collection of polyline barriers.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Directions.html#lastRoute)
      */
-    routeResults: RouteResult;
-  }
-
-  export interface DirectionsLastRouteMessages extends Object {
+    polylineBarriers: Collection<PolylineBarrier>;
     /**
-     * A descriptive message of the returned mesage.
+     * Information about a solved route including the route's geometry and overall distance and time.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Directions.html#lastRoute)
      */
-    description: string;
+    routeInfo: RouteInfo;
     /**
-     * Number indicating the message type returned from the service.
+     * Collection of stops.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Directions.html#lastRoute)
      */
-    type: number;
+    stops: Collection<Stop>;
   }
 
   export interface DirectionsStopSymbols extends Object {
@@ -77979,6 +82943,12 @@ declare namespace __esri {
 
   interface DirectLineMeasurement3D extends Widget {
     /**
+     * The direct line measurement analysis object being created or modified by the widget.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-DirectLineMeasurement3D.html#analysis)
+     */
+    readonly analysis: DirectLineMeasurementAnalysis;
+    /**
      * The widget's default CSS icon class.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-DirectLineMeasurement3D.html#iconClass)
@@ -78023,6 +82993,12 @@ declare namespace __esri {
   export const DirectLineMeasurement3D: DirectLineMeasurement3DConstructor;
 
   interface DirectLineMeasurement3DProperties extends WidgetProperties {
+    /**
+     * The direct line measurement analysis object being created or modified by the widget.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-DirectLineMeasurement3D.html#analysis)
+     */
+    analysis?: DirectLineMeasurementAnalysis;
     /**
      * The widget's default CSS icon class.
      *
@@ -78084,6 +83060,12 @@ declare namespace __esri {
 
   interface DirectLineMeasurement3DViewModel extends Accessor {
     /**
+     * The direct line measurement analysis object being created or modified by the view model.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-DirectLineMeasurement3D-DirectLineMeasurement3DViewModel.html#analysis)
+     */
+    readonly analysis: DirectLineMeasurementAnalysis;
+    /**
      * The current measurement calculated between the two points.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-DirectLineMeasurement3D-DirectLineMeasurement3DViewModel.html#measurement)
@@ -78144,6 +83126,12 @@ declare namespace __esri {
 
   interface DirectLineMeasurement3DViewModelProperties {
     /**
+     * The direct line measurement analysis object being created or modified by the view model.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-DirectLineMeasurement3D-DirectLineMeasurement3DViewModel.html#analysis)
+     */
+    analysis?: DirectLineMeasurementAnalysis;
+    /**
      * Unit system (imperial, metric) or specific unit used for displaying the distance values.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-DirectLineMeasurement3D-DirectLineMeasurement3DViewModel.html#unit)
@@ -78198,7 +83186,7 @@ declare namespace __esri {
      */
     measurementMode: "euclidean" | "geodesic";
     /**
-     * The direct distance between the two points.
+     * The direct distance between the two points, only available in `euclidean` mode.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-DirectLineMeasurement3D-DirectLineMeasurement3DViewModel.html#measurement)
      */
@@ -78493,13 +83481,13 @@ declare namespace __esri {
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor.html#activeWorkflow)
      */
-    readonly activeWorkflow: CreateWorkflow | UpdateWorkflow;
+    readonly activeWorkflow: CreateWorkflow | CreateFeaturesWorkflow | UpdateWorkflow;
     /**
      * An array of string values which specifies what end users are allowed to edit.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor.html#allowedWorkflows)
      */
-    allowedWorkflows: string[];
+    allowedWorkflows: "create-features" | "create" | "update";
     /**
      * Indicates the heading level to use for title of the widget.
      *
@@ -78533,6 +83521,15 @@ declare namespace __esri {
      */
     supportingWidgetDefaults: SupportingWidgetDefaults;
     /**
+     * Indicates whether the Editor should default to use the deprecated [CreateWorkflow](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor-CreateWorkflow.html).
+     *
+     * @default false
+     * @deprecated since version 4.23. Although new at 4.23, this property was introduced to help migrate from the legacy {@link module:esri/widgets/Editor/CreateWorkflow} to the updated {@link module:esri/widgets/Editor/CreateFeaturesWorkflow}. Once {@link module:esri/widgets/Editor/CreateWorkflow} is fully removed, this property will no longer be necessary.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor.html#useDeprecatedCreateWorkflow)
+     */
+    useDeprecatedCreateWorkflow: boolean;
+    /**
      * A reference to the [MapView](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html) or [SceneView](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-SceneView.html).
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor.html#view)
@@ -78558,7 +83555,21 @@ declare namespace __esri {
      */
     deleteFeatureFromWorkflow(): Promise<void>;
     /**
-     * Initiates the [CreateWorkflow](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor-CreateWorkflow.html) by displaying the panel where feature creation begins.
+     * Initiates the [CreateFeaturesWorkflow](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor-CreateFeaturesWorkflow.html) by displaying the panel where feature(s) creation begins.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor.html#startCreateFeaturesWorkflowAtFeatureCreation)
+     */
+    startCreateFeaturesWorkflowAtFeatureCreation(creationInfo: CreationInfo): Promise<void>;
+    /**
+     * Initiates the [CreateFeaturesWorkflow](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor-CreateFeaturesWorkflow.html) by displaying the [FeatureTemplates](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTemplates.html) panel.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor.html#startCreateFeaturesWorkflowAtFeatureTypeSelection)
+     */
+    startCreateFeaturesWorkflowAtFeatureTypeSelection(): Promise<void>;
+    /**
+     * Initiates the [CreateFeaturesWorkflow](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor-CreateFeaturesWorkflow.html) by displaying the panel where feature creation begins.
+     *
+     * @deprecated since version 4.23. Instead use [startCreateFeaturesWorkflowAtFeatureCreation](#startCreateFeaturesWorkflowAtFeatureCreation)
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor.html#startCreateWorkflowAtFeatureCreation)
      */
@@ -78566,17 +83577,21 @@ declare namespace __esri {
     /**
      * This method starts the [CreateWorkflow](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor-CreateWorkflow.html) where it waits for the feature to be selected.
      *
+     * @deprecated since 4.23
+     *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor.html#startCreateWorkflowAtFeatureEdit)
      */
     startCreateWorkflowAtFeatureEdit(feature: Graphic): Promise<void>;
     /**
      * Initiates the [CreateWorkflow](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor-CreateWorkflow.html) by displaying the [FeatureTemplates](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTemplates.html) panel.
      *
+     * @deprecated since version 4.23. Instead use [startCreateFeaturesWorkflowAtFeatureTypeSelection](#startCreateFeaturesWorkflowAtFeatureTypeSelection) instead.
+     *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor.html#startCreateWorkflowAtFeatureTypeSelection)
      */
     startCreateWorkflowAtFeatureTypeSelection(): Promise<void>;
     /**
-     * Starts the [UpdateWorkflow](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor-UpdateWorkflow.html) at the feature geometry and attribute editing panel.
+     * Starts the [UpdateWorkflow](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor-UpdateWorkflow.html) at the attribute editing panel.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor.html#startUpdateWorkflowAtFeatureEdit)
      */
@@ -78613,7 +83628,7 @@ declare namespace __esri {
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor.html#allowedWorkflows)
      */
-    allowedWorkflows?: string[];
+    allowedWorkflows?: "create-features" | "create" | "update";
     /**
      * Indicates the heading level to use for title of the widget.
      *
@@ -78641,6 +83656,15 @@ declare namespace __esri {
      */
     supportingWidgetDefaults?: SupportingWidgetDefaults;
     /**
+     * Indicates whether the Editor should default to use the deprecated [CreateWorkflow](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor-CreateWorkflow.html).
+     *
+     * @default false
+     * @deprecated since version 4.23. Although new at 4.23, this property was introduced to help migrate from the legacy {@link module:esri/widgets/Editor/CreateWorkflow} to the updated {@link module:esri/widgets/Editor/CreateFeaturesWorkflow}. Once {@link module:esri/widgets/Editor/CreateWorkflow} is fully removed, this property will no longer be necessary.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor.html#useDeprecatedCreateWorkflow)
+     */
+    useDeprecatedCreateWorkflow?: boolean;
+    /**
      * A reference to the [MapView](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html) or [SceneView](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-SceneView.html).
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor.html#view)
@@ -78650,6 +83674,113 @@ declare namespace __esri {
      * The view model for this widget.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor.html#viewModel)
+     */
+    viewModel?: EditorViewModelProperties;
+  }
+
+  interface CreateFeaturesWorkflow extends Workflow {
+    /**
+     * Indicates the current feature state during creation.
+     *
+     * @default "create-new"
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor-CreateFeaturesWorkflow.html#createFeatureState)
+     */
+    createFeatureState: "create-new" | "update-pending";
+    /**
+     * Returns the number of pending features of an active [CreateWorkflow](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor-CreateWorkflow.html).
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor-CreateFeaturesWorkflow.html#numPendingFeatures)
+     */
+    numPendingFeatures: number;
+    /**
+     * Returns a collection of [graphics](https://developers.arcgis.com/javascript/latest/api-reference/esri-Graphic.html) representing features that are currently pending in the active [CreateWorkflow](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor-CreateWorkflow.html).
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor-CreateFeaturesWorkflow.html#pendingFeatures)
+     */
+    pendingFeatures: Collection<Graphic>;
+
+    /**
+     * Moves the pending feature into update mode.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor-CreateFeaturesWorkflow.html#updatePendingFeature)
+     */
+    updatePendingFeature(feature: Graphic): Promise<void>;
+  }
+
+  interface CreateFeaturesWorkflowConstructor {
+    /**
+     * A read-only class containing the logic used when creating features using the [Editor](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor.html) widget.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor-CreateFeaturesWorkflow.html)
+     */
+
+    new (properties?: CreateFeaturesWorkflowProperties): CreateFeaturesWorkflow;
+  }
+
+  export const CreateFeaturesWorkflow: CreateFeaturesWorkflowConstructor;
+
+  interface CreateFeaturesWorkflowProperties extends WorkflowProperties {
+    /**
+     * Indicates the current feature state during creation.
+     *
+     * @default "create-new"
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor-CreateFeaturesWorkflow.html#createFeatureState)
+     */
+    createFeatureState?: "create-new" | "update-pending";
+    /**
+     * Returns the number of pending features of an active [CreateWorkflow](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor-CreateWorkflow.html).
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor-CreateFeaturesWorkflow.html#numPendingFeatures)
+     */
+    numPendingFeatures?: number;
+    /**
+     * Returns a collection of [graphics](https://developers.arcgis.com/javascript/latest/api-reference/esri-Graphic.html) representing features that are currently pending in the active [CreateWorkflow](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor-CreateWorkflow.html).
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor-CreateFeaturesWorkflow.html#pendingFeatures)
+     */
+    pendingFeatures?: CollectionProperties<GraphicProperties>;
+  }
+
+  interface CreateFeaturesWorkflowData extends Accessor {
+    /**
+     * This provides the feature template and layer when creating a new feature.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor-CreateFeaturesWorkflowData.html#creationInfo)
+     */
+    creationInfo: CreationInfo;
+    /**
+     * The associated [EditorViewModel](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor-EditorViewModel.html) for this workflow.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor-CreateFeaturesWorkflowData.html#viewModel)
+     */
+    viewModel: EditorViewModel;
+  }
+
+  interface CreateFeaturesWorkflowDataConstructor {
+    /**
+     * This object supports the [Editor](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor.html) widget.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor-CreateFeaturesWorkflowData.html)
+     */
+
+    new (properties?: CreateFeaturesWorkflowDataProperties): CreateFeaturesWorkflowData;
+  }
+
+  export const CreateFeaturesWorkflowData: CreateFeaturesWorkflowDataConstructor;
+
+  interface CreateFeaturesWorkflowDataProperties {
+    /**
+     * This provides the feature template and layer when creating a new feature.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor-CreateFeaturesWorkflowData.html#creationInfo)
+     */
+    creationInfo?: CreationInfo;
+    /**
+     * The associated [EditorViewModel](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor-EditorViewModel.html) for this workflow.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor-CreateFeaturesWorkflowData.html#viewModel)
      */
     viewModel?: EditorViewModelProperties;
   }
@@ -78687,6 +83818,8 @@ declare namespace __esri {
     /**
      * The [edits](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor-Edits.html) used to keep track of a feature being modified.
      *
+     * @deprecated since 4.23. Use {@link module:esri/widgets/Editor/CreateFeaturesWorkflow#pendingFeatures CreateFeaturesWorkflow.pendingFeatures} to access edits made to the workflow data.
+     *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor-CreateWorkflowData.html#edits)
      */
     edits: Edits;
@@ -78720,6 +83853,8 @@ declare namespace __esri {
     /**
      * The [edits](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor-Edits.html) used to keep track of a feature being modified.
      *
+     * @deprecated since 4.23. Use {@link module:esri/widgets/Editor/CreateFeaturesWorkflow#pendingFeatures CreateFeaturesWorkflow.pendingFeatures} to access edits made to the workflow data.
+     *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor-CreateWorkflowData.html#edits)
      */
     edits?: EditsProperties;
@@ -78737,15 +83872,21 @@ declare namespace __esri {
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor-EditorViewModel.html#activeWorkflow)
      */
-    readonly activeWorkflow: CreateWorkflow | UpdateWorkflow;
+    readonly activeWorkflow: CreateWorkflow | CreateFeaturesWorkflow | UpdateWorkflow;
     /**
      * An array of string values which specifies what end users are allowed to edit.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor-EditorViewModel.html#allowedWorkflows)
      */
-    allowedWorkflows: string[];
+    allowedWorkflows: "create-features" | "create" | "update";
     /**
-     * Convenience property that reads whether there are any editable layers that support the `create` workflow.
+     * The [AttachmentsViewModel](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Attachments-AttachmentsViewModel.html) for supporting the editor widget.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor-EditorViewModel.html#attachmentsViewModel)
+     */
+    attachmentsViewModel: AttachmentsViewModel;
+    /**
+     * Convenience property that reads whether there are any editable layers that support the `create-features` workflow.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor-EditorViewModel.html#canCreate)
      */
@@ -78815,7 +83956,8 @@ declare namespace __esri {
       | "awaiting-feature-to-update"
       | "awaiting-feature-to-create"
       | "adding-attachment"
-      | "editing-attachment";
+      | "editing-attachment"
+      | "creating-features";
     /**
      * When `true`, there is at least one edit request being processed.
      *
@@ -78842,19 +83984,37 @@ declare namespace __esri {
      */
     deleteFeatureFromWorkflow(): Promise<void>;
     /**
-     * Initiates the `create` workflow by displaying the panel where feature creation begins.
+     * Initiates the [CreateFeaturesWorkflow](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor-CreateFeaturesWorkflow.html) by displaying the panel where feature creation begins.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor-EditorViewModel.html#startCreateFeaturesWorkflowAtFeatureCreation)
+     */
+    startCreateFeaturesWorkflowAtFeatureCreation(creationInfo: CreationInfo): Promise<void>;
+    /**
+     * Initiates the [CreateFeaturesWorkflow](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor-CreateFeaturesWorkflow.html) by displaying the [FeatureTemplates](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTemplates.html) panel.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor-EditorViewModel.html#startCreateFeaturesWorkflowAtFeatureTypeSelection)
+     */
+    startCreateFeaturesWorkflowAtFeatureTypeSelection(): Promise<void>;
+    /**
+     * Initiates the [CreateWorkflow](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor-CreateWorkflow.html) by displaying the panel where feature creation begins.
+     *
+     * @deprecated since version 4.23. Instead use {@link module:esri/widgets/Editor#startCreateFeaturesWorkflowAtFeatureCreation startCreateFeaturesWorkflowAtFeatureCreation}.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor-EditorViewModel.html#startCreateWorkflowAtFeatureCreation)
      */
     startCreateWorkflowAtFeatureCreation(creationInfo: CreationInfo): Promise<void>;
     /**
-     * This method starts the Editor workflow where it waits for the feature to be selected.
+     * This method starts the [CreateWorkflow](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor-CreateWorkflow.html) where it waits for the feature to be selected.
+     *
+     * @deprecated since 4.23
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor-EditorViewModel.html#startCreateWorkflowAtFeatureEdit)
      */
     startCreateWorkflowAtFeatureEdit(feature: Graphic): Promise<void>;
     /**
-     * Initiates the `create` workflow by displaying the [FeatureTemplates](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTemplates.html) panel.
+     * Initiates the [CreateWorkflow](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor-CreateWorkflow.html) by displaying the [FeatureTemplates](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTemplates.html) panel.
+     *
+     * @deprecated since version 4.23. Instead use {@link module:esri/widgets/Editor#startCreateFeaturesWorkflowAtFeatureTypeSelection startCreateFeaturesWorkflowAtFeatureTypeSelection}.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor-EditorViewModel.html#startCreateWorkflowAtFeatureTypeSelection)
      */
@@ -78897,7 +84057,13 @@ declare namespace __esri {
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor-EditorViewModel.html#allowedWorkflows)
      */
-    allowedWorkflows?: string[];
+    allowedWorkflows?: "create-features" | "create" | "update";
+    /**
+     * The [AttachmentsViewModel](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Attachments-AttachmentsViewModel.html) for supporting the editor widget.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor-EditorViewModel.html#attachmentsViewModel)
+     */
+    attachmentsViewModel?: AttachmentsViewModelProperties;
     /**
      * The [FeatureFormViewModel](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureForm-FeatureFormViewModel.html) for supporting the editor widget.
      *
@@ -79005,7 +84171,7 @@ declare namespace __esri {
 
   interface UpdateWorkflowConstructor {
     /**
-     * A read-only class containing the logic used when updating and/or deleting features using the [Editor](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor.html) widget's.
+     * A read-only class containing the logic used when updating and/or deleting features using the [Editor](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor.html) widget.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor-UpdateWorkflow.html)
      */
@@ -79031,7 +84197,7 @@ declare namespace __esri {
      */
     editableItem: EditableItem;
     /**
-     * The [edits](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor-Edits.html) used to keep track of a feature being modified.
+     * The [edits](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor-Edits.html) used to keep track of a feature being updated.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor-UpdateWorkflowData.html#edits)
      */
@@ -79070,7 +84236,7 @@ declare namespace __esri {
      */
     editableItem?: EditableItem;
     /**
-     * The [edits](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor-Edits.html) used to keep track of a feature being modified.
+     * The [edits](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor-Edits.html) used to keep track of a feature being updated.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor-UpdateWorkflowData.html#edits)
      */
@@ -79085,11 +84251,11 @@ declare namespace __esri {
 
   interface Workflow extends Accessor {
     /**
-     * Shared workflow data.
+     * The shared workflow data.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor-Workflow.html#data)
      */
-    readonly data: CreateWorkflowData | UpdateWorkflowData;
+    readonly data: CreateWorkflowData | CreateFeaturesWorkflowData | UpdateWorkflowData;
     /**
      * This property indicates whether there is a next step in the workflow.
      *
@@ -79121,7 +84287,7 @@ declare namespace __esri {
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor-Workflow.html#type)
      */
-    readonly type: "create" | "update";
+    readonly type: "create" | "create-features" | "update";
 
     /**
      * Cancels the active workflow.
@@ -79146,7 +84312,7 @@ declare namespace __esri {
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor-Workflow.html#previous)
      */
-    previous(): Promise<void>;
+    previous(options?: WorkflowPreviousOptions): Promise<void>;
     /**
      * Resets the workflow.
      *
@@ -79175,20 +84341,29 @@ declare namespace __esri {
 
   interface WorkflowProperties {}
 
+  export interface WorkflowPreviousOptions extends Object {
+    /**
+     * Cancels the current workflow when calling this method.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor-Workflow.html#previous)
+     */
+    cancelCurrentStep: boolean;
+  }
+
   /**
-   * This object provides the feature template and layer for creating a new feature.
+   * This object provides the feature template and layer for creating a new feature or features.
    *
    * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor.html#CreationInfo)
    */
   export interface CreationInfo extends Object {
     /**
-     * The associated feature layer where the new feature is created.
+     * The associated feature layer for newly-created feature(s).
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor.html#CreationInfo)
      */
     layer: FeatureLayer;
     /**
-     * The associated feature template used to create the new feature.
+     * The associated feature template used to create new feature(s).
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor.html#CreationInfo)
      */
@@ -79196,7 +84371,7 @@ declare namespace __esri {
   }
 
   /**
-   * Configurations used for setting layer's editable preferences within the Editor.
+   * Configurations used for setting the layer's editable preferences within the Editor.
    *
    * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor.html#LayerInfo)
    */
@@ -79207,12 +84382,6 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor.html#LayerInfo)
      */
     layer: FeatureLayer;
-    /**
-     * The configuration options for displaying an array of fields within the widget.
-     *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor.html#LayerInfo)
-     */
-    fieldConfig?: FieldConfig[];
     /**
      * Indicates whether to display the attachments widget in the Editor's UI.
      *
@@ -79226,13 +84395,13 @@ declare namespace __esri {
      */
     enabled?: boolean;
     /**
-     * Indicates whether to enable `Add feature` functionality.
+     * Indicates whether to enable the ability to create new features.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor.html#LayerInfo)
      */
     addEnabled?: boolean;
     /**
-     * Indicates whether to enable `Update feature` functionality.
+     * Indicates whether to enable the ability to update existing features.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor.html#LayerInfo)
      */
@@ -79252,7 +84421,7 @@ declare namespace __esri {
   }
 
   /**
-   * Set this to customize any supporting Editor widgets default behavior.
+   * Set this to customize any supporting Editor widget's default behavior.
    *
    * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor.html#SupportingWidgetDefaults)
    */
@@ -79284,12 +84453,6 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor.html#SupportingWidgetDefaults)
      */
     groupDisplay?: string;
-    /**
-     * An array of [FieldConfig](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureForm-FieldConfig.html) objects to use within the [FeatureForm](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureForm.html).
-     *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Editor.html#SupportingWidgetDefaults)
-     */
-    fieldConfig?: FieldConfig[];
   }
 
   export interface SupportingWidgetDefaultsFeatureTemplates extends Object {
@@ -80831,25 +85994,31 @@ declare namespace __esri {
      */
     attachmentsContent?: boolean;
     /**
+     * Indicate whether the widget should display animations for charts residing in [media content elements](https://developers.arcgis.com/javascript/latest/api-reference/esri-popup-content-MediaContent.html).
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Feature-FeatureViewModel.html#Abilities)
+     */
+    chartAnimation?: boolean;
+    /**
      * Indicate whether the widget should display any [custom content elements](https://developers.arcgis.com/javascript/latest/api-reference/esri-popup-content-CustomContent.html).
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Feature-FeatureViewModel.html#Abilities)
      */
     customContent?: boolean;
     /**
-     * Indicate whether the widget should display any fields content elements.
+     * Indicate whether the widget should display any [fields content elements](https://developers.arcgis.com/javascript/latest/api-reference/esri-popup-content-FieldsContent.html).
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Feature-FeatureViewModel.html#Abilities)
      */
     fieldsContent?: boolean;
     /**
-     * Indicate whether the widget should display any media content elements.
+     * Indicate whether the widget should display any [media content elements](https://developers.arcgis.com/javascript/latest/api-reference/esri-popup-content-MediaContent.html).
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Feature-FeatureViewModel.html#Abilities)
      */
     mediaContent?: boolean;
     /**
-     * Indicate whether the widget should display any text content elements.
+     * Indicate whether the widget should display any [text content elements](https://developers.arcgis.com/javascript/latest/api-reference/esri-popup-content-TextContent.html).
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Feature-FeatureViewModel.html#Abilities)
      */
@@ -80917,6 +86086,12 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Feature.html#VisibleContentElements)
      */
     text?: boolean;
+    /**
+     * Indicates whether to display any [ExpressionContent](https://developers.arcgis.com/javascript/latest/api-reference/esri-popup-content-ExpressionContent.html) elements.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Feature.html#VisibleContentElements)
+     */
+    expression?: boolean;
   }
 
   export interface FeatureVisibleElements extends Object {
@@ -81063,14 +86238,6 @@ declare namespace __esri {
      */
     feature: Graphic;
     /**
-     * Array of individual or grouped field configuration objects.
-     *
-     * @deprecated since version 4.16. Use {@link module:esri/form/elements/FieldElement esri/form/elements/FieldElement} and/or {@link module:esri/form/elements/GroupElement GroupElement} instead.
-     *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureForm-FeatureFormViewModel.html#fieldConfig)
-     */
-    fieldConfig: FieldConfig[] | FieldGroupConfig[];
-    /**
      * The associated [template](https://developers.arcgis.com/javascript/latest/api-reference/esri-form-FormTemplate.html) used for the form.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureForm-FeatureFormViewModel.html#formTemplate)
@@ -81096,6 +86263,12 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureForm-FeatureFormViewModel.html#state)
      */
     readonly state: "ready" | "disabled";
+    /**
+     * When true, this form can be submitted without _introducing_ data validation issues.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureForm-FeatureFormViewModel.html#submittable)
+     */
+    submittable: boolean;
     /**
      * Indicates whether all input fields are valid.
      *
@@ -81128,6 +86301,8 @@ declare namespace __esri {
      */
     submit(): void;
 
+    validateContingencyConstraints(values: void, options: void): any;
+
     on(name: "value-change", eventHandler: FeatureFormViewModelValueChangeEventHandler): IHandle;
 
     on(name: "submit", eventHandler: FeatureFormViewModelSubmitEventHandler): IHandle;
@@ -81153,14 +86328,6 @@ declare namespace __esri {
      */
     feature?: GraphicProperties;
     /**
-     * Array of individual or grouped field configuration objects.
-     *
-     * @deprecated since version 4.16. Use {@link module:esri/form/elements/FieldElement esri/form/elements/FieldElement} and/or {@link module:esri/form/elements/GroupElement GroupElement} instead.
-     *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureForm-FeatureFormViewModel.html#fieldConfig)
-     */
-    fieldConfig?: FieldConfigProperties[] | FieldGroupConfigProperties[];
-    /**
      * The associated [template](https://developers.arcgis.com/javascript/latest/api-reference/esri-form-FormTemplate.html) used for the form.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureForm-FeatureFormViewModel.html#formTemplate)
@@ -81172,6 +86339,12 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureForm-FeatureFormViewModel.html#layer)
      */
     layer?: (FeatureLayerProperties & { type: "feature" }) | (SceneLayerProperties & { type: "scene" });
+    /**
+     * When true, this form can be submitted without _introducing_ data validation issues.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureForm-FeatureFormViewModel.html#submittable)
+     */
+    submittable?: boolean;
     /**
      * Indicates whether all input fields are valid.
      *
@@ -81408,17 +86581,23 @@ declare namespace __esri {
     /**
      * The field's description.
      *
+     * @deprecated since version 4.23. Set field grouping description via the {@link module:esri/form/elements/GroupElement#description GroupElement.description}.
+     *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureForm-FieldGroupConfig.html#description)
      */
     description: string;
     /**
      * An array of field configurations belonging to a group.
      *
+     * @deprecated since version 4.23. Set fields via the {@link module:esri/form/elements/FieldElement}.
+     *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureForm-FieldGroupConfig.html#fieldConfig)
      */
     fieldConfig: FieldConfig[];
     /**
      * The field's label.
+     *
+     * @deprecated since version 4.23. Set label grouped fields via the {@link module:esri/form/elements/GroupElement#label GroupElement.label}.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureForm-FieldGroupConfig.html#label)
      */
@@ -81427,6 +86606,7 @@ declare namespace __esri {
      * An [Arcade](https://developers.arcgis.com/javascript/latest/arcade/) expression following the specification defined by the [Constraint Arcade Profile](https://developers.arcgis.com/javascript/latest/arcade/#forms).
      *
      * @default null
+     * @deprecated since version 4.23. Set fields via the {@link module:esri/form/elements/GroupElement#visibilityExpression GroupElement.visibilityExpression}.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureForm-FieldGroupConfig.html#visibilityExpression)
      */
@@ -81449,17 +86629,23 @@ declare namespace __esri {
     /**
      * The field's description.
      *
+     * @deprecated since version 4.23. Set field grouping description via the {@link module:esri/form/elements/GroupElement#description GroupElement.description}.
+     *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureForm-FieldGroupConfig.html#description)
      */
     description?: string;
     /**
      * An array of field configurations belonging to a group.
      *
+     * @deprecated since version 4.23. Set fields via the {@link module:esri/form/elements/FieldElement}.
+     *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureForm-FieldGroupConfig.html#fieldConfig)
      */
     fieldConfig?: FieldConfigProperties[];
     /**
      * The field's label.
+     *
+     * @deprecated since version 4.23. Set label grouped fields via the {@link module:esri/form/elements/GroupElement#label GroupElement.label}.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureForm-FieldGroupConfig.html#label)
      */
@@ -81468,6 +86654,7 @@ declare namespace __esri {
      * An [Arcade](https://developers.arcgis.com/javascript/latest/arcade/) expression following the specification defined by the [Constraint Arcade Profile](https://developers.arcgis.com/javascript/latest/arcade/#forms).
      *
      * @default null
+     * @deprecated since version 4.23. Set fields via the {@link module:esri/form/elements/GroupElement#visibilityExpression GroupElement.visibilityExpression}.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureForm-FieldGroupConfig.html#visibilityExpression)
      */
@@ -81528,6 +86715,8 @@ declare namespace __esri {
     /**
      * For date inputs, this enables the time input part.
      *
+     * @default {true}
+     *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureForm-InputField.html#includeTime)
      */
     readonly includeTime: string;
@@ -81561,6 +86750,12 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureForm-InputField.html#required)
      */
     readonly required: boolean;
+    /**
+     * When true, this value can be submitted without _introducing_ data validation issues.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureForm-InputField.html#submittable)
+     */
+    readonly submittable: boolean;
     /**
      * The type of input field.
      *
@@ -81632,6 +86827,7 @@ declare namespace __esri {
      * Arcade expression to determine whether this group is visible or not.
      *
      * @default null
+     * @deprecated Since 4.23. Use {@link esri/form/elements/GroupElement#visibilityExpression groupElement.visibilityExpression}
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureForm-InputFieldGroup.html#visibilityExpression)
      */
@@ -81669,6 +86865,7 @@ declare namespace __esri {
      * Arcade expression to determine whether this group is visible or not.
      *
      * @default null
+     * @deprecated Since 4.23. Use {@link esri/form/elements/GroupElement#visibilityExpression groupElement.visibilityExpression}
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureForm-InputFieldGroup.html#visibilityExpression)
      */
@@ -81705,6 +86902,14 @@ declare namespace __esri {
      */
     attachmentsEnabled: boolean;
     /**
+     * Automatically refreshes the table when its associated layer has been updated.
+     *
+     * @default true
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable.html#autoRefreshEnabled)
+     */
+    autoRefreshEnabled: boolean;
+    /**
      * When `true`, columns can be reordered by dragging a column's header.
      *
      * @default true
@@ -81713,7 +86918,7 @@ declare namespace __esri {
      */
     columnReorderingEnabled: boolean;
     /**
-     * A collection of [columns](module-esri-widgets-FeatureTable-Grid-Column.html) within the table.
+     * A collection of [columns](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable-FieldColumn.html) within the table.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable.html#columns)
      */
@@ -81729,7 +86934,7 @@ declare namespace __esri {
     /**
      * An array of individual field configuration objects.
      *
-     * @default null
+     * @default All fields except for `CreationDate`, `Creator`, `EditDate`, `Editor`, and `GlobalID`
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable.html#fieldConfigs)
      */
@@ -81767,6 +86972,14 @@ declare namespace __esri {
      */
     menuConfig: ButtonMenuConfig;
     /**
+     * Indicates whether sorting multiple columns is supported within the table.
+     *
+     * @default false
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable.html#multiSortEnabled)
+     */
+    multiSortEnabled: boolean;
+    /**
      * The default page size used when displaying features within the table.
      *
      * @default 50
@@ -81774,6 +86987,12 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable.html#pageSize)
      */
     pageSize: number;
+    /**
+     * The state of the widget.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable.html#state)
+     */
+    state: "disabled" | "loading" | "ready";
     /**
      * A reference to the [MapView](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html).
      *
@@ -81806,11 +87025,23 @@ declare namespace __esri {
      */
     clearSelection(): void;
     /**
+     * Clears the current selection filter within the table.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable.html#clearSelectionFilter)
+     */
+    clearSelectionFilter(): void;
+    /**
      * Unselects the specified rows within the table.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable.html#deselectRows)
      */
     deselectRows(params: number | Graphic | (number | Graphic)[]): void;
+    /**
+     * Filters the table by the current selection.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable.html#filterBySelection)
+     */
+    filterBySelection(): void;
     /**
      * Finds the specified column within the feature table.
      *
@@ -81824,13 +87055,13 @@ declare namespace __esri {
      */
     hideColumn(fieldName: string): void;
     /**
-     * Refreshes the table contents.
+     * Refreshes the table contents while maintaining the current scroll position.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable.html#refresh)
      */
     refresh(): void;
     /**
-     * Scrolls the table to a row based on specified index.
+     * Scrolls the table to a row based on a specified index.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable.html#scrollToIndex)
      */
@@ -81842,7 +87073,7 @@ declare namespace __esri {
      */
     selectRows(params: number | Graphic | (number | Graphic)[]): void;
     /**
-     * Shows all the columns in the table.
+     * Shows all of the columns in the table.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable.html#showAllColumns)
      */
@@ -81854,11 +87085,17 @@ declare namespace __esri {
      */
     showColumn(fieldName: string): void;
     /**
-     * Sorts the column.
+     * Sorts the column in either ascending ("asc") or descending ("desc") order.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable.html#sortColumn)
      */
     sortColumn(path: string, direction: "asc" | "desc"): void;
+    /**
+     * Zooms the view to the extent of the current row selection.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable.html#zoomToSelection)
+     */
+    zoomToSelection(): void;
 
     on(name: "selection-change", eventHandler: FeatureTableSelectionChangeEventHandler): IHandle;
   }
@@ -81885,6 +87122,14 @@ declare namespace __esri {
      */
     attachmentsEnabled?: boolean;
     /**
+     * Automatically refreshes the table when its associated layer has been updated.
+     *
+     * @default true
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable.html#autoRefreshEnabled)
+     */
+    autoRefreshEnabled?: boolean;
+    /**
      * When `true`, columns can be reordered by dragging a column's header.
      *
      * @default true
@@ -81893,7 +87138,7 @@ declare namespace __esri {
      */
     columnReorderingEnabled?: boolean;
     /**
-     * A collection of [columns](module-esri-widgets-FeatureTable-Grid-Column.html) within the table.
+     * A collection of [columns](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable-FieldColumn.html) within the table.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable.html#columns)
      */
@@ -81909,7 +87154,7 @@ declare namespace __esri {
     /**
      * An array of individual field configuration objects.
      *
-     * @default null
+     * @default All fields except for `CreationDate`, `Creator`, `EditDate`, `Editor`, and `GlobalID`
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable.html#fieldConfigs)
      */
@@ -81947,6 +87192,14 @@ declare namespace __esri {
      */
     menuConfig?: ButtonMenuConfig;
     /**
+     * Indicates whether sorting multiple columns is supported within the table.
+     *
+     * @default false
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable.html#multiSortEnabled)
+     */
+    multiSortEnabled?: boolean;
+    /**
      * The default page size used when displaying features within the table.
      *
      * @default 50
@@ -81954,6 +87207,12 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable.html#pageSize)
      */
     pageSize?: number;
+    /**
+     * The state of the widget.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable.html#state)
+     */
+    state?: "disabled" | "loading" | "ready";
     /**
      * A reference to the [MapView](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html).
      *
@@ -81976,6 +87235,12 @@ declare namespace __esri {
 
   interface FeatureTableViewModel extends Accessor {
     /**
+     * A read-only property indicating the type of filter used by the table.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable-FeatureTableViewModel.html#activeFilters)
+     */
+    readonly activeFilters: Collection<GeometryFilter | SelectionFilter>;
+    /**
      * Indicates whether to display the `Attachments` field in the table.
      *
      * @default false
@@ -81983,6 +87248,14 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable-FeatureTableViewModel.html#attachmentsEnabled)
      */
     attachmentsEnabled: boolean;
+    /**
+     * Indicates whether to refresh the table when the layer is refreshed.
+     *
+     * @default true
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable-FeatureTableViewModel.html#autoRefreshEnabled)
+     */
+    autoRefreshEnabled: boolean;
     /**
      * Indicates whether editing is enabled on the data within the feature table.
      *
@@ -81993,6 +87266,8 @@ declare namespace __esri {
     editingEnabled: boolean;
     /**
      * An array of individual configuration objects.
+     *
+     * @default All fields except for `CreationDate`, `Creator`, `EditDate`, `Editor`, and `GlobalID`
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable-FeatureTableViewModel.html#fieldConfigs)
      */
@@ -82024,13 +87299,21 @@ declare namespace __esri {
      */
     layer: FeatureLayer | SceneLayer | GeoJSONLayer | CSVLayer | WFSLayer | ImageryLayer;
     /**
+     * Indicates whether sorting multiple columns is supported within the table.
+     *
+     * @default false
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable-FeatureTableViewModel.html#multiSortEnabled)
+     */
+    multiSortEnabled: boolean;
+    /**
      * The view model's state.
      *
      * @default disabled
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable-FeatureTableViewModel.html#state)
      */
-    readonly state: "disabled" | "loading" | "ready";
+    readonly state: "disabled" | "loading" | "loaded" | "ready";
     /**
      * A reference to the [MapView](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html).
      *
@@ -82057,7 +87340,13 @@ declare namespace __esri {
      */
     deselectRows(params: number | Graphic | (number | Graphic)[]): void;
     /**
-     * Returns current row index for the associated feature.
+     * Filters the table using the current row selection and displays only those selected table rows.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable-FeatureTableViewModel.html#filterBySelection)
+     */
+    filterBySelection(): void;
+    /**
+     * Returns the current row index for the associated feature.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable-FeatureTableViewModel.html#getObjectIdIndex)
      */
@@ -82069,13 +87358,19 @@ declare namespace __esri {
      */
     getValue(objectId: number, fieldName: string): string | number | any;
     /**
-     * Refreshes the table contents.
+     * Refreshes the table contents while maintaining the current scroll position.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable-FeatureTableViewModel.html#refresh)
      */
     refresh(): void;
     /**
-     * Scrolls the table to a row based on specified index.
+     * Performs a full reset of the entire table resulting in the table scrolling to the top-most row.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable-FeatureTableViewModel.html#reset)
+     */
+    reset(): void;
+    /**
+     * Scrolls the table to a row based on a specified index.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable-FeatureTableViewModel.html#scrollToIndex)
      */
@@ -82086,6 +87381,18 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable-FeatureTableViewModel.html#selectRows)
      */
     selectRows(params: number | Graphic | (number | Graphic)[]): void;
+    /**
+     * Clears the current [filterBySelection](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable-FeatureTableViewModel.html#filterBySelection) so that the table displays all of the table rows.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable-FeatureTableViewModel.html#zoomToSelection)
+     */
+    zoomToSelection(): void;
+    /**
+     * Zooms the view to the extent of the current row selection.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable-FeatureTableViewModel.html#zoomToSelection)
+     */
+    zoomToSelection(): void;
   }
 
   interface FeatureTableViewModelConstructor {
@@ -82110,6 +87417,14 @@ declare namespace __esri {
      */
     attachmentsEnabled?: boolean;
     /**
+     * Indicates whether to refresh the table when the layer is refreshed.
+     *
+     * @default true
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable-FeatureTableViewModel.html#autoRefreshEnabled)
+     */
+    autoRefreshEnabled?: boolean;
+    /**
      * Indicates whether editing is enabled on the data within the feature table.
      *
      * @default false
@@ -82119,6 +87434,8 @@ declare namespace __esri {
     editingEnabled?: boolean;
     /**
      * An array of individual configuration objects.
+     *
+     * @default All fields except for `CreationDate`, `Creator`, `EditDate`, `Editor`, and `GlobalID`
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable-FeatureTableViewModel.html#fieldConfigs)
      */
@@ -82156,11 +87473,59 @@ declare namespace __esri {
       | (WFSLayerProperties & { type: "wfs" })
       | (ImageryLayerProperties & { type: "imagery" });
     /**
+     * Indicates whether sorting multiple columns is supported within the table.
+     *
+     * @default false
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable-FeatureTableViewModel.html#multiSortEnabled)
+     */
+    multiSortEnabled?: boolean;
+    /**
      * A reference to the [MapView](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html).
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable-FeatureTableViewModel.html#view)
      */
     view?: MapViewProperties;
+  }
+
+  /**
+   * Use this for spatial filtering, it is the [Geometry](https://developers.arcgis.com/javascript/latest/api-reference/esri-geometry-Geometry.html) used to filter out data within the table.
+   *
+   * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable-FeatureTableViewModel.html#GeometryFilter)
+   */
+  export interface GeometryFilter extends Object {
+    /**
+     * The type of the filter used.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable-FeatureTableViewModel.html#GeometryFilter)
+     */
+    type?: string;
+    /**
+     * The geometry used to filter out the table's data.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable-FeatureTableViewModel.html#GeometryFilter)
+     */
+    geometry?: Geometry;
+  }
+
+  /**
+   * Use this for selecting out rows within the table based off of their ObjectId.
+   *
+   * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable-FeatureTableViewModel.html#SelectionFilter)
+   */
+  export interface SelectionFilter extends Object {
+    /**
+     * The type of the filter used.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable-FeatureTableViewModel.html#SelectionFilter)
+     */
+    type?: string;
+    /**
+     * An array of numbers indicating the row's ObjectId's.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable-FeatureTableViewModel.html#SelectionFilter)
+     */
+    objectIds?: number;
   }
 
   interface FieldColumn extends Accessor, Column {
@@ -82297,6 +87662,14 @@ declare namespace __esri {
      */
     direction: "asc" | "desc" | any;
     /**
+     * Use this in combination with [FeatureTable.multiSortEnabled](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable.html#multiSortEnabled) and FeatureTable.direction properties to set sorting functionality on multiple columns.
+     *
+     * @default null
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable-FieldColumnConfig.html#initialSortPriority)
+     */
+    initialSortPriority: number;
+    /**
      * Set this object to customize the field column's menu content.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable-FieldColumnConfig.html#menuConfig)
@@ -82347,6 +87720,14 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable-FieldColumnConfig.html#direction)
      */
     direction?: "asc" | "desc" | any;
+    /**
+     * Use this in combination with [FeatureTable.multiSortEnabled](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable.html#multiSortEnabled) and FeatureTable.direction properties to set sorting functionality on multiple columns.
+     *
+     * @default null
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable-FieldColumnConfig.html#initialSortPriority)
+     */
+    initialSortPriority?: number;
     /**
      * Set this object to customize the field column's menu content.
      *
@@ -82784,6 +88165,12 @@ declare namespace __esri {
      */
     selectionColumn?: boolean;
     /**
+     * _(Since 4.23)_ Indicates whether to display the menu items within the individual columns.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable.html#VisibleElements)
+     */
+    columnMenus?: boolean;
+    /**
      * The menu items within the feature table menu.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable.html#VisibleElements)
@@ -82821,14 +88208,38 @@ declare namespace __esri {
      */
     refreshData?: boolean;
     /**
+     * _(Since 4.23) Indicates whether to toggle from showing only selected records in the table to showing all of the records.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable.html#VisibleElements)
+     */
+    selectedRecordsShowAllToggle?: boolean;
+    /**
+     * _(Since 4.23)_ Indicates whether to display the `Show selected records` menu item.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable.html#VisibleElements)
+     */
+    showSelectedToggle?: boolean;
+    /**
      * Indicates whether to enable toggling column visibility within the menu.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable.html#VisibleElements)
      */
     toggleColumns?: any;
+    /**
+     * _(Since 4.23)_ Indicates whether to display the `Zoom to selected` menu item.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable.html#VisibleElements)
+     */
+    zoomToSelection?: any;
   }
 
   interface FeatureTemplates extends Widget {
+    /**
+     * Specifies whether or not the list should be forced to scroll within its containing element
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTemplates.html#enableListScroll)
+     */
+    enableListScroll: void;
     /**
      * [Function](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTemplates.html#FilterFunction) can be defined to help filter [template items](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTemplates-TemplateItem.html) within the widget.
      *
@@ -82892,6 +88303,12 @@ declare namespace __esri {
   export const FeatureTemplates: FeatureTemplatesConstructor;
 
   interface FeatureTemplatesProperties extends WidgetProperties {
+    /**
+     * Specifies whether or not the list should be forced to scroll within its containing element
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTemplates.html#enableListScroll)
+     */
+    enableListScroll?: void;
     /**
      * [Function](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTemplates.html#FilterFunction) can be defined to help filter [template items](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTemplates-TemplateItem.html) within the widget.
      *
@@ -83071,12 +88488,6 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTemplates-TemplateItem.html#clone)
      */
     clone(): TemplateItem;
-    /**
-     * Fetches the thumbnail used to display the template item.
-     *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTemplates-TemplateItem.html#fetchThumbnail)
-     */
-    fetchThumbnail(): Promise<any>;
   }
 
   interface TemplateItemConstructor {
@@ -83087,6 +88498,13 @@ declare namespace __esri {
      */
 
     new (properties?: TemplateItemProperties): TemplateItem;
+
+    /**
+     * Fetches the thumbnail used to display the template item.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTemplates-TemplateItem.html#fetchThumbnail)
+     */
+    fetchThumbnail(): Promise<any>;
   }
 
   export const TemplateItem: TemplateItemConstructor;
@@ -85257,6 +90675,12 @@ declare namespace __esri {
      */
     scale: number;
     /**
+     * Only applies if the [layer](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Legend-support-ActiveLayerInfo.html#layer) is a [MapImageLayer](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-MapImageLayer.html).
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Legend-support-ActiveLayerInfo.html#sublayerIds)
+     */
+    sublayerIds: number[];
+    /**
      * The text string that represents the legend's title.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Legend-support-ActiveLayerInfo.html#title)
@@ -85360,6 +90784,12 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Legend-support-ActiveLayerInfo.html#scale)
      */
     scale?: number;
+    /**
+     * Only applies if the [layer](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Legend-support-ActiveLayerInfo.html#layer) is a [MapImageLayer](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-MapImageLayer.html).
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Legend-support-ActiveLayerInfo.html#sublayerIds)
+     */
+    sublayerIds?: number[];
     /**
      * The text string that represents the legend's title.
      *
@@ -85923,6 +91353,12 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Legend.html#layerInfos)
      */
     layer: Layer;
+    /**
+     * Only applicable if the `layer` is a [MapImageLayer](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-MapImageLayer.html).
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Legend.html#layerInfos)
+     */
+    sublayerIds?: number[];
   }
 
   export interface LegendStyle extends Object {
@@ -85943,6 +91379,12 @@ declare namespace __esri {
   }
 
   interface LineOfSight extends Widget {
+    /**
+     * The line of sight analysis object being created or modified by the widget.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-LineOfSight.html#analysis)
+     */
+    readonly analysis: LineOfSightAnalysis;
     /**
      * The widget's default CSS icon class.
      *
@@ -85976,6 +91418,12 @@ declare namespace __esri {
   export const LineOfSight: LineOfSightConstructor;
 
   interface LineOfSightProperties extends WidgetProperties {
+    /**
+     * The line of sight analysis object being created or modified by the widget.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-LineOfSight.html#analysis)
+     */
+    analysis?: LineOfSightAnalysis;
     /**
      * The widget's default CSS icon class.
      *
@@ -86046,6 +91494,12 @@ declare namespace __esri {
 
   interface LineOfSightViewModel extends Accessor {
     /**
+     * The line of sight analysis object being created or modified by the view model.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-LineOfSight-LineOfSightViewModel.html#analysis)
+     */
+    readonly analysis: LineOfSightAnalysis;
+    /**
      * The observer's viewpoint from which lines of sight will be drawn towards the targets.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-LineOfSight-LineOfSightViewModel.html#observer)
@@ -86111,6 +91565,12 @@ declare namespace __esri {
   export const LineOfSightViewModel: LineOfSightViewModelConstructor;
 
   interface LineOfSightViewModelProperties {
+    /**
+     * The line of sight analysis object being created or modified by the view model.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-LineOfSight-LineOfSightViewModel.html#analysis)
+     */
+    analysis?: LineOfSightAnalysis;
     /**
      * The observer's viewpoint from which lines of sight will be drawn towards the targets.
      *
@@ -87619,12 +93079,6 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Popup-PopupViewModel.html#open)
      */
     updateLocationEnabled?: boolean;
-    /**
-     * **Since:** 4.5  When `true`, indicates that only the popup header will display.
-     *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Popup-PopupViewModel.html#open)
-     */
-    collapsed?: boolean;
   }
 
   export interface PopupViewModelTriggerActionEvent {
@@ -87817,6 +93271,12 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Popup.html#open)
      */
     collapsed?: boolean;
+    /**
+     * **Since:** 4.23    When `true`, indicates that the focus should be on the popup after it has been opened.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Popup.html#open)
+     */
+    shouldFocus?: boolean;
   }
 
   export interface PopupTriggerActionEvent {
@@ -89837,7 +95297,7 @@ declare namespace __esri {
     /**
      * The locator task used to search.
      *
-     * @deprecated Use [url](#url) instead.
+     * @deprecated since version 4.22. Use [url](#url) instead.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Search-LocatorSearchSource.html#locator)
      */
@@ -89933,7 +95393,7 @@ declare namespace __esri {
     /**
      * The locator task used to search.
      *
-     * @deprecated Use [url](#url) instead.
+     * @deprecated since version 4.22. Use [url](#url) instead.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Search-LocatorSearchSource.html#locator)
      */
@@ -90348,7 +95808,7 @@ declare namespace __esri {
      * The default [symbol](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-Symbol.html) for the search result.
      *
      * @default PictureMarkerSymbol
-     * @deprecated Use [defaultSymbols](#defaultSymbols) instead.
+     * @deprecated since version 4.22. Use [defaultSymbols](#defaultSymbols) instead.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Search-SearchViewModel.html#defaultSymbol)
      */
@@ -90488,7 +95948,7 @@ declare namespace __esri {
      */
     readonly selectedSuggestion: Geometry | SearchViewModelSuggestResult;
     /**
-     * The Search widget may be used to search features in a [FeatureLayer](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html) or [table](https://developers.arcgis.com/javascript/latest/api-reference/esri-webdoc-applicationProperties-SearchTable.html), or geocode locations with a [Locator](https://developers.arcgis.com/javascript/latest/api-reference/esri-tasks-Locator.html).
+     * The Search widget may be used to search features in a [FeatureLayer](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html) or [table](https://developers.arcgis.com/javascript/latest/api-reference/esri-webdoc-applicationProperties-SearchTable.html), or geocode locations with a [locator](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-locator.html).
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Search-SearchViewModel.html#sources)
      */
@@ -90549,7 +96009,7 @@ declare namespace __esri {
      */
     clear(): void;
     /**
-     * Depending on the sources specified, `search()` queries the feature layer(s) and/or performs address matching using any specified [Locator(s)](https://developers.arcgis.com/javascript/latest/api-reference/esri-tasks-Locator.html) and returns the applicable results.
+     * Depending on the sources specified, `search()` queries the feature layer(s) and/or performs address matching using any specified [Locator(s)](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-locator.html) and returns the applicable results.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Search-SearchViewModel.html#search)
      */
@@ -90584,7 +96044,7 @@ declare namespace __esri {
 
   interface SearchViewModelConstructor {
     /**
-     * Provides the logic for the [Search](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Search.html) widget, which performs search operations on [locator service(s)](https://developers.arcgis.com/javascript/latest/api-reference/esri-tasks-Locator.html), [map](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-MapImageLayer.html)/[feature](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html) service feature layer(s), and/or [table(s)](https://developers.arcgis.com/javascript/latest/api-reference/esri-webdoc-applicationProperties-SearchTable.html).
+     * Provides the logic for the [Search](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Search.html) widget, which performs search operations on [locator service(s)](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-locator.html), [map](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-MapImageLayer.html)/[feature](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html) service feature layer(s), and/or [table(s)](https://developers.arcgis.com/javascript/latest/api-reference/esri-webdoc-applicationProperties-SearchTable.html).
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Search-SearchViewModel.html)
      */
@@ -90623,7 +96083,7 @@ declare namespace __esri {
      * The default [symbol](https://developers.arcgis.com/javascript/latest/api-reference/esri-symbols-Symbol.html) for the search result.
      *
      * @default PictureMarkerSymbol
-     * @deprecated Use [defaultSymbols](#defaultSymbols) instead.
+     * @deprecated since version 4.22. Use [defaultSymbols](#defaultSymbols) instead.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Search-SearchViewModel.html#defaultSymbol)
      */
@@ -90725,7 +96185,7 @@ declare namespace __esri {
      */
     searchTerm?: string;
     /**
-     * The Search widget may be used to search features in a [FeatureLayer](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html) or [table](https://developers.arcgis.com/javascript/latest/api-reference/esri-webdoc-applicationProperties-SearchTable.html), or geocode locations with a [Locator](https://developers.arcgis.com/javascript/latest/api-reference/esri-tasks-Locator.html).
+     * The Search widget may be used to search features in a [FeatureLayer](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html) or [table](https://developers.arcgis.com/javascript/latest/api-reference/esri-webdoc-applicationProperties-SearchTable.html), or geocode locations with a [locator](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-locator.html).
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Search-SearchViewModel.html#sources)
      */
@@ -92050,6 +97510,18 @@ declare namespace __esri {
      */
     cancel(): void;
     /**
+     * Indicates if it is possible to perform a [redo()](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Sketch-SketchViewModel.html#redo) action in the current update session.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Sketch-SketchViewModel.html#canRedo)
+     */
+    canRedo(): boolean;
+    /**
+     * Indicates if it is possible to perform an [undo()](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Sketch-SketchViewModel.html#undo) action in the current update session.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Sketch-SketchViewModel.html#canUndo)
+     */
+    canUndo(): boolean;
+    /**
      * Completes the active operation and fires the [create](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Sketch-SketchViewModel.html#event-create) or [update](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Sketch-SketchViewModel.html#event-update) event and changes the event's state to `complete`.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Sketch-SketchViewModel.html#complete)
@@ -92859,6 +98331,12 @@ declare namespace __esri {
      */
     selectionTools?: VisibleElementsSelectionTools;
     /**
+     * The available [SnappingControls](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-support-SnappingControls.html) elements within the widget.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Sketch.html#VisibleElements)
+     */
+    snappingControlsElements?: VisibleElementsSnappingControlsElements;
+    /**
      * Indicates whether to display the undo/redo menu within the widget.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Sketch.html#VisibleElements)
@@ -92870,6 +98348,12 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Sketch.html#VisibleElements)
      */
     settingsMenu?: boolean;
+    /**
+     * Indicates whether to display the `SnappingControls` widget.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Sketch.html#VisibleElements)
+     */
+    snappingControls?: boolean;
   }
 
   export interface VertexAddEventInfoVertices extends Object {
@@ -92962,7 +98446,46 @@ declare namespace __esri {
     "lasso-selection"?: boolean;
   }
 
+  export interface VisibleElementsSnappingControlsElements extends Object {
+    /**
+     * Indicates whether to display the header.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Sketch.html#VisibleElements)
+     */
+    header?: boolean;
+    /**
+     * Indicates whether to display the `enabledToggle` (Enable snapping).
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Sketch.html#VisibleElements)
+     */
+    enabledToggle?: boolean;
+    /**
+     * Indicates whether to display the `selfEnabledToggle` (Geometry guides).
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Sketch.html#VisibleElements)
+     */
+    selfEnabledToggle?: boolean;
+    /**
+     * Indicates whether to display the `featureEnabledToggle` (Feature to feature).
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Sketch.html#VisibleElements)
+     */
+    featureEnabledToggle?: boolean;
+    /**
+     * Indicates whether to display the [FeatureSnappingLayerSource](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-interactive-snapping-FeatureSnappingLayerSource.html) layerList.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Sketch.html#VisibleElements)
+     */
+    layerList?: boolean;
+  }
+
   interface Slice extends Widget {
+    /**
+     * The slice analysis object being created or modified by the widget.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Slice.html#analysis)
+     */
+    readonly analysis: SliceAnalysis;
     /**
      * Indicates the heading level to use for the "Excluded layers" heading.
      *
@@ -93005,6 +98528,12 @@ declare namespace __esri {
 
   interface SliceProperties extends WidgetProperties {
     /**
+     * The slice analysis object being created or modified by the widget.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Slice.html#analysis)
+     */
+    analysis?: SliceAnalysis;
+    /**
      * Indicates the heading level to use for the "Excluded layers" heading.
      *
      * @default 3
@@ -93032,7 +98561,7 @@ declare namespace __esri {
     viewModel?: SliceViewModelProperties;
   }
 
-  interface SlicePlane extends Accessor, JSONSupport {
+  interface SliceSlicePlane extends Accessor, JSONSupport {
     /**
      * The heading angle (in degrees) of the slice plane.
      *
@@ -93079,28 +98608,28 @@ declare namespace __esri {
     width: number;
 
     /**
-     * Creates a deep clone of the slice plane object.
+     * Creates a deep clone of this object.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Slice-SlicePlane.html#clone)
      */
-    clone(): SlicePlane;
+    clone(): this;
   }
 
-  interface SlicePlaneConstructor {
+  interface SliceSlicePlaneConstructor {
     /**
      * Provides the shape definition of a slice plane for the [Slice](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Slice.html) widget.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Slice-SlicePlane.html)
      */
 
-    new (properties?: SlicePlaneProperties): SlicePlane;
+    new (properties?: SliceSlicePlaneProperties): SliceSlicePlane;
 
-    fromJSON(json: any): SlicePlane;
+    fromJSON(json: any): SliceSlicePlane;
   }
 
-  export const SlicePlane: SlicePlaneConstructor;
+  export const SliceSlicePlane: SliceSlicePlaneConstructor;
 
-  interface SlicePlaneProperties {
+  interface SliceSlicePlaneProperties {
     /**
      * The heading angle (in degrees) of the slice plane.
      *
@@ -93142,6 +98671,12 @@ declare namespace __esri {
   }
 
   interface SliceViewModel extends Accessor {
+    /**
+     * The slice analysis object being created or modified by the view model.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Slice-SliceViewModel.html#analysis)
+     */
+    readonly analysis: SliceAnalysis;
     /**
      * Add layers to this collection to exclude them from the slice.
      *
@@ -93186,13 +98721,13 @@ declare namespace __esri {
     view: SceneView;
 
     /**
-     * Clears the current slice.
+     * Clears the [shape](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Slice-SliceViewModel.html#shape) of the slice, effectively removing it from the view.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Slice-SliceViewModel.html#clear)
      */
     clear(): void;
     /**
-     * Starts a new slice.
+     * Starts the interactive placement of a new slice, clearing the previous [shape](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Slice-SliceViewModel.html#shape).
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Slice-SliceViewModel.html#start)
      */
@@ -93212,6 +98747,12 @@ declare namespace __esri {
   export const SliceViewModel: SliceViewModelConstructor;
 
   interface SliceViewModelProperties {
+    /**
+     * The slice analysis object being created or modified by the view model.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Slice-SliceViewModel.html#analysis)
+     */
+    analysis?: SliceAnalysis;
     /**
      * Add layers to this collection to exclude them from the slice.
      *
@@ -93267,6 +98808,24 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Slider.html#draggableSegmentsEnabled)
      */
     draggableSegmentsEnabled: boolean;
+    /**
+     * When set, the user is restricted from moving slider thumbs to positions higher than this value.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Slider.html#effectiveMax)
+     */
+    effectiveMax: number;
+    /**
+     * When set, the user is restricted from moving slider thumbs to positions less than this value.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Slider.html#effectiveMin)
+     */
+    effectiveMin: number;
+    /**
+     * The HTML Element nodes representing the slider segment between the [min](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Slider.html#min) and [effectiveMin](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Slider.html#effectiveMin), and the segment between the [effectiveMax](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Slider.html#effectiveMax) and [max](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Slider.html#max).
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Slider.html#effectiveSegmentElements)
+     */
+    readonly effectiveSegmentElements: Collection<HTMLElement>;
     /**
      * A function that provides the developer with access to the input elements when [rangeLabelInputsEnabled](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Slider.html#rangeLabelInputsEnabled) and/or [labelInputsEnabled](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Slider.html#labelInputsEnabled) are set to `true`.
      *
@@ -93503,6 +99062,18 @@ declare namespace __esri {
      */
     draggableSegmentsEnabled?: boolean;
     /**
+     * When set, the user is restricted from moving slider thumbs to positions higher than this value.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Slider.html#effectiveMax)
+     */
+    effectiveMax?: number;
+    /**
+     * When set, the user is restricted from moving slider thumbs to positions less than this value.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Slider.html#effectiveMin)
+     */
+    effectiveMin?: number;
+    /**
      * A function that provides the developer with access to the input elements when [rangeLabelInputsEnabled](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Slider.html#rangeLabelInputsEnabled) and/or [labelInputsEnabled](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Slider.html#labelInputsEnabled) are set to `true`.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Slider.html#inputCreatedFunction)
@@ -93640,6 +99211,18 @@ declare namespace __esri {
 
   interface SliderViewModel extends Accessor, Evented {
     /**
+     * When set, the user is restricted from moving slider thumbs to positions higher than this value.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Slider-SliderViewModel.html#effectiveMax)
+     */
+    effectiveMax: number;
+    /**
+     * When set, the user is restricted from moving slider thumbs to positions less than this value.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Slider-SliderViewModel.html#effectiveMin)
+     */
+    effectiveMin: number;
+    /**
      * A function used to format user inputs.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Slider-SliderViewModel.html#inputFormatFunction)
@@ -93723,6 +99306,12 @@ declare namespace __esri {
      */
     defaultLabelFormatFunction(value: number): string;
     /**
+     * Returns the effective bounds of the slider.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Slider-SliderViewModel.html#getBounds)
+     */
+    getBounds(): Bounds;
+    /**
      * Returns the min and max bounds for a 'value' at the provided index.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Slider-SliderViewModel.html#getBoundsForValueAtIndex)
@@ -93765,6 +99354,18 @@ declare namespace __esri {
   export const SliderViewModel: SliderViewModelConstructor;
 
   interface SliderViewModelProperties {
+    /**
+     * When set, the user is restricted from moving slider thumbs to positions higher than this value.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Slider-SliderViewModel.html#effectiveMax)
+     */
+    effectiveMax?: number;
+    /**
+     * When set, the user is restricted from moving slider thumbs to positions less than this value.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Slider-SliderViewModel.html#effectiveMin)
+     */
+    effectiveMin?: number;
     /**
      * A function used to format user inputs.
      *
@@ -93833,6 +99434,26 @@ declare namespace __esri {
     type: "min";
 
     value: number;
+  }
+
+  /**
+   * Represents the effective bounds of the slider.
+   *
+   * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Slider.html#Bounds)
+   */
+  export interface Bounds extends Object {
+    /**
+     * The effective min value of the slider, or the minimum value a user can set a thumb on the slider.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Slider.html#Bounds)
+     */
+    min: number;
+    /**
+     * The effective max value of the slider, or the maximum value a user can set a thumb on the slider.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Slider.html#Bounds)
+     */
+    max: number;
   }
 
   export type InputCreatedFunction = (inputElement: any, type: "max" | "min" | "thumb", thumbIndex?: number) => void;
@@ -95701,7 +101322,7 @@ declare namespace __esri {
     viewModel?: DatePickerViewModelProperties;
   }
 
-  interface DatePickerViewModel extends Accessor, MomentElementViewModel {}
+  interface DatePickerViewModel extends Accessor, DateTimeElementViewModel {}
 
   interface DatePickerViewModelConstructor {
     /**
@@ -95715,7 +101336,47 @@ declare namespace __esri {
 
   export const DatePickerViewModel: DatePickerViewModelConstructor;
 
-  interface DatePickerViewModelProperties extends MomentElementViewModelProperties {}
+  interface DatePickerViewModelProperties extends DateTimeElementViewModelProperties {}
+
+  interface DateTimeElementViewModel {
+    /**
+     * The current state of the widget.
+     *
+     * @default ready
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-support-DateTimeElementViewModel.html#state)
+     */
+    state: "ready";
+    /**
+     * The selected date.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-support-DateTimeElementViewModel.html#value)
+     */
+    value: Date;
+  }
+
+  interface DateTimeElementViewModelConstructor {
+    new (): DateTimeElementViewModel;
+  }
+
+  export const DateTimeElementViewModel: DateTimeElementViewModelConstructor;
+
+  interface DateTimeElementViewModelProperties {
+    /**
+     * The current state of the widget.
+     *
+     * @default ready
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-support-DateTimeElementViewModel.html#state)
+     */
+    state?: "ready";
+    /**
+     * The selected date.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-support-DateTimeElementViewModel.html#value)
+     */
+    value?: DateProperties;
+  }
 
   interface GeolocationPositioning {
     /**
@@ -95823,46 +101484,6 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-support-GoTo.html#goToOverride)
      */
     goToOverride?: GoToOverride;
-  }
-
-  interface MomentElementViewModel {
-    /**
-     * The current state of the widget.
-     *
-     * @default ready
-     *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-support-MomentElementViewModel.html#state)
-     */
-    state: "ready";
-    /**
-     * The selected date.
-     *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-support-MomentElementViewModel.html#value)
-     */
-    value: Date;
-  }
-
-  interface MomentElementViewModelConstructor {
-    new (): MomentElementViewModel;
-  }
-
-  export const MomentElementViewModel: MomentElementViewModelConstructor;
-
-  interface MomentElementViewModelProperties {
-    /**
-     * The current state of the widget.
-     *
-     * @default ready
-     *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-support-MomentElementViewModel.html#state)
-     */
-    state?: "ready";
-    /**
-     * The selected date.
-     *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-support-MomentElementViewModel.html#value)
-     */
-    value?: DateProperties;
   }
 
   interface SnappingControls extends Widget {
@@ -96061,7 +101682,7 @@ declare namespace __esri {
     viewModel?: TimePickerViewModelProperties;
   }
 
-  interface TimePickerViewModel extends Accessor, MomentElementViewModel {}
+  interface TimePickerViewModel extends Accessor, DateTimeElementViewModel {}
 
   interface TimePickerViewModelConstructor {
     /**
@@ -96075,7 +101696,7 @@ declare namespace __esri {
 
   export const TimePickerViewModel: TimePickerViewModelConstructor;
 
-  interface TimePickerViewModelProperties extends MomentElementViewModelProperties {}
+  interface TimePickerViewModelProperties extends DateTimeElementViewModelProperties {}
 
   namespace widget {
     /**
@@ -96769,15 +102390,6 @@ declare namespace __esri {
      */
     timeVisible: boolean;
     /**
-     * The user defined time extent.
-     *
-     * @default null
-     * @deprecated since version 4.20. Use [timeExtent](#timeExtent) instead.
-     *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-TimeSlider.html#values)
-     */
-    values: Date[];
-    /**
      * A reference to the [MapView](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html) or [SceneView](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-SceneView.html).
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-TimeSlider.html#view)
@@ -96937,15 +102549,6 @@ declare namespace __esri {
      */
     timeVisible?: boolean;
     /**
-     * The user defined time extent.
-     *
-     * @default null
-     * @deprecated since version 4.20. Use [timeExtent](#timeExtent) instead.
-     *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-TimeSlider.html#values)
-     */
-    values?: DateProperties[];
-    /**
      * A reference to the [MapView](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html) or [SceneView](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-SceneView.html).
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-TimeSlider.html#view)
@@ -97028,15 +102631,6 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-TimeSlider-TimeSliderViewModel.html#timeExtent)
      */
     timeExtent: TimeExtent;
-    /**
-     * The user defined time extent.
-     *
-     * @default null
-     * @deprecated since version 4.20. Use [timeExtent](#timeExtent) instead.
-     *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-TimeSlider-TimeSliderViewModel.html#values)
-     */
-    values: Date[];
     /**
      * A reference to the [MapView](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html) or [SceneView](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-SceneView.html).
      *
@@ -97150,15 +102744,6 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-TimeSlider-TimeSliderViewModel.html#timeExtent)
      */
     timeExtent?: TimeExtentProperties;
-    /**
-     * The user defined time extent.
-     *
-     * @default null
-     * @deprecated since version 4.20. Use [timeExtent](#timeExtent) instead.
-     *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-TimeSlider-TimeSliderViewModel.html#values)
-     */
-    values?: DateProperties[];
     /**
      * A reference to the [MapView](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html) or [SceneView](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-SceneView.html).
      *
@@ -97485,6 +103070,19 @@ declare namespace __esri {
 
   interface UtilityNetworkTrace extends Widget {
     /**
+     * The default color to assign the aggregated geometry of a trace result.
+     *
+     * @default {
+     *        color: [255, 255, 0, 0.6],
+     *        haloOpacity: 0.9,
+     *        fillOpacity: 0.2,
+     *        hex: "#FFFF00"
+     *        }
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-UtilityNetworkTrace.html#defaultGraphicColor)
+     */
+    defaultGraphicColor: GraphicColor;
+    /**
      * When true, the widget is visually withdrawn and cannot be interacted with.
      *
      * @default true
@@ -97514,6 +103112,14 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-UtilityNetworkTrace.html#iconClass)
      */
     iconClass: string;
+    /**
+     * Custom labels, descriptions, and symbol for the input [flags](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-UtilityNetworkTrace.html#flags).
+     *
+     * @default []
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-UtilityNetworkTrace.html#inputSettings)
+     */
+    inputSettings: InputSetting[];
     /**
      * A list of global Ids of traces to select on load
      *
@@ -97571,6 +103177,12 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-UtilityNetworkTrace.html#confirmReset)
      */
     confirmReset(): void;
+
+    on(name: "add-flag", eventHandler: UtilityNetworkTraceAddFlagEventHandler): IHandle;
+
+    on(name: "add-flag-complete", eventHandler: UtilityNetworkTraceAddFlagCompleteEventHandler): IHandle;
+
+    on(name: "add-flag-error", eventHandler: UtilityNetworkTraceAddFlagErrorEventHandler): IHandle;
   }
 
   interface UtilityNetworkTraceConstructor {
@@ -97586,6 +103198,19 @@ declare namespace __esri {
   export const UtilityNetworkTrace: UtilityNetworkTraceConstructor;
 
   interface UtilityNetworkTraceProperties extends WidgetProperties {
+    /**
+     * The default color to assign the aggregated geometry of a trace result.
+     *
+     * @default {
+     *        color: [255, 255, 0, 0.6],
+     *        haloOpacity: 0.9,
+     *        fillOpacity: 0.2,
+     *        hex: "#FFFF00"
+     *        }
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-UtilityNetworkTrace.html#defaultGraphicColor)
+     */
+    defaultGraphicColor?: GraphicColor;
     /**
      * When true, the widget is visually withdrawn and cannot be interacted with.
      *
@@ -97616,6 +103241,14 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-UtilityNetworkTrace.html#iconClass)
      */
     iconClass?: string;
+    /**
+     * Custom labels, descriptions, and symbol for the input [flags](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-UtilityNetworkTrace.html#flags).
+     *
+     * @default []
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-UtilityNetworkTrace.html#inputSettings)
+     */
+    inputSettings?: InputSetting[];
     /**
      * A list of global Ids of traces to select on load
      *
@@ -97663,6 +103296,19 @@ declare namespace __esri {
   }
 
   interface UtilityNetworkTraceViewModel extends Accessor, GoTo {
+    /**
+     * The default color to assign the aggregated geometry of a trace result.
+     *
+     * @default {
+     *        color: [255, 255, 0, 0.6],
+     *        haloOpacity: 0.9,
+     *        fillOpacity: 0.2,
+     *        hex: "#FFFF00"
+     *        }
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-UtilityNetworkTrace-UtilityNetworkTraceViewModel.html#defaultGraphicColor)
+     */
+    defaultGraphicColor: GraphicColor;
     /**
      * An array of map points to load into the widget to lookup flags.
      *
@@ -97891,6 +103537,19 @@ declare namespace __esri {
   export const UtilityNetworkTraceViewModel: UtilityNetworkTraceViewModelConstructor;
 
   interface UtilityNetworkTraceViewModelProperties extends GoToProperties {
+    /**
+     * The default color to assign the aggregated geometry of a trace result.
+     *
+     * @default {
+     *        color: [255, 255, 0, 0.6],
+     *        haloOpacity: 0.9,
+     *        fillOpacity: 0.2,
+     *        hex: "#FFFF00"
+     *        }
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-UtilityNetworkTrace-UtilityNetworkTraceViewModel.html#defaultGraphicColor)
+     */
+    defaultGraphicColor?: GraphicColor;
     /**
      * An array of map points to load into the widget to lookup flags.
      *
@@ -98249,6 +103908,169 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-UtilityNetworkTrace-UtilityNetworkTraceViewModel.html#ValidSetup)
      */
     issues: string[];
+  }
+
+  export interface UtilityNetworkTraceAddFlagCompleteEvent {
+    symbol: SimpleMarkerSymbol | PictureMarkerSymbol;
+
+    type: "starting-point" | "barrier";
+  }
+
+  export interface UtilityNetworkTraceAddFlagErrorEvent {
+    symbol: SimpleMarkerSymbol | PictureMarkerSymbol;
+
+    type: "starting-point" | "barrier";
+  }
+
+  export interface UtilityNetworkTraceAddFlagEvent {
+    type: "starting-point" | "barrier";
+  }
+
+  /**
+   * InputSetting represents the labels, descriptions, and symbols that can be overridden for the [flags](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-UtilityNetworkTrace.html#flags) user interface (UI) in the UtilityNetworkTrace widget.
+   *
+   * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-UtilityNetworkTrace.html#InputSetting)
+   */
+  export interface InputSetting extends Object {
+    /**
+     * The flag type indicates which section will have its settings overridden.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-UtilityNetworkTrace.html#InputSetting)
+     */
+    type: "starting-point" | "barrier";
+    /**
+     * The label that replaces either the default "Starting points" or "Barriers" headings depending on what flag type is passed.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-UtilityNetworkTrace.html#InputSetting)
+     */
+    label: string;
+    /**
+     * The description that replaces the default sub-headings for either the starting points or barriers.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-UtilityNetworkTrace.html#InputSetting)
+     */
+    description: string;
+    /**
+     * The symbol displayed next to either the "Starting points" or "Barriers" headings.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-UtilityNetworkTrace.html#InputSetting)
+     */
+    symbol: SimpleMarkerSymbol | PictureMarkerSymbol;
+  }
+
+  interface Weather extends Widget {
+    /**
+     * Indicates the heading level to use for the title of the widget.
+     *
+     * @default 4
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Weather.html#headingLevel)
+     */
+    headingLevel: number;
+    /**
+     * The widget's default CSS icon class.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Weather.html#iconClass)
+     */
+    iconClass: string;
+    /**
+     * A reference to the [View](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-View.html).
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Weather.html#view)
+     */
+    view: SceneView;
+    /**
+     * The view model for this widget.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Weather.html#viewModel)
+     */
+    viewModel: WeatherViewModel;
+  }
+
+  interface WeatherConstructor {
+    /**
+     * The Weather widget provides an interface for easily selecting and configuring weather in a [SceneView](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-SceneView.html).
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Weather.html)
+     */
+
+    new (properties?: WeatherProperties): Weather;
+  }
+
+  export const Weather: WeatherConstructor;
+
+  interface WeatherProperties extends WidgetProperties {
+    /**
+     * Indicates the heading level to use for the title of the widget.
+     *
+     * @default 4
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Weather.html#headingLevel)
+     */
+    headingLevel?: number;
+    /**
+     * The widget's default CSS icon class.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Weather.html#iconClass)
+     */
+    iconClass?: string;
+    /**
+     * A reference to the [View](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-View.html).
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Weather.html#view)
+     */
+    view?: SceneViewProperties;
+    /**
+     * The view model for this widget.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Weather.html#viewModel)
+     */
+    viewModel?: WeatherViewModelProperties;
+  }
+
+  interface WeatherViewModel extends Accessor {
+    /**
+     * The current state of the view model that can be used for rendering the UI of the widget.
+     *
+     * @default disabled
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Weather-WeatherViewModel.html#state)
+     */
+    readonly state: "disabled" | "ready";
+    /**
+     * A reference to the [View](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-View.html).
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Weather-WeatherViewModel.html#view)
+     */
+    view: SceneView;
+
+    /**
+     * Sets the weather to the specified type.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Weather-WeatherViewModel.html#setWeatherByType)
+     */
+    setWeatherByType(type: "sunny" | "cloudy" | "rainy" | "foggy"): void;
+  }
+
+  interface WeatherViewModelConstructor {
+    /**
+     * Provides the logic for the [Weather](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Weather.html) widget.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Weather-WeatherViewModel.html)
+     */
+
+    new (properties?: WeatherViewModelProperties): WeatherViewModel;
+  }
+
+  export const WeatherViewModel: WeatherViewModelConstructor;
+
+  interface WeatherViewModelProperties {
+    /**
+     * A reference to the [View](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-View.html).
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Weather-WeatherViewModel.html#view)
+     */
+    view?: SceneViewProperties;
   }
 
   interface Widget extends Accessor, Evented {
@@ -98733,6 +104555,12 @@ declare namespace __esri {
   export type TrackViewModelTrackErrorEventHandler = (event: TrackViewModelTrackErrorEvent) => void;
 
   export type TrackViewModelTrackEventHandler = (event: TrackViewModelTrackEvent) => void;
+
+  export type UtilityNetworkTraceAddFlagCompleteEventHandler = (event: UtilityNetworkTraceAddFlagCompleteEvent) => void;
+
+  export type UtilityNetworkTraceAddFlagErrorEventHandler = (event: UtilityNetworkTraceAddFlagErrorEvent) => void;
+
+  export type UtilityNetworkTraceAddFlagEventHandler = (event: UtilityNetworkTraceAddFlagEvent) => void;
 
   export type ViewBlurEventHandler = (event: ViewBlurEvent) => void;
 
@@ -102003,6 +107831,41 @@ declare module "esri/Color" {
   export = Color;
 }
 
+declare module "esri/analysis/AreaMeasurementAnalysis" {
+  import AreaMeasurementAnalysis = __esri.AreaMeasurementAnalysis;
+  export = AreaMeasurementAnalysis;
+}
+
+declare module "esri/analysis/DirectLineMeasurementAnalysis" {
+  import DirectLineMeasurementAnalysis = __esri.DirectLineMeasurementAnalysis;
+  export = DirectLineMeasurementAnalysis;
+}
+
+declare module "esri/analysis/LineOfSightAnalysis" {
+  import LineOfSightAnalysis = __esri.LineOfSightAnalysis;
+  export = LineOfSightAnalysis;
+}
+
+declare module "esri/analysis/LineOfSightAnalysisTarget" {
+  import LineOfSightAnalysisTarget = __esri.LineOfSightAnalysisTarget;
+  export = LineOfSightAnalysisTarget;
+}
+
+declare module "esri/analysis/LineOfSightAnalysisObserver" {
+  import LineOfSightAnalysisObserver = __esri.LineOfSightAnalysisObserver;
+  export = LineOfSightAnalysisObserver;
+}
+
+declare module "esri/analysis/SliceAnalysis" {
+  import SliceAnalysis = __esri.SliceAnalysis;
+  export = SliceAnalysis;
+}
+
+declare module "esri/analysis/SlicePlane" {
+  import SlicePlane = __esri.SlicePlane;
+  export = SlicePlane;
+}
+
 declare module "esri/core/Accessor" {
   import Accessor = __esri.Accessor;
   export = Accessor;
@@ -102311,6 +108174,11 @@ declare module "esri/layers/MapImageLayer" {
 declare module "esri/layers/MapNotesLayer" {
   import MapNotesLayer = __esri.MapNotesLayer;
   export = MapNotesLayer;
+}
+
+declare module "esri/layers/RouteLayer" {
+  import RouteLayer = __esri.RouteLayer;
+  export = RouteLayer;
 }
 
 declare module "esri/layers/OGCFeatureLayer" {
@@ -102648,6 +108516,11 @@ declare module "esri/networks/UtilityNetwork" {
   export = UtilityNetwork;
 }
 
+declare module "esri/networks/support/UNTraceConfiguration" {
+  import UNTraceConfiguration = __esri.UNTraceConfiguration;
+  export = UNTraceConfiguration;
+}
+
 declare module "esri/popup/content/AttachmentsContent" {
   import AttachmentsContent = __esri.AttachmentsContent;
   export = AttachmentsContent;
@@ -102808,9 +108681,9 @@ declare module "esri/portal/PortalUser" {
   export = PortalUser;
 }
 
-declare module "esri/renderers/AnimatedFlowRenderer" {
-  import AnimatedFlowRenderer = __esri.AnimatedFlowRenderer;
-  export = AnimatedFlowRenderer;
+declare module "esri/renderers/FlowRenderer" {
+  import FlowRenderer = __esri.FlowRenderer;
+  export = FlowRenderer;
 }
 
 declare module "esri/renderers/ClassBreaksRenderer" {
@@ -103078,6 +108951,16 @@ declare module "esri/rest/support/DensifyParameters" {
   export = DensifyParameters;
 }
 
+declare module "esri/rest/support/DirectionLine" {
+  import DirectionLine = __esri.DirectionLine;
+  export = DirectionLine;
+}
+
+declare module "esri/rest/support/DirectionPoint" {
+  import DirectionPoint = __esri.DirectionPoint;
+  export = DirectionPoint;
+}
+
 declare module "esri/rest/support/DirectionsFeatureSet" {
   import DirectionsFeatureSet = __esri.DirectionsFeatureSet;
   export = DirectionsFeatureSet;
@@ -103123,6 +109006,16 @@ declare module "esri/rest/support/IdentifyResult" {
   export = IdentifyResult;
 }
 
+declare module "esri/rest/support/ImageAngleParameters" {
+  import ImageAngleParameters = __esri.ImageAngleParameters;
+  export = ImageAngleParameters;
+}
+
+declare module "esri/rest/support/ImageAngleResult" {
+  import ImageAngleResult = __esri.ImageAngleResult;
+  export = ImageAngleResult;
+}
+
 declare module "esri/rest/support/ImageHistogramParameters" {
   import ImageHistogramParameters = __esri.ImageHistogramParameters;
   export = ImageHistogramParameters;
@@ -103136,16 +109029,6 @@ declare module "esri/rest/support/ImageIdentifyParameters" {
 declare module "esri/rest/support/ImageIdentifyResult" {
   import ImageIdentifyResult = __esri.ImageIdentifyResult;
   export = ImageIdentifyResult;
-}
-
-declare module "esri/rest/support/ImageAngleParameters" {
-  import ImageAngleParameters = __esri.ImageAngleParameters;
-  export = ImageAngleParameters;
-}
-
-declare module "esri/rest/support/ImageAngleResult" {
-  import ImageAngleResult = __esri.ImageAngleResult;
-  export = ImageAngleResult;
 }
 
 declare module "esri/rest/support/ImagePixelLocationParameters" {
@@ -103223,6 +109106,21 @@ declare module "esri/rest/support/ParameterValue" {
   export = ParameterValue;
 }
 
+declare module "esri/rest/support/PointBarrier" {
+  import PointBarrier = __esri.PointBarrier;
+  export = PointBarrier;
+}
+
+declare module "esri/rest/support/PolygonBarrier" {
+  import PolygonBarrier = __esri.PolygonBarrier;
+  export = PolygonBarrier;
+}
+
+declare module "esri/rest/support/PolylineBarrier" {
+  import PolylineBarrier = __esri.PolylineBarrier;
+  export = PolylineBarrier;
+}
+
 declare module "esri/rest/support/PrintParameters" {
   import PrintParameters = __esri.PrintParameters;
   export = PrintParameters;
@@ -103258,6 +109156,11 @@ declare module "esri/rest/support/RelationshipQuery" {
   export = RelationshipQuery;
 }
 
+declare module "esri/rest/support/RouteInfo" {
+  import RouteInfo = __esri.RouteInfo;
+  export = RouteInfo;
+}
+
 declare module "esri/rest/support/RouteParameters" {
   import RouteParameters = __esri.RouteParameters;
   export = RouteParameters;
@@ -103266,6 +109169,11 @@ declare module "esri/rest/support/RouteParameters" {
 declare module "esri/rest/support/RouteResult" {
   import RouteResult = __esri.RouteResult;
   export = RouteResult;
+}
+
+declare module "esri/rest/support/RouteSolveResult" {
+  import RouteSolveResult = __esri.RouteSolveResult;
+  export = RouteSolveResult;
 }
 
 declare module "esri/rest/support/ServiceAreaParameters" {
@@ -103281,6 +109189,11 @@ declare module "esri/rest/support/ServiceAreaSolveResult" {
 declare module "esri/rest/support/StatisticDefinition" {
   import StatisticDefinition = __esri.StatisticDefinition;
   export = StatisticDefinition;
+}
+
+declare module "esri/rest/support/Stop" {
+  import Stop = __esri.Stop;
+  export = Stop;
 }
 
 declare module "esri/rest/support/TopFeaturesQuery" {
@@ -103401,6 +109314,11 @@ declare module "esri/symbols/LineSymbol3DLayer" {
 declare module "esri/symbols/LineSymbolMarker" {
   import LineSymbolMarker = __esri.LineSymbolMarker;
   export = LineSymbolMarker;
+}
+
+declare module "esri/symbols/LineStyleMarker3D" {
+  import LineStyleMarker3D = __esri.LineStyleMarker3D;
+  export = LineStyleMarker3D;
 }
 
 declare module "esri/symbols/MarkerSymbol" {
@@ -103758,6 +109676,11 @@ declare module "esri/tasks/support/RouteResult" {
   export = supportRouteResult;
 }
 
+declare module "esri/tasks/support/RouteSolveResult" {
+  import supportRouteSolveResult = __esri.supportRouteSolveResult;
+  export = supportRouteSolveResult;
+}
+
 declare module "esri/tasks/support/ServiceAreaParameters" {
   import supportServiceAreaParameters = __esri.supportServiceAreaParameters;
   export = supportServiceAreaParameters;
@@ -103813,9 +109736,29 @@ declare module "esri/views/2d/ViewState" {
   export = ViewState;
 }
 
-declare module "esri/views/3d/environment/SunnyWeather" {
-  import SunnyWeather = __esri.SunnyWeather;
-  export = SunnyWeather;
+declare module "esri/views/3d/analysis/AreaMeasurementAnalysisView3D" {
+  import AreaMeasurementAnalysisView3D = __esri.AreaMeasurementAnalysisView3D;
+  export = AreaMeasurementAnalysisView3D;
+}
+
+declare module "esri/views/3d/analysis/DirectLineMeasurementAnalysisView3D" {
+  import DirectLineMeasurementAnalysisView3D = __esri.DirectLineMeasurementAnalysisView3D;
+  export = DirectLineMeasurementAnalysisView3D;
+}
+
+declare module "esri/views/3d/analysis/LineOfSightAnalysisView3D" {
+  import LineOfSightAnalysisView3D = __esri.LineOfSightAnalysisView3D;
+  export = LineOfSightAnalysisView3D;
+}
+
+declare module "esri/views/3d/analysis/LineOfSightAnalysisResult" {
+  import LineOfSightAnalysisResult = __esri.LineOfSightAnalysisResult;
+  export = LineOfSightAnalysisResult;
+}
+
+declare module "esri/views/3d/analysis/SliceAnalysisView3D" {
+  import SliceAnalysisView3D = __esri.SliceAnalysisView3D;
+  export = SliceAnalysisView3D;
 }
 
 declare module "esri/views/3d/environment/CloudyWeather" {
@@ -103823,14 +109766,29 @@ declare module "esri/views/3d/environment/CloudyWeather" {
   export = CloudyWeather;
 }
 
+declare module "esri/views/3d/environment/FoggyWeather" {
+  import FoggyWeather = __esri.FoggyWeather;
+  export = FoggyWeather;
+}
+
 declare module "esri/views/3d/environment/RainyWeather" {
   import RainyWeather = __esri.RainyWeather;
   export = RainyWeather;
 }
 
-declare module "esri/views/3d/environment/FoggyWeather" {
-  import FoggyWeather = __esri.FoggyWeather;
-  export = FoggyWeather;
+declare module "esri/views/3d/environment/SunnyWeather" {
+  import SunnyWeather = __esri.SunnyWeather;
+  export = SunnyWeather;
+}
+
+declare module "esri/views/3d/environment/SunLighting" {
+  import SunLighting = __esri.SunLighting;
+  export = SunLighting;
+}
+
+declare module "esri/views/3d/environment/VirtualLighting" {
+  import VirtualLighting = __esri.VirtualLighting;
+  export = VirtualLighting;
 }
 
 declare module "esri/views/BasemapView" {
@@ -104323,6 +110281,16 @@ declare module "esri/widgets/Editor" {
   export = Editor;
 }
 
+declare module "esri/widgets/Editor/CreateFeaturesWorkflow" {
+  import CreateFeaturesWorkflow = __esri.CreateFeaturesWorkflow;
+  export = CreateFeaturesWorkflow;
+}
+
+declare module "esri/widgets/Editor/CreateFeaturesWorkflowData" {
+  import CreateFeaturesWorkflowData = __esri.CreateFeaturesWorkflowData;
+  export = CreateFeaturesWorkflowData;
+}
+
 declare module "esri/widgets/Editor/CreateWorkflow" {
   import CreateWorkflow = __esri.CreateWorkflow;
   export = CreateWorkflow;
@@ -104739,8 +110707,8 @@ declare module "esri/widgets/Slice" {
 }
 
 declare module "esri/widgets/Slice/SlicePlane" {
-  import SlicePlane = __esri.SlicePlane;
-  export = SlicePlane;
+  import SliceSlicePlane = __esri.SliceSlicePlane;
+  export = SliceSlicePlane;
 }
 
 declare module "esri/widgets/Slice/SliceViewModel" {
@@ -104923,6 +110891,16 @@ declare module "esri/widgets/UtilityNetworkTrace/UtilityNetworkTraceViewModel" {
   export = UtilityNetworkTraceViewModel;
 }
 
+declare module "esri/widgets/Weather" {
+  import Weather = __esri.Weather;
+  export = Weather;
+}
+
+declare module "esri/widgets/Weather/WeatherViewModel" {
+  import WeatherViewModel = __esri.WeatherViewModel;
+  export = WeatherViewModel;
+}
+
 declare module "esri/widgets/Widget" {
   import Widget = __esri.Widget;
   export = Widget;
@@ -105073,11 +111051,6 @@ declare module "esri/views/DOMContainer" {
   export = DOMContainer;
 }
 
-declare module "esri/views/MapViewBase" {
-  import MapViewBase = __esri.MapViewBase;
-  export = MapViewBase;
-}
-
 declare module "esri/widgets/FeatureTable/Grid/Column" {
   import Column = __esri.Column;
   export = Column;
@@ -105093,9 +111066,9 @@ declare module "esri/widgets/support/GoTo" {
   export = GoTo;
 }
 
-declare module "esri/widgets/support/MomentElementViewModel" {
-  import MomentElementViewModel = __esri.MomentElementViewModel;
-  export = MomentElementViewModel;
+declare module "esri/widgets/support/DateTimeElementViewModel" {
+  import DateTimeElementViewModel = __esri.DateTimeElementViewModel;
+  export = DateTimeElementViewModel;
 }
 
 declare module "esri/config" {
@@ -105116,6 +111089,16 @@ declare module "esri/core/lang" {
 declare module "esri/core/promiseUtils" {
   import promiseUtils = __esri.promiseUtils;
   export = promiseUtils;
+}
+
+declare module "esri/core/quantity" {
+  import quantity = __esri.quantity;
+  export = quantity;
+}
+
+declare module "esri/core/reactiveUtils" {
+  import reactiveUtils = __esri.reactiveUtils;
+  export = reactiveUtils;
 }
 
 declare module "esri/core/scheduling" {
@@ -105373,6 +111356,11 @@ declare module "esri/smartMapping/raster/renderers/colormap" {
   export = colormap;
 }
 
+declare module "esri/smartMapping/raster/renderers/flow" {
+  import flow = __esri.flow;
+  export = flow;
+}
+
 declare module "esri/smartMapping/raster/renderers/rgb" {
   import rgb = __esri.rgb;
   export = rgb;
@@ -105488,6 +111476,11 @@ declare module "esri/smartMapping/statistics/support/ageUtils" {
   export = ageUtils;
 }
 
+declare module "esri/smartMapping/statistics/support/predominanceUtils" {
+  import predominanceUtils = __esri.predominanceUtils;
+  export = predominanceUtils;
+}
+
 declare module "esri/smartMapping/statistics/uniqueValues" {
   import uniqueValues = __esri.uniqueValues;
   export = uniqueValues;
@@ -105501,6 +111494,11 @@ declare module "esri/smartMapping/symbology/color" {
 declare module "esri/smartMapping/symbology/dotDensity" {
   import symbologyDotDensity = __esri.symbologyDotDensity;
   export = symbologyDotDensity;
+}
+
+declare module "esri/smartMapping/symbology/flow" {
+  import symbologyFlow = __esri.symbologyFlow;
+  export = symbologyFlow;
 }
 
 declare module "esri/smartMapping/symbology/heatmap" {

@@ -2688,7 +2688,7 @@ declare namespace __esri {
      */
     editable: boolean;
     /**
-     * A reference to an Arcade expression that returns a boolean value.
+     * A reference to the [name](https://developers.arcgis.com/javascript/latest/api-reference/esri-form-ExpressionInfo.html#name) of an [Arcade](https://developers.arcgis.com/javascript/latest/arcade/) expression defined in the [expressionInfos](https://developers.arcgis.com/javascript/latest/api-reference/esri-form-FormTemplate.html#expressionInfos) of the FormTemplate.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-form-elements-FieldElement.html#editableExpression)
      */
@@ -2731,7 +2731,7 @@ declare namespace __esri {
      */
     readonly type: "field";
     /**
-     * A reference to an Arcade expression that returns a date, number, or string value.
+     * A reference to the [name](https://developers.arcgis.com/javascript/latest/api-reference/esri-form-ExpressionInfo.html#name) of an [Arcade](https://developers.arcgis.com/javascript/latest/arcade/) expression defined in the [expressionInfos](https://developers.arcgis.com/javascript/latest/api-reference/esri-form-FormTemplate.html#expressionInfos) of the FormTemplate.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-form-elements-FieldElement.html#valueExpression)
      */
@@ -2775,7 +2775,7 @@ declare namespace __esri {
      */
     editable?: boolean;
     /**
-     * A reference to an Arcade expression that returns a boolean value.
+     * A reference to the [name](https://developers.arcgis.com/javascript/latest/api-reference/esri-form-ExpressionInfo.html#name) of an [Arcade](https://developers.arcgis.com/javascript/latest/arcade/) expression defined in the [expressionInfos](https://developers.arcgis.com/javascript/latest/api-reference/esri-form-FormTemplate.html#expressionInfos) of the FormTemplate.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-form-elements-FieldElement.html#editableExpression)
      */
@@ -2812,7 +2812,7 @@ declare namespace __esri {
      */
     requiredExpression?: string;
     /**
-     * A reference to an Arcade expression that returns a date, number, or string value.
+     * A reference to the [name](https://developers.arcgis.com/javascript/latest/api-reference/esri-form-ExpressionInfo.html#name) of an [Arcade](https://developers.arcgis.com/javascript/latest/arcade/) expression defined in the [expressionInfos](https://developers.arcgis.com/javascript/latest/api-reference/esri-form-FormTemplate.html#expressionInfos) of the FormTemplate.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-form-elements-FieldElement.html#valueExpression)
      */
@@ -3375,7 +3375,7 @@ declare namespace __esri {
      */
     elements: Element[];
     /**
-     * An array of objects or [ExpressionInfo[]](https://developers.arcgis.com/javascript/latest/api-reference/esri-form-ExpressionInfo.html) that reference [Arcade](https://developers.arcgis.com/javascript/latest/arcade/) expressions following the specification defined by the [Constraint Profile](https://developers.arcgis.com/javascript/latest/arcade/#forms).
+     * An array of objects or [ExpressionInfo[]](https://developers.arcgis.com/javascript/latest/api-reference/esri-form-ExpressionInfo.html) that reference [Arcade](https://developers.arcgis.com/javascript/latest/arcade/) expressions following the specification defined by the [Constraint Profile](https://developers.arcgis.com/javascript/latest/arcade/#constraint) or the [Form Calculation Profile](https://developers.arcgis.com/javascript/latest/arcade/#form-calculation).
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-form-FormTemplate.html#expressionInfos)
      */
@@ -3423,7 +3423,7 @@ declare namespace __esri {
      */
     elements?: ElementProperties[];
     /**
-     * An array of objects or [ExpressionInfo[]](https://developers.arcgis.com/javascript/latest/api-reference/esri-form-ExpressionInfo.html) that reference [Arcade](https://developers.arcgis.com/javascript/latest/arcade/) expressions following the specification defined by the [Constraint Profile](https://developers.arcgis.com/javascript/latest/arcade/#forms).
+     * An array of objects or [ExpressionInfo[]](https://developers.arcgis.com/javascript/latest/api-reference/esri-form-ExpressionInfo.html) that reference [Arcade](https://developers.arcgis.com/javascript/latest/arcade/) expressions following the specification defined by the [Constraint Profile](https://developers.arcgis.com/javascript/latest/arcade/#constraint) or the [Form Calculation Profile](https://developers.arcgis.com/javascript/latest/arcade/#form-calculation).
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-form-FormTemplate.html#expressionInfos)
      */
@@ -10897,47 +10897,47 @@ declare namespace __esri {
    */
   export interface EditsResult extends Object {
     /**
-     * An array of successfully added features.
+     * Result of adding features.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#EditsResult)
      */
-    addedFeatures: FeatureEditResult[];
+    addFeatureResults: FeatureEditResult[];
     /**
-     * An array of successfully updated features.
+     * Result of updating features.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#EditsResult)
      */
-    updatedFeatures: FeatureEditResult[];
+    updateFeatureResults: FeatureEditResult[];
     /**
-     * An array of successfully deleted features.
+     * Result of deleting features.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#EditsResult)
      */
-    deletedFeatures: FeatureEditResult[];
+    deleteFeatureResults: FeatureEditResult[];
     /**
-     * An array of successfully added attachments.
+     * Result of adding attachments.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#EditsResult)
      */
-    addedAttachments: FeatureEditResult[];
+    addAttachmentResults: FeatureEditResult[];
     /**
-     * An array of successfully updated attachments.
+     * Result of updating attachments.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#EditsResult)
      */
-    updatedAttachments: FeatureEditResult[];
+    updateAttachmentResults: FeatureEditResult[];
     /**
-     * An array of successfully deleted attachments.
+     * Result of deleting attachments.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#EditsResult)
      */
-    deletedAttachments: FeatureEditResult[];
+    deleteAttachmentResults: FeatureEditResult[];
     /**
      * Edited features as result of editing a feature that participates in composite relationships in a database.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#EditsResult)
      */
-    editedFeatures?: EditedFeatureResult[];
+    editedFeatureResults?: EditedFeatureResult[];
     /**
      * The time edits were applied to the feature service.
      *
@@ -16707,7 +16707,7 @@ declare namespace __esri {
 
   interface RouteLayerConstructor {
     /**
-     * RouteLayer is a layer for solving advanced routing problems.
+     * RouteLayer is a layer for visualizing and solving routes.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-RouteLayer.html)
      */
@@ -29514,7 +29514,7 @@ declare namespace __esri {
     /**
      * A helper function that returns an instance of the portal's [ClosestFacilityTask](https://developers.arcgis.com/javascript/latest/api-reference/esri-tasks-ClosestFacilityTask.html) [helper service](https://enterprise.arcgis.com/en/portal/latest/administer/windows/about-utility-services.htm).
      *
-     * @deprecated since version 4.21.
+     * @deprecated since version 4.21. Use {@link module:esri/rest/closestFacility} with [helperServices](#helperServices) instead.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-portal-Portal.html#createClosestFacilityTask)
      */
@@ -29528,7 +29528,7 @@ declare namespace __esri {
     /**
      * A helper function that returns an instance of the portal's [GeometryService](https://developers.arcgis.com/javascript/latest/api-reference/esri-tasks-GeometryService.html) [helper service](https://enterprise.arcgis.com/en/portal/latest/administer/windows/about-utility-services.htm).
      *
-     * @deprecated since version 4.21.
+     * @deprecated since version 4.21. Use {@link module:esri/rest/geometryService} with [helperServices](#helperServices) instead.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-portal-Portal.html#createGeometryService)
      */
@@ -29536,7 +29536,7 @@ declare namespace __esri {
     /**
      * A helper function that returns an instance of the portal's [PrintTask](https://developers.arcgis.com/javascript/latest/api-reference/esri-tasks-PrintTask.html) [helper service](https://enterprise.arcgis.com/en/portal/latest/administer/windows/about-utility-services.htm).
      *
-     * @deprecated since version 4.21.
+     * @deprecated since version 4.21. Use {@link module:esri/rest/print} with [helperServices](#helperServices) instead.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-portal-Portal.html#createPrintTask)
      */
@@ -29544,7 +29544,7 @@ declare namespace __esri {
     /**
      * A helper function that returns an instance of the portal's [RouteTask](https://developers.arcgis.com/javascript/latest/api-reference/esri-tasks-RouteTask.html) [helper service](https://enterprise.arcgis.com/en/portal/latest/administer/windows/about-utility-services.htm).
      *
-     * @deprecated since version 4.21.
+     * @deprecated since version 4.21. Use {@link module:esri/rest/route} with [helperServices](#helperServices) instead.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-portal-Portal.html#createRouteTask)
      */
@@ -29552,7 +29552,7 @@ declare namespace __esri {
     /**
      * A helper function that returns an instance of the portal's [ServiceAreaTask](https://developers.arcgis.com/javascript/latest/api-reference/esri-tasks-ServiceAreaTask.html) [helper service](https://enterprise.arcgis.com/en/portal/latest/administer/windows/about-utility-services.htm).
      *
-     * @deprecated since version 4.21.
+     * @deprecated since version 4.21. Use {@link module:esri/rest/serviceArea} with [helperServices](#helperServices) instead.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-portal-Portal.html#createServiceAreaTask)
      */
@@ -30679,7 +30679,10 @@ declare namespace __esri {
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-portal-PortalItem.html#fetchResources)
      */
-    fetchResources(params?: FetchResourcesParams, options?: PortalItemFetchResourcesOptions): FetchResourcesResult;
+    fetchResources(
+      params?: FetchResourcesParams,
+      options?: PortalItemFetchResourcesOptions
+    ): Promise<FetchResourcesResult>;
     /**
      * Get the URL to the thumbnail image for the item.
      *
@@ -36235,6 +36238,12 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-request.html#RequestOptions)
      */
     useProxy?: boolean;
+    /**
+     * Indicates if cross-site `Access-Control` requests should use credentials.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-request.html#RequestOptions)
+     */
+    withCredentials?: boolean;
   }
 
   /**
@@ -82459,7 +82468,7 @@ declare namespace __esri {
      */
     readonly state: "disabled" | "ready";
     /**
-     * An array of graphics that define the stop locations along the route.
+     * A [Collection](https://developers.arcgis.com/javascript/latest/api-reference/esri-core-Collection.html) of [Stop](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-Stop.html)s that define the stop locations along the route.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Directions-DirectionsViewModel.html#stops)
      */
@@ -82599,11 +82608,15 @@ declare namespace __esri {
      */
     selectedTravelMode?: TravelModeProperties;
     /**
-     * An array of graphics that define the stop locations along the route.
+     * A [Collection](https://developers.arcgis.com/javascript/latest/api-reference/esri-core-Collection.html) of [Stop](https://developers.arcgis.com/javascript/latest/api-reference/esri-rest-support-Stop.html)s that define the stop locations along the route.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Directions-DirectionsViewModel.html#stops)
      */
-    stops?: CollectionProperties<StopProperties> | CollectionProperties<GraphicProperties>;
+    stops?:
+      | CollectionProperties<StopProperties>
+      | CollectionProperties<GraphicProperties>
+      | GraphicProperties[]
+      | StopProperties[];
     /**
      * The default stop symbols used to display locations between the origin and final destination.
      *
@@ -86276,6 +86289,7 @@ declare namespace __esri {
      */
     valid: boolean;
 
+    _getCompiledExpression(nameOrExpression: void): any;
     /**
      * Convenience method to find input fields.
      *
@@ -87334,6 +87348,12 @@ declare namespace __esri {
      */
     clearSelection(): void;
     /**
+     * Clears the current [filterBySelection](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable-FeatureTableViewModel.html#filterBySelection) so that the table displays all of the table rows.
+     *
+     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable-FeatureTableViewModel.html#clearSelectionFilter)
+     */
+    clearSelectionFilter(): void;
+    /**
      * Unselects the specified rows within the table.
      *
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable-FeatureTableViewModel.html#deselectRows)
@@ -87381,12 +87401,6 @@ declare namespace __esri {
      * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable-FeatureTableViewModel.html#selectRows)
      */
     selectRows(params: number | Graphic | (number | Graphic)[]): void;
-    /**
-     * Clears the current [filterBySelection](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable-FeatureTableViewModel.html#filterBySelection) so that the table displays all of the table rows.
-     *
-     * [Read more...](https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-FeatureTable-FeatureTableViewModel.html#zoomToSelection)
-     */
-    zoomToSelection(): void;
     /**
      * Zooms the view to the extent of the current row selection.
      *

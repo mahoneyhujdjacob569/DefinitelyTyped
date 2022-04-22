@@ -1,4 +1,4 @@
-// For Library Version: 1.100.0
+// For Library Version: 1.101.0
 
 declare module "sap/f/library" {
   export interface IShellBar {
@@ -16379,9 +16379,9 @@ declare module "sap/m/Dialog" {
    * 	 - If the `contentWidth` and/or `contentHeight` properties are set, the Dialog will try to fill those
    * 			sizes.
    * 	 - If there is no specific sizing, the Dialog will try to adjust its size to its content.  When
-   * 			using the `sap.m.Dialog` in SAP Quartz themes, the breakpoints and layout paddings could be determined
-   * 			by the Dialog's width. To enable this concept and add responsive paddings to an element of the Dialog
-   * 			control, you have to add the following classes depending on your use case: `sapUiResponsivePadding--header`,
+   * 			using the `sap.m.Dialog` in SAP Quartz and Horizon themes, the breakpoints and layout paddings could
+   * 			be determined by the Dialog's width. To enable this concept and add responsive paddings to an element
+   * 			of the Dialog control, you have to add the following classes depending on your use case: `sapUiResponsivePadding--header`,
    * 			`sapUiResponsivePadding--subHeader`, `sapUiResponsivePadding--content`, `sapUiResponsivePadding--footer`.
    * 			Smartphones: If the Dialog has one or two actions, they will cover the entire footer. If there are more
    * 			actions, they will overflow. Tablets: The action buttons in the toolbar are **right-aligned**. Use **cozy**
@@ -27694,9 +27694,10 @@ declare module "sap/m/IconTabBar" {
    * 	 - On desktop, tabs can be dragged and dropped (property `enableTabReordering`).
    * 	 - If you have a large number of tabs, only the tabs that can fit on screen will be visible. All other
    * 			tabs that can't fit on the screen are available in an overflow tab "More".  When using the `sap.m.IconTabBar`
-   * 			in SAP Quartz themes, the breakpoints and layout paddings could be determined by the Icon Tab Bar's width.
-   * 			To enable this concept and add responsive paddings to an element of the Icon Tab Bar control, you have
-   * 			to add the following classes depending on your use case: `sapUiResponsivePadding--header`, `sapUiResponsivePadding--content`.
+   * 			in SAP Quartz and Horizon themes, the breakpoints and layout paddings could be determined by the Icon
+   * 			Tab Bar's width. To enable this concept and add responsive paddings to an element of the Icon Tab Bar
+   * 			control, you have to add the following classes depending on your use case: `sapUiResponsivePadding--header`,
+   * 			`sapUiResponsivePadding--content`.
    */
   export default class IconTabBar
     extends Control
@@ -30165,6 +30166,13 @@ declare module "sap/m/IllustratedMessage" {
      * Destroys all the additionalContent in the aggregation {@link #getAdditionalContent additionalContent}.
      */
     destroyAdditionalContent(): this;
+    /**
+     * @SINCE 1.101
+     *
+     * See:
+     * 	sap.ui.core.Control#getAccessibilityInfo
+     */
+    getAccessibilityInfo(): object;
     /**
      * @SINCE 1.98.0
      *
@@ -38668,6 +38676,12 @@ declare module "sap/m/ListBase" {
      */
     destroyItems(): this;
     /**
+     * @SINCE 1.101
+     *
+     * Destroys the noData in the aggregation {@link #getNoData noData}.
+     */
+    destroyNoData(): this;
+    /**
      * Destroys the swipeContent in the aggregation {@link #getSwipeContent swipeContent}.
      */
     destroySwipeContent(): this;
@@ -39281,9 +39295,21 @@ declare module "sap/m/ListBase" {
      */
     getMultiSelectMode(): MultiSelectMode | keyof typeof MultiSelectMode;
     /**
+     * @SINCE 1.101
+     *
+     * Gets content of aggregation {@link #getNoData noData}.
+     *
+     * Defines the custom visualization if there is no data available. **Note:** If both a `noDataText` property
+     * and a `noData` aggregation are provided, the `noData` aggregation takes priority. If the `noData` aggregation
+     * is undefined or set to null, the `noDataText` property is used instead.
+     */
+    getNoData(): Control | string;
+    /**
      * Gets current value of property {@link #getNoDataText noDataText}.
      *
-     * This text is displayed when the control contains no items.
+     * This text is displayed if the control contains no items. **Note:** If both a `noDataText` property and
+     * a `noData` aggregation are provided, the `noData` aggregation takes priority. If the `noData` aggregation
+     * is undefined or set to null, the `noDataText` property is used instead.
      */
     getNoDataText(): string;
     /**
@@ -39802,9 +39828,22 @@ declare module "sap/m/ListBase" {
       sMultiSelectMode?: MultiSelectMode | keyof typeof MultiSelectMode
     ): this;
     /**
+     * @SINCE 1.101
+     *
+     * Sets the aggregated {@link #getNoData noData}.
+     */
+    setNoData(
+      /**
+       * The noData to set
+       */
+      vNoData: Control | string
+    ): this;
+    /**
      * Sets a new value for property {@link #getNoDataText noDataText}.
      *
-     * This text is displayed when the control contains no items.
+     * This text is displayed if the control contains no items. **Note:** If both a `noDataText` property and
+     * a `noData` aggregation are provided, the `noData` aggregation takes priority. If the `noData` aggregation
+     * is undefined or set to null, the `noDataText` property is used instead.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      */
@@ -40042,7 +40081,9 @@ declare module "sap/m/ListBase" {
     showUnread?: boolean | PropertyBindingInfo;
 
     /**
-     * This text is displayed when the control contains no items.
+     * This text is displayed if the control contains no items. **Note:** If both a `noDataText` property and
+     * a `noData` aggregation are provided, the `noData` aggregation takes priority. If the `noData` aggregation
+     * is undefined or set to null, the `noDataText` property is used instead.
      */
     noDataText?: string | PropertyBindingInfo;
 
@@ -40220,6 +40261,15 @@ declare module "sap/m/ListBase" {
      * Defines the context menu of the items.
      */
     contextMenu?: IContextMenu;
+
+    /**
+     * @SINCE 1.101
+     *
+     * Defines the custom visualization if there is no data available. **Note:** If both a `noDataText` property
+     * and a `noData` aggregation are provided, the `noData` aggregation takes priority. If the `noData` aggregation
+     * is undefined or set to null, the `noDataText` property is used instead.
+     */
+    noData?: string | Control | PropertyBindingInfo;
 
     /**
      * @SINCE 1.28.0
@@ -42113,6 +42163,10 @@ declare module "sap/m/MenuButton" {
      *
      * Defines the icon to be displayed as a graphical element within the button. It can be an image or an icon
      * from the icon font.
+     *
+     * Note: If only an icon (without text) is provided when `buttonMode` is set to `Split`, please provide
+     * icons for all menu items. Otherwise the action button will be displayed with no icon or text after item
+     * selection since there is not enough space for a text.
      */
     getIcon(): URI;
     /**
@@ -42270,6 +42324,10 @@ declare module "sap/m/MenuButton" {
      *
      * Defines the icon to be displayed as a graphical element within the button. It can be an image or an icon
      * from the icon font.
+     *
+     * Note: If only an icon (without text) is provided when `buttonMode` is set to `Split`, please provide
+     * icons for all menu items. Otherwise the action button will be displayed with no icon or text after item
+     * selection since there is not enough space for a text.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      */
@@ -42447,6 +42505,10 @@ declare module "sap/m/MenuButton" {
     /**
      * Defines the icon to be displayed as a graphical element within the button. It can be an image or an icon
      * from the icon font.
+     *
+     * Note: If only an icon (without text) is provided when `buttonMode` is set to `Split`, please provide
+     * icons for all menu items. Otherwise the action button will be displayed with no icon or text after item
+     * selection since there is not enough space for a text.
      */
     icon?: URI | PropertyBindingInfo;
 
@@ -43050,10 +43112,10 @@ declare module "sap/m/MessageBox" {
    * ```
    *
    *
-   * When using the `sap.m.MessageBox` in SAP Quartz themes, the breakpoints and layout paddings could be
-   * determined by the MessageBox' width. To enable this concept and add responsive paddings to an element
-   * of the MessageBox control, you have to add the following classes depending on your use case: `sapUiResponsivePadding--header`,
-   * `sapUiResponsivePadding--content`, `sapUiResponsivePadding--footer`.
+   * When using the `sap.m.MessageBox` in SAP Quartz and Horizon themes, the breakpoints and layout paddings
+   * could be determined by the MessageBox' width. To enable this concept and add responsive paddings to an
+   * element of the MessageBox control, you have to add the following classes depending on your use case:
+   * `sapUiResponsivePadding--header`, `sapUiResponsivePadding--content`, `sapUiResponsivePadding--footer`.
    * See:
    * 	{@link fiori:https://experience.sap.com/fiori-design-web/message-box/ Message Box}
    */
@@ -49453,14 +49515,14 @@ declare module "sap/m/NavContainer" {
       /**
        * The screen to which drilldown should happen. The ID or the control itself can be given.
        */
-      pageId: string,
+      vPageIdOrControl: string,
       /**
        * The type of the transition/animation to apply. Options are "slide" (horizontal movement from the right),
        * "baseSlide", "fade", "flip", and "show" and the names of any registered custom transitions.
        *
        * None of the standard transitions is currently making use of any given transition parameters.
        */
-      transitionName?: string,
+      sTransitionName?: string,
       /**
        * Since version 1.7.1. This optional object can carry any payload data which should be made available to
        * the target page. The "BeforeShow" event on the target page will contain this data object as "data" property.
@@ -49468,15 +49530,15 @@ declare module "sap/m/NavContainer" {
        * the target page, it can fill this object and the target page itself (or a listener on it) can take over
        * the initialization, using the given data.
        *
-       * When the `oTransitionParameters` parameter is used, this `data` parameter must also be given (either
+       * When the `oTransitionParameters` parameter is used, this `oData` parameter must also be given (either
        * as object or as `null` or `undefined`) in order to have a proper parameter order.
        */
-      data?: object,
+      oData?: object,
       /**
        * Since version 1.7.1. This optional object can contain additional information for the transition function,
        * like the DOM element which triggered the transition or the desired transition duration.
        *
-       * For a proper parameter order, the `data` parameter must be given when the `oTransitionParameters` parameter
+       * For a proper parameter order, the `oData` parameter must be given when the `oTransitionParameters` parameter
        * is used (it can be given as `null` or `undefined`).
        *
        * NOTE: it depends on the transition function how the object should be structured and which parameters
@@ -58019,6 +58081,13 @@ declare module "sap/m/p13n/SortPanel" {
     /* was: sap.m.p13n.QueryPanel */ extends Object {
     /**
      * Constructor for a new `SortPanel`.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     *
+     * This class does not have its own settings, but all settings applicable to the base type {@link sap.m.p13n.QueryPanel#constructor
+     * sap.m.p13n.QueryPanel} can be used.
      */
     constructor(
       /**
@@ -58028,6 +58097,13 @@ declare module "sap/m/p13n/SortPanel" {
     );
     /**
      * Constructor for a new `SortPanel`.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     *
+     * This class does not have its own settings, but all settings applicable to the base type {@link sap.m.p13n.QueryPanel#constructor
+     * sap.m.p13n.QueryPanel} can be used.
      */
     constructor(
       /**
@@ -82906,6 +82982,8 @@ declare module "sap/m/Select" {
      * 	 -  If invalid or none `selectedKey` is used, the first item is being selected.
      * 	 -  Invalid or missing `selectedKey` leads to severe functional issues in `sap.ui.table.Table`, when
      * 			the `sap.m.Select` is used inside a `sap.ui.table.Table` column.
+     * 	 -  If an item with the default key exists and we try to select it, it happens only if the `forceSelection`
+     * 			property is set to `true`.
      *
      * Default value is `empty string`.
      */
@@ -83291,8 +83369,8 @@ declare module "sap/m/Select" {
        * `sKey` is an empty string `""` or `undefined`, the value of `sKey` is changed to match the `key` of the
        * first enabled item and the first enabled item is selected (if any items exist).
        *
-       * In the case that an item has the default key value and `forceSelection` property is set to `true`, it
-       * is selected instead. If duplicate keys exist, the first item matching the key is selected.
+       * If an item with the default key exists and we try to select it, it happens only if the `forceSelection`
+       * property is set to `true`. If duplicate keys exist, the first item matching the key is selected.
        */
       sKey: string
     ): this;
@@ -83490,6 +83568,8 @@ declare module "sap/m/Select" {
      * 	 -  If invalid or none `selectedKey` is used, the first item is being selected.
      * 	 -  Invalid or missing `selectedKey` leads to severe functional issues in `sap.ui.table.Table`, when
      * 			the `sap.m.Select` is used inside a `sap.ui.table.Table` column.
+     * 	 -  If an item with the default key exists and we try to select it, it happens only if the `forceSelection`
+     * 			property is set to `true`.
      */
     selectedKey?: string | PropertyBindingInfo;
 
@@ -83720,9 +83800,9 @@ declare module "sap/m/SelectDialog" {
    * 			we recommend setting the `growing` property to `false`. Responsive Behavior:
    * 	 -  On phones, the select dialog takes up the whole screen.
    * 	 -  On desktop and tablet devices, the select dialog appears as a popover.   When using the `sap.m.SelectDialog`
-   * 			in SAP Quartz themes, the breakpoints and layout paddings could be determined by the dialog's width.
-   * 			To enable this concept and add responsive paddings to an element of the control, you have to add the
-   * 			following classes depending on your use case: `sapUiResponsivePadding--header`, `sapUiResponsivePadding--subHeader`,
+   * 			in SAP Quartz and Horizon themes, the breakpoints and layout paddings could be determined by the dialog's
+   * 			width. To enable this concept and add responsive paddings to an element of the control, you have to add
+   * 			the following classes depending on your use case: `sapUiResponsivePadding--header`, `sapUiResponsivePadding--subHeader`,
    * 			`sapUiResponsivePadding--content`, `sapUiResponsivePadding--footer`.
    */
   export default class SelectDialog extends SelectDialogBase {
@@ -104881,10 +104961,11 @@ declare module "sap/m/TableSelectDialog" {
    * 			only in desktop mode. For more information on current restrictions, you can refer to the {@link sap.m.ListBase
    * 			sap.m.ListBase} `sticky` property.  Responsive Behavior:
    * 	 - On smaller screens, the columns of the table wrap and build a list that shows all the information.
-   * 			 When using the `sap.m.TableSelectDialog` in SAP Quartz themes, the breakpoints and layout paddings
-   * 			could be determined by the dialog's width. To enable this concept and add responsive paddings to an element
-   * 			of the control, you have to add the following classes depending on your use case: `sapUiResponsivePadding--header`,
-   * 			`sapUiResponsivePadding--subHeader`, `sapUiResponsivePadding--content`, `sapUiResponsivePadding--footer`.
+   * 			 When using the `sap.m.TableSelectDialog` in SAP Quartz and Horizon themes, the breakpoints and
+   * 			layout paddings could be determined by the dialog's width. To enable this concept and add responsive
+   * 			paddings to an element of the control, you have to add the following classes depending on your use case:
+   * 			`sapUiResponsivePadding--header`, `sapUiResponsivePadding--subHeader`, `sapUiResponsivePadding--content`,
+   * 			`sapUiResponsivePadding--footer`.
    */
   export default class TableSelectDialog extends SelectDialogBase {
     /**
@@ -108416,10 +108497,6 @@ declare module "sap/m/TimePicker" {
      * Called after the clock picker appears.
      */
     onAfterOpen(): void;
-    /**
-     * Called before the clock picker closes.
-     */
-    onBeforeClose(): void;
     /**
      * Called before the clock picker appears.
      */
@@ -114987,13 +115064,13 @@ declare module "sap/m/upload/UploadSet" {
      *
      * Retrieves the currently selected UploadSetItem.
      */
-    getSelectedItem(): /* was: sap.m.UploadSetItem */ any | null;
+    getSelectedItem(): UploadSetItem | null;
     /**
      * @SINCE 1.100.0
      *
      * Returns an array containing the selected UploadSetItems.
      */
-    getSelectedItems(): /* was: sap.m.UploadSetItem */ any[];
+    getSelectedItems(): UploadSetItem[];
     /**
      * Gets current value of property {@link #getShowIcons showIcons}.
      *
@@ -115363,7 +115440,7 @@ declare module "sap/m/upload/UploadSet" {
       /**
        * The item whose selection is to be changed. This parameter is mandatory.
        */
-      uploadSetItem: /* was: sap.m.UploadSetItem */ any,
+      uploadSetItem: UploadSetItem,
       /**
        * The selection state of the item.
        */
@@ -122883,6 +122960,55 @@ declare module "sap/m/Wizard" {
       oListener?: object
     ): this;
     /**
+     * @SINCE 1.101
+     *
+     * Attaches event handler `fnFunction` to the {@link #event:navigationChange navigationChange} event of
+     * this `sap.m.Wizard`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.Wizard` itself.
+     *
+     * This event is fired when the the current visible step is changed by either taping on the `WizardProgressNavigator`
+     * or scrolling through the steps.
+     */
+    attachNavigationChange(
+      /**
+       * An application-specific payload object that will be passed to the event handler along with the event
+       * object when firing the event
+       */
+      oData: object,
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.Wizard` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * @SINCE 1.101
+     *
+     * Attaches event handler `fnFunction` to the {@link #event:navigationChange navigationChange} event of
+     * this `sap.m.Wizard`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.Wizard` itself.
+     *
+     * This event is fired when the the current visible step is changed by either taping on the `WizardProgressNavigator`
+     * or scrolling through the steps.
+     */
+    attachNavigationChange(
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.Wizard` itself
+       */
+      oListener?: object
+    ): this;
+    /**
      * Attaches event handler `fnFunction` to the {@link #event:stepActivate stepActivate} event of this `sap.m.Wizard`.
      *
      * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
@@ -122943,6 +123069,24 @@ declare module "sap/m/Wizard" {
       oListener?: object
     ): this;
     /**
+     * @SINCE 1.101
+     *
+     * Detaches event handler `fnFunction` from the {@link #event:navigationChange navigationChange} event of
+     * this `sap.m.Wizard`.
+     *
+     * The passed function and listener object must match the ones used for event registration.
+     */
+    detachNavigationChange(
+      /**
+       * The function to be called, when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object on which the given function had to be called
+       */
+      oListener?: object
+    ): this;
+    /**
      * Detaches event handler `fnFunction` from the {@link #event:stepActivate stepActivate} event of this `sap.m.Wizard`.
      *
      * The passed function and listener object must match the ones used for event registration.
@@ -122979,6 +123123,22 @@ declare module "sap/m/Wizard" {
        * Parameters to pass along with the event
        */
       mParameters?: object
+    ): this;
+    /**
+     * @SINCE 1.101
+     *
+     * Fires event {@link #event:navigationChange navigationChange} to attached listeners.
+     */
+    fireNavigationChange(
+      /**
+       * Parameters to pass along with the event
+       */
+      mParameters?: {
+        /**
+         * The newly selected step.
+         */
+        step?: WizardStep;
+      }
     ): this;
     /**
      * Fires event {@link #event:stepActivate stepActivate} to attached listeners.
@@ -123047,7 +123207,7 @@ declare module "sap/m/Wizard" {
      */
     getProgressStep(): WizardStep;
     /**
-     * @EXPERIMENTAL (since 1.84)
+     * @SINCE 1.84
      *
      * Gets current value of property {@link #getRenderMode renderMode}.
      *
@@ -123187,7 +123347,7 @@ declare module "sap/m/Wizard" {
       sHeight?: CSSSize
     ): this;
     /**
-     * @EXPERIMENTAL (since 1.84)
+     * @SINCE 1.84
      *
      * Sets a new value for property {@link #getRenderMode renderMode}.
      *
@@ -123282,7 +123442,7 @@ declare module "sap/m/Wizard" {
       | PropertyBindingInfo;
 
     /**
-     * @EXPERIMENTAL (since 1.84)
+     * @SINCE 1.84
      *
      * Defines how the steps of the Wizard would be visualized.
      */
@@ -123308,6 +123468,14 @@ declare module "sap/m/Wizard" {
      * The StepActivated event is fired every time a new step is activated.
      */
     stepActivate?: (oEvent: Event) => void;
+
+    /**
+     * @SINCE 1.101
+     *
+     * This event is fired when the the current visible step is changed by either taping on the `WizardProgressNavigator`
+     * or scrolling through the steps.
+     */
+    navigationChange?: (oEvent: Event) => void;
 
     /**
      * The complete event is fired when the user clicks the finish button of the Wizard. The finish button is

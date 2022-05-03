@@ -1965,7 +1965,7 @@ declare namespace Office {
      *
      * **Hosts**: Excel, Outlook (in preview), PowerPoint, Word
      *
-     * `OfficeTheme` is only supported in Office on Windows.
+     * `OfficeTheme` is only supported in Office on Windows, Mac, and the web.
      */
     interface OfficeTheme {
         /**

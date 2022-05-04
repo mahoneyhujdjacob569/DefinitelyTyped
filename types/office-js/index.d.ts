@@ -543,16 +543,16 @@ declare namespace Office {
      */
      interface Actions {
         /**
-         * Associates the ID of an action with a function.
+         * Associates the ID or name of an action with a function.
          * 
-         * @param actionId The ID of an action that is defined in an extended manifest.
+         * @param actionId The ID of an action that is defined in an extended manifest or the name of the function as specified in a **FunctionName** element in the manifest.
          * @param actionFunction The function that is run when the action is invoked. 
          * 
          * @remarks
          * **Requirement set**: {@link https://docs.microsoft.com/javascript/api/requirement-sets/common/shared-runtime-requirement-sets | SharedRuntime 1.1}
          */
         associate: (actionId: string, actionFunction: (arg?: any) => void) => void;
-    }   
+    }
 	/**
      * Message used in the `onVisibilityModeChanged` invocation.
      */

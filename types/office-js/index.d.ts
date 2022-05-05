@@ -18296,7 +18296,7 @@ declare namespace OfficeExtension {
          * This statement will never contain any potentially-sensitive data and may not match the code exactly as written, 
          * but will be a close approximation.
          */
-        statements?: string;
+        statement?: string;
         /**
          * The statements that closely precede and follow the statement that caused the error, if available.
          *

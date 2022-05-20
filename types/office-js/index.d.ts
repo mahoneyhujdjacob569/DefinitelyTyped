@@ -74830,12 +74830,26 @@ declare namespace Word {
          */
         readonly contentControls: Word.ContentControlCollection;
         /**
+         * Gets the collection of endnotes in the body. Read-only.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        readonly endnotes: Word.NoteItemCollection;
+        /**
          * Gets the text format of the body. Use this to get and set font name, size, color and other properties. Read-only.
          *
          * @remarks
          * [Api set: WordApi 1.1]
          */
         readonly font: Word.Font;
+        /**
+         * Gets the collection of footnotes in the body. Read-only.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        readonly footnotes: Word.NoteItemCollection;
         /**
          * Gets the collection of InlinePicture objects in the body. The collection does not include floating images. Read-only.
          *
@@ -74933,7 +74947,7 @@ declare namespace Word {
          * @remarks
          * [Api set: WordApi 1.3]
          */
-        readonly type: Word.BodyType | "Unknown" | "MainDoc" | "Section" | "Header" | "Footer" | "TableCell";
+        readonly type: Word.BodyType | "Unknown" | "MainDoc" | "Section" | "Header" | "Footer" | "TableCell" | "Footnote" | "Endnote" | "NoteItem";
         /**
          * Sets multiple properties of an object at the same time. You can pass either a plain object with the appropriate properties, or another API object of the same type.
          * @param properties A JavaScript object with properties that are structured isomorphically to the properties of the object on which the method is called.
@@ -74949,6 +74963,13 @@ declare namespace Word {
          * [Api set: WordApi 1.1]
          */
         clear(): void;
+        /**
+         * Gets comments associated with the body.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        getComments(): Word.CommentCollection;
         /**
          * Gets an HTML representation of the body object. When rendered in a web page or HTML viewer, the formatting will be a close, but not exact, match for of the formatting of the document. This method does not return the exact same HTML for the same document on different platforms (Windows, Mac, Word on the web, etc.). If you need exact fidelity, or consistency across platforms, use `Body.getOoxml()` and convert the returned XML to HTML.
          *
@@ -74981,6 +75002,24 @@ declare namespace Word {
          * @param rangeLocation Optional. The range location must be 'Whole', 'Start', 'End', 'After', or 'Content'.
          */
         getRange(rangeLocation?: "Whole" | "Start" | "End" | "Before" | "After" | "Content"): Word.Range;
+        /**
+         * Gets reviewed text based on ChangeTrackingVersion selection.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         *
+         * @param changeTrackingVersion Optional. The value must be 'Original' or 'Current'. The default is 'Current'.
+         */
+        getReviewedText(changeTrackingVersion?: Word.ChangeTrackingVersion): OfficeExtension.ClientResult<string>;
+        /**
+         * Gets reviewed text based on ChangeTrackingVersion selection.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         *
+         * @param changeTrackingVersion Optional. The value must be 'Original' or 'Current'. The default is 'Current'.
+         */
+        getReviewedText(changeTrackingVersion?: "Original" | "Current"): OfficeExtension.ClientResult<string>;
         /**
          * Inserts a break at the specified location in the main document.
          *
@@ -75224,6 +75263,496 @@ declare namespace Word {
         toJSON(): Word.Interfaces.BodyData;
     }
     /**
+     * Represents a comment in the document.
+     *
+     * @remarks
+     * [Api set: WordApiOnline 1.1]
+     */
+    class Comment extends OfficeExtension.ClientObject {
+        /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
+        context: RequestContext;
+        /**
+         * Gets or sets the comment's content range.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        contentRange: Word.CommentContentRange;
+        /**
+         * Gets the collection of reply objects associated with the comment.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        readonly replies: Word.CommentReplyCollection;
+        /**
+         * Gets the email of the comment's author.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        readonly authorEmail: string;
+        /**
+         * Gets the name of the comment's author.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        readonly authorName: string;
+        /**
+         * Gets or sets the comment's content as plain text.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        content: string;
+        /**
+         * Gets the creation date of the comment.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        readonly creationDate: Date;
+        /**
+         * Gets the Id of the comment. Read-only.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        readonly id: string;
+        /**
+         * Gets or sets the comment thread's status. Setting to true resolves the comment thread. Getting a value of true means that the comment thread is resolved.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        resolved: boolean;
+        /**
+         * Sets multiple properties of an object at the same time. You can pass either a plain object with the appropriate properties, or another API object of the same type.
+         * @param properties A JavaScript object with properties that are structured isomorphically to the properties of the object on which the method is called.
+         * @param options Provides an option to suppress errors if the properties object tries to set any read-only properties.
+         */
+        set(properties: Interfaces.CommentUpdateData, options?: OfficeExtension.UpdateOptions): void;
+        /** Sets multiple properties on the object at the same time, based on an existing loaded object. */
+        set(properties: Word.Comment): void;
+        /**
+         * Deletes the comment and its replies.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        delete(): void;
+        /**
+         * Gets the range in the main document where the comment is on.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        getRange(): Word.Range;
+        /**
+         * Adds a new reply to the end of the comment thread.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         *
+         * @param replyText Required. Reply text.
+         */
+        reply(replyText: string): Word.CommentReply;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param options Provides options for which properties of the object to load.
+         */
+        load(options?: Word.Interfaces.CommentLoadOptions): Word.Comment;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): Word.Comment;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: {
+            select?: string;
+            expand?: string;
+        }): Word.Comment;
+        /**
+         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for `context.trackedObjects.add(thisObject)`. If you are using this object across `.sync` calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
+         */
+        track(): Word.Comment;
+        /**
+         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for `context.trackedObjects.remove(thisObject)`. Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call `context.sync()` before the memory release takes effect.
+         */
+        untrack(): Word.Comment;
+        /**
+        * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
+        * Whereas the original Word.Comment object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.CommentData`) that contains shallow copies of any loaded child properties from the original object.
+        */
+        toJSON(): Word.Interfaces.CommentData;
+    }
+    /**
+     * Contains a collection of {@link Word.Comment} objects.
+     *
+     * @remarks
+     * [Api set: WordApiOnline 1.1]
+     */
+    class CommentCollection extends OfficeExtension.ClientObject {
+        /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
+        context: RequestContext;
+        /** Gets the loaded child items in this collection. */
+        readonly items: Word.Comment[];
+        /**
+         * Gets the first comment in the collection. Throws an error if this collection is empty.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        getFirst(): Word.Comment;
+        /**
+         * Gets the first comment in the collection. If the collection is empty, returns a null object.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        getFirstOrNullObject(): Word.Comment;
+        /**
+         * Gets a comment object by its index in the collection.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         *
+         * @param index A number that identifies the index location of a comment object.
+         */
+        getItem(index: number): Word.Comment;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param options Provides options for which properties of the object to load.
+         */
+        load(options?: Word.Interfaces.CommentCollectionLoadOptions & Word.Interfaces.CollectionLoadOptions): Word.CommentCollection;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): Word.CommentCollection;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: OfficeExtension.LoadOption): Word.CommentCollection;
+        /**
+         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for `context.trackedObjects.add(thisObject)`. If you are using this object across `.sync` calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
+         */
+        track(): Word.CommentCollection;
+        /**
+         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for `context.trackedObjects.remove(thisObject)`. Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call `context.sync()` before the memory release takes effect.
+         */
+        untrack(): Word.CommentCollection;
+        /**
+        * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
+        * Whereas the original `Word.CommentCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.CommentCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
+        */
+        toJSON(): Word.Interfaces.CommentCollectionData;
+    }
+    /**
+     * @remarks
+     * [Api set: WordApiOnline 1.1]
+     */
+    class CommentContentRange extends OfficeExtension.ClientObject {
+        /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
+        context: RequestContext;
+        /**
+         * Gets or sets a value that indicates whether the comment text is bold.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        bold: boolean;
+        /**
+         * Gets the first hyperlink in the range, or sets a hyperlink on the range. All hyperlinks in the range are deleted when you set a new hyperlink on the range.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        hyperlink: string;
+        /**
+         * Checks whether the range length is zero. Read-only.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        readonly isEmpty: boolean;
+        /**
+         * Gets or sets a value that indicates whether the comment text is italicized.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        italic: boolean;
+        /**
+         * Gets or sets a value that indicates whether the comment text has a strikethrough.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        strikeThrough: boolean;
+        /**
+         * Gets the text of the comment range. Read-only.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        readonly text: string;
+        /**
+         * Gets or sets a value that indicates the comment text's underline type. 'None' if the comment text is not underlined.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        underline: Word.UnderlineType | "Mixed" | "None" | "Hidden" | "DotLine" | "Single" | "Word" | "Double" | "Thick" | "Dotted" | "DottedHeavy" | "DashLine" | "DashLineHeavy" | "DashLineLong" | "DashLineLongHeavy" | "DotDashLine" | "DotDashLineHeavy" | "TwoDotDashLine" | "TwoDotDashLineHeavy" | "Wave" | "WaveHeavy" | "WaveDouble";
+        /**
+         * Sets multiple properties of an object at the same time. You can pass either a plain object with the appropriate properties, or another API object of the same type.
+         * @param properties A JavaScript object with properties that are structured isomorphically to the properties of the object on which the method is called.
+         * @param options Provides an option to suppress errors if the properties object tries to set any read-only properties.
+         */
+        set(properties: Interfaces.CommentContentRangeUpdateData, options?: OfficeExtension.UpdateOptions): void;
+        /** Sets multiple properties on the object at the same time, based on an existing loaded object. */
+        set(properties: Word.CommentContentRange): void;
+        /**
+         * Inserts text into at the specified location.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         *
+         * @param text Required. The text to be inserted in to the CommentContentRange.
+         * @param insertLocation Required. The value must be 'After', 'Before', 'Replace', 'Start', or 'End'.
+         */
+        insertText(text: string, insertLocation: Word.InsertLocation): Word.CommentContentRange;
+        /**
+         * Inserts text into at the specified location.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         *
+         * @param text Required. The text to be inserted in to the CommentContentRange.
+         * @param insertLocation Required. The value must be 'After', 'Before', 'Replace', 'Start', or 'End'.
+         */
+        insertText(text: string, insertLocation: "Before" | "After" | "Start" | "End" | "Replace"): Word.CommentContentRange;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param options Provides options for which properties of the object to load.
+         */
+        load(options?: Word.Interfaces.CommentContentRangeLoadOptions): Word.CommentContentRange;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): Word.CommentContentRange;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: {
+            select?: string;
+            expand?: string;
+        }): Word.CommentContentRange;
+        /**
+         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for `context.trackedObjects.add(thisObject)`. If you are using this object across `.sync` calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
+         */
+        track(): Word.CommentContentRange;
+        /**
+         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for `context.trackedObjects.remove(thisObject)`. Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call `context.sync()` before the memory release takes effect.
+         */
+        untrack(): Word.CommentContentRange;
+        /**
+        * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
+        * Whereas the original Word.CommentContentRange object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.CommentContentRangeData`) that contains shallow copies of any loaded child properties from the original object.
+        */
+        toJSON(): Word.Interfaces.CommentContentRangeData;
+    }
+    /**
+     * Represents a comment reply in the document.
+     *
+     * @remarks
+     * [Api set: WordApiOnline 1.1]
+     */
+    class CommentReply extends OfficeExtension.ClientObject {
+        /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
+        context: RequestContext;
+        /**
+         * Gets or sets the commentReply's content range.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        contentRange: Word.CommentContentRange;
+        /**
+         * Gets the parent comment of this reply.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        readonly parentComment: Word.Comment;
+        /**
+         * Gets the email of the comment reply's author.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        readonly authorEmail: string;
+        /**
+         * Gets the name of the comment reply's author.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        readonly authorName: string;
+        /**
+         * Gets or sets the comment reply's content. The string is plain text.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        content: string;
+        /**
+         * Gets the creation date of the comment reply.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        readonly creationDate: Date;
+        /**
+         * Gets the Id of the comment reply. Read-only.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        readonly id: string;
+        /**
+         * Sets multiple properties of an object at the same time. You can pass either a plain object with the appropriate properties, or another API object of the same type.
+         * @param properties A JavaScript object with properties that are structured isomorphically to the properties of the object on which the method is called.
+         * @param options Provides an option to suppress errors if the properties object tries to set any read-only properties.
+         */
+        set(properties: Interfaces.CommentReplyUpdateData, options?: OfficeExtension.UpdateOptions): void;
+        /** Sets multiple properties on the object at the same time, based on an existing loaded object. */
+        set(properties: Word.CommentReply): void;
+        /**
+         * Deletes the comment reply.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        delete(): void;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param options Provides options for which properties of the object to load.
+         */
+        load(options?: Word.Interfaces.CommentReplyLoadOptions): Word.CommentReply;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): Word.CommentReply;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: {
+            select?: string;
+            expand?: string;
+        }): Word.CommentReply;
+        /**
+         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for `context.trackedObjects.add(thisObject)`. If you are using this object across `.sync` calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
+         */
+        track(): Word.CommentReply;
+        /**
+         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for `context.trackedObjects.remove(thisObject)`. Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call `context.sync()` before the memory release takes effect.
+         */
+        untrack(): Word.CommentReply;
+        /**
+        * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
+        * Whereas the original Word.CommentReply object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.CommentReplyData`) that contains shallow copies of any loaded child properties from the original object.
+        */
+        toJSON(): Word.Interfaces.CommentReplyData;
+    }
+    /**
+     * Contains a collection of {@link Word.CommentReply} objects. Represents all comment replies in one comment thread.
+     *
+     * @remarks
+     * [Api set: WordApiOnline 1.1]
+     */
+    class CommentReplyCollection extends OfficeExtension.ClientObject {
+        /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
+        context: RequestContext;
+        /** Gets the loaded child items in this collection. */
+        readonly items: Word.CommentReply[];
+        /**
+         * Gets the first comment reply in the collection. Throws an error if this collection is empty.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        getFirst(): Word.CommentReply;
+        /**
+         * Gets the first comment reply in the collection. If the collection is empty, returns a null object.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        getFirstOrNullObject(): Word.CommentReply;
+        /**
+         * Gets a comment reply object by its index in the collection.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         *
+         * @param index A number that identifies the index location of a comment reply object.
+         */
+        getItem(index: number): Word.CommentReply;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param options Provides options for which properties of the object to load.
+         */
+        load(options?: Word.Interfaces.CommentReplyCollectionLoadOptions & Word.Interfaces.CollectionLoadOptions): Word.CommentReplyCollection;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): Word.CommentReplyCollection;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: OfficeExtension.LoadOption): Word.CommentReplyCollection;
+        /**
+         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for `context.trackedObjects.add(thisObject)`. If you are using this object across `.sync` calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
+         */
+        track(): Word.CommentReplyCollection;
+        /**
+         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for `context.trackedObjects.remove(thisObject)`. Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call `context.sync()` before the memory release takes effect.
+         */
+        untrack(): Word.CommentReplyCollection;
+        /**
+        * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
+        * Whereas the original `Word.CommentReplyCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.CommentReplyCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
+        */
+        toJSON(): Word.Interfaces.CommentReplyCollectionData;
+    }
+    /**
      * Represents a content control. Content controls are bounded and potentially labeled regions in a document that serve as containers for specific types of content. Individual content controls may contain contents such as images, tables, or paragraphs of formatted text. Currently, only rich text content controls are supported.
      *
      * @remarks
@@ -75240,12 +75769,26 @@ declare namespace Word {
          */
         readonly contentControls: Word.ContentControlCollection;
         /**
+         * Gets the collection of endnotes in the contentcontrol. Read-only.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        readonly endnotes: Word.NoteItemCollection;
+        /**
          * Gets the text format of the content control. Use this to get and set font name, size, color, and other properties. Read-only.
          *
          * @remarks
          * [Api set: WordApi 1.1]
          */
         readonly font: Word.Font;
+        /**
+         * Gets the collection of footnotes in the contentcontrol. Read-only.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        readonly footnotes: Word.NoteItemCollection;
         /**
          * Gets the collection of inlinePicture objects in the content control. The collection does not include floating images. Read-only.
          *
@@ -75447,6 +75990,13 @@ declare namespace Word {
          */
         delete(keepContent: boolean): void;
         /**
+         * Gets comments associated with the body.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        getComments(): Word.CommentCollection;
+        /**
          * Gets an HTML representation of the content control object. When rendered in a web page or HTML viewer, the formatting will be a close, but not exact, match for of the formatting of the document. This method does not return the exact same HTML for the same document on different platforms (Windows, Mac, Word on the web, etc.). If you need exact fidelity, or consistency across platforms, use `ContentControl.getOoxml()` and convert the returned XML to HTML.
          *
          * @remarks
@@ -75478,6 +76028,24 @@ declare namespace Word {
          * @param rangeLocation Optional. The range location must be 'Whole', 'Before', 'Start', 'End', 'After', or 'Content'.
          */
         getRange(rangeLocation?: "Whole" | "Start" | "End" | "Before" | "After" | "Content"): Word.Range;
+        /**
+         * Gets reviewed text based on ChangeTrackingVersion selection.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         *
+         * @param changeTrackingVersion Optional. The value must be 'Original' or 'Current'. The default is 'Current'.
+         */
+        getReviewedText(changeTrackingVersion?: Word.ChangeTrackingVersion): OfficeExtension.ClientResult<string>;
+        /**
+         * Gets reviewed text based on ChangeTrackingVersion selection.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         *
+         * @param changeTrackingVersion Optional. The value must be 'Original' or 'Current'. The default is 'Current'.
+         */
+        getReviewedText(changeTrackingVersion?: "Original" | "Current"): OfficeExtension.ClientResult<string>;
         /**
          * Gets the text ranges in the content control by using punctuation marks and/or other ending marks.
          *
@@ -76049,6 +76617,13 @@ declare namespace Word {
          */
         readonly sections: Word.SectionCollection;
         /**
+         * Gets or sets the ChangeTracking mode.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        changeTrackingMode: Word.ChangeTrackingMode | "Off" | "TrackAll" | "TrackMineOnly";
+        /**
          * Indicates whether the changes in the document have been saved. A value of true indicates that the document hasn't changed since it was saved. Read-only.
          *
          * @remarks
@@ -76064,6 +76639,22 @@ declare namespace Word {
         /** Sets multiple properties on the object at the same time, based on an existing loaded object. */
         set(properties: Word.Document): void;
         /**
+         * Gets the document's endnotes in a single body. Read-only.
+                    Not implemented in Word on the web.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        getEndnoteBody(): Word.Body;
+        /**
+         * Gets the document's footnotes in a single body. Read-only.
+                    Not implemented in Word on the web.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        getFootnoteBody(): Word.Body;
+        /**
          * Gets the current selection of the document. Multiple selections are not supported.
          *
          * @remarks
@@ -76077,6 +76668,21 @@ declare namespace Word {
          * [Api set: WordApi 1.1]
          */
         save(): void;
+        /**
+         * Performs a search with the specified search options on the scope of the whole document. The search results are a collection of range objects.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        search(searchText: string, searchOptions?: Word.SearchOptions | {
+            ignorePunct?: boolean;
+            ignoreSpace?: boolean;
+            matchCase?: boolean;
+            matchPrefix?: boolean;
+            matchSuffix?: boolean;
+            matchWholeWord?: boolean;
+            matchWildcards?: boolean;
+        }): Word.RangeCollection;
         /**
          * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
          *
@@ -77314,6 +77920,157 @@ declare namespace Word {
         toJSON(): Word.Interfaces.ListItemData;
     }
     /**
+     * Represents a footnote or endnote.
+     *
+     * @remarks
+     * [Api set: WordApiOnline 1.1]
+     */
+    class NoteItem extends OfficeExtension.ClientObject {
+        /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
+        context: RequestContext;
+        /**
+         * Represents the body object of the note item. It's the portion of the text within the footnote or endnote.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        readonly body: Word.Body;
+        /**
+         * Represents a footnote or endnote reference in the main document.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        readonly reference: Word.Range;
+        /**
+         * Represents the note item type: footnote or endnote.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        readonly type: Word.NoteItemType | "Footnote" | "Endnote";
+        /**
+         * Sets multiple properties of an object at the same time. You can pass either a plain object with the appropriate properties, or another API object of the same type.
+         * @param properties A JavaScript object with properties that are structured isomorphically to the properties of the object on which the method is called.
+         * @param options Provides an option to suppress errors if the properties object tries to set any read-only properties.
+         */
+        set(properties: Interfaces.NoteItemUpdateData, options?: OfficeExtension.UpdateOptions): void;
+        /** Sets multiple properties on the object at the same time, based on an existing loaded object. */
+        set(properties: Word.NoteItem): void;
+        /**
+         * Deletes the note item.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        delete(): void;
+        /**
+         * Gets the next note item of the same type. Throws an error if this note item is the last one.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        getNext(): Word.NoteItem;
+        /**
+         * Gets the next note item of the same type. Returns a null object if this note item is the last one.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        getNextOrNullObject(): Word.NoteItem;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param options Provides options for which properties of the object to load.
+         */
+        load(options?: Word.Interfaces.NoteItemLoadOptions): Word.NoteItem;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): Word.NoteItem;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: {
+            select?: string;
+            expand?: string;
+        }): Word.NoteItem;
+        /**
+         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for `context.trackedObjects.add(thisObject)`. If you are using this object across `.sync` calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
+         */
+        track(): Word.NoteItem;
+        /**
+         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for `context.trackedObjects.remove(thisObject)`. Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call `context.sync()` before the memory release takes effect.
+         */
+        untrack(): Word.NoteItem;
+        /**
+        * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
+        * Whereas the original Word.NoteItem object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.NoteItemData`) that contains shallow copies of any loaded child properties from the original object.
+        */
+        toJSON(): Word.Interfaces.NoteItemData;
+    }
+    /**
+     * Contains a collection of {@link Word.NoteItem} objects.
+     *
+     * @remarks
+     * [Api set: WordApiOnline 1.1]
+     */
+    class NoteItemCollection extends OfficeExtension.ClientObject {
+        /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
+        context: RequestContext;
+        /** Gets the loaded child items in this collection. */
+        readonly items: Word.NoteItem[];
+        /**
+         * Gets the first note item in this collection. Throws an error if this collection is empty.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        getFirst(): Word.NoteItem;
+        /**
+         * Gets the first note item in this collection. Returns a null object if this collection is empty.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        getFirstOrNullObject(): Word.NoteItem;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param options Provides options for which properties of the object to load.
+         */
+        load(options?: Word.Interfaces.NoteItemCollectionLoadOptions & Word.Interfaces.CollectionLoadOptions): Word.NoteItemCollection;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): Word.NoteItemCollection;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: OfficeExtension.LoadOption): Word.NoteItemCollection;
+        /**
+         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for `context.trackedObjects.add(thisObject)`. If you are using this object across `.sync` calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you needed to have added the object to the tracked object collection when the object was first created.
+         */
+        track(): Word.NoteItemCollection;
+        /**
+         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for `context.trackedObjects.remove(thisObject)`. Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call `context.sync()` before the memory release takes effect.
+         */
+        untrack(): Word.NoteItemCollection;
+        /**
+        * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
+        * Whereas the original `Word.NoteItemCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.NoteItemCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
+        */
+        toJSON(): Word.Interfaces.NoteItemCollectionData;
+    }
+    /**
      * Represents a single paragraph in a selection, range, content control, or document body.
      *
      * @remarks
@@ -77330,12 +78087,26 @@ declare namespace Word {
          */
         readonly contentControls: Word.ContentControlCollection;
         /**
+         * Gets the collection of endnotes in the paragraph. Read-only.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        readonly endnotes: Word.NoteItemCollection;
+        /**
          * Gets the text format of the paragraph. Use this to get and set font name, size, color, and other properties. Read-only.
          *
          * @remarks
          * [Api set: WordApi 1.1]
          */
         readonly font: Word.Font;
+        /**
+         * Gets the collection of footnotes in the paragraph. Read-only.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        readonly footnotes: Word.NoteItemCollection;
         /**
          * Gets the collection of InlinePicture objects in the paragraph. The collection does not include floating images. Read-only.
          *
@@ -77572,6 +78343,13 @@ declare namespace Word {
          */
         detachFromList(): void;
         /**
+         * Gets comments associated with the paragraph.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        getComments(): Word.CommentCollection;
+        /**
          * Gets an HTML representation of the paragraph object. When rendered in a web page or HTML viewer, the formatting will be a close, but not exact, match for of the formatting of the document. This method does not return the exact same HTML for the same document on different platforms (Windows, Mac, Word on the web, etc.). If you need exact fidelity, or consistency across platforms, use `Paragraph.getOoxml()` and convert the returned XML to HTML.
          *
          * @remarks
@@ -77631,6 +78409,24 @@ declare namespace Word {
          * @param rangeLocation Optional. The range location must be 'Whole', 'Start', 'End', 'After', or 'Content'.
          */
         getRange(rangeLocation?: "Whole" | "Start" | "End" | "Before" | "After" | "Content"): Word.Range;
+        /**
+         * Gets reviewed text based on ChangeTrackingVersion selection.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         *
+         * @param changeTrackingVersion Optional. The value must be 'Original' or 'Current'. The default is 'Current'.
+         */
+        getReviewedText(changeTrackingVersion?: Word.ChangeTrackingVersion): OfficeExtension.ClientResult<string>;
+        /**
+         * Gets reviewed text based on ChangeTrackingVersion selection.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         *
+         * @param changeTrackingVersion Optional. The value must be 'Original' or 'Current'. The default is 'Current'.
+         */
+        getReviewedText(changeTrackingVersion?: "Original" | "Current"): OfficeExtension.ClientResult<string>;
         /**
          * Gets the text ranges in the paragraph by using punctuation marks and/or other ending marks.
          *
@@ -77989,12 +78785,26 @@ declare namespace Word {
          */
         readonly contentControls: Word.ContentControlCollection;
         /**
+         * Gets the collection of endnotes in the range. Read-only.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        readonly endnotes: Word.NoteItemCollection;
+        /**
          * Gets the text format of the range. Use this to get and set font name, size, color, and other properties. Read-only.
          *
          * @remarks
          * [Api set: WordApi 1.1]
          */
         readonly font: Word.Font;
+        /**
+         * Gets the collection of footnotes in the range. Read-only.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        readonly footnotes: Word.NoteItemCollection;
         /**
          * Gets the collection of inline picture objects in the range. Read-only.
          *
@@ -78157,6 +78967,14 @@ declare namespace Word {
          */
         expandToOrNullObject(range: Word.Range): Word.Range;
         /**
+         * Gets comments associated with the range.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         * @returns
+         */
+        getComments(): Word.CommentCollection;
+        /**
          * Gets an HTML representation of the range object. When rendered in a web page or HTML viewer, the formatting will be a close, but not exact, match for of the formatting of the document. This method does not return the exact same HTML for the same document on different platforms (Windows, Mac, Word on the web, etc.). If you need exact fidelity, or consistency across platforms, use `Range.getOoxml()` and convert the returned XML to HTML.
          *
          * @remarks
@@ -78216,6 +79034,24 @@ declare namespace Word {
          */
         getRange(rangeLocation?: "Whole" | "Start" | "End" | "Before" | "After" | "Content"): Word.Range;
         /**
+         * Gets reviewed text based on ChangeTrackingVersion selection.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         *
+         * @param changeTrackingVersion Optional. The value must be 'Original' or 'Current'. The default is 'Current'.
+         */
+        getReviewedText(changeTrackingVersion?: Word.ChangeTrackingVersion): OfficeExtension.ClientResult<string>;
+        /**
+         * Gets reviewed text based on ChangeTrackingVersion selection.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         *
+         * @param changeTrackingVersion Optional. The value must be 'Original' or 'Current'. The default is 'Current'.
+         */
+        getReviewedText(changeTrackingVersion?: "Original" | "Current"): OfficeExtension.ClientResult<string>;
+        /**
          * Gets the text child ranges in the range by using punctuation marks and/or other ending marks.
          *
          * @remarks
@@ -78246,12 +79082,31 @@ declare namespace Word {
          */
         insertBreak(breakType: "Page" | "Next" | "SectionNext" | "SectionContinuous" | "SectionEven" | "SectionOdd" | "Line", insertLocation: "Before" | "After" | "Start" | "End" | "Replace"): void;
         /**
+         * Insert a comment on the range.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         *
+         * @param commentText Required. The comment text to be inserted.
+         * @returns comment object
+         */
+        insertComment(commentText: string): Word.Comment;
+        /**
          * Wraps the range object with a rich text content control.
          *
          * @remarks
          * [Api set: WordApi 1.1]
          */
         insertContentControl(): Word.ContentControl;
+        /**
+         * Inserts an endnote. The endnote reference is placed after the range.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         *
+         * @param insertText Optional. Text to be inserted into the endnote body. The default is "".
+         */
+        insertEndnote(insertText?: string): Word.NoteItem;
         /**
          * Inserts a document at the specified location.
          *
@@ -78272,6 +79127,15 @@ declare namespace Word {
          * @param insertLocation Required. The value must be 'Replace', 'Start', 'End', 'Before', or 'After'.
          */
         insertFileFromBase64(base64File: string, insertLocation: "Before" | "After" | "Start" | "End" | "Replace"): Word.Range;
+        /**
+         * Inserts a footnote. The footnote reference is placed after the range.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         *
+         * @param insertText Optional. Text to be inserted into the footnote body. The default is "".
+         */
+        insertFootnote(insertText?: string): Word.NoteItem;
         /**
          * Inserts HTML at the specified location.
          *
@@ -78829,12 +79693,26 @@ declare namespace Word {
         /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
         context: RequestContext;
         /**
+         * Gets the collection of endnotes in the table. Read-only.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        readonly endnotes: Word.NoteItemCollection;
+        /**
          * Gets the font. Use this to get and set font name, size, color, and other properties. Read-only.
          *
          * @remarks
          * [Api set: WordApi 1.3]
          */
         readonly font: Word.Font;
+        /**
+         * Gets the collection of footnotes in the table. Read-only.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        readonly footnotes: Word.NoteItemCollection;
         /**
          * Gets the parent body of the table. Read-only.
          *
@@ -79449,12 +80327,26 @@ declare namespace Word {
          */
         readonly cells: Word.TableCellCollection;
         /**
+         * Gets the collection of endnotes in the table row. Read-only.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        readonly endnotes: Word.NoteItemCollection;
+        /**
          * Gets the font. Use this to get and set font name, size, color, and other properties. Read-only.
          *
          * @remarks
          * [Api set: WordApi 1.3]
          */
         readonly font: Word.Font;
+        /**
+         * Gets the collection of footnotes in the table row. Read-only.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        readonly footnotes: Word.NoteItemCollection;
         /**
          * Gets parent table. Read-only.
          *
@@ -80148,6 +81040,68 @@ declare namespace Word {
         toJSON(): Word.Interfaces.TableBorderData;
     }
     /**
+     * ChangeTracking mode.
+     *
+     * @remarks
+     * [Api set: WordApiOnline 1.1]
+     */
+    enum ChangeTrackingMode {
+        /**
+         * ChangeTracking is turned off.
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        off = "Off",
+        /**
+         * ChangeTracking is turned on for everyone.
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        trackAll = "TrackAll",
+        /**
+         * Tracking is turned on for my changes only.
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        trackMineOnly = "TrackMineOnly",
+    }
+    /**
+     * Specify the current version or the original version of the text.
+     *
+     * @remarks
+     * [Api set: WordApiOnline 1.1]
+     */
+    enum ChangeTrackingVersion {
+        /**
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        original = "Original",
+        /**
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        current = "Current",
+    }
+    /**
+     * Note item type
+     *
+     * @remarks
+     * [Api set: WordApiOnline 1.1]
+     */
+    enum NoteItemType {
+        /**
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        footnote = "Footnote",
+        /**
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        endnote = "Endnote",
+    }
+    /**
      * Provides information about the type of a raised event. For each object type, please keep the order of: deleted, selection changed, data changed, added.
      *
      * @remarks
@@ -80645,6 +81599,21 @@ declare namespace Word {
          * [Api set: WordApi 1.3]
          */
         tableCell = "TableCell",
+        /**
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        footnote = "Footnote",
+        /**
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        endnote = "Endnote",
+        /**
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        noteItem = "NoteItem",
     }
     /**
      * This enum sets where the cursor (insertion point) in the document is after a selection.
@@ -81962,6 +82931,100 @@ declare namespace Word {
              */
             styleBuiltIn?: Word.Style | "Other" | "Normal" | "Heading1" | "Heading2" | "Heading3" | "Heading4" | "Heading5" | "Heading6" | "Heading7" | "Heading8" | "Heading9" | "Toc1" | "Toc2" | "Toc3" | "Toc4" | "Toc5" | "Toc6" | "Toc7" | "Toc8" | "Toc9" | "FootnoteText" | "Header" | "Footer" | "Caption" | "FootnoteReference" | "EndnoteReference" | "EndnoteText" | "Title" | "Subtitle" | "Hyperlink" | "Strong" | "Emphasis" | "NoSpacing" | "ListParagraph" | "Quote" | "IntenseQuote" | "SubtleEmphasis" | "IntenseEmphasis" | "SubtleReference" | "IntenseReference" | "BookTitle" | "Bibliography" | "TocHeading" | "TableGrid" | "PlainTable1" | "PlainTable2" | "PlainTable3" | "PlainTable4" | "PlainTable5" | "TableGridLight" | "GridTable1Light" | "GridTable1Light_Accent1" | "GridTable1Light_Accent2" | "GridTable1Light_Accent3" | "GridTable1Light_Accent4" | "GridTable1Light_Accent5" | "GridTable1Light_Accent6" | "GridTable2" | "GridTable2_Accent1" | "GridTable2_Accent2" | "GridTable2_Accent3" | "GridTable2_Accent4" | "GridTable2_Accent5" | "GridTable2_Accent6" | "GridTable3" | "GridTable3_Accent1" | "GridTable3_Accent2" | "GridTable3_Accent3" | "GridTable3_Accent4" | "GridTable3_Accent5" | "GridTable3_Accent6" | "GridTable4" | "GridTable4_Accent1" | "GridTable4_Accent2" | "GridTable4_Accent3" | "GridTable4_Accent4" | "GridTable4_Accent5" | "GridTable4_Accent6" | "GridTable5Dark" | "GridTable5Dark_Accent1" | "GridTable5Dark_Accent2" | "GridTable5Dark_Accent3" | "GridTable5Dark_Accent4" | "GridTable5Dark_Accent5" | "GridTable5Dark_Accent6" | "GridTable6Colorful" | "GridTable6Colorful_Accent1" | "GridTable6Colorful_Accent2" | "GridTable6Colorful_Accent3" | "GridTable6Colorful_Accent4" | "GridTable6Colorful_Accent5" | "GridTable6Colorful_Accent6" | "GridTable7Colorful" | "GridTable7Colorful_Accent1" | "GridTable7Colorful_Accent2" | "GridTable7Colorful_Accent3" | "GridTable7Colorful_Accent4" | "GridTable7Colorful_Accent5" | "GridTable7Colorful_Accent6" | "ListTable1Light" | "ListTable1Light_Accent1" | "ListTable1Light_Accent2" | "ListTable1Light_Accent3" | "ListTable1Light_Accent4" | "ListTable1Light_Accent5" | "ListTable1Light_Accent6" | "ListTable2" | "ListTable2_Accent1" | "ListTable2_Accent2" | "ListTable2_Accent3" | "ListTable2_Accent4" | "ListTable2_Accent5" | "ListTable2_Accent6" | "ListTable3" | "ListTable3_Accent1" | "ListTable3_Accent2" | "ListTable3_Accent3" | "ListTable3_Accent4" | "ListTable3_Accent5" | "ListTable3_Accent6" | "ListTable4" | "ListTable4_Accent1" | "ListTable4_Accent2" | "ListTable4_Accent3" | "ListTable4_Accent4" | "ListTable4_Accent5" | "ListTable4_Accent6" | "ListTable5Dark" | "ListTable5Dark_Accent1" | "ListTable5Dark_Accent2" | "ListTable5Dark_Accent3" | "ListTable5Dark_Accent4" | "ListTable5Dark_Accent5" | "ListTable5Dark_Accent6" | "ListTable6Colorful" | "ListTable6Colorful_Accent1" | "ListTable6Colorful_Accent2" | "ListTable6Colorful_Accent3" | "ListTable6Colorful_Accent4" | "ListTable6Colorful_Accent5" | "ListTable6Colorful_Accent6" | "ListTable7Colorful" | "ListTable7Colorful_Accent1" | "ListTable7Colorful_Accent2" | "ListTable7Colorful_Accent3" | "ListTable7Colorful_Accent4" | "ListTable7Colorful_Accent5" | "ListTable7Colorful_Accent6";
         }
+        /** An interface for updating data on the Comment object, for use in `comment.set({ ... })`. */
+        interface CommentUpdateData {
+            /**
+            * Gets or sets the comment's content range.
+            *
+            * @remarks
+            * [Api set: WordApiOnline 1.1]
+            */
+            contentRange?: Word.Interfaces.CommentContentRangeUpdateData;
+            /**
+             * Gets or sets the comment's content as plain text.
+             *
+             * @remarks
+             * [Api set: WordApiOnline 1.1]
+             */
+            content?: string;
+            /**
+             * Gets or sets the comment thread's status. Setting to true resolves the comment thread. Getting a value of true means that the comment thread is resolved.
+             *
+             * @remarks
+             * [Api set: WordApiOnline 1.1]
+             */
+            resolved?: boolean;
+        }
+        /** An interface for updating data on the CommentCollection object, for use in `commentCollection.set({ ... })`. */
+        interface CommentCollectionUpdateData {
+            items?: Word.Interfaces.CommentData[];
+        }
+        /** An interface for updating data on the CommentContentRange object, for use in `commentContentRange.set({ ... })`. */
+        interface CommentContentRangeUpdateData {
+            /**
+             * Gets or sets a value that indicates whether the comment text is bold.
+             *
+             * @remarks
+             * [Api set: WordApiOnline 1.1]
+             */
+            bold?: boolean;
+            /**
+             * Gets the first hyperlink in the range, or sets a hyperlink on the range. All hyperlinks in the range are deleted when you set a new hyperlink on the range.
+             *
+             * @remarks
+             * [Api set: WordApiOnline 1.1]
+             */
+            hyperlink?: string;
+            /**
+             * Gets or sets a value that indicates whether the comment text is italicized.
+             *
+             * @remarks
+             * [Api set: WordApiOnline 1.1]
+             */
+            italic?: boolean;
+            /**
+             * Gets or sets a value that indicates whether the comment text has a strikethrough.
+             *
+             * @remarks
+             * [Api set: WordApiOnline 1.1]
+             */
+            strikeThrough?: boolean;
+            /**
+             * Gets or sets a value that indicates the comment text's underline type. 'None' if the comment text is not underlined.
+             *
+             * @remarks
+             * [Api set: WordApiOnline 1.1]
+             */
+            underline?: Word.UnderlineType | "Mixed" | "None" | "Hidden" | "DotLine" | "Single" | "Word" | "Double" | "Thick" | "Dotted" | "DottedHeavy" | "DashLine" | "DashLineHeavy" | "DashLineLong" | "DashLineLongHeavy" | "DotDashLine" | "DotDashLineHeavy" | "TwoDotDashLine" | "TwoDotDashLineHeavy" | "Wave" | "WaveHeavy" | "WaveDouble";
+        }
+        /** An interface for updating data on the CommentReply object, for use in `commentReply.set({ ... })`. */
+        interface CommentReplyUpdateData {
+            /**
+            * Gets or sets the commentReply's content range.
+            *
+            * @remarks
+            * [Api set: WordApiOnline 1.1]
+            */
+            contentRange?: Word.Interfaces.CommentContentRangeUpdateData;
+            /**
+            * Gets the parent comment of this reply.
+            *
+            * @remarks
+            * [Api set: WordApiOnline 1.1]
+            */
+            parentComment?: Word.Interfaces.CommentUpdateData;
+            /**
+             * Gets or sets the comment reply's content. The string is plain text.
+             *
+             * @remarks
+             * [Api set: WordApiOnline 1.1]
+             */
+            content?: string;
+        }
+        /** An interface for updating data on the CommentReplyCollection object, for use in `commentReplyCollection.set({ ... })`. */
+        interface CommentReplyCollectionUpdateData {
+            items?: Word.Interfaces.CommentReplyData[];
+        }
         /** An interface for updating data on the ContentControl object, for use in `contentControl.set({ ... })`. */
         interface ContentControlUpdateData {
             /**
@@ -82077,6 +83140,13 @@ declare namespace Word {
             * [Api set: WordApi 1.3]
             */
             properties?: Word.Interfaces.DocumentPropertiesUpdateData;
+            /**
+             * Gets or sets the ChangeTracking mode.
+             *
+             * @remarks
+             * [Api set: WordApiOnline 1.1]
+             */
+            changeTrackingMode?: Word.ChangeTrackingMode | "Off" | "TrackAll" | "TrackMineOnly";
         }
         /** An interface for updating data on the DocumentCreated object, for use in `documentCreated.set({ ... })`. */
         interface DocumentCreatedUpdateData {
@@ -82304,6 +83374,27 @@ declare namespace Word {
              * [Api set: WordApi 1.3]
              */
             level?: number;
+        }
+        /** An interface for updating data on the NoteItem object, for use in `noteItem.set({ ... })`. */
+        interface NoteItemUpdateData {
+            /**
+            * Represents the body object of the note item. It's the portion of the text within the footnote or endnote.
+            *
+            * @remarks
+            * [Api set: WordApiOnline 1.1]
+            */
+            body?: Word.Interfaces.BodyUpdateData;
+            /**
+            * Represents a footnote or endnote reference in the main document.
+            *
+            * @remarks
+            * [Api set: WordApiOnline 1.1]
+            */
+            reference?: Word.Interfaces.RangeUpdateData;
+        }
+        /** An interface for updating data on the NoteItemCollection object, for use in `noteItemCollection.set({ ... })`. */
+        interface NoteItemCollectionUpdateData {
+            items?: Word.Interfaces.NoteItemData[];
         }
         /** An interface for updating data on the Paragraph object, for use in `paragraph.set({ ... })`. */
         interface ParagraphUpdateData {
@@ -82823,7 +83914,178 @@ declare namespace Word {
              * @remarks
              * [Api set: WordApi 1.3]
              */
-            type?: Word.BodyType | "Unknown" | "MainDoc" | "Section" | "Header" | "Footer" | "TableCell";
+            type?: Word.BodyType | "Unknown" | "MainDoc" | "Section" | "Header" | "Footer" | "TableCell" | "Footnote" | "Endnote" | "NoteItem";
+        }
+        /** An interface describing the data returned by calling `comment.toJSON()`. */
+        interface CommentData {
+            /**
+            * Gets or sets the comment's content range.
+            *
+            * @remarks
+            * [Api set: WordApiOnline 1.1]
+            */
+            contentRange?: Word.Interfaces.CommentContentRangeData;
+            /**
+            * Gets the collection of reply objects associated with the comment.
+            *
+            * @remarks
+            * [Api set: WordApiOnline 1.1]
+            */
+            replies?: Word.Interfaces.CommentReplyData[];
+            /**
+             * Gets the email of the comment's author.
+             *
+             * @remarks
+             * [Api set: WordApiOnline 1.1]
+             */
+            authorEmail?: string;
+            /**
+             * Gets the name of the comment's author.
+             *
+             * @remarks
+             * [Api set: WordApiOnline 1.1]
+             */
+            authorName?: string;
+            /**
+             * Gets or sets the comment's content as plain text.
+             *
+             * @remarks
+             * [Api set: WordApiOnline 1.1]
+             */
+            content?: string;
+            /**
+             * Gets the creation date of the comment.
+             *
+             * @remarks
+             * [Api set: WordApiOnline 1.1]
+             */
+            creationDate?: Date;
+            /**
+             * Gets the Id of the comment. Read-only.
+             *
+             * @remarks
+             * [Api set: WordApiOnline 1.1]
+             */
+            id?: string;
+            /**
+             * Gets or sets the comment thread's status. Setting to true resolves the comment thread. Getting a value of true means that the comment thread is resolved.
+             *
+             * @remarks
+             * [Api set: WordApiOnline 1.1]
+             */
+            resolved?: boolean;
+        }
+        /** An interface describing the data returned by calling `commentCollection.toJSON()`. */
+        interface CommentCollectionData {
+            items?: Word.Interfaces.CommentData[];
+        }
+        /** An interface describing the data returned by calling `commentContentRange.toJSON()`. */
+        interface CommentContentRangeData {
+            /**
+             * Gets or sets a value that indicates whether the comment text is bold.
+             *
+             * @remarks
+             * [Api set: WordApiOnline 1.1]
+             */
+            bold?: boolean;
+            /**
+             * Gets the first hyperlink in the range, or sets a hyperlink on the range. All hyperlinks in the range are deleted when you set a new hyperlink on the range.
+             *
+             * @remarks
+             * [Api set: WordApiOnline 1.1]
+             */
+            hyperlink?: string;
+            /**
+             * Checks whether the range length is zero. Read-only.
+             *
+             * @remarks
+             * [Api set: WordApiOnline 1.1]
+             */
+            isEmpty?: boolean;
+            /**
+             * Gets or sets a value that indicates whether the comment text is italicized.
+             *
+             * @remarks
+             * [Api set: WordApiOnline 1.1]
+             */
+            italic?: boolean;
+            /**
+             * Gets or sets a value that indicates whether the comment text has a strikethrough.
+             *
+             * @remarks
+             * [Api set: WordApiOnline 1.1]
+             */
+            strikeThrough?: boolean;
+            /**
+             * Gets the text of the comment range. Read-only.
+             *
+             * @remarks
+             * [Api set: WordApiOnline 1.1]
+             */
+            text?: string;
+            /**
+             * Gets or sets a value that indicates the comment text's underline type. 'None' if the comment text is not underlined.
+             *
+             * @remarks
+             * [Api set: WordApiOnline 1.1]
+             */
+            underline?: Word.UnderlineType | "Mixed" | "None" | "Hidden" | "DotLine" | "Single" | "Word" | "Double" | "Thick" | "Dotted" | "DottedHeavy" | "DashLine" | "DashLineHeavy" | "DashLineLong" | "DashLineLongHeavy" | "DotDashLine" | "DotDashLineHeavy" | "TwoDotDashLine" | "TwoDotDashLineHeavy" | "Wave" | "WaveHeavy" | "WaveDouble";
+        }
+        /** An interface describing the data returned by calling `commentReply.toJSON()`. */
+        interface CommentReplyData {
+            /**
+            * Gets or sets the commentReply's content range.
+            *
+            * @remarks
+            * [Api set: WordApiOnline 1.1]
+            */
+            contentRange?: Word.Interfaces.CommentContentRangeData;
+            /**
+            * Gets the parent comment of this reply.
+            *
+            * @remarks
+            * [Api set: WordApiOnline 1.1]
+            */
+            parentComment?: Word.Interfaces.CommentData;
+            /**
+             * Gets the email of the comment reply's author.
+             *
+             * @remarks
+             * [Api set: WordApiOnline 1.1]
+             */
+            authorEmail?: string;
+            /**
+             * Gets the name of the comment reply's author.
+             *
+             * @remarks
+             * [Api set: WordApiOnline 1.1]
+             */
+            authorName?: string;
+            /**
+             * Gets or sets the comment reply's content. The string is plain text.
+             *
+             * @remarks
+             * [Api set: WordApiOnline 1.1]
+             */
+            content?: string;
+            /**
+             * Gets the creation date of the comment reply.
+             *
+             * @remarks
+             * [Api set: WordApiOnline 1.1]
+             */
+            creationDate?: Date;
+            /**
+             * Gets the Id of the comment reply. Read-only.
+             *
+             * @remarks
+             * [Api set: WordApiOnline 1.1]
+             */
+            id?: string;
+        }
+        /** An interface describing the data returned by calling `commentReplyCollection.toJSON()`. */
+        interface CommentReplyCollectionData {
+            items?: Word.Interfaces.CommentReplyData[];
         }
         /** An interface describing the data returned by calling `contentControl.toJSON()`. */
         interface ContentControlData {
@@ -83031,6 +84293,13 @@ declare namespace Word {
             * [Api set: WordApi 1.1]
             */
             sections?: Word.Interfaces.SectionData[];
+            /**
+             * Gets or sets the ChangeTracking mode.
+             *
+             * @remarks
+             * [Api set: WordApiOnline 1.1]
+             */
+            changeTrackingMode?: Word.ChangeTrackingMode | "Off" | "TrackAll" | "TrackMineOnly";
             /**
              * Indicates whether the changes in the document have been saved. A value of true indicates that the document hasn't changed since it was saved. Read-only.
              *
@@ -83394,6 +84663,34 @@ declare namespace Word {
              * [Api set: WordApi 1.3]
              */
             siblingIndex?: number;
+        }
+        /** An interface describing the data returned by calling `noteItem.toJSON()`. */
+        interface NoteItemData {
+            /**
+            * Represents the body object of the note item. It's the portion of the text within the footnote or endnote.
+            *
+            * @remarks
+            * [Api set: WordApiOnline 1.1]
+            */
+            body?: Word.Interfaces.BodyData;
+            /**
+            * Represents a footnote or endnote reference in the main document.
+            *
+            * @remarks
+            * [Api set: WordApiOnline 1.1]
+            */
+            reference?: Word.Interfaces.RangeData;
+            /**
+             * Represents the note item type: footnote or endnote.
+             *
+             * @remarks
+             * [Api set: WordApiOnline 1.1]
+             */
+            type?: Word.NoteItemType | "Footnote" | "Endnote";
+        }
+        /** An interface describing the data returned by calling `noteItemCollection.toJSON()`. */
+        interface NoteItemCollectionData {
+            items?: Word.Interfaces.NoteItemData[];
         }
         /** An interface describing the data returned by calling `paragraph.toJSON()`. */
         interface ParagraphData {
@@ -84072,6 +85369,309 @@ declare namespace Word {
             type?: boolean;
         }
         /**
+         * Represents a comment in the document.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        interface CommentLoadOptions {
+            /**
+              Specifying `$all` for the LoadOptions loads all the scalar properties (e.g.: `Range.address`) but not the navigational properties (e.g.: `Range.format.fill.color`).
+             */
+            $all?: boolean;
+            /**
+            * Gets or sets the comment's content range.
+            *
+            * @remarks
+            * [Api set: WordApiOnline 1.1]
+            */
+            contentRange?: Word.Interfaces.CommentContentRangeLoadOptions;
+            /**
+             * Gets the email of the comment's author.
+             *
+             * @remarks
+             * [Api set: WordApiOnline 1.1]
+             */
+            authorEmail?: boolean;
+            /**
+             * Gets the name of the comment's author.
+             *
+             * @remarks
+             * [Api set: WordApiOnline 1.1]
+             */
+            authorName?: boolean;
+            /**
+             * Gets or sets the comment's content as plain text.
+             *
+             * @remarks
+             * [Api set: WordApiOnline 1.1]
+             */
+            content?: boolean;
+            /**
+             * Gets the creation date of the comment.
+             *
+             * @remarks
+             * [Api set: WordApiOnline 1.1]
+             */
+            creationDate?: boolean;
+            /**
+             * Gets the Id of the comment. Read-only.
+             *
+             * @remarks
+             * [Api set: WordApiOnline 1.1]
+             */
+            id?: boolean;
+            /**
+             * Gets or sets the comment thread's status. Setting to true resolves the comment thread. Getting a value of true means that the comment thread is resolved.
+             *
+             * @remarks
+             * [Api set: WordApiOnline 1.1]
+             */
+            resolved?: boolean;
+        }
+        /**
+         * Contains a collection of {@link Word.Comment} objects.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        interface CommentCollectionLoadOptions {
+            /**
+              Specifying `$all` for the LoadOptions loads all the scalar properties (e.g.: `Range.address`) but not the navigational properties (e.g.: `Range.format.fill.color`).
+             */
+            $all?: boolean;
+            /**
+            * For EACH ITEM in the collection: Gets or sets the comment's content range.
+            *
+            * @remarks
+            * [Api set: WordApiOnline 1.1]
+            */
+            contentRange?: Word.Interfaces.CommentContentRangeLoadOptions;
+            /**
+             * For EACH ITEM in the collection: Gets the email of the comment's author.
+             *
+             * @remarks
+             * [Api set: WordApiOnline 1.1]
+             */
+            authorEmail?: boolean;
+            /**
+             * For EACH ITEM in the collection: Gets the name of the comment's author.
+             *
+             * @remarks
+             * [Api set: WordApiOnline 1.1]
+             */
+            authorName?: boolean;
+            /**
+             * For EACH ITEM in the collection: Gets or sets the comment's content as plain text.
+             *
+             * @remarks
+             * [Api set: WordApiOnline 1.1]
+             */
+            content?: boolean;
+            /**
+             * For EACH ITEM in the collection: Gets the creation date of the comment.
+             *
+             * @remarks
+             * [Api set: WordApiOnline 1.1]
+             */
+            creationDate?: boolean;
+            /**
+             * For EACH ITEM in the collection: Gets the Id of the comment. Read-only.
+             *
+             * @remarks
+             * [Api set: WordApiOnline 1.1]
+             */
+            id?: boolean;
+            /**
+             * For EACH ITEM in the collection: Gets or sets the comment thread's status. Setting to true resolves the comment thread. Getting a value of true means that the comment thread is resolved.
+             *
+             * @remarks
+             * [Api set: WordApiOnline 1.1]
+             */
+            resolved?: boolean;
+        }
+        /**
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        interface CommentContentRangeLoadOptions {
+            /**
+              Specifying `$all` for the LoadOptions loads all the scalar properties (e.g.: `Range.address`) but not the navigational properties (e.g.: `Range.format.fill.color`).
+             */
+            $all?: boolean;
+            /**
+             * Gets or sets a value that indicates whether the comment text is bold.
+             *
+             * @remarks
+             * [Api set: WordApiOnline 1.1]
+             */
+            bold?: boolean;
+            /**
+             * Gets the first hyperlink in the range, or sets a hyperlink on the range. All hyperlinks in the range are deleted when you set a new hyperlink on the range.
+             *
+             * @remarks
+             * [Api set: WordApiOnline 1.1]
+             */
+            hyperlink?: boolean;
+            /**
+             * Checks whether the range length is zero. Read-only.
+             *
+             * @remarks
+             * [Api set: WordApiOnline 1.1]
+             */
+            isEmpty?: boolean;
+            /**
+             * Gets or sets a value that indicates whether the comment text is italicized.
+             *
+             * @remarks
+             * [Api set: WordApiOnline 1.1]
+             */
+            italic?: boolean;
+            /**
+             * Gets or sets a value that indicates whether the comment text has a strikethrough.
+             *
+             * @remarks
+             * [Api set: WordApiOnline 1.1]
+             */
+            strikeThrough?: boolean;
+            /**
+             * Gets the text of the comment range. Read-only.
+             *
+             * @remarks
+             * [Api set: WordApiOnline 1.1]
+             */
+            text?: boolean;
+            /**
+             * Gets or sets a value that indicates the comment text's underline type. 'None' if the comment text is not underlined.
+             *
+             * @remarks
+             * [Api set: WordApiOnline 1.1]
+             */
+            underline?: boolean;
+        }
+        /**
+         * Represents a comment reply in the document.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        interface CommentReplyLoadOptions {
+            /**
+              Specifying `$all` for the LoadOptions loads all the scalar properties (e.g.: `Range.address`) but not the navigational properties (e.g.: `Range.format.fill.color`).
+             */
+            $all?: boolean;
+            /**
+            * Gets or sets the commentReply's content range.
+            *
+            * @remarks
+            * [Api set: WordApiOnline 1.1]
+            */
+            contentRange?: Word.Interfaces.CommentContentRangeLoadOptions;
+            /**
+            * Gets the parent comment of this reply.
+            *
+            * @remarks
+            * [Api set: WordApiOnline 1.1]
+            */
+            parentComment?: Word.Interfaces.CommentLoadOptions;
+            /**
+             * Gets the email of the comment reply's author.
+             *
+             * @remarks
+             * [Api set: WordApiOnline 1.1]
+             */
+            authorEmail?: boolean;
+            /**
+             * Gets the name of the comment reply's author.
+             *
+             * @remarks
+             * [Api set: WordApiOnline 1.1]
+             */
+            authorName?: boolean;
+            /**
+             * Gets or sets the comment reply's content. The string is plain text.
+             *
+             * @remarks
+             * [Api set: WordApiOnline 1.1]
+             */
+            content?: boolean;
+            /**
+             * Gets the creation date of the comment reply.
+             *
+             * @remarks
+             * [Api set: WordApiOnline 1.1]
+             */
+            creationDate?: boolean;
+            /**
+             * Gets the Id of the comment reply. Read-only.
+             *
+             * @remarks
+             * [Api set: WordApiOnline 1.1]
+             */
+            id?: boolean;
+        }
+        /**
+         * Contains a collection of {@link Word.CommentReply} objects. Represents all comment replies in one comment thread.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        interface CommentReplyCollectionLoadOptions {
+            /**
+              Specifying `$all` for the LoadOptions loads all the scalar properties (e.g.: `Range.address`) but not the navigational properties (e.g.: `Range.format.fill.color`).
+             */
+            $all?: boolean;
+            /**
+            * For EACH ITEM in the collection: Gets or sets the commentReply's content range.
+            *
+            * @remarks
+            * [Api set: WordApiOnline 1.1]
+            */
+            contentRange?: Word.Interfaces.CommentContentRangeLoadOptions;
+            /**
+            * For EACH ITEM in the collection: Gets the parent comment of this reply.
+            *
+            * @remarks
+            * [Api set: WordApiOnline 1.1]
+            */
+            parentComment?: Word.Interfaces.CommentLoadOptions;
+            /**
+             * For EACH ITEM in the collection: Gets the email of the comment reply's author.
+             *
+             * @remarks
+             * [Api set: WordApiOnline 1.1]
+             */
+            authorEmail?: boolean;
+            /**
+             * For EACH ITEM in the collection: Gets the name of the comment reply's author.
+             *
+             * @remarks
+             * [Api set: WordApiOnline 1.1]
+             */
+            authorName?: boolean;
+            /**
+             * For EACH ITEM in the collection: Gets or sets the comment reply's content. The string is plain text.
+             *
+             * @remarks
+             * [Api set: WordApiOnline 1.1]
+             */
+            content?: boolean;
+            /**
+             * For EACH ITEM in the collection: Gets the creation date of the comment reply.
+             *
+             * @remarks
+             * [Api set: WordApiOnline 1.1]
+             */
+            creationDate?: boolean;
+            /**
+             * For EACH ITEM in the collection: Gets the Id of the comment reply. Read-only.
+             *
+             * @remarks
+             * [Api set: WordApiOnline 1.1]
+             */
+            id?: boolean;
+        }
+        /**
          * Represents a content control. Content controls are bounded and potentially labeled regions in a document that serve as containers for specific types of content. Individual content controls may contain contents such as images, tables, or paragraphs of formatted text. Currently, only rich text content controls are supported.
          *
          * @remarks
@@ -84496,6 +86096,13 @@ declare namespace Word {
             * [Api set: WordApi 1.3]
             */
             properties?: Word.Interfaces.DocumentPropertiesLoadOptions;
+            /**
+             * Gets or sets the ChangeTracking mode.
+             *
+             * @remarks
+             * [Api set: WordApiOnline 1.1]
+             */
+            changeTrackingMode?: boolean;
             /**
              * Indicates whether the changes in the document have been saved. A value of true indicates that the document hasn't changed since it was saved. Read-only.
              *
@@ -85062,6 +86669,72 @@ declare namespace Word {
              * [Api set: WordApi 1.3]
              */
             siblingIndex?: boolean;
+        }
+        /**
+         * Represents a footnote or endnote.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        interface NoteItemLoadOptions {
+            /**
+              Specifying `$all` for the LoadOptions loads all the scalar properties (e.g.: `Range.address`) but not the navigational properties (e.g.: `Range.format.fill.color`).
+             */
+            $all?: boolean;
+            /**
+            * Represents the body object of the note item. It's the portion of the text within the footnote or endnote.
+            *
+            * @remarks
+            * [Api set: WordApiOnline 1.1]
+            */
+            body?: Word.Interfaces.BodyLoadOptions;
+            /**
+            * Represents a footnote or endnote reference in the main document.
+            *
+            * @remarks
+            * [Api set: WordApiOnline 1.1]
+            */
+            reference?: Word.Interfaces.RangeLoadOptions;
+            /**
+             * Represents the note item type: footnote or endnote.
+             *
+             * @remarks
+             * [Api set: WordApiOnline 1.1]
+             */
+            type?: boolean;
+        }
+        /**
+         * Contains a collection of {@link Word.NoteItem} objects.
+         *
+         * @remarks
+         * [Api set: WordApiOnline 1.1]
+         */
+        interface NoteItemCollectionLoadOptions {
+            /**
+              Specifying `$all` for the LoadOptions loads all the scalar properties (e.g.: `Range.address`) but not the navigational properties (e.g.: `Range.format.fill.color`).
+             */
+            $all?: boolean;
+            /**
+            * For EACH ITEM in the collection: Represents the body object of the note item. It's the portion of the text within the footnote or endnote.
+            *
+            * @remarks
+            * [Api set: WordApiOnline 1.1]
+            */
+            body?: Word.Interfaces.BodyLoadOptions;
+            /**
+            * For EACH ITEM in the collection: Represents a footnote or endnote reference in the main document.
+            *
+            * @remarks
+            * [Api set: WordApiOnline 1.1]
+            */
+            reference?: Word.Interfaces.RangeLoadOptions;
+            /**
+             * For EACH ITEM in the collection: Represents the note item type: footnote or endnote.
+             *
+             * @remarks
+             * [Api set: WordApiOnline 1.1]
+             */
+            type?: boolean;
         }
         /**
          * Represents a single paragraph in a selection, range, content control, or document body.

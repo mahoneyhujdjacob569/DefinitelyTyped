@@ -1,4 +1,4 @@
-// For Library Version: 1.102.0
+// For Library Version: 1.103.0
 
 declare module "sap/f/library" {
   export interface IShellBar {
@@ -51,7 +51,7 @@ declare module "sap/m/library" {
    *
    * Search given control's parents and try to find iScroll.
    *
-   * @returns iScroll reference or undefined if cannot find
+   * @returns iScroll reference or `undefined` if cannot find
    */
   export function getIScroll(
     /**
@@ -83,7 +83,7 @@ declare module "sap/m/library" {
    *
    * Search given control's parents and try to find a ScrollDelegate.
    *
-   * @returns ScrollDelegate or undefined if it cannot be found
+   * @returns ScrollDelegate or `undefined` if it cannot be found
    */
   export function getScrollDelegate(
     /**
@@ -1961,6 +1961,31 @@ declare module "sap/m/library" {
     GridSmall = "GridSmall",
   }
   /**
+   * Defines the priority for the TileContent in ActionMode
+   */
+  export enum Priority {
+    /**
+     * It displays high priority color for the GenericTag
+     */
+    High = "High",
+    /**
+     * It displays low priority color for the GenericTag
+     */
+    Low = "Low",
+    /**
+     * It displays medium priority color for the GenericTag
+     */
+    Medium = "Medium",
+    /**
+     * The priority is not set
+     */
+    None = "None",
+    /**
+     * It displays very high priority color for the GenericTag
+     */
+    VeryHigh = "VeryHigh",
+  }
+  /**
    * QuickViewGroupElement is a combination of one label and another control (Link or Text) associated to
    * this label.
    */
@@ -3095,7 +3120,8 @@ declare module "sap/m/library" {
     /**
      * Converts the given percentage value to an absolute number based on the given base size.
      *
-     * @returns The calculated size string with "px" as unit or null when the format of given parameter is wrong.
+     * @returns The calculated size string with "px" as unit or `null` when the format of given parameter is
+     * wrong.
      */
     function calcPercentageSize(
       /**
@@ -3106,7 +3132,7 @@ declare module "sap/m/library" {
        * A float number which the calculation is based on.
        */
       fBaseSize: float
-    ): int;
+    ): string | null;
   }
 
   export namespace semantic {
@@ -3409,16 +3435,16 @@ declare module "sap/m/ActionSelect" {
      */
     removeAllButtons(): string[];
     /**
-     * Button to be removed from the ActionSelect content.
+     * Removes the given button from the `ActionSelect` content.
      *
-     * @returns The id of the removed button or null.
+     * @returns The ID of the removed button or `null`.
      */
     removeButton(
       /**
-       * The button to remove or its index or id.
+       * The button to remove or its index or ID.
        */
       vButton: int | string | Button
-    ): string;
+    ): string | null;
   }
 
   export interface $ActionSelectSettings extends $SelectSettings {
@@ -4146,7 +4172,7 @@ declare module "sap/m/ActionSheet" {
        * The button to remove or its index or id
        */
       vButton: int | string | Button
-    ): Button;
+    ): Button | null;
     /**
      * Sets a new value for property {@link #getCancelButtonText cancelButtonText}.
      *
@@ -6524,7 +6550,7 @@ declare module "sap/m/Bar" {
        * The contentLeft to remove or its index or id
        */
       vContentLeft: int | string | Control
-    ): Control;
+    ): Control | null;
     /**
      * Removes a contentMiddle from the aggregation {@link #getContentMiddle contentMiddle}.
      *
@@ -6535,7 +6561,7 @@ declare module "sap/m/Bar" {
        * The contentMiddle to remove or its index or id
        */
       vContentMiddle: int | string | Control
-    ): Control;
+    ): Control | null;
     /**
      * Removes a contentRight from the aggregation {@link #getContentRight contentRight}.
      *
@@ -6546,7 +6572,7 @@ declare module "sap/m/Bar" {
        * The contentRight to remove or its index or id
        */
       vContentRight: int | string | Control
-    ): Control;
+    ): Control | null;
     /**
      * @SINCE 1.22
      *
@@ -6716,12 +6742,144 @@ declare module "sap/m/Bar" {
   }
 }
 
+declare module "sap/m/BarInPageEnabler" {
+  import BaseObject from "sap/ui/base/Object";
+
+  import Control from "sap/ui/core/Control";
+
+  import { IBar } from "sap/m/library";
+
+  import Metadata from "sap/ui/base/Metadata";
+
+  import RenderManager from "sap/ui/core/RenderManager";
+
+  /**
+   * Helper Class for implementing the IBar interface. Should be created once per IBar instance.
+   */
+  export default class BarInPageEnabler extends BaseObject {
+    constructor();
+
+    /**
+     * Adds the sapMBarChildClass to a control.
+     */
+    static addChildClassTo(
+      /**
+       * The sap.ui.core.Control to which the sapMBarChildClass will be added
+       */
+      oControl: Control
+    ): void;
+    /**
+     * Creates a new subclass of class sap.m.BarInPageEnabler with name `sClassName` and enriches it with the
+     * information contained in `oClassInfo`.
+     *
+     * `oClassInfo` might contain the same kind of information as described in {@link sap.ui.base.Object.extend}.
+     *
+     * @returns Created class / constructor function
+     */
+    static extend<T extends Record<string, unknown>>(
+      /**
+       * Name of the class being created
+       */
+      sClassName: string,
+      /**
+       * Object literal with information about the class
+       */
+      oClassInfo?: sap.ClassInfo<T, BarInPageEnabler>,
+      /**
+       * Constructor function for the metadata object; if not given, it defaults to the metadata implementation
+       * used by this class
+       */
+      FNMetaImpl?: Function
+    ): Function;
+    /**
+     * Returns a metadata object for class sap.m.BarInPageEnabler.
+     *
+     * @returns Metadata object describing this class
+     */
+    static getMetadata(): Metadata;
+    /**
+     * Renders the tooltip for the given control
+     */
+    static renderTooltip(
+      /**
+       * the RenderManager that can be used for writing to the render output buffer.
+       */
+      oRM: RenderManager,
+      /**
+       * an object representation of the control that should be rendered.
+       */
+      oControl: Control
+    ): void;
+    /**
+     * Sets classes and HTML tag according to the context of the page.
+     *
+     * Possible contexts are header, footer, subheader.
+     *
+     * @returns `this` for chaining
+     */
+    applyTagAndContextClassFor(
+      /**
+       * allowed values are header, footer, subheader.
+       */
+      sContext: string
+    ): IBar;
+    /**
+     * Gets the Bar contexts inside page.
+     *
+     * @returns with all available contexts.
+     */
+    getContext(): Object;
+    /**
+     * Gets the HTML tag of the root domref.
+     *
+     * @returns the HTML-tag
+     */
+    getHTMLTag(): string;
+    /**
+     * Determines whether the bar is sensitive to the container context.
+     *
+     * Implementation of the IBar interface.
+     *
+     * @returns isContextSensitive
+     */
+    isContextSensitive(): boolean;
+    /**
+     * Renders the HTML for the given control, using the provided {@link sap.ui.core.RenderManager}.
+     */
+    render(
+      /**
+       * the RenderManager that can be used for writing to the render output buffer.
+       */
+      oRM: RenderManager,
+      /**
+       * an object representation of the control that should be rendered.
+       */
+      oControl: Control
+    ): void;
+    /**
+     * Sets the HTML tag of the root element.
+     *
+     * @returns `this` to allow method chaining
+     */
+    setHTMLTag(
+      /**
+       * The new root element
+       */
+      sNewTag: string
+    ): IBar;
+  }
+}
+
 declare module "sap/m/Breadcrumbs" {
   import { default as Control, $ControlSettings } from "sap/ui/core/Control";
 
-  import { IBreadcrumbs, BreadcrumbsSeparatorStyle } from "sap/m/library";
+  import {
+    IBreadcrumbs,
+    IOverflowToolbarContent,
+    BreadcrumbsSeparatorStyle,
+  } from "sap/m/library";
 
-  import { ID } from "sap/ui/core/library";
+  import { IShrinkable, ID } from "sap/ui/core/library";
 
   import Link from "sap/m/Link";
 
@@ -6739,8 +6897,12 @@ declare module "sap/m/Breadcrumbs" {
    * navigation path. The last three steps can be accessed as links directly, while the remaining links prior
    * to them are available in a drop-down menu.
    */
-  export default class Breadcrumbs extends Control implements IBreadcrumbs {
+  export default class Breadcrumbs
+    extends Control
+    implements IBreadcrumbs, IOverflowToolbarContent, IShrinkable {
     __implements__sap_m_IBreadcrumbs: boolean;
+    __implements__sap_m_IOverflowToolbarContent: boolean;
+    __implements__sap_ui_core_IShrinkable: boolean;
     /**
      * Constructor for a new `Breadcrumbs`.
      *
@@ -6956,7 +7118,7 @@ declare module "sap/m/Breadcrumbs" {
        * The link to remove or its index or id
        */
       vLink: int | string | Link
-    ): Link;
+    ): Link | null;
     /**
      * @SINCE 1.34
      *
@@ -9468,7 +9630,7 @@ declare module "sap/m/Carousel" {
        * The page to remove or its index or id
        */
       vPage: int | string | Control
-    ): Control;
+    ): Control | null;
     /**
      * Sets the associated {@link #getActivePage activePage}.
      *
@@ -12732,7 +12894,7 @@ declare module "sap/m/ColumnListItem" {
        * The cell to remove or its index or id
        */
       vCell: int | string | Control
-    ): Control;
+    ): Control | null;
     /**
      * Pemove pop-in from DOM
      */
@@ -13647,9 +13809,9 @@ declare module "sap/m/ComboBoxBase" {
     /**
      * Gets the first item from the aggregation named `items`.
      *
-     * @returns The first item, or null if there are no items.
+     * @returns The first item, or `null` if there are no items.
      */
-    getFirstItem(): Item;
+    getFirstItem(): Item | null;
     /**
      * @SINCE 1.66
      *
@@ -13662,14 +13824,14 @@ declare module "sap/m/ComboBoxBase" {
     /**
      * Gets the item from the aggregation named `items` at the given 0-based index.
      *
-     * @returns Item at the given index, or null if none.
+     * @returns Item at the given index, or `null` if none.
      */
     getItemAt(
       /**
        * Index of the item to return.
        */
       iIndex: int
-    ): Item;
+    ): Item | null;
     /**
      * Gets the item with the given key from the aggregation named `items`.
      *  **Note:** If duplicate keys exist, the first item matching the key is returned.
@@ -13692,9 +13854,9 @@ declare module "sap/m/ComboBoxBase" {
     /**
      * Gets the last item from the aggregation named `items`.
      *
-     * @returns The last item, or null if there are no items.
+     * @returns The last item, or `null` if there are no items.
      */
-    getLastItem(): Item;
+    getLastItem(): Item | null;
     /**
      * @deprecated (since 1.62) - The list structure should not be used as per SAP note: 2746748.
      *
@@ -13903,7 +14065,7 @@ declare module "sap/m/ComboBoxBase" {
        * The item to remove or its index or id
        */
       vItem: int | string | Item
-    ): Item;
+    ): Item | null;
     /**
      * @SINCE 1.58
      *
@@ -14853,7 +15015,7 @@ declare module "sap/m/CustomListItem" {
        * The content to remove or its index or id
        */
       vContent: int | string | Control
-    ): Control;
+    ): Control | null;
     /**
      * @SINCE 1.84
      *
@@ -15173,7 +15335,7 @@ declare module "sap/m/CustomTreeItem" {
        * The content to remove or its index or id
        */
       vContent: int | string | Control
-    ): Control;
+    ): Control | null;
     /**
      * Unbinds aggregation {@link #getContent content} from model data.
      *
@@ -18969,7 +19131,7 @@ declare module "sap/m/Dialog" {
        * The button to remove or its index or id
        */
       vButton: int | string | Button
-    ): Button;
+    ): Button | null;
     /**
      * Removes a content from the aggregation {@link #getContent content}.
      *
@@ -18980,7 +19142,7 @@ declare module "sap/m/Dialog" {
        * The content to remove or its index or id
        */
       vContent: int | string | Control
-    ): Control;
+    ): Control | null;
     /**
      * @SINCE 1.15.1
      *
@@ -22381,7 +22543,7 @@ declare module "sap/m/FacetFilter" {
        * The list to remove or its index or id
        */
       vList: int | string | FacetFilterList
-    ): FacetFilterList;
+    ): FacetFilterList | null;
     /**
      * Sets a new value for property {@link #getLiveSearch liveSearch}.
      *
@@ -25241,7 +25403,7 @@ declare module "sap/m/FeedListItem" {
        * The action to remove or its index or id
        */
       vAction: int | string | FeedListItemAction
-    ): FeedListItemAction;
+    ): FeedListItemAction | null;
     /**
      * @SINCE 1.52.0
      *
@@ -26363,7 +26525,7 @@ declare module "sap/m/FlexBox" {
        * The item to remove or its index or id
        */
       vItem: int | string | Control
-    ): Control;
+    ): Control | null;
     /**
      * @SINCE 1.36.0
      *
@@ -26779,14 +26941,14 @@ declare module "sap/m/FlexItemData" {
     /**
      * Returns the correct FlexBox item DOM reference.
      *
-     * @returns The Element's DOM Element sub DOM Element or null
+     * @returns The Element's DOM Element, sub DOM Element or `null`
      */
     getDomRef(
       /**
        * ID suffix to get the DOMRef for
        */
       sSuffix?: string
-    ): Element;
+    ): Element | null;
     /**
      * Gets current value of property {@link #getGrowFactor growFactor}.
      *
@@ -27354,7 +27516,7 @@ declare module "sap/m/FormattedText" {
        * The control to remove or its index or id
        */
       vControl: int | string | Link
-    ): Link;
+    ): Link | null;
     /**
      * @SINCE 1.45.5
      *
@@ -28401,6 +28563,19 @@ declare module "sap/m/GenericTile" {
      */
     getIcon(): Control;
     /**
+     * @SINCE 1.103
+     * @EXPERIMENTAL (since 1.103)
+     *
+     * Gets current value of property {@link #getIconLoaded iconLoaded}.
+     *
+     * The load state of the tileIcon.
+     *
+     * Default value is `true`.
+     *
+     * @returns Value of property `iconLoaded`
+     */
+    getIconLoaded(): boolean;
+    /**
      * Gets current value of property {@link #getImageDescription imageDescription}.
      *
      * Description of a header image that is used in the tooltip.
@@ -28535,7 +28710,7 @@ declare module "sap/m/GenericTile" {
     getUrl(): URI;
     /**
      * @SINCE 1.95
-     * @EXPERIMENTAL
+     * @EXPERIMENTAL (since 1.95)
      *
      * Gets current value of property {@link #getValueColor valueColor}.
      *
@@ -28642,7 +28817,7 @@ declare module "sap/m/GenericTile" {
        * The actionButton to remove or its index or id
        */
       vActionButton: int | string | Button
-    ): Button;
+    ): Button | null;
     /**
      * @EXPERIMENTAL (since 1.96)
      *
@@ -28671,7 +28846,7 @@ declare module "sap/m/GenericTile" {
        * The tileContent to remove or its index or id
        */
       vTileContent: int | string | TileContent
-    ): TileContent;
+    ): TileContent | null;
     /**
      * @SINCE 1.82
      *
@@ -28890,6 +29065,26 @@ declare module "sap/m/GenericTile" {
       oIcon: Control
     ): this;
     /**
+     * @SINCE 1.103
+     * @EXPERIMENTAL (since 1.103)
+     *
+     * Sets a new value for property {@link #getIconLoaded iconLoaded}.
+     *
+     * The load state of the tileIcon.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `true`.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setIconLoaded(
+      /**
+       * New value for property `iconLoaded`
+       */
+      bIconLoaded?: boolean
+    ): this;
+    /**
      * Sets a new value for property {@link #getImageDescription imageDescription}.
      *
      * Description of a header image that is used in the tooltip.
@@ -29094,7 +29289,7 @@ declare module "sap/m/GenericTile" {
     ): this;
     /**
      * @SINCE 1.95
-     * @EXPERIMENTAL
+     * @EXPERIMENTAL (since 1.95)
      *
      * Sets a new value for property {@link #getValueColor valueColor}.
      *
@@ -29369,7 +29564,7 @@ declare module "sap/m/GenericTile" {
 
     /**
      * @SINCE 1.95
-     * @EXPERIMENTAL
+     * @EXPERIMENTAL (since 1.95)
      *
      * The semantic color of the value.
      */
@@ -29377,6 +29572,14 @@ declare module "sap/m/GenericTile" {
       | (ValueColor | keyof typeof ValueColor)
       | PropertyBindingInfo
       | `{${string}}`;
+
+    /**
+     * @SINCE 1.103
+     * @EXPERIMENTAL (since 1.103)
+     *
+     * The load state of the tileIcon.
+     */
+    iconLoaded?: boolean | PropertyBindingInfo | `{${string}}`;
 
     /**
      * The content of the tile.
@@ -30357,7 +30560,7 @@ declare module "sap/m/HeaderContainer" {
        * The content to remove or its index or id
        */
       vContent: int | string | Control
-    ): Control;
+    ): Control | null;
     /**
      * Sets a new value for property {@link #getBackgroundDesign backgroundDesign}.
      *
@@ -31036,7 +31239,8 @@ declare module "sap/m/IconTabBar" {
      *
      * Specifies whether tab reordering is enabled. Relevant only for desktop devices. The {@link sap.m.IconTabSeparator
      * sap.m.IconTabSeparator} cannot be dragged and dropped Items can be moved around {@link sap.m.IconTabSeparator
-     * sap.m.IconTabSeparator}
+     * sap.m.IconTabSeparator} Reordering is enabled via keyboard using `Ctrl` + arrow keys (Windows) and `Control`
+     * + arrow keys (Mac OS)
      *
      * Default value is `false`.
      *
@@ -31286,7 +31490,7 @@ declare module "sap/m/IconTabBar" {
        * The content to remove or its index or id
        */
       vContent: int | string | Control
-    ): Control;
+    ): Control | null;
     /**
      * Removes a item from the aggregation {@link #getItems items}.
      *
@@ -31297,7 +31501,7 @@ declare module "sap/m/IconTabBar" {
        * The item to remove or its index or id
        */
       vItem: int | string | IconTab
-    ): IconTab;
+    ): IconTab | null;
     /**
      * @SINCE 1.26
      *
@@ -31663,7 +31867,8 @@ declare module "sap/m/IconTabBar" {
      *
      * Specifies whether tab reordering is enabled. Relevant only for desktop devices. The {@link sap.m.IconTabSeparator
      * sap.m.IconTabSeparator} cannot be dragged and dropped Items can be moved around {@link sap.m.IconTabSeparator
-     * sap.m.IconTabSeparator}
+     * sap.m.IconTabSeparator} Reordering is enabled via keyboard using `Ctrl` + arrow keys (Windows) and `Control`
+     * + arrow keys (Mac OS)
      */
     enableTabReordering?: boolean | PropertyBindingInfo | `{${string}}`;
 
@@ -32068,7 +32273,7 @@ declare module "sap/m/IconTabFilter" {
        * The content to remove or its index or id
        */
       vContent: int | string | Control
-    ): Control;
+    ): Control | null;
     /**
      * @SINCE 1.77
      *
@@ -32081,7 +32286,7 @@ declare module "sap/m/IconTabFilter" {
        * The item to remove or its index or id
        */
       vItem: int | string | IconTab
-    ): IconTab;
+    ): IconTab | null;
     /**
      * Renders this item in the IconTabHeader.
      */
@@ -32559,7 +32764,8 @@ declare module "sap/m/IconTabHeader" {
      *
      * Specifies whether tab reordering is enabled. Relevant only for desktop devices. The {@link sap.m.IconTabSeparator
      * sap.m.IconTabSeparator} cannot be dragged and dropped Items can be moved around {@link sap.m.IconTabSeparator
-     * sap.m.IconTabSeparator}
+     * sap.m.IconTabSeparator} Reordering is enabled via keyboard using `Ctrl` + arrow keys (Windows) and `Control`
+     * + arrow keys (Mac OS)
      *
      * Default value is `false`.
      *
@@ -32730,7 +32936,7 @@ declare module "sap/m/IconTabHeader" {
        * The item to remove or its index or id
        */
       vItem: int | string | IconTab
-    ): IconTab;
+    ): IconTab | null;
     /**
      * @SINCE 1.80
      *
@@ -32780,7 +32986,8 @@ declare module "sap/m/IconTabHeader" {
      *
      * Specifies whether tab reordering is enabled. Relevant only for desktop devices. The {@link sap.m.IconTabSeparator
      * sap.m.IconTabSeparator} cannot be dragged and dropped Items can be moved around {@link sap.m.IconTabSeparator
-     * sap.m.IconTabSeparator}
+     * sap.m.IconTabSeparator} Reordering is enabled via keyboard using `Ctrl` + arrow keys (Windows) and `Control`
+     * + arrow keys (Mac OS)
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -33017,7 +33224,8 @@ declare module "sap/m/IconTabHeader" {
      *
      * Specifies whether tab reordering is enabled. Relevant only for desktop devices. The {@link sap.m.IconTabSeparator
      * sap.m.IconTabSeparator} cannot be dragged and dropped Items can be moved around {@link sap.m.IconTabSeparator
-     * sap.m.IconTabSeparator}
+     * sap.m.IconTabSeparator} Reordering is enabled via keyboard using `Ctrl` + arrow keys (Windows) and `Control`
+     * + arrow keys (Mac OS)
      */
     enableTabReordering?: boolean | PropertyBindingInfo | `{${string}}`;
 
@@ -33586,7 +33794,7 @@ declare module "sap/m/IllustratedMessage" {
        * The additionalContent to remove or its index or id
        */
       vAdditionalContent: int | string | Button
-    ): Button;
+    ): Button | null;
     /**
      * @SINCE 1.98
      *
@@ -37157,7 +37365,7 @@ declare module "sap/m/Input" {
        * The suggestionColumn to remove or its index or id
        */
       vSuggestionColumn: int | string | Column
-    ): Column;
+    ): Column | null;
     /**
      * Removes suggestion item.
      *
@@ -37181,7 +37389,7 @@ declare module "sap/m/Input" {
        * The suggestionRow to remove or its index or id
        */
       vSuggestionRow: int | string | ColumnListItem | GroupHeaderListItem
-    ): ColumnListItem | GroupHeaderListItem;
+    ): ColumnListItem | GroupHeaderListItem | null;
     /**
      * @SINCE 1.61
      *
@@ -39672,7 +39880,7 @@ declare module "sap/m/InputListItem" {
        * The content to remove or its index or id
        */
       vContent: int | string | Control
-    ): Control;
+    ): Control | null;
     /**
      * Sets a new value for property {@link #getLabel label}.
      *
@@ -39875,7 +40083,7 @@ declare module "sap/m/InstanceManager" {
        * as long as it has a close method.
        */
       oDialog: Control
-    ): InstanceManager;
+    ): this;
     /**
      * Adds an instance to the given category. If the instance is already added to the same category, it won't
      * be added again.
@@ -39891,7 +40099,7 @@ declare module "sap/m/InstanceManager" {
        * The instance that will be added to the given category.
        */
       oInstance: object
-    ): InstanceManager;
+    ): this;
     /**
      * Adds a control to predefined lightbox category in instance manager.
      *
@@ -39903,7 +40111,7 @@ declare module "sap/m/InstanceManager" {
        * as long as it has a close method.
        */
       oLightBox: LightBox
-    ): InstanceManager;
+    ): this;
     /**
      * Adds a control to predefined popover category in instance manager.
      *
@@ -39915,25 +40123,25 @@ declare module "sap/m/InstanceManager" {
        * also be added as long as it has a close method.
        */
       oPopover: Control
-    ): InstanceManager;
+    ): this;
     /**
      * Closes all of the open dialogs.
      *
      * @returns Enable method chaining.
      */
-    closeAllDialogs(fnCallback: Function): InstanceManager;
+    closeAllDialogs(fnCallback: Function): this;
     /**
      * Closes all open lightboxes.
      *
      * @returns Enable method chaining.
      */
-    closeAllLightBoxes(): InstanceManager;
+    closeAllLightBoxes(): this;
     /**
      * Closes all open popovers.
      *
      * @returns Enable method chaining.
      */
-    closeAllPopovers(): InstanceManager;
+    closeAllPopovers(): this;
     /**
      * Returns an array of managed instances in the given category.
      *
@@ -39944,7 +40152,7 @@ declare module "sap/m/InstanceManager" {
        * The category's id.
        */
       sCategoryId: string
-    ): object;
+    ): object[];
     /**
      * Gets all of the open dialogs. If there's no dialog open, an empty array is returned.
      *
@@ -40061,7 +40269,7 @@ declare module "sap/m/InstanceManager" {
     /**
      * Removes control from predefined dialog category in instance manager.
      *
-     * @returns The removed popover or null. If the popover isn't managed, this method returns null instead
+     * @returns The removed popover or `null`. If the popover isn't managed, this method returns `null` instead
      * of the removed popover.
      */
     removeDialogInstance(
@@ -40073,7 +40281,7 @@ declare module "sap/m/InstanceManager" {
     /**
      * Removes a managed instance from the given category.
      *
-     * @returns The removed instance or null. If the instance isn't managed, this method returns null instead
+     * @returns The removed instance or `null`. If the instance isn't managed, this method returns `null` instead
      * of the instance object.
      */
     removeInstance(
@@ -40085,11 +40293,11 @@ declare module "sap/m/InstanceManager" {
        * The instance that will be removed from the given category.
        */
       oInstance: object
-    ): object;
+    ): object | null;
     /**
      * Removes control from predefined lightbox category in instance manager.
      *
-     * @returns The removed popover or null. If the LightBox isn't managed, this method returns null instead
+     * @returns The removed popover or `null`. If the LightBox isn't managed, this method returns `null` instead
      * of the removed LightBox.
      */
     removeLightBoxInstance(
@@ -40101,7 +40309,7 @@ declare module "sap/m/InstanceManager" {
     /**
      * Removes control from predefined popover category in instance manager.
      *
-     * @returns The removed popover or null. If the popover isn't managed, this method returns null instead
+     * @returns The removed popover or `null`. If the popover isn't managed, this method returns `null` instead
      * of the removed popover.
      */
     removePopoverInstance(
@@ -40109,7 +40317,7 @@ declare module "sap/m/InstanceManager" {
        * to be removed from instance manager.
        */
       oPopover: Control
-    ): Control;
+    ): Control | null;
   }
   const InstanceManager: InstanceManager;
   export default InstanceManager;
@@ -40938,7 +41146,7 @@ declare module "sap/m/LightBox" {
        * The imageContent to remove or its index or id
        */
       vImageContent: int | string | LightBoxItem
-    ): LightBoxItem;
+    ): LightBoxItem | null;
     /**
      * Unbinds aggregation {@link #getImageContent imageContent} from model data.
      *
@@ -43742,7 +43950,7 @@ declare module "sap/m/ListBase" {
        * The item to remove or its index or id
        */
       vItem: int | string | ListItemBase
-    ): ListItemBase;
+    ): ListItemBase | null;
     /**
      * Removes visible selections of the current selection mode.
      */
@@ -45709,7 +45917,7 @@ declare module "sap/m/MaskInput" {
        * The rule to remove or its index or id
        */
       vRule: int | string | MaskInputRule
-    ): MaskInputRule;
+    ): MaskInputRule | null;
     /**
      * Sets a new value for property {@link #getMask mask}.
      *
@@ -46332,7 +46540,7 @@ declare module "sap/m/Menu" {
        * The item to remove or its index or id
        */
       vItem: int | string | MenuItem
-    ): MenuItem;
+    ): MenuItem | null;
     /**
      * Sets the title of the `Menu`.
      *
@@ -47618,7 +47826,7 @@ declare module "sap/m/MenuItem" {
        * The item to remove or its index or id
        */
       vItem: int | string | MenuItem
-    ): MenuItem;
+    ): MenuItem | null;
     /**
      * Sets a new value for property {@link #getIcon icon}.
      *
@@ -47745,17 +47953,17 @@ declare module "sap/m/MessageBox" {
    * Example:
    * ```javascript
    *
-   * 	sap.ui.define(["sap/m/MessageBox"], function (MessageBox) {
-   * 		MessageBox.show(
-   * 			"This message should appear in the message box.", {
-   * 				icon: MessageBox.Icon.INFORMATION,
-   * 				title: "My message box title",
-   * 				actions: [MessageBox.Action.YES, MessageBox.Action.NO],
-   * 				emphasizedAction: MessageBox.Action.YES,
-   * 				onClose: function (oAction) { / * do something * / }
-   * 			}
-   * 		);
-   * 	});
+   * sap.ui.define(["sap/m/MessageBox"], function (MessageBox) {
+   * 	MessageBox.show(
+   * 		"This message should appear in the message box.", {
+   * 			icon: MessageBox.Icon.INFORMATION,
+   * 			title: "My message box title",
+   * 			actions: [MessageBox.Action.YES, MessageBox.Action.NO],
+   * 			emphasizedAction: MessageBox.Action.YES,
+   * 			onClose: function (oAction) { / * do something * / }
+   * 		}
+   * 	);
+   * });
    * ```
    *
    *
@@ -47865,11 +48073,15 @@ declare module "sap/m/MessageBox" {
          */
         horizontalScrolling?: boolean;
         /**
-         * Added since version 1.28.0. If 'details' is set in the MessageBox, a link to view details is added. When
-         * the user clicks the link, the text area containing 'details' information is displayed. The initial visibility
-         * is not configurable and the details are hidden by default.
+         * Added since version 1.28.0. If 'details' is set, a link to view details is added. When the user clicks
+         * the link, the text area containing 'details' information is displayed. The initial visibility is not
+         * configurable and the details are hidden by default.
+         *  If object is given, it will be serialized using `JSON.stringify`.
+         *  Since version 1.103, a callback function can be used. It should return a promise, that resolves with
+         * a `string` value or a JSON object, which will be stringified, or rejects - in this case a default error
+         * message will be displayed.
          */
-        details?: string;
+        details?: string | object | (() => Promise<string | object>);
         /**
          * Added since version 1.72.0. Whether the MessageBox will be closed automatically when a routing navigation
          * occurs.
@@ -47979,11 +48191,15 @@ declare module "sap/m/MessageBox" {
          */
         horizontalScrolling?: boolean;
         /**
-         * Added since version 1.28.0. If 'details' is set in the MessageBox, a link to view details is added. When
-         * the user clicks the link, the text area containing 'details' information is displayed. The initial visibility
-         * is not configurable and the details are hidden by default.
+         * Added since version 1.28.0. If 'details' is set, a link to view details is added. When the user clicks
+         * the link, the text area containing 'details' information is displayed. The initial visibility is not
+         * configurable and the details are hidden by default.
+         *  If object is given, it will be serialized using `JSON.stringify`.
+         *  Since version 1.103, a callback function can be used. It should return a promise, that resolves with
+         * a `string` value or a JSON object, which will be stringified, or rejects - in this case a default error
+         * message will be displayed.
          */
-        details?: string;
+        details?: string | object | (() => Promise<string | object>);
         /**
          * Added since version 1.72.0. Whether the MessageBox will be closed automatically when a routing navigation
          * occurs.
@@ -48088,11 +48304,15 @@ declare module "sap/m/MessageBox" {
          */
         horizontalScrolling?: boolean;
         /**
-         * Added since version 1.28.0. If 'details' is set in the MessageBox, a link to view details is added. When
-         * the user clicks the link, the text area containing 'details' information is displayed. The initial visibility
-         * is not configurable and the details are hidden by default.
+         * Added since version 1.28.0. If 'details' is set, a link to view details is added. When the user clicks
+         * the link, the text area containing 'details' information is displayed. The initial visibility is not
+         * configurable and the details are hidden by default.
+         *  If object is given, it will be serialized using `JSON.stringify`.
+         *  Since version 1.103, a callback function can be used. It should return a promise, that resolves with
+         * a `string` value or a JSON object, which will be stringified, or rejects - in this case a default error
+         * message will be displayed.
          */
-        details?: string;
+        details?: string | object | (() => Promise<string | object>);
         /**
          * Added since version 1.72.0. Whether the MessageBox will be closed automatically when a routing navigation
          * occurs.
@@ -48121,7 +48341,7 @@ declare module "sap/m/MessageBox" {
      * ```
      *
      *
-     * The callback is called with the following signature *
+     * The callback is called with the following signature
      * ```javascript
      *
      *   function (oAction)
@@ -48195,11 +48415,15 @@ declare module "sap/m/MessageBox" {
          */
         horizontalScrolling?: boolean;
         /**
-         * Added since version 1.28.0. If 'details' is set in the MessageBox, a link to view details is added. When
-         * the user clicks the link, the text area containing 'details' information is displayed. The initial visibility
-         * is not configurable and the details are hidden by default.
+         * Added since version 1.28.0. If 'details' is set, a link to view details is added. When the user clicks
+         * the link, the text area containing 'details' information is displayed. The initial visibility is not
+         * configurable and the details are hidden by default.
+         *  If object is given, it will be serialized using `JSON.stringify`.
+         *  Since version 1.103, a callback function can be used. It should return a promise, that resolves with
+         * a `string` value or a JSON object, which will be stringified, or rejects - in this case a default error
+         * message will be displayed.
          */
-        details?: string;
+        details?: string | object | (() => Promise<string | object>);
         /**
          * Added since version 1.72.0. Whether the MessageBox will be closed automatically when a routing navigation
          * occurs.
@@ -48312,11 +48536,15 @@ declare module "sap/m/MessageBox" {
          */
         horizontalScrolling?: boolean;
         /**
-         * Added since version 1.28.0. If 'details' is set in the MessageBox, a link to view details is added. When
-         * the user clicks the link, the text area containing 'details' information is displayed. The initial visibility
-         * is not configurable and the details are hidden by default.
+         * Added since version 1.28.0. If 'details' is set, a link to view details is added. When the user clicks
+         * the link, the text area containing 'details' information is displayed. The initial visibility is not
+         * configurable and the details are hidden by default.
+         *  If object is given, it will be serialized using `JSON.stringify`.
+         *  Since version 1.103, a callback function can be used. It should return a promise, that resolves with
+         * a `string` value or a JSON object, which will be stringified, or rejects - in this case a default error
+         * message will be displayed.
          */
-        details?: string;
+        details?: string | object | (() => Promise<string | object>);
         /**
          * The width of the MessageBox
          */
@@ -48350,8 +48578,6 @@ declare module "sap/m/MessageBox" {
      *
      *
      * The callback is called with the following signature
-     *
-     *
      * ```javascript
      *
      *   function(oAction)
@@ -48425,11 +48651,15 @@ declare module "sap/m/MessageBox" {
          */
         horizontalScrolling?: boolean;
         /**
-         * Added since version 1.28.0. If 'details' is set in the MessageBox, a link to view details is added. When
-         * the user clicks the link, the text area containing 'details' information is displayed. The initial visibility
-         * is not configurable and the details are hidden by default.
+         * Added since version 1.28.0. If 'details' is set, a link to view details is added. When the user clicks
+         * the link, the text area containing 'details' information is displayed. The initial visibility is not
+         * configurable and the details are hidden by default.
+         *  If object is given, it will be serialized using `JSON.stringify`.
+         *  Since version 1.103, a callback function can be used. It should return a promise, that resolves with
+         * a `string` value or a JSON object, which will be stringified, or rejects - in this case a default error
+         * message will be displayed.
          */
-        details?: string;
+        details?: string | object | (() => Promise<string | object>);
         /**
          * Added since version 1.72.0. Whether the MessageBox will be closed automatically when a routing navigation
          * occurs.
@@ -48458,7 +48688,7 @@ declare module "sap/m/MessageBox" {
      * ```
      *
      *
-     * The callback is called with the following signature *
+     * The callback is called with the following signature
      * ```javascript
      *
      *   function (oAction)
@@ -48532,11 +48762,15 @@ declare module "sap/m/MessageBox" {
          */
         horizontalScrolling?: boolean;
         /**
-         * Added since version 1.28.0. If 'details' is set in the MessageBox, a link to view details is added. When
-         * the user clicks the link, the text area containing 'details' information is displayed. The initial visibility
-         * is not configurable and the details are hidden by default.
+         * Added since version 1.28.0. If 'details' is set, a link to view details is added. When the user clicks
+         * the link, the text area containing 'details' information is displayed. The initial visibility is not
+         * configurable and the details are hidden by default.
+         *  If object is given, it will be serialized using `JSON.stringify`.
+         *  Since version 1.103, a callback function can be used. It should return a promise, that resolves with
+         * a `string` value or a JSON object, which will be stringified, or rejects - in this case a default error
+         * message will be displayed.
          */
-        details?: string;
+        details?: string | object | (() => Promise<string | object>);
         /**
          * Added since version 1.72.0. Whether the MessageBox will be closed automatically when a routing navigation
          * occurs.
@@ -49494,7 +49728,7 @@ declare module "sap/m/MessagePage" {
        * The button to remove or its index or id
        */
       vButton: int | string | Button
-    ): Button;
+    ): Button | null;
     /**
      * Sets the aggregated {@link #getCustomDescription customDescription}.
      *
@@ -50829,7 +51063,7 @@ declare module "sap/m/MessagePopover" {
        * The item to remove or its index or id
        */
       vItem: int | string | MessageItem | MessagePopoverItem
-    ): MessageItem | MessagePopoverItem;
+    ): MessageItem | MessagePopoverItem | null;
     /**
      * Sets a new value for property {@link #getAsyncDescriptionHandler asyncDescriptionHandler}.
      *
@@ -52441,7 +52675,7 @@ declare module "sap/m/MessageView" {
        * The item to remove or its index or id
        */
       vItem: int | string | MessageItem
-    ): MessageItem;
+    ): MessageItem | null;
     /**
      * Sets a new value for property {@link #getAsyncDescriptionHandler asyncDescriptionHandler}.
      *
@@ -53020,16 +53254,16 @@ declare module "sap/m/MultiComboBox" {
      */
     removeAllSelectedItems(): ID[];
     /**
-     * Removes an selectedItem from the association named `selectedItems`.
+     * Removes a selected item from the association named `selectedItems`.
      *
-     * @returns The removed selectedItem or null
+     * @returns The removed item or `null`
      */
     removeSelectedItem(
       /**
-       * The item to be removed
+       * The item to be removed or its ID
        */
-      oItem: Item | ID | string
-    ): ID | null;
+      oItem: Item | ID
+    ): Item | null;
     /**
      * Removes selected items. Only items with valid keys are removed.
      *
@@ -53720,7 +53954,7 @@ declare module "sap/m/MultiInput" {
        * The token to remove or its index or id
        */
       vToken: int | string | Token
-    ): Token;
+    ): Token | null;
     /**
      * Function removes a validation callback.
      */
@@ -54447,16 +54681,16 @@ declare module "sap/m/NavContainer" {
      */
     getInitialPage(): ID;
     /**
-     * Returns the control with the given ID from the "pages" aggregation (if available).
+     * Returns the control with the given ID from the `pages` aggregation (if available).
      *
-     * @returns The control with the given ID or null if it doesn`t exist
+     * @returns The control with the given ID or `null` if it doesn't exist
      */
     getPage(
       /**
        * The ID of the aggregated control to find
        */
       pageId: string
-    ): Control;
+    ): Control | null;
     /**
      * Gets content of aggregation {@link #getPages pages}.
      *
@@ -54592,7 +54826,7 @@ declare module "sap/m/NavContainer" {
     /**
      * Removes a page.
      *
-     * @returns the removed page or null
+     * @returns the removed page or `null`
      */
     removePage(
       /**
@@ -54600,7 +54834,7 @@ declare module "sap/m/NavContainer" {
        * a negative value or a value greater or equal than the current size of the aggregation, nothing is removed.
        */
       vPage: int | string | Control
-    ): Control;
+    ): Control | null;
     /**
      * @SINCE 1.30
      *
@@ -55545,7 +55779,7 @@ declare module "sap/m/NotificationListBase" {
        * The button to remove or its index or id
        */
       vButton: int | string | Button
-    ): Button;
+    ): Button | null;
     /**
      * Sets a new value for property {@link #getAuthorName authorName}.
      *
@@ -56056,7 +56290,7 @@ declare module "sap/m/NotificationListGroup" {
        * The item to remove or its index or id
        */
       vItem: int | string | NotificationListItem
-    ): NotificationListItem;
+    ): NotificationListItem | null;
     /**
      * @deprecated (since 1.73)
      *
@@ -58800,7 +59034,7 @@ declare module "sap/m/ObjectHeader" {
        * The additionalNumber to remove or its index or id
        */
       vAdditionalNumber: int | string | ObjectNumber
-    ): ObjectNumber;
+    ): ObjectNumber | null;
     /**
      * @SINCE 1.38.0
      *
@@ -58881,7 +59115,7 @@ declare module "sap/m/ObjectHeader" {
        * The attribute to remove or its index or id
        */
       vAttribute: int | string | ObjectAttribute
-    ): ObjectAttribute;
+    ): ObjectAttribute | null;
     /**
      * Removes a marker from the aggregation {@link #getMarkers markers}.
      *
@@ -58892,7 +59126,7 @@ declare module "sap/m/ObjectHeader" {
        * The marker to remove or its index or id
        */
       vMarker: int | string | ObjectMarker
-    ): ObjectMarker;
+    ): ObjectMarker | null;
     /**
      * @SINCE 1.16.0
      *
@@ -58905,7 +59139,7 @@ declare module "sap/m/ObjectHeader" {
        * The status to remove or its index or id
        */
       vStatus: int | string | Control
-    ): Control;
+    ): Control | null;
     /**
      * Sets a new value for property {@link #getBackgroundDesign backgroundDesign}.
      *
@@ -60795,7 +61029,7 @@ declare module "sap/m/ObjectListItem" {
        * The attribute to remove or its index or id
        */
       vAttribute: int | string | ObjectAttribute
-    ): ObjectAttribute;
+    ): ObjectAttribute | null;
     /**
      * Removes a marker from the aggregation {@link #getMarkers markers}.
      *
@@ -60806,7 +61040,7 @@ declare module "sap/m/ObjectListItem" {
        * The marker to remove or its index or id
        */
       vMarker: int | string | ObjectMarker
-    ): ObjectMarker;
+    ): ObjectMarker | null;
     /**
      * Sets a new value for property {@link #getActiveIcon activeIcon}.
      *
@@ -62816,10 +63050,12 @@ declare module "sap/m/OverflowToolbar" {
    * Overflow Behavior: By default, only the following controls can move to the overflow area:
    *
    *
+   * 	 - {@link sap.m.Breadcrumbs}
    * 	 - {@link sap.m.Button}
    * 	 - {@link sap.m.CheckBox}
    * 	 - {@link sap.m.ComboBox}
    * 	 - {@link sap.m.DatePicker}
+   * 	 - {@link sap.m.DateRangeSelection}
    * 	 - {@link sap.m.DateTimeInput}
    * 	 - {@link sap.m.DateTimePicker}
    * 	 - {@link sap.m.GenericTag}
@@ -62842,10 +63078,10 @@ declare module "sap/m/OverflowToolbar" {
    *
    * **Note:** The `OverflowToolbar` is an adaptive container that checks the available width and hides the
    * part of its content that doesn't fit. It is intended that simple controls, such as {@link sap.m.Button}
-   * and {@link sap.m.Label} are used as content. Embedding other adaptive container controls, such as {@link
-   * sap.m.Breadcrumbs}, results in competition for the available space - both controls calculate the available
-   * space based on the other one's size and both change their width at the same time, leading to incorrectly
-   * distributed space.
+   * and {@link sap.m.Label} are used as content. Embedding other adaptive container controls (with the exception
+   * of {@link sap.m.Breadcrumbs}), results in competition for the available space - both controls calculate
+   * the available space based on the other one's size and both change their width at the same time, leading
+   * to incorrectly distributed space.
    *
    * Responsive behavior:
    *
@@ -63906,7 +64142,7 @@ declare module "sap/m/p13n/Popup" {
        * The additionalButton to remove or its index or id
        */
       vAdditionalButton: int | string | Button
-    ): Button;
+    ): Button | null;
     /**
      * Removes all the controls from the aggregation {@link #getAdditionalButtons additionalButtons}.
      *
@@ -65171,7 +65407,7 @@ declare module "sap/m/P13nColumnsPanel" {
        * The columnsItem to remove or its index or id
        */
       vColumnsItem: int | string | P13nColumnsItem
-    ): P13nColumnsItem;
+    ): P13nColumnsItem | null;
     /**
      * @SINCE 1.26.7
      *
@@ -66380,7 +66616,7 @@ declare module "sap/m/P13nDialog" {
        * The panel to remove or its index or id
        */
       vPanel: int | string | P13nPanel
-    ): P13nPanel;
+    ): P13nPanel | null;
     /**
      * Sets a new value for property {@link #getInitialVisiblePanelType initialVisiblePanelType}.
      *
@@ -67121,7 +67357,7 @@ declare module "sap/m/P13nDimMeasurePanel" {
        * The availableChartType to remove or its index or id
        */
       vAvailableChartType: int | string | Item
-    ): Item;
+    ): Item | null;
     /**
      * Removes a dimMeasureItem from the aggregation {@link #getDimMeasureItems dimMeasureItems}.
      *
@@ -67132,7 +67368,7 @@ declare module "sap/m/P13nDimMeasurePanel" {
        * The dimMeasureItem to remove or its index or id
        */
       vDimMeasureItem: int | string | P13nDimMeasureItem
-    ): P13nDimMeasureItem;
+    ): P13nDimMeasureItem | null;
     /**
      * Sets a new value for property {@link #getChartTypeKey chartTypeKey}.
      *
@@ -68005,7 +68241,7 @@ declare module "sap/m/P13nFilterPanel" {
        * The filterItem to remove or its index or id
        */
       vFilterItem: int | string | P13nFilterItem
-    ): P13nFilterItem;
+    ): P13nFilterItem | null;
     /**
      * @SINCE 1.28
      *
@@ -68821,7 +69057,7 @@ declare module "sap/m/P13nGroupPanel" {
        * The groupItem to remove or its index or id
        */
       vGroupItem: int | string | P13nGroupItem
-    ): P13nGroupItem;
+    ): P13nGroupItem | null;
     /**
      * @SINCE 1.28
      *
@@ -70012,7 +70248,7 @@ declare module "sap/m/P13nPanel" {
        * The item to remove or its index or id
        */
       vItem: int | string | P13nItem
-    ): P13nItem;
+    ): P13nItem | null;
     /**
      * Sets a new value for property {@link #getChangeNotifier changeNotifier}.
      *
@@ -70734,7 +70970,7 @@ declare module "sap/m/P13nSortPanel" {
        * The sortItem to remove or its index or id
        */
       vSortItem: int | string | P13nSortItem
-    ): P13nSortItem;
+    ): P13nSortItem | null;
     /**
      * @SINCE 1.28
      *
@@ -71481,7 +71717,7 @@ declare module "sap/m/Page" {
        * The content to remove or its index or id
        */
       vContent: int | string | Control
-    ): Control;
+    ): Control | null;
     /**
      * Removes a headerContent from the aggregation {@link #getHeaderContent headerContent}.
      *
@@ -71492,7 +71728,7 @@ declare module "sap/m/Page" {
        * The headerContent to remove or its index or id
        */
       vHeaderContent: int | string | Control
-    ): Control;
+    ): Control | null;
     /**
      * Scrolls to the given position. Only available if enableScrolling is set to "true".
      *
@@ -73267,7 +73503,7 @@ declare module "sap/m/Panel" {
        * The content to remove or its index or id
        */
       vContent: int | string | Control
-    ): Control;
+    ): Control | null;
     /**
      * @SINCE 1.46
      *
@@ -74065,7 +74301,7 @@ declare module "sap/m/PDFViewer" {
        * The popupButton to remove or its index or id
        */
       vPopupButton: int | string | Button
-    ): Button;
+    ): Button | null;
     /**
      * Sets a new value for property {@link #getDisplayType displayType}.
      *
@@ -75651,7 +75887,7 @@ declare module "sap/m/PlanningCalendar" {
        * The row to remove or its index or id
        */
       vRow: int | string | PlanningCalendarRow
-    ): PlanningCalendarRow;
+    ): PlanningCalendarRow | null;
     /**
      * Removes a specialDate from the aggregation {@link #getSpecialDates specialDates}.
      *
@@ -75662,7 +75898,7 @@ declare module "sap/m/PlanningCalendar" {
        * The specialDate to remove or its index or id
        */
       vSpecialDate: int | string | DateTypeRange
-    ): DateTypeRange;
+    ): DateTypeRange | null;
     /**
      * Removes a toolbarContent from the aggregation {@link #getToolbarContent toolbarContent}.
      *
@@ -75673,7 +75909,7 @@ declare module "sap/m/PlanningCalendar" {
        * The toolbarContent to remove or its index or id
        */
       vToolbarContent: int | string | Control
-    ): Control;
+    ): Control | null;
     /**
      * Removes a view from the aggregation {@link #getViews views}.
      *
@@ -75684,7 +75920,7 @@ declare module "sap/m/PlanningCalendar" {
        * The view to remove or its index or id
        */
       vView: int | string | PlanningCalendarView
-    ): PlanningCalendarView;
+    ): PlanningCalendarView | null;
     /**
      * Selects or deselects all `PlanningCalendarRows`.
      *
@@ -76649,7 +76885,7 @@ declare module "sap/m/PlanningCalendarLegend" {
        * The appointmentItem to remove or its index or id
        */
       vAppointmentItem: int | string | CalendarLegendItem
-    ): CalendarLegendItem;
+    ): CalendarLegendItem | null;
     /**
      * Sets a new value for property {@link #getAppointmentItemsHeader appointmentItemsHeader}.
      *
@@ -77682,7 +77918,7 @@ declare module "sap/m/PlanningCalendarRow" {
        * The appointment to remove or its index or id
        */
       vAppointment: int | string | CalendarAppointment
-    ): CalendarAppointment;
+    ): CalendarAppointment | null;
     /**
      * @SINCE 1.67
      * @EXPERIMENTAL (since 1.67)
@@ -77696,7 +77932,7 @@ declare module "sap/m/PlanningCalendarRow" {
        * The headerContent to remove or its index or id
        */
       vHeaderContent: int | string | Control
-    ): Control;
+    ): Control | null;
     /**
      * Removes a intervalHeader from the aggregation {@link #getIntervalHeaders intervalHeaders}.
      *
@@ -77707,7 +77943,7 @@ declare module "sap/m/PlanningCalendarRow" {
        * The intervalHeader to remove or its index or id
        */
       vIntervalHeader: int | string | CalendarAppointment
-    ): CalendarAppointment;
+    ): CalendarAppointment | null;
     /**
      * @SINCE 1.56
      *
@@ -77720,7 +77956,7 @@ declare module "sap/m/PlanningCalendarRow" {
        * The specialDate to remove or its index or id
        */
       vSpecialDate: int | string | DateTypeRange
-    ): DateTypeRange;
+    ): DateTypeRange | null;
     /**
      * @SINCE 1.56
      *
@@ -79067,6 +79303,57 @@ declare module "sap/m/plugins/DataStateIndicator" {
       oListener?: object
     ): this;
     /**
+     * @SINCE 1.103
+     *
+     * Attaches event handler `fnFunction` to the {@link #event:close close} event of this `sap.m.plugins.DataStateIndicator`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.plugins.DataStateIndicator` itself.
+     *
+     * This event is fired when the user presses the `Close` button of the `MessageStrip` control which is managed
+     * by this plugin.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachClose(
+      /**
+       * An application-specific payload object that will be passed to the event handler along with the event
+       * object when firing the event
+       */
+      oData: object,
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.plugins.DataStateIndicator` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * @SINCE 1.103
+     *
+     * Attaches event handler `fnFunction` to the {@link #event:close close} event of this `sap.m.plugins.DataStateIndicator`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.plugins.DataStateIndicator` itself.
+     *
+     * This event is fired when the user presses the `Close` button of the `MessageStrip` control which is managed
+     * by this plugin.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachClose(
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.plugins.DataStateIndicator` itself
+       */
+      oListener?: object
+    ): this;
+    /**
      * Attaches event handler `fnFunction` to the {@link #event:dataStateChange dataStateChange} event of this
      * `sap.m.plugins.DataStateIndicator`.
      *
@@ -79152,6 +79439,25 @@ declare module "sap/m/plugins/DataStateIndicator" {
       oListener?: object
     ): this;
     /**
+     * @SINCE 1.103
+     *
+     * Detaches event handler `fnFunction` from the {@link #event:close close} event of this `sap.m.plugins.DataStateIndicator`.
+     *
+     * The passed function and listener object must match the ones used for event registration.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    detachClose(
+      /**
+       * The function to be called, when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object on which the given function had to be called
+       */
+      oListener?: object
+    ): this;
+    /**
      * Detaches event handler `fnFunction` from the {@link #event:dataStateChange dataStateChange} event of
      * this `sap.m.plugins.DataStateIndicator`.
      *
@@ -79206,6 +79512,19 @@ declare module "sap/m/plugins/DataStateIndicator" {
        */
       mParameters?: object
     ): boolean;
+    /**
+     * @SINCE 1.103
+     *
+     * Fires event {@link #event:close close} to attached listeners.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    fireClose(
+      /**
+       * Parameters to pass along with the event
+       */
+      mParameters?: object
+    ): this;
     /**
      * Fires event {@link #event:dataStateChange dataStateChange} to attached listeners.
      *
@@ -79366,6 +79685,14 @@ declare module "sap/m/plugins/DataStateIndicator" {
      * is set to `true`.
      */
     clearFilter?: (oEvent: Event) => void;
+
+    /**
+     * @SINCE 1.103
+     *
+     * This event is fired when the user presses the `Close` button of the `MessageStrip` control which is managed
+     * by this plugin.
+     */
+    close?: (oEvent: Event) => void;
   }
 }
 
@@ -80511,7 +80838,7 @@ declare module "sap/m/Popover" {
        * The content to remove or its index or id
        */
       vContent: int | string | Control
-    ): Control;
+    ): Control | null;
     /**
      * @SINCE 1.15.1
      *
@@ -82991,7 +83318,7 @@ declare module "sap/m/QuickViewBase" {
        * The page to remove or its index or id
        */
       vPage: int | string | QuickViewPage
-    ): QuickViewPage;
+    ): QuickViewPage | null;
     /**
      * Unbinds aggregation {@link #getPages pages} from model data.
      *
@@ -83322,7 +83649,7 @@ declare module "sap/m/QuickViewGroup" {
        * The element to remove or its index or id
        */
       vElement: int | string | QuickViewGroupElement
-    ): QuickViewGroupElement;
+    ): QuickViewGroupElement | null;
     /**
      * Sets a new value for property {@link #getHeading heading}.
      *
@@ -84027,7 +84354,7 @@ declare module "sap/m/QuickViewPage" {
        * The group to remove or its index or id
        */
       vGroup: int | string | QuickViewGroup
-    ): QuickViewGroup;
+    ): QuickViewGroup | null;
     /**
      * @SINCE 1.92
      *
@@ -85382,9 +85709,9 @@ declare module "sap/m/RadioButtonGroup" {
     /**
      * Removes all radio buttons.
      *
-     * @returns Array of removed buttons or null.
+     * @returns Array of removed buttons.
      */
-    removeAllButtons(): any[];
+    removeAllButtons(): RadioButton[];
     /**
      * Removes an ariaDescribedBy from the association named {@link #getAriaDescribedBy ariaDescribedBy}.
      *
@@ -87306,7 +87633,7 @@ declare module "sap/m/ResponsivePopover" {
        * The content to remove or its index or id
        */
       vContent: int | string | Control
-    ): Control;
+    ): Control | null;
     /**
      * Setter for beginButton aggregation
      *
@@ -89000,7 +89327,7 @@ declare module "sap/m/ScrollContainer" {
        * The content to remove or its index or id
        */
       vContent: int | string | Control
-    ): Control;
+    ): Control | null;
     /**
      * Scrolls to the given position. When called while the control is not rendered (yet), the scrolling position
      * is still applied, but there is no animation.
@@ -89963,7 +90290,7 @@ declare module "sap/m/SearchField" {
        * The suggestionItem to remove or its index or id
        */
       vSuggestionItem: int | string | SuggestionItem
-    ): SuggestionItem;
+    ): SuggestionItem | null;
     /**
      * Sets a new value for property {@link #getEnabled enabled}.
      *
@@ -90974,7 +91301,7 @@ declare module "sap/m/SegmentedButton" {
        * The button to remove or its index or id
        */
       vButton: int | string | Button
-    ): Button;
+    ): Button | null;
     /**
      * Removes an item from `items` aggregation.
      */
@@ -91874,7 +92201,7 @@ declare module "sap/m/Select" {
      *
      * Gets the first item from the aggregation named `items`.
      *
-     * @returns The first item, or null if there are no items.
+     * @returns The first item, or `null` if there are no items.
      */
     getFirstItem(): Item | null;
     /**
@@ -91922,7 +92249,7 @@ declare module "sap/m/Select" {
      *
      * Gets the item from the aggregation named `items` at the given 0-based index.
      *
-     * @returns Item at the given index, or null if none.
+     * @returns Item at the given index, or `null` if none.
      */
     getItemAt(
       /**
@@ -91958,7 +92285,7 @@ declare module "sap/m/Select" {
      *
      * Gets the last item from the aggregation named `items`.
      *
-     * @returns The last item, or null if there are no items.
+     * @returns The last item, or `null` if there are no items.
      */
     getLastItem(): Item | null;
     /**
@@ -92237,14 +92564,14 @@ declare module "sap/m/Select" {
     /**
      * Removes an item from the aggregation named `items`.
      *
-     * @returns The removed item or null.
+     * @returns The removed item or `null`.
      */
     removeItem(
       /**
        * The item to be removed or its index or ID.
        */
       vItem: int | string | Item
-    ): Item;
+    ): Item | null;
     /**
      * @SINCE 1.16
      *
@@ -93430,9 +93757,9 @@ declare module "sap/m/SelectDialog" {
     /**
      * Forward method to the inner dialog: getDomRef
      *
-     * @returns The Element's DOM Element sub DOM Element or null
+     * @returns The Element's DOM Element, sub DOM Element or `null`
      */
-    getDomRef(): Element;
+    getDomRef(): Element | null;
     /**
      * @SINCE 1.70
      *
@@ -93643,7 +93970,7 @@ declare module "sap/m/SelectDialog" {
        * The item to remove or its index or id
        */
       vItem: int | string | ListItemBase
-    ): ListItemBase;
+    ): ListItemBase | null;
     /**
      * Forward method to the inner dialog: removeStyleClass
      *
@@ -95066,7 +95393,7 @@ declare module "sap/m/SelectionDetails" {
        * The action to remove or its index or id
        */
       vAction: int | string | Item
-    ): Item;
+    ): Item | null;
     /**
      * Removes a actionGroup from the aggregation {@link #getActionGroups actionGroups}.
      *
@@ -95077,7 +95404,7 @@ declare module "sap/m/SelectionDetails" {
        * The actionGroup to remove or its index or id
        */
       vActionGroup: int | string | Item
-    ): Item;
+    ): Item | null;
     /**
      * Removes all the controls from the aggregation {@link #getActionGroups actionGroups}.
      *
@@ -95112,7 +95439,7 @@ declare module "sap/m/SelectionDetails" {
        * The item to remove or its index or id
        */
       vItem: int | string | SelectionDetailsItem
-    ): SelectionDetailsItem;
+    ): SelectionDetailsItem | null;
     /**
      * Sets the popover to modal or non-modal based on the given parameter. This only takes effect on desktop
      * or tablet. Please see the documentation {@link sap.m.ResponsivePopover#modal}.
@@ -95518,7 +95845,7 @@ declare module "sap/m/SelectionDetailsFacade" {
        * The action to remove or its index or id
        */
       vAction: int | string | Item
-    ): Item;
+    ): Item | null;
     /**
      * Removes a actionGroup from the aggregation {@link #getActionGroups actionGroups}.
      *
@@ -95529,7 +95856,7 @@ declare module "sap/m/SelectionDetailsFacade" {
        * The actionGroup to remove or its index or id
        */
       vActionGroup: int | string | Item
-    ): Item;
+    ): Item | null;
     /**
      * Removes all the controls from the aggregation {@link #getActionGroups actionGroups}.
      *
@@ -95789,7 +96116,7 @@ declare module "sap/m/SelectionDetailsItem" {
        * The action to remove or its index or id
        */
       vAction: int | string | Item
-    ): Item;
+    ): Item | null;
     /**
      * Removes all the controls from the aggregation {@link #getActions actions}.
      *
@@ -95816,7 +96143,7 @@ declare module "sap/m/SelectionDetailsItem" {
        * The line to remove or its index or id
        */
       vLine: int | string | SelectionDetailsItemLine
-    ): SelectionDetailsItemLine;
+    ): SelectionDetailsItemLine | null;
     /**
      * Sets a new value for property {@link #getEnableNav enableNav}.
      *
@@ -96438,7 +96765,7 @@ declare module "sap/m/SelectList" {
     /**
      * Gets the first item from the aggregation named `items`.
      *
-     * @returns The first item, or null if there are no items.
+     * @returns The first item, or `null` if there are no items.
      */
     getFirstItem(): Item | null;
     /**
@@ -96456,7 +96783,7 @@ declare module "sap/m/SelectList" {
     /**
      * Gets the item from the aggregation named `items` at the given 0-based index.
      *
-     * @returns Item at the given index, or null if none.
+     * @returns Item at the given index, or `null` if none.
      */
     getItemAt(
       /**
@@ -96469,7 +96796,7 @@ declare module "sap/m/SelectList" {
      *
      * **Note: ** If duplicate keys exists, the first item matching the key is returned.
      *
-     * @returns The matched item or null
+     * @returns The matched item or `null`
      */
     getItemByKey(
       /**
@@ -96503,7 +96830,7 @@ declare module "sap/m/SelectList" {
     /**
      * Gets the enabled items from the aggregation named `items`.
      *
-     * @returns The last item, or null if there are no items.
+     * @returns The last item, or `null` if there are no items.
      */
     getLastItem(): Item | null;
     /**
@@ -96627,14 +96954,14 @@ declare module "sap/m/SelectList" {
     /**
      * Removes an item from the aggregation named `items`.
      *
-     * @returns The removed item or null.
+     * @returns The removed item or `null`.
      */
     removeItem(
       /**
        * The item to remove or its index or id.
        */
       vItem: int | string | Item
-    ): Item;
+    ): Item | null;
     /**
      * Sets a new value for property {@link #getEnabled enabled}.
      *
@@ -101588,7 +101915,7 @@ declare module "sap/m/semantic/SemanticPage" {
        * The content to remove or its index or id
        */
       vContent: int | string | Control
-    ): Control;
+    ): Control | null;
     /**
      * Removes a customFooterContent from the aggregation {@link #getCustomFooterContent customFooterContent}.
      *
@@ -101599,7 +101926,7 @@ declare module "sap/m/semantic/SemanticPage" {
        * The customFooterContent to remove or its index or id
        */
       vCustomFooterContent: int | string | Button
-    ): Button;
+    ): Button | null;
     /**
      * Removes a customHeaderContent from the aggregation {@link #getCustomHeaderContent customHeaderContent}.
      *
@@ -101610,7 +101937,7 @@ declare module "sap/m/semantic/SemanticPage" {
        * The customHeaderContent to remove or its index or id
        */
       vCustomHeaderContent: int | string | Button
-    ): Button;
+    ): Button | null;
     /**
      * @SINCE 1.52
      *
@@ -102176,7 +102503,7 @@ declare module "sap/m/semantic/SemanticSelect" {
        * The item to remove or its index or id
        */
       vItem: int | string | Item
-    ): Item;
+    ): Item | null;
     /**
      * Sets a new value for property {@link #getEnabled enabled}.
      *
@@ -102785,7 +103112,7 @@ declare module "sap/m/semantic/ShareMenuPage" {
        * The customShareMenuContent to remove or its index or id
        */
       vCustomShareMenuContent: int | string | Button
-    ): Button;
+    ): Button | null;
   }
 
   export interface $ShareMenuPageSettings extends $SemanticPageSettings {
@@ -104974,7 +105301,7 @@ declare module "sap/m/SinglePlanningCalendar" {
        * The action to remove or its index or id
        */
       vAction: int | string | Control
-    ): Control;
+    ): Control | null;
     /**
      * Removes all the controls from the aggregation {@link #getActions actions}.
      *
@@ -105019,7 +105346,7 @@ declare module "sap/m/SinglePlanningCalendar" {
        * The appointment to remove or its index or id
        */
       vAppointment: int | string | CalendarAppointment
-    ): CalendarAppointment;
+    ): CalendarAppointment | null;
     /**
      * @SINCE 1.66
      *
@@ -105032,7 +105359,7 @@ declare module "sap/m/SinglePlanningCalendar" {
        * The specialDate to remove or its index or id
        */
       vSpecialDate: int | string | DateTypeRange
-    ): DateTypeRange;
+    ): DateTypeRange | null;
     /**
      * Removes a view from the aggregation {@link #getViews views}.
      *
@@ -105043,7 +105370,7 @@ declare module "sap/m/SinglePlanningCalendar" {
        * The view to remove or its index or id
        */
       vView: int | string | SinglePlanningCalendarView
-    ): SinglePlanningCalendarView;
+    ): SinglePlanningCalendarView | null;
     /**
      * @SINCE 1.65
      *
@@ -106707,7 +107034,7 @@ declare module "sap/m/Slider" {
        * The customTooltip to remove or its index or id
        */
       vCustomTooltip: int | string | SliderTooltipBase
-    ): SliderTooltipBase;
+    ): SliderTooltipBase | null;
     /**
      * Sets a new value for property {@link #getEnabled enabled}.
      *
@@ -107523,7 +107850,7 @@ declare module "sap/m/SlideTile" {
        * The tile to remove or its index or id
        */
       vTile: int | string | GenericTile
-    ): GenericTile;
+    ): GenericTile | null;
     /**
      * Sets a new value for property {@link #getDisplayTime displayTime}.
      *
@@ -109547,7 +109874,7 @@ declare module "sap/m/SplitContainer" {
        * The detailPage to remove or its index or id
        */
       vDetailPage: int | string | Control
-    ): Control;
+    ): Control | null;
     /**
      * Removes a masterPage from the aggregation {@link #getMasterPages masterPages}.
      *
@@ -109558,7 +109885,7 @@ declare module "sap/m/SplitContainer" {
        * The masterPage to remove or its index or id
        */
       vMasterPage: int | string | Control
-    ): Control;
+    ): Control | null;
     /**
      * @SINCE 1.11.2
      *
@@ -113493,14 +113820,14 @@ declare module "sap/m/TabContainer" {
     /**
      * Removes an item from the aggregation named `items`.
      *
-     * @returns The removed item or null
+     * @returns The removed item or `null`
      */
     removeItem(
       /**
        * The item to remove or its index or ID
        */
       vItem: int | string | TabContainerItem
-    ): TabContainerItem;
+    ): TabContainerItem | null;
     /**
      * @SINCE 1.71
      *
@@ -113909,7 +114236,7 @@ declare module "sap/m/TabContainerItem" {
        * The content to remove or its index or id
        */
       vContent: int | string | Control
-    ): Control;
+    ): Control | null;
     /**
      * @EXPERIMENTAL (since 1.63)
      *
@@ -114741,7 +115068,7 @@ declare module "sap/m/Table" {
        * The column to remove or its index or id
        */
       vColumn: int | string | Column
-    ): Column;
+    ): Column | null;
     /**
      * @SINCE 1.52
      *
@@ -116836,9 +117163,9 @@ declare module "sap/m/TableSelectDialog" {
     /**
      * Transfers method to the inner dialog: getDomRef
      *
-     * @returns The Element's DOM Element sub DOM Element or null
+     * @returns The Element's DOM Element, sub DOM Element or `null`
      */
-    getDomRef(): Element;
+    getDomRef(): Element | null;
     /**
      * @SINCE 1.71
      *
@@ -117088,7 +117415,7 @@ declare module "sap/m/TableSelectDialog" {
        * The column to remove or its index or id
        */
       vColumn: int | string | Column
-    ): Column;
+    ): Column | null;
     /**
      * Removes a item from the aggregation {@link #getItems items}.
      *
@@ -117099,7 +117426,7 @@ declare module "sap/m/TableSelectDialog" {
        * The item to remove or its index or id
        */
       vItem: int | string | ColumnListItem
-    ): ColumnListItem;
+    ): ColumnListItem | null;
     /**
      * Transfers method to the inner dialog: removeStyleClass
      *
@@ -117700,7 +118027,7 @@ declare module "sap/m/Text" {
      * Clamps the wrapping text according to max lines and returns the found ellipsis position. Parameters can
      * be used for better performance.
      *
-     * @returns Returns found ellipsis position or undefined.
+     * @returns Returns found ellipsis position or `undefined`.
      */
     clampText(
       /**
@@ -119310,7 +119637,7 @@ declare module "sap/m/TileContainer" {
        * The tile to remove or its index or id
        */
       vTile: int | string | Tile
-    ): Tile;
+    ): Tile | null;
     /**
      * Scrolls to the page where the given Tile or tile index is included. Optionally this can be done animated
      * or not. With IE9 the scroll is never animated.
@@ -119451,11 +119778,15 @@ declare module "sap/m/TileContent" {
     PropertyBindingInfo,
   } from "sap/ui/base/ManagedObject";
 
-  import { ValueColor, FrameType, Size, LoadState } from "sap/m/library";
+  import {
+    ValueColor,
+    FrameType,
+    Priority,
+    Size,
+    LoadState,
+  } from "sap/m/library";
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
-
-  import { Priority } from "sap/ui/core/library";
 
   /**
    * @SINCE 1.34.0
@@ -119602,6 +119933,16 @@ declare module "sap/m/TileContent" {
      */
     getPriority(): Priority | keyof typeof Priority;
     /**
+     * @EXPERIMENTAL (since 1.103)
+     *
+     * Gets current value of property {@link #getPriorityText priorityText}.
+     *
+     * Sets the Text inside the Priority badge in Generic Tile ActionMode.
+     *
+     * @returns Value of property `priorityText`
+     */
+    getPriorityText(): string;
+    /**
      * @deprecated (since 1.38.0) - The TileContent control has now a fixed size, depending on the used media
      * (desktop, tablet or phone).
      *
@@ -119732,6 +120073,23 @@ declare module "sap/m/TileContent" {
        * New value for property `priority`
        */
       sPriority?: Priority | keyof typeof Priority
+    ): this;
+    /**
+     * @EXPERIMENTAL (since 1.103)
+     *
+     * Sets a new value for property {@link #getPriorityText priorityText}.
+     *
+     * Sets the Text inside the Priority badge in Generic Tile ActionMode.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setPriorityText(
+      /**
+       * New value for property `priorityText`
+       */
+      sPriorityText?: string
     ): this;
     /**
      * Setter for protected property to enable or disable content rendering. This function does not invalidate
@@ -119872,6 +120230,13 @@ declare module "sap/m/TileContent" {
       | (Priority | keyof typeof Priority)
       | PropertyBindingInfo
       | `{${string}}`;
+
+    /**
+     * @EXPERIMENTAL (since 1.103)
+     *
+     * Sets the Text inside the Priority badge in Generic Tile ActionMode.
+     */
+    priorityText?: string | PropertyBindingInfo;
 
     /**
      * @SINCE 1.100.0
@@ -120509,7 +120874,7 @@ declare module "sap/m/TimePicker" {
        * The rule to remove or its index or id
        */
       vRule: int | string | MaskInputRule
-    ): MaskInputRule;
+    ): MaskInputRule | null;
     /**
      * Sets the value of the date.
      *
@@ -123549,7 +123914,7 @@ declare module "sap/m/Tokenizer" {
        * The token to remove or its index or id
        */
       vToken: int | string | Token
-    ): Token;
+    ): Token | null;
     /**
      * @deprecated (since 1.81) - replaced by {@link MultiInput.prototype.addValidator}
      *
@@ -124167,7 +124532,7 @@ declare module "sap/m/Toolbar" {
        * The content to remove or its index or id
        */
       vContent: int | string | Control
-    ): Control;
+    ): Control | null;
     /**
      * Sets a new value for property {@link #getActive active}.
      *
@@ -124502,7 +124867,9 @@ declare module "sap/m/ToolbarLayoutData" {
      * Determines whether the control, when in a toolbar, is shrinkable or not. For controls with fixed width
      * (100px, 5rem, etc...) this property is ignored.
      *
-     * Note: Nested layout controls should not be shrinkable.
+     * **Notes:**
+     * 	 - Nested layout controls should not be shrinkable.
+     * 	 - This property has no effect on `sap.m.Breadcrumbs` as it is shrinkable by default.
      *
      * Default value is `false`.
      *
@@ -124545,7 +124912,9 @@ declare module "sap/m/ToolbarLayoutData" {
      * Determines whether the control, when in a toolbar, is shrinkable or not. For controls with fixed width
      * (100px, 5rem, etc...) this property is ignored.
      *
-     * Note: Nested layout controls should not be shrinkable.
+     * **Notes:**
+     * 	 - Nested layout controls should not be shrinkable.
+     * 	 - This property has no effect on `sap.m.Breadcrumbs` as it is shrinkable by default.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -124566,7 +124935,9 @@ declare module "sap/m/ToolbarLayoutData" {
      * Determines whether the control, when in a toolbar, is shrinkable or not. For controls with fixed width
      * (100px, 5rem, etc...) this property is ignored.
      *
-     * Note: Nested layout controls should not be shrinkable.
+     * **Notes:**
+     * 	 - Nested layout controls should not be shrinkable.
+     * 	 - This property has no effect on `sap.m.Breadcrumbs` as it is shrinkable by default.
      */
     shrinkable?: boolean | PropertyBindingInfo | `{${string}}`;
 
@@ -127783,7 +128154,7 @@ declare module "sap/m/upload/UploadSet" {
      *
      * Retrieves the currently selected UploadSetItem.
      *
-     * @returns The currently selected item or null
+     * @returns The currently selected item or `null`
      */
     getSelectedItem(): UploadSetItem | null;
     /**
@@ -127944,6 +128315,20 @@ declare module "sap/m/upload/UploadSet" {
       iIndex: int
     ): this;
     /**
+     * @SINCE 1.103.0
+     *
+     * Opens the FileUploader dialog. When an UploadSetItem is provided, this method can be used to update a
+     * file with a new version.
+     *
+     * @returns this to allow method chaining
+     */
+    openFileDialog(
+      /**
+       * The UploadSetItem to update with a new version. This parameter is mandatory.
+       */
+      item: /* was: sap.m.UploadSetItem */ any
+    ): this;
+    /**
      * Attaches all necessary handlers to the given uploader instance, so that the progress and status of the
      * upload can be displayed and monitored. This is necessary in case when custom uploader is used.
      */
@@ -127987,7 +128372,7 @@ declare module "sap/m/upload/UploadSet" {
        * The headerField to remove or its index or id
        */
       vHeaderField: int | string | Item
-    ): Item;
+    ): Item | null;
     /**
      * Removes a incompleteItem from the aggregation {@link #getIncompleteItems incompleteItems}.
      *
@@ -127998,7 +128383,7 @@ declare module "sap/m/upload/UploadSet" {
        * The incompleteItem to remove or its index or id
        */
       vIncompleteItem: int | string | UploadSetItem
-    ): UploadSetItem;
+    ): UploadSetItem | null;
     /**
      * Removes a item from the aggregation {@link #getItems items}.
      *
@@ -128009,7 +128394,7 @@ declare module "sap/m/upload/UploadSet" {
        * The item to remove or its index or id
        */
       vItem: int | string | UploadSetItem
-    ): UploadSetItem;
+    ): UploadSetItem | null;
     /**
      * @SINCE 1.100.0
      *
@@ -129275,7 +129660,7 @@ declare module "sap/m/upload/UploadSetItem" {
        * The attribute to remove or its index or id
        */
       vAttribute: int | string | ObjectAttribute
-    ): ObjectAttribute;
+    ): ObjectAttribute | null;
     /**
      * @SINCE 1.90
      *
@@ -129288,7 +129673,7 @@ declare module "sap/m/upload/UploadSetItem" {
        * The headerField to remove or its index or id
        */
       vHeaderField: int | string | Item
-    ): Item;
+    ): Item | null;
     /**
      * Removes a marker from the aggregation {@link #getMarkers markers}.
      *
@@ -129299,7 +129684,7 @@ declare module "sap/m/upload/UploadSetItem" {
        * The marker to remove or its index or id
        */
       vMarker: int | string | ObjectMarker
-    ): ObjectMarker;
+    ): ObjectMarker | null;
     /**
      * Removes a status from the aggregation {@link #getStatuses statuses}.
      *
@@ -129310,7 +129695,7 @@ declare module "sap/m/upload/UploadSetItem" {
        * The status to remove or its index or id
        */
       vStatus: int | string | ObjectStatus
-    ): ObjectStatus;
+    ): ObjectStatus | null;
     /**
      * Sets a new value for property {@link #getEnabledEdit enabledEdit}.
      *
@@ -129614,6 +129999,90 @@ declare module "sap/m/upload/UploadSetItem" {
      */
     removePressed?: (oEvent: Event) => void;
   }
+}
+
+declare module "sap/m/upload/UploadSetToolbarPlaceholder" {
+  import { default as Control, $ControlSettings } from "sap/ui/core/Control";
+
+  import ElementMetadata from "sap/ui/core/ElementMetadata";
+
+  /**
+   * @SINCE 1.103.0
+   *
+   * Used to create a customizable toolbar for the UploadSet. A FileUploader instance is required in the toolbar
+   * and it is placed by the application.
+   */
+  export default class UploadSetToolbarPlaceholder extends Control {
+    /**
+     * Constructor for a new UploadSetToolbarPlaceholder.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     *
+     * This class does not have its own settings, but all settings applicable to the base type {@link sap.ui.core.Control#constructor
+     * sap.ui.core.Control} can be used.
+     */
+    constructor(
+      /**
+       * initial settings for the new control
+       */
+      mSettings?: $UploadSetToolbarPlaceholderSettings
+    );
+    /**
+     * Constructor for a new UploadSetToolbarPlaceholder.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     *
+     * This class does not have its own settings, but all settings applicable to the base type {@link sap.ui.core.Control#constructor
+     * sap.ui.core.Control} can be used.
+     */
+    constructor(
+      /**
+       * ID for the new control, generated automatically if no ID is given
+       */
+      sId?: string,
+      /**
+       * initial settings for the new control
+       */
+      mSettings?: $UploadSetToolbarPlaceholderSettings
+    );
+
+    /**
+     * Creates a new subclass of class sap.m.upload.UploadSetToolbarPlaceholder with name `sClassName` and enriches
+     * it with the information contained in `oClassInfo`.
+     *
+     * `oClassInfo` might contain the same kind of information as described in {@link sap.ui.core.Control.extend}.
+     *
+     * @returns Created class / constructor function
+     */
+    static extend<T extends Record<string, unknown>>(
+      /**
+       * Name of the class being created
+       */
+      sClassName: string,
+      /**
+       * Object literal with information about the class
+       */
+      oClassInfo?: sap.ClassInfo<T, UploadSetToolbarPlaceholder>,
+      /**
+       * Constructor function for the metadata object; if not given, it defaults to the metadata implementation
+       * used by this class
+       */
+      FNMetaImpl?: Function
+    ): Function;
+    /**
+     * Returns a metadata object for class sap.m.upload.UploadSetToolbarPlaceholder.
+     *
+     * @returns Metadata object describing this class
+     */
+    static getMetadata(): ElementMetadata;
+  }
+
+  export interface $UploadSetToolbarPlaceholderSettings
+    extends $ControlSettings {}
 }
 
 declare module "sap/m/UploadCollection" {
@@ -130891,7 +131360,7 @@ declare module "sap/m/UploadCollection" {
      *
      * Retrieves the currently selected UploadCollectionItem.
      *
-     * @returns The currently selected item or null
+     * @returns The currently selected item or `null`
      */
     getSelectedItem(): UploadCollectionItem | null;
     /**
@@ -131104,7 +131573,7 @@ declare module "sap/m/UploadCollection" {
        * The headerParameter to remove or its index or id
        */
       vHeaderParameter: int | string | UploadCollectionParameter
-    ): UploadCollectionParameter;
+    ): UploadCollectionParameter | null;
     /**
      * Removes a item from the aggregation {@link #getItems items}.
      *
@@ -131115,7 +131584,7 @@ declare module "sap/m/UploadCollection" {
        * The item to remove or its index or id
        */
       vItem: int | string | UploadCollectionItem
-    ): UploadCollectionItem;
+    ): UploadCollectionItem | null;
     /**
      * Removes a parameter from the aggregation {@link #getParameters parameters}.
      *
@@ -131126,7 +131595,7 @@ declare module "sap/m/UploadCollection" {
        * The parameter to remove or its index or id
        */
       vParameter: int | string | UploadCollectionParameter
-    ): UploadCollectionParameter;
+    ): UploadCollectionParameter | null;
     /**
      * @SINCE 1.34.0
      *
@@ -132426,7 +132895,7 @@ declare module "sap/m/UploadCollectionItem" {
        * The attribute to remove or its index or id
        */
       vAttribute: int | string | ObjectAttribute
-    ): ObjectAttribute;
+    ): ObjectAttribute | null;
     /**
      * @SINCE 1.40.0
      *
@@ -132439,7 +132908,7 @@ declare module "sap/m/UploadCollectionItem" {
        * The marker to remove or its index or id
        */
       vMarker: int | string | ObjectMarker
-    ): ObjectMarker;
+    ): ObjectMarker | null;
     /**
      * @SINCE 1.30.0
      *
@@ -132452,7 +132921,7 @@ declare module "sap/m/UploadCollectionItem" {
        * The status to remove or its index or id
        */
       vStatus: int | string | ObjectStatus
-    ): ObjectStatus;
+    ): ObjectStatus | null;
     /**
      * @SINCE 1.30.0
      *
@@ -133540,7 +134009,7 @@ declare module "sap/m/ViewSettingsCustomTab" {
        * The content to remove or its index or id
        */
       vContent: int | string | Control
-    ): Control;
+    ): Control | null;
     /**
      * Sets a new value for property {@link #getIcon icon}.
      *
@@ -134356,9 +134825,9 @@ declare module "sap/m/ViewSettingsDialog" {
     /**
      * Forward method to the inner dialog method: getDomRef.
      *
-     * @returns The Element's DOM Element sub DOM Element or null
+     * @returns The Element's DOM Element, sub DOM Element or `null`
      */
-    getDomRef(): Element;
+    getDomRef(): Element | null;
     /**
      * @SINCE 1.16
      *
@@ -134745,12 +135214,12 @@ declare module "sap/m/ViewSettingsDialog" {
        * The customTab to remove or its index or id
        */
       vCustomTab: int | string | ViewSettingsCustomTab
-    ): ViewSettingsCustomTab;
+    ): ViewSettingsCustomTab | null;
     /**
      * Removes a filter Item and resets the remembered page if it was the filter detail page of the removed
      * filter.
      *
-     * @returns The removed item or null
+     * @returns The removed item or `null`
      */
     removeFilterItem(
       /**
@@ -134770,7 +135239,7 @@ declare module "sap/m/ViewSettingsDialog" {
        * The groupItem to remove or its index or id
        */
       vGroupItem: int | string | ViewSettingsItem
-    ): ViewSettingsItem;
+    ): ViewSettingsItem | null;
     /**
      * @SINCE 1.16
      *
@@ -134783,7 +135252,7 @@ declare module "sap/m/ViewSettingsDialog" {
        * The presetFilterItem to remove or its index or id
        */
       vPresetFilterItem: int | string | ViewSettingsItem
-    ): ViewSettingsItem;
+    ): ViewSettingsItem | null;
     /**
      * @SINCE 1.16
      *
@@ -134796,7 +135265,7 @@ declare module "sap/m/ViewSettingsDialog" {
        * The sortItem to remove or its index or id
        */
       vSortItem: int | string | ViewSettingsItem
-    ): ViewSettingsItem;
+    ): ViewSettingsItem | null;
     /**
      * Forward method to the inner dialog method: removeStyleClass.
      *
@@ -135454,7 +135923,7 @@ declare module "sap/m/ViewSettingsFilterItem" {
        * The item to remove or its index or id
        */
       vItem: int | string | ViewSettingsItem
-    ): ViewSettingsItem;
+    ): ViewSettingsItem | null;
     /**
      * Sets a new value for property {@link #getMultiSelect multiSelect}.
      *
@@ -136130,7 +136599,7 @@ declare module "sap/m/WheelSlider" {
        * The item to remove or its index or id
        */
       vItem: int | string | Item
-    ): Item;
+    ): Item | null;
     /**
      * Sets a new value for property {@link #getIsCyclic isCyclic}.
      *
@@ -136415,7 +136884,7 @@ declare module "sap/m/WheelSliderContainer" {
        * The slider to remove or its index or id
        */
       vSlider: int | string | WheelSlider
-    ): WheelSlider;
+    ): WheelSlider | null;
     /**
      * Sets a new value for property {@link #getHeight height}.
      *
@@ -137658,7 +138127,7 @@ declare module "sap/m/WizardStep" {
        * The content to remove or its index or id
        */
       vContent: int | string | Control
-    ): Control;
+    ): Control | null;
     /**
      * @SINCE 1.32
      *
@@ -137892,7 +138361,7 @@ declare namespace sap {
      *
      * Search given control's parents and try to find iScroll.
      *
-     * @returns iScroll reference or undefined if cannot find
+     * @returns iScroll reference or `undefined` if cannot find
      */
     function getIScroll(
       /**
@@ -137924,7 +138393,7 @@ declare namespace sap {
      *
      * Search given control's parents and try to find a ScrollDelegate.
      *
-     * @returns ScrollDelegate or undefined if it cannot be found
+     * @returns ScrollDelegate or `undefined` if it cannot be found
      */
     function getScrollDelegate(
       /**
@@ -138087,7 +138556,8 @@ declare namespace sap {
       /**
        * Converts the given percentage value to an absolute number based on the given base size.
        *
-       * @returns The calculated size string with "px" as unit or null when the format of given parameter is wrong.
+       * @returns The calculated size string with "px" as unit or `null` when the format of given parameter is
+       * wrong.
        */
       function calcPercentageSize(
         /**
@@ -138098,7 +138568,7 @@ declare namespace sap {
          * A float number which the calculation is based on.
          */
         fBaseSize: float
-      ): int;
+      ): string | null;
     }
     /**
      * Touch helper.
@@ -138137,35 +138607,6 @@ declare namespace sap {
       ): object | undefined;
     }
 
-    /**
-     * Helper Class for implementing the IBar interface. Should be created once per IBar instance.
-     */
-    class IBarInPageEnabler {
-      constructor();
-
-      /**
-       * Adds the sapMBarChildClass to a control.
-       */
-      static addChildClassTo(
-        /**
-         * The sap.ui.core.Control to which the sapMBarChildClass will be added
-         */
-        oControl: import("sap/ui/core/Control").default
-      ): void;
-      /**
-       * Renders the tooltip for the given control
-       */
-      static renderTooltip(
-        /**
-         * the RenderManager that can be used for writing to the render output buffer.
-         */
-        oRM: import("sap/ui/core/RenderManager").default,
-        /**
-         * an object representation of the control that should be rendered.
-         */
-        oControl: import("sap/ui/core/Control").default
-      ): void;
-    }
     /**
      * @SINCE 1.48.0
      *
@@ -138208,7 +138649,7 @@ declare namespace sap {
          * The action to remove or its index or id
          */
         vAction: int | string | import("sap/ui/core/Item").default
-      ): import("sap/ui/core/Item").default;
+      ): import("sap/ui/core/Item").default | null;
       /**
        * Sets a new value for property {@link #getEnableNav enableNav}.
        *
@@ -138777,6 +139218,8 @@ declare namespace sap {
     "sap/m/upload/UploadSet": undefined;
 
     "sap/m/upload/UploadSetItem": undefined;
+
+    "sap/m/upload/UploadSetToolbarPlaceholder": undefined;
 
     "sap/m/UploadCollection": undefined;
 

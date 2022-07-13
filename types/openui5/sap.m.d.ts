@@ -1,4 +1,4 @@
-// For Library Version: 1.103.0
+// For Library Version: 1.104.0
 
 declare module "sap/f/library" {
   export interface IShellBar {
@@ -1264,6 +1264,21 @@ declare module "sap/m/library" {
      * The LightBox image has timed out, could not load.
      */
     TimeOutError = "TIME_OUT_ERROR",
+  }
+  /**
+   * @SINCE 1.104.0
+   *
+   * Enumeration for possible Link accessibility roles.
+   */
+  export enum LinkAccessibleRole {
+    /**
+     * Link will receive `role="Button"` attibute.
+     */
+    Button = "Button",
+    /**
+     * Default mode.
+     */
+    Default = "Default",
   }
   /**
    * @SINCE 1.45.5
@@ -3114,6 +3129,29 @@ declare module "sap/m/library" {
        */
       iLength: int
     ): void;
+  }
+
+  export namespace p13n {
+    /**
+     * @SINCE 1.97
+     * @EXPERIMENTAL
+     *
+     * Interface for P13nPopup which are suitable as content for the `sap.m.p13n.Popup`. Implementation of this
+     * interface should include the following methods:
+     * 	 - `getTitle`
+     */
+    interface IContent {
+      __implements__sap_m_p13n_IContent: boolean;
+
+      /**
+       * @EXPERIMENTAL
+       *
+       * Returns the title, which should be displayed in the P13nPopup to describe related content.
+       *
+       * @returns The title for the corresponding content to be displayed in the `sap.m.p13n.Popup`.
+       */
+      getTitle(): string;
+    }
   }
 
   export namespace PopupHelper {
@@ -16769,6 +16807,8 @@ declare module "sap/m/DateRangeSelection" {
 declare module "sap/m/DateTimeField" {
   import { default as InputBase, $InputBaseSettings } from "sap/m/InputBase";
 
+  import Event from "sap/ui/base/Event";
+
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
   import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
@@ -16842,6 +16882,102 @@ declare module "sap/m/DateTimeField" {
      */
     static getMetadata(): ElementMetadata;
     /**
+     * @SINCE 1.104.0
+     *
+     * Attaches event handler `fnFunction` to the {@link #event:liveChange liveChange} event of this `sap.m.DateTimeField`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.DateTimeField` itself.
+     *
+     * Fired when the value of the `DateTimeField` is changed by user interaction - each keystroke, delete,
+     * paste, etc.
+     *
+     * **Note:** Browsing autocomplete suggestions doesn't fire the event.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachLiveChange(
+      /**
+       * An application-specific payload object that will be passed to the event handler along with the event
+       * object when firing the event
+       */
+      oData: object,
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.DateTimeField` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * @SINCE 1.104.0
+     *
+     * Attaches event handler `fnFunction` to the {@link #event:liveChange liveChange} event of this `sap.m.DateTimeField`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.DateTimeField` itself.
+     *
+     * Fired when the value of the `DateTimeField` is changed by user interaction - each keystroke, delete,
+     * paste, etc.
+     *
+     * **Note:** Browsing autocomplete suggestions doesn't fire the event.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachLiveChange(
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.DateTimeField` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * @SINCE 1.104.0
+     *
+     * Detaches event handler `fnFunction` from the {@link #event:liveChange liveChange} event of this `sap.m.DateTimeField`.
+     *
+     * The passed function and listener object must match the ones used for event registration.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    detachLiveChange(
+      /**
+       * The function to be called, when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object on which the given function had to be called
+       */
+      oListener?: object
+    ): this;
+    /**
+     * @SINCE 1.104.0
+     *
+     * Fires event {@link #event:liveChange liveChange} to attached listeners.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    fireLiveChange(
+      /**
+       * Parameters to pass along with the event
+       */
+      mParameters?: {
+        /**
+         * The current value of the input, after a live change event.
+         */
+        value?: string;
+        /**
+         * The previous value of the input, before the last user interaction.
+         */
+        previousValue?: string;
+      }
+    ): this;
+    /**
      * Gets current value of property {@link #getDateValue dateValue}.
      *
      * Holds a reference to a JavaScript Date Object. The `value` (string) property will be set according to
@@ -16861,6 +16997,12 @@ declare module "sap/m/DateTimeField" {
      * @returns Value of property `displayFormat`
      */
     getDisplayFormat(): string;
+    /**
+     * Gets the inner input DOM value.
+     *
+     * @returns The value of the input.
+     */
+    getDOMValue(): any;
     /**
      * @SINCE 1.54
      *
@@ -16886,6 +17028,15 @@ declare module "sap/m/DateTimeField" {
      * @returns Value of property `valueFormat`
      */
     getValueFormat(): string;
+    /**
+     * Event handler for user input.
+     */
+    oninput(
+      /**
+       * User input.
+       */
+      oEvent: jQuery.Event
+    ): void;
     /**
      * Sets a new value for property {@link #getDateValue dateValue}.
      *
@@ -16994,6 +17145,16 @@ declare module "sap/m/DateTimeField" {
      * 			parts of the JavaScript Date Object.
      */
     initialFocusedDateValue?: object | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * @SINCE 1.104.0
+     *
+     * Fired when the value of the `DateTimeField` is changed by user interaction - each keystroke, delete,
+     * paste, etc.
+     *
+     * **Note:** Browsing autocomplete suggestions doesn't fire the event.
+     */
+    liveChange?: (oEvent: Event) => void;
   }
 }
 
@@ -33698,6 +33859,19 @@ declare module "sap/m/IllustratedMessage" {
      */
     getEnableFormattedText(): boolean;
     /**
+     * @SINCE 1.104
+     *
+     * Gets current value of property {@link #getEnableVerticalResponsiveness enableVerticalResponsiveness}.
+     *
+     * Defines whether the `IllustratedMessage` would resize itself according to it's height if `illustrationSize`
+     * property is set to `IllustratedMessageSize.Auto`.
+     *
+     * Default value is `false`.
+     *
+     * @returns Value of property `enableVerticalResponsiveness`
+     */
+    getEnableVerticalResponsiveness(): boolean;
+    /**
      * @SINCE 1.98
      *
      * Gets current value of property {@link #getIllustrationSize illustrationSize}.
@@ -33850,6 +34024,26 @@ declare module "sap/m/IllustratedMessage" {
       bEnableFormattedText?: boolean
     ): this;
     /**
+     * @SINCE 1.104
+     *
+     * Sets a new value for property {@link #getEnableVerticalResponsiveness enableVerticalResponsiveness}.
+     *
+     * Defines whether the `IllustratedMessage` would resize itself according to it's height if `illustrationSize`
+     * property is set to `IllustratedMessageSize.Auto`.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `false`.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setEnableVerticalResponsiveness(
+      /**
+       * New value for property `enableVerticalResponsiveness`
+       */
+      bEnableVerticalResponsiveness?: boolean
+    ): this;
+    /**
      * @SINCE 1.98
      *
      * Sets a new value for property {@link #getIllustrationSize illustrationSize}.
@@ -33917,6 +34111,17 @@ declare module "sap/m/IllustratedMessage" {
      * For details regarding supported HTML tags, see {@link sap.m.FormattedText}.
      */
     enableFormattedText?: boolean | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * @SINCE 1.104
+     *
+     * Defines whether the `IllustratedMessage` would resize itself according to it's height if `illustrationSize`
+     * property is set to `IllustratedMessageSize.Auto`.
+     */
+    enableVerticalResponsiveness?:
+      | boolean
+      | PropertyBindingInfo
+      | `{${string}}`;
 
     /**
      * @SINCE 1.98
@@ -41370,7 +41575,7 @@ declare module "sap/m/Link" {
 
   import Event from "sap/ui/base/Event";
 
-  import { EmptyIndicatorMode } from "sap/m/library";
+  import { LinkAccessibleRole, EmptyIndicatorMode } from "sap/m/library";
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
@@ -41588,6 +41793,22 @@ declare module "sap/m/Link" {
      */
     getAccessibilityInfo(): object;
     /**
+     * @SINCE 1.104.0
+     *
+     * Gets current value of property {@link #getAccessibleRole accessibleRole}.
+     *
+     * Describes the accessibility role of the link:
+     * 	 - `LinkAccessibleRole.Default` - a navagation is expected to the location given in `href` property
+     *
+     * 	 - `LinkAccessibleRole.Button` - there will be `role` attribute with value "Button" rendered. In this
+     * 			scenario the `href` property value shouldn't be set as navigation isn't expected to occur.
+     *
+     * Default value is `Default`.
+     *
+     * @returns Value of property `accessibleRole`
+     */
+    getAccessibleRole(): LinkAccessibleRole | keyof typeof LinkAccessibleRole;
+    /**
      * Returns array of IDs of the elements which are the current targets of the association {@link #getAriaDescribedBy
      * ariaDescribedBy}.
      */
@@ -41657,8 +41878,9 @@ declare module "sap/m/Link" {
     /**
      * Gets current value of property {@link #getHref href}.
      *
-     * Defines the link target URI. Supports standard hyperlink behavior. If a JavaScript action should be triggered,
-     * this should not be set, but instead an event handler for the `press` event should be registered.
+     * Defines the link target URI. Supports standard hyperlink behavior. **Note:** Don't set `href` property
+     * if an action should be triggered by the link. Instead set `accessibleRole` property to `LinkAccessibleRole.Button`
+     * and register a `press` event handler.
      *
      * @returns Value of property `href`
      */
@@ -41808,6 +42030,29 @@ declare module "sap/m/Link" {
       vAriaLabelledBy: int | ID | Control
     ): ID;
     /**
+     * @SINCE 1.104.0
+     *
+     * Sets a new value for property {@link #getAccessibleRole accessibleRole}.
+     *
+     * Describes the accessibility role of the link:
+     * 	 - `LinkAccessibleRole.Default` - a navagation is expected to the location given in `href` property
+     *
+     * 	 - `LinkAccessibleRole.Button` - there will be `role` attribute with value "Button" rendered. In this
+     * 			scenario the `href` property value shouldn't be set as navigation isn't expected to occur.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `Default`.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setAccessibleRole(
+      /**
+       * New value for property `accessibleRole`
+       */
+      sAccessibleRole?: LinkAccessibleRole | keyof typeof LinkAccessibleRole
+    ): this;
+    /**
      * @SINCE 1.86.0
      *
      * Sets a new value for property {@link #getAriaHasPopup ariaHasPopup}.
@@ -41893,8 +42138,9 @@ declare module "sap/m/Link" {
     /**
      * Sets a new value for property {@link #getHref href}.
      *
-     * Defines the link target URI. Supports standard hyperlink behavior. If a JavaScript action should be triggered,
-     * this should not be set, but instead an event handler for the `press` event should be registered.
+     * Defines the link target URI. Supports standard hyperlink behavior. **Note:** Don't set `href` property
+     * if an action should be triggered by the link. Instead set `accessibleRole` property to `LinkAccessibleRole.Button`
+     * and register a `press` event handler.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -42118,8 +42364,9 @@ declare module "sap/m/Link" {
     width?: CSSSize | PropertyBindingInfo | `{${string}}`;
 
     /**
-     * Defines the link target URI. Supports standard hyperlink behavior. If a JavaScript action should be triggered,
-     * this should not be set, but instead an event handler for the `press` event should be registered.
+     * Defines the link target URI. Supports standard hyperlink behavior. **Note:** Don't set `href` property
+     * if an action should be triggered by the link. Instead set `accessibleRole` property to `LinkAccessibleRole.Button`
+     * and register a `press` event handler.
      */
     href?: URI | PropertyBindingInfo | `{${string}}`;
 
@@ -42193,6 +42440,20 @@ declare module "sap/m/Link" {
      */
     ariaHasPopup?:
       | (aria.HasPopup | keyof typeof aria.HasPopup)
+      | PropertyBindingInfo
+      | `{${string}}`;
+
+    /**
+     * @SINCE 1.104.0
+     *
+     * Describes the accessibility role of the link:
+     * 	 - `LinkAccessibleRole.Default` - a navagation is expected to the location given in `href` property
+     *
+     * 	 - `LinkAccessibleRole.Button` - there will be `role` attribute with value "Button" rendered. In this
+     * 			scenario the `href` property value shouldn't be set as navigation isn't expected to occur.
+     */
+    accessibleRole?:
+      | (LinkAccessibleRole | keyof typeof LinkAccessibleRole)
       | PropertyBindingInfo
       | `{${string}}`;
 
@@ -45721,6 +45982,8 @@ declare module "sap/m/MaskInput" {
 
   import MaskInputRule from "sap/m/MaskInputRule";
 
+  import Event from "sap/ui/base/Event";
+
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
   import {
@@ -45821,11 +46084,107 @@ declare module "sap/m/MaskInput" {
       oRule: MaskInputRule
     ): this;
     /**
+     * @SINCE 1.104.0
+     *
+     * Attaches event handler `fnFunction` to the {@link #event:liveChange liveChange} event of this `sap.m.MaskInput`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.MaskInput` itself.
+     *
+     * Fired when the value of the `MaskInput` is changed by user interaction - each keystroke, delete, paste,
+     * etc.
+     *
+     * **Note:** Browsing autocomplete suggestions doesn't fire the event.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachLiveChange(
+      /**
+       * An application-specific payload object that will be passed to the event handler along with the event
+       * object when firing the event
+       */
+      oData: object,
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.MaskInput` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * @SINCE 1.104.0
+     *
+     * Attaches event handler `fnFunction` to the {@link #event:liveChange liveChange} event of this `sap.m.MaskInput`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.MaskInput` itself.
+     *
+     * Fired when the value of the `MaskInput` is changed by user interaction - each keystroke, delete, paste,
+     * etc.
+     *
+     * **Note:** Browsing autocomplete suggestions doesn't fire the event.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachLiveChange(
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.MaskInput` itself
+       */
+      oListener?: object
+    ): this;
+    /**
      * Destroys all the rules in the aggregation {@link #getRules rules}.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
     destroyRules(): this;
+    /**
+     * @SINCE 1.104.0
+     *
+     * Detaches event handler `fnFunction` from the {@link #event:liveChange liveChange} event of this `sap.m.MaskInput`.
+     *
+     * The passed function and listener object must match the ones used for event registration.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    detachLiveChange(
+      /**
+       * The function to be called, when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object on which the given function had to be called
+       */
+      oListener?: object
+    ): this;
+    /**
+     * @SINCE 1.104.0
+     *
+     * Fires event {@link #event:liveChange liveChange} to attached listeners.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    fireLiveChange(
+      /**
+       * Parameters to pass along with the event
+       */
+      mParameters?: {
+        /**
+         * The current value of the input, after a live change event.
+         */
+        value?: string;
+        /**
+         * The previous value of the input, before the last user interaction.
+         */
+        previousValue?: string;
+      }
+    ): this;
     /**
      * Gets current value of property {@link #getMask mask}.
      *
@@ -46013,6 +46372,16 @@ declare module "sap/m/MaskInput" {
       | MaskInputRule
       | AggregationBindingInfo
       | `{${string}}`;
+
+    /**
+     * @SINCE 1.104.0
+     *
+     * Fired when the value of the `MaskInput` is changed by user interaction - each keystroke, delete, paste,
+     * etc.
+     *
+     * **Note:** Browsing autocomplete suggestions doesn't fire the event.
+     */
+    liveChange?: (oEvent: Event) => void;
   }
 }
 
@@ -63645,6 +64014,554 @@ declare module "sap/m/OverflowToolbarToggleButton" {
     extends $ToggleButtonSettings {}
 }
 
+declare module "sap/m/p13n/BasePanel" {
+  import { default as Control, $ControlSettings } from "sap/ui/core/Control";
+
+  import { p13n } from "sap/m/library";
+
+  import Event from "sap/ui/base/Event";
+
+  import ElementMetadata from "sap/ui/core/ElementMetadata";
+
+  import MessageStrip from "sap/m/MessageStrip";
+
+  import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
+
+  /**
+   * @SINCE 1.96
+   * @EXPERIMENTAL (since 1.96)
+   *
+   * This control serves as base class for personalization implementations. This faceless class serves as
+   * a way to implement control-specific personalization panels.
+   */
+  export default class BasePanel extends Control implements p13n.IContent {
+    __implements__sap_m_p13n_IContent: boolean;
+    /**
+     * Constructor for a new `BasePanel`.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor(
+      /**
+       * Initial settings for the new control
+       */
+      mSettings?: $BasePanelSettings
+    );
+    /**
+     * Constructor for a new `BasePanel`.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor(
+      /**
+       * ID for the new control, generated automatically if no ID is given
+       */
+      sId?: string,
+      /**
+       * Initial settings for the new control
+       */
+      mSettings?: $BasePanelSettings
+    );
+
+    /**
+     * Creates a new subclass of class sap.m.p13n.BasePanel with name `sClassName` and enriches it with the
+     * information contained in `oClassInfo`.
+     *
+     * `oClassInfo` might contain the same kind of information as described in {@link sap.ui.core.Control.extend}.
+     *
+     * @returns Created class / constructor function
+     */
+    static extend<T extends Record<string, unknown>>(
+      /**
+       * Name of the class being created
+       */
+      sClassName: string,
+      /**
+       * Object literal with information about the class
+       */
+      oClassInfo?: sap.ClassInfo<T, BasePanel>,
+      /**
+       * Constructor function for the metadata object; if not given, it defaults to the metadata implementation
+       * used by this class
+       */
+      FNMetaImpl?: Function
+    ): Function;
+    /**
+     * Returns a metadata object for class sap.m.p13n.BasePanel.
+     *
+     * @returns Metadata object describing this class
+     */
+    static getMetadata(): ElementMetadata;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:change change} event of this `sap.m.p13n.BasePanel`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.p13n.BasePanel` itself.
+     *
+     * This event is fired if any change has been made within the `BasePanel` control.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachChange(
+      /**
+       * An application-specific payload object that will be passed to the event handler along with the event
+       * object when firing the event
+       */
+      oData: object,
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.p13n.BasePanel` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:change change} event of this `sap.m.p13n.BasePanel`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.p13n.BasePanel` itself.
+     *
+     * This event is fired if any change has been made within the `BasePanel` control.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachChange(
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.p13n.BasePanel` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Destroys the messageStrip in the aggregation {@link #getMessageStrip messageStrip}.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    destroyMessageStrip(): this;
+    /**
+     * Detaches event handler `fnFunction` from the {@link #event:change change} event of this `sap.m.p13n.BasePanel`.
+     *
+     * The passed function and listener object must match the ones used for event registration.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    detachChange(
+      /**
+       * The function to be called, when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object on which the given function had to be called
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Fires event {@link #event:change change} to attached listeners.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    fireChange(
+      /**
+       * Parameters to pass along with the event
+       */
+      mParameters?: object
+    ): this;
+    /**
+     * Gets current value of property {@link #getEnableReorder enableReorder}.
+     *
+     * Determines whether the reordering of personalization items is enabled.
+     *
+     * Default value is `true`.
+     *
+     * @returns Value of property `enableReorder`
+     */
+    getEnableReorder(): boolean;
+    /**
+     * Getter for the `messageStrip` aggregation.
+     *
+     * @returns The BasePanel instance
+     */
+    getMessageStrip(): BasePanel;
+    /**
+     * Returns the personalization state that is currently displayed by the `BasePanel`.
+     *
+     * @returns An array containing the personalization state that is currently displayed by the `BasePanel`
+     */
+    getP13nData(
+      /**
+       * Determines whether only the present items is included
+       */
+      bOnlyActive: boolean
+    ): Item[];
+    /**
+     * Gets current value of property {@link #getTitle title}.
+     *
+     * A short text describing the panel. **Note:** This text will only be displayed if the panel is being used
+     * in a `sap.m.p13n.Popup`.
+     *
+     * @returns Value of property `title`
+     */
+    getTitle(): string;
+    /**
+     * The `enableReorder` property determines whether additional move buttons are shown when hovering over
+     * the inner list. In addition, drag and drop will be enabled for the inner list control.
+     *
+     * @returns The BasePanel instance
+     */
+    setEnableReorder(
+      /**
+       * Determines whether reordering is enabled
+       */
+      bEnableReorder: boolean
+    ): BasePanel;
+    /**
+     * Displays a `sap.m.MessageStrip` instance in the content area of the `BasePanel`.
+     *
+     * @returns The `BasePanel` instance
+     */
+    setMessageStrip(
+      /**
+       * Instance of a sap.m.MessageStrip
+       */
+      oStrip: MessageStrip
+    ): BasePanel;
+    /**
+     * Sets the personalization state of the panel instance.
+     *
+     * @returns The BasePanel instance
+     */
+    setP13nData(
+      /**
+       * An array containing the personalization state that is represented by the `BasePanel`.
+       */
+      aP13nData: Item[]
+    ): this;
+    /**
+     * Sets a new value for property {@link #getTitle title}.
+     *
+     * A short text describing the panel. **Note:** This text will only be displayed if the panel is being used
+     * in a `sap.m.p13n.Popup`.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setTitle(
+      /**
+       * New value for property `title`
+       */
+      sTitle: string
+    ): this;
+  }
+  /**
+   * P13n `Item` object type.
+   */
+  export type Item = {
+    /**
+     * The unique key of the item
+     */
+    name: string;
+    /**
+     * The label describing the personalization item
+     */
+    label: string;
+    /**
+     * Defines the selection state of the personalization item
+     */
+    visible: boolean;
+  };
+
+  export interface $BasePanelSettings extends $ControlSettings {
+    /**
+     * A short text describing the panel. **Note:** This text will only be displayed if the panel is being used
+     * in a `sap.m.p13n.Popup`.
+     */
+    title?: string | PropertyBindingInfo;
+
+    /**
+     * Determines whether the reordering of personalization items is enabled.
+     */
+    enableReorder?: boolean | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * Defines an optional message strip to be displayed in the content area.
+     */
+    messageStrip?: MessageStrip;
+
+    /**
+     * This event is fired if any change has been made within the `BasePanel` control.
+     */
+    change?: (oEvent: Event) => void;
+  }
+}
+
+declare module "sap/m/p13n/Engine" {
+  import Metadata from "sap/ui/base/Metadata";
+
+  import Control from "sap/ui/core/Control";
+
+  /**
+   * @SINCE 1.104
+   * @EXPERIMENTAL (since 1.104)
+   *
+   * The `Engine` offers personalization capabilites by registering a control instance for modification such
+   * as:
+   *
+   *
+   * 	 - `sap.m.p13n.Popup` initialization
+   * 	 - Storing personalization states by chosing the desired persistence layer
+   * 	 - State appliance considering the persistence layer
+   *
+   * The Engine should be used whenever personalization should be enabled by considering a certain persistence
+   * layer. Available controller implementations for the registration process are:
+   *
+   *
+   * 	 - {@link sap.m.p13n.SelectionController SelectionController}: can be used to define a list of selectable
+   * 			entries
+   * 	 - {@link sap.m.p13n.SortController SortController}: can be used to define a list of sortable properties
+   *
+   * 	 - {@link sap.m.p13n.GroupController GroupController}: can be used to define a list of groupable properties
+   *
+   *
+   * The following persistence layers can be chosen for personalization services:
+   *
+   *
+   * 	 - {@link sap.m.p13n.modification.FlexModificationHandler FlexModificationHandler}: Can be used in combination
+   * 			with `sap.ui.fl.variants.VariantManagement` to persist state in variant using `sap.ui.fl` capabilites.
+   *
+   * 	 - {@link sap.m.p13n.modification.LocalStorageModificationHandler LocalStorageModificationHandler}:
+   * 			can be used to store personalization state in the local storage
+   * 	 - {@link sap.m.p13n.modification.ModificationHandler ModificationHandler}: will be used by default
+   * 			- this handler will not persist state.
+   */
+  interface Engine {
+    /**
+     * Creates a new subclass of class sap.m.p13n.Engine with name `sClassName` and enriches it with the information
+     * contained in `oClassInfo`.
+     *
+     * `oClassInfo` might contain the same kind of information as described in {@link sap.m.p13n.AdaptationProvider.extend}.
+     *
+     * @returns Created class / constructor function
+     */
+    extend(
+      /**
+       * Name of the class being created
+       */
+      sClassName: string,
+      /**
+       * Object literal with information about the class
+       */
+      oClassInfo?: object,
+      /**
+       * Constructor function for the metadata object; if not given, it defaults to the metadata implementation
+       * used by this class
+       */
+      FNMetaImpl?: Function
+    ): Function;
+    /**
+     * Returns a metadata object for class sap.m.p13n.Engine.
+     *
+     * @returns Metadata object describing this class
+     */
+    getMetadata(): Metadata;
+    /**
+     * @EXPERIMENTAL (since 1.104)
+     *
+     * Apply a State on a control by passing an object that contains the registered controller key and an object
+     * matching the innter subcontroller housekeeping.
+     *
+     * @returns A Promise resolving after the state has been applied
+     */
+    applyState(
+      /**
+       * The registered control instance
+       */
+      oControl: /* was: sap.m.Control */ any,
+      /**
+       * The state object
+       */
+      oState: object,
+      /**
+       * Defines whether the state should be an additional delta on the current control state
+       */
+      bApplyAbsolute: boolean
+    ): Promise<any>;
+    /**
+     * @EXPERIMENTAL (since 1.104)
+     *
+     * Attaches an event handler to the `StateHandlerRegistry` class. The event handler may be fired every time
+     * a user triggers a personalization change for a control instance during runtime.
+     *
+     * @returns Returns `this` to allow method chaining
+     */
+    attachStateChange(
+      /**
+       * The handler function to call when the event occurs
+       */
+      fnStateEventHandler: Function
+    ): this;
+    /**
+     * @EXPERIMENTAL (since 1.104)
+     *
+     * Deregister a registered control. By deregistering a control the control will be removed from the `Engine`
+     * registry and all instance specific sub modules such as the registered controllers are going to be destroyed.
+     */
+    deregister(
+      /**
+       * The registered control instance
+       */
+      oControl: /* was: sap.m.Control */ any
+    ): void;
+    /**
+     * @EXPERIMENTAL (since 1.104)
+     *
+     * Removes a previously attached state change event handler from the `StateHandlerRegistry` class. The passed
+     * parameters must match those used for registration with {@link Engine#attachStateChange} beforehand.
+     *
+     * @returns Returns `this` to allow method chaining
+     */
+    detachStateChange(
+      /**
+       * The handler function to detach from the event
+       */
+      fnStateEventHandler: Function
+    ): this;
+    /**
+     * @EXPERIMENTAL (since 1.104)
+     *
+     * This method should only be called once per instance to register provided classes of `sap.m.p13n.Controller`
+     * for the control instance.
+     */
+    register(
+      /**
+       * The control insance to be registered for adaptation
+       */
+      oControl: /* was: sap.m.Control */ any,
+      /**
+       * The config object providing key value pairs of keys and `sap.m.p13n.*Controller` classes.
+       */
+      oConfig: Object
+    ): void;
+    /**
+     * @EXPERIMENTAL (since 1.104)
+     *
+     * This method can be used to trigger a reset on the provided control instance.
+     *
+     * @returns A Promise resolving once the reset is completed.
+     */
+    reset(
+      /**
+       * The according control instance.
+       */
+      oControl: /* was: sap.m.Control */ any,
+      /**
+       * The key for the affected config.
+       */
+      aKeys: string
+    ): Promise<any>;
+    /**
+     * Retrieves the externalized state for a given control instance, after all necessary changes have been
+     * applied (e.g. modification handler appliance). After the returned Promise has been resolved, the returned
+     * State is in sync with the according state object of the control.
+     *
+     * @returns a Promise resolving in the current control state.
+     */
+    retrieveState(
+      /**
+       * The control instance implementing IxState to retrieve the externalized state
+       */
+      oControl: object
+    ): Promise<any>;
+    /**
+     * @EXPERIMENTAL (since 1.104)
+     *
+     * Opens the personalization dialog.
+     *
+     * @returns Promise resolving in the `sap.m.p13n.Popup` instance.
+     */
+    show(
+      /**
+       * The control instance to be personalized
+       */
+      oControl: Control,
+      /**
+       * The affected panels that should be added to the `sap.m.p13n.Popup`
+       */
+      vPanelKeys: string | string[],
+      /**
+       * The settings object for the personalization
+       */
+      mSettings: {
+        /**
+         * The title for the `sap.m.p13n.Popup` control
+         */
+        title?: string;
+        /**
+         * The source control to be used by the `sap.m.p13n.Popup` control (only necessary in case the mode is set
+         * to `ResponsivePopover`)
+         */
+        source?: object;
+        /**
+         * The mode to be used by the `sap.m.p13n.Popup` control
+         */
+        mode?: object;
+        /**
+         * Height configuration for the related popup container
+         */
+        contentHeight?: object;
+        /**
+         * Width configuration for the related popup container
+         */
+        contentWidth?: object;
+      }
+    ): Promise<any>;
+  }
+  const Engine: Engine;
+  export default Engine;
+}
+
+declare module "sap/m/p13n/GroupController" {
+  import BaseObject from "sap/ui/base/Object";
+
+  import Control from "sap/ui/core/Control";
+
+  /**
+   * @SINCE 1.104
+   * @EXPERIMENTAL
+   *
+   * The `GroupController` serves as base class to create sort specific personalization implementations.
+   */
+  export default class GroupController extends BaseObject {
+    /**
+     * Constructor for a new `GroupController`.
+     */
+    constructor(
+      /**
+       * ID for the new control, generated automatically if no ID is given
+       */
+      sId?: string,
+      /**
+       * Initial settings for the new control
+       */
+      mSettings?: {
+        /**
+         * The control instance to be personalized by this controller
+         */
+        control: Control;
+      }
+    );
+  }
+}
+
 declare module "sap/m/p13n/GroupPanel" {
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
@@ -63669,8 +64586,7 @@ declare module "sap/m/p13n/GroupPanel" {
   };
 
   /**
-   * @SINCE 1.96
-   * @EXPERIMENTAL (since 1.96)
+   * @EXPERIMENTAL (since 1.104)
    *
    * This control can be used to customize personalization content for grouping for an associated control
    * instance.
@@ -63759,6 +64675,17 @@ declare module "sap/m/p13n/GroupPanel" {
      */
     getEnableShowField(): boolean;
     /**
+     * Gets current value of property {@link #getTitle title}.
+     *
+     * A short text describing the panel. **Note:** This text will only be displayed if the panel is being used
+     * in a `sap.m.p13n.Popup`.
+     *
+     * Default value is `...see text or source`.
+     *
+     * @returns Value of property `title`
+     */
+    getTitle(): string;
+    /**
      * Sets a new value for property {@link #getEnableShowField enableShowField}.
      *
      * Toggles an additional checkbox in the group panel to define whether items are made visible.
@@ -63775,10 +64702,34 @@ declare module "sap/m/p13n/GroupPanel" {
        */
       bEnableShowField?: boolean
     ): this;
+    /**
+     * Sets a new value for property {@link #getTitle title}.
+     *
+     * A short text describing the panel. **Note:** This text will only be displayed if the panel is being used
+     * in a `sap.m.p13n.Popup`.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `...see text or source`.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setTitle(
+      /**
+       * New value for property `title`
+       */
+      sTitle?: string
+    ): this;
   }
 
   export interface $GroupPanelSettings
     extends /* was: sap.m.p13n.$QueryPanelSettings */ Object {
+    /**
+     * A short text describing the panel. **Note:** This text will only be displayed if the panel is being used
+     * in a `sap.m.p13n.Popup`.
+     */
+    title?: string | PropertyBindingInfo;
+
     /**
      * Toggles an additional checkbox in the group panel to define whether items are made visible.
      */
@@ -63786,24 +64737,40 @@ declare module "sap/m/p13n/GroupPanel" {
   }
 }
 
-declare module "sap/m/p13n/BasePanel" {
+declare module "sap/m/p13n/modification/FlexModificationHandler" {
   /**
-   * P13n `Item` object type.
+   * @EXPERIMENTAL (since 1.104)
+   *
+   * This class offers `sap.ui.fl` capabilities. It should be used as the persistence layer in the {@link
+   * sap.m.p13n.Engine#register Engine#register}process.
    */
-  export type Item = {
-    /**
-     * The unique key of the item
-     */
-    name: string;
-    /**
-     * The label describing the personalization item
-     */
-    label: string;
-    /**
-     * Defines the selection state of the personalization item
-     */
-    visible: boolean;
-  };
+  export default class FlexModificationHandler {
+    constructor();
+  }
+}
+
+declare module "sap/m/p13n/modification/LocalStorageModificationHandler" {
+  /**
+   * @EXPERIMENTAL (since 1.104)
+   *
+   * This class offers `localStorage` capabilities. It should be used as the persistence layer in the {@link
+   * sap.m.p13n.Engine#register Engine#register} process.
+   */
+  export default class LocalStorageModificationHandler {
+    constructor();
+  }
+}
+
+declare module "sap/m/p13n/modification/ModificationHandler" {
+  /**
+   * @EXPERIMENTAL (since 1.104)
+   *
+   * This class offers modification capabilities without persistence. It should be used as the persistence
+   * layer in the {@link sap.m.p13n.Engine#register Engine#register} process.
+   */
+  export default class ModificationHandler {
+    constructor();
+  }
 }
 
 declare module "sap/m/p13n/Popup" {
@@ -63811,11 +64778,11 @@ declare module "sap/m/p13n/Popup" {
 
   import Button from "sap/m/Button";
 
+  import { p13n, P13nPopupMode } from "sap/m/library";
+
   import Event from "sap/ui/base/Event";
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
-
-  import { P13nPopupMode } from "sap/m/library";
 
   import { CSSSize } from "sap/ui/core/library";
 
@@ -63911,7 +64878,11 @@ declare module "sap/m/p13n/Popup" {
       /**
        * The panel instance
        */
-      oPanel: /* was: sap.m.p13n.IContent */ any
+      oPanel: p13n.IContent,
+      /**
+       * Optional key to be used for the panel registration instead of using the id
+       */
+      sKey?: string
     ): Popup;
     /**
      * Attaches event handler `fnFunction` to the {@link #event:close close} event of this `sap.m.p13n.Popup`.
@@ -64019,7 +64990,7 @@ declare module "sap/m/p13n/Popup" {
      *
      * @returns An array of panel instances
      */
-    getPanels(): /* was: sap.m.p13n.IContent */ any[];
+    getPanels(): p13n.IContent[];
     /**
      * Gets current value of property {@link #getReset reset}.
      *
@@ -64068,7 +65039,7 @@ declare module "sap/m/p13n/Popup" {
       /**
        * The panel whose index is looked for
        */
-      oPanel: /* was: sap.m.p13n.IContent */ any
+      oPanel: p13n.IContent
     ): int;
     /**
      * Inserts a additionalButton into the aggregation {@link #getAdditionalButtons additionalButtons}.
@@ -64096,7 +65067,7 @@ declare module "sap/m/p13n/Popup" {
       /**
        * The panel to insert; if empty, nothing is inserted
        */
-      oPanel: /* was: sap.m.p13n.IContent */ any,
+      oPanel: p13n.IContent,
       /**
        * The `0`-based index the panel should be inserted at; for a negative value of `iIndex`, the panel is inserted
        * at position 0; for a value greater than the current size of the aggregation, the panel is inserted at
@@ -64152,14 +65123,6 @@ declare module "sap/m/p13n/Popup" {
      */
     removeAllAdditionalButtons(): Button[];
     /**
-     * Removes all the controls from the aggregation {@link #getPanels panels}.
-     *
-     * Additionally, it unregisters them from the hosting UIArea.
-     *
-     * @returns An array of the removed elements (might be empty)
-     */
-    removeAllPanels(): /* was: sap.m.p13n.IContent */ any[];
-    /**
      * Removes a panel instance.
      *
      * @returns The popup instance
@@ -64168,7 +65131,7 @@ declare module "sap/m/p13n/Popup" {
       /**
        * The panel instance
        */
-      oPanel: /* was: sap.m.p13n.IContent */ any
+      oPanel: p13n.IContent
     ): Popup;
     /**
      * Sets the desired popup mode, see also {@link sap.m.P13nPopupMode}.
@@ -64181,22 +65144,6 @@ declare module "sap/m/p13n/Popup" {
        */
       sMode: P13nPopupMode | keyof typeof P13nPopupMode
     ): Popup;
-    /**
-     * Sets a new value for property {@link #getReset reset}.
-     *
-     * A callback that will be executed once a reset has been triggered. **Note:** The Reset button will only
-     * be shown in case this callback is provided.
-     *
-     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    setReset(
-      /**
-       * New value for property `reset`
-       */
-      fnReset: Function
-    ): this;
     /**
      * Sets a new value for property {@link #getTitle title}.
      *
@@ -64259,9 +65206,9 @@ declare module "sap/m/p13n/Popup" {
     /**
      * The panels that are displayed by the `sap.m.p13n.Popup`.
      */
-    panels?: /* was: sap.m.p13n.IContent */
-      | any[]
-      | /* was: sap.m.p13n.IContent */ any
+    panels?:
+      | p13n.IContent[]
+      | p13n.IContent
       | AggregationBindingInfo
       | `{${string}}`;
 
@@ -64281,10 +65228,82 @@ declare module "sap/m/p13n/Popup" {
   }
 }
 
-declare module "sap/m/p13n/SelectionPanel" {
-  import ElementMetadata from "sap/ui/core/ElementMetadata";
+declare module "sap/m/p13n/SelectionController" {
+  import BaseObject from "sap/ui/base/Object";
 
-  import { Item } from "sap/m/p13n/BasePanel";
+  import Control from "sap/ui/core/Control";
+
+  import Metadata from "sap/ui/base/Metadata";
+
+  /**
+   * @EXPERIMENTAL (since 1.104)
+   *
+   * The `SelectionController` serves as base class to create control specific personalization implementations.
+   */
+  export default class SelectionController extends BaseObject {
+    /**
+     * Constructor for a new `SelectionController`.
+     */
+    constructor(
+      /**
+       * ID for the new control, generated automatically if no ID is given
+       */
+      sId?: string,
+      /**
+       * Initial settings for the new control
+       */
+      mSettings?: {
+        /**
+         * The control instance to be personalized by this controller
+         */
+        control: Control;
+        /**
+         * The name of the personalized aggregation
+         */
+        targetAggregation: string;
+      }
+    );
+
+    /**
+     * Creates a new subclass of class sap.m.p13n.SelectionController with name `sClassName` and enriches it
+     * with the information contained in `oClassInfo`.
+     *
+     * `oClassInfo` might contain the same kind of information as described in {@link sap.ui.base.Object.extend}.
+     *
+     * @returns Created class / constructor function
+     */
+    static extend<T extends Record<string, unknown>>(
+      /**
+       * Name of the class being created
+       */
+      sClassName: string,
+      /**
+       * Object literal with information about the class
+       */
+      oClassInfo?: sap.ClassInfo<T, SelectionController>,
+      /**
+       * Constructor function for the metadata object; if not given, it defaults to the metadata implementation
+       * used by this class
+       */
+      FNMetaImpl?: Function
+    ): Function;
+    /**
+     * Returns a metadata object for class sap.m.p13n.SelectionController.
+     *
+     * @returns Metadata object describing this class
+     */
+    static getMetadata(): Metadata;
+  }
+}
+
+declare module "sap/m/p13n/SelectionPanel" {
+  import {
+    default as BasePanel,
+    Item,
+    $BasePanelSettings,
+  } from "sap/m/p13n/BasePanel";
+
+  import ElementMetadata from "sap/ui/core/ElementMetadata";
 
   import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
 
@@ -64295,8 +65314,7 @@ declare module "sap/m/p13n/SelectionPanel" {
    * This control can be used to customize personalization content for adding/removing items for an associated
    * control instance.
    */
-  export default class SelectionPanel
-    /* was: sap.m.p13n.BasePanel */ extends Object {
+  export default class SelectionPanel extends BasePanel {
     /**
      * Constructor for a new `SelectionPanel`.
      *
@@ -64400,13 +65418,24 @@ declare module "sap/m/p13n/SelectionPanel" {
     /**
      * Gets current value of property {@link #getShowHeader showHeader}.
      *
-     * Shows an additional header with a search field and the Show Selected button.
+     * /** Shows an additional header with a search field and the Show Selected button.
      *
      * Default value is `false`.
      *
      * @returns Value of property `showHeader`
      */
     getShowHeader(): boolean;
+    /**
+     * Gets current value of property {@link #getTitle title}.
+     *
+     * A short text describing the panel. **Note:** This text will only be displayed if the panel is being used
+     * in a `sap.m.p13n.Popup`.
+     *
+     * Default value is `...see text or source`.
+     *
+     * @returns Value of property `title`
+     */
+    getTitle(): string;
     /**
      * Sets a new value for property {@link #getActiveColumn activeColumn}.
      *
@@ -64477,17 +65506,19 @@ declare module "sap/m/p13n/SelectionPanel" {
     ): this;
     /**
      * Sets the personalization state of the panel instance.
+     *
+     * @returns The `SelectionPanel` instance
      */
     setP13nData(
       /**
        * An array containing the personalization state that is represented by the `SelectionPanel`.
        */
       aP13nData: Item[]
-    ): void;
+    ): this;
     /**
      * Sets a new value for property {@link #getShowHeader showHeader}.
      *
-     * Shows an additional header with a search field and the Show Selected button.
+     * /** Shows an additional header with a search field and the Show Selected button.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -64501,12 +65532,35 @@ declare module "sap/m/p13n/SelectionPanel" {
        */
       bShowHeader?: boolean
     ): this;
+    /**
+     * Sets a new value for property {@link #getTitle title}.
+     *
+     * A short text describing the panel. **Note:** This text will only be displayed if the panel is being used
+     * in a `sap.m.p13n.Popup`.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `...see text or source`.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setTitle(
+      /**
+       * New value for property `title`
+       */
+      sTitle?: string
+    ): this;
   }
 
-  export interface $SelectionPanelSettings
-    extends /* was: sap.m.p13n.$BasePanelSettings */ Object {
+  export interface $SelectionPanelSettings extends $BasePanelSettings {
     /**
-     * Shows an additional header with a search field and the Show Selected button.
+     * A short text describing the panel. **Note:** This text will only be displayed if the panel is being used
+     * in a `sap.m.p13n.Popup`.
+     */
+    title?: string | PropertyBindingInfo;
+
+    /**
+     * /** Shows an additional header with a search field and the Show Selected button.
      */
     showHeader?: boolean | PropertyBindingInfo | `{${string}}`;
 
@@ -64534,8 +65588,74 @@ declare module "sap/m/p13n/SelectionPanel" {
   }
 }
 
+declare module "sap/m/p13n/SortController" {
+  import BaseObject from "sap/ui/base/Object";
+
+  import Control from "sap/ui/core/Control";
+
+  import Metadata from "sap/ui/base/Metadata";
+
+  /**
+   * @EXPERIMENTAL (since 1.104)
+   *
+   * The `SortController` serves as base class to create sort specific personalization implementations.
+   */
+  export default class SortController extends BaseObject {
+    /**
+     * Constructor for a new `SortController`.
+     */
+    constructor(
+      /**
+       * ID for the new control, generated automatically if no ID is given
+       */
+      sId?: string,
+      /**
+       * Initial settings for the new control
+       */
+      mSettings?: {
+        /**
+         * The control instance to be personalized by this controller
+         */
+        control: Control;
+      }
+    );
+
+    /**
+     * Creates a new subclass of class sap.m.p13n.SortController with name `sClassName` and enriches it with
+     * the information contained in `oClassInfo`.
+     *
+     * `oClassInfo` might contain the same kind of information as described in {@link sap.ui.base.Object.extend}.
+     *
+     * @returns Created class / constructor function
+     */
+    static extend<T extends Record<string, unknown>>(
+      /**
+       * Name of the class being created
+       */
+      sClassName: string,
+      /**
+       * Object literal with information about the class
+       */
+      oClassInfo?: sap.ClassInfo<T, SortController>,
+      /**
+       * Constructor function for the metadata object; if not given, it defaults to the metadata implementation
+       * used by this class
+       */
+      FNMetaImpl?: Function
+    ): Function;
+    /**
+     * Returns a metadata object for class sap.m.p13n.SortController.
+     *
+     * @returns Metadata object describing this class
+     */
+    static getMetadata(): Metadata;
+  }
+}
+
 declare module "sap/m/p13n/SortPanel" {
   import ElementMetadata from "sap/ui/core/ElementMetadata";
+
+  import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
 
   /**
    * P13n `SortItem` object type.
@@ -64573,9 +65693,6 @@ declare module "sap/m/p13n/SortPanel" {
      * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
      * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
      * of the syntax of the settings object.
-     *
-     * This class does not have its own settings, but all settings applicable to the base type {@link sap.m.p13n.QueryPanel#constructor
-     * sap.m.p13n.QueryPanel} can be used.
      */
     constructor(
       /**
@@ -64589,9 +65706,6 @@ declare module "sap/m/p13n/SortPanel" {
      * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
      * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
      * of the syntax of the settings object.
-     *
-     * This class does not have its own settings, but all settings applicable to the base type {@link sap.m.p13n.QueryPanel#constructor
-     * sap.m.p13n.QueryPanel} can be used.
      */
     constructor(
       /**
@@ -64644,10 +65758,45 @@ declare module "sap/m/p13n/SortPanel" {
        */
       aP13nData: SortItem
     ): SortPanel;
+    /**
+     * Gets current value of property {@link #getTitle title}.
+     *
+     * A short text describing the panel. **Note:** This text will only be displayed if the panel is being used
+     * in a `sap.m.p13n.Popup`.
+     *
+     * Default value is `...see text or source`.
+     *
+     * @returns Value of property `title`
+     */
+    getTitle(): string;
+    /**
+     * Sets a new value for property {@link #getTitle title}.
+     *
+     * A short text describing the panel. **Note:** This text will only be displayed if the panel is being used
+     * in a `sap.m.p13n.Popup`.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `...see text or source`.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setTitle(
+      /**
+       * New value for property `title`
+       */
+      sTitle?: string
+    ): this;
   }
 
   export interface $SortPanelSettings
-    extends /* was: sap.m.p13n.$QueryPanelSettings */ Object {}
+    extends /* was: sap.m.p13n.$QueryPanelSettings */ Object {
+    /**
+     * A short text describing the panel. **Note:** This text will only be displayed if the panel is being used
+     * in a `sap.m.p13n.Popup`.
+     */
+    title?: string | PropertyBindingInfo;
+  }
 }
 
 declare module "sap/m/P13nColumnsItem" {
@@ -69904,6 +71053,8 @@ declare module "sap/m/P13nItem" {
 declare module "sap/m/P13nPanel" {
   import { default as Control, $ControlSettings } from "sap/ui/core/Control";
 
+  import { p13n } from "sap/m/library";
+
   import P13nItem from "sap/m/P13nItem";
 
   import Event from "sap/ui/base/Event";
@@ -69920,7 +71071,8 @@ declare module "sap/m/P13nPanel" {
    *
    * An abstract base type for `panels` aggregation in `P13nDialog` control.
    */
-  export default class P13nPanel extends Control {
+  export default class P13nPanel extends Control implements p13n.IContent {
+    __implements__sap_m_p13n_IContent: boolean;
     /**
      * Constructor for a new P13nPanel.
      *
@@ -92140,7 +93292,6 @@ declare module "sap/m/Select" {
     getAutoAdjustWidth(): boolean;
     /**
      * @SINCE 1.86
-     * @EXPERIMENTAL (since 1.86)
      *
      * Gets current value of property {@link #getColumnRatio columnRatio}.
      *
@@ -92593,7 +93744,6 @@ declare module "sap/m/Select" {
     ): this;
     /**
      * @SINCE 1.86
-     * @EXPERIMENTAL (since 1.86)
      *
      * Sets a new value for property {@link #getColumnRatio columnRatio}.
      *
@@ -93149,7 +94299,6 @@ declare module "sap/m/Select" {
 
     /**
      * @SINCE 1.86
-     * @EXPERIMENTAL (since 1.86)
      *
      * Determines the ratio between the first and the second column when secondary values are displayed.
      *
@@ -120514,6 +121663,61 @@ declare module "sap/m/TimePicker" {
       oListener?: object
     ): this;
     /**
+     * @SINCE 1.104.0
+     *
+     * Attaches event handler `fnFunction` to the {@link #event:liveChange liveChange} event of this `sap.m.TimePicker`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.TimePicker` itself.
+     *
+     * Fired when the value of the `TimePicker` is changed by user interaction - each keystroke, delete, paste,
+     * etc.
+     *
+     * **Note:** Browsing autocomplete suggestions doesn't fire the event.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachLiveChange(
+      /**
+       * An application-specific payload object that will be passed to the event handler along with the event
+       * object when firing the event
+       */
+      oData: object,
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.TimePicker` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * @SINCE 1.104.0
+     *
+     * Attaches event handler `fnFunction` to the {@link #event:liveChange liveChange} event of this `sap.m.TimePicker`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.TimePicker` itself.
+     *
+     * Fired when the value of the `TimePicker` is changed by user interaction - each keystroke, delete, paste,
+     * etc.
+     *
+     * **Note:** Browsing autocomplete suggestions doesn't fire the event.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachLiveChange(
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.TimePicker` itself
+       */
+      oListener?: object
+    ): this;
+    /**
      * Destroys all the rules in the aggregation {@link #getRules rules}.
      *
      * @returns Reference to `this` in order to allow method chaining
@@ -120550,6 +121754,25 @@ declare module "sap/m/TimePicker" {
      * @returns Reference to `this` in order to allow method chaining
      */
     detachAfterValueHelpOpen(
+      /**
+       * The function to be called, when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object on which the given function had to be called
+       */
+      oListener?: object
+    ): this;
+    /**
+     * @SINCE 1.104.0
+     *
+     * Detaches event handler `fnFunction` from the {@link #event:liveChange liveChange} event of this `sap.m.TimePicker`.
+     *
+     * The passed function and listener object must match the ones used for event registration.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    detachLiveChange(
       /**
        * The function to be called, when the event occurs
        */
@@ -120613,6 +121836,28 @@ declare module "sap/m/TimePicker" {
        */
       oParams?: object
     ): void;
+    /**
+     * @SINCE 1.104.0
+     *
+     * Fires event {@link #event:liveChange liveChange} to attached listeners.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    fireLiveChange(
+      /**
+       * Parameters to pass along with the event
+       */
+      mParameters?: {
+        /**
+         * The current value of the input, after a live change event.
+         */
+        value?: string;
+        /**
+         * The previous value of the input, before the last user interaction.
+         */
+        previousValue?: string;
+      }
+    ): this;
     /**
      * See:
      * 	sap.ui.core.Control#getAccessibilityInfo
@@ -121175,6 +122420,16 @@ declare module "sap/m/TimePicker" {
      * Fired when `value help` dialog closes.
      */
     afterValueHelpClose?: (oEvent: Event) => void;
+
+    /**
+     * @SINCE 1.104.0
+     *
+     * Fired when the value of the `TimePicker` is changed by user interaction - each keystroke, delete, paste,
+     * etc.
+     *
+     * **Note:** Browsing autocomplete suggestions doesn't fire the event.
+     */
+    liveChange?: (oEvent: Event) => void;
   }
 }
 
@@ -128009,6 +129264,22 @@ declare module "sap/m/upload/UploadSet" {
      */
     getDefaultFileUploader(): FileUploader;
     /**
+     * Gets current value of property {@link #getDragDropDescription dragDropDescription}.
+     *
+     * Defines custom text for the 'No data' description label.
+     *
+     * @returns Value of property `dragDropDescription`
+     */
+    getDragDropDescription(): string;
+    /**
+     * Gets current value of property {@link #getDragDropText dragDropText}.
+     *
+     * Defines custom text for the 'No data' text label.
+     *
+     * @returns Value of property `dragDropText`
+     */
+    getDragDropText(): string;
+    /**
      * Gets current value of property {@link #getFileTypes fileTypes}.
      *
      * Allowed file types for files to be uploaded.
@@ -128404,6 +129675,36 @@ declare module "sap/m/upload/UploadSet" {
      */
     selectAll(): this;
     /**
+     * Sets a new value for property {@link #getDragDropDescription dragDropDescription}.
+     *
+     * Defines custom text for the 'No data' description label.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setDragDropDescription(
+      /**
+       * New value for property `dragDropDescription`
+       */
+      sDragDropDescription?: string
+    ): this;
+    /**
+     * Sets a new value for property {@link #getDragDropText dragDropText}.
+     *
+     * Defines custom text for the 'No data' text label.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setDragDropText(
+      /**
+       * New value for property `dragDropText`
+       */
+      sDragDropText?: string
+    ): this;
+    /**
      * Sets a new value for property {@link #getFileTypes fileTypes}.
      *
      * Allowed file types for files to be uploaded.
@@ -128792,6 +130093,16 @@ declare module "sap/m/upload/UploadSet" {
      * Defines custom text for the 'No data' description label.
      */
     noDataDescription?: string | PropertyBindingInfo;
+
+    /**
+     * Defines custom text for the 'No data' text label.
+     */
+    dragDropText?: string | PropertyBindingInfo;
+
+    /**
+     * Defines custom text for the 'No data' description label.
+     */
+    dragDropDescription?: string | PropertyBindingInfo;
 
     /**
      * Defines whether the upload process should be triggered as soon as the file is added.
@@ -129351,6 +130662,14 @@ declare module "sap/m/upload/UploadSetItem" {
      * Attributes of the item.
      */
     getAttributes(): ObjectAttribute[];
+    /**
+     * @SINCE 1.104.0
+     *
+     * Returns edit state of the item.
+     *
+     * @returns edit state of uploadSetItem
+     */
+    getEditState(): boolean;
     /**
      * Gets current value of property {@link #getEnabledEdit enabledEdit}.
      *
@@ -133583,6 +134902,518 @@ declare module "sap/m/UploadCollectionToolbarPlaceholder" {
 
   export interface $UploadCollectionToolbarPlaceholderSettings
     extends $ControlSettings {}
+}
+
+declare module "sap/m/VariantItem" {
+  import { default as Item, $ItemSettings } from "sap/ui/core/Item";
+
+  import ElementMetadata from "sap/ui/core/ElementMetadata";
+
+  import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
+
+  /**
+   * The VariantItem class describes a variant item.
+   */
+  export default class VariantItem extends Item {
+    /**
+     * Constructor for a new sap.m.VariantItem.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor(
+      /**
+       * Initial settings for the new control
+       */
+      mSettings?: $VariantItemSettings
+    );
+    /**
+     * Constructor for a new sap.m.VariantItem.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor(
+      /**
+       * ID for the new control, generated automatically if no ID is given
+       */
+      sId?: string,
+      /**
+       * Initial settings for the new control
+       */
+      mSettings?: $VariantItemSettings
+    );
+
+    /**
+     * Creates a new subclass of class sap.m.VariantItem with name `sClassName` and enriches it with the information
+     * contained in `oClassInfo`.
+     *
+     * `oClassInfo` might contain the same kind of information as described in {@link sap.ui.core.Item.extend}.
+     *
+     * @returns Created class / constructor function
+     */
+    static extend<T extends Record<string, unknown>>(
+      /**
+       * Name of the class being created
+       */
+      sClassName: string,
+      /**
+       * Object literal with information about the class
+       */
+      oClassInfo?: sap.ClassInfo<T, VariantItem>,
+      /**
+       * Constructor function for the metadata object; if not given, it defaults to the metadata implementation
+       * used by this class
+       */
+      FNMetaImpl?: Function
+    ): Function;
+    /**
+     * Returns a metadata object for class sap.m.VariantItem.
+     *
+     * @returns Metadata object describing this class
+     */
+    static getMetadata(): ElementMetadata;
+    /**
+     * Gets current value of property {@link #getAuthor author}.
+     *
+     * Contains the author information of the item.
+     *
+     * @returns Value of property `author`
+     */
+    getAuthor(): string;
+    /**
+     * Gets current value of property {@link #getChangeable changeable}.
+     *
+     * Indicates if the item is changeable.
+     *
+     * Default value is `false`.
+     *
+     * @returns Value of property `changeable`
+     */
+    getChangeable(): boolean;
+    /**
+     * Gets current value of property {@link #getContexts contexts}.
+     *
+     * Contains the contexts information of the item.
+     *
+     * Default value is `{}`.
+     *
+     * @returns Value of property `contexts`
+     */
+    getContexts(): object;
+    /**
+     * Gets current value of property {@link #getExecuteOnSelect executeOnSelect}.
+     *
+     * Indicates if the item is marked as apply automatically.
+     *
+     * Default value is `false`.
+     *
+     * @returns Value of property `executeOnSelect`
+     */
+    getExecuteOnSelect(): boolean;
+    /**
+     * Gets current value of property {@link #getFavorite favorite}.
+     *
+     * Indicates if the item is marked as favorite.
+     *
+     * Default value is `true`.
+     *
+     * @returns Value of property `favorite`
+     */
+    getFavorite(): boolean;
+    /**
+     * Gets current value of property {@link #getOriginalContexts originalContexts}.
+     *
+     * Contains the initial value of the property `contexts`. Is used for cancel operations.
+     *
+     * Default value is `{}`.
+     *
+     * @returns Value of property `originalContexts`
+     */
+    getOriginalContexts(): object;
+    /**
+     * Gets current value of property {@link #getOriginalExecuteOnSelect originalExecuteOnSelect}.
+     *
+     * Contains the initial value of the property `executeOnSelect`. Is used for cancel operations.
+     *
+     * Default value is `false`.
+     *
+     * @returns Value of property `originalExecuteOnSelect`
+     */
+    getOriginalExecuteOnSelect(): boolean;
+    /**
+     * Gets current value of property {@link #getOriginalFavorite originalFavorite}.
+     *
+     * Contains the initial value of the property `favorite`. Is used for cancel operations.
+     *
+     * Default value is `true`.
+     *
+     * @returns Value of property `originalFavorite`
+     */
+    getOriginalFavorite(): boolean;
+    /**
+     * Gets current value of property {@link #getOriginalTitle originalTitle}.
+     *
+     * Contains the initial value of the property `title`. Is used for cancel operations.
+     *
+     * @returns Value of property `originalTitle`
+     */
+    getOriginalTitle(): string;
+    /**
+     * Gets current value of property {@link #getRemove remove}.
+     *
+     * Indicates if the item is removable.
+     *
+     * Default value is `false`.
+     *
+     * @returns Value of property `remove`
+     */
+    getRemove(): boolean;
+    /**
+     * Gets current value of property {@link #getRename rename}.
+     *
+     * Indicates if the item is renamable.
+     *
+     * Default value is `true`.
+     *
+     * @returns Value of property `rename`
+     */
+    getRename(): boolean;
+    /**
+     * Gets current value of property {@link #getSharing sharing}.
+     *
+     * Contains the information is the item is public or private.
+     *
+     * Default value is `"private"`.
+     *
+     * @returns Value of property `sharing`
+     */
+    getSharing(): string;
+    /**
+     * Gets current value of property {@link #getTitle title}.
+     *
+     * Contains the title if the item.
+     *
+     * @returns Value of property `title`
+     */
+    getTitle(): string;
+    /**
+     * Gets current value of property {@link #getVisible visible}.
+     *
+     * Indicates if the item is visible.
+     *
+     * Default value is `true`.
+     *
+     * @returns Value of property `visible`
+     */
+    getVisible(): boolean;
+    /**
+     * Sets a new value for property {@link #getAuthor author}.
+     *
+     * Contains the author information of the item.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setAuthor(
+      /**
+       * New value for property `author`
+       */
+      sAuthor?: string
+    ): this;
+    /**
+     * Sets a new value for property {@link #getChangeable changeable}.
+     *
+     * Indicates if the item is changeable.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `false`.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setChangeable(
+      /**
+       * New value for property `changeable`
+       */
+      bChangeable?: boolean
+    ): this;
+    /**
+     * Sets a new value for property {@link #getContexts contexts}.
+     *
+     * Contains the contexts information of the item.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `{}`.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setContexts(
+      /**
+       * New value for property `contexts`
+       */
+      oContexts?: object
+    ): this;
+    /**
+     * Sets a new value for property {@link #getExecuteOnSelect executeOnSelect}.
+     *
+     * Indicates if the item is marked as apply automatically.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `false`.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setExecuteOnSelect(
+      /**
+       * New value for property `executeOnSelect`
+       */
+      bExecuteOnSelect?: boolean
+    ): this;
+    /**
+     * Sets a new value for property {@link #getFavorite favorite}.
+     *
+     * Indicates if the item is marked as favorite.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `true`.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setFavorite(
+      /**
+       * New value for property `favorite`
+       */
+      bFavorite?: boolean
+    ): this;
+    /**
+     * Sets a new value for property {@link #getOriginalContexts originalContexts}.
+     *
+     * Contains the initial value of the property `contexts`. Is used for cancel operations.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `{}`.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setOriginalContexts(
+      /**
+       * New value for property `originalContexts`
+       */
+      oOriginalContexts?: object
+    ): this;
+    /**
+     * Sets a new value for property {@link #getOriginalExecuteOnSelect originalExecuteOnSelect}.
+     *
+     * Contains the initial value of the property `executeOnSelect`. Is used for cancel operations.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `false`.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setOriginalExecuteOnSelect(
+      /**
+       * New value for property `originalExecuteOnSelect`
+       */
+      bOriginalExecuteOnSelect?: boolean
+    ): this;
+    /**
+     * Sets a new value for property {@link #getOriginalFavorite originalFavorite}.
+     *
+     * Contains the initial value of the property `favorite`. Is used for cancel operations.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `true`.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setOriginalFavorite(
+      /**
+       * New value for property `originalFavorite`
+       */
+      bOriginalFavorite?: boolean
+    ): this;
+    /**
+     * Sets a new value for property {@link #getOriginalTitle originalTitle}.
+     *
+     * Contains the initial value of the property `title`. Is used for cancel operations.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setOriginalTitle(
+      /**
+       * New value for property `originalTitle`
+       */
+      sOriginalTitle?: string
+    ): this;
+    /**
+     * Sets a new value for property {@link #getRemove remove}.
+     *
+     * Indicates if the item is removable.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `false`.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setRemove(
+      /**
+       * New value for property `remove`
+       */
+      bRemove?: boolean
+    ): this;
+    /**
+     * Sets a new value for property {@link #getRename rename}.
+     *
+     * Indicates if the item is renamable.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `true`.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setRename(
+      /**
+       * New value for property `rename`
+       */
+      bRename?: boolean
+    ): this;
+    /**
+     * Sets a new value for property {@link #getSharing sharing}.
+     *
+     * Contains the information is the item is public or private.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `"private"`.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setSharing(
+      /**
+       * New value for property `sharing`
+       */
+      sSharing?: string
+    ): this;
+    /**
+     * Sets a new value for property {@link #getTitle title}.
+     *
+     * Contains the title if the item.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setTitle(
+      /**
+       * New value for property `title`
+       */
+      sTitle?: string
+    ): this;
+    /**
+     * Sets a new value for property {@link #getVisible visible}.
+     *
+     * Indicates if the item is visible.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `true`.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setVisible(
+      /**
+       * New value for property `visible`
+       */
+      bVisible?: boolean
+    ): this;
+  }
+
+  export interface $VariantItemSettings extends $ItemSettings {
+    /**
+     * Contains the information is the item is public or private.
+     */
+    sharing?: string | PropertyBindingInfo;
+
+    /**
+     * Indicates if the item is removable.
+     */
+    remove?: boolean | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * Indicates if the item is marked as favorite.
+     */
+    favorite?: boolean | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * Contains the initial value of the property `favorite`. Is used for cancel operations.
+     */
+    originalFavorite?: boolean | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * Indicates if the item is marked as apply automatically.
+     */
+    executeOnSelect?: boolean | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * Contains the initial value of the property `executeOnSelect`. Is used for cancel operations.
+     */
+    originalExecuteOnSelect?: boolean | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * Indicates if the item is renamable.
+     */
+    rename?: boolean | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * Contains the title if the item.
+     */
+    title?: string | PropertyBindingInfo;
+
+    /**
+     * Contains the initial value of the property `title`. Is used for cancel operations.
+     */
+    originalTitle?: string | PropertyBindingInfo;
+
+    /**
+     * Indicates if the item is visible.
+     */
+    visible?: boolean | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * Indicates if the item is changeable.
+     */
+    changeable?: boolean | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * Contains the author information of the item.
+     */
+    author?: string | PropertyBindingInfo;
+
+    /**
+     * Contains the contexts information of the item.
+     */
+    contexts?: object | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * Contains the initial value of the property `contexts`. Is used for cancel operations.
+     */
+    originalContexts?: object | PropertyBindingInfo | `{${string}}`;
+  }
 }
 
 declare module "sap/m/VBox" {
@@ -138927,13 +140758,29 @@ declare namespace sap {
 
     "sap/m/p13n/Container": undefined;
 
+    "sap/m/p13n/Engine": undefined;
+
+    "sap/m/p13n/GroupController": undefined;
+
     "sap/m/p13n/GroupPanel": undefined;
+
+    "sap/m/p13n/modification/FlexModificationHandler": undefined;
+
+    "sap/m/p13n/modification/LocalStorageModificationHandler": undefined;
+
+    "sap/m/p13n/modification/ModificationHandler": undefined;
+
+    "sap/m/p13n/modules/AdaptationProvider": undefined;
 
     "sap/m/p13n/Popup": undefined;
 
     "sap/m/p13n/QueryPanel": undefined;
 
+    "sap/m/p13n/SelectionController": undefined;
+
     "sap/m/p13n/SelectionPanel": undefined;
+
+    "sap/m/p13n/SortController": undefined;
 
     "sap/m/p13n/SortPanel": undefined;
 
@@ -139228,6 +141075,8 @@ declare namespace sap {
     "sap/m/UploadCollectionParameter": undefined;
 
     "sap/m/UploadCollectionToolbarPlaceholder": undefined;
+
+    "sap/m/VariantItem": undefined;
 
     "sap/m/VariantManagement": undefined;
 

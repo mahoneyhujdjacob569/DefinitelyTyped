@@ -1,4 +1,4 @@
-// For Library Version: 1.104.0
+// For Library Version: 1.105.0
 
 declare module "sap/f/library" {
   export interface IShellBar {
@@ -5553,7 +5553,7 @@ declare module "sap/m/Avatar" {
        * Instance of the `LightBox` control or undefined
        */
       oLightBox: LightBox | undefined
-    ): object;
+    ): this;
     /**
      * Sets a new value for property {@link #getDisplayShape displayShape}.
      *
@@ -8256,6 +8256,7 @@ declare module "sap/m/Button" {
 
   import {
     IFormContent,
+    IAccessKeySupport,
     ID,
     URI,
     aria,
@@ -8291,8 +8292,11 @@ declare module "sap/m/Button" {
    * it and it changes its style to provide visual feedback to the user that it is pressed or hovered over
    * with the mouse cursor. A disabled `Button` appears inactive and cannot be pressed.
    */
-  export default class Button extends Control implements IFormContent {
+  export default class Button
+    extends Control
+    implements IFormContent, IAccessKeySupport {
     __implements__sap_ui_core_IFormContent: boolean;
+    __implements__sap_ui_core_IAccessKeySupport: boolean;
     /**
      * Constructor for a new `Button`.
      *
@@ -10057,6 +10061,7 @@ declare module "sap/m/CheckBox" {
   import {
     IFormContent,
     ISemanticFormContent,
+    IAccessKeySupport,
     ID,
     TextAlign,
     TextDirection,
@@ -10106,9 +10111,10 @@ declare module "sap/m/CheckBox" {
    */
   export default class CheckBox
     extends Control
-    implements IFormContent, ISemanticFormContent {
+    implements IFormContent, ISemanticFormContent, IAccessKeySupport {
     __implements__sap_ui_core_IFormContent: boolean;
     __implements__sap_ui_core_ISemanticFormContent: boolean;
+    __implements__sap_ui_core_IAccessKeySupport: boolean;
     /**
      * Constructor for a new `CheckBox`.
      *
@@ -18095,6 +18101,12 @@ declare module "sap/m/DateTimePicker" {
      */
     getAccessibilityInfo(): object;
     /**
+     * @SINCE 1.102
+     *
+     * This method should not be used because it could produce unpredictable results. Use `getValue()` instead.
+     */
+    getDateValue(): object;
+    /**
      * Apply the correct icon to the used Date control
      */
     getIconSrc(): void;
@@ -18152,9 +18164,8 @@ declare module "sap/m/DateTimePicker" {
      * Gets current value of property {@link #getTimezone timezone}.
      *
      * The IANA timezone ID, e.g `"Europe/Berlin"`. Date and time are displayed in this timezone. The `value`
-     * property string is treated as if it is formatted in this timezone. However, the `dateValue` property
-     * is a JS Date object, which is the same point in time as the `value`, but in the local timezone. Thus,
-     * it is adjusted when the `timezone` changes.
+     * property string is treated as if it is formatted in this timezone. The `dateValue` property should not
+     * be used as this could lead to an unpredictable results. Use `getValue()` instead.
      *
      * @returns Value of property `timezone`
      */
@@ -18241,9 +18252,8 @@ declare module "sap/m/DateTimePicker" {
      * Sets a new value for property {@link #getTimezone timezone}.
      *
      * The IANA timezone ID, e.g `"Europe/Berlin"`. Date and time are displayed in this timezone. The `value`
-     * property string is treated as if it is formatted in this timezone. However, the `dateValue` property
-     * is a JS Date object, which is the same point in time as the `value`, but in the local timezone. Thus,
-     * it is adjusted when the `timezone` changes.
+     * property string is treated as if it is formatted in this timezone. The `dateValue` property should not
+     * be used as this could lead to an unpredictable results. Use `getValue()` instead.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -18292,9 +18302,8 @@ declare module "sap/m/DateTimePicker" {
      * @SINCE 1.99
      *
      * The IANA timezone ID, e.g `"Europe/Berlin"`. Date and time are displayed in this timezone. The `value`
-     * property string is treated as if it is formatted in this timezone. However, the `dateValue` property
-     * is a JS Date object, which is the same point in time as the `value`, but in the local timezone. Thus,
-     * it is adjusted when the `timezone` changes.
+     * property string is treated as if it is formatted in this timezone. The `dateValue` property should not
+     * be used as this could lead to an unpredictable results. Use `getValue()` instead.
      */
     timezone?: string | PropertyBindingInfo;
   }
@@ -18665,8 +18674,10 @@ declare module "sap/m/Dialog" {
     ): this;
     /**
      * Close the dialog.
+     *
+     * @returns `this` to allow method chaining
      */
-    close(): void;
+    close(): this;
     /**
      * @SINCE 1.15.1
      *
@@ -19226,8 +19237,10 @@ declare module "sap/m/Dialog" {
     isOpen(): boolean;
     /**
      * Open the dialog.
+     *
+     * @returns `this` to allow method chaining
      */
-    open(): void;
+    open(): this;
     /**
      * Removes all the controls in the association named {@link #getAriaDescribedBy ariaDescribedBy}.
      *
@@ -21071,6 +21084,26 @@ declare module "sap/m/DynamicDateRange" {
      */
     getFormatter(): object;
     /**
+     * @SINCE 1.105
+     *
+     * Gets current value of property {@link #getHideInput hideInput}.
+     *
+     * Determines whether the input field of the control is hidden or visible. When set to `true`, the input
+     * field becomes invisible and there is no way to open the value help popover. In that case it can be opened
+     * by another control through calling of control's `openBy` method, and the opening control's DOM reference
+     * must be provided as parameter.
+     *
+     * Note: Since the Dynamic Date Range is not responsible for accessibility attributes of the control which
+     * opens its popover, those attributes should be added by the application developer. The following is recommended
+     * to be added to the opening control: a text or tooltip that describes the action (example: "Open Dynamic
+     * Date Range"), and also aria-haspopup attribute with value of `true`.
+     *
+     * Default value is `false`.
+     *
+     * @returns Value of property `hideInput`
+     */
+    getHideInput(): boolean;
+    /**
      * Returns the DOMNode Id to be used for the "labelFor" attribute of the label.
      *
      * By default, this is the Id of the control itself.
@@ -21180,7 +21213,34 @@ declare module "sap/m/DynamicDateRange" {
      *
      * Opens the value help dialog.
      */
-    open(): void;
+    open(
+      /**
+       * DOM reference of the opening control. On tablet or desktop, the popover is positioned relatively to this
+       * control.
+       */
+      oDomRef: HTMLElement
+    ): void;
+    /**
+     * @SINCE 1.105
+     *
+     * Opens the value help popover. The popover is positioned relatively to the control given as `oDomRef`
+     * parameter on tablet or desktop and is full screen on phone. Therefore the control parameter is only used
+     * on tablet or desktop and is ignored on phone.
+     *
+     * Note: use this method to open the value help popover only when the `hideInput` property is set to `true`.
+     * Please consider opening of the value help popover by another control only in scenarios that comply with
+     * Fiori guidelines. For example, opening the value help popover by another popover is not recommended.
+     * The application developer should implement the following accessibility attributes to the opening control:
+     * a text or tooltip that describes the action (example: "Open Dynamic Date Range"), and aria-haspopup attribute
+     * with value of `true`.
+     */
+    openBy(
+      /**
+       * DOM reference of the opening control. On tablet or desktop, the popover is positioned relatively to this
+       * control.
+       */
+      oDomRef: HTMLElement
+    ): void;
     /**
      * @SINCE 1.92
      *
@@ -21299,6 +21359,33 @@ declare module "sap/m/DynamicDateRange" {
        * New value for property `formatter`
        */
       oFormatter: object
+    ): this;
+    /**
+     * @SINCE 1.105
+     *
+     * Sets a new value for property {@link #getHideInput hideInput}.
+     *
+     * Determines whether the input field of the control is hidden or visible. When set to `true`, the input
+     * field becomes invisible and there is no way to open the value help popover. In that case it can be opened
+     * by another control through calling of control's `openBy` method, and the opening control's DOM reference
+     * must be provided as parameter.
+     *
+     * Note: Since the Dynamic Date Range is not responsible for accessibility attributes of the control which
+     * opens its popover, those attributes should be added by the application developer. The following is recommended
+     * to be added to the opening control: a text or tooltip that describes the action (example: "Open Dynamic
+     * Date Range"), and also aria-haspopup attribute with value of `true`.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `false`.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setHideInput(
+      /**
+       * New value for property `hideInput`
+       */
+      bHideInput?: boolean
     ): this;
     /**
      * @SINCE 1.92
@@ -21552,6 +21639,21 @@ declare module "sap/m/DynamicDateRange" {
     options?: string[] | PropertyBindingInfo | `{${string}}`;
 
     /**
+     * @SINCE 1.105
+     *
+     * Determines whether the input field of the control is hidden or visible. When set to `true`, the input
+     * field becomes invisible and there is no way to open the value help popover. In that case it can be opened
+     * by another control through calling of control's `openBy` method, and the opening control's DOM reference
+     * must be provided as parameter.
+     *
+     * Note: Since the Dynamic Date Range is not responsible for accessibility attributes of the control which
+     * opens its popover, those attributes should be added by the application developer. The following is recommended
+     * to be added to the opening control: a text or tooltip that describes the action (example: "Open Dynamic
+     * Date Range"), and also aria-haspopup attribute with value of `true`.
+     */
+    hideInput?: boolean | PropertyBindingInfo | `{${string}}`;
+
+    /**
      * @SINCE 1.92
      *
      * Association to controls / IDs that label this control (see WAI-ARIA attribute aria-labelledby).
@@ -21635,6 +21737,17 @@ declare module "sap/m/DynamicDateUtil" {
        */
       aOptionKeys: any[]
     ): object[];
+    /**
+     * Returns a date in machine timezone setting, removing the offset added by the application configuration.
+     *
+     * @returns A local JS date with removed offset
+     */
+    removeTimezoneOffset(
+      /**
+       * A local JS date with added offset
+       */
+      oDate: Date
+    ): Date;
     /**
      * Calculates a date range from a provided object in the format of the DynamicDateRange's value.
      *
@@ -23511,7 +23624,7 @@ declare module "sap/m/FacetFilterList" {
      *
      * @returns Object with the selected keys
      */
-    getSelectedKeys(): object;
+    getSelectedKeys(): Record<string, string>;
     /**
      * Gets current value of property {@link #getSequence sequence}.
      *
@@ -23720,9 +23833,9 @@ declare module "sap/m/FacetFilterList" {
      *
      * Used to pre-select FacetFilterItems, such as when restoring FacetFilterList selections from a variant.
      * Keys are cached separately from the actual FacetFilterItems so that they remain even when the physical
-     * items are removed by filtering or sorting. If aKeys is `undefined`, `null`, or {} (empty object) then
-     * all keys are deleted. After this method completes, only those items with matching keys will be selected.
-     * All other items in the list will be deselected.
+     * items are removed by filtering or sorting. If oKeys is `undefined`, `null`, or {} (empty object) then
+     * all items will be deselected. After this method completes, only those items with matching keys will be
+     * selected. All other items in the list will be deselected.
      */
     setSelectedKeys(
       /**
@@ -23732,7 +23845,7 @@ declare module "sap/m/FacetFilterList" {
        * or FacetFilter summary bar is displayed. If no property value is set then the property key is used for
        * the text.
        */
-      oKeys: object
+      oKeys: Record<string, string>
     ): void;
     /**
      * Sets a new value for property {@link #getSequence sequence}.
@@ -31505,9 +31618,15 @@ declare module "sap/m/IconTabBar" {
      */
     getShowOverflowSelectList(): boolean;
     /**
-     * Reflector for the internal header's showSelection property.
+     * @deprecated (since 1.15.0) - Regarding to changes of this control this property is not needed anymore.
      *
-     * @returns The current property value.
+     * Gets current value of property {@link #getShowSelection showSelection}.
+     *
+     * Defines whether the current selection should be visualized.
+     *
+     * Default value is `true`.
+     *
+     * @returns Value of property `showSelection`
      */
     getShowSelection(): boolean;
     /**
@@ -35644,7 +35763,7 @@ declare module "sap/m/Image" {
        * Instance of the `LightBox` control or undefined
        */
       oLightBox: LightBox | undefined
-    ): object;
+    ): this;
     /**
      * Sets a new value for property {@link #getHeight height}.
      *
@@ -36185,6 +36304,8 @@ declare module "sap/m/ImageContent" {
 declare module "sap/m/Input" {
   import { default as InputBase, $InputBaseSettings } from "sap/m/InputBase";
 
+  import { IAccessKeySupport, CSSSize, ID, URI } from "sap/ui/core/library";
+
   import Column from "sap/m/Column";
 
   import Item from "sap/ui/core/Item";
@@ -36201,8 +36322,6 @@ declare module "sap/m/Input" {
   } from "sap/ui/base/ManagedObject";
 
   import ListBase from "sap/m/ListBase";
-
-  import { CSSSize, ID, URI } from "sap/ui/core/library";
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
@@ -36268,7 +36387,8 @@ declare module "sap/m/Input" {
    * 	 -  If a `selectedKey` is bound and the user types before the data is loaded, the user's input will
    * 			be overwritten by the binding update.
    */
-  export default class Input extends InputBase {
+  export default class Input extends InputBase implements IAccessKeySupport {
+    __implements__sap_ui_core_IAccessKeySupport: boolean;
     /**
      * Constructor for a new `Input`.
      *
@@ -36378,7 +36498,7 @@ declare module "sap/m/Input" {
      *
      * Fired when the value of the input is changed by user interaction - each keystroke, delete, paste, etc.
      *
-     * **Note:** Browsing autocomplete suggestions does not fires the event.
+     * **Note:** Browsing autocomplete suggestions does not fire the event.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -36405,7 +36525,7 @@ declare module "sap/m/Input" {
      *
      * Fired when the value of the input is changed by user interaction - each keystroke, delete, paste, etc.
      *
-     * **Note:** Browsing autocomplete suggestions does not fires the event.
+     * **Note:** Browsing autocomplete suggestions does not fire the event.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -38456,7 +38576,7 @@ declare module "sap/m/Input" {
     /**
      * Fired when the value of the input is changed by user interaction - each keystroke, delete, paste, etc.
      *
-     * **Note:** Browsing autocomplete suggestions does not fires the event.
+     * **Note:** Browsing autocomplete suggestions does not fire the event.
      */
     liveChange?: (oEvent: Event) => void;
 
@@ -40534,6 +40654,7 @@ declare module "sap/m/Label" {
   import {
     Label as Label1,
     IShrinkable,
+    IAccessKeySupport,
     ID,
     TextAlign,
     TextDirection,
@@ -40572,9 +40693,10 @@ declare module "sap/m/Label" {
    */
   export default class Label
     extends Control
-    implements Label1, IShrinkable, IOverflowToolbarContent {
+    implements Label1, IShrinkable, IAccessKeySupport, IOverflowToolbarContent {
     __implements__sap_ui_core_Label: boolean;
     __implements__sap_ui_core_IShrinkable: boolean;
+    __implements__sap_ui_core_IAccessKeySupport: boolean;
     __implements__sap_m_IOverflowToolbarContent: boolean;
     /**
      * Constructor for a new Label.
@@ -41565,6 +41687,7 @@ declare module "sap/m/Link" {
     IShrinkable,
     IFormContent,
     ITitleContent,
+    IAccessKeySupport,
     ID,
     aria,
     URI,
@@ -41607,10 +41730,11 @@ declare module "sap/m/Link" {
    */
   export default class Link
     extends Control
-    implements IShrinkable, IFormContent, ITitleContent {
+    implements IShrinkable, IFormContent, ITitleContent, IAccessKeySupport {
     __implements__sap_ui_core_IShrinkable: boolean;
     __implements__sap_ui_core_IFormContent: boolean;
     __implements__sap_ui_core_ITitleContent: boolean;
+    __implements__sap_ui_core_IAccessKeySupport: boolean;
     /**
      * Constructor for a new `Link`.
      *
@@ -43514,6 +43638,20 @@ declare module "sap/m/ListBase" {
       oListener?: object
     ): this;
     /**
+     * This method is a hook for the RenderManager that gets called during the rendering of child Controls.
+     * It allows to add, remove and update existing accessibility attributes (ARIA) of those controls.
+     */
+    enhanceAccessibilityState(
+      /**
+       * The Control that gets rendered by the RenderManager
+       */
+      oElement: Control,
+      /**
+       * The mapping of "aria-" prefixed attributes
+       */
+      mAriaProps: object
+    ): void;
+    /**
      * @SINCE 1.54
      *
      * Fires event {@link #event:beforeOpenContextMenu beforeOpenContextMenu} to attached listeners.
@@ -43826,7 +43964,11 @@ declare module "sap/m/ListBase" {
      * Returns growing information as object with "actual" and "total" keys. Note: This function returns "null"
      * if "growing" feature is disabled.
      */
-    getGrowingInfo(): object;
+    getGrowingInfo(): {
+      actual: int;
+
+      total: int;
+    } | null;
     /**
      * @SINCE 1.16.0
      *
@@ -55345,7 +55487,7 @@ declare module "sap/m/NavContainer" {
       /**
        * The screen to which drilldown should happen. The ID or the control itself can be given.
        */
-      vPageIdOrControl: string,
+      vPageIdOrControl: string | Control,
       /**
        * The type of the transition/animation to apply. Options are "slide" (horizontal movement from the right),
        * "baseSlide", "fade", "flip", and "show" and the names of any registered custom transitions.
@@ -64305,20 +64447,20 @@ declare module "sap/m/p13n/BasePanel" {
 }
 
 declare module "sap/m/p13n/Engine" {
-  import Metadata from "sap/ui/base/Metadata";
-
   import Control from "sap/ui/core/Control";
+
+  import Metadata from "sap/ui/base/Metadata";
 
   /**
    * @SINCE 1.104
    * @EXPERIMENTAL (since 1.104)
    *
-   * The `Engine` offers personalization capabilites by registering a control instance for modification such
+   * The `Engine` offers personalization capabilities by registering a control instance for modification such
    * as:
    *
    *
    * 	 - `sap.m.p13n.Popup` initialization
-   * 	 - Storing personalization states by chosing the desired persistence layer
+   * 	 - Storing personalization states by choosing the desired persistence layer
    * 	 - State appliance considering the persistence layer
    *
    * The Engine should be used whenever personalization should be enabled by considering a certain persistence
@@ -64336,7 +64478,7 @@ declare module "sap/m/p13n/Engine" {
    *
    *
    * 	 - {@link sap.m.p13n.modification.FlexModificationHandler FlexModificationHandler}: Can be used in combination
-   * 			with `sap.ui.fl.variants.VariantManagement` to persist state in variant using `sap.ui.fl` capabilites.
+   * 			with `sap.ui.fl.variants.VariantManagement` to persist state in variant using `sap.ui.fl` capabilities.
    *
    * 	 - {@link sap.m.p13n.modification.LocalStorageModificationHandler LocalStorageModificationHandler}:
    * 			can be used to store personalization state in the local storage
@@ -64385,7 +64527,7 @@ declare module "sap/m/p13n/Engine" {
       /**
        * The registered control instance
        */
-      oControl: /* was: sap.m.Control */ any,
+      oControl: Control,
       /**
        * The state object
        */
@@ -64419,13 +64561,13 @@ declare module "sap/m/p13n/Engine" {
       /**
        * The registered control instance
        */
-      oControl: /* was: sap.m.Control */ any
+      oControl: Control
     ): void;
     /**
      * @EXPERIMENTAL (since 1.104)
      *
      * Removes a previously attached state change event handler from the `StateHandlerRegistry` class. The passed
-     * parameters must match those used for registration with {@link Engine#attachStateChange} beforehand.
+     * parameters must match those used for registration with {@link sap.m.p13n.Engine#attachStateChange} beforehand.
      *
      * @returns Returns `this` to allow method chaining
      */
@@ -64443,9 +64585,9 @@ declare module "sap/m/p13n/Engine" {
      */
     register(
       /**
-       * The control insance to be registered for adaptation
+       * The control instance to be registered for adaptation
        */
-      oControl: /* was: sap.m.Control */ any,
+      oControl: Control,
       /**
        * The config object providing key value pairs of keys and `sap.m.p13n.*Controller` classes.
        */
@@ -64462,13 +64604,15 @@ declare module "sap/m/p13n/Engine" {
       /**
        * The according control instance.
        */
-      oControl: /* was: sap.m.Control */ any,
+      oControl: Control,
       /**
        * The key for the affected config.
        */
       aKeys: string
     ): Promise<any>;
     /**
+     * @EXPERIMENTAL (since 1.104)
+     *
      * Retrieves the externalized state for a given control instance, after all necessary changes have been
      * applied (e.g. modification handler appliance). After the returned Promise has been resolved, the returned
      * State is in sync with the according state object of the control.
@@ -64509,7 +64653,7 @@ declare module "sap/m/p13n/Engine" {
          * The source control to be used by the `sap.m.p13n.Popup` control (only necessary in case the mode is set
          * to `ResponsivePopover`)
          */
-        source?: object;
+        source?: Control;
         /**
          * The mode to be used by the `sap.m.p13n.Popup` control
          */
@@ -77538,8 +77682,8 @@ declare module "sap/m/PlanningCalendar" {
       /**
        * the width to be set to the PlanningCalendar
        */
-      sWidth: undefined
-    ): object;
+      sWidth: CSSSize
+    ): this;
   }
   /**
    * A comparison function for appointments.
@@ -88009,6 +88153,10 @@ declare module "sap/m/ResponsivePopover" {
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
+  import Popover from "sap/m/Popover";
+
+  import Dialog from "sap/m/Dialog";
+
   import {
     PropertyBindingInfo,
     AggregationBindingInfo,
@@ -88729,10 +88877,10 @@ declare module "sap/m/ResponsivePopover" {
     openBy(
       /**
        * When this control is displayed on tablet or desktop, the ResponsivePopover is positioned relative to
-       * this control.
+       * this UI5 control or DOM element.
        */
-      oParent: object
-    ): object;
+      oParent: Control | HTMLElement
+    ): Popover | Dialog;
     /**
      * Removes all the controls in the association named {@link #getAriaDescribedBy ariaDescribedBy}.
      *
@@ -129597,7 +129745,7 @@ declare module "sap/m/upload/UploadSet" {
       /**
        * The UploadSetItem to update with a new version. This parameter is mandatory.
        */
-      item: /* was: sap.m.UploadSetItem */ any
+      item: UploadSetItem
     ): this;
     /**
      * Attaches all necessary handlers to the given uploader instance, so that the progress and status of the
@@ -141011,6 +141159,8 @@ declare namespace sap {
     "sap/m/TabContainerItem": undefined;
 
     "sap/m/Table": undefined;
+
+    "sap/m/table/Util": undefined;
 
     "sap/m/TablePersoController": undefined;
 

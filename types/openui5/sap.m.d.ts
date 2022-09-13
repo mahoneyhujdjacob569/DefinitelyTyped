@@ -1,4 +1,4 @@
-// For Library Version: 1.105.0
+// For Library Version: 1.106.0
 
 declare module "sap/f/library" {
   export interface IShellBar {
@@ -981,6 +981,15 @@ declare module "sap/m/library" {
      * DOM element.
      */
     Image = "Image",
+    /**
+     * @EXPERIMENTAL (since 1.106)
+     *
+     * The image is rendered with 'div' tag, containing the inline 'svg' **Note:** Please, be aware that this
+     * feature works under the Browser's Cross-Origin Resource Sharing (CORS) policy. This means that a web
+     * application using those APIs can only request resources from the same origin the application was loaded
+     * from unless the response from other origins includes the right CORS headers.
+     */
+    InlineSvg = "InlineSvg",
   }
   /**
    * @SINCE 1.44.0
@@ -5382,7 +5391,7 @@ declare module "sap/m/Avatar" {
        * The ariaDescribedBy to be removed or its index or ID
        */
       vAriaDescribedBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * Removes an ariaLabelledBy from the association named {@link #getAriaLabelledBy ariaLabelledBy}.
      *
@@ -5393,7 +5402,7 @@ declare module "sap/m/Avatar" {
        * The ariaLabelledBy to be removed or its index or ID
        */
       vAriaLabelledBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * @SINCE 1.99.0
      *
@@ -6577,7 +6586,7 @@ declare module "sap/m/Bar" {
        * The ariaLabelledBy to be removed or its index or ID
        */
       vAriaLabelledBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * Removes a contentLeft from the aggregation {@link #getContentLeft contentLeft}.
      *
@@ -7143,7 +7152,7 @@ declare module "sap/m/Breadcrumbs" {
        * The ariaLabelledBy to be removed or its index or ID
        */
       vAriaLabelledBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * @SINCE 1.34
      *
@@ -7575,7 +7584,7 @@ declare module "sap/m/BusyDialog" {
        * The ariaLabelledBy to be removed or its index or ID
        */
       vAriaLabelledBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * Shows the text for the cancel button.
      *
@@ -8015,7 +8024,7 @@ declare module "sap/m/BusyIndicator" {
        * The ariaLabelledBy to be removed or its index or ID
        */
       vAriaLabelledBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * Sets a new value for property {@link #getCustomIcon customIcon}.
      *
@@ -8700,7 +8709,7 @@ declare module "sap/m/Button" {
        * The ariaDescribedBy to be removed or its index or ID
        */
       vAriaDescribedBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * Removes an ariaLabelledBy from the association named {@link #getAriaLabelledBy ariaLabelledBy}.
      *
@@ -8711,7 +8720,7 @@ declare module "sap/m/Button" {
        * The ariaLabelledBy to be removed or its index or ID
        */
       vAriaLabelledBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * Sets a new value for property {@link #getActiveIcon activeIcon}.
      *
@@ -10503,7 +10512,7 @@ declare module "sap/m/CheckBox" {
        * The ariaDescribedBy to be removed or its index or ID
        */
       vAriaDescribedBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * Removes an ariaLabelledBy from the association named {@link #getAriaLabelledBy ariaLabelledBy}.
      *
@@ -10514,7 +10523,7 @@ declare module "sap/m/CheckBox" {
        * The ariaLabelledBy to be removed or its index or ID
        */
       vAriaLabelledBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * Sets a new value for property {@link #getActiveHandling activeHandling}.
      *
@@ -11967,7 +11976,7 @@ declare module "sap/m/Column" {
     /**
      * @SINCE 1.98.0
      *
-     * Returns the `sap.ui.core.IColumnHeaderMenu<\code>, which is the current target of the association columnHeaderMenu`,
+     * Returns the `sap.ui.core.IColumnHeaderMenu<\code>, which is the current target of the association headerMenu`,
      * or null.
      */
     getColumnHeaderMenu(): IColumnHeaderMenu;
@@ -13908,7 +13917,7 @@ declare module "sap/m/ComboBoxBase" {
      *
      * @returns The list instance object or `null`.
      */
-    getList(): List;
+    getList(): List | null;
     /**
      * Gets current value of property {@link #getOpen open}.
      *
@@ -16097,14 +16106,14 @@ declare module "sap/m/DatePicker" {
      *
      * Removes a `specialDate` from the aggregation `specialDates`.
      *
-     * @returns The removed `specialDate` or null
+     * @returns The removed `specialDate` or `null`
      */
     removeSpecialDate(
       /**
-       * The `specialDate` to remove or its index or id
+       * The `specialDate` to remove or its index or ID
        */
       oSpecialDate: DateTypeRange
-    ): DateTypeRange;
+    ): DateTypeRange | null;
     /**
      * Sets the displayFormat of the DatePicker.
      *
@@ -17560,7 +17569,7 @@ declare module "sap/m/DateTimeInput" {
        * The ariaLabelledBy to be removed or its index or ID
        */
       vAriaLabelledBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * Sets a new value for property {@link #getDateValue dateValue}.
      *
@@ -19281,7 +19290,7 @@ declare module "sap/m/Dialog" {
        * The ariaDescribedBy to be removed or its index or ID
        */
       vAriaDescribedBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * Removes an ariaLabelledBy from the association named {@link #getAriaLabelledBy ariaLabelledBy}.
      *
@@ -19292,7 +19301,7 @@ declare module "sap/m/Dialog" {
        * The ariaLabelledBy to be removed or its index or ID
        */
       vAriaLabelledBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * @SINCE 1.21.1
      *
@@ -21269,7 +21278,7 @@ declare module "sap/m/DynamicDateRange" {
        * The ariaDescribedBy to be removed or its index or ID
        */
       vAriaDescribedBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * @SINCE 1.92
      *
@@ -21282,7 +21291,7 @@ declare module "sap/m/DynamicDateRange" {
        * The ariaLabelledBy to be removed or its index or ID
        */
       vAriaLabelledBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * @SINCE 1.92
      *
@@ -28295,7 +28304,7 @@ declare module "sap/m/GenericTag" {
        * The ariaLabelledBy to be removed or its index or ID
        */
       vAriaLabelledBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * Sets a new value for property {@link #getDesign design}.
      *
@@ -28454,7 +28463,7 @@ declare module "sap/m/GenericTile" {
     WrappingType,
   } from "sap/m/library";
 
-  import { CSSColor, URI, CSSSize } from "sap/ui/core/library";
+  import { URI, CSSSize } from "sap/ui/core/library";
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
@@ -28758,9 +28767,11 @@ declare module "sap/m/GenericTile" {
      *
      * Background color of the GenericTile. Only applicable for IconMode.
      *
+     * Default value is `...see text or source`.
+     *
      * @returns Value of property `backgroundColor`
      */
-    getBackgroundColor(): CSSColor;
+    getBackgroundColor(): string;
     /**
      * Gets current value of property {@link #getBackgroundImage backgroundImage}.
      *
@@ -28889,6 +28900,19 @@ declare module "sap/m/GenericTile" {
      * @returns Value of property `pressEnabled`
      */
     getPressEnabled(): boolean;
+    /**
+     * @SINCE 1.106
+     * @EXPERIMENTAL (since 1.106)
+     *
+     * Gets current value of property {@link #getRenderOnThemeChange renderOnThemeChange}.
+     *
+     * The Tile rerenders on theme change.
+     *
+     * Default value is `false`.
+     *
+     * @returns Value of property `renderOnThemeChange`
+     */
+    getRenderOnThemeChange(): boolean;
     /**
      * @SINCE 1.46.0
      *
@@ -29217,13 +29241,15 @@ declare module "sap/m/GenericTile" {
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
+     * Default value is `...see text or source`.
+     *
      * @returns Reference to `this` in order to allow method chaining
      */
     setBackgroundColor(
       /**
        * New value for property `backgroundColor`
        */
-      sBackgroundColor: CSSColor
+      sBackgroundColor?: string
     ): this;
     /**
      * Sets a new value for property {@link #getBackgroundImage backgroundImage}.
@@ -29418,6 +29444,26 @@ declare module "sap/m/GenericTile" {
        */
       value: boolean
     ): void;
+    /**
+     * @SINCE 1.106
+     * @EXPERIMENTAL (since 1.106)
+     *
+     * Sets a new value for property {@link #getRenderOnThemeChange renderOnThemeChange}.
+     *
+     * The Tile rerenders on theme change.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `false`.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setRenderOnThemeChange(
+      /**
+       * New value for property `renderOnThemeChange`
+       */
+      bRenderOnThemeChange?: boolean
+    ): this;
     /**
      * @SINCE 1.46.0
      *
@@ -29834,7 +29880,7 @@ declare module "sap/m/GenericTile" {
      *
      * Background color of the GenericTile. Only applicable for IconMode.
      */
-    backgroundColor?: CSSColor | PropertyBindingInfo | `{${string}}`;
+    backgroundColor?: string | PropertyBindingInfo;
 
     /**
      * @SINCE 1.95
@@ -29854,6 +29900,14 @@ declare module "sap/m/GenericTile" {
      * The load state of the tileIcon.
      */
     iconLoaded?: boolean | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * @SINCE 1.106
+     * @EXPERIMENTAL (since 1.106)
+     *
+     * The Tile rerenders on theme change.
+     */
+    renderOnThemeChange?: boolean | PropertyBindingInfo | `{${string}}`;
 
     /**
      * The content of the tile.
@@ -30823,7 +30877,7 @@ declare module "sap/m/HeaderContainer" {
        * The ariaLabelledBy to be removed or its index or ID
        */
       vAriaLabelledBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * Removes a content from the aggregation {@link #getContent content}.
      *
@@ -33796,6 +33850,8 @@ declare module "sap/m/IllustratedMessage" {
 
   import Button from "sap/m/Button";
 
+  import { ID } from "sap/ui/core/library";
+
   import IllustratedMessageSize from "sap/m/IllustratedMessageSize";
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
@@ -33910,6 +33966,19 @@ declare module "sap/m/IllustratedMessage" {
       oAdditionalContent: Button
     ): this;
     /**
+     * @SINCE 1.106.0
+     *
+     * Adds some illustrationAriaLabelledBy into the association {@link #getIllustrationAriaLabelledBy illustrationAriaLabelledBy}.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    addIllustrationAriaLabelledBy(
+      /**
+       * The illustrationAriaLabelledBy to add; if empty, nothing is inserted
+       */
+      vIllustrationAriaLabelledBy: ID | Control
+    ): this;
+    /**
      * @SINCE 1.98
      *
      * Destroys all the additionalContent in the aggregation {@link #getAdditionalContent additionalContent}.
@@ -33990,6 +34059,13 @@ declare module "sap/m/IllustratedMessage" {
      * @returns Value of property `enableVerticalResponsiveness`
      */
     getEnableVerticalResponsiveness(): boolean;
+    /**
+     * @SINCE 1.106.0
+     *
+     * Returns array of IDs of the elements which are the current targets of the association {@link #getIllustrationAriaLabelledBy
+     * illustrationAriaLabelledBy}.
+     */
+    getIllustrationAriaLabelledBy(): ID[];
     /**
      * @SINCE 1.98
      *
@@ -34098,6 +34174,28 @@ declare module "sap/m/IllustratedMessage" {
      * @returns An array of the removed elements (might be empty)
      */
     removeAllAdditionalContent(): Button[];
+    /**
+     * @SINCE 1.106.0
+     *
+     * Removes all the controls in the association named {@link #getIllustrationAriaLabelledBy illustrationAriaLabelledBy}.
+     *
+     * @returns An array of the removed elements (might be empty)
+     */
+    removeAllIllustrationAriaLabelledBy(): ID[];
+    /**
+     * @SINCE 1.106.0
+     *
+     * Removes an illustrationAriaLabelledBy from the association named {@link #getIllustrationAriaLabelledBy
+     * illustrationAriaLabelledBy}.
+     *
+     * @returns The removed illustrationAriaLabelledBy or `null`
+     */
+    removeIllustrationAriaLabelledBy(
+      /**
+       * The illustrationAriaLabelledBy to be removed or its index or ID
+       */
+      vIllustrationAriaLabelledBy: int | ID | Control
+    ): ID | null;
     /**
      * @SINCE 1.98
      *
@@ -34292,6 +34390,13 @@ declare module "sap/m/IllustratedMessage" {
       | Button
       | AggregationBindingInfo
       | `{${string}}`;
+
+    /**
+     * @SINCE 1.106.0
+     *
+     * Association to controls / IDs which label those controls (see WAI-ARIA attribute aria-labelledBy).
+     */
+    illustrationAriaLabelledBy?: Array<Control | string>;
   }
 }
 
@@ -34559,6 +34664,8 @@ declare module "sap/m/IllustratedMessageType" {
 declare module "sap/m/Illustration" {
   import { default as Control, $ControlSettings } from "sap/ui/core/Control";
 
+  import { ID } from "sap/ui/core/library";
+
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
   import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
@@ -34633,6 +34740,26 @@ declare module "sap/m/Illustration" {
      */
     static getMetadata(): ElementMetadata;
     /**
+     * @SINCE 1.106.0
+     *
+     * Adds some ariaLabelledBy into the association {@link #getAriaLabelledBy ariaLabelledBy}.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    addAriaLabelledBy(
+      /**
+       * The ariaLabelledBy to add; if empty, nothing is inserted
+       */
+      vAriaLabelledBy: ID | Control
+    ): this;
+    /**
+     * @SINCE 1.106.0
+     *
+     * Returns array of IDs of the elements which are the current targets of the association {@link #getAriaLabelledBy
+     * ariaLabelledBy}.
+     */
+    getAriaLabelledBy(): ID[];
+    /**
      * @SINCE 1.98
      *
      * Gets current value of property {@link #getMedia media}.
@@ -34662,6 +34789,27 @@ declare module "sap/m/Illustration" {
      * @returns Value of property `type`
      */
     getType(): string;
+    /**
+     * @SINCE 1.106.0
+     *
+     * Removes all the controls in the association named {@link #getAriaLabelledBy ariaLabelledBy}.
+     *
+     * @returns An array of the removed elements (might be empty)
+     */
+    removeAllAriaLabelledBy(): ID[];
+    /**
+     * @SINCE 1.106.0
+     *
+     * Removes an ariaLabelledBy from the association named {@link #getAriaLabelledBy ariaLabelledBy}.
+     *
+     * @returns The removed ariaLabelledBy or `null`
+     */
+    removeAriaLabelledBy(
+      /**
+       * The ariaLabelledBy to be removed or its index or ID
+       */
+      vAriaLabelledBy: int | ID | Control
+    ): ID | null;
     /**
      * @SINCE 1.98
      *
@@ -34736,6 +34884,13 @@ declare module "sap/m/Illustration" {
      * Defines which illustration type should be used when building the Symbol ID.
      */
     type?: string | PropertyBindingInfo;
+
+    /**
+     * @SINCE 1.106.0
+     *
+     * Association to controls / IDs which label those controls (see WAI-ARIA attribute aria-labelledBy).
+     */
+    ariaLabelledBy?: Array<Control | string>;
   }
 }
 
@@ -35555,7 +35710,7 @@ declare module "sap/m/Image" {
        * The ariaDescribedBy to be removed or its index or ID
        */
       vAriaDescribedBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * @SINCE 1.79
      *
@@ -35568,7 +35723,7 @@ declare module "sap/m/Image" {
        * The ariaDetails to be removed or its index or ID
        */
       vAriaDetails: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * Removes an ariaLabelledBy from the association named {@link #getAriaLabelledBy ariaLabelledBy}.
      *
@@ -35579,7 +35734,7 @@ declare module "sap/m/Image" {
        * The ariaLabelledBy to be removed or its index or ID
        */
       vAriaLabelledBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * Sets a new value for property {@link #getActiveSrc activeSrc}.
      *
@@ -37140,7 +37295,8 @@ declare module "sap/m/Input" {
      *
      * Maximum number of characters. Value '0' means the feature is switched off. This parameter is not compatible
      * with the input type `sap.m.InputType.Number`. If the input type is set to `Number`, the `maxLength` value
-     * is ignored.
+     * is ignored. If the `maxLength` is set after there is already a longer value, this value will not get
+     * truncated. The `maxLength` property has effect only when the value is modified by user interaction.
      *
      * Default value is `0`.
      *
@@ -37879,7 +38035,8 @@ declare module "sap/m/Input" {
      *
      * Maximum number of characters. Value '0' means the feature is switched off. This parameter is not compatible
      * with the input type `sap.m.InputType.Number`. If the input type is set to `Number`, the `maxLength` value
-     * is ignored.
+     * is ignored. If the `maxLength` is set after there is already a longer value, this value will not get
+     * truncated. The `maxLength` property has effect only when the value is modified by user interaction.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -38331,7 +38488,8 @@ declare module "sap/m/Input" {
     /**
      * Maximum number of characters. Value '0' means the feature is switched off. This parameter is not compatible
      * with the input type `sap.m.InputType.Number`. If the input type is set to `Number`, the `maxLength` value
-     * is ignored.
+     * is ignored. If the `maxLength` is set after there is already a longer value, this value will not get
+     * truncated. The `maxLength` property has effect only when the value is modified by user interaction.
      */
     maxLength?: int | PropertyBindingInfo | `{${string}}`;
 
@@ -39202,7 +39360,7 @@ declare module "sap/m/InputBase" {
        * The ariaDescribedBy to be removed or its index or ID
        */
       vAriaDescribedBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * @SINCE 1.27.0
      *
@@ -39215,7 +39373,7 @@ declare module "sap/m/InputBase" {
        * The ariaLabelledBy to be removed or its index or ID
        */
       vAriaLabelledBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * @SINCE 1.22.1
      *
@@ -40432,8 +40590,7 @@ declare module "sap/m/InstanceManager" {
      */
     addLightBoxInstance(
       /**
-       * Dialog to be added to instance manager. Dialog which doesn't inherit from sap.m.Dialog can also be added
-       * as long as it has a close method.
+       * LightBox to be added to instance manager.
        */
       oLightBox: LightBox
     ): this;
@@ -40485,7 +40642,7 @@ declare module "sap/m/InstanceManager" {
      */
     getOpenDialogs(): Control[];
     /**
-     * Gets all of the open LightBoxes. If there's no dialog open, an empty array is returned.
+     * Gets all of the open LightBoxes. If there's no LightBox open, an empty array is returned.
      *
      * @returns The opened LightBoxes.
      */
@@ -40594,20 +40751,18 @@ declare module "sap/m/InstanceManager" {
     /**
      * Removes control from predefined dialog category in instance manager.
      *
-     * @returns The removed popover or `null`. If the popover isn't managed, this method returns `null` instead
-     * of the removed popover.
+     * @returns The removed dialog, or `null` if the dialog isn't managed.
      */
     removeDialogInstance(
       /**
        * to be removed from instance manager.
        */
       oDialog: Control
-    ): Control;
+    ): Control | null;
     /**
      * Removes a managed instance from the given category.
      *
-     * @returns The removed instance or `null`. If the instance isn't managed, this method returns `null` instead
-     * of the instance object.
+     * @returns The removed instance, or `null` if the instance isn't managed.
      */
     removeInstance(
       /**
@@ -40622,8 +40777,7 @@ declare module "sap/m/InstanceManager" {
     /**
      * Removes control from predefined lightbox category in instance manager.
      *
-     * @returns The removed popover or `null`. If the LightBox isn't managed, this method returns `null` instead
-     * of the removed LightBox.
+     * @returns The removed LightBox, or `null` if the LightBox isn't managed.
      */
     removeLightBoxInstance(
       /**
@@ -40634,8 +40788,7 @@ declare module "sap/m/InstanceManager" {
     /**
      * Removes control from predefined popover category in instance manager.
      *
-     * @returns The removed popover or `null`. If the popover isn't managed, this method returns `null` instead
-     * of the removed popover.
+     * @returns The removed popover, or `null` if the popover isn't managed.
      */
     removePopoverInstance(
       /**
@@ -41275,7 +41428,7 @@ declare module "sap/m/LightBox" {
    *
    * Additional Information:
    *
-   * Check out the API Reference.
+   * Check out the {@link sap.m.LightBoxItem API Reference}.
    */
   export default class LightBox extends Control implements PopupInterface {
     __implements__sap_ui_core_PopupInterface: boolean;
@@ -42141,7 +42294,7 @@ declare module "sap/m/Link" {
        * The ariaDescribedBy to be removed or its index or ID
        */
       vAriaDescribedBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * Removes an ariaLabelledBy from the association named {@link #getAriaLabelledBy ariaLabelledBy}.
      *
@@ -42152,7 +42305,7 @@ declare module "sap/m/Link" {
        * The ariaLabelledBy to be removed or its index or ID
        */
       vAriaLabelledBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * @SINCE 1.104.0
      *
@@ -44342,7 +44495,7 @@ declare module "sap/m/ListBase" {
        * The ariaLabelledBy to be removed or its index or ID
        */
       vAriaLabelledBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * Removes a item from the aggregation {@link #getItems items}.
      *
@@ -45860,7 +46013,7 @@ declare module "sap/m/ListItemBase" {
        * The ariaLabelledBy to be removed or its index or ID
        */
       vAriaLabelledBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * Sets a new value for property {@link #getCounter counter}.
      *
@@ -47545,7 +47698,7 @@ declare module "sap/m/MenuButton" {
        * The ariaDescribedBy to be removed or its index or ID
        */
       vAriaDescribedBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * Removes an ariaLabelledBy from the association named {@link #getAriaLabelledBy ariaLabelledBy}.
      *
@@ -47556,7 +47709,7 @@ declare module "sap/m/MenuButton" {
        * The ariaLabelledBy to be removed or its index or ID
        */
       vAriaLabelledBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * Sets a new value for property {@link #getActiveIcon activeIcon}.
      *
@@ -50215,7 +50368,7 @@ declare module "sap/m/MessagePage" {
        * The ariaDescribedBy to be removed or its index or ID
        */
       vAriaDescribedBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * Removes an ariaLabelledBy from the association named {@link #getAriaLabelledBy ariaLabelledBy}.
      *
@@ -50226,7 +50379,7 @@ declare module "sap/m/MessagePage" {
        * The ariaLabelledBy to be removed or its index or ID
        */
       vAriaLabelledBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * @SINCE 1.54
      *
@@ -59604,7 +59757,7 @@ declare module "sap/m/ObjectHeader" {
        * The ariaDescribedBy to be removed or its index or ID
        */
       vAriaDescribedBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * Removes an ariaLabelledBy from the association named {@link #getAriaLabelledBy ariaLabelledBy}.
      *
@@ -59615,7 +59768,7 @@ declare module "sap/m/ObjectHeader" {
        * The ariaLabelledBy to be removed or its index or ID
        */
       vAriaLabelledBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * Removes a attribute from the aggregation {@link #getAttributes attributes}.
      *
@@ -60892,7 +61045,7 @@ declare module "sap/m/ObjectIdentifier" {
        * The ariaLabelledBy to be removed or its index or ID
        */
       vAriaLabelledBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * @deprecated (since 1.24.0) - There is no replacement for the moment.
      *
@@ -62217,7 +62370,7 @@ declare module "sap/m/ObjectMarker" {
        * The ariaDescribedBy to be removed or its index or ID
        */
       vAriaDescribedBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * Removes an ariaLabelledBy from the association named {@link #getAriaLabelledBy ariaLabelledBy}.
      *
@@ -62228,7 +62381,7 @@ declare module "sap/m/ObjectMarker" {
        * The ariaLabelledBy to be removed or its index or ID
        */
       vAriaLabelledBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * Sets a new value for property {@link #getAdditionalInfo additionalInfo}.
      *
@@ -62694,7 +62847,7 @@ declare module "sap/m/ObjectNumber" {
        * The ariaDescribedBy to be removed or its index or ID
        */
       vAriaDescribedBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * Removes an ariaLabelledBy from the association named {@link #getAriaLabelledBy ariaLabelledBy}.
      *
@@ -62705,7 +62858,7 @@ declare module "sap/m/ObjectNumber" {
        * The ariaLabelledBy to be removed or its index or ID
        */
       vAriaLabelledBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * @SINCE 1.86
      *
@@ -63289,7 +63442,7 @@ declare module "sap/m/ObjectStatus" {
        * The ariaDescribedBy to be removed or its index or ID
        */
       vAriaDescribedBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * @SINCE 1.54
      *
@@ -77172,7 +77325,7 @@ declare module "sap/m/PlanningCalendar" {
        * The ariaLabelledBy to be removed or its index or ID
        */
       vAriaLabelledBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * Removes a row from the aggregation {@link #getRows rows}.
      *
@@ -82112,7 +82265,7 @@ declare module "sap/m/Popover" {
        * The ariaDescribedBy to be removed or its index or ID
        */
       vAriaDescribedBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * Removes an ariaLabelledBy from the association named {@link #getAriaLabelledBy ariaLabelledBy}.
      *
@@ -82123,7 +82276,7 @@ declare module "sap/m/Popover" {
        * The ariaLabelledBy to be removed or its index or ID
        */
       vAriaLabelledBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * Removes a content from the aggregation {@link #getContent content}.
      *
@@ -83081,7 +83234,7 @@ declare module "sap/m/ProgressIndicator" {
        * The ariaDescribedBy to be removed or its index or ID
        */
       vAriaDescribedBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * @SINCE 1.69
      *
@@ -83094,7 +83247,7 @@ declare module "sap/m/ProgressIndicator" {
        * The ariaLabelledBy to be removed or its index or ID
        */
       vAriaLabelledBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * @SINCE 1.73
      *
@@ -86298,7 +86451,7 @@ declare module "sap/m/RadioButton" {
        * The ariaDescribedBy to be removed or its index or ID
        */
       vAriaDescribedBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * Removes an ariaLabelledBy from the association named {@link #getAriaLabelledBy ariaLabelledBy}.
      *
@@ -86309,7 +86462,7 @@ declare module "sap/m/RadioButton" {
        * The ariaLabelledBy to be removed or its index or ID
        */
       vAriaLabelledBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * Sets a new value for property {@link #getActiveHandling activeHandling}.
      *
@@ -87018,7 +87171,7 @@ declare module "sap/m/RadioButtonGroup" {
        * The ariaDescribedBy to be removed or its index or ID
        */
       vAriaDescribedBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * Removes an ariaLabelledBy from the association named {@link #getAriaLabelledBy ariaLabelledBy}.
      *
@@ -87029,7 +87182,7 @@ declare module "sap/m/RadioButtonGroup" {
        * The ariaLabelledBy to be removed or its index or ID
        */
       vAriaLabelledBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * Removes a radio button from the group.
      *
@@ -87858,7 +88011,7 @@ declare module "sap/m/RatingIndicator" {
        * The ariaDescribedBy to be removed or its index or ID
        */
       vAriaDescribedBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * Removes an ariaLabelledBy from the association named {@link #getAriaLabelledBy ariaLabelledBy}.
      *
@@ -87869,7 +88022,7 @@ declare module "sap/m/RatingIndicator" {
        * The ariaLabelledBy to be removed or its index or ID
        */
       vAriaLabelledBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * @SINCE 1.50.0
      *
@@ -88911,7 +89064,7 @@ declare module "sap/m/ResponsivePopover" {
        * The ariaDescribedBy to be removed or its index or ID
        */
       vAriaDescribedBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * Removes an ariaLabelledBy from the association named {@link #getAriaLabelledBy ariaLabelledBy}.
      *
@@ -88922,7 +89075,7 @@ declare module "sap/m/ResponsivePopover" {
        * The ariaLabelledBy to be removed or its index or ID
        */
       vAriaLabelledBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * Removes a content from the aggregation {@link #getContent content}.
      *
@@ -91566,7 +91719,7 @@ declare module "sap/m/SearchField" {
        * The ariaDescribedBy to be removed or its index or ID
        */
       vAriaDescribedBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * Removes an ariaLabelledBy from the association named {@link #getAriaLabelledBy ariaLabelledBy}.
      *
@@ -91577,7 +91730,7 @@ declare module "sap/m/SearchField" {
        * The ariaLabelledBy to be removed or its index or ID
        */
       vAriaLabelledBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * @SINCE 1.34
      *
@@ -92577,7 +92730,7 @@ declare module "sap/m/SegmentedButton" {
        * The ariaDescribedBy to be removed or its index or ID
        */
       vAriaDescribedBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * Removes an ariaLabelledBy from the association named {@link #getAriaLabelledBy ariaLabelledBy}.
      *
@@ -92588,7 +92741,7 @@ declare module "sap/m/SegmentedButton" {
        * The ariaLabelledBy to be removed or its index or ID
        */
       vAriaLabelledBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * @deprecated (since 1.28.0) - replaced by `items` aggregation
      *
@@ -93563,14 +93716,14 @@ declare module "sap/m/Select" {
      *
      * **Note: ** If duplicate keys exist, the first item matching the key is returned.
      *
-     * @returns The `sap.ui.core.Item` instance or `null` if thre is no such item
+     * @returns The `sap.ui.core.Item` instance or `null` if there is no such item
      */
     getItemByKey(
       /**
        * An item key that specifies the item to be retrieved.
        */
       sKey: string
-    ): Item;
+    ): Item | null;
     /**
      * Gets aggregation `items`.
      *
@@ -93859,7 +94012,7 @@ declare module "sap/m/Select" {
        * The ariaLabelledBy to be removed or its index or ID
        */
       vAriaLabelledBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * Removes an item from the aggregation named `items`.
      *
@@ -98247,7 +98400,7 @@ declare module "sap/m/SelectList" {
        * The ariaLabelledBy to be removed or its index or ID
        */
       vAriaLabelledBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * Removes an item from the aggregation named `items`.
      *
@@ -106450,16 +106603,16 @@ declare module "sap/m/SinglePlanningCalendar" {
     /**
      * @SINCE 1.75
      *
-     * Finds the view object by given key
+     * Finds the view object by given key.
      *
-     * @returns the view object which matched the given `sKey`, or null if there is no such view
+     * @returns the view object which matched the given `sKey`, or `null` if there is no such view
      */
     getViewByKey(
       /**
        * The key of the view
        */
       sKey: string
-    ): SinglePlanningCalendarView;
+    ): SinglePlanningCalendarView | null;
     /**
      * Gets content of aggregation {@link #getViews views}.
      *
@@ -108318,7 +108471,7 @@ declare module "sap/m/Slider" {
        * The ariaLabelledBy to be removed or its index or ID
        */
       vAriaLabelledBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * @SINCE 1.56
      *
@@ -112688,7 +112841,7 @@ declare module "sap/m/StandardTile" {
        * The ariaDescribedBy to be removed or its index or ID
        */
       vAriaDescribedBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * Sets a new value for property {@link #getActiveIcon activeIcon}.
      *
@@ -113552,7 +113705,7 @@ declare module "sap/m/StepInput" {
        * The ariaDescribedBy to be removed or its index or ID
        */
       vAriaDescribedBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * Removes an ariaLabelledBy from the association named {@link #getAriaLabelledBy ariaLabelledBy}.
      *
@@ -113563,7 +113716,7 @@ declare module "sap/m/StepInput" {
        * The ariaLabelledBy to be removed or its index or ID
        */
       vAriaLabelledBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * @SINCE 1.54
      *
@@ -114492,7 +114645,7 @@ declare module "sap/m/Switch" {
        * The ariaLabelledBy to be removed or its index or ID
        */
       vAriaLabelledBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * Sets a new value for property {@link #getCustomTextOff customTextOff}.
      *
@@ -117086,7 +117239,7 @@ declare module "sap/m/TablePersoController" {
        * The table to be removed or its index or ID
        */
       vTable: int | ID | Table
-    ): ID;
+    ): ID | null;
     /**
      * Persist the personalizations
      */
@@ -124489,7 +124642,7 @@ declare module "sap/m/Token" {
        * The ariaDescribedBy to be removed or its index or ID
        */
       vAriaDescribedBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * Removes an ariaLabelledBy from the association named {@link #getAriaLabelledBy ariaLabelledBy}.
      *
@@ -124500,7 +124653,7 @@ declare module "sap/m/Token" {
        * The ariaLabelledBy to be removed or its index or ID
        */
       vAriaLabelledBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * Sets a new value for property {@link #getEditable editable}.
      *
@@ -125295,7 +125448,7 @@ declare module "sap/m/Tokenizer" {
        * The ariaDescribedBy to be removed or its index or ID
        */
       vAriaDescribedBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * Removes an ariaLabelledBy from the association named {@link #getAriaLabelledBy ariaLabelledBy}.
      *
@@ -125306,7 +125459,7 @@ declare module "sap/m/Tokenizer" {
        * The ariaLabelledBy to be removed or its index or ID
        */
       vAriaLabelledBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * Removes a token from the aggregation {@link #getTokens tokens}.
      *
@@ -125924,7 +126077,7 @@ declare module "sap/m/Toolbar" {
        * The ariaLabelledBy to be removed or its index or ID
        */
       vAriaLabelledBy: int | ID | Control
-    ): ID;
+    ): ID | null;
     /**
      * Removes a content from the aggregation {@link #getContent content}.
      *
@@ -127673,6 +127826,8 @@ declare module "sap/m/upload/UploadSet" {
 
   import Event from "sap/ui/base/Event";
 
+  import { URI } from "sap/ui/core/library";
+
   import FileUploader from "sap/ui/unified/FileUploader";
 
   import UploaderHttpRequestMethod from "sap/m/upload/UploaderHttpRequestMethod";
@@ -129404,6 +129559,43 @@ declare module "sap/m/upload/UploadSet" {
       }
     ): this;
     /**
+     * @EXPERIMENTAL (since 1.106)
+     *
+     * Gets current value of property {@link #getCloudFilePickerButtonText cloudFilePickerButtonText}.
+     *
+     * The text of the CloudFile picker button. The default text is "Upload from cloud" (translated to the respective
+     * language).
+     *
+     * Default value is `empty string`.
+     *
+     * @returns Value of property `cloudFilePickerButtonText`
+     */
+    getCloudFilePickerButtonText(): string;
+    /**
+     * @EXPERIMENTAL (since 1.106)
+     *
+     * Gets current value of property {@link #getCloudFilePickerEnabled cloudFilePickerEnabled}.
+     *
+     * Enables CloudFile picker feature to upload files from cloud.
+     *
+     * Default value is `false`.
+     *
+     * @returns Value of property `cloudFilePickerEnabled`
+     */
+    getCloudFilePickerEnabled(): boolean;
+    /**
+     * @EXPERIMENTAL (since 1.106)
+     *
+     * Gets current value of property {@link #getCloudFilePickerServiceUrl cloudFilePickerServiceUrl}.
+     *
+     * Url of the FileShare OData V4 service supplied for CloudFile picker control.
+     *
+     * Default value is `empty string`.
+     *
+     * @returns Value of property `cloudFilePickerServiceUrl`
+     */
+    getCloudFilePickerServiceUrl(): URI;
+    /**
      * Returns an instance of the default `sap.ui.unified.FileUploader` used for adding files using the operating
      * system's open file dialog, so that it can be customized, for example made invisible or assigned a different
      * icon.
@@ -129822,6 +130014,64 @@ declare module "sap/m/upload/UploadSet" {
      * @returns this to allow method chaining
      */
     selectAll(): this;
+    /**
+     * @EXPERIMENTAL (since 1.106)
+     *
+     * Sets a new value for property {@link #getCloudFilePickerButtonText cloudFilePickerButtonText}.
+     *
+     * The text of the CloudFile picker button. The default text is "Upload from cloud" (translated to the respective
+     * language).
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `empty string`.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setCloudFilePickerButtonText(
+      /**
+       * New value for property `cloudFilePickerButtonText`
+       */
+      sCloudFilePickerButtonText?: string
+    ): this;
+    /**
+     * @EXPERIMENTAL (since 1.106)
+     *
+     * Sets a new value for property {@link #getCloudFilePickerEnabled cloudFilePickerEnabled}.
+     *
+     * Enables CloudFile picker feature to upload files from cloud.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `false`.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setCloudFilePickerEnabled(
+      /**
+       * New value for property `cloudFilePickerEnabled`
+       */
+      bCloudFilePickerEnabled?: boolean
+    ): this;
+    /**
+     * @EXPERIMENTAL (since 1.106)
+     *
+     * Sets a new value for property {@link #getCloudFilePickerServiceUrl cloudFilePickerServiceUrl}.
+     *
+     * Url of the FileShare OData V4 service supplied for CloudFile picker control.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `empty string`.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setCloudFilePickerServiceUrl(
+      /**
+       * New value for property `cloudFilePickerServiceUrl`
+       */
+      sCloudFilePickerServiceUrl?: URI
+    ): this;
     /**
      * Sets a new value for property {@link #getDragDropDescription dragDropDescription}.
      *
@@ -130324,6 +130574,28 @@ declare module "sap/m/upload/UploadSet" {
       | (ListMode | keyof typeof ListMode)
       | PropertyBindingInfo
       | `{${string}}`;
+
+    /**
+     * @EXPERIMENTAL (since 1.106)
+     *
+     * Enables CloudFile picker feature to upload files from cloud.
+     */
+    cloudFilePickerEnabled?: boolean | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * @EXPERIMENTAL (since 1.106)
+     *
+     * Url of the FileShare OData V4 service supplied for CloudFile picker control.
+     */
+    cloudFilePickerServiceUrl?: URI | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * @EXPERIMENTAL (since 1.106)
+     *
+     * The text of the CloudFile picker button. The default text is "Upload from cloud" (translated to the respective
+     * language).
+     */
+    cloudFilePickerButtonText?: string | PropertyBindingInfo;
 
     /**
      * Items representing files that have already been uploaded.
@@ -138994,6 +139266,14 @@ declare module "sap/m/Wizard" {
    * control. Also, in order to achieve the target Fiori design, the `sapUiNoContentPadding` class needs to
    * be added to the {@link sap.f.DynamicPage} as well as `sapUiResponsivePadding--header`, `sapUiResponsivePadding--content`
    * to the `sap.m.Wizard`.
+   *
+   * **Note:** The `sap.m.Wizard` control does not support runtime (dynamic) changes to the available paths
+   * (when branching is used) or additional steps being added after the last step. What is meant by runtime
+   * (dynamic) changes to the available paths: If the `sap.m.Wizard` is set as branching, and the available
+   * paths are:
+   * 	 - A -> B -> C
+   * 	 - A -> B -> D  Changing the `subsequentSteps` association of step C to point to step D (creating
+   * 			A -> B -> C -> D path) is not supported.
    */
   export default class Wizard
     extends Control
@@ -140119,7 +140399,7 @@ declare module "sap/m/WizardStep" {
        * The subsequentStep to be removed or its index or ID
        */
       vSubsequentStep: int | ID | WizardStep
-    ): ID;
+    ): ID | null;
     /**
      * Sets a new value for property {@link #getIcon icon}.
      *
@@ -140251,7 +140531,9 @@ declare module "sap/m/WizardStep" {
      *
      * This association is used only when the `enableBranching` property of the Wizard is set to true. Use the
      * association to store the next steps that are about to come after the current. If this is going to be
-     * a final step - leave this association empty.
+     * a final step - leave this association empty. **NOTE:** The association needs to be set prior the step
+     * is shown. Dynamical addition of subsequent steps is not supported use case especially when the current
+     * step is final (the association was empty before the step was displayed).
      */
     subsequentSteps?: Array<WizardStep | string>;
 

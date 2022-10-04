@@ -1,4 +1,4 @@
-// For Library Version: 1.106.0
+// For Library Version: 1.107.0
 
 declare module "sap/f/library" {
   export interface IShellBar {
@@ -11499,6 +11499,8 @@ declare module "sap/m/ColorPalettePopover" {
     ): this;
     /**
      * Closes the `ColorPalettePopover`.
+     *
+     * @returns Reference to the closed control
      */
     close(): Control;
     /**
@@ -11548,7 +11550,7 @@ declare module "sap/m/ColorPalettePopover" {
        */
       mParameters?: {
         /**
-         * The color that is returned when user chooses the "Default Color" button.
+         * The selected color value.
          */
         value?: CSSColor;
         /**
@@ -11610,7 +11612,7 @@ declare module "sap/m/ColorPalettePopover" {
     /**
      * Gets current value of property {@link #getColors colors}.
      *
-     * Defines the List of colors displayed in the palette. Minimum is 2 colors, maximum is 15 colors.
+     * Defines the list of colors displayed in the palette. Minimum is 2 colors, maximum is 15 colors.
      *
      * Default value is `["gold", "darkorange", "indianred", "darkmagenta", "cornflowerblue", "deepskyblue",
      * "darkcyan", "olivedrab", "darkslategray", "azure", "white", "lightgray", "darkgray", "dimgray", "black"]`.
@@ -11654,7 +11656,8 @@ declare module "sap/m/ColorPalettePopover" {
     /**
      * Gets current value of property {@link #getShowMoreColorsButton showMoreColorsButton}.
      *
-     * Denotes if the color has been chosen by selecting the "Default Color" button (true or false)
+     * Whether the popover shows a "More colors..." button that opens an additional color picker for the user
+     * to choose specific colors, not present in the predefined range.
      *
      * Default value is `true`.
      *
@@ -11674,6 +11677,21 @@ declare module "sap/m/ColorPalettePopover" {
      */
     getShowRecentColorsSection(): boolean;
     /**
+     * Opens the `ColorPalettePopover`.
+     *
+     * On table or desktop devices, the popover is positioned relative to the given `oControl` parameter. On
+     * phones, it is shown full screen, the `oControl` parameter is ignored.
+     *
+     * @returns Reference to the opened control
+     */
+    openBy(
+      /**
+       * When displayed on a tablet or desktop device, the `ColorPalettePopover` is positioned relative to this
+       * control
+       */
+      oCpntrol: Control
+    ): Control;
+    /**
      * Sets a selected color for the ColorPicker control.
      *
      * @returns `this` for method chaining
@@ -11687,7 +11705,7 @@ declare module "sap/m/ColorPalettePopover" {
     /**
      * Sets a new value for property {@link #getColors colors}.
      *
-     * Defines the List of colors displayed in the palette. Minimum is 2 colors, maximum is 15 colors.
+     * Defines the list of colors displayed in the palette. Minimum is 2 colors, maximum is 15 colors.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -11759,7 +11777,8 @@ declare module "sap/m/ColorPalettePopover" {
     /**
      * Sets a new value for property {@link #getShowMoreColorsButton showMoreColorsButton}.
      *
-     * Denotes if the color has been chosen by selecting the "Default Color" button (true or false)
+     * Whether the popover shows a "More colors..." button that opens an additional color picker for the user
+     * to choose specific colors, not present in the predefined range.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -11802,7 +11821,7 @@ declare module "sap/m/ColorPalettePopover" {
     defaultColor?: CSSColor | PropertyBindingInfo | `{${string}}`;
 
     /**
-     * Defines the List of colors displayed in the palette. Minimum is 2 colors, maximum is 15 colors.
+     * Defines the list of colors displayed in the palette. Minimum is 2 colors, maximum is 15 colors.
      */
     colors?: CSSColor[] | PropertyBindingInfo | `{${string}}`;
 
@@ -11812,7 +11831,8 @@ declare module "sap/m/ColorPalettePopover" {
     showDefaultColorButton?: boolean | PropertyBindingInfo | `{${string}}`;
 
     /**
-     * Denotes if the color has been chosen by selecting the "Default Color" button (true or false)
+     * Whether the popover shows a "More colors..." button that opens an additional color picker for the user
+     * to choose specific colors, not present in the predefined range.
      */
     showMoreColorsButton?: boolean | PropertyBindingInfo | `{${string}}`;
 
@@ -37490,11 +37510,9 @@ declare module "sap/m/Input" {
      *
      * Defines the validation callback function called when a suggestion row gets selected.
      *
-     * Default value is `empty string`.
-     *
      * @returns Value of property `suggestionRowValidator`
      */
-    getSuggestionRowValidator(): any;
+    getSuggestionRowValidator(): Function;
     /**
      * @SINCE 1.44
      *
@@ -37514,11 +37532,9 @@ declare module "sap/m/Input" {
      *
      * Defines the display text formatter function.
      *
-     * Default value is `empty string`.
-     *
      * @returns Value of property `textFormatter`
      */
-    getTextFormatter(): any;
+    getTextFormatter(): Function;
     /**
      * Gets current value of property {@link #getType type}.
      *
@@ -38252,15 +38268,13 @@ declare module "sap/m/Input" {
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
-     * Default value is `empty string`.
-     *
      * @returns Reference to `this` in order to allow method chaining
      */
     setSuggestionRowValidator(
       /**
        * New value for property `suggestionRowValidator`
        */
-      oSuggestionRowValidator?: any
+      fnSuggestionRowValidator?: Function
     ): this;
     /**
      * @SINCE 1.44
@@ -38290,15 +38304,13 @@ declare module "sap/m/Input" {
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
-     * Default value is `empty string`.
-     *
      * @returns Reference to `this` in order to allow method chaining
      */
     setTextFormatter(
       /**
        * New value for property `textFormatter`
        */
-      oTextFormatter?: any
+      fnTextFormatter?: Function
     ): this;
     /**
      * Sets a new value for property {@link #getType type}.
@@ -38625,14 +38637,14 @@ declare module "sap/m/Input" {
      *
      * Defines the display text formatter function.
      */
-    textFormatter?: any | PropertyBindingInfo | `{${string}}`;
+    textFormatter?: Function | PropertyBindingInfo | `{${string}}`;
 
     /**
      * @SINCE 1.44
      *
      * Defines the validation callback function called when a suggestion row gets selected.
      */
-    suggestionRowValidator?: any | PropertyBindingInfo | `{${string}}`;
+    suggestionRowValidator?: Function | PropertyBindingInfo | `{${string}}`;
 
     /**
      * @SINCE 1.46
@@ -42075,7 +42087,7 @@ declare module "sap/m/Link" {
      * Gets current value of property {@link #getAccessibleRole accessibleRole}.
      *
      * Describes the accessibility role of the link:
-     * 	 - `LinkAccessibleRole.Default` - a navagation is expected to the location given in `href` property
+     * 	 - `LinkAccessibleRole.Default` - a navigation is expected to the location given in `href` property
      *
      * 	 - `LinkAccessibleRole.Button` - there will be `role` attribute with value "Button" rendered. In this
      * 			scenario the `href` property value shouldn't be set as navigation isn't expected to occur.
@@ -42312,7 +42324,7 @@ declare module "sap/m/Link" {
      * Sets a new value for property {@link #getAccessibleRole accessibleRole}.
      *
      * Describes the accessibility role of the link:
-     * 	 - `LinkAccessibleRole.Default` - a navagation is expected to the location given in `href` property
+     * 	 - `LinkAccessibleRole.Default` - a navigation is expected to the location given in `href` property
      *
      * 	 - `LinkAccessibleRole.Button` - there will be `role` attribute with value "Button" rendered. In this
      * 			scenario the `href` property value shouldn't be set as navigation isn't expected to occur.
@@ -42724,7 +42736,7 @@ declare module "sap/m/Link" {
      * @SINCE 1.104.0
      *
      * Describes the accessibility role of the link:
-     * 	 - `LinkAccessibleRole.Default` - a navagation is expected to the location given in `href` property
+     * 	 - `LinkAccessibleRole.Default` - a navigation is expected to the location given in `href` property
      *
      * 	 - `LinkAccessibleRole.Button` - there will be `role` attribute with value "Button" rendered. In this
      * 			scenario the `href` property value shouldn't be set as navigation isn't expected to occur.
@@ -51600,7 +51612,7 @@ declare module "sap/m/MessagePopover" {
      *
      * @returns Value of property `asyncDescriptionHandler`
      */
-    getAsyncDescriptionHandler(): any;
+    getAsyncDescriptionHandler(): Function;
     /**
      * Gets current value of property {@link #getAsyncURLHandler asyncURLHandler}.
      *
@@ -51609,7 +51621,7 @@ declare module "sap/m/MessagePopover" {
      *
      * @returns Value of property `asyncURLHandler`
      */
-    getAsyncURLHandler(): any;
+    getAsyncURLHandler(): Function;
     /**
      * @SINCE 1.73
      *
@@ -51742,7 +51754,7 @@ declare module "sap/m/MessagePopover" {
       /**
        * New value for property `asyncDescriptionHandler`
        */
-      oAsyncDescriptionHandler?: any
+      fnAsyncDescriptionHandler?: Function
     ): this;
     /**
      * Sets a new value for property {@link #getAsyncURLHandler asyncURLHandler}.
@@ -51758,7 +51770,7 @@ declare module "sap/m/MessagePopover" {
       /**
        * New value for property `asyncURLHandler`
        */
-      oAsyncURLHandler?: any
+      fnAsyncURLHandler?: Function
     ): this;
     /**
      * @SINCE 1.73
@@ -51847,13 +51859,13 @@ declare module "sap/m/MessagePopover" {
      * Callback function for resolving a promise after description has been asynchronously loaded inside this
      * function. You can use this function in order to validate the description before displaying it.
      */
-    asyncDescriptionHandler?: any | PropertyBindingInfo | `{${string}}`;
+    asyncDescriptionHandler?: Function | PropertyBindingInfo | `{${string}}`;
 
     /**
      * Callback function for resolving a promise after a link has been asynchronously validated inside this
      * function. You can use this function in order to validate URLs before displaying them inside the description.
      */
-    asyncURLHandler?: any | PropertyBindingInfo | `{${string}}`;
+    asyncURLHandler?: Function | PropertyBindingInfo | `{${string}}`;
 
     /**
      * Determines the position, where the control will appear on the screen. The default value is `sap.m.VerticalPlacementType.Vertical`.
@@ -53245,7 +53257,7 @@ declare module "sap/m/MessageView" {
      *
      * @returns Value of property `asyncDescriptionHandler`
      */
-    getAsyncDescriptionHandler(): any;
+    getAsyncDescriptionHandler(): Function;
     /**
      * Gets current value of property {@link #getAsyncURLHandler asyncURLHandler}.
      *
@@ -53254,7 +53266,7 @@ declare module "sap/m/MessageView" {
      *
      * @returns Value of property `asyncURLHandler`
      */
-    getAsyncURLHandler(): any;
+    getAsyncURLHandler(): Function;
     /**
      * Gets current value of property {@link #getGroupItems groupItems}.
      *
@@ -53354,7 +53366,7 @@ declare module "sap/m/MessageView" {
       /**
        * New value for property `asyncDescriptionHandler`
        */
-      oAsyncDescriptionHandler?: any
+      fnAsyncDescriptionHandler?: Function
     ): this;
     /**
      * Sets a new value for property {@link #getAsyncURLHandler asyncURLHandler}.
@@ -53370,7 +53382,7 @@ declare module "sap/m/MessageView" {
       /**
        * New value for property `asyncURLHandler`
        */
-      oAsyncURLHandler?: any
+      fnAsyncURLHandler?: Function
     ): this;
     /**
      * Sets a new value for property {@link #getGroupItems groupItems}.
@@ -53424,13 +53436,13 @@ declare module "sap/m/MessageView" {
      * Callback function for resolving a promise after description has been asynchronously loaded inside this
      * function.
      */
-    asyncDescriptionHandler?: any | PropertyBindingInfo | `{${string}}`;
+    asyncDescriptionHandler?: Function | PropertyBindingInfo | `{${string}}`;
 
     /**
      * Callback function for resolving a promise after a link has been asynchronously validated inside this
      * function.
      */
-    asyncURLHandler?: any | PropertyBindingInfo | `{${string}}`;
+    asyncURLHandler?: Function | PropertyBindingInfo | `{${string}}`;
 
     /**
      * Defines whether the MessageItems are grouped or not.
@@ -64608,35 +64620,34 @@ declare module "sap/m/p13n/Engine" {
    * @SINCE 1.104
    * @EXPERIMENTAL (since 1.104)
    *
-   * The `Engine` offers personalization capabilities by registering a control instance for modification such
-   * as:
+   * The `Engine` entity offers personalization capabilities by registering a control instance for modification,
+   * such as:
    *
    *
    * 	 - `sap.m.p13n.Popup` initialization
    * 	 - Storing personalization states by choosing the desired persistence layer
    * 	 - State appliance considering the persistence layer
    *
-   * The Engine should be used whenever personalization should be enabled by considering a certain persistence
-   * layer. Available controller implementations for the registration process are:
+   * The Engine must be used whenever personalization should be enabled by taking a certain persistence layer
+   * into account. Available controller implementations for the registration process are:
    *
    *
-   * 	 - {@link sap.m.p13n.SelectionController SelectionController}: can be used to define a list of selectable
-   * 			entries
-   * 	 - {@link sap.m.p13n.SortController SortController}: can be used to define a list of sortable properties
+   * 	 - {@link sap.m.p13n.SelectionController SelectionController}: Used to define a list of selectable entries
    *
-   * 	 - {@link sap.m.p13n.GroupController GroupController}: can be used to define a list of groupable properties
+   * 	 - {@link sap.m.p13n.SortController SortController}: Used to define a list of sortable properties
+   * 	 - {@link sap.m.p13n.GroupController GroupController}: Used to define a list of groupable properties
    *
    *
    * The following persistence layers can be chosen for personalization services:
    *
    *
-   * 	 - {@link sap.m.p13n.modification.FlexModificationHandler FlexModificationHandler}: Can be used in combination
-   * 			with `sap.ui.fl.variants.VariantManagement` to persist state in variant using `sap.ui.fl` capabilities.
+   * 	 - {@link sap.m.p13n.modification.FlexModificationHandler FlexModificationHandler}: Used in combination
+   * 			with `sap.ui.fl.variants.VariantManagement` to persist a state in variants using `sap.ui.fl` capabilities.
    *
    * 	 - {@link sap.m.p13n.modification.LocalStorageModificationHandler LocalStorageModificationHandler}:
-   * 			can be used to store personalization state in the local storage
-   * 	 - {@link sap.m.p13n.modification.ModificationHandler ModificationHandler}: will be used by default
-   * 			- this handler will not persist state.
+   * 			Used to store a personalization state in the local storage
+   * 	 - {@link sap.m.p13n.modification.ModificationHandler ModificationHandler}: Used by default - this handler
+   * 			will not persist a state.
    */
   interface Engine {
     /**
@@ -64671,8 +64682,8 @@ declare module "sap/m/p13n/Engine" {
     /**
      * @EXPERIMENTAL (since 1.104)
      *
-     * Apply a State on a control by passing an object that contains the registered controller key and an object
-     * matching the innter subcontroller housekeeping.
+     * Applies a state to a control by passing an object that contains the registered controller key and an
+     * object matching the inner subcontroller logic.
      *
      * @returns A Promise resolving after the state has been applied
      */
@@ -64686,14 +64697,14 @@ declare module "sap/m/p13n/Engine" {
        */
       oState: object,
       /**
-       * Defines whether the state should be an additional delta on the current control state
+       * Defines whether the state should be an additional delta of the current control state
        */
       bApplyAbsolute: boolean
     ): Promise<any>;
     /**
      * @EXPERIMENTAL (since 1.104)
      *
-     * Attaches an event handler to the `StateHandlerRegistry` class. The event handler may be fired every time
+     * Attaches an event handler to the `StateHandlerRegistry` class. The event handler is fired every time
      * a user triggers a personalization change for a control instance during runtime.
      *
      * @returns Returns `this` to allow method chaining
@@ -64707,8 +64718,8 @@ declare module "sap/m/p13n/Engine" {
     /**
      * @EXPERIMENTAL (since 1.104)
      *
-     * Deregister a registered control. By deregistering a control the control will be removed from the `Engine`
-     * registry and all instance specific sub modules such as the registered controllers are going to be destroyed.
+     * Unregisters a registered control. By unregistering a control the control is removed from the `Engine`
+     * registry, and all instance-specific submodules, such as the registered controllers, are destroyed.
      */
     deregister(
       /**
@@ -64733,44 +64744,28 @@ declare module "sap/m/p13n/Engine" {
     /**
      * @EXPERIMENTAL (since 1.104)
      *
-     * This method should only be called once per instance to register provided classes of `sap.m.p13n.Controller`
-     * for the control instance.
-     */
-    register(
-      /**
-       * The control instance to be registered for adaptation
-       */
-      oControl: Control,
-      /**
-       * The config object providing key value pairs of keys and `sap.m.p13n.*Controller` classes.
-       */
-      oConfig: Object
-    ): void;
-    /**
-     * @EXPERIMENTAL (since 1.104)
+     * This method can be used to trigger a reset to the provided control instance.
      *
-     * This method can be used to trigger a reset on the provided control instance.
-     *
-     * @returns A Promise resolving once the reset is completed.
+     * @returns A Promise resolving once the reset is completed
      */
     reset(
       /**
-       * The according control instance.
+       * The related control instance
        */
       oControl: Control,
       /**
-       * The key for the affected config.
+       * The key for the affected configuration
        */
       aKeys: string
     ): Promise<any>;
     /**
      * @EXPERIMENTAL (since 1.104)
      *
-     * Retrieves the externalized state for a given control instance, after all necessary changes have been
-     * applied (e.g. modification handler appliance). After the returned Promise has been resolved, the returned
-     * State is in sync with the according state object of the control.
+     * Retrieves the state for a given control instance after all necessary changes have been applied (e.g.
+     * modification handler appliance). After the returned `Promise` has been resolved, the returned state is
+     * in sync with the related state object of the control.
      *
-     * @returns a Promise resolving in the current control state.
+     * @returns A Promise resolving in the current control state
      */
     retrieveState(
       /**
@@ -64783,15 +64778,15 @@ declare module "sap/m/p13n/Engine" {
      *
      * Opens the personalization dialog.
      *
-     * @returns Promise resolving in the `sap.m.p13n.Popup` instance.
+     * @returns Promise resolving in the `sap.m.p13n.Popup` instance
      */
     show(
       /**
-       * The control instance to be personalized
+       * The control instance that is personalized
        */
       oControl: Control,
       /**
-       * The affected panels that should be added to the `sap.m.p13n.Popup`
+       * The affected panels that are added to the `sap.m.p13n.Popup`
        */
       vPanelKeys: string | string[],
       /**
@@ -64803,12 +64798,12 @@ declare module "sap/m/p13n/Engine" {
          */
         title?: string;
         /**
-         * The source control to be used by the `sap.m.p13n.Popup` control (only necessary in case the mode is set
-         * to `ResponsivePopover`)
+         * The source control to be used by the `sap.m.p13n.Popup` control (only necessary if the mode is set to
+         * `ResponsivePopover`)
          */
         source?: Control;
         /**
-         * The mode to be used by the `sap.m.p13n.Popup` control
+         * The mode is used by the `sap.m.p13n.Popup` control
          */
         mode?: object;
         /**
@@ -64824,6 +64819,19 @@ declare module "sap/m/p13n/Engine" {
   }
   const Engine: Engine;
   export default Engine;
+
+  /**
+   * @EXPERIMENTAL (since 1.104)
+   *
+   * The central registration for personalization functionality. The registration is a precondition for using
+   * `Engine` functionality for a control instance. Once the control instance has been registered, it can
+   * be passed to the related `Engine` methods that always expect a control instance as parameter. Only registered
+   * control instances can be used for personalization through the `Engine`.
+   */
+  export type EngineRegistrationConfig = (
+    oControl: Control,
+    oConfig: EngineRegistrationConfig
+  ) => object;
 }
 
 declare module "sap/m/p13n/GroupController" {
@@ -64835,7 +64843,7 @@ declare module "sap/m/p13n/GroupController" {
    * @SINCE 1.104
    * @EXPERIMENTAL
    *
-   * The `GroupController` serves as base class to create sort specific personalization implementations.
+   * The `GroupController` entity serves as a base class to create group-specific personalization implementations.
    */
   export default class GroupController extends BaseObject {
     /**
@@ -64851,7 +64859,7 @@ declare module "sap/m/p13n/GroupController" {
        */
       mSettings?: {
         /**
-         * The control instance to be personalized by this controller
+         * The control instance that is personalized by this controller
          */
         control: Control;
       }
@@ -65039,7 +65047,7 @@ declare module "sap/m/p13n/modification/FlexModificationHandler" {
    * @EXPERIMENTAL (since 1.104)
    *
    * This class offers `sap.ui.fl` capabilities. It should be used as the persistence layer in the {@link
-   * sap.m.p13n.Engine#register Engine#register}process.
+   * sap.m.p13n.Engine#register Engine#register} process.
    */
   export default class FlexModificationHandler {
     constructor();
@@ -65050,8 +65058,8 @@ declare module "sap/m/p13n/modification/LocalStorageModificationHandler" {
   /**
    * @EXPERIMENTAL (since 1.104)
    *
-   * This class offers `localStorage` capabilities. It should be used as the persistence layer in the {@link
-   * sap.m.p13n.Engine#register Engine#register} process.
+   * This class offers `localStorage` persistence capabilities. It should be used as the persistence layer
+   * in the {@link sap.m.p13n.Engine#register Engine#register} process.
    */
   export default class LocalStorageModificationHandler {
     constructor();
@@ -65535,7 +65543,7 @@ declare module "sap/m/p13n/SelectionController" {
   /**
    * @EXPERIMENTAL (since 1.104)
    *
-   * The `SelectionController` serves as base class to create control specific personalization implementations.
+   * The `SelectionController` entity serves as a base class to create control-specific personalization implementations.
    */
   export default class SelectionController extends BaseObject {
     /**
@@ -65551,11 +65559,11 @@ declare module "sap/m/p13n/SelectionController" {
        */
       mSettings?: {
         /**
-         * The control instance to be personalized by this controller
+         * The control instance that is personalized by this controller
          */
         control: Control;
         /**
-         * The name of the personalized aggregation
+         * The name of the aggregation that is now managed by this controller
          */
         targetAggregation: string;
       }
@@ -65895,7 +65903,8 @@ declare module "sap/m/p13n/SortController" {
   /**
    * @EXPERIMENTAL (since 1.104)
    *
-   * The `SortController` serves as base class to create sort specific personalization implementations.
+   * The `SortController` entity serves as a base class to create personalization implementations that are
+   * specific to sorting.
    */
   export default class SortController extends BaseObject {
     /**
@@ -65911,7 +65920,7 @@ declare module "sap/m/p13n/SortController" {
        */
       mSettings?: {
         /**
-         * The control instance to be personalized by this controller
+         * The control instance that is personalized by this controller
          */
         control: Control;
       }
@@ -104999,7 +105008,9 @@ declare module "sap/m/Shell" {
      * Gets current value of property {@link #getBackgroundRepeat backgroundRepeat}.
      *
      * Determines whether the background image (if configured) should be proportionally stretched to cover the
-     * whole Shell (false, default) or whether it should be tiled (true).
+     * whole Shell (false, default) or whether it should be tiled (true). Note: the image will not be displayed
+     * when the `sap.m.Shell` content is fully overlapping the `sap.m.Shell` background (e.g. when "appWidthLimited"
+     * is set to "false").
      *
      * Default value is `false`.
      *
@@ -105177,7 +105188,9 @@ declare module "sap/m/Shell" {
      * Sets a new value for property {@link #getBackgroundRepeat backgroundRepeat}.
      *
      * Determines whether the background image (if configured) should be proportionally stretched to cover the
-     * whole Shell (false, default) or whether it should be tiled (true).
+     * whole Shell (false, default) or whether it should be tiled (true). Note: the image will not be displayed
+     * when the `sap.m.Shell` content is fully overlapping the `sap.m.Shell` background (e.g. when "appWidthLimited"
+     * is set to "false").
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -105368,7 +105381,9 @@ declare module "sap/m/Shell" {
      * @SINCE 1.11.2
      *
      * Determines whether the background image (if configured) should be proportionally stretched to cover the
-     * whole Shell (false, default) or whether it should be tiled (true).
+     * whole Shell (false, default) or whether it should be tiled (true). Note: the image will not be displayed
+     * when the `sap.m.Shell` content is fully overlapping the `sap.m.Shell` background (e.g. when "appWidthLimited"
+     * is set to "false").
      */
     backgroundRepeat?: boolean | PropertyBindingInfo | `{${string}}`;
 
@@ -129604,6 +129619,16 @@ declare module "sap/m/upload/UploadSet" {
      */
     getDefaultFileUploader(): FileUploader;
     /**
+     * Gets current value of property {@link #getDirectory directory}.
+     *
+     * Lets the user upload entire files from directories and sub directories.
+     *
+     * Default value is `false`.
+     *
+     * @returns Value of property `directory`
+     */
+    getDirectory(): boolean;
+    /**
      * Gets current value of property {@link #getDragDropDescription dragDropDescription}.
      *
      * Defines custom text for the 'No data' description label.
@@ -130071,6 +130096,23 @@ declare module "sap/m/upload/UploadSet" {
        * New value for property `cloudFilePickerServiceUrl`
        */
       sCloudFilePickerServiceUrl?: URI
+    ): this;
+    /**
+     * Sets a new value for property {@link #getDirectory directory}.
+     *
+     * Lets the user upload entire files from directories and sub directories.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `false`.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setDirectory(
+      /**
+       * New value for property `directory`
+       */
+      bDirectory?: boolean
     ): this;
     /**
      * Sets a new value for property {@link #getDragDropDescription dragDropDescription}.
@@ -130596,6 +130638,11 @@ declare module "sap/m/upload/UploadSet" {
      * language).
      */
     cloudFilePickerButtonText?: string | PropertyBindingInfo;
+
+    /**
+     * Lets the user upload entire files from directories and sub directories.
+     */
+    directory?: boolean | PropertyBindingInfo | `{${string}}`;
 
     /**
      * Items representing files that have already been uploaded.

@@ -1,4 +1,4 @@
-// For Library Version: 1.107.0
+// For Library Version: 1.108.0
 
 declare module "sap/f/library" {
   export interface IShellBar {
@@ -2232,7 +2232,7 @@ declare module "sap/m/library" {
     StretchCompressMode = "StretchCompressMode",
   }
   /**
-   * @EXPERIMENTAL (since 1.92)
+   * @EXPERIMENTAL (since 1.92) - These keys are experimental. The API might be changed in future.
    *
    * The option keys of all the standard options of a DynamicDateRange control.
    */
@@ -4992,7 +4992,7 @@ declare module "sap/m/Avatar" {
    *
    * Usage:
    *
-   * Up to two Latin letters can be displayed as initials in an `Avatar`. If there are more than two letters,
+   * Up to three Latin letters can be displayed as initials in an `Avatar`. If there are more than three letters,
    * or if there's a non-Latin character present, a default image placeholder will be created.
    *
    * There are two options for how the displayed image can fit inside the available area:
@@ -5346,7 +5346,7 @@ declare module "sap/m/Avatar" {
     /**
      * Gets current value of property {@link #getInitials initials}.
      *
-     * Defines the displayed initials.
+     * Defines the displayed initials. They should consist of only 1,2 or 3 latin letters.
      *
      * @returns Value of property `initials`
      */
@@ -5636,7 +5636,7 @@ declare module "sap/m/Avatar" {
     /**
      * Sets a new value for property {@link #getInitials initials}.
      *
-     * Defines the displayed initials.
+     * Defines the displayed initials. They should consist of only 1,2 or 3 latin letters.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -5695,7 +5695,7 @@ declare module "sap/m/Avatar" {
     src?: URI | PropertyBindingInfo | `{${string}}`;
 
     /**
-     * Defines the displayed initials.
+     * Defines the displayed initials. They should consist of only 1,2 or 3 latin letters.
      */
     initials?: string | PropertyBindingInfo;
 
@@ -9167,8 +9167,7 @@ declare module "sap/m/Carousel" {
      * otherwise it will be bound to this `sap.m.Carousel` itself.
      *
      * This event is fired before a carousel swipe has been completed. It is triggered both by physical swipe
-     * events and through API carousel manipulations such as calling 'next', 'previous' or 'setActivePageId'
-     * functions.
+     * events and through API carousel manipulations such as calling 'next', 'previous' or 'setActivePage' functions.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -9195,8 +9194,7 @@ declare module "sap/m/Carousel" {
      * otherwise it will be bound to this `sap.m.Carousel` itself.
      *
      * This event is fired before a carousel swipe has been completed. It is triggered both by physical swipe
-     * events and through API carousel manipulations such as calling 'next', 'previous' or 'setActivePageId'
-     * functions.
+     * events and through API carousel manipulations such as calling 'next', 'previous' or 'setActivePage' functions.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -9266,8 +9264,7 @@ declare module "sap/m/Carousel" {
      * otherwise it will be bound to this `sap.m.Carousel` itself.
      *
      * This event is fired after a carousel swipe has been completed. It is triggered both by physical swipe
-     * events and through API carousel manipulations such as calling 'next', 'previous' or 'setActivePageId'
-     * functions.
+     * events and through API carousel manipulations such as calling 'next', 'previous' or 'setActivePage' functions.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -9293,8 +9290,7 @@ declare module "sap/m/Carousel" {
      * otherwise it will be bound to this `sap.m.Carousel` itself.
      *
      * This event is fired after a carousel swipe has been completed. It is triggered both by physical swipe
-     * events and through API carousel manipulations such as calling 'next', 'previous' or 'setActivePageId'
-     * functions.
+     * events and through API carousel manipulations such as calling 'next', 'previous' or 'setActivePage' functions.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -9655,12 +9651,15 @@ declare module "sap/m/Carousel" {
       iIndex: int
     ): this;
     /**
-     * Call this method to display the next page (corresponds to a swipe right). Returns 'this' for method chaining.
+     * Call this method to display the next page (corresponds to a swipe right).
+     *
+     * @returns Reference to `this` in order to allow method chaining
      */
     next(): this;
     /**
-     * Call this method to display the previous page (corresponds to a swipe left). Returns 'this' for method
-     * chaining.
+     * Call this method to display the previous page (corresponds to a swipe left).
+     *
+     * @returns Reference to `this` in order to allow method chaining
      */
     previous(): this;
     /**
@@ -9930,15 +9929,13 @@ declare module "sap/m/Carousel" {
 
     /**
      * This event is fired after a carousel swipe has been completed. It is triggered both by physical swipe
-     * events and through API carousel manipulations such as calling 'next', 'previous' or 'setActivePageId'
-     * functions.
+     * events and through API carousel manipulations such as calling 'next', 'previous' or 'setActivePage' functions.
      */
     pageChanged?: (oEvent: Event) => void;
 
     /**
      * This event is fired before a carousel swipe has been completed. It is triggered both by physical swipe
-     * events and through API carousel manipulations such as calling 'next', 'previous' or 'setActivePageId'
-     * functions.
+     * events and through API carousel manipulations such as calling 'next', 'previous' or 'setActivePage' functions.
      */
     beforePageChanged?: (oEvent: Event) => void;
   }
@@ -11870,16 +11867,15 @@ declare module "sap/m/ColorPalettePopover" {
 declare module "sap/m/Column" {
   import { default as UI5Element, $ElementSettings } from "sap/ui/core/Element";
 
+  import Control from "sap/ui/core/Control";
+
   import {
-    IColumnHeaderMenu,
     TextAlign,
     Priority,
     SortOrder,
     VerticalAlign,
     CSSSize,
   } from "sap/ui/core/library";
-
-  import Control from "sap/ui/core/Control";
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
@@ -11993,13 +11989,6 @@ declare module "sap/m/Column" {
      * @returns Value of property `autoPopinWidth`
      */
     getAutoPopinWidth(): float;
-    /**
-     * @SINCE 1.98.0
-     *
-     * Returns the `sap.ui.core.IColumnHeaderMenu<\code>, which is the current target of the association headerMenu`,
-     * or null.
-     */
-    getColumnHeaderMenu(): IColumnHeaderMenu;
     /**
      * Returns CSS alignment according to column hAlign setting or given parameter for Begin/End values checks
      * the locale settings
@@ -14518,7 +14507,8 @@ declare module "sap/m/CustomDynamicDateOption" {
 
   /**
    * @SINCE 1.92
-   * @EXPERIMENTAL (since 1.92)
+   * @EXPERIMENTAL (since 1.92) - This class is experimental and provides only limited functionality. Also
+   * the API might be changed in future.
    *
    * A custom option for the DynamicDateRange control.
    */
@@ -15437,6 +15427,8 @@ declare module "sap/m/DatePicker" {
 
   import DateRange from "sap/ui/unified/DateRange";
 
+  import CalendarWeekNumbering from "sap/ui/core/date/CalendarWeekNumbering";
+
   import { ID } from "sap/ui/core/library";
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
@@ -15883,6 +15875,19 @@ declare module "sap/m/DatePicker" {
      */
     getAccessibilityInfo(): object;
     /**
+     * @SINCE 1.108.0
+     *
+     * Gets current value of property {@link #getCalendarWeekNumbering calendarWeekNumbering}.
+     *
+     * If set, the calendar week numbering is used for display. If not set, the calendar week numbering of the
+     * global configuration is used.
+     *
+     * @returns Value of property `calendarWeekNumbering`
+     */
+    getCalendarWeekNumbering():
+      | CalendarWeekNumbering
+      | keyof typeof CalendarWeekNumbering;
+    /**
      * The date as JavaScript Date object. This is independent from any formatter.
      *
      * **Note:** If this property is used, the `value` property should not be changed from the caller.
@@ -16134,6 +16139,26 @@ declare module "sap/m/DatePicker" {
        */
       oSpecialDate: DateTypeRange
     ): DateTypeRange | null;
+    /**
+     * @SINCE 1.108.0
+     *
+     * Sets a new value for property {@link #getCalendarWeekNumbering calendarWeekNumbering}.
+     *
+     * If set, the calendar week numbering is used for display. If not set, the calendar week numbering of the
+     * global configuration is used.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setCalendarWeekNumbering(
+      /**
+       * New value for property `calendarWeekNumbering`
+       */
+      sCalendarWeekNumbering?:
+        | CalendarWeekNumbering
+        | keyof typeof CalendarWeekNumbering
+    ): this;
     /**
      * Sets the displayFormat of the DatePicker.
      *
@@ -16406,6 +16431,17 @@ declare module "sap/m/DatePicker" {
      * Picker"), and also aria-haspopup attribute with value of `sap.ui.core.aria.HasPopup.Dialog`.
      */
     hideInput?: boolean | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * @SINCE 1.108.0
+     *
+     * If set, the calendar week numbering is used for display. If not set, the calendar week numbering of the
+     * global configuration is used.
+     */
+    calendarWeekNumbering?:
+      | (CalendarWeekNumbering | keyof typeof CalendarWeekNumbering)
+      | PropertyBindingInfo
+      | `{${string}}`;
 
     /**
      * @SINCE 1.38.5
@@ -20393,7 +20429,8 @@ declare module "sap/m/DynamicDate" {
 
   /**
    * @SINCE 1.92
-   * @EXPERIMENTAL (since 1.92)
+   * @EXPERIMENTAL (since 1.92) - This class is experimental and provides only limited functionality. Also
+   * the API might be changed in future.
    *
    * This class represents the dynamic date range type. Model values should be in the following format: {
    * operator: "KEY", values: [param1, param2] }. Where the supported parameters are timestamps, month indexes
@@ -20505,7 +20542,8 @@ declare module "sap/m/DynamicDateFormat" {
   import Locale from "sap/ui/core/Locale";
 
   /**
-   * @EXPERIMENTAL (since 1.92)
+   * @EXPERIMENTAL (since 1.92) - This class is experimental and provides only limited functionality. Also
+   * the API might be changed in future.
    *
    * The DynamicDateFormat is a static class for formatting and parsing an array of strings in a locale-sensitive
    * manner according to a set of format options.
@@ -20577,7 +20615,8 @@ declare module "sap/m/DynamicDateOption" {
 
   /**
    * @SINCE 1.92
-   * @EXPERIMENTAL (since 1.92)
+   * @EXPERIMENTAL (since 1.92) - This class is experimental and provides only limited functionality. Also
+   * the API might be changed in future.
    *
    * A base type for the options used by the DynamicDateRange control.
    */
@@ -20839,7 +20878,8 @@ declare module "sap/m/DynamicDateRange" {
 
   /**
    * @SINCE 1.92.0
-   * @EXPERIMENTAL (since 1.92)
+   * @EXPERIMENTAL (since 1.92) - This class is experimental and provides only limited functionality. Also
+   * the API might be changed in future.
    *
    * A control base type.
    *
@@ -21710,7 +21750,8 @@ declare module "sap/m/DynamicDateUtil" {
   import DynamicDateFormat from "sap/m/DynamicDateFormat";
 
   /**
-   * @EXPERIMENTAL (since 1.92)
+   * @EXPERIMENTAL (since 1.92) - This class is experimental and provides only limited functionality. Also
+   * the API might be changed in future.
    *
    * The DynamicDateUtil is a utility class for working with the DynamicDateOption instances.
    */
@@ -21802,7 +21843,8 @@ declare module "sap/m/DynamicDateValueHelpUIType" {
 
   /**
    * @SINCE 1.92
-   * @EXPERIMENTAL (since 1.92)
+   * @EXPERIMENTAL (since 1.92) - This class is experimental and provides only limited functionality. Also
+   * the API might be changed in future.
    *
    * A class that describes the predefined value help UI type of DynamicDateRange options.
    */
@@ -23653,7 +23695,7 @@ declare module "sap/m/FacetFilterList" {
      *
      * @returns Object with the selected keys
      */
-    getSelectedKeys(): Record<string, string>;
+    getSelectedKeys(): Record<string, string | null>;
     /**
      * Gets current value of property {@link #getSequence sequence}.
      *
@@ -23874,7 +23916,7 @@ declare module "sap/m/FacetFilterList" {
        * or FacetFilter summary bar is displayed. If no property value is set then the property key is used for
        * the text.
        */
-      oKeys: Record<string, string>
+      oKeys: Record<string, string | null>
     ): void;
     /**
      * Sets a new value for property {@link #getSequence sequence}.
@@ -28801,7 +28843,7 @@ declare module "sap/m/GenericTile" {
      */
     getBackgroundImage(): URI;
     /**
-     * @EXPERIMENTAL (since 1.44.1)
+     * @EXPERIMENTAL (since 1.44.1) - This method's implementation is subject to change
      *
      * Provides an interface to the tile's layout information consistent in all modes and content densities.
      *
@@ -34437,7 +34479,7 @@ declare module "sap/m/IllustratedMessageSize" {
      */
     Auto = "Auto",
     /**
-     * Base `Illustration` size (XS breakpoint). Suitable for cards (two columns).
+     * Base `Illustration` size. Suitable for cards (two columns).
      *
      * **Note:** When `Base` is in use, no illustration is displayed.
      */
@@ -34446,6 +34488,12 @@ declare module "sap/m/IllustratedMessageSize" {
      * Dialog `Illustration` size (M breakpoint). Suitable for dialogs.
      */
     Dialog = "Dialog",
+    /**
+     * @SINCE 1.108
+     *
+     * Dot `Illustration` size (XS breakpoint). Suitable for spaces with little vertical space.
+     */
+    Dot = "Dot",
     /**
      * Scene `Illustration` size (L breakpoint). Suitable for a `Page` or a table.
      */
@@ -39019,7 +39067,8 @@ declare module "sap/m/InputBase" {
     closeValueStateMessage(): void;
     /**
      * @SINCE 1.78
-     * @EXPERIMENTAL (since 1.78)
+     * @EXPERIMENTAL (since 1.78) - This aggregation is experimental and provides only limited functionality.
+     * Also the API might be changed in future.
      *
      * Destroys the formattedValueStateText in the aggregation {@link #getFormattedValueStateText formattedValueStateText}.
      *
@@ -39135,7 +39184,8 @@ declare module "sap/m/InputBase" {
     getFocusInfo(): object;
     /**
      * @SINCE 1.78
-     * @EXPERIMENTAL (since 1.78)
+     * @EXPERIMENTAL (since 1.78) - This aggregation is experimental and provides only limited functionality.
+     * Also the API might be changed in future.
      *
      * Gets content of aggregation {@link #getFormattedValueStateText formattedValueStateText}.
      *
@@ -39444,7 +39494,8 @@ declare module "sap/m/InputBase" {
     ): this;
     /**
      * @SINCE 1.78
-     * @EXPERIMENTAL (since 1.78)
+     * @EXPERIMENTAL (since 1.78) - This aggregation is experimental and provides only limited functionality.
+     * Also the API might be changed in future.
      *
      * Sets the aggregated {@link #getFormattedValueStateText formattedValueStateText}.
      *
@@ -39749,7 +39800,8 @@ declare module "sap/m/InputBase" {
 
     /**
      * @SINCE 1.78
-     * @EXPERIMENTAL (since 1.78)
+     * @EXPERIMENTAL (since 1.78) - This aggregation is experimental and provides only limited functionality.
+     * Also the API might be changed in future.
      *
      * Defines the formatted text that appears in the value state message pop-up. It can include links. If both
      * `valueStateText` and `formattedValueStateText` are set - the latter is shown.
@@ -57638,7 +57690,8 @@ declare module "sap/m/NumericContent" {
     ): this;
     /**
      * @SINCE 1.73
-     * @EXPERIMENTAL (since 1.73)
+     * @EXPERIMENTAL (since 1.73) - Disclaimer: this property is in a beta state - incompatible API changes
+     * may be done before its official public release. Use at your own discretion.
      *
      * Gets current value of property {@link #getAdaptiveFontSize adaptiveFontSize}.
      *
@@ -57790,7 +57843,8 @@ declare module "sap/m/NumericContent" {
     getWithMargin(): boolean;
     /**
      * @SINCE 1.73
-     * @EXPERIMENTAL (since 1.73)
+     * @EXPERIMENTAL (since 1.73) - Disclaimer: this property is in a beta state - incompatible API changes
+     * may be done before its official public release. Use at your own discretion.
      *
      * Sets a new value for property {@link #getAdaptiveFontSize adaptiveFontSize}.
      *
@@ -58139,7 +58193,8 @@ declare module "sap/m/NumericContent" {
 
     /**
      * @SINCE 1.73
-     * @EXPERIMENTAL (since 1.73)
+     * @EXPERIMENTAL (since 1.73) - Disclaimer: this property is in a beta state - incompatible API changes
+     * may be done before its official public release. Use at your own discretion.
      *
      * If set to its default value true this property applies the appropriate font style class based on the
      * language. When set to false the font size will always be large
@@ -64618,7 +64673,7 @@ declare module "sap/m/p13n/Engine" {
 
   /**
    * @SINCE 1.104
-   * @EXPERIMENTAL (since 1.104)
+   * @EXPERIMENTAL (since 1.104) - Please note that the API of this control is not yet finalized!
    *
    * The `Engine` entity offers personalization capabilities by registering a control instance for modification,
    * such as:
@@ -64680,7 +64735,7 @@ declare module "sap/m/p13n/Engine" {
      */
     getMetadata(): Metadata;
     /**
-     * @EXPERIMENTAL (since 1.104)
+     * @EXPERIMENTAL (since 1.104) - Please note that the API of this control is not yet finalized!
      *
      * Applies a state to a control by passing an object that contains the registered controller key and an
      * object matching the inner subcontroller logic.
@@ -64702,7 +64757,7 @@ declare module "sap/m/p13n/Engine" {
       bApplyAbsolute: boolean
     ): Promise<any>;
     /**
-     * @EXPERIMENTAL (since 1.104)
+     * @EXPERIMENTAL (since 1.104) - Please note that the API of this control is not yet finalized!
      *
      * Attaches an event handler to the `StateHandlerRegistry` class. The event handler is fired every time
      * a user triggers a personalization change for a control instance during runtime.
@@ -64716,7 +64771,7 @@ declare module "sap/m/p13n/Engine" {
       fnStateEventHandler: Function
     ): this;
     /**
-     * @EXPERIMENTAL (since 1.104)
+     * @EXPERIMENTAL (since 1.104) - Please note that the API of this control is not yet finalized!
      *
      * Unregisters a registered control. By unregistering a control the control is removed from the `Engine`
      * registry, and all instance-specific submodules, such as the registered controllers, are destroyed.
@@ -64728,7 +64783,7 @@ declare module "sap/m/p13n/Engine" {
       oControl: Control
     ): void;
     /**
-     * @EXPERIMENTAL (since 1.104)
+     * @EXPERIMENTAL (since 1.104) - Please note that the API of this control is not yet finalized!
      *
      * Removes a previously attached state change event handler from the `StateHandlerRegistry` class. The passed
      * parameters must match those used for registration with {@link sap.m.p13n.Engine#attachStateChange} beforehand.
@@ -64742,7 +64797,7 @@ declare module "sap/m/p13n/Engine" {
       fnStateEventHandler: Function
     ): this;
     /**
-     * @EXPERIMENTAL (since 1.104)
+     * @EXPERIMENTAL (since 1.104) - Please note that the API of this control is not yet finalized!
      *
      * This method can be used to trigger a reset to the provided control instance.
      *
@@ -64759,7 +64814,7 @@ declare module "sap/m/p13n/Engine" {
       aKeys: string
     ): Promise<any>;
     /**
-     * @EXPERIMENTAL (since 1.104)
+     * @EXPERIMENTAL (since 1.104) - Please note that the API of this control is not yet finalized!
      *
      * Retrieves the state for a given control instance after all necessary changes have been applied (e.g.
      * modification handler appliance). After the returned `Promise` has been resolved, the returned state is
@@ -64774,7 +64829,7 @@ declare module "sap/m/p13n/Engine" {
       oControl: object
     ): Promise<any>;
     /**
-     * @EXPERIMENTAL (since 1.104)
+     * @EXPERIMENTAL (since 1.104) - Please note that the API of this control is not yet finalized!
      *
      * Opens the personalization dialog.
      *
@@ -64821,7 +64876,7 @@ declare module "sap/m/p13n/Engine" {
   export default Engine;
 
   /**
-   * @EXPERIMENTAL (since 1.104)
+   * @EXPERIMENTAL (since 1.104) - Please note that the API of this control is not yet finalized!
    *
    * The central registration for personalization functionality. The registration is a precondition for using
    * `Engine` functionality for a control instance. Once the control instance has been registered, it can
@@ -64891,7 +64946,7 @@ declare module "sap/m/p13n/GroupPanel" {
   };
 
   /**
-   * @EXPERIMENTAL (since 1.104)
+   * @EXPERIMENTAL (since 1.104) - Please note that the API of this control is not yet finalized!
    *
    * This control can be used to customize personalization content for grouping for an associated control
    * instance.
@@ -65541,7 +65596,7 @@ declare module "sap/m/p13n/SelectionController" {
   import Metadata from "sap/ui/base/Metadata";
 
   /**
-   * @EXPERIMENTAL (since 1.104)
+   * @EXPERIMENTAL (since 1.104) - Please note that the API of this control is not yet finalized!
    *
    * The `SelectionController` entity serves as a base class to create control-specific personalization implementations.
    */
@@ -65901,7 +65956,7 @@ declare module "sap/m/p13n/SortController" {
   import Metadata from "sap/ui/base/Metadata";
 
   /**
-   * @EXPERIMENTAL (since 1.104)
+   * @EXPERIMENTAL (since 1.104) - Please note that the API of this control is not yet finalized!
    *
    * The `SortController` entity serves as a base class to create personalization implementations that are
    * specific to sorting.
@@ -66977,7 +67032,7 @@ declare module "sap/m/P13nConditionPanel" {
 
   /**
    * @SINCE 1.26.0
-   * @EXPERIMENTAL (since 1.26)
+   * @EXPERIMENTAL (since 1.26) - !!! THIS CONTROL IS ONLY FOR INTERNAL USE !!!
    *
    * The ConditionPanel Control will be used to implement the Sorting, Filtering and Grouping panel of the
    * new Personalization dialog.
@@ -76062,6 +76117,8 @@ declare module "sap/m/PlanningCalendar" {
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
+  import CalendarType from "sap/ui/core/CalendarType";
+
   import CalendarLegend from "sap/ui/unified/CalendarLegend";
 
   import {
@@ -76983,6 +77040,17 @@ declare module "sap/m/PlanningCalendar" {
      */
     getNoDataText(): string;
     /**
+     * @SINCE 1.108.0
+     *
+     * Gets current value of property {@link #getPrimaryCalendarType primaryCalendarType}.
+     *
+     * If set, the calendar type is used for display. If not set, the calendar type of the global configuration
+     * is used.
+     *
+     * @returns Value of property `primaryCalendarType`
+     */
+    getPrimaryCalendarType(): CalendarType | keyof typeof CalendarType;
+    /**
      * Gets content of aggregation {@link #getRows rows}.
      *
      * Rows of the `PlanningCalendar`.
@@ -77673,6 +77741,17 @@ declare module "sap/m/PlanningCalendar" {
       sNoDataText?: string
     ): this;
     /**
+     * Sets the primaryCalendarType. If not set, the calendar type of the global configuration is used.
+     *
+     * @returns `this` to allow method chaining
+     */
+    setPrimaryCalendarType(
+      /**
+       * the `sap.ui.core.CalendarType` to set as `sap.m.PlanningCalendar` `primaryCalendarType`.
+       */
+      sPrimaryCalendarType: CalendarType | keyof typeof CalendarType
+    ): this;
+    /**
      * @SINCE 1.50
      *
      * Sets a new value for property {@link #getShowDayNamesLine showDayNamesLine}.
@@ -78067,6 +78146,17 @@ declare module "sap/m/PlanningCalendar" {
      * view, and OneMonth view (on small devices).
      */
     firstDayOfWeek?: int | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * @SINCE 1.108.0
+     *
+     * If set, the calendar type is used for display. If not set, the calendar type of the global configuration
+     * is used.
+     */
+    primaryCalendarType?:
+      | (CalendarType | keyof typeof CalendarType)
+      | PropertyBindingInfo
+      | `{${string}}`;
 
     /**
      * @SINCE 1.97
@@ -78504,7 +78594,8 @@ declare module "sap/m/PlanningCalendarRow" {
     ): this;
     /**
      * @SINCE 1.67
-     * @EXPERIMENTAL (since 1.67)
+     * @EXPERIMENTAL (since 1.67) - providing only limited functionality. Also, the API might be changed in
+     * the future.
      *
      * Adds some headerContent to the aggregation {@link #getHeaderContent headerContent}.
      *
@@ -78766,7 +78857,8 @@ declare module "sap/m/PlanningCalendarRow" {
     destroyAppointments(): this;
     /**
      * @SINCE 1.67
-     * @EXPERIMENTAL (since 1.67)
+     * @EXPERIMENTAL (since 1.67) - providing only limited functionality. Also, the API might be changed in
+     * the future.
      *
      * Destroys all the headerContent in the aggregation {@link #getHeaderContent headerContent}.
      *
@@ -79090,7 +79182,8 @@ declare module "sap/m/PlanningCalendarRow" {
     getEnableAppointmentsResize(): boolean;
     /**
      * @SINCE 1.67
-     * @EXPERIMENTAL (since 1.67)
+     * @EXPERIMENTAL (since 1.67) - providing only limited functionality. Also, the API might be changed in
+     * the future.
      *
      * Gets content of aggregation {@link #getHeaderContent headerContent}.
      *
@@ -79217,7 +79310,8 @@ declare module "sap/m/PlanningCalendarRow" {
     ): int;
     /**
      * @SINCE 1.67
-     * @EXPERIMENTAL (since 1.67)
+     * @EXPERIMENTAL (since 1.67) - providing only limited functionality. Also, the API might be changed in
+     * the future.
      *
      * Checks for the provided `sap.ui.core.Control` in the aggregation {@link #getHeaderContent headerContent}.
      * and returns its index if found or -1 otherwise.
@@ -79275,7 +79369,8 @@ declare module "sap/m/PlanningCalendarRow" {
     ): this;
     /**
      * @SINCE 1.67
-     * @EXPERIMENTAL (since 1.67)
+     * @EXPERIMENTAL (since 1.67) - providing only limited functionality. Also, the API might be changed in
+     * the future.
      *
      * Inserts a headerContent into the aggregation {@link #getHeaderContent headerContent}.
      *
@@ -79339,7 +79434,8 @@ declare module "sap/m/PlanningCalendarRow" {
     removeAllAppointments(): CalendarAppointment[];
     /**
      * @SINCE 1.67
-     * @EXPERIMENTAL (since 1.67)
+     * @EXPERIMENTAL (since 1.67) - providing only limited functionality. Also, the API might be changed in
+     * the future.
      *
      * Removes all the controls from the aggregation {@link #getHeaderContent headerContent}.
      *
@@ -79379,7 +79475,8 @@ declare module "sap/m/PlanningCalendarRow" {
     ): CalendarAppointment | null;
     /**
      * @SINCE 1.67
-     * @EXPERIMENTAL (since 1.67)
+     * @EXPERIMENTAL (since 1.67) - providing only limited functionality. Also, the API might be changed in
+     * the future.
      *
      * Removes a headerContent from the aggregation {@link #getHeaderContent headerContent}.
      *
@@ -79845,7 +79942,8 @@ declare module "sap/m/PlanningCalendarRow" {
 
     /**
      * @SINCE 1.67
-     * @EXPERIMENTAL (since 1.67)
+     * @EXPERIMENTAL (since 1.67) - providing only limited functionality. Also, the API might be changed in
+     * the future.
      *
      * Holds the header content of the row.
      *
@@ -80000,7 +80098,8 @@ declare module "sap/m/PlanningCalendarView" {
     getDescription(): string;
     /**
      * @SINCE 1.93
-     * @EXPERIMENTAL (since 1.93)
+     * @EXPERIMENTAL (since 1.93) - This class is experimental and provides only limited functionality. Also
+     * the API might be changed in future.
      *
      * Gets current value of property {@link #getIntervalLabelFormatter intervalLabelFormatter}.
      *
@@ -80011,7 +80110,8 @@ declare module "sap/m/PlanningCalendarView" {
     getIntervalLabelFormatter(): object;
     /**
      * @SINCE 1.93
-     * @EXPERIMENTAL (since 1.93)
+     * @EXPERIMENTAL (since 1.93) - This class is experimental and provides only limited functionality. Also
+     * the API might be changed in future.
      *
      * Gets current value of property {@link #getIntervalSize intervalSize}.
      *
@@ -80078,7 +80178,8 @@ declare module "sap/m/PlanningCalendarView" {
     getKey(): string;
     /**
      * @SINCE 1.93
-     * @EXPERIMENTAL (since 1.93)
+     * @EXPERIMENTAL (since 1.93) - This class is experimental and provides only limited functionality. Also
+     * the API might be changed in future.
      *
      * Gets current value of property {@link #getRelative relative}.
      *
@@ -80143,7 +80244,8 @@ declare module "sap/m/PlanningCalendarView" {
     ): this;
     /**
      * @SINCE 1.93
-     * @EXPERIMENTAL (since 1.93)
+     * @EXPERIMENTAL (since 1.93) - This class is experimental and provides only limited functionality. Also
+     * the API might be changed in future.
      *
      * Sets a new value for property {@link #getIntervalLabelFormatter intervalLabelFormatter}.
      *
@@ -80161,7 +80263,8 @@ declare module "sap/m/PlanningCalendarView" {
     ): this;
     /**
      * @SINCE 1.93
-     * @EXPERIMENTAL (since 1.93)
+     * @EXPERIMENTAL (since 1.93) - This class is experimental and provides only limited functionality. Also
+     * the API might be changed in future.
      *
      * Sets a new value for property {@link #getIntervalSize intervalSize}.
      *
@@ -80270,7 +80373,8 @@ declare module "sap/m/PlanningCalendarView" {
     ): this;
     /**
      * @SINCE 1.93
-     * @EXPERIMENTAL (since 1.93)
+     * @EXPERIMENTAL (since 1.93) - This class is experimental and provides only limited functionality. Also
+     * the API might be changed in future.
      *
      * Sets a new value for property {@link #getRelative relative}.
      *
@@ -80329,7 +80433,8 @@ declare module "sap/m/PlanningCalendarView" {
 
     /**
      * @SINCE 1.93
-     * @EXPERIMENTAL (since 1.93)
+     * @EXPERIMENTAL (since 1.93) - This class is experimental and provides only limited functionality. Also
+     * the API might be changed in future.
      *
      * An integer that defines the period size.
      */
@@ -80337,7 +80442,8 @@ declare module "sap/m/PlanningCalendarView" {
 
     /**
      * @SINCE 1.93
-     * @EXPERIMENTAL (since 1.93)
+     * @EXPERIMENTAL (since 1.93) - This class is experimental and provides only limited functionality. Also
+     * the API might be changed in future.
      *
      * A function that formats the interval.
      */
@@ -80345,7 +80451,8 @@ declare module "sap/m/PlanningCalendarView" {
 
     /**
      * @SINCE 1.93
-     * @EXPERIMENTAL (since 1.93)
+     * @EXPERIMENTAL (since 1.93) - This class is experimental and provides only limited functionality. Also
+     * the API might be changed in future.
      *
      * Defines if the view will be relative. NOTE: Relative views, can be only used with intervalType - Day
      * and when used they need intervalSize and intervalLabelFormatter defined.
@@ -82097,7 +82204,7 @@ declare module "sap/m/Popover" {
     getPlacement(): PlacementType | keyof typeof PlacementType;
     /**
      * @SINCE 1.36.4
-     * @EXPERIMENTAL (since 1.36.4)
+     * @EXPERIMENTAL (since 1.36.4) - Do not use directly on Popover while in experimental mode!
      *
      * Gets current value of property {@link #getResizable resizable}.
      *
@@ -82577,7 +82684,7 @@ declare module "sap/m/Popover" {
     ): this;
     /**
      * @SINCE 1.36.4
-     * @EXPERIMENTAL (since 1.36.4)
+     * @EXPERIMENTAL (since 1.36.4) - Do not use directly on Popover while in experimental mode!
      *
      * Sets a new value for property {@link #getResizable resizable}.
      *
@@ -82847,7 +82954,7 @@ declare module "sap/m/Popover" {
 
     /**
      * @SINCE 1.36.4
-     * @EXPERIMENTAL (since 1.36.4)
+     * @EXPERIMENTAL (since 1.36.4) - Do not use directly on Popover while in experimental mode!
      *
      * Whether resize option is enabled. *Note:* This property is effective only on Desktop
      */
@@ -88909,7 +89016,7 @@ declare module "sap/m/ResponsivePopover" {
     getPlacement(): PlacementType | keyof typeof PlacementType;
     /**
      * @SINCE 1.36.4
-     * @EXPERIMENTAL (since 1.36.4)
+     * @EXPERIMENTAL (since 1.36.4) - Do not use directly on ResponsivePopover while in experimental mode!
      *
      * Gets current value of property {@link #getResizable resizable}.
      *
@@ -89270,7 +89377,7 @@ declare module "sap/m/ResponsivePopover" {
     ): this;
     /**
      * @SINCE 1.36.4
-     * @EXPERIMENTAL (since 1.36.4)
+     * @EXPERIMENTAL (since 1.36.4) - Do not use directly on ResponsivePopover while in experimental mode!
      *
      * Sets a new value for property {@link #getResizable resizable}.
      *
@@ -89482,7 +89589,7 @@ declare module "sap/m/ResponsivePopover" {
 
     /**
      * @SINCE 1.36.4
-     * @EXPERIMENTAL (since 1.36.4)
+     * @EXPERIMENTAL (since 1.36.4) - Do not use directly on ResponsivePopover while in experimental mode!
      *
      * Whether resize option is enabled.
      */
@@ -111888,7 +111995,8 @@ declare module "sap/m/StandardDynamicDateOption" {
   import DynamicDateRange from "sap/m/DynamicDateRange";
 
   /**
-   * @EXPERIMENTAL (since 1.92)
+   * @EXPERIMENTAL (since 1.92) - This class is experimental and provides only limited functionality. Also
+   * the API might be changed in future.
    *
    * A control base type.
    */
@@ -115587,7 +115695,8 @@ declare module "sap/m/TabContainerItem" {
       }
     ): this;
     /**
-     * @EXPERIMENTAL (since 1.63)
+     * @EXPERIMENTAL (since 1.63) - Disclaimer: this property is in a beta state - incompatible API changes
+     * may be done before its official public release. Use at your own discretion.
      *
      * Gets current value of property {@link #getAdditionalText additionalText}.
      *
@@ -115605,7 +115714,8 @@ declare module "sap/m/TabContainerItem" {
      */
     getContent(): Control[];
     /**
-     * @EXPERIMENTAL (since 1.63)
+     * @EXPERIMENTAL (since 1.63) - Disclaimer: this property is in a beta state - incompatible API changes
+     * may be done before its official public release. Use at your own discretion.
      *
      * Gets current value of property {@link #getIcon icon}.
      *
@@ -115616,7 +115726,8 @@ declare module "sap/m/TabContainerItem" {
      */
     getIcon(): URI;
     /**
-     * @EXPERIMENTAL (since 1.63)
+     * @EXPERIMENTAL (since 1.63) - Disclaimer: this property is in a beta state - incompatible API changes
+     * may be done before its official public release. Use at your own discretion.
      *
      * Gets current value of property {@link #getIconTooltip iconTooltip}.
      *
@@ -115703,7 +115814,8 @@ declare module "sap/m/TabContainerItem" {
       vContent: int | string | Control
     ): Control | null;
     /**
-     * @EXPERIMENTAL (since 1.63)
+     * @EXPERIMENTAL (since 1.63) - Disclaimer: this property is in a beta state - incompatible API changes
+     * may be done before its official public release. Use at your own discretion.
      *
      * Sets a new value for property {@link #getAdditionalText additionalText}.
      *
@@ -115733,7 +115845,8 @@ declare module "sap/m/TabContainerItem" {
       sIcon: URI
     ): this;
     /**
-     * @EXPERIMENTAL (since 1.63)
+     * @EXPERIMENTAL (since 1.63) - Disclaimer: this property is in a beta state - incompatible API changes
+     * may be done before its official public release. Use at your own discretion.
      *
      * Sets a new value for property {@link #getIconTooltip iconTooltip}.
      *
@@ -115827,14 +115940,16 @@ declare module "sap/m/TabContainerItem" {
     name?: string | PropertyBindingInfo;
 
     /**
-     * @EXPERIMENTAL (since 1.63)
+     * @EXPERIMENTAL (since 1.63) - Disclaimer: this property is in a beta state - incompatible API changes
+     * may be done before its official public release. Use at your own discretion.
      *
      * Determines additional text to be displayed for the item.
      */
     additionalText?: string | PropertyBindingInfo;
 
     /**
-     * @EXPERIMENTAL (since 1.63)
+     * @EXPERIMENTAL (since 1.63) - Disclaimer: this property is in a beta state - incompatible API changes
+     * may be done before its official public release. Use at your own discretion.
      *
      * Defines the icon to be displayed as graphical element within the `TabContainerItem`. It can be an image
      * or an icon from the icon font.
@@ -115842,7 +115957,8 @@ declare module "sap/m/TabContainerItem" {
     icon?: URI | PropertyBindingInfo | `{${string}}`;
 
     /**
-     * @EXPERIMENTAL (since 1.63)
+     * @EXPERIMENTAL (since 1.63) - Disclaimer: this property is in a beta state - incompatible API changes
+     * may be done before its official public release. Use at your own discretion.
      *
      * Determines the tooltip text of the `TabContainerItem`'s icon.
      */
@@ -121734,8 +121850,6 @@ declare module "sap/m/TimePicker" {
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
-  import TooltipBase from "sap/ui/core/TooltipBase";
-
   import {
     PropertyBindingInfo,
     AggregationBindingInfo,
@@ -122611,12 +122725,6 @@ declare module "sap/m/TimePicker" {
      * @returns this instance, used for chaining
      */
     setSupport2400(bSupport2400: boolean): this;
-    /**
-     * Sets tooltip of the control.
-     *
-     * @returns A reference to `this` instance to allow method chaining.
-     */
-    setTooltip(vTooltip: string | TooltipBase): this;
   }
 
   export interface $TimePickerSettings extends $DateTimeFieldSettings {

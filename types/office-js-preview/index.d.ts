@@ -13776,7 +13776,7 @@ declare namespace Office {
          */
         displayName: string;
         /**
-         * The email address associated with the location.
+         * The email address associated with the location. Only locations of type `Room` have an email address.
          */
         emailAddress: string;
     }

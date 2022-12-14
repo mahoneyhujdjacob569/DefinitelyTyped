@@ -1,4 +1,4 @@
-// For Library Version: 1.108.0
+// For Library Version: 1.109.0
 
 declare module "sap/f/library" {
   export interface IShellBar {
@@ -1168,11 +1168,8 @@ declare module "sap/m/library" {
     __implements__sap_m_IScale: boolean;
 
     /**
-     * Returns how many tickmarks would be drawn on the screen.
-     *
-     * **Note:** There would always be a tickmark in the beginning and in the end of the slider, regardless
-     * of the value this method returns. The start and the end tickmark are taken into account for the later
-     * calculations.
+     * Returns how many tickmarks would be drawn on the screen. The start and the end tickmark should be specified
+     * in this method.
      *
      * @returns The number of tickmarks
      */
@@ -1211,9 +1208,6 @@ declare module "sap/m/library" {
     ): string | number;
     /**
      * Returns the number of tickmarks, which should be placed between labels.
-     *
-     * **Note:** There would always be a tickmark in the beginning and in the end of the slider, regardless
-     * of the value that this method returns.
      *
      * @returns The number of tickmarks
      */
@@ -1488,6 +1482,12 @@ declare module "sap/m/library" {
      * Renders the `selectAll` checkbox (default behavior).
      */
     Default = "Default",
+    /**
+     * @SINCE 1.109
+     *
+     * Renders the `selectAll` checkbox with warning popover. Available only for sap.m.Table control
+     */
+    SelectAll = "SelectAll",
   }
   /**
    * Marker interface for controls which are suitable as items for the ObjectHeader.
@@ -10289,9 +10289,21 @@ declare module "sap/m/CheckBox" {
      * See:
      * 	sap.ui.core.Control#getAccessibilityInfo
      *
-     * @returns The `sap.m.CheckBox` accessibility information
+     * @returns The object contains the accessibility information of `sap.m.CheckBox`
      */
-    getAccessibilityInfo(): object;
+    getAccessibilityInfo(): {
+      role: string;
+
+      type: string;
+
+      description: string;
+
+      focusable: boolean;
+
+      enabled: boolean;
+
+      editable: boolean;
+    };
     /**
      * Gets current value of property {@link #getActiveHandling activeHandling}.
      *
@@ -32110,7 +32122,7 @@ declare module "sap/m/IconTabBar" {
       /**
        * New parameter value.
        */
-      mode: IconTabHeaderMode | keyof typeof IconTabHeaderMode
+      mode: IconTabDensityMode | keyof typeof IconTabDensityMode
     ): this;
     /**
      * @SINCE 1.90
@@ -34518,6 +34530,10 @@ declare module "sap/m/IllustratedMessageType" {
      */
     AddColumn = "sapIllus-AddColumn",
     /**
+     * "Add Dimensions" illustration type.
+     */
+    AddDimensions = "sapIllus-AddDimensions",
+    /**
      * "Add People" illustration type.
      */
     AddPeople = "sapIllus-AddPeople",
@@ -34565,6 +34581,10 @@ declare module "sap/m/IllustratedMessageType" {
      * "No Data" illustration type.
      */
     NoData = "sapIllus-NoData",
+    /**
+     * "No Dimensions Set" illustration type.
+     */
+    NoDimensionsSet = "sapIllus-NoDimensionsSet",
     /**
      * "No Entries" illustration type.
      */
@@ -34725,6 +34745,10 @@ declare module "sap/m/IllustratedMessageType" {
      * "Upload Collection" illustration type.
      */
     UploadCollection = "sapIllus-UploadCollection",
+    /**
+     * "Upload To Cloud" illustration type.
+     */
+    UploadToCloud = "sapIllus-UploadToCloud",
   }
   export default IllustratedMessageType;
 }
@@ -39933,7 +39957,7 @@ declare module "sap/m/InputBaseRenderer" {
       oControl: InputBase
     ): void;
     /**
-     * @deprecated
+     * @deprecated (since 1.58.0)
      *
      * Adds custom placeholder classes, if native placeholder is not used. To be overwritten by subclasses.
      * Note that this method should not be used anymore as native placeholder is used on all browsers
@@ -39949,7 +39973,7 @@ declare module "sap/m/InputBaseRenderer" {
       oControl: InputBase
     ): void;
     /**
-     * @deprecated
+     * @deprecated (since 1.58.0)
      *
      * This method is reserved for derived classes to add extra styles for the placeholder, if rendered as label.
      */
@@ -42996,7 +43020,9 @@ declare module "sap/m/ListBase" {
    * Selection, deletion, unread states and inset style are also maintained in `sap.m.ListBase`.
    *
    * See section "{@link topic:295e44b2d0144318bcb7bdd56bfa5189 List, List Item, and Table}" in the documentation
-   * for an introduction to subclasses of `sap.m.ListBase` control.
+   * for an introduction to subclasses of `sap.m.ListBase` control. More information on how to use binding-related
+   * functionality, such as {@link topic:ec79a5d5918f4f7f9cbc2150e66778cc Sorting, Grouping, and Filtering},
+   * is also available in the documentation.
    *
    * **Note:** The ListBase including all contained items may be completely re-rendered when the data of a
    * bound model is changed. Due to the limited hardware resources of mobile devices this can lead to longer
@@ -64299,6 +64325,80 @@ declare module "sap/m/OverflowToolbarLayoutData" {
   }
 }
 
+declare module "sap/m/OverflowToolbarMenuButton" {
+  import { default as MenuButton, $MenuButtonSettings } from "sap/m/MenuButton";
+
+  import ElementMetadata from "sap/ui/core/ElementMetadata";
+
+  /**
+   * @SINCE 1.109.0
+   *
+   * Represents an {@link sap.m.MenuButton} that shows its text only when in the overflow area of an {@link
+   * sap.m.OverflowToolbar}.
+   *
+   * **Note:** This control is intended to be used exclusively in the context of the `OverflowToolbar`, whenever
+   * it is required to have buttons that show only an icon in the toolbar, but icon and text in the overflow
+   * menu.
+   */
+  export default class OverflowToolbarMenuButton extends MenuButton {
+    /**
+     * Constructor for a new `OverflowToolbarMenuButton`.
+     */
+    constructor(
+      /**
+       * Initial settings for the new control
+       */
+      mSettings?: $OverflowToolbarMenuButtonSettings
+    );
+    /**
+     * Constructor for a new `OverflowToolbarMenuButton`.
+     */
+    constructor(
+      /**
+       * ID for the new control, generated automatically if no ID is given
+       */
+      sId?: string,
+      /**
+       * Initial settings for the new control
+       */
+      mSettings?: $OverflowToolbarMenuButtonSettings
+    );
+
+    /**
+     * Creates a new subclass of class sap.m.OverflowToolbarMenuButton with name `sClassName` and enriches it
+     * with the information contained in `oClassInfo`.
+     *
+     * `oClassInfo` might contain the same kind of information as described in {@link sap.m.MenuButton.extend}.
+     *
+     * @returns Created class / constructor function
+     */
+    static extend<T extends Record<string, unknown>>(
+      /**
+       * Name of the class being created
+       */
+      sClassName: string,
+      /**
+       * Object literal with information about the class
+       */
+      oClassInfo?: sap.ClassInfo<T, OverflowToolbarMenuButton>,
+      /**
+       * Constructor function for the metadata object; if not given, it defaults to the metadata implementation
+       * used by this class
+       */
+      FNMetaImpl?: Function
+    ): Function;
+    /**
+     * Returns a metadata object for class sap.m.OverflowToolbarMenuButton.
+     *
+     * @returns Metadata object describing this class
+     */
+    static getMetadata(): ElementMetadata;
+  }
+
+  export interface $OverflowToolbarMenuButtonSettings
+    extends $MenuButtonSettings {}
+}
+
 declare module "sap/m/OverflowToolbarToggleButton" {
   import {
     default as ToggleButton,
@@ -65097,42 +65197,6 @@ declare module "sap/m/p13n/GroupPanel" {
   }
 }
 
-declare module "sap/m/p13n/modification/FlexModificationHandler" {
-  /**
-   * @EXPERIMENTAL (since 1.104)
-   *
-   * This class offers `sap.ui.fl` capabilities. It should be used as the persistence layer in the {@link
-   * sap.m.p13n.Engine#register Engine#register} process.
-   */
-  export default class FlexModificationHandler {
-    constructor();
-  }
-}
-
-declare module "sap/m/p13n/modification/LocalStorageModificationHandler" {
-  /**
-   * @EXPERIMENTAL (since 1.104)
-   *
-   * This class offers `localStorage` persistence capabilities. It should be used as the persistence layer
-   * in the {@link sap.m.p13n.Engine#register Engine#register} process.
-   */
-  export default class LocalStorageModificationHandler {
-    constructor();
-  }
-}
-
-declare module "sap/m/p13n/modification/ModificationHandler" {
-  /**
-   * @EXPERIMENTAL (since 1.104)
-   *
-   * This class offers modification capabilities without persistence. It should be used as the persistence
-   * layer in the {@link sap.m.p13n.Engine#register Engine#register} process.
-   */
-  export default class ModificationHandler {
-    constructor();
-  }
-}
-
 declare module "sap/m/p13n/Popup" {
   import { default as Control, $ControlSettings } from "sap/ui/core/Control";
 
@@ -65346,7 +65410,7 @@ declare module "sap/m/p13n/Popup" {
      */
     getMode(): P13nPopupMode | keyof typeof P13nPopupMode;
     /**
-     * Removes the current panels in the `panels` aggregation.
+     * Returns the current panels in the `panels` aggregation.
      *
      * @returns An array of panel instances
      */
@@ -77057,6 +77121,17 @@ declare module "sap/m/PlanningCalendar" {
      */
     getRows(): PlanningCalendarRow[];
     /**
+     * @SINCE 1.109.0
+     *
+     * Gets current value of property {@link #getSecondaryCalendarType secondaryCalendarType}.
+     *
+     * If set, the days are also displayed in this calendar type If not set, the dates are only displayed in
+     * the primary calendar type
+     *
+     * @returns Value of property `secondaryCalendarType`
+     */
+    getSecondaryCalendarType(): CalendarType | keyof typeof CalendarType;
+    /**
      * @SINCE 1.54
      *
      * Holds the selected appointments. If no appointments are selected, an empty array is returned.
@@ -77752,6 +77827,17 @@ declare module "sap/m/PlanningCalendar" {
       sPrimaryCalendarType: CalendarType | keyof typeof CalendarType
     ): this;
     /**
+     * Sets the secondaryCalendarType.
+     *
+     * @returns `this` to allow method chaining
+     */
+    setSecondaryCalendarType(
+      /**
+       * the `sap.ui.core.CalendarType` to set as `sap.m.PlanningCalendar` `secondaryCalendarType`.
+       */
+      sSecondaryCalendarType: CalendarType | keyof typeof CalendarType
+    ): this;
+    /**
      * @SINCE 1.50
      *
      * Sets a new value for property {@link #getShowDayNamesLine showDayNamesLine}.
@@ -78154,6 +78240,17 @@ declare module "sap/m/PlanningCalendar" {
      * is used.
      */
     primaryCalendarType?:
+      | (CalendarType | keyof typeof CalendarType)
+      | PropertyBindingInfo
+      | `{${string}}`;
+
+    /**
+     * @SINCE 1.109.0
+     *
+     * If set, the days are also displayed in this calendar type If not set, the dates are only displayed in
+     * the primary calendar type
+     */
+    secondaryCalendarType?:
       | (CalendarType | keyof typeof CalendarType)
       | PropertyBindingInfo
       | `{${string}}`;
@@ -82238,7 +82335,8 @@ declare module "sap/m/Popover" {
     /**
      * Gets current value of property {@link #getShowHeader showHeader}.
      *
-     * If a header should be shown at the top of the popover.
+     * If a header should be shown at the top of the popover. Note:* The heading level of the popover is H1.
+     * Headings in the popover content should start with H2 heading level.
      *
      * Default value is `true`.
      *
@@ -82739,7 +82837,8 @@ declare module "sap/m/Popover" {
     /**
      * Sets a new value for property {@link #getShowHeader showHeader}.
      *
-     * If a header should be shown at the top of the popover.
+     * If a header should be shown at the top of the popover. Note:* The heading level of the popover is H1.
+     * Headings in the popover content should start with H2 heading level.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -82845,7 +82944,8 @@ declare module "sap/m/Popover" {
       | `{${string}}`;
 
     /**
-     * If a header should be shown at the top of the popover.
+     * If a header should be shown at the top of the popover. *Note:* The heading level of the popover is H1.
+     * Headings in the popover content should start with H2 heading level.
      */
     showHeader?: boolean | PropertyBindingInfo | `{${string}}`;
 
@@ -141333,6 +141433,8 @@ declare namespace sap {
 
     "sap/m/OverflowToolbarLayoutData": undefined;
 
+    "sap/m/OverflowToolbarMenuButton": undefined;
+
     "sap/m/OverflowToolbarToggleButton": undefined;
 
     "sap/m/p13n/AbstractContainer": undefined;
@@ -141348,12 +141450,6 @@ declare namespace sap {
     "sap/m/p13n/GroupController": undefined;
 
     "sap/m/p13n/GroupPanel": undefined;
-
-    "sap/m/p13n/modification/FlexModificationHandler": undefined;
-
-    "sap/m/p13n/modification/LocalStorageModificationHandler": undefined;
-
-    "sap/m/p13n/modification/ModificationHandler": undefined;
 
     "sap/m/p13n/modules/AdaptationProvider": undefined;
 
@@ -141390,6 +141486,8 @@ declare namespace sap {
     "sap/m/P13nGroupPanel": undefined;
 
     "sap/m/P13nItem": undefined;
+
+    "sap/m/P13nOperationsHelper": undefined;
 
     "sap/m/P13nPanel": undefined;
 

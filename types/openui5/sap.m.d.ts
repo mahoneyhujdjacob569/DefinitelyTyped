@@ -1,4 +1,4 @@
-// For Library Version: 1.109.0
+// For Library Version: 1.110.0
 
 declare module "sap/f/library" {
   export interface IShellBar {
@@ -1091,51 +1091,7 @@ declare module "sap/m/library" {
    *
    * Interface for controls which can have special behavior inside `sap.m.OverflowToolbar`. Controls that
    * implement this interface must provide a `getOverflowToolbarConfig` method that accepts no arguments and
-   * returns an object with the following fields:
-   * 	`canOverflow` - A boolean that tells whether the control can move to the overflow menu or not.
-   *
-   * **Note:** Even if `canOverflow` is set to `false`, the `propsUnrelatedToSize` field is taken into account,
-   * allowing to optimize the behavior of controls that do not need to overflow, but are used in an `sap.m.OverflowToolbar`
-   * regardless.
-   *
-   *
-   * 	 - `autoCloseEvents` - An array of strings, listing all of the control's events that should trigger
-   * 			the closing of the overflow menu, when fired.
-   *
-   *
-   * 	 - `invalidationEvents` - An array of strings, listing all of the control's events that should trigger
-   * 			the invalidation of the `sap.m.OverflowToolbar`, when fired.
-   *
-   * `propsUnrelatedToSize` - An array of strings, listing all of the control's properties that, when
-   * changed, should not cause the overflow toolbar to invalidate.
-   *
-   * **Note:** By default `sap.m.OverflowToolbar` invalidates whenever any property of a child control changes.
-   * This is to ensure that whenever the size of a child control changes, the overflow toolbar's layout is
-   * recalculated. Some properties however do not affect control size, making it unnecessary to invalidate
-   * the overflow toolbar when they change. You can list them here for optimization purposes.
-   *
-   * `onBeforeEnterOverflow(oControl)` - A callback function that will be invoked before moving the control
-   * into the overflow menu. The control instance will be passed as an argument.
-   *
-   * **Note:** The context of the function is not the control instance (use the `oControl` parameter for this
-   * purpose), but rather an internal helper object, associated with the current `sap.m.OverflowToolbar` instance.
-   * This object only needs to be manipulated in special cases (e.g. when you want to store state on it, rather
-   * than on the control instance).
-   *
-   * `onAfterExitOverflow(oControl)` - A callback function that will be invoked after taking the control
-   * out of the overflow menu (before moving it back to the toolbar itself). The control instance will be
-   * passed as an argument.
-   *
-   * **Note:** See: `onBeforeEnterOverflow` for details about the function's context.
-   *
-   * `getCustomImportance()` - A function that, if provided, will be called to determine the priority
-   * of the control. This function must return a value of type `sap.m.OverflowToolbarPriority`. The string
-   * "Medium" is also accepted and interpreted as priority between `Low` and `High`.
-   *
-   * **Note:** Normally priority in `sap.m.OverflowToolbar` is managed with the `priority` property of `sap.m.OverflowToolbarLayoutData`.
-   * However, some controls may have other means of defining priority, such as dedicated properties or other
-   * types of layout data for that purpose. In summary, implementing this function allows a control to override
-   * the default priority logic (`sap.m.OverflowToolbarLayoutData`) by providing its own.
+   * returns an object of type `sap.m.OverflowToolbarConfig`.
    *
    * **Important:** In addition, the control can implement a CSS class, scoped with the `.sapMOverflowToolbarMenu-CTX`
    * context selector, that will be applied whenever the control is inside the overflow menu. For example,
@@ -1561,6 +1517,63 @@ declare module "sap/m/library" {
      */
     TextOnly = "TextOnly",
   }
+  /**
+   * @SINCE 1.110
+   *
+   * The object contains configuration information for the {@link sap.m.IOverflowToolbarContent} interface.
+   */
+  export type OverflowToolbarConfig = {
+    /**
+     * A boolean that tells whether the control can move to the overflow menu or not. **Note:** Even if `canOverflow`
+     * is set to `false`, the `propsUnrelatedToSize` field is taken into account, allowing to optimize the behavior
+     * of controls that do not need to overflow, but are used in an `sap.m.OverflowToolbar` regardless.
+     */
+    canOverflow?: boolean;
+    /**
+     * An array of strings, listing all of the control's events that should trigger the closing of the overflow
+     * menu, when fired.
+     */
+    autoCloseEvents?: string[];
+    /**
+     * An array of strings, listing all of the control's events that should trigger the invalidation of the
+     * `sap.m.OverflowToolbar`, when fired. **Note:** By default `sap.m.OverflowToolbar` invalidates whenever
+     * any property of a child control changes. This is to ensure that whenever the size of a child control
+     * changes, the overflow toolbar's layout is recalculated. Some properties however do not affect control
+     * size, making it unnecessary to invalidate the overflow toolbar when they change. You can list them here
+     * for optimization purposes.
+     */
+    invalidationEvents?: string[];
+    /**
+     * An array of strings, listing all of the control's properties that, when changed, should not cause the
+     * overflow toolbar to invalidate.
+     */
+    propsUnrelatedToSize?: string[];
+    /**
+     * A callback function that will be invoked before moving the control into the overflow menu. The control
+     * instance will be passed as an argument. **Note:** The context of the function is not the control instance
+     * (use the `oControl` parameter for this purpose), but rather an internal helper object, associated with
+     * the current `sap.m.OverflowToolbar` instance. This object only needs to be manipulated in special cases
+     * (e.g. when you want to store state on it, rather than on the control instance).
+     */
+    onBeforeEnterOverflow?: Function;
+    /**
+     * A callback function that will be invoked after taking the control out of the overflow menu (before moving
+     * it back to the toolbar itself). The control instance will be passed as an argument. **Note:** See: `onBeforeEnterOverflow`
+     * for details about the function's context.
+     */
+    onAfterExitOverflow?: Function;
+    /**
+     * A function that, if provided, will be called to determine the priority of the control. This function
+     * must return a value of type `sap.m.OverflowToolbarPriority`. The string "Medium" is also accepted and
+     * interpreted as priority between `Low` and `High`. **Note:** Normally priority in `sap.m.OverflowToolbar`
+     * is managed with the `priority` property of `sap.m.OverflowToolbarLayoutData`. However, some controls
+     * may have other means of defining priority, such as dedicated properties or other types of layout data
+     * for that purpose. In summary, implementing this function allows a control to override the default priority
+     * logic (`sap.m.OverflowToolbarLayoutData`) by providing its own.
+     */
+    getCustomImportance?: Function;
+  };
+
   /**
    * @SINCE 1.32
    *
@@ -3219,6 +3232,38 @@ declare module "sap/m/library" {
        * for Fullscreen mode.
        */
       Optimized = "Optimized",
+    }
+  }
+
+  export namespace table {
+    namespace columnmenu {
+      /**
+       * @SINCE 1.110
+       *
+       * Categories of column menu entries.
+       */
+      enum Category {
+        /**
+         * Aggregate category
+         */
+        Aggregate = "Aggregate",
+        /**
+         * Filter category
+         */
+        Filter = "Filter",
+        /**
+         * Generic category
+         */
+        Generic = "Generic",
+        /**
+         * Group category
+         */
+        Group = "Group",
+        /**
+         * Sort category
+         */
+        Sort = "Sort",
+      }
     }
   }
 
@@ -6186,6 +6231,8 @@ declare module "sap/m/Bar" {
 
   import { ID } from "sap/ui/core/library";
 
+  import { BarContexts } from "sap/m/BarInPageEnabler";
+
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
   import {
@@ -6388,7 +6435,7 @@ declare module "sap/m/Bar" {
      *
      * @returns with all available contexts
      */
-    getContext(): Object;
+    getContext(): BarContexts;
     /**
      * @SINCE 1.22
      *
@@ -6801,6 +6848,28 @@ declare module "sap/m/BarInPageEnabler" {
   import RenderManager from "sap/ui/core/RenderManager";
 
   /**
+   * The object contains the available parameters for Bar`s context (footer, header or subheader).
+   */
+  export type BarContext = {
+    contextClass?: string;
+
+    internalAriaLabel?: string;
+
+    tag?: string;
+  };
+
+  /**
+   * The object contains the Bar contexts inside page.
+   */
+  export type BarContexts = {
+    footer?: BarContext;
+
+    header?: BarContext;
+
+    subheader?: BarContext;
+  };
+
+  /**
    * Helper Class for implementing the IBar interface. Should be created once per IBar instance.
    */
   export default class BarInPageEnabler extends BaseObject {
@@ -6871,11 +6940,10 @@ declare module "sap/m/BarInPageEnabler" {
       sContext: string
     ): IBar;
     /**
-     * Gets the Bar contexts inside page.
      *
      * @returns with all available contexts.
      */
-    getContext(): Object;
+    getContext(): BarContexts;
     /**
      * Gets the HTML tag of the root domref.
      *
@@ -6946,10 +7014,15 @@ declare module "sap/m/Breadcrumbs" {
    */
   export default class Breadcrumbs
     extends Control
-    implements IBreadcrumbs, IOverflowToolbarContent, IShrinkable {
+    implements
+      IBreadcrumbs,
+      IOverflowToolbarContent,
+      IShrinkable,
+      /* was: sap.m.IToolbarInteractiveControl */ Object {
     __implements__sap_m_IBreadcrumbs: boolean;
     __implements__sap_m_IOverflowToolbarContent: boolean;
     __implements__sap_ui_core_IShrinkable: boolean;
+    __implements__sap_m_IToolbarInteractiveControl: boolean;
     /**
      * Constructor for a new `Breadcrumbs`.
      *
@@ -8267,6 +8340,7 @@ declare module "sap/m/Button" {
     IFormContent,
     IAccessKeySupport,
     ID,
+    AccessibilityInfo,
     URI,
     aria,
     TextDirection,
@@ -8303,9 +8377,13 @@ declare module "sap/m/Button" {
    */
   export default class Button
     extends Control
-    implements IFormContent, IAccessKeySupport {
+    implements
+      IFormContent,
+      IAccessKeySupport,
+      /* was: sap.m.IToolbarInteractiveControl */ Object {
     __implements__sap_ui_core_IFormContent: boolean;
     __implements__sap_ui_core_IAccessKeySupport: boolean;
+    __implements__sap_m_IToolbarInteractiveControl: boolean;
     /**
      * Constructor for a new `Button`.
      *
@@ -8552,7 +8630,7 @@ declare module "sap/m/Button" {
      *
      * @returns Current accessibility state of the control
      */
-    getAccessibilityInfo(): object;
+    getAccessibilityInfo(): AccessibilityInfo;
     /**
      * Gets current value of property {@link #getActiveIcon activeIcon}.
      *
@@ -9047,7 +9125,11 @@ declare module "sap/m/Carousel" {
 
   import { ID, CSSSize } from "sap/ui/core/library";
 
-  import { CarouselArrowsPlacement, PlacementType } from "sap/m/library";
+  import {
+    CarouselArrowsPlacement,
+    BackgroundDesign,
+    PlacementType,
+  } from "sap/m/library";
 
   import CarouselLayout from "sap/m/CarouselLayout";
 
@@ -9538,6 +9620,18 @@ declare module "sap/m/Carousel" {
       | CarouselArrowsPlacement
       | keyof typeof CarouselArrowsPlacement;
     /**
+     * @SINCE 1.110
+     *
+     * Gets current value of property {@link #getBackgroundDesign backgroundDesign}.
+     *
+     * Defines the carousel's background design. Default is `sap.m.BackgroundDesign.Translucent`.
+     *
+     * Default value is `Translucent`.
+     *
+     * @returns Value of property `backgroundDesign`
+     */
+    getBackgroundDesign(): BackgroundDesign | keyof typeof BackgroundDesign;
+    /**
      * @SINCE 1.62
      *
      * Gets content of aggregation {@link #getCustomLayout customLayout}.
@@ -9715,6 +9809,25 @@ declare module "sap/m/Carousel" {
         | keyof typeof CarouselArrowsPlacement
     ): this;
     /**
+     * @SINCE 1.110
+     *
+     * Sets a new value for property {@link #getBackgroundDesign backgroundDesign}.
+     *
+     * Defines the carousel's background design. Default is `sap.m.BackgroundDesign.Translucent`.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `Translucent`.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setBackgroundDesign(
+      /**
+       * New value for property `backgroundDesign`
+       */
+      sBackgroundDesign?: BackgroundDesign | keyof typeof BackgroundDesign
+    ): this;
+    /**
      * @SINCE 1.62
      *
      * Sets the aggregated {@link #getCustomLayout customLayout}.
@@ -9888,6 +10001,16 @@ declare module "sap/m/Carousel" {
      */
     arrowsPlacement?:
       | (CarouselArrowsPlacement | keyof typeof CarouselArrowsPlacement)
+      | PropertyBindingInfo
+      | `{${string}}`;
+
+    /**
+     * @SINCE 1.110
+     *
+     * Defines the carousel's background design. Default is `sap.m.BackgroundDesign.Translucent`.
+     */
+    backgroundDesign?:
+      | (BackgroundDesign | keyof typeof BackgroundDesign)
       | PropertyBindingInfo
       | `{${string}}`;
 
@@ -10069,6 +10192,7 @@ declare module "sap/m/CheckBox" {
     ISemanticFormContent,
     IAccessKeySupport,
     ID,
+    AccessibilityInfo,
     TextAlign,
     TextDirection,
     ValueState,
@@ -10117,10 +10241,15 @@ declare module "sap/m/CheckBox" {
    */
   export default class CheckBox
     extends Control
-    implements IFormContent, ISemanticFormContent, IAccessKeySupport {
+    implements
+      IFormContent,
+      ISemanticFormContent,
+      IAccessKeySupport,
+      /* was: sap.m.IToolbarInteractiveControl */ Object {
     __implements__sap_ui_core_IFormContent: boolean;
     __implements__sap_ui_core_ISemanticFormContent: boolean;
     __implements__sap_ui_core_IAccessKeySupport: boolean;
+    __implements__sap_m_IToolbarInteractiveControl: boolean;
     /**
      * Constructor for a new `CheckBox`.
      *
@@ -10291,19 +10420,7 @@ declare module "sap/m/CheckBox" {
      *
      * @returns The object contains the accessibility information of `sap.m.CheckBox`
      */
-    getAccessibilityInfo(): {
-      role: string;
-
-      type: string;
-
-      description: string;
-
-      focusable: boolean;
-
-      enabled: boolean;
-
-      editable: boolean;
-    };
+    getAccessibilityInfo(): AccessibilityInfo;
     /**
      * Gets current value of property {@link #getActiveHandling activeHandling}.
      *
@@ -11883,10 +12000,12 @@ declare module "sap/m/Column" {
 
   import {
     TextAlign,
+    ID,
     Priority,
     SortOrder,
     VerticalAlign,
     CSSSize,
+    IColumnHeaderMenu,
   } from "sap/ui/core/library";
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
@@ -12050,6 +12169,13 @@ declare module "sap/m/Column" {
      */
     getHeader(): Control;
     /**
+     * @SINCE 1.98.0
+     *
+     * ID of the element which is the current target of the association {@link #getHeaderMenu headerMenu}, or
+     * `null`.
+     */
+    getHeaderMenu(): ID;
+    /**
      * @SINCE 1.76
      *
      * Gets current value of property {@link #getImportance importance}.
@@ -12092,8 +12218,8 @@ declare module "sap/m/Column" {
      * **Note:** Merging only happens when rendering the `sap.m.Table` control, subsequent changes on the cell
      * or item do not have any effect on the merged state of the cells, therefore this feature should not be
      * used together with two-way binding. This property is ignored if any column is configured to be shown
-     * as a pop-in. Merging is not supported if the `items` aggregation of the `sap.m.Table` control is bound
-     * to an {@link sap.ui.model.odata.v4.ODataModel OData V4 model}.
+     * as a pop-in. Don't set this property for cells for which the content provides a user interaction, such
+     * as `sap.m.Link`.
      *
      * Default value is `false`.
      *
@@ -12333,6 +12459,20 @@ declare module "sap/m/Column" {
       oHeader: Control
     ): this;
     /**
+     * @SINCE 1.98.0
+     *
+     * Sets the associated {@link #getHeaderMenu headerMenu}.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setHeaderMenu(
+      /**
+       * ID of an element which becomes the new target of this headerMenu association; alternatively, an element
+       * instance may be given
+       */
+      oHeaderMenu: ID | IColumnHeaderMenu
+    ): this;
+    /**
      * @SINCE 1.76
      *
      * Sets a new value for property {@link #getImportance importance}.
@@ -12395,8 +12535,8 @@ declare module "sap/m/Column" {
      * **Note:** Merging only happens when rendering the `sap.m.Table` control, subsequent changes on the cell
      * or item do not have any effect on the merged state of the cells, therefore this feature should not be
      * used together with two-way binding. This property is ignored if any column is configured to be shown
-     * as a pop-in. Merging is not supported if the `items` aggregation of the `sap.m.Table` control is bound
-     * to an {@link sap.ui.model.odata.v4.ODataModel OData V4 model}.
+     * as a pop-in. Don't set this property for cells for which the content provides a user interaction, such
+     * as `sap.m.Link`.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -12691,8 +12831,8 @@ declare module "sap/m/Column" {
      * **Note:** Merging only happens when rendering the `sap.m.Table` control, subsequent changes on the cell
      * or item do not have any effect on the merged state of the cells, therefore this feature should not be
      * used together with two-way binding. This property is ignored if any column is configured to be shown
-     * as a pop-in. Merging is not supported if the `items` aggregation of the `sap.m.Table` control is bound
-     * to an {@link sap.ui.model.odata.v4.ODataModel OData V4 model}.
+     * as a pop-in. Don't set this property for cells for which the content provides a user interaction, such
+     * as `sap.m.Link`.
      */
     mergeDuplicates?: boolean | PropertyBindingInfo | `{${string}}`;
 
@@ -12754,6 +12894,14 @@ declare module "sap/m/Column" {
      * Control to be displayed in the column footer.
      */
     footer?: Control;
+
+    /**
+     * @SINCE 1.98.0
+     *
+     * Provides a menu that is used by the column. The given menu has to follow the same pattern as the `sap.ui.core.IColumnHeaderMenu`
+     * interface.
+     */
+    headerMenu?: IColumnHeaderMenu | string;
   }
 }
 
@@ -13095,7 +13243,10 @@ declare module "sap/m/ComboBox" {
    * 			truncated.
    * 	 - On phone devices the combo box option list opens a dialog.
    */
-  export default class ComboBox extends ComboBoxBase {
+  export default class ComboBox
+    extends ComboBoxBase
+    implements /* was: sap.m.IToolbarInteractiveControl */ Object {
+    __implements__sap_m_IToolbarInteractiveControl: boolean;
     /**
      * Constructor for a new ComboBox.
      *
@@ -13940,6 +14091,8 @@ declare module "sap/m/ComboBoxBase" {
      */
     getList(): List | null;
     /**
+     * @deprecated (since 1.110)
+     *
      * Gets current value of property {@link #getOpen open}.
      *
      * Indicates whether the picker is opened.
@@ -14156,6 +14309,8 @@ declare module "sap/m/ComboBoxBase" {
       fnFilter: Function
     ): this;
     /**
+     * @deprecated (since 1.110)
+     *
      * Sets a new value for property {@link #getOpen open}.
      *
      * Indicates whether the picker is opened.
@@ -14297,6 +14452,8 @@ declare module "sap/m/ComboBoxBase" {
     showSecondaryValues?: boolean | PropertyBindingInfo | `{${string}}`;
 
     /**
+     * @deprecated (since 1.110)
+     *
      * Indicates whether the picker is opened.
      */
     open?: boolean | PropertyBindingInfo | `{${string}}`;
@@ -15439,9 +15596,9 @@ declare module "sap/m/DatePicker" {
 
   import DateRange from "sap/ui/unified/DateRange";
 
-  import CalendarWeekNumbering from "sap/ui/core/date/CalendarWeekNumbering";
+  import { AccessibilityInfo, ID } from "sap/ui/core/library";
 
-  import { ID } from "sap/ui/core/library";
+  import CalendarWeekNumbering from "sap/ui/core/date/CalendarWeekNumbering";
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
@@ -15590,7 +15747,7 @@ declare module "sap/m/DatePicker" {
      *
      * Adds some `specialDate` to the aggregation `specialDates`.
      *
-     * @returns Reference to `this` in order to allow method chaining
+     * @returns Reference to `this` for method chaining
      */
     addSpecialDate(
       /**
@@ -15849,7 +16006,7 @@ declare module "sap/m/DatePicker" {
      * 	 - 'value' of type `string` The new value of the `sap.m.DatePicker`.
      * 	 - 'valid' of type `boolean` Indicator for a valid date.
      *
-     * @returns `this` to allow method chaining
+     * @returns Reference to `this` for method chaining
      */
     fireChange(
       /**
@@ -15885,7 +16042,7 @@ declare module "sap/m/DatePicker" {
      *
      * @returns Current accessibility state of the control.
      */
-    getAccessibilityInfo(): object;
+    getAccessibilityInfo(): AccessibilityInfo;
     /**
      * @SINCE 1.108.0
      *
@@ -15906,7 +16063,7 @@ declare module "sap/m/DatePicker" {
      *
      * @returns the value of property `dateValue`
      */
-    getDateValue(): object;
+    getDateValue(): Date;
     /**
      * The date is displayed in the input field using this format. By default, the medium format of the used
      * locale is used.
@@ -16084,7 +16241,7 @@ declare module "sap/m/DatePicker" {
      *
      * Inserts a `specialDate` to the aggregation `specialDates`.
      *
-     * @returns Reference to `this` in order to allow method chaining
+     * @returns Reference to `this` for method chaining
      */
     insertSpecialDate(
       /**
@@ -16174,7 +16331,7 @@ declare module "sap/m/DatePicker" {
     /**
      * Sets the displayFormat of the DatePicker.
      *
-     * @returns `this` to allow method chaining
+     * @returns Reference to `this` for method chaining
      */
     setDisplayFormat(
       /**
@@ -16236,7 +16393,7 @@ declare module "sap/m/DatePicker" {
      *
      * Sets the associated legend.
      *
-     * @returns Reference to `this` in order to allow method chaining
+     * @returns Reference to `this` for method chaining
      */
     setLegend(
       /**
@@ -16244,46 +16401,6 @@ declare module "sap/m/DatePicker" {
        * instance may be given
        */
       oLegend: ID | CalendarLegend
-    ): this;
-    /**
-     * @SINCE 1.38.0
-     *
-     * Sets a new value for property {@link #getMaxDate maxDate}.
-     *
-     * Maximum date that can be shown and selected in the `DatePicker`. This must be a JavaScript date object.
-     *
-     * **Note:** If the `maxDate` is set to be before the `minDate`, the `maxDate` and the `minDate` are switched
-     * before rendering.
-     *
-     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    setMaxDate(
-      /**
-       * New value for property `maxDate`
-       */
-      oMaxDate?: object
-    ): this;
-    /**
-     * @SINCE 1.38.0
-     *
-     * Sets a new value for property {@link #getMinDate minDate}.
-     *
-     * Minimum date that can be shown and selected in the `DatePicker`. This must be a JavaScript date object.
-     *
-     * **Note:** If the `minDate` is set to be after the `maxDate`, the `maxDate` and the `minDate` are switched
-     * before rendering.
-     *
-     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    setMinDate(
-      /**
-       * New value for property `minDate`
-       */
-      oMinDate?: object
     ): this;
     /**
      * @SINCE 1.34.1
@@ -16301,7 +16418,7 @@ declare module "sap/m/DatePicker" {
       /**
        * New value for property `secondaryCalendarType`
        */
-      sSecondaryCalendarType?: CalendarType | keyof typeof CalendarType
+      sSecondaryCalendarType: CalendarType | keyof typeof CalendarType
     ): this;
     /**
      * @SINCE 1.95
@@ -16349,7 +16466,7 @@ declare module "sap/m/DatePicker" {
      * If Data binding using a `sap.ui.model.type.Date` is used, please set the `formatOption` `stricktParsing`
      * to `true`. This prevents unwanted automatic corrections of wrong input.
      *
-     * @returns `this` to allow method chaining
+     * @returns Reference to `this` for method chaining
      */
     setValue(
       /**
@@ -16360,7 +16477,7 @@ declare module "sap/m/DatePicker" {
     /**
      * Defines the width of the DatePicker. Default value is 100%
      *
-     * @returns `this` to allow method chaining
+     * @returns Reference to `this` for method chaining
      */
     setWidth(
       /**
@@ -16507,6 +16624,8 @@ declare module "sap/m/DatePicker" {
 
 declare module "sap/m/DateRangeSelection" {
   import { default as DatePicker, $DatePickerSettings } from "sap/m/DatePicker";
+
+  import { AccessibilityInfo } from "sap/ui/core/library";
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
@@ -16655,7 +16774,7 @@ declare module "sap/m/DateRangeSelection" {
      * 	 - 'from' of type `object` Current start date after change.
      * 	 - 'to' of type `object` Current end date after change.
      *
-     * @returns `this` to allow method chaining
+     * @returns Reference to `this` for method chaining
      */
     fireChange(
       /**
@@ -16669,7 +16788,7 @@ declare module "sap/m/DateRangeSelection" {
      *
      * @returns Current accessibility state of the control
      */
-    getAccessibilityInfo(): object;
+    getAccessibilityInfo(): AccessibilityInfo;
     /**
      * Getter for property `dateValue`.
      *
@@ -16679,7 +16798,7 @@ declare module "sap/m/DateRangeSelection" {
      *
      * @returns the value of property `dateValue`
      */
-    getDateValue(): object;
+    getDateValue(): Date;
     /**
      * Gets current value of property {@link #getDelimiter delimiter}.
      *
@@ -16748,13 +16867,13 @@ declare module "sap/m/DateRangeSelection" {
      *
      * **Note:** If this property is used, the `value` property should not be changed from the caller.
      *
-     * @returns `this` to allow method chaining.
+     * @returns Reference to `this` for method chaining
      */
     setDateValue(
       /**
        * New value for property `dateValue`
        */
-      oDateValue: object
+      oDateValue: Date
     ): this;
     /**
      * Sets a new value for property {@link #getDelimiter delimiter}.
@@ -16792,21 +16911,19 @@ declare module "sap/m/DateRangeSelection" {
       oFrom?: object
     ): this;
     /**
-     * Sets a new value for property {@link #getSecondDateValue secondDateValue}.
+     * Setter for property `secondDateValue`.
      *
-     * The end date of the range as JavaScript Date object. This is independent from any formatter.
+     * The start date of the range as JavaScript Date object. This is independent from any formatter.
      *
      * **Note:** If this property is used, the `value` property should not be changed from the caller.
      *
-     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
-     *
-     * @returns Reference to `this` in order to allow method chaining
+     * @returns Reference to `this` for method chaining
      */
     setSecondDateValue(
       /**
-       * New value for property `secondDateValue`
+       * New value for property `dateValue`
        */
-      oSecondDateValue?: object
+      oSecondDateValue: Date
     ): this;
     /**
      * @deprecated (since 1.22.0) - replaced by `secondDateValue` property
@@ -16834,7 +16951,7 @@ declare module "sap/m/DateRangeSelection" {
      *
      * If this property is used, the `dateValue` property should not be changed from the caller.
      *
-     * @returns `this` to allow method chaining.
+     * @returns Reference to `this` for method chaining
      */
     setValue(
       /**
@@ -16847,7 +16964,7 @@ declare module "sap/m/DateRangeSelection" {
      *
      * **Note:** Property `valueFormat` is not supported in the `sap.m.DateRangeSelection` control.
      *
-     * @returns `this` to allow method chaining
+     * @returns Reference to `this` for method chaining
      */
     setValueFormat(
       /**
@@ -17121,23 +17238,17 @@ declare module "sap/m/DateTimeField" {
       oEvent: jQuery.Event
     ): void;
     /**
-     * Sets a new value for property {@link #getDateValue dateValue}.
+     * Setter for property `dateValue`.
      *
-     * Holds a reference to a JavaScript Date Object. The `value` (string) property will be set according to
-     * it. Alternatively, if the `value` and `valueFormat` pair properties are supplied instead, the `dateValue`
-     * will be instantiated according to the parsed `value`. Use `dateValue` as a helper property to easily
-     * obtain the day, month, year, hours, minutes and seconds of the chosen date and time. Although possible
-     * to bind it, the recommendation is not to do it. When binding is needed, use `value` property instead.
+     * The date and time in DateTimeField as JavaScript Date object.
      *
-     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
-     *
-     * @returns Reference to `this` in order to allow method chaining
+     * @returns Reference to `this` for method chaining
      */
     setDateValue(
       /**
-       * New value for property `dateValue`
+       * A JavaScript Date
        */
-      oDateValue?: object
+      oDate: Date
     ): this;
     /**
      * Sets a new value for property {@link #getDisplayFormat displayFormat}.
@@ -17246,6 +17357,7 @@ declare module "sap/m/DateTimeInput" {
 
   import {
     ID,
+    AccessibilityInfo,
     TextAlign,
     TextDirection,
     ValueState,
@@ -17271,7 +17383,10 @@ declare module "sap/m/DateTimeInput" {
    * **Note:** This control should not be used any longer, instead please use the dedicated `sap.m.DatePicker`,
    * `sap.m.TimePicker` or `sap.m.DateTimePicker` control.
    */
-  export default class DateTimeInput extends Control {
+  export default class DateTimeInput
+    extends Control
+    implements /* was: sap.m.IToolbarInteractiveControl */ Object {
+    __implements__sap_m_IToolbarInteractiveControl: boolean;
     /**
      * Constructor for a new DateTimeInput.
      *
@@ -17451,7 +17566,7 @@ declare module "sap/m/DateTimeInput" {
      *
      * @returns Current accessibility state of the control
      */
-    getAccessibilityInfo(): object;
+    getAccessibilityInfo(): AccessibilityInfo;
     /**
      * @SINCE 1.27.0
      *
@@ -17639,19 +17754,15 @@ declare module "sap/m/DateTimeInput" {
       vAriaLabelledBy: int | ID | Control
     ): ID | null;
     /**
-     * Sets a new value for property {@link #getDateValue dateValue}.
+     * Setter for property `dateValue`.
      *
-     * This property as JavaScript Date Object can be used to assign a new value which is independent from valueFormat.
-     *
-     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
-     *
-     * @returns Reference to `this` in order to allow method chaining
+     * @returns Reference to `this` for method chaining
      */
     setDateValue(
       /**
-       * New value for property `dateValue`
+       * A JavaScript Date
        */
-      oDateValue?: object
+      oDate: Date
     ): this;
     /**
      * Sets a new value for property {@link #getDisplayFormat displayFormat}.
@@ -18036,6 +18147,8 @@ declare module "sap/m/DateTimeInput" {
 declare module "sap/m/DateTimePicker" {
   import { default as DatePicker, $DatePickerSettings } from "sap/m/DatePicker";
 
+  import { AccessibilityInfo } from "sap/ui/core/library";
+
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
   import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
@@ -18176,13 +18289,15 @@ declare module "sap/m/DateTimePicker" {
      *
      * @returns Current accessibility state of the control
      */
-    getAccessibilityInfo(): object;
+    getAccessibilityInfo(): AccessibilityInfo;
     /**
      * @SINCE 1.102
      *
      * This method should not be used because it could produce unpredictable results. Use `getValue()` instead.
+     *
+     * @returns A JavaScript Date
      */
-    getDateValue(): object;
+    getDateValue(): Date;
     /**
      * Apply the correct icon to the used Date control
      */
@@ -18402,6 +18517,8 @@ declare module "sap/m/Dialog" {
   import Event from "sap/ui/base/Event";
 
   import { IBar, TitleAlignment, DialogType } from "sap/m/library";
+
+  import Toolbar from "sap/m/Toolbar";
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
@@ -18794,6 +18911,12 @@ declare module "sap/m/Dialog" {
      */
     destroyEndButton(): this;
     /**
+     * Destroys the footer in the aggregation {@link #getFooter footer}.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    destroyFooter(): this;
+    /**
      * @SINCE 1.12.2
      *
      * Destroys the subHeader in the aggregation {@link #getSubHeader subHeader}.
@@ -18961,7 +19084,7 @@ declare module "sap/m/Dialog" {
      * Buttons can be added to the footer area of the Dialog through this aggregation. When this aggregation
      * is set, any change to the `beginButton` and `endButton` has no effect anymore. Buttons which are inside
      * this aggregation are aligned at the right side (left side in RTL mode) of the footer instead of in the
-     * middle of the footer.
+     * middle of the footer. The buttons aggregation can not be used together with the footer aggregation.
      */
     getButtons(): Button[];
     /**
@@ -19017,6 +19140,7 @@ declare module "sap/m/Dialog" {
      *
      * When it is set, the `icon`, `title` and `showHeader` properties are ignored. Only the `customHeader`
      * is shown as the header of the Dialog.
+     * **Note:** To improve accessibility, titles with heading level `H1` should be used inside the custom header.
      */
     getCustomHeader(): IBar;
     /**
@@ -19050,18 +19174,29 @@ declare module "sap/m/Dialog" {
      */
     getEndButton(): Button;
     /**
-     * @SINCE 1.44
-     *
      * Gets current value of property {@link #getEscapeHandler escapeHandler}.
      *
      * This property expects a function with one parameter of type Promise. In the function, you should call
-     * either `resolve()` or `reject()` on the Promise object.
-     *  The function allows you to define custom behavior which will be executed when the Escape key is pressed.
-     * By default, when the Escape key is pressed, the Dialog is immediately closed.
+     * either `resolve()` or `reject()` on the Promise object. The function allows you to define custom behavior
+     * which will be executed when the Escape key is pressed. By default, when the Escape key is pressed, the
+     * dialog is immediately closed.
      *
      * @returns Value of property `escapeHandler`
      */
-    getEscapeHandler(): Function;
+    getEscapeHandler():
+      | ((p1: {
+          resolve: Function;
+
+          reject: Function;
+        }) => void)
+      | null;
+    /**
+     * Gets content of aggregation {@link #getFooter footer}.
+     *
+     * The footer of this dialog. It is always located at the bottom of the dialog. The footer aggregation can
+     * not be used together with the buttons aggregation.
+     */
+    getFooter(): Toolbar;
     /**
      * @SINCE 1.15.1
      *
@@ -19129,7 +19264,7 @@ declare module "sap/m/Dialog" {
      *
      * Gets current value of property {@link #getShowHeader showHeader}.
      *
-     * Determines whether the header is shown inside the Dialog. If this property is set to `true`, the `text`
+     * Determines whether the header is shown inside the Dialog. If this property is set to `false`, the `text`
      * and `icon` properties are ignored. This property has a default value `true`.
      *
      * Default value is `true`.
@@ -19195,6 +19330,8 @@ declare module "sap/m/Dialog" {
      * Gets current value of property {@link #getTitle title}.
      *
      * Title text appears in the Dialog header.
+     * **Note:** The heading level of the Dialog is `H1`. Headings in the Dialog content should start with `H2`
+     * heading level.
      *
      * @returns Value of property `title`
      */
@@ -19514,14 +19651,12 @@ declare module "sap/m/Dialog" {
       oEndButton: Button
     ): this;
     /**
-     * @SINCE 1.44
-     *
-     * Sets a new value for property {@link #getEscapeHandler escapeHandler}.
+     * Sets a new value for property {@link #setEscapeHandler escapeHandler}.
      *
      * This property expects a function with one parameter of type Promise. In the function, you should call
-     * either `resolve()` or `reject()` on the Promise object.
-     *  The function allows you to define custom behavior which will be executed when the Escape key is pressed.
-     * By default, when the Escape key is pressed, the Dialog is immediately closed.
+     * either `resolve()` or `reject()` on the Promise object. The function allows you to define custom behavior
+     * which will be executed when the Escape key is pressed. By default, when the Escape key is pressed, the
+     * dialog is immediately closed.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -19531,7 +19666,22 @@ declare module "sap/m/Dialog" {
       /**
        * New value for property `escapeHandler`
        */
-      fnEscapeHandler?: Function
+      fnEscapeHandler?: (p1: {
+        resolve: Function;
+
+        reject: Function;
+      }) => void
+    ): this;
+    /**
+     * Sets the aggregated {@link #getFooter footer}.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setFooter(
+      /**
+       * The footer to set
+       */
+      oFooter: Toolbar
     ): this;
     /**
      * @SINCE 1.15.1
@@ -19642,7 +19792,7 @@ declare module "sap/m/Dialog" {
      *
      * Sets a new value for property {@link #getShowHeader showHeader}.
      *
-     * Determines whether the header is shown inside the Dialog. If this property is set to `true`, the `text`
+     * Determines whether the header is shown inside the Dialog. If this property is set to `false`, the `text`
      * and `icon` properties are ignored. This property has a default value `true`.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
@@ -19739,6 +19889,8 @@ declare module "sap/m/Dialog" {
      * Sets a new value for property {@link #getTitle title}.
      *
      * Title text appears in the Dialog header.
+     * **Note:** The heading level of the Dialog is `H1`. Headings in the Dialog content should start with `H2`
+     * heading level.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -19823,13 +19975,15 @@ declare module "sap/m/Dialog" {
 
     /**
      * Title text appears in the Dialog header.
+     * **Note:** The heading level of the Dialog is `H1`. Headings in the Dialog content should start with `H2`
+     * heading level.
      */
     title?: string | PropertyBindingInfo;
 
     /**
      * @SINCE 1.15.1
      *
-     * Determines whether the header is shown inside the Dialog. If this property is set to `true`, the `text`
+     * Determines whether the header is shown inside the Dialog. If this property is set to `false`, the `text`
      * and `icon` properties are ignored. This property has a default value `true`.
      */
     showHeader?: boolean | PropertyBindingInfo | `{${string}}`;
@@ -19983,6 +20137,7 @@ declare module "sap/m/Dialog" {
      *
      * When it is set, the `icon`, `title` and `showHeader` properties are ignored. Only the `customHeader`
      * is shown as the header of the Dialog.
+     * **Note:** To improve accessibility, titles with heading level `H1` should be used inside the custom header.
      */
     customHeader?: IBar;
 
@@ -20022,9 +20177,15 @@ declare module "sap/m/Dialog" {
      * Buttons can be added to the footer area of the Dialog through this aggregation. When this aggregation
      * is set, any change to the `beginButton` and `endButton` has no effect anymore. Buttons which are inside
      * this aggregation are aligned at the right side (left side in RTL mode) of the footer instead of in the
-     * middle of the footer.
+     * middle of the footer. The buttons aggregation can not be used together with the footer aggregation.
      */
     buttons?: Button[] | Button | AggregationBindingInfo | `{${string}}`;
+
+    /**
+     * The footer of this dialog. It is always located at the bottom of the dialog. The footer aggregation can
+     * not be used together with the buttons aggregation.
+     */
+    footer?: Toolbar;
 
     /**
      * @deprecated (since 1.15.1) - `LeftButton` has been deprecated since 1.15.1. Please use the `beginButton`
@@ -22045,7 +22206,12 @@ declare module "sap/m/DynamicDateValueHelpUIType" {
 declare module "sap/m/ExpandableText" {
   import { default as Control, $ControlSettings } from "sap/ui/core/Control";
 
-  import { IFormContent, TextAlign, TextDirection } from "sap/ui/core/library";
+  import {
+    IFormContent,
+    AccessibilityInfo,
+    TextAlign,
+    TextDirection,
+  } from "sap/ui/core/library";
 
   import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
 
@@ -22159,7 +22325,7 @@ declare module "sap/m/ExpandableText" {
      *
      * @returns Accessibility information for the text.
      */
-    getAccessibilityInfo(): object;
+    getAccessibilityInfo(): AccessibilityInfo;
     /**
      * @SINCE 1.91
      *
@@ -26584,6 +26750,8 @@ declare module "sap/m/FeedListItemAction" {
 declare module "sap/m/FlexBox" {
   import { default as Control, $ControlSettings } from "sap/ui/core/Control";
 
+  import { AccessibilityInfo, CSSSize } from "sap/ui/core/library";
+
   import {
     FlexAlignContent,
     FlexAlignItems,
@@ -26593,8 +26761,6 @@ declare module "sap/m/FlexBox" {
     FlexRendertype,
     FlexWrap,
   } from "sap/m/library";
-
-  import { CSSSize } from "sap/ui/core/library";
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
@@ -26701,7 +26867,7 @@ declare module "sap/m/FlexBox" {
      *
      * @returns The accessibility information.
      */
-    getAccessibilityInfo(): object;
+    getAccessibilityInfo(): AccessibilityInfo;
     /**
      * @SINCE 1.36.0
      *
@@ -28115,6 +28281,7 @@ declare module "sap/m/GenericTag" {
   import {
     IOverflowToolbarContent,
     GenericTagDesign,
+    OverflowToolbarConfig,
     GenericTagValueState,
   } from "sap/m/library";
 
@@ -28141,8 +28308,11 @@ declare module "sap/m/GenericTag" {
    */
   export default class GenericTag
     extends Control
-    implements IOverflowToolbarContent {
+    implements
+      IOverflowToolbarContent,
+      /* was: sap.m.IToolbarInteractiveControl */ Object {
     __implements__sap_m_IOverflowToolbarContent: boolean;
+    __implements__sap_m_IToolbarInteractiveControl: boolean;
     /**
      * Constructor for a new `sap.m.GenericTag`.
      *
@@ -28313,11 +28483,12 @@ declare module "sap/m/GenericTag" {
      */
     getDesign(): GenericTagDesign | keyof typeof GenericTagDesign;
     /**
-     * Sets the behavior of the `GenericTag` inside an `OverflowToolbar` configuration.
+     * Sets the behavior of the `GenericTag` inside an `OverflowToolbar` configuration. Required by the {@link
+     * sap.m.IOverflowToolbarContent} interface.
      *
      * @returns Configuration information for the `sap.m.IOverflowToolbarContent` interface.
      */
-    getOverflowToolbarConfig(): object;
+    getOverflowToolbarConfig(): OverflowToolbarConfig;
     /**
      * Gets current value of property {@link #getStatus status}.
      *
@@ -31599,8 +31770,6 @@ declare module "sap/m/IconTabBar" {
      */
     getApplyContentPadding(): boolean;
     /**
-     * @SINCE 1.78
-     *
      * Gets current value of property {@link #getAriaTexts ariaTexts}.
      *
      * Specifies optional texts for the screen reader.
@@ -31610,7 +31779,11 @@ declare module "sap/m/IconTabBar" {
      *
      * @returns Value of property `ariaTexts`
      */
-    getAriaTexts(): object;
+    getAriaTexts(): {
+      headerLabel: string;
+
+      headerDescription: string;
+    } | null;
     /**
      * @SINCE 1.26
      *
@@ -31939,7 +32112,11 @@ declare module "sap/m/IconTabBar" {
       /**
        * New value for ariaTexts.
        */
-      oAriaTexts: object
+      oAriaTexts: {
+        headerLabel: string;
+
+        headerDescription: string;
+      }
     ): this;
     /**
      * @SINCE 1.26
@@ -33138,8 +33315,6 @@ declare module "sap/m/IconTabHeader" {
       }
     ): this;
     /**
-     * @SINCE 1.80
-     *
      * Gets current value of property {@link #getAriaTexts ariaTexts}.
      *
      * Specifies optional texts for the screen reader.
@@ -33149,7 +33324,11 @@ declare module "sap/m/IconTabHeader" {
      *
      * @returns Value of property `ariaTexts`
      */
-    getAriaTexts(): object;
+    getAriaTexts(): {
+      headerLabel: string;
+
+      headerDescription: string;
+    } | null;
     /**
      * @SINCE 1.44
      *
@@ -33346,9 +33525,7 @@ declare module "sap/m/IconTabHeader" {
       vItem: int | string | IconTab
     ): IconTab | null;
     /**
-     * @SINCE 1.80
-     *
-     * Sets a new value for property {@link #getAriaTexts ariaTexts}.
+     * Sets a new value for property {@link #setAriaTexts ariaTexts}.
      *
      * Specifies optional texts for the screen reader.
      *
@@ -33363,7 +33540,11 @@ declare module "sap/m/IconTabHeader" {
       /**
        * New value for property `ariaTexts`
        */
-      oAriaTexts?: object
+      oAriaTexts?: {
+        headerLabel: string;
+
+        headerDescription: string;
+      }
     ): this;
     /**
      * @SINCE 1.44
@@ -35059,7 +35240,14 @@ declare module "sap/m/IllustrationPool" {
 declare module "sap/m/Image" {
   import { default as Control, $ControlSettings } from "sap/ui/core/Control";
 
-  import { IFormContent, ID, URI, aria, CSSSize } from "sap/ui/core/library";
+  import {
+    IFormContent,
+    ID,
+    AccessibilityInfo,
+    URI,
+    aria,
+    CSSSize,
+  } from "sap/ui/core/library";
 
   import Event from "sap/ui/base/Event";
 
@@ -35550,9 +35738,9 @@ declare module "sap/m/Image" {
      * See:
      * 	sap.ui.core.Control#getAccessibilityInfo
      *
-     * @returns The `sap.m.Image` accessibility information
+     * @returns The object contains the accessibility information for `sap.m.Image`
      */
-    getAccessibilityInfo(): object;
+    getAccessibilityInfo(): AccessibilityInfo;
     /**
      * Gets current value of property {@link #getActiveSrc activeSrc}.
      *
@@ -36634,8 +36822,13 @@ declare module "sap/m/Input" {
    * 	 -  If a `selectedKey` is bound and the user types before the data is loaded, the user's input will
    * 			be overwritten by the binding update.
    */
-  export default class Input extends InputBase implements IAccessKeySupport {
+  export default class Input
+    extends InputBase
+    implements
+      IAccessKeySupport,
+      /* was: sap.m.IToolbarInteractiveControl */ Object {
     __implements__sap_ui_core_IAccessKeySupport: boolean;
+    __implements__sap_m_IToolbarInteractiveControl: boolean;
     /**
      * Constructor for a new `Input`.
      *
@@ -40896,6 +41089,7 @@ declare module "sap/m/Label" {
     Label as Label1,
     IShrinkable,
     IAccessKeySupport,
+    AccessibilityInfo,
     ID,
     TextAlign,
     TextDirection,
@@ -40906,6 +41100,7 @@ declare module "sap/m/Label" {
   import {
     IOverflowToolbarContent,
     LabelDesign,
+    OverflowToolbarConfig,
     WrappingType,
   } from "sap/m/library";
 
@@ -40934,11 +41129,17 @@ declare module "sap/m/Label" {
    */
   export default class Label
     extends Control
-    implements Label1, IShrinkable, IAccessKeySupport, IOverflowToolbarContent {
+    implements
+      Label1,
+      IShrinkable,
+      IAccessKeySupport,
+      IOverflowToolbarContent,
+      /* was: sap.m.IToolbarInteractiveControl */ Object {
     __implements__sap_ui_core_Label: boolean;
     __implements__sap_ui_core_IShrinkable: boolean;
     __implements__sap_ui_core_IAccessKeySupport: boolean;
     __implements__sap_m_IOverflowToolbarContent: boolean;
+    __implements__sap_m_IToolbarInteractiveControl: boolean;
     /**
      * Constructor for a new Label.
      *
@@ -41010,7 +41211,7 @@ declare module "sap/m/Label" {
      *
      * @returns AccessibilityInfo of the `sap.m.Label`
      */
-    getAccessibilityInfo(): object;
+    getAccessibilityInfo(): AccessibilityInfo;
     /**
      * Gets current value of property {@link #getDesign design}.
      *
@@ -41045,7 +41246,7 @@ declare module "sap/m/Label" {
      *
      * @returns Configuration information for the `sap.m.IOverflowToolbarContent` interface.
      */
-    getOverflowToolbarConfig(): object;
+    getOverflowToolbarConfig(): OverflowToolbarConfig;
     /**
      * Gets current value of property {@link #getRequired required}.
      *
@@ -41930,6 +42131,7 @@ declare module "sap/m/Link" {
     ITitleContent,
     IAccessKeySupport,
     ID,
+    AccessibilityInfo,
     aria,
     URI,
     TextAlign,
@@ -41971,11 +42173,17 @@ declare module "sap/m/Link" {
    */
   export default class Link
     extends Control
-    implements IShrinkable, IFormContent, ITitleContent, IAccessKeySupport {
+    implements
+      IShrinkable,
+      IFormContent,
+      ITitleContent,
+      IAccessKeySupport,
+      /* was: sap.m.IToolbarInteractiveControl */ Object {
     __implements__sap_ui_core_IShrinkable: boolean;
     __implements__sap_ui_core_IFormContent: boolean;
     __implements__sap_ui_core_ITitleContent: boolean;
     __implements__sap_ui_core_IAccessKeySupport: boolean;
+    __implements__sap_m_IToolbarInteractiveControl: boolean;
     /**
      * Constructor for a new `Link`.
      *
@@ -42156,7 +42364,7 @@ declare module "sap/m/Link" {
      *
      * @returns The `sap.m.Link` accessibility information
      */
-    getAccessibilityInfo(): object;
+    getAccessibilityInfo(): AccessibilityInfo;
     /**
      * @SINCE 1.104.0
      *
@@ -47359,7 +47567,10 @@ declare module "sap/m/MenuButton" {
   /**
    * The `sap.m.MenuButton` control enables the user to show a hierarchical menu.
    */
-  export default class MenuButton extends Control {
+  export default class MenuButton
+    extends Control
+    implements /* was: sap.m.IToolbarInteractiveControl */ Object {
+    __implements__sap_m_IToolbarInteractiveControl: boolean;
     /**
      * Constructor for a new MenuButton.
      *
@@ -60832,7 +61043,7 @@ declare module "sap/m/ObjectHeader" {
 declare module "sap/m/ObjectIdentifier" {
   import { default as Control, $ControlSettings } from "sap/ui/core/Control";
 
-  import { ID, TextDirection } from "sap/ui/core/library";
+  import { ID, AccessibilityInfo, TextDirection } from "sap/ui/core/library";
 
   import Event from "sap/ui/base/Event";
 
@@ -61021,7 +61232,7 @@ declare module "sap/m/ObjectIdentifier" {
      *
      * @returns Current accessibility state of the control
      */
-    getAccessibilityInfo(): object;
+    getAccessibilityInfo(): AccessibilityInfo;
     /**
      * Returns array of IDs of the elements which are the current targets of the association {@link #getAriaLabelledBy
      * ariaLabelledBy}.
@@ -62209,13 +62420,13 @@ declare module "sap/m/ObjectMarker" {
 
   import { ID } from "sap/ui/core/library";
 
-  import Event from "sap/ui/base/Event";
+  import { ObjectMarkerType, ObjectMarkerVisibility } from "sap/m/library";
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
-  import { ObjectMarkerType, ObjectMarkerVisibility } from "sap/m/library";
-
   import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
+
+  import Event from "sap/ui/base/Event";
 
   /**
    * @SINCE 1.38
@@ -62317,68 +62528,6 @@ declare module "sap/m/ObjectMarker" {
       vAriaLabelledBy: ID | Control
     ): this;
     /**
-     * Attaches event handler `fnFunction` to the {@link #event:press press} event of this `sap.m.ObjectMarker`.
-     *
-     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
-     * otherwise it will be bound to this `sap.m.ObjectMarker` itself.
-     *
-     * Event is fired when the `ObjectMarker` is interactive and the user taps/clicks on it.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    attachPress(
-      /**
-       * An application-specific payload object that will be passed to the event handler along with the event
-       * object when firing the event
-       */
-      oData: object,
-      /**
-       * The function to be called when the event occurs
-       */
-      fnFunction: (p1: Event) => void,
-      /**
-       * Context object to call the event handler with. Defaults to this `sap.m.ObjectMarker` itself
-       */
-      oListener?: object
-    ): this;
-    /**
-     * Attaches event handler `fnFunction` to the {@link #event:press press} event of this `sap.m.ObjectMarker`.
-     *
-     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
-     * otherwise it will be bound to this `sap.m.ObjectMarker` itself.
-     *
-     * Event is fired when the `ObjectMarker` is interactive and the user taps/clicks on it.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    attachPress(
-      /**
-       * The function to be called when the event occurs
-       */
-      fnFunction: (p1: Event) => void,
-      /**
-       * Context object to call the event handler with. Defaults to this `sap.m.ObjectMarker` itself
-       */
-      oListener?: object
-    ): this;
-    /**
-     * Detaches event handler `fnFunction` from the {@link #event:press press} event of this `sap.m.ObjectMarker`.
-     *
-     * The passed function and listener object must match the ones used for event registration.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    detachPress(
-      /**
-       * The function to be called, when the event occurs
-       */
-      fnFunction: (p1: Event) => void,
-      /**
-       * Context object on which the given function had to be called
-       */
-      oListener?: object
-    ): this;
-    /**
      * Fires event {@link #event:press press} to attached listeners.
      *
      * @returns Reference to `this` in order to allow method chaining
@@ -62387,7 +62536,12 @@ declare module "sap/m/ObjectMarker" {
       /**
        * Parameters to pass along with the event
        */
-      mParameters?: object
+      mParameters?: {
+        /**
+         * Type of the `ObjectMarker`.
+         */
+        type?: ObjectMarkerType | keyof typeof ObjectMarkerType;
+      }
     ): this;
     /**
      * Gets current value of property {@link #getAdditionalInfo additionalInfo}.
@@ -62595,6 +62749,7 @@ declare module "sap/m/ObjectNumber" {
   import {
     IFormContent,
     ID,
+    AccessibilityInfo,
     ValueState,
     TextAlign,
     TextDirection,
@@ -62616,6 +62771,9 @@ declare module "sap/m/ObjectNumber" {
    *
    * With 1.63, large design of the control is supported by setting `sapMObjectNumberLarge` CSS class to the
    * `ObjectNumber`.
+   *
+   * With 1.110, inner text wrapping could be enabled by adding the `sapMObjectNumberLongText` CSS class to
+   * the `ObjectNumber`. This class can be added by using оObjectStatus.addStyleClass("sapMObjectNumberLongText");
    *
    * **Note:** To fulfill the design guidelines when you are using `sapMObjectNumberLarge` CSS class set the
    * `emphasized` property to `false`.
@@ -62797,7 +62955,7 @@ declare module "sap/m/ObjectNumber" {
      *
      * @returns Current accessibility state of the control
      */
-    getAccessibilityInfo(): object;
+    getAccessibilityInfo(): AccessibilityInfo;
     /**
      * @SINCE 1.86
      *
@@ -63231,7 +63389,13 @@ declare module "sap/m/ObjectNumber" {
 declare module "sap/m/ObjectStatus" {
   import { default as Control, $ControlSettings } from "sap/ui/core/Control";
 
-  import { IFormContent, ID, URI, TextDirection } from "sap/ui/core/library";
+  import {
+    IFormContent,
+    ID,
+    AccessibilityInfo,
+    URI,
+    TextDirection,
+  } from "sap/ui/core/library";
 
   import Event from "sap/ui/base/Event";
 
@@ -63245,7 +63409,8 @@ declare module "sap/m/ObjectStatus" {
    * Status information that can be either text with a value state, or an icon.
    *
    * With 1.63, large design of the control is supported by setting `sapMObjectStatusLarge` CSS class to the
-   * `ObjectStatus`.
+   * `ObjectStatus`. With 1.110, Inner text wrapping could be enabled by adding `sapMObjectStatusLongText`
+   * CSS class to the `ObjectStatus`. This class can be added by using оObjectStatus.addStyleClass("sapMObjectStatusLongText");
    */
   export default class ObjectStatus extends Control implements IFormContent {
     __implements__sap_ui_core_IFormContent: boolean;
@@ -63413,7 +63578,7 @@ declare module "sap/m/ObjectStatus" {
      *
      * @returns Current accessibility state of the control
      */
-    getAccessibilityInfo(): object;
+    getAccessibilityInfo(): AccessibilityInfo;
     /**
      * @SINCE 1.54
      *
@@ -63491,6 +63656,16 @@ declare module "sap/m/ObjectStatus" {
      * @returns Value of property `state`
      */
     getState(): string;
+    /**
+     * @SINCE 1.110
+     *
+     * Gets current value of property {@link #getStateAnnouncementText stateAnnouncementText}.
+     *
+     * Еnables overriding of the default state announcement.
+     *
+     * @returns Value of property `stateAnnouncementText`
+     */
+    getStateAnnouncementText(): string;
     /**
      * Gets current value of property {@link #getText text}.
      *
@@ -63642,6 +63817,23 @@ declare module "sap/m/ObjectStatus" {
       sValue: string
     ): this;
     /**
+     * @SINCE 1.110
+     *
+     * Sets a new value for property {@link #getStateAnnouncementText stateAnnouncementText}.
+     *
+     * Еnables overriding of the default state announcement.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setStateAnnouncementText(
+      /**
+       * New value for property `stateAnnouncementText`
+       */
+      sStateAnnouncementText: string
+    ): this;
+    /**
      * Sets a new value for property {@link #getText text}.
      *
      * Defines the ObjectStatus text.
@@ -63759,7 +63951,16 @@ declare module "sap/m/ObjectStatus" {
       | `{${string}}`;
 
     /**
+     * @SINCE 1.110
+     *
+     * Еnables overriding of the default state announcement.
+     */
+    stateAnnouncementText?: string | PropertyBindingInfo;
+
+    /**
      * Association to controls / IDs, which describe this control (see WAI-ARIA attribute aria-describedby).
+     *
+     * **Note:** The additional description will take effect only if `active` property is set to `true`.
      */
     ariaDescribedBy?: Array<Control | string>;
 
@@ -63994,9 +64195,13 @@ declare module "sap/m/OverflowToolbarButton" {
    */
   export default class OverflowToolbarButton
     extends Button
-    implements IShellBar, IOverflowToolbarContent {
+    implements
+      IShellBar,
+      IOverflowToolbarContent,
+      /* was: sap.m.IToolbarInteractiveControl */ Object {
     __implements__sap_f_IShellBar: boolean;
     __implements__sap_m_IOverflowToolbarContent: boolean;
+    __implements__sap_m_IToolbarInteractiveControl: boolean;
     /**
      * Constructor for a new `OverflowToolbarButton`.
      */
@@ -64491,7 +64696,6 @@ declare module "sap/m/p13n/BasePanel" {
 
   /**
    * @SINCE 1.96
-   * @EXPERIMENTAL (since 1.96)
    *
    * This control serves as base class for personalization implementations. This faceless class serves as
    * a way to implement control-specific personalization panels.
@@ -64773,47 +64977,42 @@ declare module "sap/m/p13n/Engine" {
 
   /**
    * @SINCE 1.104
-   * @EXPERIMENTAL (since 1.104) - Please note that the API of this control is not yet finalized!
-   *
-   * The `Engine` entity offers personalization capabilities by registering a control instance for modification,
-   * such as:
-   *
-   *
-   * 	 - `sap.m.p13n.Popup` initialization
-   * 	 - Storing personalization states by choosing the desired persistence layer
-   * 	 - State appliance considering the persistence layer
-   *
-   * The Engine must be used whenever personalization should be enabled by taking a certain persistence layer
-   * into account. Available controller implementations for the registration process are:
-   *
-   *
-   * 	 - {@link sap.m.p13n.SelectionController SelectionController}: Used to define a list of selectable entries
-   *
-   * 	 - {@link sap.m.p13n.SortController SortController}: Used to define a list of sortable properties
-   * 	 - {@link sap.m.p13n.GroupController GroupController}: Used to define a list of groupable properties
-   *
-   *
-   * The following persistence layers can be chosen for personalization services:
-   *
-   *
-   * 	 - {@link sap.m.p13n.modification.FlexModificationHandler FlexModificationHandler}: Used in combination
-   * 			with `sap.ui.fl.variants.VariantManagement` to persist a state in variants using `sap.ui.fl` capabilities.
-   *
-   * 	 - {@link sap.m.p13n.modification.LocalStorageModificationHandler LocalStorageModificationHandler}:
-   * 			Used to store a personalization state in the local storage
-   * 	 - {@link sap.m.p13n.modification.ModificationHandler ModificationHandler}: Used by default - this handler
-   * 			will not persist a state.
    */
-  interface Engine {
+  export default class Engine
+    /* was: sap.m.p13n.modules.AdaptationProvider */ extends Object {
+    /**
+     * The `Engine` entity offers personalization capabilities by registering a control instance for modification,
+     * such as:
+     *
+     *
+     * 	 - `sap.m.p13n.Popup` initialization
+     * 	 - Storing personalization states by choosing the desired persistence layer
+     * 	 - State appliance considering the persistence layer
+     *
+     * The Engine must be used whenever personalization should be enabled by taking a certain persistence layer
+     * into account. Available controller implementations for the registration process are:
+     *
+     *
+     * 	 - {@link sap.m.p13n.SelectionController SelectionController}: Used to define a list of selectable entries
+     *
+     * 	 - {@link sap.m.p13n.SortController SortController}: Used to define a list of sortable properties
+     * 	 - {@link sap.m.p13n.GroupController GroupController}: Used to define a list of groupable properties
+     *
+     *
+     * Can be used in combination with `sap.ui.fl.variants.VariantManagement` to persist a state in variants
+     * using `sap.ui.fl` capabilities.
+     */
+    constructor();
+
     /**
      * Creates a new subclass of class sap.m.p13n.Engine with name `sClassName` and enriches it with the information
      * contained in `oClassInfo`.
      *
-     * `oClassInfo` might contain the same kind of information as described in {@link sap.m.p13n.AdaptationProvider.extend}.
+     * `oClassInfo` might contain the same kind of information as described in {@link sap.m.p13n.modules.AdaptationProvider.extend}.
      *
      * @returns Created class / constructor function
      */
-    extend(
+    static extend<T extends Record<string, unknown>>(
       /**
        * Name of the class being created
        */
@@ -64821,7 +65020,7 @@ declare module "sap/m/p13n/Engine" {
       /**
        * Object literal with information about the class
        */
-      oClassInfo?: object,
+      oClassInfo?: sap.ClassInfo<T, Engine>,
       /**
        * Constructor function for the metadata object; if not given, it defaults to the metadata implementation
        * used by this class
@@ -64833,7 +65032,7 @@ declare module "sap/m/p13n/Engine" {
      *
      * @returns Metadata object describing this class
      */
-    getMetadata(): Metadata;
+    static getMetadata(): Metadata;
     /**
      * @EXPERIMENTAL (since 1.104) - Please note that the API of this control is not yet finalized!
      *
@@ -64850,15 +65049,9 @@ declare module "sap/m/p13n/Engine" {
       /**
        * The state object
        */
-      oState: object,
-      /**
-       * Defines whether the state should be an additional delta of the current control state
-       */
-      bApplyAbsolute: boolean
+      oState: object
     ): Promise<any>;
     /**
-     * @EXPERIMENTAL (since 1.104) - Please note that the API of this control is not yet finalized!
-     *
      * Attaches an event handler to the `StateHandlerRegistry` class. The event handler is fired every time
      * a user triggers a personalization change for a control instance during runtime.
      *
@@ -64871,8 +65064,6 @@ declare module "sap/m/p13n/Engine" {
       fnStateEventHandler: Function
     ): this;
     /**
-     * @EXPERIMENTAL (since 1.104) - Please note that the API of this control is not yet finalized!
-     *
      * Unregisters a registered control. By unregistering a control the control is removed from the `Engine`
      * registry, and all instance-specific submodules, such as the registered controllers, are destroyed.
      */
@@ -64883,8 +65074,6 @@ declare module "sap/m/p13n/Engine" {
       oControl: Control
     ): void;
     /**
-     * @EXPERIMENTAL (since 1.104) - Please note that the API of this control is not yet finalized!
-     *
      * Removes a previously attached state change event handler from the `StateHandlerRegistry` class. The passed
      * parameters must match those used for registration with {@link sap.m.p13n.Engine#attachStateChange} beforehand.
      *
@@ -64896,9 +65085,18 @@ declare module "sap/m/p13n/Engine" {
        */
       fnStateEventHandler: Function
     ): this;
+
+    register(
+      /**
+       * The control instance to be registered for adaptation
+       */
+      oControl: Control,
+      /**
+       * The Engine registration configuration
+       */
+      oConfig: /* was: sap.m.p13n.EngineRegistrationConfig */ any
+    ): void;
     /**
-     * @EXPERIMENTAL (since 1.104) - Please note that the API of this control is not yet finalized!
-     *
      * This method can be used to trigger a reset to the provided control instance.
      *
      * @returns A Promise resolving once the reset is completed
@@ -64929,8 +65127,6 @@ declare module "sap/m/p13n/Engine" {
       oControl: object
     ): Promise<any>;
     /**
-     * @EXPERIMENTAL (since 1.104) - Please note that the API of this control is not yet finalized!
-     *
      * Opens the personalization dialog.
      *
      * @returns Promise resolving in the `sap.m.p13n.Popup` instance
@@ -64972,21 +65168,6 @@ declare module "sap/m/p13n/Engine" {
       }
     ): Promise<any>;
   }
-  const Engine: Engine;
-  export default Engine;
-
-  /**
-   * @EXPERIMENTAL (since 1.104) - Please note that the API of this control is not yet finalized!
-   *
-   * The central registration for personalization functionality. The registration is a precondition for using
-   * `Engine` functionality for a control instance. Once the control instance has been registered, it can
-   * be passed to the related `Engine` methods that always expect a control instance as parameter. Only registered
-   * control instances can be used for personalization through the `Engine`.
-   */
-  export type EngineRegistrationConfig = (
-    oControl: Control,
-    oConfig: EngineRegistrationConfig
-  ) => object;
 }
 
 declare module "sap/m/p13n/GroupController" {
@@ -64996,7 +65177,6 @@ declare module "sap/m/p13n/GroupController" {
 
   /**
    * @SINCE 1.104
-   * @EXPERIMENTAL
    *
    * The `GroupController` entity serves as a base class to create group-specific personalization implementations.
    */
@@ -65046,8 +65226,6 @@ declare module "sap/m/p13n/GroupPanel" {
   };
 
   /**
-   * @EXPERIMENTAL (since 1.104) - Please note that the API of this control is not yet finalized!
-   *
    * This control can be used to customize personalization content for grouping for an associated control
    * instance.
    */
@@ -65197,6 +65375,50 @@ declare module "sap/m/p13n/GroupPanel" {
   }
 }
 
+declare module "sap/m/p13n/MetadataHelper" {
+  import BaseObject from "sap/ui/base/Object";
+
+  import Metadata from "sap/ui/base/Metadata";
+
+  export default class MetadataHelper extends BaseObject {
+    /**
+     * The `MetadataHelper` entity offers utility functionality for providing service metadata during the `Engine#register`
+     * process.
+     */
+    constructor();
+
+    /**
+     * Creates a new subclass of class sap.m.p13n.MetadataHelper with name `sClassName` and enriches it with
+     * the information contained in `oClassInfo`.
+     *
+     * `oClassInfo` might contain the same kind of information as described in {@link sap.ui.base.Object.extend}.
+     *
+     * @returns Created class / constructor function
+     */
+    static extend<T extends Record<string, unknown>>(
+      /**
+       * Name of the class being created
+       */
+      sClassName: string,
+      /**
+       * Object literal with information about the class
+       */
+      oClassInfo?: sap.ClassInfo<T, MetadataHelper>,
+      /**
+       * Constructor function for the metadata object; if not given, it defaults to the metadata implementation
+       * used by this class
+       */
+      FNMetaImpl?: Function
+    ): Function;
+    /**
+     * Returns a metadata object for class sap.m.p13n.MetadataHelper.
+     *
+     * @returns Metadata object describing this class
+     */
+    static getMetadata(): Metadata;
+  }
+}
+
 declare module "sap/m/p13n/Popup" {
   import { default as Control, $ControlSettings } from "sap/ui/core/Control";
 
@@ -65217,7 +65439,6 @@ declare module "sap/m/p13n/Popup" {
 
   /**
    * @SINCE 1.97
-   * @EXPERIMENTAL (since 1.97)
    *
    * This control can be used to show personalization-related content in different popup controls.
    */
@@ -65660,8 +65881,6 @@ declare module "sap/m/p13n/SelectionController" {
   import Metadata from "sap/ui/base/Metadata";
 
   /**
-   * @EXPERIMENTAL (since 1.104) - Please note that the API of this control is not yet finalized!
-   *
    * The `SelectionController` entity serves as a base class to create control-specific personalization implementations.
    */
   export default class SelectionController extends BaseObject {
@@ -65733,7 +65952,6 @@ declare module "sap/m/p13n/SelectionPanel" {
 
   /**
    * @SINCE 1.96
-   * @EXPERIMENTAL (since 1.96)
    *
    * This control can be used to customize personalization content for adding/removing items for an associated
    * control instance.
@@ -65836,6 +66054,9 @@ declare module "sap/m/p13n/SelectionPanel" {
      * An optional callback that may be used to display additional custom content in each selectable item. This
      * factory can be toggled by executing the {@link sap.m.p13n.SelectionPanel#showFactory} method.
      *
+     * **Note:**: The `getIdForLabel` method can be imlplemented on the returned control instance to return
+     * a focusable children control to provide the `labelFor` reference for the associated text.
+     *
      * @returns Value of property `itemFactory`
      */
     getItemFactory(): Function;
@@ -65917,6 +66138,9 @@ declare module "sap/m/p13n/SelectionPanel" {
      *
      * An optional callback that may be used to display additional custom content in each selectable item. This
      * factory can be toggled by executing the {@link sap.m.p13n.SelectionPanel#showFactory} method.
+     *
+     * **Note:**: The `getIdForLabel` method can be imlplemented on the returned control instance to return
+     * a focusable children control to provide the `labelFor` reference for the associated text.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -66007,25 +66231,26 @@ declare module "sap/m/p13n/SelectionPanel" {
     /**
      * An optional callback that may be used to display additional custom content in each selectable item. This
      * factory can be toggled by executing the {@link sap.m.p13n.SelectionPanel#showFactory} method.
+     *
+     * **Note:**: The `getIdForLabel` method can be imlplemented on the returned control instance to return
+     * a focusable children control to provide the `labelFor` reference for the associated text.
      */
     itemFactory?: Function | PropertyBindingInfo | `{${string}}`;
   }
 }
 
 declare module "sap/m/p13n/SortController" {
-  import BaseObject from "sap/ui/base/Object";
+  import SelectionController from "sap/m/p13n/SelectionController";
 
   import Control from "sap/ui/core/Control";
 
   import Metadata from "sap/ui/base/Metadata";
 
   /**
-   * @EXPERIMENTAL (since 1.104) - Please note that the API of this control is not yet finalized!
-   *
    * The `SortController` entity serves as a base class to create personalization implementations that are
    * specific to sorting.
    */
-  export default class SortController extends BaseObject {
+  export default class SortController extends SelectionController {
     /**
      * Constructor for a new `SortController`.
      */
@@ -66049,7 +66274,7 @@ declare module "sap/m/p13n/SortController" {
      * Creates a new subclass of class sap.m.p13n.SortController with name `sClassName` and enriches it with
      * the information contained in `oClassInfo`.
      *
-     * `oClassInfo` might contain the same kind of information as described in {@link sap.ui.base.Object.extend}.
+     * `oClassInfo` might contain the same kind of information as described in {@link sap.m.p13n.SelectionController.extend}.
      *
      * @returns Created class / constructor function
      */
@@ -66106,7 +66331,6 @@ declare module "sap/m/p13n/SortPanel" {
 
   /**
    * @SINCE 1.96
-   * @EXPERIMENTAL (since 1.96)
    *
    * This control can be used to customize personalization content for sorting for an associated control instance.
    */
@@ -70865,6 +71089,8 @@ declare module "sap/m/P13nItem" {
      */
     getDescription(): string;
     /**
+     * @SINCE 1.52
+     *
      * Gets current value of property {@link #getFormatSettings formatSettings}.
      *
      * A JSON object containing the formatSettings which will be used to pass additional type/format settings
@@ -70990,6 +71216,8 @@ declare module "sap/m/P13nItem" {
      */
     getType(): string;
     /**
+     * @SINCE 1.56
+     *
      * Gets current value of property {@link #getTypeInstance typeInstance}.
      *
      * data type instance of the column. Can be used instead of the type, precision, scale and formatSettings
@@ -71075,6 +71303,8 @@ declare module "sap/m/P13nItem" {
       sDescription?: string
     ): this;
     /**
+     * @SINCE 1.52
+     *
      * Sets a new value for property {@link #getFormatSettings formatSettings}.
      *
      * A JSON object containing the formatSettings which will be used to pass additional type/format settings
@@ -71284,6 +71514,8 @@ declare module "sap/m/P13nItem" {
       sType?: string
     ): this;
     /**
+     * @SINCE 1.56
+     *
      * Sets a new value for property {@link #getTypeInstance typeInstance}.
      *
      * data type instance of the column. Can be used instead of the type, precision, scale and formatSettings
@@ -71371,6 +71603,8 @@ declare module "sap/m/P13nItem" {
     type?: string | PropertyBindingInfo;
 
     /**
+     * @SINCE 1.56
+     *
      * data type instance of the column. Can be used instead of the type, precision, scale and formatSettings
      * properties
      */
@@ -71383,6 +71617,8 @@ declare module "sap/m/P13nItem" {
     precision?: string | PropertyBindingInfo;
 
     /**
+     * @SINCE 1.52
+     *
      * A JSON object containing the formatSettings which will be used to pass additional type/format settings
      * for the entered value. if type==time or date or datetime the object will be used for the DateFormatter,
      * TimeFormatter or DateTimeFormatter
@@ -76179,6 +76415,8 @@ declare module "sap/m/PlanningCalendar" {
     GroupAppointmentsMode,
   } from "sap/ui/unified/library";
 
+  import CalendarWeekNumbering from "sap/ui/core/date/CalendarWeekNumbering";
+
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
   import CalendarType from "sap/ui/core/CalendarType";
@@ -76990,6 +77228,19 @@ declare module "sap/m/PlanningCalendar" {
      */
     getBuiltInViews(): string[];
     /**
+     * @SINCE 1.110.0
+     *
+     * Gets current value of property {@link #getCalendarWeekNumbering calendarWeekNumbering}.
+     *
+     * If set, the calendar week numbering is used for display. If not set, the calendar week numbering of the
+     * global configuration is used.
+     *
+     * @returns Value of property `calendarWeekNumbering`
+     */
+    getCalendarWeekNumbering():
+      | CalendarWeekNumbering
+      | keyof typeof CalendarWeekNumbering;
+    /**
      * @SINCE 1.54
      *
      * Getter for custom appointments sorter (if any).
@@ -77125,8 +77376,9 @@ declare module "sap/m/PlanningCalendar" {
      *
      * Gets current value of property {@link #getSecondaryCalendarType secondaryCalendarType}.
      *
-     * If set, the days are also displayed in this calendar type If not set, the dates are only displayed in
-     * the primary calendar type
+     * If set, the days are also represented in this calendar type. If not set, the dates are only represented
+     * in the primary calendar type. Note: The second calendar type won't be represented in the DOM when this
+     * property is not set explicitly.
      *
      * @returns Value of property `secondaryCalendarType`
      */
@@ -77646,6 +77898,26 @@ declare module "sap/m/PlanningCalendar" {
        * New value for property `builtInViews`
        */
       sBuiltInViews?: string[]
+    ): this;
+    /**
+     * @SINCE 1.110.0
+     *
+     * Sets a new value for property {@link #getCalendarWeekNumbering calendarWeekNumbering}.
+     *
+     * If set, the calendar week numbering is used for display. If not set, the calendar week numbering of the
+     * global configuration is used.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setCalendarWeekNumbering(
+      /**
+       * New value for property `calendarWeekNumbering`
+       */
+      sCalendarWeekNumbering?:
+        | CalendarWeekNumbering
+        | keyof typeof CalendarWeekNumbering
     ): this;
     /**
      * @SINCE 1.54
@@ -78234,6 +78506,17 @@ declare module "sap/m/PlanningCalendar" {
     firstDayOfWeek?: int | PropertyBindingInfo | `{${string}}`;
 
     /**
+     * @SINCE 1.110.0
+     *
+     * If set, the calendar week numbering is used for display. If not set, the calendar week numbering of the
+     * global configuration is used.
+     */
+    calendarWeekNumbering?:
+      | (CalendarWeekNumbering | keyof typeof CalendarWeekNumbering)
+      | PropertyBindingInfo
+      | `{${string}}`;
+
+    /**
      * @SINCE 1.108.0
      *
      * If set, the calendar type is used for display. If not set, the calendar type of the global configuration
@@ -78247,8 +78530,9 @@ declare module "sap/m/PlanningCalendar" {
     /**
      * @SINCE 1.109.0
      *
-     * If set, the days are also displayed in this calendar type If not set, the dates are only displayed in
-     * the primary calendar type
+     * If set, the days are also represented in this calendar type. If not set, the dates are only represented
+     * in the primary calendar type. Note: The second calendar type won't be represented in the DOM when this
+     * property is not set explicitly.
      */
     secondaryCalendarType?:
       | (CalendarType | keyof typeof CalendarType)
@@ -80781,6 +81065,378 @@ declare module "sap/m/plugins/ColumnResizer" {
   }
 }
 
+declare module "sap/m/plugins/CopyProvider" {
+  import { default as UI5Element, $ElementSettings } from "sap/ui/core/Element";
+
+  import Event from "sap/ui/base/Event";
+
+  import ElementMetadata from "sap/ui/core/ElementMetadata";
+
+  import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
+
+  /**
+   * @SINCE 1.110
+   *
+   * Provides copy to clipboard capabilities for the selected rows of the table. This plugin can copy individual
+   * cells if the {@link sap.m.plugins.CellSelector CellSelector} plugin is also enabled for that table.
+   *
+   *
+   * **Note:** If a `sap.ui.table.Table` control is used together with server-side models, the {@link sap.ui.table.plugins.MultiSelectionPlugin
+   * MultiSelectionPlugin} must be set for that table to make this plugin work property with range selections.
+   * See also the {@link sap.ui.table.plugins.MultiSelectionPlugin#getLimit limit} property of the `MultiSelectionPlugin`.
+   *  **Note:** This plugin requires a secure origin, either HTTPS or localhost, in order to access the browser's
+   * clipboard API. For more information, see {@link https://w3c.github.io/webappsec-secure-contexts/}.
+   */
+  export default class CopyProvider extends UI5Element {
+    /**
+     * Constructor for a new CopyProvider plugin that can be used to copy table rows to the clipboard.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor(
+      /**
+       * Initial settings for the `CopyProvider`
+       */
+      mSettings?: $CopyProviderSettings
+    );
+    /**
+     * Constructor for a new CopyProvider plugin that can be used to copy table rows to the clipboard.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor(
+      /**
+       * ID for the new `CopyProvider`, generated automatically if no ID is given
+       */
+      sId?: string,
+      /**
+       * Initial settings for the `CopyProvider`
+       */
+      mSettings?: $CopyProviderSettings
+    );
+
+    /**
+     * Creates a new subclass of class sap.m.plugins.CopyProvider with name `sClassName` and enriches it with
+     * the information contained in `oClassInfo`.
+     *
+     * `oClassInfo` might contain the same kind of information as described in {@link sap.ui.core.Element.extend}.
+     *
+     * @returns Created class / constructor function
+     */
+    static extend<T extends Record<string, unknown>>(
+      /**
+       * Name of the class being created
+       */
+      sClassName: string,
+      /**
+       * Object literal with information about the class
+       */
+      oClassInfo?: sap.ClassInfo<T, CopyProvider>,
+      /**
+       * Constructor function for the metadata object; if not given, it defaults to the metadata implementation
+       * used by this class
+       */
+      FNMetaImpl?: Function
+    ): Function;
+    /**
+     * Returns a metadata object for class sap.m.plugins.CopyProvider.
+     *
+     * @returns Metadata object describing this class
+     */
+    static getMetadata(): ElementMetadata;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:copy copy} event of this `sap.m.plugins.CopyProvider`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.plugins.CopyProvider` itself.
+     *
+     * This event is fired if there is a selection, and the user triggers the copy action.
+     *
+     * This can be done with the standard paste keyboard shortcut when the focus is on a selected row or cell.
+     * Also the {@link #copySelectionData} API can be called, for example, from the press handler of a copy
+     * button in a table toolbar to start the copy action synthetically, which might cause this event to be
+     * fired. To avoid writing the selection to the clipboard, call `preventDefault` on the event instance.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachCopy(
+      /**
+       * An application-specific payload object that will be passed to the event handler along with the event
+       * object when firing the event
+       */
+      oData: object,
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.plugins.CopyProvider` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:copy copy} event of this `sap.m.plugins.CopyProvider`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.plugins.CopyProvider` itself.
+     *
+     * This event is fired if there is a selection, and the user triggers the copy action.
+     *
+     * This can be done with the standard paste keyboard shortcut when the focus is on a selected row or cell.
+     * Also the {@link #copySelectionData} API can be called, for example, from the press handler of a copy
+     * button in a table toolbar to start the copy action synthetically, which might cause this event to be
+     * fired. To avoid writing the selection to the clipboard, call `preventDefault` on the event instance.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachCopy(
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.plugins.CopyProvider` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Writes the selection data to the system clipboard and returns a `Promise` which resolves once the clipboard's
+     * content has been updated.
+     *
+     * **Note: ** The user has to interact with the page or a UI element when this API gets called.
+     *
+     * @returns A `Promise` that is resolved after the selection data has been written to the clipboard
+     */
+    copySelectionData(
+      /**
+       * Whether the `copy` event should be triggered or not
+       */
+      bFireCopyEvent?: boolean
+    ): Promise<any>;
+    /**
+     * Detaches event handler `fnFunction` from the {@link #event:copy copy} event of this `sap.m.plugins.CopyProvider`.
+     *
+     * The passed function and listener object must match the ones used for event registration.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    detachCopy(
+      /**
+       * The function to be called, when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object on which the given function had to be called
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Fires event {@link #event:copy copy} to attached listeners.
+     *
+     * Listeners may prevent the default action of this event by calling the `preventDefault` method on the
+     * event object. The return value of this method indicates whether the default action should be executed.
+     *
+     * @returns Whether or not to prevent the default action
+     */
+    fireCopy(
+      /**
+       * Parameters to pass along with the event
+       */
+      mParameters?: {
+        /**
+         * Two-dimensional mutable array of selection data to be copied to the clipboard. The first dimension represents
+         * the selected rows, and the second dimension represents the cells of the selected rows.
+         */
+        data?: any[][];
+      }
+    ): boolean;
+    /**
+     * Gets current value of property {@link #getCopySparse copySparse}.
+     *
+     * Determines whether unselected rows that are located between the selected rows are copied to the clipboard
+     * as an empty row.
+     *
+     * This can be useful for maintaining the original structure of the data when it is pasted into a new location
+     * (e.g. spreadsheets).
+     *
+     * Default value is `false`.
+     *
+     * @returns Value of property `copySparse`
+     */
+    getCopySparse(): boolean;
+    /**
+     * Gets current value of property {@link #getExcludeContext excludeContext}.
+     *
+     * Defines a {@link sap.m.plugins.CopyProvider~excludeContextHandler callback function} which gets called
+     * to exclude certain contexts from being copied to the clipboard.
+     *
+     * This callback function gets called with the binding context or the row instance if there is no binding.
+     * Return `true` to exclude the context, `false` otherwise.
+     *
+     * @returns Value of property `excludeContext`
+     */
+    getExcludeContext(): Function;
+    /**
+     * Gets current value of property {@link #getExtractData extractData}.
+     *
+     * Defines a {@link sap.m.plugins.CopyProvider~extractDataHandler callback function} that gets called for
+     * each selected cell to extract the cell data that is copied to the clipboard.
+     *
+     * The callback function gets called with the binding context of the selected row and the column instance
+     * parameters.
+     *  For the `sap.ui.table.Table` control, the row context parameter can also be the context of an unselectable
+     * row in case of a range selection, for example the context of grouping or sub-total row.
+     *  For the `sap.m.Table` control, if the `items` aggregation of the table is not bound then the callback
+     * function gets called with the row instance instead of the binding context.
+     *  The callback function must return the cell data that is then stringified and copied to the clipboard.
+     *  If an array is returned from the callback function, then each array values will be copied as a separate
+     * cell into the clipboard.
+     *  If a column should not be copied to the clipboard, then the callback function must return `undefined`
+     * or `null` for each cell of the same column.
+     *
+     *  **Note:** This property is mandatory to make the `CopyProvider` plugin work, and it must be set in the
+     * constructor.
+     *
+     * @returns Value of property `extractData`
+     */
+    getExtractData(): Function;
+    /**
+     * Returns the extracted selection data as a two-dimensional array. This includes individual cell selections
+     * if the {@link sap.m.plugins.CellSelector CellSelector} plugin is also enabled for the table. **Note:
+     * ** The returned array might be a sparse array if the {@link #getCopySparse copySparse} property is `true`.
+     *
+     * @returns Two-dimensional extracted data from the selection.
+     */
+    getSelectionData(): any[][];
+    /**
+     * Sets a new value for property {@link #getCopySparse copySparse}.
+     *
+     * Determines whether unselected rows that are located between the selected rows are copied to the clipboard
+     * as an empty row.
+     *
+     * This can be useful for maintaining the original structure of the data when it is pasted into a new location
+     * (e.g. spreadsheets).
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `false`.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setCopySparse(
+      /**
+       * New value for property `copySparse`
+       */
+      bCopySparse?: boolean
+    ): this;
+    /**
+     * Sets a new value for property {@link #getExcludeContext excludeContext}.
+     *
+     * Defines a {@link sap.m.plugins.CopyProvider~excludeContextHandler callback function} which gets called
+     * to exclude certain contexts from being copied to the clipboard.
+     *
+     * This callback function gets called with the binding context or the row instance if there is no binding.
+     * Return `true` to exclude the context, `false` otherwise.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setExcludeContext(
+      /**
+       * New value for property `excludeContext`
+       */
+      fnExcludeContext: Function
+    ): this;
+    /**
+     * Sets a new value for property {@link #getExtractData extractData}.
+     *
+     * Defines a {@link sap.m.plugins.CopyProvider~extractDataHandler callback function} that gets called for
+     * each selected cell to extract the cell data that is copied to the clipboard.
+     *
+     * The callback function gets called with the binding context of the selected row and the column instance
+     * parameters.
+     *  For the `sap.ui.table.Table` control, the row context parameter can also be the context of an unselectable
+     * row in case of a range selection, for example the context of grouping or sub-total row.
+     *  For the `sap.m.Table` control, if the `items` aggregation of the table is not bound then the callback
+     * function gets called with the row instance instead of the binding context.
+     *  The callback function must return the cell data that is then stringified and copied to the clipboard.
+     *  If an array is returned from the callback function, then each array values will be copied as a separate
+     * cell into the clipboard.
+     *  If a column should not be copied to the clipboard, then the callback function must return `undefined`
+     * or `null` for each cell of the same column.
+     *
+     *  **Note:** This property is mandatory to make the `CopyProvider` plugin work, and it must be set in the
+     * constructor.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setExtractData(
+      /**
+       * New value for property `extractData`
+       */
+      fnExtractData: Function
+    ): this;
+  }
+
+  export interface $CopyProviderSettings extends $ElementSettings {
+    /**
+     * Defines a {@link sap.m.plugins.CopyProvider~extractDataHandler callback function} that gets called for
+     * each selected cell to extract the cell data that is copied to the clipboard.
+     *
+     * The callback function gets called with the binding context of the selected row and the column instance
+     * parameters.
+     *  For the `sap.ui.table.Table` control, the row context parameter can also be the context of an unselectable
+     * row in case of a range selection, for example the context of grouping or sub-total row.
+     *  For the `sap.m.Table` control, if the `items` aggregation of the table is not bound then the callback
+     * function gets called with the row instance instead of the binding context.
+     *  The callback function must return the cell data that is then stringified and copied to the clipboard.
+     *  If an array is returned from the callback function, then each array values will be copied as a separate
+     * cell into the clipboard.
+     *  If a column should not be copied to the clipboard, then the callback function must return `undefined`
+     * or `null` for each cell of the same column.
+     *
+     *  **Note:** This property is mandatory to make the `CopyProvider` plugin work, and it must be set in the
+     * constructor.
+     */
+    extractData?: Function | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * Determines whether unselected rows that are located between the selected rows are copied to the clipboard
+     * as an empty row.
+     *
+     * This can be useful for maintaining the original structure of the data when it is pasted into a new location
+     * (e.g. spreadsheets).
+     */
+    copySparse?: boolean | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * Defines a {@link sap.m.plugins.CopyProvider~excludeContextHandler callback function} which gets called
+     * to exclude certain contexts from being copied to the clipboard.
+     *
+     * This callback function gets called with the binding context or the row instance if there is no binding.
+     * Return `true` to exclude the context, `false` otherwise.
+     */
+    excludeContext?: Function | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * This event is fired if there is a selection, and the user triggers the copy action.
+     *
+     * This can be done with the standard paste keyboard shortcut when the focus is on a selected row or cell.
+     * Also the {@link #copySelectionData} API can be called, for example, from the press handler of a copy
+     * button in a table toolbar to start the copy action synthetically, which might cause this event to be
+     * fired. To avoid writing the selection to the clipboard, call `preventDefault` on the event instance.
+     */
+    copy?: (oEvent: Event) => void;
+  }
+}
+
 declare module "sap/m/plugins/DataStateIndicator" {
   import { default as UI5Element, $ElementSettings } from "sap/ui/core/Element";
 
@@ -83180,6 +83836,7 @@ declare module "sap/m/ProgressIndicator" {
   import {
     IFormContent,
     ID,
+    AccessibilityInfo,
     CSSSize,
     ValueState,
     TextDirection,
@@ -83294,9 +83951,9 @@ declare module "sap/m/ProgressIndicator" {
      * See:
      * 	sap.ui.core.Control#getAccessibilityInfo
      *
-     * @returns The `sap.m.ProgressIndicator` accessibility information
+     * @returns The object contains the accessibility information of `sap.m.ProgressIndicator`
      */
-    getAccessibilityInfo(): object;
+    getAccessibilityInfo(): AccessibilityInfo;
     /**
      * @SINCE 1.69
      *
@@ -85889,7 +86546,11 @@ declare module "sap/m/QuickViewPage" {
      *
      * @returns Value of property `crossAppNavCallback`
      */
-    getCrossAppNavCallback(): object;
+    getCrossAppNavCallback(): () => {
+      target: object;
+
+      params: object;
+    };
     /**
      * Gets current value of property {@link #getDescription description}.
      *
@@ -86034,7 +86695,7 @@ declare module "sap/m/QuickViewPage" {
       oAvatar: Avatar
     ): this;
     /**
-     * Sets a new value for property {@link #getCrossAppNavCallback crossAppNavCallback}.
+     * Sets a new value for property {@link #setCrossAppNavCallback crossAppNavCallback}.
      *
      * Specifies the application which provides target and param configuration for cross-application navigation
      * from the 'page header'.
@@ -86047,7 +86708,11 @@ declare module "sap/m/QuickViewPage" {
       /**
        * New value for property `crossAppNavCallback`
        */
-      oCrossAppNavCallback: object
+      oCrossAppNavCallback?: () => {
+        target: object;
+
+        params: object;
+      }
     ): this;
     /**
      * Sets a new value for property {@link #getDescription description}.
@@ -86266,6 +86931,7 @@ declare module "sap/m/RadioButton" {
   import {
     IFormContent,
     ID,
+    AccessibilityInfo,
     TextAlign,
     TextDirection,
     ValueState,
@@ -86311,8 +86977,13 @@ declare module "sap/m/RadioButton" {
    * to a new group and then `button2` is added to the same group, their TAB order and position in this group
    * will be `button1, button3, button2`.
    */
-  export default class RadioButton extends Control implements IFormContent {
+  export default class RadioButton
+    extends Control
+    implements
+      IFormContent,
+      /* was: sap.m.IToolbarInteractiveControl */ Object {
     __implements__sap_ui_core_IFormContent: boolean;
+    __implements__sap_m_IToolbarInteractiveControl: boolean;
     /**
      * Constructor for a new RadioButton.
      *
@@ -86496,7 +87167,7 @@ declare module "sap/m/RadioButton" {
      *
      * @returns The `sap.m.RadioButton` accessibility information
      */
-    getAccessibilityInfo(): object;
+    getAccessibilityInfo(): AccessibilityInfo;
     /**
      * Gets current value of property {@link #getActiveHandling activeHandling}.
      *
@@ -86643,7 +87314,7 @@ declare module "sap/m/RadioButton" {
       /**
        * provides information for the event
        */
-      oEvent: object
+      oEvent: jQuery.Event
     ): void;
     /**
      * Removes all the controls in the association named {@link #getAriaDescribedBy ariaDescribedBy}.
@@ -91225,9 +91896,13 @@ declare module "sap/m/SearchField" {
    */
   export default class SearchField
     extends Control
-    implements IFormContent, IShellBar {
+    implements
+      IFormContent,
+      IShellBar,
+      /* was: sap.m.IToolbarInteractiveControl */ Object {
     __implements__sap_ui_core_IFormContent: boolean;
     __implements__sap_f_IShellBar: boolean;
+    __implements__sap_m_IToolbarInteractiveControl: boolean;
     /**
      * Constructor for a new SearchField.
      *
@@ -91730,8 +92405,9 @@ declare module "sap/m/SearchField" {
      *
      * Gets current value of property {@link #getEnableSuggestions enableSuggestions}.
      *
-     * If true, a `suggest` event is fired when user types in the input and when the input is focused. On a
-     * phone device, a full screen dialog with suggestions is always shown even if the suggestions list is empty.
+     * If `true`, a `suggest` event is fired when user types in the input and when the input is focused. On
+     * a phone device, a full screen dialog with suggestions is always shown even if the suggestions list is
+     * empty.
      *
      * Default value is `false`.
      *
@@ -91768,6 +92444,7 @@ declare module "sap/m/SearchField" {
     getPopupAnchorDomRef(): Element;
     /**
      * @SINCE 1.16
+     * @deprecated (since 1.110.0)
      *
      * Gets current value of property {@link #getRefreshButtonTooltip refreshButtonTooltip}.
      *
@@ -91785,7 +92462,7 @@ declare module "sap/m/SearchField" {
      * Gets current value of property {@link #getSelectOnFocus selectOnFocus}.
      *
      * Normally, search text is selected for copy when the SearchField is focused by keyboard navigation. If
-     * an application re-renders the SearchField during the liveChange event, set this property to false to
+     * an application re-renders the SearchField during the liveChange event, set this property to `false` to
      * disable text selection by focus.
      *
      * Default value is `true`.
@@ -91798,7 +92475,7 @@ declare module "sap/m/SearchField" {
      *
      * Gets current value of property {@link #getShowMagnifier showMagnifier}.
      *
-     * Set to false to hide the magnifier icon.
+     * Set to `false` to hide the magnifier icon.
      *
      * Default value is `true`.
      *
@@ -91810,8 +92487,10 @@ declare module "sap/m/SearchField" {
      *
      * Gets current value of property {@link #getShowRefreshButton showRefreshButton}.
      *
-     * Set to true to display a refresh button in place of the search icon. By pressing the refresh button or
-     * F5 key on keyboard, the user can reload the results list without changing the search string.
+     * Set to `true` to display a refresh button in place of the search icon. By pressing the refresh button
+     * or F5 key on keyboard, the user can reload the results list without changing the search string. Note:
+     * if "showSearchButton" property is set to `false`, both the search and refresh buttons are not displayed
+     * even if the "showRefreshButton" property is true.
      *
      * Default value is `false`.
      *
@@ -91823,8 +92502,8 @@ declare module "sap/m/SearchField" {
      *
      * Gets current value of property {@link #getShowSearchButton showSearchButton}.
      *
-     * Set to true to show the search button with the magnifier icon. If false, both the search and refresh
-     * buttons are not displayed even if the "showRefreshButton" property is true.
+     * Set to `true` to show the search button with the magnifier icon. If `false`, both the search and refresh
+     * buttons are not displayed even if the "showRefreshButton" property is `true`.
      *
      * Default value is `true`.
      *
@@ -91982,8 +92661,9 @@ declare module "sap/m/SearchField" {
      *
      * Sets a new value for property {@link #getEnableSuggestions enableSuggestions}.
      *
-     * If true, a `suggest` event is fired when user types in the input and when the input is focused. On a
-     * phone device, a full screen dialog with suggestions is always shown even if the suggestions list is empty.
+     * If `true`, a `suggest` event is fired when user types in the input and when the input is focused. On
+     * a phone device, a full screen dialog with suggestions is always shown even if the suggestions list is
+     * empty.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -92033,6 +92713,7 @@ declare module "sap/m/SearchField" {
     ): this;
     /**
      * @SINCE 1.16
+     * @deprecated (since 1.110.0)
      *
      * Sets a new value for property {@link #getRefreshButtonTooltip refreshButtonTooltip}.
      *
@@ -92057,7 +92738,7 @@ declare module "sap/m/SearchField" {
      * Sets a new value for property {@link #getSelectOnFocus selectOnFocus}.
      *
      * Normally, search text is selected for copy when the SearchField is focused by keyboard navigation. If
-     * an application re-renders the SearchField during the liveChange event, set this property to false to
+     * an application re-renders the SearchField during the liveChange event, set this property to `false` to
      * disable text selection by focus.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
@@ -92077,7 +92758,7 @@ declare module "sap/m/SearchField" {
      *
      * Sets a new value for property {@link #getShowMagnifier showMagnifier}.
      *
-     * Set to false to hide the magnifier icon.
+     * Set to `false` to hide the magnifier icon.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -92096,8 +92777,10 @@ declare module "sap/m/SearchField" {
      *
      * Sets a new value for property {@link #getShowRefreshButton showRefreshButton}.
      *
-     * Set to true to display a refresh button in place of the search icon. By pressing the refresh button or
-     * F5 key on keyboard, the user can reload the results list without changing the search string.
+     * Set to `true` to display a refresh button in place of the search icon. By pressing the refresh button
+     * or F5 key on keyboard, the user can reload the results list without changing the search string. Note:
+     * if "showSearchButton" property is set to `false`, both the search and refresh buttons are not displayed
+     * even if the "showRefreshButton" property is true.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -92116,8 +92799,8 @@ declare module "sap/m/SearchField" {
      *
      * Sets a new value for property {@link #getShowSearchButton showSearchButton}.
      *
-     * Set to true to show the search button with the magnifier icon. If false, both the search and refresh
-     * buttons are not displayed even if the "showRefreshButton" property is true.
+     * Set to `true` to show the search button with the magnifier icon. If `false`, both the search and refresh
+     * buttons are not displayed even if the "showRefreshButton" property is `true`.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -92240,20 +92923,23 @@ declare module "sap/m/SearchField" {
     /**
      * @deprecated (since 1.16.0) - This parameter is deprecated. Use "showSearchButton" instead.
      *
-     * Set to false to hide the magnifier icon.
+     * Set to `false` to hide the magnifier icon.
      */
     showMagnifier?: boolean | PropertyBindingInfo | `{${string}}`;
 
     /**
      * @SINCE 1.16
      *
-     * Set to true to display a refresh button in place of the search icon. By pressing the refresh button or
-     * F5 key on keyboard, the user can reload the results list without changing the search string.
+     * Set to `true` to display a refresh button in place of the search icon. By pressing the refresh button
+     * or F5 key on keyboard, the user can reload the results list without changing the search string. Note:
+     * if "showSearchButton" property is set to `false`, both the search and refresh buttons are not displayed
+     * even if the "showRefreshButton" property is true.
      */
     showRefreshButton?: boolean | PropertyBindingInfo | `{${string}}`;
 
     /**
      * @SINCE 1.16
+     * @deprecated (since 1.110.0)
      *
      * Tooltip text of the refresh button. If it is not set, the Default tooltip text is the word "Refresh"
      * in the current local language (if supported) or in English. Tooltips are not displayed on touch devices.
@@ -92263,16 +92949,17 @@ declare module "sap/m/SearchField" {
     /**
      * @SINCE 1.23
      *
-     * Set to true to show the search button with the magnifier icon. If false, both the search and refresh
-     * buttons are not displayed even if the "showRefreshButton" property is true.
+     * Set to `true` to show the search button with the magnifier icon. If `false`, both the search and refresh
+     * buttons are not displayed even if the "showRefreshButton" property is `true`.
      */
     showSearchButton?: boolean | PropertyBindingInfo | `{${string}}`;
 
     /**
      * @SINCE 1.34
      *
-     * If true, a `suggest` event is fired when user types in the input and when the input is focused. On a
-     * phone device, a full screen dialog with suggestions is always shown even if the suggestions list is empty.
+     * If `true`, a `suggest` event is fired when user types in the input and when the input is focused. On
+     * a phone device, a full screen dialog with suggestions is always shown even if the suggestions list is
+     * empty.
      */
     enableSuggestions?: boolean | PropertyBindingInfo | `{${string}}`;
 
@@ -92282,7 +92969,7 @@ declare module "sap/m/SearchField" {
      * of a focused search field is restored after re-rendering automatically.
      *
      * Normally, search text is selected for copy when the SearchField is focused by keyboard navigation. If
-     * an application re-renders the SearchField during the liveChange event, set this property to false to
+     * an application re-renders the SearchField during the liveChange event, set this property to `false` to
      * disable text selection by focus.
      */
     selectOnFocus?: boolean | PropertyBindingInfo | `{${string}}`;
@@ -92353,6 +93040,7 @@ declare module "sap/m/SegmentedButton" {
     ID,
     URI,
     TextDirection,
+    AccessibilityInfo,
     CSSSize,
   } from "sap/ui/core/library";
 
@@ -92382,9 +93070,13 @@ declare module "sap/m/SegmentedButton" {
    */
   export default class SegmentedButton
     extends Control
-    implements IFormContent, IOverflowToolbarContent {
+    implements
+      IFormContent,
+      IOverflowToolbarContent,
+      /* was: sap.m.IToolbarInteractiveControl */ Object {
     __implements__sap_ui_core_IFormContent: boolean;
     __implements__sap_m_IOverflowToolbarContent: boolean;
+    __implements__sap_m_IToolbarInteractiveControl: boolean;
     /**
      * Constructor for a new `SegmentedButton`.
      *
@@ -92760,7 +93452,7 @@ declare module "sap/m/SegmentedButton" {
      *
      * @returns Current accessibility state of the control
      */
-    getAccessibilityInfo(): object;
+    getAccessibilityInfo(): AccessibilityInfo;
     /**
      * Returns array of IDs of the elements which are the current targets of the association {@link #getAriaDescribedBy
      * ariaDescribedBy}.
@@ -93427,6 +94119,7 @@ declare module "sap/m/Select" {
     IFormContent,
     ISemanticFormContent,
     ID,
+    AccessibilityInfo,
     URI,
     CSSSize,
     TextAlign,
@@ -93437,6 +94130,7 @@ declare module "sap/m/Select" {
   import {
     IOverflowToolbarContent,
     SelectColumnRatio,
+    OverflowToolbarConfig,
     SelectType,
   } from "sap/m/library";
 
@@ -93462,10 +94156,12 @@ declare module "sap/m/Select" {
       IFormContent,
       ISemanticFormContent,
       IOverflowToolbarContent,
+      /* was: sap.m.IToolbarInteractiveControl */ Object,
       IShellBar {
     __implements__sap_ui_core_IFormContent: boolean;
     __implements__sap_ui_core_ISemanticFormContent: boolean;
     __implements__sap_m_IOverflowToolbarContent: boolean;
+    __implements__sap_m_IToolbarInteractiveControl: boolean;
     __implements__sap_f_IShellBar: boolean;
     /**
      * Constructor for a new `sap.m.Select`.
@@ -93785,9 +94481,9 @@ declare module "sap/m/Select" {
      * See:
      * 	sap.ui.core.Control#getAccessibilityInfo
      *
-     * @returns The `sap.m.Select` accessibility information
+     * @returns The object contains the accessibility information for `sap.m.Select`
      */
-    getAccessibilityInfo(): object;
+    getAccessibilityInfo(): AccessibilityInfo;
     /**
      * @SINCE 1.27.0
      *
@@ -93984,7 +94680,7 @@ declare module "sap/m/Select" {
      *
      * @returns Configuration information for the `sap.m.IOverflowToolbarContent` interface.
      */
-    getOverflowToolbarConfig(): object;
+    getOverflowToolbarConfig(): OverflowToolbarConfig;
     /**
      * @SINCE 1.74
      *
@@ -95520,6 +96216,12 @@ declare module "sap/m/SelectDialog" {
      */
     getResizable(): boolean;
     /**
+     * Get the internal SearchField's placeholder property
+     *
+     * @returns the current placeholder text
+     */
+    getSearchPlaceholder(): string;
+    /**
      * @SINCE 1.58
      *
      * Gets current value of property {@link #getShowClearButton showClearButton}.
@@ -95815,6 +96517,17 @@ declare module "sap/m/SelectDialog" {
       bValue: boolean
     ): this;
     /**
+     * Set the internal SearchField's placeholder property
+     *
+     * @returns `this` pointer for chaining
+     */
+    setSearchPlaceholder(
+      /**
+       * The placeholder text
+       */
+      sSearchPlaceholder: string
+    ): this;
+    /**
      * Sets the Clear button visible state
      *
      * @returns `this` pointer for chaining
@@ -95982,6 +96695,14 @@ declare module "sap/m/SelectDialog" {
       | (TitleAlignment | keyof typeof TitleAlignment)
       | PropertyBindingInfo
       | `{${string}}`;
+
+    /**
+     * @SINCE 1.110
+     *
+     * Allows overriding the SearchField's default placeholder text. If not set, the word "Search" in the current
+     * local language or English will be used as a placeholder.
+     */
+    searchPlaceholder?: string | PropertyBindingInfo;
 
     /**
      * The items of the list shown in the search dialog. It is recommended to use a StandardListItem for the
@@ -96416,6 +97137,1615 @@ declare module "sap/m/SelectDialogBase" {
      * Fires when selection is changed via user interaction inside the control.
      */
     selectionChange?: (oEvent: Event) => void;
+  }
+}
+
+declare module "sap/m/ViewSettingsDialog" {
+  import { default as Control, $ControlSettings } from "sap/ui/core/Control";
+
+  import ViewSettingsCustomTab from "sap/m/ViewSettingsCustomTab";
+
+  import ViewSettingsItem from "sap/m/ViewSettingsItem";
+
+  import Event from "sap/ui/base/Event";
+
+  import {
+    AggregationBindingInfo,
+    PropertyBindingInfo,
+  } from "sap/ui/base/ManagedObject";
+
+  import ViewSettingsFilterItem from "sap/m/ViewSettingsFilterItem";
+
+  import { StringFilterOperator, TitleAlignment } from "sap/m/library";
+
+  import ElementMetadata from "sap/ui/core/ElementMetadata";
+
+  import { ID } from "sap/ui/core/library";
+
+  /**
+   * An object with item and sub-item keys
+   */
+  export type SelectedFilterKeys = Record<string, boolean>;
+
+  /**
+   * @SINCE 1.16
+   *
+   * Helps the user to sort, filter, or group data within a (master) {@link sap.m.List} or a {@link sap.m.Table}.
+   * The dialog is triggered by icon buttons in the table toolbar. Each button shows a dropdown list icon.
+   *
+   * Overview:
+   *
+   * The `ViewSettingsDialog` is a composite control, consisting of a modal {@link sap.m.Popover} and several
+   * internal lists. There are three different tabs (Sort, Group, Filter) in the dialog that can be activated
+   * by filling the respective associations. If only one association is filled, the other tabs are automatically
+   * hidden. The selected options can be used to create sorters and filters for the table.
+   *
+   * **Note:** If the app does not offer all three sorting, filtering, and grouping operations, but only one
+   * of these (such as sort), we recommend placing the icon button directly in the toolbar. Do not place sort,
+   * filter, or group buttons in the footer toolbar if they refer to a table. Place group, sort, and filter
+   * buttons in the footer toolbar if they refer to a master list.
+   *
+   * **Note:** If `ViewSettingsDialog` is used without custom tabs or custom items in any of its aggregations,
+   * then Reset button is enabled if the user selects any Filters or presetFilters or changes any of the Sort
+   * by, Sort order, Group by, or Group order values. When `ViewSettingsDialog` is used with custom tabs or
+   * custom items in any of its aggregations (sortItems, groupItems, filterItems or presetFilterItems), the
+   * Reset button is always enabled, because there is no way to determine the initial state of the custom
+   * tabs and compare it to their current state in order to determine the enable/disable state of the Reset
+   * button.
+   *
+   * Usage:
+   *
+   * When to use?
+   * 	 - If you need to allow the user to sort line items in a manageable list or table (up to 20 columns)
+   *
+   * 	 - If you need to offer custom filter settings in a manageable list or table (up to 20 columns)
+   * 	 - If you need to allow the user to group line items in a manageable list or table (up to 20 columns)
+   *
+   * When not to use?
+   * 	 - If you have complex tables (more than 20 columns)
+   * 	 - If you need to rearrange columns within your table (use the {@link sap.m.TablePersoDialog} instead)
+   *
+   * 	 - If you need very specific sort, filter, or column sorting options within complex tables (use the
+   * 			{@link sap.m.P13nDialog} instead)
+   *
+   * Responsive behavior:
+   *
+   * The popover dialog appears as a modal window on desktop and tablet screen sizes, but full screen on smartphones.
+   */
+  export default class ViewSettingsDialog extends Control {
+    /**
+     * Constructor for a new `ViewSettingsDialog`.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     * See:
+     * 	{@link fiori:https://experience.sap.com/fiori-design-web/view-settings-dialog/ View Settings Dialog}
+     */
+    constructor(
+      /**
+       * Initial settings for the new control
+       */
+      mSettings?: $ViewSettingsDialogSettings
+    );
+    /**
+     * Constructor for a new `ViewSettingsDialog`.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     * See:
+     * 	{@link fiori:https://experience.sap.com/fiori-design-web/view-settings-dialog/ View Settings Dialog}
+     */
+    constructor(
+      /**
+       * ID for the new control, generated automatically if no ID is given
+       */
+      sId?: string,
+      /**
+       * Initial settings for the new control
+       */
+      mSettings?: $ViewSettingsDialogSettings
+    );
+
+    /**
+     * Creates a new subclass of class sap.m.ViewSettingsDialog with name `sClassName` and enriches it with
+     * the information contained in `oClassInfo`.
+     *
+     * `oClassInfo` might contain the same kind of information as described in {@link sap.ui.core.Control.extend}.
+     *
+     * @returns Created class / constructor function
+     */
+    static extend<T extends Record<string, unknown>>(
+      /**
+       * Name of the class being created
+       */
+      sClassName: string,
+      /**
+       * Object literal with information about the class
+       */
+      oClassInfo?: sap.ClassInfo<T, ViewSettingsDialog>,
+      /**
+       * Constructor function for the metadata object; if not given, it defaults to the metadata implementation
+       * used by this class
+       */
+      FNMetaImpl?: Function
+    ): Function;
+    /**
+     * Returns a metadata object for class sap.m.ViewSettingsDialog.
+     *
+     * @returns Metadata object describing this class
+     */
+    static getMetadata(): ElementMetadata;
+    /**
+     * Overwrites the aggregation setter in order to have ID validation logic as some strings are reserved for
+     * the predefined tabs.
+     *
+     * @returns Reference to `this` for method chaining
+     */
+    addCustomTab(
+      /**
+       * The custom tab to be added
+       */
+      oCustomTab: ViewSettingsCustomTab
+    ): this;
+    /**
+     * @SINCE 1.16
+     *
+     * Adds some filterItem to the aggregation {@link #getFilterItems filterItems}.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    addFilterItem(
+      /**
+       * The filterItem to add; if empty, nothing is inserted
+       */
+      oFilterItem: ViewSettingsItem
+    ): this;
+    /**
+     * Adds a group item and sets the association to reflect the selected state.
+     *
+     * @returns Reference to `this` for method chaining
+     */
+    addGroupItem(
+      /**
+       * The item to be added to the group items
+       */
+      oItem: ViewSettingsItem
+    ): this;
+    /**
+     * Adds a preset filter item and sets the association to reflect the selected state.
+     *
+     * @returns Reference to `this` for method chaining
+     */
+    addPresetFilterItem(
+      /**
+       * The selected item or a string with the key
+       */
+      oItem: ViewSettingsItem
+    ): this;
+    /**
+     * Adds a sort item and sets the association to reflect the selected state.
+     *
+     * @returns Reference to `this` for method chaining
+     */
+    addSortItem(
+      /**
+       * The item to be added to the aggregation
+       */
+      oItem: ViewSettingsItem
+    ): this;
+    /**
+     * Forward method to the inner dialog method: addStyleClass.
+     *
+     * @returns Reference to `this` for method chaining
+     */
+    addStyleClass(
+      /**
+       * CSS class name to add
+       */
+      sStyleClass: string
+    ): this;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:cancel cancel} event of this `sap.m.ViewSettingsDialog`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.ViewSettingsDialog` itself.
+     *
+     * Called when the Cancel button is pressed. It can be used to set the state of custom filter controls.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachCancel(
+      /**
+       * An application-specific payload object that will be passed to the event handler along with the event
+       * object when firing the event
+       */
+      oData: object,
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.ViewSettingsDialog` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:cancel cancel} event of this `sap.m.ViewSettingsDialog`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.ViewSettingsDialog` itself.
+     *
+     * Called when the Cancel button is pressed. It can be used to set the state of custom filter controls.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachCancel(
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.ViewSettingsDialog` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:confirm confirm} event of this `sap.m.ViewSettingsDialog`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.ViewSettingsDialog` itself.
+     *
+     * Indicates that the user has pressed the OK button and the selected sort, group, and filter settings should
+     * be applied to the data on this page.
+     *
+     * **Note:** Custom tabs are not converted to event parameters automatically. For custom tabs, you have
+     * to read the state of your controls inside the callback of this event.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachConfirm(
+      /**
+       * An application-specific payload object that will be passed to the event handler along with the event
+       * object when firing the event
+       */
+      oData: object,
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.ViewSettingsDialog` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:confirm confirm} event of this `sap.m.ViewSettingsDialog`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.ViewSettingsDialog` itself.
+     *
+     * Indicates that the user has pressed the OK button and the selected sort, group, and filter settings should
+     * be applied to the data on this page.
+     *
+     * **Note:** Custom tabs are not converted to event parameters automatically. For custom tabs, you have
+     * to read the state of your controls inside the callback of this event.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachConfirm(
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.ViewSettingsDialog` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:filterDetailPageOpened filterDetailPageOpened}
+     * event of this `sap.m.ViewSettingsDialog`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.ViewSettingsDialog` itself.
+     *
+     * Fired when the filter detail page is opened.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachFilterDetailPageOpened(
+      /**
+       * An application-specific payload object that will be passed to the event handler along with the event
+       * object when firing the event
+       */
+      oData: object,
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.ViewSettingsDialog` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:filterDetailPageOpened filterDetailPageOpened}
+     * event of this `sap.m.ViewSettingsDialog`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.ViewSettingsDialog` itself.
+     *
+     * Fired when the filter detail page is opened.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachFilterDetailPageOpened(
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.ViewSettingsDialog` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:reset reset} event of this `sap.m.ViewSettingsDialog`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.ViewSettingsDialog` itself.
+     *
+     * Called when the Reset button is pressed. It can be used to set the state of custom tabs.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachReset(
+      /**
+       * An application-specific payload object that will be passed to the event handler along with the event
+       * object when firing the event
+       */
+      oData: object,
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.ViewSettingsDialog` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:reset reset} event of this `sap.m.ViewSettingsDialog`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.ViewSettingsDialog` itself.
+     *
+     * Called when the Reset button is pressed. It can be used to set the state of custom tabs.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachReset(
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.ViewSettingsDialog` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:resetFilters resetFilters} event of this `sap.m.ViewSettingsDialog`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.ViewSettingsDialog` itself.
+     *
+     * Called when the filters are being reset.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachResetFilters(
+      /**
+       * An application-specific payload object that will be passed to the event handler along with the event
+       * object when firing the event
+       */
+      oData: object,
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.ViewSettingsDialog` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:resetFilters resetFilters} event of this `sap.m.ViewSettingsDialog`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.ViewSettingsDialog` itself.
+     *
+     * Called when the filters are being reset.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachResetFilters(
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.ViewSettingsDialog` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * @SINCE 1.30
+     *
+     * Binds aggregation {@link #getCustomTabs customTabs} to model data.
+     *
+     * See {@link sap.ui.base.ManagedObject#bindAggregation ManagedObject.bindAggregation} for a detailed description
+     * of the possible properties of `oBindingInfo`.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    bindCustomTabs(
+      /**
+       * The binding information
+       */
+      oBindingInfo: AggregationBindingInfo
+    ): this;
+    /**
+     * @SINCE 1.16
+     *
+     * Binds aggregation {@link #getFilterItems filterItems} to model data.
+     *
+     * See {@link sap.ui.base.ManagedObject#bindAggregation ManagedObject.bindAggregation} for a detailed description
+     * of the possible properties of `oBindingInfo`.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    bindFilterItems(
+      /**
+       * The binding information
+       */
+      oBindingInfo: AggregationBindingInfo
+    ): this;
+    /**
+     * @SINCE 1.16
+     *
+     * Binds aggregation {@link #getGroupItems groupItems} to model data.
+     *
+     * See {@link sap.ui.base.ManagedObject#bindAggregation ManagedObject.bindAggregation} for a detailed description
+     * of the possible properties of `oBindingInfo`.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    bindGroupItems(
+      /**
+       * The binding information
+       */
+      oBindingInfo: AggregationBindingInfo
+    ): this;
+    /**
+     * @SINCE 1.16
+     *
+     * Binds aggregation {@link #getPresetFilterItems presetFilterItems} to model data.
+     *
+     * See {@link sap.ui.base.ManagedObject#bindAggregation ManagedObject.bindAggregation} for a detailed description
+     * of the possible properties of `oBindingInfo`.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    bindPresetFilterItems(
+      /**
+       * The binding information
+       */
+      oBindingInfo: AggregationBindingInfo
+    ): this;
+    /**
+     * @SINCE 1.16
+     *
+     * Binds aggregation {@link #getSortItems sortItems} to model data.
+     *
+     * See {@link sap.ui.base.ManagedObject#bindAggregation ManagedObject.bindAggregation} for a detailed description
+     * of the possible properties of `oBindingInfo`.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    bindSortItems(
+      /**
+       * The binding information
+       */
+      oBindingInfo: AggregationBindingInfo
+    ): this;
+    /**
+     * Clears the selected filters and navigates to the filter overview page
+     *
+     * @returns Reference to `this` for method chaining
+     */
+    clearFilters(): this;
+    /**
+     * @SINCE 1.30
+     *
+     * Destroys all the customTabs in the aggregation {@link #getCustomTabs customTabs}.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    destroyCustomTabs(): this;
+    /**
+     * @SINCE 1.16
+     *
+     * Destroys all the filterItems in the aggregation {@link #getFilterItems filterItems}.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    destroyFilterItems(): this;
+    /**
+     * @SINCE 1.16
+     *
+     * Destroys all the groupItems in the aggregation {@link #getGroupItems groupItems}.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    destroyGroupItems(): this;
+    /**
+     * @SINCE 1.16
+     *
+     * Destroys all the presetFilterItems in the aggregation {@link #getPresetFilterItems presetFilterItems}.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    destroyPresetFilterItems(): this;
+    /**
+     * @SINCE 1.16
+     *
+     * Destroys all the sortItems in the aggregation {@link #getSortItems sortItems}.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    destroySortItems(): this;
+    /**
+     * Detaches event handler `fnFunction` from the {@link #event:cancel cancel} event of this `sap.m.ViewSettingsDialog`.
+     *
+     * The passed function and listener object must match the ones used for event registration.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    detachCancel(
+      /**
+       * The function to be called, when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object on which the given function had to be called
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Detaches event handler `fnFunction` from the {@link #event:confirm confirm} event of this `sap.m.ViewSettingsDialog`.
+     *
+     * The passed function and listener object must match the ones used for event registration.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    detachConfirm(
+      /**
+       * The function to be called, when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object on which the given function had to be called
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Detaches event handler `fnFunction` from the {@link #event:filterDetailPageOpened filterDetailPageOpened}
+     * event of this `sap.m.ViewSettingsDialog`.
+     *
+     * The passed function and listener object must match the ones used for event registration.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    detachFilterDetailPageOpened(
+      /**
+       * The function to be called, when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object on which the given function had to be called
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Detaches event handler `fnFunction` from the {@link #event:reset reset} event of this `sap.m.ViewSettingsDialog`.
+     *
+     * The passed function and listener object must match the ones used for event registration.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    detachReset(
+      /**
+       * The function to be called, when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object on which the given function had to be called
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Detaches event handler `fnFunction` from the {@link #event:resetFilters resetFilters} event of this `sap.m.ViewSettingsDialog`.
+     *
+     * The passed function and listener object must match the ones used for event registration.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    detachResetFilters(
+      /**
+       * The function to be called, when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object on which the given function had to be called
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Fires event {@link #event:cancel cancel} to attached listeners.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    fireCancel(
+      /**
+       * Parameters to pass along with the event
+       */
+      mParameters?: object
+    ): this;
+    /**
+     * Fires event {@link #event:confirm confirm} to attached listeners.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    fireConfirm(
+      /**
+       * Parameters to pass along with the event
+       */
+      mParameters?: {
+        /**
+         * The selected sort item.
+         */
+        sortItem?: ViewSettingsItem;
+        /**
+         * The selected sort order (true = descending, false = ascending).
+         */
+        sortDescending?: boolean;
+        /**
+         * The selected group item.
+         */
+        groupItem?: ViewSettingsItem;
+        /**
+         * The selected group order (true = descending, false = ascending).
+         */
+        groupDescending?: boolean;
+        /**
+         * The selected preset filter item.
+         */
+        presetFilterItem?: ViewSettingsItem;
+        /**
+         * The selected filters in an array of ViewSettingsItem.
+         */
+        filterItems?: ViewSettingsItem[];
+        /**
+         * The selected filter items in an object notation format: { key: boolean }. If a custom control filter
+         * was displayed (for example, the user clicked on the filter item), the value for its key is set to true
+         * to indicate that there has been an interaction with the control.
+         */
+        filterKeys?: object;
+        /**
+         * The selected filter items in an object notation format: { parentKey: { key: boolean, key2: boolean, ...
+         * }, ...}. If a custom control filter was displayed (for example, the user clicked on the filter item),
+         * the value for its key is set to true to indicate that there has been an interaction with the control.
+         */
+        filterCompoundKeys?: object;
+        /**
+         * The selected filter items in a string format to display in the control's header bar in format "Filtered
+         * by: key (subkey1, subkey2, subkey3)".
+         */
+        filterString?: string;
+      }
+    ): this;
+    /**
+     * Fires event {@link #event:filterDetailPageOpened filterDetailPageOpened} to attached listeners.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    fireFilterDetailPageOpened(
+      /**
+       * Parameters to pass along with the event
+       */
+      mParameters?: {
+        /**
+         * The filter item for which the details are opened.
+         */
+        parentFilterItem?: ViewSettingsFilterItem;
+      }
+    ): this;
+    /**
+     * Fires event {@link #event:reset reset} to attached listeners.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    fireReset(
+      /**
+       * Parameters to pass along with the event
+       */
+      mParameters?: object
+    ): this;
+    /**
+     * Fires event {@link #event:resetFilters resetFilters} to attached listeners.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    fireResetFilters(
+      /**
+       * Parameters to pass along with the event
+       */
+      mParameters?: object
+    ): this;
+    /**
+     * @SINCE 1.30
+     *
+     * Gets content of aggregation {@link #getCustomTabs customTabs}.
+     *
+     * The list of all the custom tabs.
+     */
+    getCustomTabs(): ViewSettingsCustomTab[];
+    /**
+     * Forward method to the inner dialog method: getDomRef.
+     *
+     * @returns The Element's DOM Element, sub DOM Element or `null`
+     */
+    getDomRef(): Element | null;
+    /**
+     * @SINCE 1.16
+     *
+     * Gets content of aggregation {@link #getFilterItems filterItems}.
+     *
+     * The list of items with key and value that can be filtered on (for example, a list of columns for a table).
+     * A filterItem is associated with one or more detail filters.
+     *
+     * **Note:** It is recommended to use the `sap.m.ViewSettingsFilterItem` as it fits best at the filter page.
+     */
+    getFilterItems(): ViewSettingsItem[];
+    /**
+     * @SINCE 1.42
+     *
+     * Gets current value of property {@link #getFilterSearchOperator filterSearchOperator}.
+     *
+     * Provides a string filter operator which is used when the user searches items in filter details page.
+     * Possible operators are: `AnyWordStartsWith`, `Contains`, `StartsWith`, `Equals`. This property will be
+     * ignored if a custom callback is provided through `setFilterSearchCallback` method.
+     *
+     * Default value is `StartsWith`.
+     *
+     * @returns Value of property `filterSearchOperator`
+     */
+    getFilterSearchOperator():
+      | StringFilterOperator
+      | keyof typeof StringFilterOperator;
+    /**
+     * Gets current value of property {@link #getGroupDescending groupDescending}.
+     *
+     * Determines whether the group order is descending or ascending (default).
+     *
+     * Default value is `false`.
+     *
+     * @returns Value of property `groupDescending`
+     */
+    getGroupDescending(): boolean;
+    /**
+     * @SINCE 1.16
+     *
+     * Gets content of aggregation {@link #getGroupItems groupItems}.
+     *
+     * The list of items with key and value that can be grouped on (for example, a list of columns for a table).
+     */
+    getGroupItems(): ViewSettingsItem[];
+    /**
+     * @SINCE 1.16
+     *
+     * Gets content of aggregation {@link #getPresetFilterItems presetFilterItems}.
+     *
+     * The list of preset filter items with key and value that allows the selection of more complex or custom
+     * filters. These entries are displayed at the top of the filter tab.
+     */
+    getPresetFilterItems(): ViewSettingsItem[];
+    /**
+     * @SINCE 1.42
+     *
+     * Gets the selected filter object in format { parent_key: { key: boolean, key2: boolean, ...}, ... }.
+     *
+     * @returns An object with item and sub-item keys
+     */
+    getSelectedFilterCompoundKeys(): Record<string, SelectedFilterKeys>;
+    /**
+     * Returns the selected filters as an array of ViewSettingsItems.
+     *
+     * It can be used to create matching sorters and filters to apply the selected settings to the data.
+     *
+     * @returns An array of selected filter items
+     */
+    getSelectedFilterItems(): ViewSettingsItem[];
+    /**
+     * @deprecated (since 1.42) - replaced by `getSelectedFilterCompoundKeys` method
+     *
+     * Gets the selected filter object in format {key: boolean}.
+     *
+     * It can be used to create matching sorters and filters to apply the selected settings to the data.
+     *
+     * @returns An object with item and sub-item keys
+     */
+    getSelectedFilterKeys(): SelectedFilterKeys;
+    /**
+     * Gets the filter string in format: "filter name (subfilter1 name, subfilter2 name, ...), ...". For custom
+     * and preset filters it will only add the filter name to the resulting string.
+     *
+     * @returns The selected filter string
+     */
+    getSelectedFilterString(): string;
+    /**
+     * ID of the element which is the current target of the association {@link #getSelectedGroupItem selectedGroupItem},
+     * or `null`.
+     */
+    getSelectedGroupItem(): ID;
+    /**
+     * ID of the element which is the current target of the association {@link #getSelectedPresetFilterItem
+     * selectedPresetFilterItem}, or `null`.
+     */
+    getSelectedPresetFilterItem(): ID;
+    /**
+     * ID of the element which is the current target of the association {@link #getSelectedSortItem selectedSortItem},
+     * or `null`.
+     */
+    getSelectedSortItem(): ID;
+    /**
+     * Gets current value of property {@link #getSortDescending sortDescending}.
+     *
+     * Determines whether the sort order is descending or ascending (default).
+     *
+     * Default value is `false`.
+     *
+     * @returns Value of property `sortDescending`
+     */
+    getSortDescending(): boolean;
+    /**
+     * @SINCE 1.16
+     *
+     * Gets content of aggregation {@link #getSortItems sortItems}.
+     *
+     * The list of items with key and value that can be sorted over (for example, a list of columns for a table).
+     */
+    getSortItems(): ViewSettingsItem[];
+    /**
+     * Gets current value of property {@link #getTitle title}.
+     *
+     * Defines the title of the dialog. If not set and there is only one active tab, the dialog uses the default
+     * "View" or "Sort", "Group", "Filter" respectively.
+     *
+     * @returns Value of property `title`
+     */
+    getTitle(): string;
+    /**
+     * @SINCE 1.72
+     *
+     * Gets current value of property {@link #getTitleAlignment titleAlignment}.
+     *
+     * Specifies the Title alignment (theme specific). If set to `TitleAlignment.None`, the automatic title
+     * alignment depending on the theme settings will be disabled. If set to `TitleAlignment.Auto`, the Title
+     * will be aligned as it is set in the theme (if not set, the default value is `center`); Other possible
+     * values are `TitleAlignment.Start` (left or right depending on LTR/RTL), and `TitleAlignment.Center` (centered)
+     *
+     * Default value is `Auto`.
+     *
+     * @returns Value of property `titleAlignment`
+     */
+    getTitleAlignment(): TitleAlignment | keyof typeof TitleAlignment;
+    /**
+     * Forward method to the inner dialog method: hasStyleClass.
+     *
+     * @returns true if the class is set, false otherwise
+     */
+    hasStyleClass(): boolean;
+    /**
+     * @SINCE 1.30
+     *
+     * Checks for the provided `sap.m.ViewSettingsCustomTab` in the aggregation {@link #getCustomTabs customTabs}.
+     * and returns its index if found or -1 otherwise.
+     *
+     * @returns The index of the provided control in the aggregation if found, or -1 otherwise
+     */
+    indexOfCustomTab(
+      /**
+       * The customTab whose index is looked for
+       */
+      oCustomTab: ViewSettingsCustomTab
+    ): int;
+    /**
+     * @SINCE 1.16
+     *
+     * Checks for the provided `sap.m.ViewSettingsItem` in the aggregation {@link #getFilterItems filterItems}.
+     * and returns its index if found or -1 otherwise.
+     *
+     * @returns The index of the provided control in the aggregation if found, or -1 otherwise
+     */
+    indexOfFilterItem(
+      /**
+       * The filterItem whose index is looked for
+       */
+      oFilterItem: ViewSettingsItem
+    ): int;
+    /**
+     * @SINCE 1.16
+     *
+     * Checks for the provided `sap.m.ViewSettingsItem` in the aggregation {@link #getGroupItems groupItems}.
+     * and returns its index if found or -1 otherwise.
+     *
+     * @returns The index of the provided control in the aggregation if found, or -1 otherwise
+     */
+    indexOfGroupItem(
+      /**
+       * The groupItem whose index is looked for
+       */
+      oGroupItem: ViewSettingsItem
+    ): int;
+    /**
+     * @SINCE 1.16
+     *
+     * Checks for the provided `sap.m.ViewSettingsItem` in the aggregation {@link #getPresetFilterItems presetFilterItems}.
+     * and returns its index if found or -1 otherwise.
+     *
+     * @returns The index of the provided control in the aggregation if found, or -1 otherwise
+     */
+    indexOfPresetFilterItem(
+      /**
+       * The presetFilterItem whose index is looked for
+       */
+      oPresetFilterItem: ViewSettingsItem
+    ): int;
+    /**
+     * @SINCE 1.16
+     *
+     * Checks for the provided `sap.m.ViewSettingsItem` in the aggregation {@link #getSortItems sortItems}.
+     * and returns its index if found or -1 otherwise.
+     *
+     * @returns The index of the provided control in the aggregation if found, or -1 otherwise
+     */
+    indexOfSortItem(
+      /**
+       * The sortItem whose index is looked for
+       */
+      oSortItem: ViewSettingsItem
+    ): int;
+    /**
+     * @SINCE 1.30
+     *
+     * Inserts a customTab into the aggregation {@link #getCustomTabs customTabs}.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    insertCustomTab(
+      /**
+       * The customTab to insert; if empty, nothing is inserted
+       */
+      oCustomTab: ViewSettingsCustomTab,
+      /**
+       * The `0`-based index the customTab should be inserted at; for a negative value of `iIndex`, the customTab
+       * is inserted at position 0; for a value greater than the current size of the aggregation, the customTab
+       * is inserted at the last position
+       */
+      iIndex: int
+    ): this;
+    /**
+     * @SINCE 1.16
+     *
+     * Inserts a filterItem into the aggregation {@link #getFilterItems filterItems}.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    insertFilterItem(
+      /**
+       * The filterItem to insert; if empty, nothing is inserted
+       */
+      oFilterItem: ViewSettingsItem,
+      /**
+       * The `0`-based index the filterItem should be inserted at; for a negative value of `iIndex`, the filterItem
+       * is inserted at position 0; for a value greater than the current size of the aggregation, the filterItem
+       * is inserted at the last position
+       */
+      iIndex: int
+    ): this;
+    /**
+     * @SINCE 1.16
+     *
+     * Inserts a groupItem into the aggregation {@link #getGroupItems groupItems}.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    insertGroupItem(
+      /**
+       * The groupItem to insert; if empty, nothing is inserted
+       */
+      oGroupItem: ViewSettingsItem,
+      /**
+       * The `0`-based index the groupItem should be inserted at; for a negative value of `iIndex`, the groupItem
+       * is inserted at position 0; for a value greater than the current size of the aggregation, the groupItem
+       * is inserted at the last position
+       */
+      iIndex: int
+    ): this;
+    /**
+     * @SINCE 1.16
+     *
+     * Inserts a presetFilterItem into the aggregation {@link #getPresetFilterItems presetFilterItems}.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    insertPresetFilterItem(
+      /**
+       * The presetFilterItem to insert; if empty, nothing is inserted
+       */
+      oPresetFilterItem: ViewSettingsItem,
+      /**
+       * The `0`-based index the presetFilterItem should be inserted at; for a negative value of `iIndex`, the
+       * presetFilterItem is inserted at position 0; for a value greater than the current size of the aggregation,
+       * the presetFilterItem is inserted at the last position
+       */
+      iIndex: int
+    ): this;
+    /**
+     * @SINCE 1.16
+     *
+     * Inserts a sortItem into the aggregation {@link #getSortItems sortItems}.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    insertSortItem(
+      /**
+       * The sortItem to insert; if empty, nothing is inserted
+       */
+      oSortItem: ViewSettingsItem,
+      /**
+       * The `0`-based index the sortItem should be inserted at; for a negative value of `iIndex`, the sortItem
+       * is inserted at position 0; for a value greater than the current size of the aggregation, the sortItem
+       * is inserted at the last position
+       */
+      iIndex: int
+    ): this;
+    /**
+     * Opens the ViewSettingsDialog relative to the parent control.
+     *
+     * @returns Reference to `this` for method chaining
+     */
+    open(
+      /**
+       * The ID of the initial page to be opened in the dialog. The available values are "sort", "group", "filter"
+       * or IDs of custom tabs.
+       */
+      sPageId?: string
+    ): this;
+    /**
+     * @SINCE 1.30
+     *
+     * Removes all the controls from the aggregation {@link #getCustomTabs customTabs}.
+     *
+     * Additionally, it unregisters them from the hosting UIArea.
+     *
+     * @returns An array of the removed elements (might be empty)
+     */
+    removeAllCustomTabs(): ViewSettingsCustomTab[];
+    /**
+     * Removes all filter Items and resets the remembered page if it was a filter detail page and all of its
+     * filter items are being removed.
+     *
+     * @returns the removed items
+     */
+    removeAllFilterItems(): ViewSettingsFilterItem[];
+    /**
+     * @SINCE 1.16
+     *
+     * Removes all the controls from the aggregation {@link #getGroupItems groupItems}.
+     *
+     * Additionally, it unregisters them from the hosting UIArea.
+     *
+     * @returns An array of the removed elements (might be empty)
+     */
+    removeAllGroupItems(): ViewSettingsItem[];
+    /**
+     * @SINCE 1.16
+     *
+     * Removes all the controls from the aggregation {@link #getPresetFilterItems presetFilterItems}.
+     *
+     * Additionally, it unregisters them from the hosting UIArea.
+     *
+     * @returns An array of the removed elements (might be empty)
+     */
+    removeAllPresetFilterItems(): ViewSettingsItem[];
+    /**
+     * @SINCE 1.16
+     *
+     * Removes all the controls from the aggregation {@link #getSortItems sortItems}.
+     *
+     * Additionally, it unregisters them from the hosting UIArea.
+     *
+     * @returns An array of the removed elements (might be empty)
+     */
+    removeAllSortItems(): ViewSettingsItem[];
+    /**
+     * @SINCE 1.30
+     *
+     * Removes a customTab from the aggregation {@link #getCustomTabs customTabs}.
+     *
+     * @returns The removed customTab or `null`
+     */
+    removeCustomTab(
+      /**
+       * The customTab to remove or its index or id
+       */
+      vCustomTab: int | string | ViewSettingsCustomTab
+    ): ViewSettingsCustomTab | null;
+    /**
+     * Removes a filter Item and resets the remembered page if it was the filter detail page of the removed
+     * filter.
+     *
+     * @returns The removed item or `null`
+     */
+    removeFilterItem(
+      /**
+       * The filter item's index, or the item itself, or its id
+       */
+      vFilterItem: int | ViewSettingsFilterItem | string
+    ): ViewSettingsFilterItem | null;
+    /**
+     * @SINCE 1.16
+     *
+     * Removes a groupItem from the aggregation {@link #getGroupItems groupItems}.
+     *
+     * @returns The removed groupItem or `null`
+     */
+    removeGroupItem(
+      /**
+       * The groupItem to remove or its index or id
+       */
+      vGroupItem: int | string | ViewSettingsItem
+    ): ViewSettingsItem | null;
+    /**
+     * @SINCE 1.16
+     *
+     * Removes a presetFilterItem from the aggregation {@link #getPresetFilterItems presetFilterItems}.
+     *
+     * @returns The removed presetFilterItem or `null`
+     */
+    removePresetFilterItem(
+      /**
+       * The presetFilterItem to remove or its index or id
+       */
+      vPresetFilterItem: int | string | ViewSettingsItem
+    ): ViewSettingsItem | null;
+    /**
+     * @SINCE 1.16
+     *
+     * Removes a sortItem from the aggregation {@link #getSortItems sortItems}.
+     *
+     * @returns The removed sortItem or `null`
+     */
+    removeSortItem(
+      /**
+       * The sortItem to remove or its index or id
+       */
+      vSortItem: int | string | ViewSettingsItem
+    ): ViewSettingsItem | null;
+    /**
+     * Forward method to the inner dialog method: removeStyleClass.
+     *
+     * @returns Reference to `this` for method chaining
+     */
+    removeStyleClass(
+      /**
+       * CSS class name to remove
+       */
+      sStyleClass: string
+    ): this;
+    /**
+     * Forward the busy state setting to the internal dialog instance. Needed because of the not-bullet proof
+     * implementation of setBusy in sap.ui.core.Control
+     *
+     * @returns Reference to `this` for method chaining
+     */
+    setBusy(
+      /**
+       * The busy state flag
+       */
+      bBusy: boolean
+    ): this;
+    /**
+     * @SINCE 1.42
+     *
+     * Sets a callback that will check the ViewSettingsItem's text against the search query. If a callback is
+     * set, `filterSearchOperator` property will be ignored, as it serves the same purpose.
+     *
+     * @returns Reference to `this` for method chaining
+     */
+    setFilterSearchCallback(
+      /**
+       * A function that accepts two parameters fnTest({string} query, {string} value) and returns boolean if
+       * the value satisfies the query.
+       */
+      fnTest: (p1: string, p2: string) => boolean
+    ): this;
+    /**
+     * @SINCE 1.42
+     *
+     * Sets a new value for property {@link #getFilterSearchOperator filterSearchOperator}.
+     *
+     * Provides a string filter operator which is used when the user searches items in filter details page.
+     * Possible operators are: `AnyWordStartsWith`, `Contains`, `StartsWith`, `Equals`. This property will be
+     * ignored if a custom callback is provided through `setFilterSearchCallback` method.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `StartsWith`.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setFilterSearchOperator(
+      /**
+       * New value for property `filterSearchOperator`
+       */
+      sFilterSearchOperator?:
+        | StringFilterOperator
+        | keyof typeof StringFilterOperator
+    ): this;
+    /**
+     * Sets a new value for property {@link #getGroupDescending groupDescending}.
+     *
+     * Determines whether the group order is descending or ascending (default).
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `false`.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setGroupDescending(
+      /**
+       * New value for property `groupDescending`
+       */
+      bGroupDescending?: boolean
+    ): this;
+    /**
+     * @SINCE 1.42
+     *
+     * Sets the selected filter object in format { parent_key: { key: boolean, key2: boolean, ...}, ... }.
+     *
+     * @returns Reference to `this` for method chaining
+     */
+    setSelectedFilterCompoundKeys(
+      /**
+       * A configuration object with filter item and sub item keys in the format: { parent_key: { key: boolean,
+       * key2: boolean, ...}, ... }. Setting boolean to true will set the filter to true, false or omitting an
+       * entry will set the filter to false. It can be used to set the dialog state based on presets.
+       */
+      oSelectedFilterKeys: Record<string, SelectedFilterKeys>
+    ): this;
+    /**
+     * @deprecated (since 1.42) - replaced by `setSelectedFilterCompoundKeys` method
+     *
+     * Sets the selected filter object in format {key: boolean}. **Note:** Do not use duplicated item keys with
+     * this method.
+     *
+     * @returns Reference to `this` for method chaining
+     */
+    setSelectedFilterKeys(
+      /**
+       * A configuration object with filter item and sub item keys in the format: { key: boolean }. Setting boolean
+       * to true will set the filter to true, false or omitting an entry will set the filter to false. It can
+       * be used to set the dialog state based on presets.
+       */
+      oSelectedFilterKeys: SelectedFilterKeys
+    ): this;
+    /**
+     * Sets the selected group item (either by key, item id or item instance).
+     *
+     * @returns Reference to `this` for method chaining
+     */
+    setSelectedGroupItem(
+      /**
+       * The selected item, the item's string key or the item id
+       */
+      vItemOrKey: ViewSettingsItem | string
+    ): this;
+    /**
+     * Sets the selected preset filter item.
+     *
+     * @returns Reference to `this` for method chaining
+     */
+    setSelectedPresetFilterItem(
+      /**
+       * The selected item or the item's key string
+       */
+      vItemOrKey: ViewSettingsItem | string | null
+    ): this;
+    /**
+     * Sets the selected sort item (either by key, item id or item instance).
+     *
+     * @returns Reference to `this` for method chaining
+     */
+    setSelectedSortItem(
+      /**
+       * The selected item, the item's string key or the item id
+       */
+      vItemOrKey: ViewSettingsItem | string
+    ): this;
+    /**
+     * Sets a new value for property {@link #getSortDescending sortDescending}.
+     *
+     * Determines whether the sort order is descending or ascending (default).
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `false`.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setSortDescending(
+      /**
+       * New value for property `sortDescending`
+       */
+      bSortDescending?: boolean
+    ): this;
+    /**
+     * Sets the title of the internal dialog.
+     *
+     * @returns Reference to `this` for method chaining
+     */
+    setTitle(
+      /**
+       * The title text for the dialog
+       */
+      sTitle: string
+    ): this;
+    /**
+     * @SINCE 1.72
+     *
+     * Sets a new value for property {@link #getTitleAlignment titleAlignment}.
+     *
+     * Specifies the Title alignment (theme specific). If set to `TitleAlignment.None`, the automatic title
+     * alignment depending on the theme settings will be disabled. If set to `TitleAlignment.Auto`, the Title
+     * will be aligned as it is set in the theme (if not set, the default value is `center`); Other possible
+     * values are `TitleAlignment.Start` (left or right depending on LTR/RTL), and `TitleAlignment.Center` (centered)
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `Auto`.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setTitleAlignment(
+      /**
+       * New value for property `titleAlignment`
+       */
+      sTitleAlignment?: TitleAlignment | keyof typeof TitleAlignment
+    ): this;
+    /**
+     * Forward method to the inner dialog method: toggleStyleClass.
+     *
+     * @returns Reference to `this` for method chaining
+     */
+    toggleStyleClass(
+      /**
+       * CSS class name to add or remove
+       */
+      sStyleClass: string,
+      /**
+       * Whether style class should be added (or removed); when this parameter is not given, the given style class
+       * will be toggled (removed, if present, and added if not present)
+       */
+      bAdd?: boolean
+    ): this;
+    /**
+     * @SINCE 1.30
+     *
+     * Unbinds aggregation {@link #getCustomTabs customTabs} from model data.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    unbindCustomTabs(): this;
+    /**
+     * @SINCE 1.16
+     *
+     * Unbinds aggregation {@link #getFilterItems filterItems} from model data.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    unbindFilterItems(): this;
+    /**
+     * @SINCE 1.16
+     *
+     * Unbinds aggregation {@link #getGroupItems groupItems} from model data.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    unbindGroupItems(): this;
+    /**
+     * @SINCE 1.16
+     *
+     * Unbinds aggregation {@link #getPresetFilterItems presetFilterItems} from model data.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    unbindPresetFilterItems(): this;
+    /**
+     * @SINCE 1.16
+     *
+     * Unbinds aggregation {@link #getSortItems sortItems} from model data.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    unbindSortItems(): this;
+  }
+
+  export interface $ViewSettingsDialogSettings extends $ControlSettings {
+    /**
+     * Defines the title of the dialog. If not set and there is only one active tab, the dialog uses the default
+     * "View" or "Sort", "Group", "Filter" respectively.
+     */
+    title?: string | PropertyBindingInfo;
+
+    /**
+     * Determines whether the sort order is descending or ascending (default).
+     */
+    sortDescending?: boolean | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * Determines whether the group order is descending or ascending (default).
+     */
+    groupDescending?: boolean | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * @SINCE 1.42
+     *
+     * Provides a string filter operator which is used when the user searches items in filter details page.
+     * Possible operators are: `AnyWordStartsWith`, `Contains`, `StartsWith`, `Equals`. This property will be
+     * ignored if a custom callback is provided through `setFilterSearchCallback` method.
+     */
+    filterSearchOperator?:
+      | (StringFilterOperator | keyof typeof StringFilterOperator)
+      | PropertyBindingInfo
+      | `{${string}}`;
+
+    /**
+     * @SINCE 1.72
+     *
+     * Specifies the Title alignment (theme specific). If set to `TitleAlignment.None`, the automatic title
+     * alignment depending on the theme settings will be disabled. If set to `TitleAlignment.Auto`, the Title
+     * will be aligned as it is set in the theme (if not set, the default value is `center`); Other possible
+     * values are `TitleAlignment.Start` (left or right depending on LTR/RTL), and `TitleAlignment.Center` (centered)
+     */
+    titleAlignment?:
+      | (TitleAlignment | keyof typeof TitleAlignment)
+      | PropertyBindingInfo
+      | `{${string}}`;
+
+    /**
+     * @SINCE 1.16
+     *
+     * The list of items with key and value that can be sorted over (for example, a list of columns for a table).
+     */
+    sortItems?:
+      | ViewSettingsItem[]
+      | ViewSettingsItem
+      | AggregationBindingInfo
+      | `{${string}}`;
+
+    /**
+     * @SINCE 1.16
+     *
+     * The list of items with key and value that can be grouped on (for example, a list of columns for a table).
+     */
+    groupItems?:
+      | ViewSettingsItem[]
+      | ViewSettingsItem
+      | AggregationBindingInfo
+      | `{${string}}`;
+
+    /**
+     * @SINCE 1.16
+     *
+     * The list of items with key and value that can be filtered on (for example, a list of columns for a table).
+     * A filterItem is associated with one or more detail filters.
+     *
+     * **Note:** It is recommended to use the `sap.m.ViewSettingsFilterItem` as it fits best at the filter page.
+     */
+    filterItems?:
+      | ViewSettingsItem[]
+      | ViewSettingsItem
+      | AggregationBindingInfo
+      | `{${string}}`;
+
+    /**
+     * @SINCE 1.16
+     *
+     * The list of preset filter items with key and value that allows the selection of more complex or custom
+     * filters. These entries are displayed at the top of the filter tab.
+     */
+    presetFilterItems?:
+      | ViewSettingsItem[]
+      | ViewSettingsItem
+      | AggregationBindingInfo
+      | `{${string}}`;
+
+    /**
+     * @SINCE 1.30
+     *
+     * The list of all the custom tabs.
+     */
+    customTabs?:
+      | ViewSettingsCustomTab[]
+      | ViewSettingsCustomTab
+      | AggregationBindingInfo
+      | `{${string}}`;
+
+    /**
+     * The sort item that is selected. It can be set by either passing a key or the item itself to the function
+     * setSelectedSortItem.
+     */
+    selectedSortItem?: ViewSettingsItem | string;
+
+    /**
+     * The group item that is selected. It can be set by either passing a key or the item itself to the function
+     * setSelectedGroupItem. By default 'None' is selected. You can restore back to 'None' by setting this association
+     * to empty value.
+     */
+    selectedGroupItem?: ViewSettingsItem | string;
+
+    /**
+     * The preset filter item that is selected. It can be set by either passing a key or the item itself to
+     * the function setSelectedPresetFilterItem. Note that either a preset filter OR multiple detail filters
+     * can be active at the same time.
+     */
+    selectedPresetFilterItem?: ViewSettingsItem | string;
+
+    /**
+     * Indicates that the user has pressed the OK button and the selected sort, group, and filter settings should
+     * be applied to the data on this page.
+     *
+     * **Note:** Custom tabs are not converted to event parameters automatically. For custom tabs, you have
+     * to read the state of your controls inside the callback of this event.
+     */
+    confirm?: (oEvent: Event) => void;
+
+    /**
+     * Called when the Cancel button is pressed. It can be used to set the state of custom filter controls.
+     */
+    cancel?: (oEvent: Event) => void;
+
+    /**
+     * Called when the filters are being reset.
+     */
+    resetFilters?: (oEvent: Event) => void;
+
+    /**
+     * Called when the Reset button is pressed. It can be used to set the state of custom tabs.
+     */
+    reset?: (oEvent: Event) => void;
+
+    /**
+     * Fired when the filter detail page is opened.
+     */
+    filterDetailPageOpened?: (oEvent: Event) => void;
   }
 }
 
@@ -105237,8 +107567,7 @@ declare module "sap/m/Shell" {
     /**
      * Gets current value of property {@link #getHomeIcon homeIcon}.
      *
-     * Sets the icon used for the mobile device home screen and the icon to be used for bookmarks by desktop
-     * browsers.
+     * The icon used for the mobile device home screen and the icon to be used for bookmarks by desktop browsers.
      *
      * This property should be only set once, and as early as possible. Subsequent calls replace the previous
      * icon settings and may lead to different behavior depending on the browser.
@@ -105429,34 +107758,6 @@ declare module "sap/m/Shell" {
       sHeaderRightText?: string
     ): this;
     /**
-     * Sets a new value for property {@link #getHomeIcon homeIcon}.
-     *
-     * Sets the icon used for the mobile device home screen and the icon to be used for bookmarks by desktop
-     * browsers.
-     *
-     * This property should be only set once, and as early as possible. Subsequent calls replace the previous
-     * icon settings and may lead to different behavior depending on the browser.
-     *
-     * Different image sizes for device home screen need to be given as PNG images, an ICO file needs to be
-     * given as desktop browser bookmark icon (other file formats may not work in all browsers). The `precomposed`
-     * flag defines whether there is already a glow effect contained in the home screen images (or whether iOS
-     * should add such an effect). The given structure could look like this: { 'phone':'phone-icon_57x57.png',
-     * 'phone@2':'phone-retina_114x114.png', 'tablet':'tablet-icon_72x72.png', 'tablet@2':'tablet-retina_144x144.png',
-     * 'precomposed':true, 'favicon':'favicon.ico' }
-     *
-     * See {@link module:sap/ui/util/Mobile.setIcons} for full documentation.
-     *
-     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    setHomeIcon(
-      /**
-       * New value for property `homeIcon`
-       */
-      oHomeIcon?: object
-    ): this;
-    /**
      * Sets a new value for property {@link #getLogo logo}.
      *
      * Defines the logo to be displayed next to the App when the screen is sufficiently large.
@@ -105604,8 +107905,7 @@ declare module "sap/m/Shell" {
     backgroundOpacity?: float | PropertyBindingInfo | `{${string}}`;
 
     /**
-     * Sets the icon used for the mobile device home screen and the icon to be used for bookmarks by desktop
-     * browsers.
+     * The icon used for the mobile device home screen and the icon to be used for bookmarks by desktop browsers.
      *
      * This property should be only set once, and as early as possible. Subsequent calls replace the previous
      * icon settings and may lead to different behavior depending on the browser.
@@ -105654,6 +107954,8 @@ declare module "sap/m/SinglePlanningCalendar" {
   import SinglePlanningCalendarView from "sap/m/SinglePlanningCalendarView";
 
   import Event from "sap/ui/base/Event";
+
+  import CalendarWeekNumbering from "sap/ui/core/date/CalendarWeekNumbering";
 
   import { ID } from "sap/ui/core/library";
 
@@ -106645,6 +108947,19 @@ declare module "sap/m/SinglePlanningCalendar" {
      */
     getAppointments(): CalendarAppointment[];
     /**
+     * @SINCE 1.110.0
+     *
+     * Gets current value of property {@link #getCalendarWeekNumbering calendarWeekNumbering}.
+     *
+     * If set, the calendar week numbering is used for display. If not set, the calendar week numbering of the
+     * global configuration is used. Note: This property should not be used with firstDayOfWeek property.
+     *
+     * @returns Value of property `calendarWeekNumbering`
+     */
+    getCalendarWeekNumbering():
+      | CalendarWeekNumbering
+      | keyof typeof CalendarWeekNumbering;
+    /**
      * @SINCE 1.65
      *
      * Gets current value of property {@link #getEnableAppointmentsCreate enableAppointmentsCreate}.
@@ -106711,7 +109026,8 @@ declare module "sap/m/SinglePlanningCalendar" {
      * If there is no valid value set, the default of the used locale is used.
      *
      * Note: This property will only have effect in Week view and Month view of the SinglePlanningCalendar,
-     * but it wouldn't have effect in WorkWeek view.
+     * but it wouldn't have effect in WorkWeek view. This property should not be used with the calendarWeekNumbering
+     * property.
      *
      * Default value is `-1`.
      *
@@ -107044,6 +109360,26 @@ declare module "sap/m/SinglePlanningCalendar" {
       vView: int | string | SinglePlanningCalendarView
     ): SinglePlanningCalendarView | null;
     /**
+     * @SINCE 1.110.0
+     *
+     * Sets a new value for property {@link #getCalendarWeekNumbering calendarWeekNumbering}.
+     *
+     * If set, the calendar week numbering is used for display. If not set, the calendar week numbering of the
+     * global configuration is used. Note: This property should not be used with firstDayOfWeek property.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setCalendarWeekNumbering(
+      /**
+       * New value for property `calendarWeekNumbering`
+       */
+      sCalendarWeekNumbering?:
+        | CalendarWeekNumbering
+        | keyof typeof CalendarWeekNumbering
+    ): this;
+    /**
      * @SINCE 1.65
      *
      * Sets a new value for property {@link #getEnableAppointmentsCreate enableAppointmentsCreate}.
@@ -107138,7 +109474,8 @@ declare module "sap/m/SinglePlanningCalendar" {
      * If there is no valid value set, the default of the used locale is used.
      *
      * Note: This property will only have effect in Week view and Month view of the SinglePlanningCalendar,
-     * but it wouldn't have effect in WorkWeek view.
+     * but it wouldn't have effect in WorkWeek view. This property should not be used with the calendarWeekNumbering
+     * property.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -107218,20 +109555,15 @@ declare module "sap/m/SinglePlanningCalendar" {
       oSelectedView: ID | SinglePlanningCalendarView
     ): this;
     /**
-     * Sets a new value for property {@link #getStartDate startDate}.
+     * Sets the start date of the grid.
      *
-     * Determines the start date of the grid, as a JavaScript date object. It is considered as a local date.
-     * The time part will be ignored. The current date is used as default.
-     *
-     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
-     *
-     * @returns Reference to `this` in order to allow method chaining
+     * @returns Reference to `this` for method chaining
      */
     setStartDate(
       /**
-       * New value for property `startDate`
+       * A JavaScript Date
        */
-      oStartDate: object
+      oDate: Date
     ): this;
     /**
      * Sets a new value for property {@link #getStartHour startHour}.
@@ -107394,9 +109726,21 @@ declare module "sap/m/SinglePlanningCalendar" {
      * If there is no valid value set, the default of the used locale is used.
      *
      * Note: This property will only have effect in Week view and Month view of the SinglePlanningCalendar,
-     * but it wouldn't have effect in WorkWeek view.
+     * but it wouldn't have effect in WorkWeek view. This property should not be used with the calendarWeekNumbering
+     * property.
      */
     firstDayOfWeek?: int | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * @SINCE 1.110.0
+     *
+     * If set, the calendar week numbering is used for display. If not set, the calendar week numbering of the
+     * global configuration is used. Note: This property should not be used with firstDayOfWeek property.
+     */
+    calendarWeekNumbering?:
+      | (CalendarWeekNumbering | keyof typeof CalendarWeekNumbering)
+      | PropertyBindingInfo
+      | `{${string}}`;
 
     /**
      * The controls to be passed to the toolbar.
@@ -107690,6 +110034,8 @@ declare module "sap/m/SinglePlanningCalendarMonthView" {
 declare module "sap/m/SinglePlanningCalendarView" {
   import { default as UI5Element, $ElementSettings } from "sap/ui/core/Element";
 
+  import CalendarWeekNumbering from "sap/ui/core/date/CalendarWeekNumbering";
+
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
   import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
@@ -107767,10 +110113,23 @@ declare module "sap/m/SinglePlanningCalendarView" {
      */
     calculateStartDate(
       /**
-       * the given date
+       * A JavaScript Date
        */
-      oDate: object
+      oDate: Date
     ): void;
+    /**
+     * @SINCE 1.110.0
+     *
+     * Gets current value of property {@link #getCalendarWeekNumbering calendarWeekNumbering}.
+     *
+     * If set, the calendar week numbering is used for display. If not set, the calendar week numbering of the
+     * global configuration is used. Note: This property should not be used with firstDayOfWeek property.
+     *
+     * @returns Value of property `calendarWeekNumbering`
+     */
+    getCalendarWeekNumbering():
+      | CalendarWeekNumbering
+      | keyof typeof CalendarWeekNumbering;
     /**
      * Should return the number of columns to be displayed in the grid of the `sap.m.SinglePlanningCalendar`.
      */
@@ -107814,6 +110173,26 @@ declare module "sap/m/SinglePlanningCalendarView" {
      * @returns Value of property `title`
      */
     getTitle(): string;
+    /**
+     * @SINCE 1.110.0
+     *
+     * Sets a new value for property {@link #getCalendarWeekNumbering calendarWeekNumbering}.
+     *
+     * If set, the calendar week numbering is used for display. If not set, the calendar week numbering of the
+     * global configuration is used. Note: This property should not be used with firstDayOfWeek property.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setCalendarWeekNumbering(
+      /**
+       * New value for property `calendarWeekNumbering`
+       */
+      sCalendarWeekNumbering?:
+        | CalendarWeekNumbering
+        | keyof typeof CalendarWeekNumbering
+    ): this;
     /**
      * @SINCE 1.98
      *
@@ -107891,6 +110270,17 @@ declare module "sap/m/SinglePlanningCalendarView" {
      * but it wouldn't have effect in WorkWeek view.
      */
     firstDayOfWeek?: int | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * @SINCE 1.110.0
+     *
+     * If set, the calendar week numbering is used for display. If not set, the calendar week numbering of the
+     * global configuration is used. Note: This property should not be used with firstDayOfWeek property.
+     */
+    calendarWeekNumbering?:
+      | (CalendarWeekNumbering | keyof typeof CalendarWeekNumbering)
+      | PropertyBindingInfo
+      | `{${string}}`;
   }
 }
 
@@ -110576,7 +112966,7 @@ declare module "sap/m/SplitContainer" {
        * When the transitionParameters object is used, this data object must also be given (either as object or
        * as null) in order to have a proper parameter order.
        */
-      oBackData: object,
+      backData?: object,
       /**
        * This optional object can give additional information to the transition function, like the DOM element,
        * which triggered the transition or the desired transition duration. The animation type can NOT be selected
@@ -110588,7 +112978,7 @@ declare module "sap/m/SplitContainer" {
        * NOTE: it depends on the transition function how the object should be structured and which parameters
        * are actually used to influence the transition.
        */
-      oTransitionParameters: object
+      transitionParameters?: object
     ): void;
     /**
      * Navigates back to the previous master page which is found in the history.
@@ -110607,7 +112997,7 @@ declare module "sap/m/SplitContainer" {
        * When the transitionParameters object is used, this data object must also be given (either as object or
        * as null) in order to have a proper parameter order.
        */
-      oBackData: object,
+      backData?: object,
       /**
        * This optional object can give additional information to the transition function, like the DOM element,
        * which triggered the transition or the desired transition duration. The animation type can NOT be selected
@@ -110619,7 +113009,7 @@ declare module "sap/m/SplitContainer" {
        * NOTE: it depends on the transition function how the object should be structured and which parameters
        * are actually used to influence the transition.
        */
-      oTransitionParameters: object
+      transitionParameters?: object
     ): void;
     /**
      * @SINCE 1.10.0
@@ -110639,7 +113029,7 @@ declare module "sap/m/SplitContainer" {
       /**
        * The screen to which is being navigated to. The ID or the control itself can be given.
        */
-      sPageId: string,
+      pageId: string,
       /**
        * This optional object can carry any payload data which should be made available to the target page of
        * the back navigation. The event on the target page will contain this data object as backData property.
@@ -110653,7 +113043,7 @@ declare module "sap/m/SplitContainer" {
        * When the transitionParameters object is used, this data object must also be given (either as object or
        * as null) in order to have a proper parameter order.
        */
-      oBackData: object,
+      backData?: object,
       /**
        * This optional object can give additional information to the transition function, like the DOM element,
        * which triggered the transition or the desired transition duration. The animation type can NOT be selected
@@ -110665,7 +113055,7 @@ declare module "sap/m/SplitContainer" {
        * NOTE: it depends on the transition function how the object should be structured and which parameters
        * are actually used to influence the transition.
        */
-      oTransitionParameters: object
+      transitionParameters?: object
     ): void;
     /**
      * Navigates back to the initial/top level of Detail (this is the element aggregated as initialPage, or
@@ -110686,7 +113076,7 @@ declare module "sap/m/SplitContainer" {
        * When the transitionParameters object is used, this data object must also be given (either as object or
        * as null) in order to have a proper parameter order.
        */
-      oBackData: object,
+      backData?: object,
       /**
        * This optional object can give additional information to the transition function, like the DOM element,
        * which triggered the transition or the desired transition duration. The animation type can NOT be selected
@@ -110698,7 +113088,7 @@ declare module "sap/m/SplitContainer" {
        * NOTE: it depends on the transition function how the object should be structured and which parameters
        * are actually used to influence the transition.
        */
-      oTransitionParameters: object
+      transitionParameters?: object
     ): void;
     /**
      * Navigates back to the initial/top level of Master (this is the element aggregated as "initialPage", or
@@ -110719,7 +113109,7 @@ declare module "sap/m/SplitContainer" {
        * When the "transitionParameters" object is used, this "data" object must also be given (either as object
        * or as null) in order to have a proper parameter order.
        */
-      oBackData: object,
+      backData?: object,
       /**
        * This optional object can give additional information to the transition function, like the DOM element
        * which triggered the transition or the desired transition duration. The animation type can NOT be selected
@@ -110731,7 +113121,7 @@ declare module "sap/m/SplitContainer" {
        * NOTE: it depends on the transition function how the object should be structured and which parameters
        * are actually used to influence the transition.
        */
-      oTransitionParameters: object
+      transitionParameters?: object
     ): void;
     /**
      * Destroys all the detailPages in the aggregation {@link #getDetailPages detailPages}.
@@ -111774,7 +114164,47 @@ declare module "sap/m/SplitContainer" {
       /**
        * The screen to which we are navigating to. The ID or the control itself can be given.
        */
-      sPageId: string,
+      pageId: string,
+      /**
+       * The type of the transition/animation to apply. Options are "slide" (horizontal movement from the right),
+       * "baseSlide", "fade", "flip", and "show" and the names of any registered custom transitions.
+       *
+       * None of the standard transitions is currently making use of any given transition parameters.
+       */
+      transitionName?: string,
+      /**
+       * This optional object can carry any payload data which should be made available to the target page. The
+       * BeforeShow event on the target page will contain this data object as data property.
+       *
+       * Use case: in scenarios where the entity triggering the navigation can or should not directly initialize
+       * the target page, it can fill this object and the target page itself (or a listener on it) can take over
+       * the initialization, using the given data.
+       *
+       * When the transitionParameters object is used, this "data" object must also be given (either as object
+       * or as null) in order to have a proper parameter order.
+       */
+      data?: object,
+      /**
+       * This optional object can contain additional information for the transition function, like the DOM element
+       * which triggered the transition or the desired transition duration.
+       *
+       * For a proper parameter order, the "data" parameter must be given when the transitionParameters parameter
+       * is used (it can be given as "null").
+       *
+       * NOTE: It depends on the transition function how the object should be structured and which parameters
+       * are actually used to influence the transition. The "show", "slide" and "fade" transitions do not use
+       * any parameter.
+       */
+      transitionParameters?: object
+    ): void;
+    /**
+     * Navigates to a given detail page.
+     */
+    toDetail(
+      /**
+       * Id of the page
+       */
+      pageId: string,
       /**
        * The type of the transition/animation to apply. Options are "slide" (horizontal movement from the right),
        * "baseSlide", "fade", "flip", and "show" and the names of any registered custom transitions.
@@ -111790,83 +114220,10 @@ declare module "sap/m/SplitContainer" {
        * the target page, it can fill this object and the target page itself (or a listener on it) can take over
        * the initialization, using the given data.
        *
-       * When the transitionParameters object is used, this "data" object must also be given (either as object
-       * or as null) in order to have a proper parameter order.
-       */
-      oData: object,
-      /**
-       * This optional object can contain additional information for the transition function, like the DOM element
-       * which triggered the transition or the desired transition duration.
-       *
-       * For a proper parameter order, the "data" parameter must be given when the transitionParameters parameter
-       * is used (it can be given as "null").
-       *
-       * NOTE: It depends on the transition function how the object should be structured and which parameters
-       * are actually used to influence the transition. The "show", "slide" and "fade" transitions do not use
-       * any parameter.
-       */
-      oTransitionParameters: object
-    ): void;
-    /**
-     * @SINCE 1.10.0
-     *
-     * Navigates to the given page inside the SplitContainer. The navigation is done inside the master area
-     * if the page has been added, otherwise, it tries to do the page navigation in the detail area.
-     */
-    to(
-      /**
-       * The screen to which we are navigating to. The ID or the control itself can be given.
-       */
-      sPageId: string,
-      /**
-       * This optional object can carry any payload data which should be made available to the target page. The
-       * BeforeShow event on the target page will contain this data object as data property.
-       *
-       * Use case: in scenarios where the entity triggering the navigation can or should not directly initialize
-       * the target page, it can fill this object and the target page itself (or a listener on it) can take over
-       * the initialization, using the given data.
-       *
-       * When the transitionParameters object is used, this "data" object must also be given (either as object
-       * or as null) in order to have a proper parameter order.
-       */
-      oData: object,
-      /**
-       * This optional object can contain additional information for the transition function, like the DOM element
-       * which triggered the transition or the desired transition duration.
-       *
-       * For a proper parameter order, the "data" parameter must be given when the transitionParameters parameter
-       * is used (it can be given as "null").
-       *
-       * NOTE: It depends on the transition function how the object should be structured and which parameters
-       * are actually used to influence the transition. The "show", "slide" and "fade" transitions do not use
-       * any parameter.
-       */
-      oTransitionParameters: object
-    ): void;
-    /**
-     * Navigates to a given detail page.
-     */
-    toDetail(
-      sPageId: string,
-      /**
-       * The type of the transition/animation to apply. Options are "slide" (horizontal movement from the right),
-       * "baseSlide", "fade", "flip", and "show" and the names of any registered custom transitions.
-       *
-       * None of the standard transitions is currently making use of any given transition parameters.
-       */
-      sTransitionName: string,
-      /**
-       * This optional object can carry any payload data which should be made available to the target page. The
-       * BeforeShow event on the target page will contain this data object as data property.
-       *
-       * Use case: in scenarios where the entity triggering the navigation can or should not directly initialize
-       * the target page, it can fill this object and the target page itself (or a listener on it) can take over
-       * the initialization, using the given data.
-       *
        * When the transitionParameters object is used, this data object must also be given (either as object or
        * as null) in order to have a proper parameter order.
        */
-      oData: object,
+      data?: object,
       /**
        * This optional object can contain additional information for the transition function, like the DOM element,
        * which triggered the transition or the desired transition duration.
@@ -111878,7 +114235,7 @@ declare module "sap/m/SplitContainer" {
        * are actually used to influence the transition. The "show", "slide" and "fade" transitions do not use
        * any parameter.
        */
-      oTransitionParameters: object
+      transitionParameters?: object
     ): void;
     /**
      * Navigates to a given master page.
@@ -111887,14 +114244,14 @@ declare module "sap/m/SplitContainer" {
       /**
        * The screen to which drilldown should happen. The ID or the control itself can be given.
        */
-      sPageId: string,
+      pageId: string,
       /**
        * The type of the transition/animation to apply. Options are "slide" (horizontal movement from the right),
        * "baseSlide", "fade", "flip", and "show" and the names of any registered custom transitions.
        *
        * None of the standard transitions is currently making use of any given transition parameters.
        */
-      sTransitionName: string,
+      transitionName: string,
       /**
        * Since version 1.7.1. This optional object can carry any payload data which should be made available to
        * the target page. The BeforeShow event on the target page will contain this data object as data property.
@@ -111906,7 +114263,7 @@ declare module "sap/m/SplitContainer" {
        * When the transitionParameters object is used, this data object must also be given (either as object or
        * as null) in order to have a proper parameter order.
        */
-      oData: object,
+      data?: object,
       /**
        * Since version 1.7.1. This optional object can contain additional information for the transition function,
        * like the DOM element, which triggered the transition or the desired transition duration.
@@ -111918,7 +114275,7 @@ declare module "sap/m/SplitContainer" {
        * are actually used to influence the transition. The "show", "slide" and "fade" transitions do not use
        * any parameter.
        */
-      oTransitionParameters: object
+      transitionParameters?: object
     ): void;
   }
 
@@ -114616,9 +116973,13 @@ declare module "sap/m/Switch" {
    */
   export default class Switch
     extends Control
-    implements IFormContent, IOverflowToolbarContent {
+    implements
+      IFormContent,
+      IOverflowToolbarContent,
+      /* was: sap.m.IToolbarInteractiveControl */ Object {
     __implements__sap_ui_core_IFormContent: boolean;
     __implements__sap_m_IOverflowToolbarContent: boolean;
+    __implements__sap_m_IToolbarInteractiveControl: boolean;
     /**
      * Constructor for a new Switch.
      *
@@ -117128,6 +119489,2939 @@ declare module "sap/m/Table" {
   }
 }
 
+declare module "sap/m/table/columnmenu/ActionItem" {
+  import {
+    default as ItemBase,
+    $ItemBaseSettings,
+  } from "sap/m/table/columnmenu/ItemBase";
+
+  import Event from "sap/ui/base/Event";
+
+  import { URI } from "sap/ui/core/library";
+
+  import ElementMetadata from "sap/ui/core/ElementMetadata";
+
+  import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
+
+  /**
+   * @SINCE 1.110
+   *
+   * The `ActionItem` class is used for action items for the `sap.m.table.columnmenu.Menu`. It can be used
+   * to specify control- and application-specific items that should solely serve as actions.
+   */
+  export default class ActionItem extends ItemBase {
+    /**
+     * Constructor for a new `ActionItem`.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor(
+      /**
+       * Initial settings for the new `ActionItem`
+       */
+      mSettings?: $ActionItemSettings
+    );
+    /**
+     * Constructor for a new `ActionItem`.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor(
+      /**
+       * ID for the new `ActionItem`, generated automatically if no ID is given
+       */
+      sId?: string,
+      /**
+       * Initial settings for the new `ActionItem`
+       */
+      mSettings?: $ActionItemSettings
+    );
+
+    /**
+     * Creates a new subclass of class sap.m.table.columnmenu.ActionItem with name `sClassName` and enriches
+     * it with the information contained in `oClassInfo`.
+     *
+     * `oClassInfo` might contain the same kind of information as described in {@link sap.m.table.columnmenu.ItemBase.extend}.
+     *
+     * @returns Created class / constructor function
+     */
+    static extend<T extends Record<string, unknown>>(
+      /**
+       * Name of the class being created
+       */
+      sClassName: string,
+      /**
+       * Object literal with information about the class
+       */
+      oClassInfo?: sap.ClassInfo<T, ActionItem>,
+      /**
+       * Constructor function for the metadata object; if not given, it defaults to the metadata implementation
+       * used by this class
+       */
+      FNMetaImpl?: Function
+    ): Function;
+    /**
+     * Returns a metadata object for class sap.m.table.columnmenu.ActionItem.
+     *
+     * @returns Metadata object describing this class
+     */
+    static getMetadata(): ElementMetadata;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:press press} event of this `sap.m.table.columnmenu.ActionItem`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.table.columnmenu.ActionItem` itself.
+     *
+     * This event is fired when the action item is pressed.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachPress(
+      /**
+       * An application-specific payload object that will be passed to the event handler along with the event
+       * object when firing the event
+       */
+      oData: object,
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.table.columnmenu.ActionItem` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:press press} event of this `sap.m.table.columnmenu.ActionItem`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.table.columnmenu.ActionItem` itself.
+     *
+     * This event is fired when the action item is pressed.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachPress(
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.table.columnmenu.ActionItem` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Detaches event handler `fnFunction` from the {@link #event:press press} event of this `sap.m.table.columnmenu.ActionItem`.
+     *
+     * The passed function and listener object must match the ones used for event registration.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    detachPress(
+      /**
+       * The function to be called, when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object on which the given function had to be called
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Fires event {@link #event:press press} to attached listeners.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    firePress(
+      /**
+       * Parameters to pass along with the event
+       */
+      mParameters?: object
+    ): this;
+    /**
+     * Gets current value of property {@link #getIcon icon}.
+     *
+     * Defines the icon for the action item.
+     *
+     * @returns Value of property `icon`
+     */
+    getIcon(): URI;
+    /**
+     * Gets current value of property {@link #getLabel label}.
+     *
+     * Defines the label that is used for the action item.
+     *
+     * @returns Value of property `label`
+     */
+    getLabel(): string;
+    /**
+     * Sets a new value for property {@link #getIcon icon}.
+     *
+     * Defines the icon for the action item.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setIcon(
+      /**
+       * New value for property `icon`
+       */
+      sIcon: URI
+    ): this;
+    /**
+     * Sets a new value for property {@link #getLabel label}.
+     *
+     * Defines the label that is used for the action item.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setLabel(
+      /**
+       * New value for property `label`
+       */
+      sLabel: string
+    ): this;
+  }
+
+  export interface $ActionItemSettings extends $ItemBaseSettings {
+    /**
+     * Defines the label that is used for the action item.
+     */
+    label?: string | PropertyBindingInfo;
+
+    /**
+     * Defines the icon for the action item.
+     */
+    icon?: URI | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * This event is fired when the action item is pressed.
+     */
+    press?: (oEvent: Event) => void;
+  }
+}
+
+declare module "sap/m/table/columnmenu/Entry" {
+  import { default as UI5Element, $ElementSettings } from "sap/ui/core/Element";
+
+  import Menu from "sap/m/table/columnmenu/Menu";
+
+  import ElementMetadata from "sap/ui/core/ElementMetadata";
+
+  import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
+
+  /**
+   * @SINCE 1.110
+   *
+   * The `Entry` class is used as a base class for elements residing inside the `sap.m.table.columnmenu.Menu`.
+   * This faceless class can be used to specify control- and application-specific menu items and quick actions.
+   */
+  export default class Entry extends UI5Element {
+    /**
+     * Constructor for a new `Entry`.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor(
+      /**
+       * Initial settings for the new `Entry`
+       */
+      mSettings?: $EntrySettings
+    );
+    /**
+     * Constructor for a new `Entry`.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor(
+      /**
+       * ID for the new `Entry`, generated automatically if no ID is given
+       */
+      sId?: string,
+      /**
+       * Initial settings for the new `Entry`
+       */
+      mSettings?: $EntrySettings
+    );
+
+    /**
+     * Creates a new subclass of class sap.m.table.columnmenu.Entry with name `sClassName` and enriches it with
+     * the information contained in `oClassInfo`.
+     *
+     * `oClassInfo` might contain the same kind of information as described in {@link sap.ui.core.Element.extend}.
+     *
+     * @returns Created class / constructor function
+     */
+    static extend<T extends Record<string, unknown>>(
+      /**
+       * Name of the class being created
+       */
+      sClassName: string,
+      /**
+       * Object literal with information about the class
+       */
+      oClassInfo?: sap.ClassInfo<T, Entry>,
+      /**
+       * Constructor function for the metadata object; if not given, it defaults to the metadata implementation
+       * used by this class
+       */
+      FNMetaImpl?: Function
+    ): Function;
+    /**
+     * Returns a metadata object for class sap.m.table.columnmenu.Entry.
+     *
+     * @returns Metadata object describing this class
+     */
+    static getMetadata(): ElementMetadata;
+    /**
+     * Retrieves the `Menu` in which the entry resides.
+     *
+     * If an entry is internally creating entries that use {@link #getMenu} or {@link #getParent}, and returns
+     * them in {@link #getEffectiveItems} or {@link #getEffectiveQuickActions}, they must be its children in
+     * the control tree.
+     *
+     * @returns The menu of the entry
+     */
+    getMenu(): Menu;
+    /**
+     * Gets current value of property {@link #getVisible visible}.
+     *
+     * Determines whether the entry is visible.
+     *
+     * Default value is `true`.
+     *
+     * @returns Value of property `visible`
+     */
+    getVisible(): boolean;
+    /**
+     * Sets a new value for property {@link #getVisible visible}.
+     *
+     * Determines whether the entry is visible.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `true`.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setVisible(
+      /**
+       * New value for property `visible`
+       */
+      bVisible?: boolean
+    ): this;
+  }
+
+  export interface $EntrySettings extends $ElementSettings {
+    /**
+     * Determines whether the entry is visible.
+     */
+    visible?: boolean | PropertyBindingInfo | `{${string}}`;
+  }
+}
+
+declare module "sap/m/table/columnmenu/Item" {
+  import {
+    default as ItemBase,
+    $ItemBaseSettings,
+  } from "sap/m/table/columnmenu/ItemBase";
+
+  import Event from "sap/ui/base/Event";
+
+  import Control from "sap/ui/core/Control";
+
+  import { URI } from "sap/ui/core/library";
+
+  import ElementMetadata from "sap/ui/core/ElementMetadata";
+
+  import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
+
+  /**
+   * @SINCE 1.110
+   *
+   * The `Item` class is used for menu items for the `sap.m.table.columnmenu.Menu`. It can be used to specify
+   * control- and application-specific menu items.
+   */
+  export default class Item extends ItemBase {
+    /**
+     * Constructor for a new `Item`.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor(
+      /**
+       * Initial settings for the new `Item`
+       */
+      mSettings?: $ItemSettings
+    );
+    /**
+     * Constructor for a new `Item`.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor(
+      /**
+       * ID for the new `Item`, generated automatically if no ID is given
+       */
+      sId?: string,
+      /**
+       * Initial settings for the new `Item`
+       */
+      mSettings?: $ItemSettings
+    );
+
+    /**
+     * Creates a new subclass of class sap.m.table.columnmenu.Item with name `sClassName` and enriches it with
+     * the information contained in `oClassInfo`.
+     *
+     * `oClassInfo` might contain the same kind of information as described in {@link sap.m.table.columnmenu.ItemBase.extend}.
+     *
+     * @returns Created class / constructor function
+     */
+    static extend<T extends Record<string, unknown>>(
+      /**
+       * Name of the class being created
+       */
+      sClassName: string,
+      /**
+       * Object literal with information about the class
+       */
+      oClassInfo?: sap.ClassInfo<T, Item>,
+      /**
+       * Constructor function for the metadata object; if not given, it defaults to the metadata implementation
+       * used by this class
+       */
+      FNMetaImpl?: Function
+    ): Function;
+    /**
+     * Returns a metadata object for class sap.m.table.columnmenu.Item.
+     *
+     * @returns Metadata object describing this class
+     */
+    static getMetadata(): ElementMetadata;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:cancel cancel} event of this `sap.m.table.columnmenu.Item`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.table.columnmenu.Item` itself.
+     *
+     * This event is fired when the Cancel button is pressed.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachCancel(
+      /**
+       * An application-specific payload object that will be passed to the event handler along with the event
+       * object when firing the event
+       */
+      oData: object,
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.table.columnmenu.Item` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:cancel cancel} event of this `sap.m.table.columnmenu.Item`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.table.columnmenu.Item` itself.
+     *
+     * This event is fired when the Cancel button is pressed.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachCancel(
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.table.columnmenu.Item` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:confirm confirm} event of this `sap.m.table.columnmenu.Item`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.table.columnmenu.Item` itself.
+     *
+     * This event is fired when the Confirm button is pressed.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachConfirm(
+      /**
+       * An application-specific payload object that will be passed to the event handler along with the event
+       * object when firing the event
+       */
+      oData: object,
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.table.columnmenu.Item` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:confirm confirm} event of this `sap.m.table.columnmenu.Item`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.table.columnmenu.Item` itself.
+     *
+     * This event is fired when the Confirm button is pressed.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachConfirm(
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.table.columnmenu.Item` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:reset reset} event of this `sap.m.table.columnmenu.Item`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.table.columnmenu.Item` itself.
+     *
+     * This event is fired when the Reset button is pressed.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachReset(
+      /**
+       * An application-specific payload object that will be passed to the event handler along with the event
+       * object when firing the event
+       */
+      oData: object,
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.table.columnmenu.Item` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:reset reset} event of this `sap.m.table.columnmenu.Item`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.table.columnmenu.Item` itself.
+     *
+     * This event is fired when the Reset button is pressed.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachReset(
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.table.columnmenu.Item` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Destroys the content in the aggregation {@link #getContent content}.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    destroyContent(): this;
+    /**
+     * Detaches event handler `fnFunction` from the {@link #event:cancel cancel} event of this `sap.m.table.columnmenu.Item`.
+     *
+     * The passed function and listener object must match the ones used for event registration.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    detachCancel(
+      /**
+       * The function to be called, when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object on which the given function had to be called
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Detaches event handler `fnFunction` from the {@link #event:confirm confirm} event of this `sap.m.table.columnmenu.Item`.
+     *
+     * The passed function and listener object must match the ones used for event registration.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    detachConfirm(
+      /**
+       * The function to be called, when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object on which the given function had to be called
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Detaches event handler `fnFunction` from the {@link #event:reset reset} event of this `sap.m.table.columnmenu.Item`.
+     *
+     * The passed function and listener object must match the ones used for event registration.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    detachReset(
+      /**
+       * The function to be called, when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object on which the given function had to be called
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Fires event {@link #event:cancel cancel} to attached listeners.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    fireCancel(
+      /**
+       * Parameters to pass along with the event
+       */
+      mParameters?: object
+    ): this;
+    /**
+     * Fires event {@link #event:confirm confirm} to attached listeners.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    fireConfirm(
+      /**
+       * Parameters to pass along with the event
+       */
+      mParameters?: object
+    ): this;
+    /**
+     * Fires event {@link #event:reset reset} to attached listeners.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    fireReset(
+      /**
+       * Parameters to pass along with the event
+       */
+      mParameters?: object
+    ): this;
+    /**
+     * Gets content of aggregation {@link #getContent content}.
+     *
+     * Defines the content that is shown when navigating to the item.
+     */
+    getContent(): Control;
+    /**
+     * Gets current value of property {@link #getIcon icon}.
+     *
+     * Defines the icon for the item.
+     *
+     * @returns Value of property `icon`
+     */
+    getIcon(): URI;
+    /**
+     * Gets current value of property {@link #getLabel label}.
+     *
+     * Defines the label that is used for the item.
+     *
+     * @returns Value of property `label`
+     */
+    getLabel(): string;
+    /**
+     * Gets current value of property {@link #getResetButtonEnabled resetButtonEnabled}.
+     *
+     * Defines whether the Reset button is enabled when navigating to the item.
+     *
+     * Default value is `true`.
+     *
+     * @returns Value of property `resetButtonEnabled`
+     */
+    getResetButtonEnabled(): boolean;
+    /**
+     * Gets current value of property {@link #getShowCancelButton showCancelButton}.
+     *
+     * Defines whether the Cancel button is shown when navigating to the item.
+     *
+     * Default value is `true`.
+     *
+     * @returns Value of property `showCancelButton`
+     */
+    getShowCancelButton(): boolean;
+    /**
+     * Gets current value of property {@link #getShowConfirmButton showConfirmButton}.
+     *
+     * Defines whether the Confirm button is shown when navigating to the item.
+     *
+     * Default value is `true`.
+     *
+     * @returns Value of property `showConfirmButton`
+     */
+    getShowConfirmButton(): boolean;
+    /**
+     * Gets current value of property {@link #getShowResetButton showResetButton}.
+     *
+     * Defines whether the Reset button is shown when navigating to the item.
+     *
+     * Default value is `true`.
+     *
+     * @returns Value of property `showResetButton`
+     */
+    getShowResetButton(): boolean;
+    /**
+     * Sets the aggregated {@link #getContent content}.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setContent(
+      /**
+       * The content to set
+       */
+      oContent: Control
+    ): this;
+    /**
+     * Sets a new value for property {@link #getIcon icon}.
+     *
+     * Defines the icon for the item.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setIcon(
+      /**
+       * New value for property `icon`
+       */
+      sIcon: URI
+    ): this;
+    /**
+     * Sets a new value for property {@link #getLabel label}.
+     *
+     * Defines the label that is used for the item.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setLabel(
+      /**
+       * New value for property `label`
+       */
+      sLabel: string
+    ): this;
+  }
+
+  export interface $ItemSettings extends $ItemBaseSettings {
+    /**
+     * Defines the label that is used for the item.
+     */
+    label?: string | PropertyBindingInfo;
+
+    /**
+     * Defines the icon for the item.
+     */
+    icon?: URI | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * Defines whether the Reset button is shown when navigating to the item.
+     */
+    showResetButton?: boolean | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * Defines whether the Reset button is enabled when navigating to the item.
+     */
+    resetButtonEnabled?: boolean | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * Defines whether the Confirm button is shown when navigating to the item.
+     */
+    showConfirmButton?: boolean | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * Defines whether the Cancel button is shown when navigating to the item.
+     */
+    showCancelButton?: boolean | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * Defines the content that is shown when navigating to the item.
+     */
+    content?: Control;
+
+    /**
+     * This event is fired when the Reset button is pressed.
+     */
+    reset?: (oEvent: Event) => void;
+
+    /**
+     * This event is fired when the Confirm button is pressed.
+     */
+    confirm?: (oEvent: Event) => void;
+
+    /**
+     * This event is fired when the Cancel button is pressed.
+     */
+    cancel?: (oEvent: Event) => void;
+  }
+}
+
+declare module "sap/m/table/columnmenu/ItemBase" {
+  import {
+    default as Entry,
+    $EntrySettings,
+  } from "sap/m/table/columnmenu/Entry";
+
+  import { URI } from "sap/ui/core/library";
+
+  import ElementMetadata from "sap/ui/core/ElementMetadata";
+
+  /**
+   * @SINCE 1.110
+   *
+   * The `ItemBase` class is used as a base class for menu items for the `sap.m.table.columnmenu.Menu`. This
+   * faceless class can be used to specify control- and application-specific menu items.
+   */
+  export default class ItemBase extends Entry {
+    /**
+     * Constructor for a new `ItemBase`.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     *
+     * This class does not have its own settings, but all settings applicable to the base type {@link sap.m.table.columnmenu.Entry#constructor
+     * sap.m.table.columnmenu.Entry} can be used.
+     */
+    constructor(
+      /**
+       * Initial settings for the new `ItemBase`
+       */
+      mSettings?: $ItemBaseSettings
+    );
+    /**
+     * Constructor for a new `ItemBase`.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     *
+     * This class does not have its own settings, but all settings applicable to the base type {@link sap.m.table.columnmenu.Entry#constructor
+     * sap.m.table.columnmenu.Entry} can be used.
+     */
+    constructor(
+      /**
+       * ID for the new `ItemBase`, generated automatically if no ID is given
+       */
+      sId?: string,
+      /**
+       * Initial settings for the new `ItemBase`
+       */
+      mSettings?: $ItemBaseSettings
+    );
+
+    /**
+     * Creates a new subclass of class sap.m.table.columnmenu.ItemBase with name `sClassName` and enriches it
+     * with the information contained in `oClassInfo`.
+     *
+     * `oClassInfo` might contain the same kind of information as described in {@link sap.m.table.columnmenu.Entry.extend}.
+     *
+     * @returns Created class / constructor function
+     */
+    static extend<T extends Record<string, unknown>>(
+      /**
+       * Name of the class being created
+       */
+      sClassName: string,
+      /**
+       * Object literal with information about the class
+       */
+      oClassInfo?: sap.ClassInfo<T, ItemBase>,
+      /**
+       * Constructor function for the metadata object; if not given, it defaults to the metadata implementation
+       * used by this class
+       */
+      FNMetaImpl?: Function
+    ): Function;
+    /**
+     * Returns a metadata object for class sap.m.table.columnmenu.ItemBase.
+     *
+     * @returns Metadata object describing this class
+     */
+    static getMetadata(): ElementMetadata;
+    /**
+     * Changes the button settings of an item.
+     */
+    changeButtonSettings(
+      /**
+       * Object containing button settings
+       */
+      oButtonSettings: object
+    ): void;
+    /**
+     * Retrieves the button settings.
+     *
+     * @returns The button settings
+     */
+    getButtonSettings(): object;
+    /**
+     * Retrieves the effective items of the item.
+     *
+     * This method allows subclasses to return composition of other items, if they contain multiple items or
+     * controls.
+     *
+     * @returns A composition of effective items
+     */
+    getEffectiveItems(): ItemBase[];
+    /**
+     * Retrieves the icon specified for an item.
+     *
+     * @returns The specified icon
+     */
+    getIcon(): URI;
+    /**
+     * Event handler for a back event.
+     */
+    onBack(
+      /**
+       * The event
+       */
+      oEvent: jQuery.Event
+    ): void;
+    /**
+     * Event handler for a cancel event.
+     */
+    onCancel(
+      /**
+       * The event
+       */
+      oEvent: jQuery.Event
+    ): void;
+    /**
+     * Event handler for a confirm event.
+     */
+    onConfirm(
+      /**
+       * The event
+       */
+      oEvent: jQuery.Event
+    ): void;
+    /**
+     * Event handler for a press event.
+     */
+    onPress(
+      /**
+       * The event
+       */
+      oEvent: jQuery.Event
+    ): void;
+    /**
+     * Event handler for a reset event.
+     */
+    onReset(
+      /**
+       * The event
+       */
+      oEvent: jQuery.Event
+    ): void;
+  }
+
+  export interface $ItemBaseSettings extends $EntrySettings {}
+}
+
+declare module "sap/m/table/columnmenu/Menu" {
+  import { default as Control, $ControlSettings } from "sap/ui/core/Control";
+
+  import { IColumnHeaderMenu, aria } from "sap/ui/core/library";
+
+  import ItemBase from "sap/m/table/columnmenu/ItemBase";
+
+  import QuickActionBase from "sap/m/table/columnmenu/QuickActionBase";
+
+  import Event from "sap/ui/base/Event";
+
+  import UI5Element from "sap/ui/core/Element";
+
+  import ElementMetadata from "sap/ui/core/ElementMetadata";
+
+  import { AggregationBindingInfo } from "sap/ui/base/ManagedObject";
+
+  /**
+   * @SINCE 1.110
+   *
+   * The `Menu` control is a popover, intended to be used by a table. It serves as an entry point for the
+   * table personalization via the column headers. The menu is separated into two sections: quick actions
+   * and menu items.
+   *
+   * The top section of the popover contains contextual quick actions for the column the menu was triggered
+   * from. The lower section contains menu items related to generic and global table settings.
+   *
+   * There are control- and application-specific quick actions and menu items. Applications can add their
+   * own quick actions and items.
+   */
+  export default class Menu extends Control implements IColumnHeaderMenu {
+    __implements__sap_ui_core_IColumnHeaderMenu: boolean;
+    /**
+     * Constructor for a new `Menu`.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor(
+      /**
+       * Initial settings for the new `Menu`
+       */
+      mSettings?: $MenuSettings
+    );
+    /**
+     * Constructor for a new `Menu`.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor(
+      /**
+       * ID for the new `Menu`, generated automatically if no ID is given
+       */
+      sId?: string,
+      /**
+       * Initial settings for the new `Menu`
+       */
+      mSettings?: $MenuSettings
+    );
+
+    /**
+     * Creates a new subclass of class sap.m.table.columnmenu.Menu with name `sClassName` and enriches it with
+     * the information contained in `oClassInfo`.
+     *
+     * `oClassInfo` might contain the same kind of information as described in {@link sap.ui.core.Control.extend}.
+     *
+     * @returns Created class / constructor function
+     */
+    static extend<T extends Record<string, unknown>>(
+      /**
+       * Name of the class being created
+       */
+      sClassName: string,
+      /**
+       * Object literal with information about the class
+       */
+      oClassInfo?: sap.ClassInfo<T, Menu>,
+      /**
+       * Constructor function for the metadata object; if not given, it defaults to the metadata implementation
+       * used by this class
+       */
+      FNMetaImpl?: Function
+    ): Function;
+    /**
+     * Returns a metadata object for class sap.m.table.columnmenu.Menu.
+     *
+     * @returns Metadata object describing this class
+     */
+    static getMetadata(): ElementMetadata;
+    /**
+     * Adds some item to the aggregation {@link #getItems items}.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    addItem(
+      /**
+       * The item to add; if empty, nothing is inserted
+       */
+      oItem: ItemBase
+    ): this;
+    /**
+     * Adds some quickAction to the aggregation {@link #getQuickActions quickActions}.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    addQuickAction(
+      /**
+       * The quickAction to add; if empty, nothing is inserted
+       */
+      oQuickAction: QuickActionBase
+    ): this;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:beforeOpen beforeOpen} event of this `sap.m.table.columnmenu.Menu`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.table.columnmenu.Menu` itself.
+     *
+     * Fired before the column menu is opened
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachBeforeOpen(
+      /**
+       * An application-specific payload object that will be passed to the event handler along with the event
+       * object when firing the event
+       */
+      oData: object,
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.table.columnmenu.Menu` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:beforeOpen beforeOpen} event of this `sap.m.table.columnmenu.Menu`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.table.columnmenu.Menu` itself.
+     *
+     * Fired before the column menu is opened
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachBeforeOpen(
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.table.columnmenu.Menu` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Closes the popover.
+     */
+    close(): void;
+    /**
+     * Destroys all the items in the aggregation {@link #getItems items}.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    destroyItems(): this;
+    /**
+     * Destroys all the quickActions in the aggregation {@link #getQuickActions quickActions}.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    destroyQuickActions(): this;
+    /**
+     * Detaches event handler `fnFunction` from the {@link #event:beforeOpen beforeOpen} event of this `sap.m.table.columnmenu.Menu`.
+     *
+     * The passed function and listener object must match the ones used for event registration.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    detachBeforeOpen(
+      /**
+       * The function to be called, when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object on which the given function had to be called
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Fires event {@link #event:beforeOpen beforeOpen} to attached listeners.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    fireBeforeOpen(
+      /**
+       * Parameters to pass along with the event
+       */
+      mParameters?: {
+        /**
+         * The element for which the menu is opened. If it is an `HTMLElement`, the closest control is passed for
+         * this event (if it exists).
+         */
+        openBy?: UI5Element;
+      }
+    ): this;
+    /**
+     * @SINCE 1.98.0
+     *
+     * Returns the sap.ui.core.aria.HasPopup<\code> type of the menu.
+     *
+     * @returns `sap.ui.core.aria.HasPopup` type of the menu
+     */
+    getAriaHasPopupType(): aria.HasPopup | keyof typeof aria.HasPopup;
+    /**
+     * Gets content of aggregation {@link #getItems items}.
+     *
+     * Defines the items of the column menu.
+     */
+    getItems(): ItemBase[];
+    /**
+     * Gets content of aggregation {@link #getQuickActions quickActions}.
+     *
+     * Defines the quick actions of the column menu.
+     */
+    getQuickActions(): QuickActionBase[];
+    /**
+     * Checks for the provided `sap.m.table.columnmenu.ItemBase` in the aggregation {@link #getItems items}.
+     * and returns its index if found or -1 otherwise.
+     *
+     * @returns The index of the provided control in the aggregation if found, or -1 otherwise
+     */
+    indexOfItem(
+      /**
+       * The item whose index is looked for
+       */
+      oItem: ItemBase
+    ): int;
+    /**
+     * Checks for the provided `sap.m.table.columnmenu.QuickActionBase` in the aggregation {@link #getQuickActions
+     * quickActions}. and returns its index if found or -1 otherwise.
+     *
+     * @returns The index of the provided control in the aggregation if found, or -1 otherwise
+     */
+    indexOfQuickAction(
+      /**
+       * The quickAction whose index is looked for
+       */
+      oQuickAction: QuickActionBase
+    ): int;
+    /**
+     * Inserts a item into the aggregation {@link #getItems items}.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    insertItem(
+      /**
+       * The item to insert; if empty, nothing is inserted
+       */
+      oItem: ItemBase,
+      /**
+       * The `0`-based index the item should be inserted at; for a negative value of `iIndex`, the item is inserted
+       * at position 0; for a value greater than the current size of the aggregation, the item is inserted at
+       * the last position
+       */
+      iIndex: int
+    ): this;
+    /**
+     * Inserts a quickAction into the aggregation {@link #getQuickActions quickActions}.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    insertQuickAction(
+      /**
+       * The quickAction to insert; if empty, nothing is inserted
+       */
+      oQuickAction: QuickActionBase,
+      /**
+       * The `0`-based index the quickAction should be inserted at; for a negative value of `iIndex`, the quickAction
+       * is inserted at position 0; for a value greater than the current size of the aggregation, the quickAction
+       * is inserted at the last position
+       */
+      iIndex: int
+    ): this;
+    /**
+     * Opens the popover at the specified target.
+     */
+    openBy(
+      /**
+       * This is the control or HTMLElement where the popover is placed.
+       */
+      oAnchor: Control | HTMLElement
+    ): void;
+    /**
+     * Removes all the controls from the aggregation {@link #getItems items}.
+     *
+     * Additionally, it unregisters them from the hosting UIArea.
+     *
+     * @returns An array of the removed elements (might be empty)
+     */
+    removeAllItems(): ItemBase[];
+    /**
+     * Removes all the controls from the aggregation {@link #getQuickActions quickActions}.
+     *
+     * Additionally, it unregisters them from the hosting UIArea.
+     *
+     * @returns An array of the removed elements (might be empty)
+     */
+    removeAllQuickActions(): QuickActionBase[];
+    /**
+     * Removes a item from the aggregation {@link #getItems items}.
+     *
+     * @returns The removed item or `null`
+     */
+    removeItem(
+      /**
+       * The item to remove or its index or id
+       */
+      vItem: int | string | ItemBase
+    ): ItemBase | null;
+    /**
+     * Removes a quickAction from the aggregation {@link #getQuickActions quickActions}.
+     *
+     * @returns The removed quickAction or `null`
+     */
+    removeQuickAction(
+      /**
+       * The quickAction to remove or its index or id
+       */
+      vQuickAction: int | string | QuickActionBase
+    ): QuickActionBase | null;
+  }
+
+  export interface $MenuSettings extends $ControlSettings {
+    /**
+     * Defines the quick actions of the column menu.
+     */
+    quickActions?:
+      | QuickActionBase[]
+      | QuickActionBase
+      | AggregationBindingInfo
+      | `{${string}}`;
+
+    /**
+     * Defines the items of the column menu.
+     */
+    items?: ItemBase[] | ItemBase | AggregationBindingInfo | `{${string}}`;
+
+    /**
+     * Fired before the column menu is opened
+     */
+    beforeOpen?: (oEvent: Event) => void;
+  }
+}
+
+declare module "sap/m/table/columnmenu/QuickAction" {
+  import {
+    default as QuickActionBase,
+    $QuickActionBaseSettings,
+  } from "sap/m/table/columnmenu/QuickActionBase";
+
+  import Control from "sap/ui/core/Control";
+
+  import { table } from "sap/m/library";
+
+  import ElementMetadata from "sap/ui/core/ElementMetadata";
+
+  import {
+    PropertyBindingInfo,
+    AggregationBindingInfo,
+  } from "sap/ui/base/ManagedObject";
+
+  /**
+   * @SINCE 1.110
+   * @EXPERIMENTAL
+   *
+   * The `QuickAction` class is used for quick actions for the `sap.m.table.columnmenu.Menu`. It can be used
+   * to specify control- and application-specific quick actions.
+   */
+  export default class QuickAction extends QuickActionBase {
+    /**
+     * Constructor for a new `QuickAction`.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor(
+      /**
+       * Initial settings for the new `QuickAction`
+       */
+      mSettings?: $QuickActionSettings
+    );
+    /**
+     * Constructor for a new `QuickAction`.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor(
+      /**
+       * ID for the new `QuickAction`, generated automatically if no ID is given
+       */
+      sId?: string,
+      /**
+       * Initial settings for the new `QuickAction`
+       */
+      mSettings?: $QuickActionSettings
+    );
+
+    /**
+     * Creates a new subclass of class sap.m.table.columnmenu.QuickAction with name `sClassName` and enriches
+     * it with the information contained in `oClassInfo`.
+     *
+     * `oClassInfo` might contain the same kind of information as described in {@link sap.m.table.columnmenu.QuickActionBase.extend}.
+     *
+     * @returns Created class / constructor function
+     */
+    static extend<T extends Record<string, unknown>>(
+      /**
+       * Name of the class being created
+       */
+      sClassName: string,
+      /**
+       * Object literal with information about the class
+       */
+      oClassInfo?: sap.ClassInfo<T, QuickAction>,
+      /**
+       * Constructor function for the metadata object; if not given, it defaults to the metadata implementation
+       * used by this class
+       */
+      FNMetaImpl?: Function
+    ): Function;
+    /**
+     * Returns a metadata object for class sap.m.table.columnmenu.QuickAction.
+     *
+     * @returns Metadata object describing this class
+     */
+    static getMetadata(): ElementMetadata;
+    /**
+     * Adds some content to the aggregation {@link #getContent content}.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    addContent(
+      /**
+       * The content to add; if empty, nothing is inserted
+       */
+      oContent: Control
+    ): this;
+    /**
+     * Destroys all the content in the aggregation {@link #getContent content}.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    destroyContent(): this;
+    /**
+     * Gets current value of property {@link #getCategory category}.
+     *
+     * Defines the category. In the menu all `QuickActions` are implicitly ordered by their category.
+     *
+     * Default value is `Generic`.
+     *
+     * @returns Value of property `category`
+     */
+    getCategory():
+      | table.columnmenu.Category
+      | keyof typeof table.columnmenu.Category;
+    /**
+     * Gets content of aggregation {@link #getContent content}.
+     *
+     * Defines the content that is shown for the quick action.
+     *
+     * **Notes:**
+     * 	 - Adding additional content to the quick action or altering its layout will only take effect once the
+     * 			popover has been closed and reopened again.
+     * 	 - The layout of the content of `QuickAction` can be altered by providing {@link sap.ui.layout.GridData}
+     * 			for each `layoutData` aggregation of each content control. In size S, content controls can take up to
+     * 			12 columns, while in sizes M and bigger, content controls can take up to 8 columns of space.
+     * 	 - If there are more than 2 controls inside a quick action, they will be shown underneath each other
+     * 			if the `ColumnMenu` is in size S.
+     * 	 - By default, the content controls of `QuickAction` will take up the same amount of space and will
+     * 			have the same size.
+     */
+    getContent(): Control[];
+    /**
+     * Gets current value of property {@link #getLabel label}.
+     *
+     * Defines the text for the label.
+     *
+     * Default value is `empty string`.
+     *
+     * @returns Value of property `label`
+     */
+    getLabel(): string;
+    /**
+     * Checks for the provided `sap.ui.core.Control` in the aggregation {@link #getContent content}. and returns
+     * its index if found or -1 otherwise.
+     *
+     * @returns The index of the provided control in the aggregation if found, or -1 otherwise
+     */
+    indexOfContent(
+      /**
+       * The content whose index is looked for
+       */
+      oContent: Control
+    ): int;
+    /**
+     * Inserts a content into the aggregation {@link #getContent content}.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    insertContent(
+      /**
+       * The content to insert; if empty, nothing is inserted
+       */
+      oContent: Control,
+      /**
+       * The `0`-based index the content should be inserted at; for a negative value of `iIndex`, the content
+       * is inserted at position 0; for a value greater than the current size of the aggregation, the content
+       * is inserted at the last position
+       */
+      iIndex: int
+    ): this;
+    /**
+     * Removes all the controls from the aggregation {@link #getContent content}.
+     *
+     * Additionally, it unregisters them from the hosting UIArea.
+     *
+     * @returns An array of the removed elements (might be empty)
+     */
+    removeAllContent(): Control[];
+    /**
+     * Removes a content from the aggregation {@link #getContent content}.
+     *
+     * @returns The removed content or `null`
+     */
+    removeContent(
+      /**
+       * The content to remove or its index or id
+       */
+      vContent: int | string | Control
+    ): Control | null;
+    /**
+     * Sets a new value for property {@link #getCategory category}.
+     *
+     * Defines the category. In the menu all `QuickActions` are implicitly ordered by their category.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `Generic`.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setCategory(
+      /**
+       * New value for property `category`
+       */
+      sCategory?:
+        | table.columnmenu.Category
+        | keyof typeof table.columnmenu.Category
+    ): this;
+    /**
+     * Sets a new value for property {@link #getLabel label}.
+     *
+     * Defines the text for the label.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `empty string`.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setLabel(
+      /**
+       * New value for property `label`
+       */
+      sLabel?: string
+    ): this;
+  }
+
+  export interface $QuickActionSettings extends $QuickActionBaseSettings {
+    /**
+     * Defines the text for the label.
+     */
+    label?: string | PropertyBindingInfo;
+
+    /**
+     * Defines the category. In the menu all `QuickActions` are implicitly ordered by their category.
+     */
+    category?:
+      | (table.columnmenu.Category | keyof typeof table.columnmenu.Category)
+      | PropertyBindingInfo
+      | `{${string}}`;
+
+    /**
+     * Defines the content that is shown for the quick action.
+     *
+     * **Notes:**
+     * 	 - Adding additional content to the quick action or altering its layout will only take effect once the
+     * 			popover has been closed and reopened again.
+     * 	 - The layout of the content of `QuickAction` can be altered by providing {@link sap.ui.layout.GridData}
+     * 			for each `layoutData` aggregation of each content control. In size S, content controls can take up to
+     * 			12 columns, while in sizes M and bigger, content controls can take up to 8 columns of space.
+     * 	 - If there are more than 2 controls inside a quick action, they will be shown underneath each other
+     * 			if the `ColumnMenu` is in size S.
+     * 	 - By default, the content controls of `QuickAction` will take up the same amount of space and will
+     * 			have the same size.
+     */
+    content?: Control[] | Control | AggregationBindingInfo | `{${string}}`;
+  }
+}
+
+declare module "sap/m/table/columnmenu/QuickActionBase" {
+  import {
+    default as Entry,
+    $EntrySettings,
+  } from "sap/m/table/columnmenu/Entry";
+
+  import ElementMetadata from "sap/ui/core/ElementMetadata";
+
+  /**
+   * @SINCE 1.110
+   *
+   * The `QuickActionBase` class is used as a base class for quick actions for the `sap.m.table.columnmenu.Menu`.
+   * This faceless class can be used to specify control- and application-specific quick actions.
+   */
+  export default class QuickActionBase extends Entry {
+    /**
+     * Constructor for a new `QuickActionBase`.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     *
+     * This class does not have its own settings, but all settings applicable to the base type {@link sap.m.table.columnmenu.Entry#constructor
+     * sap.m.table.columnmenu.Entry} can be used.
+     */
+    constructor(
+      /**
+       * Initial settings for the new `QuickActionBase`
+       */
+      mSettings?: $QuickActionBaseSettings
+    );
+    /**
+     * Constructor for a new `QuickActionBase`.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     *
+     * This class does not have its own settings, but all settings applicable to the base type {@link sap.m.table.columnmenu.Entry#constructor
+     * sap.m.table.columnmenu.Entry} can be used.
+     */
+    constructor(
+      /**
+       * ID for the new `QuickActionBase`, generated automatically if no ID is given
+       */
+      sId?: string,
+      /**
+       * Initial settings for the new `QuickActionBase`
+       */
+      mSettings?: $QuickActionBaseSettings
+    );
+
+    /**
+     * Creates a new subclass of class sap.m.table.columnmenu.QuickActionBase with name `sClassName` and enriches
+     * it with the information contained in `oClassInfo`.
+     *
+     * `oClassInfo` might contain the same kind of information as described in {@link sap.m.table.columnmenu.Entry.extend}.
+     *
+     * @returns Created class / constructor function
+     */
+    static extend<T extends Record<string, unknown>>(
+      /**
+       * Name of the class being created
+       */
+      sClassName: string,
+      /**
+       * Object literal with information about the class
+       */
+      oClassInfo?: sap.ClassInfo<T, QuickActionBase>,
+      /**
+       * Constructor function for the metadata object; if not given, it defaults to the metadata implementation
+       * used by this class
+       */
+      FNMetaImpl?: Function
+    ): Function;
+    /**
+     * Returns a metadata object for class sap.m.table.columnmenu.QuickActionBase.
+     *
+     * @returns Metadata object describing this class
+     */
+    static getMetadata(): ElementMetadata;
+    /**
+     * Retrieves the effective quick actions.
+     *
+     * Subclasses can implement this method, if there are compositions of other quick actions.
+     *
+     * @returns The effective quick actions
+     */
+    getEffectiveQuickActions(): QuickActionBase[];
+  }
+
+  export interface $QuickActionBaseSettings extends $EntrySettings {}
+}
+
+declare module "sap/m/table/columnmenu/QuickActionItem" {
+  import {
+    default as Entry,
+    $EntrySettings,
+  } from "sap/m/table/columnmenu/Entry";
+
+  import ElementMetadata from "sap/ui/core/ElementMetadata";
+
+  import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
+
+  /**
+   * @SINCE 1.110
+   *
+   * The `QuickActionItem` class is used for quick action items for the `sap.m.table.columnmenu.Menu`. It
+   * can be used to specify control- and application-specific quick action items.
+   */
+  export default class QuickActionItem extends Entry {
+    /**
+     * Constructor for a new `>QuickActionItem`.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor(
+      /**
+       * Initial settings for the new `QuickActionItem`
+       */
+      mSettings?: $QuickActionItemSettings
+    );
+    /**
+     * Constructor for a new `>QuickActionItem`.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor(
+      /**
+       * ID for the new `QuickActionItem`, generated automatically if no ID is given
+       */
+      sId?: string,
+      /**
+       * Initial settings for the new `QuickActionItem`
+       */
+      mSettings?: $QuickActionItemSettings
+    );
+
+    /**
+     * Creates a new subclass of class sap.m.table.columnmenu.QuickActionItem with name `sClassName` and enriches
+     * it with the information contained in `oClassInfo`.
+     *
+     * `oClassInfo` might contain the same kind of information as described in {@link sap.m.table.columnmenu.Entry.extend}.
+     *
+     * @returns Created class / constructor function
+     */
+    static extend<T extends Record<string, unknown>>(
+      /**
+       * Name of the class being created
+       */
+      sClassName: string,
+      /**
+       * Object literal with information about the class
+       */
+      oClassInfo?: sap.ClassInfo<T, QuickActionItem>,
+      /**
+       * Constructor function for the metadata object; if not given, it defaults to the metadata implementation
+       * used by this class
+       */
+      FNMetaImpl?: Function
+    ): Function;
+    /**
+     * Returns a metadata object for class sap.m.table.columnmenu.QuickActionItem.
+     *
+     * @returns Metadata object describing this class
+     */
+    static getMetadata(): ElementMetadata;
+    /**
+     * Gets current value of property {@link #getKey key}.
+     *
+     * The property name
+     *
+     * @returns Value of property `key`
+     */
+    getKey(): string;
+    /**
+     * Gets current value of property {@link #getLabel label}.
+     *
+     * Defines the text for the label.
+     *
+     * Default value is `empty string`.
+     *
+     * @returns Value of property `label`
+     */
+    getLabel(): string;
+    /**
+     * Sets a new value for property {@link #getKey key}.
+     *
+     * The property name
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setKey(
+      /**
+       * New value for property `key`
+       */
+      sKey: string
+    ): this;
+    /**
+     * Sets a new value for property {@link #getLabel label}.
+     *
+     * Defines the text for the label.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `empty string`.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setLabel(
+      /**
+       * New value for property `label`
+       */
+      sLabel?: string
+    ): this;
+  }
+
+  export interface $QuickActionItemSettings extends $EntrySettings {
+    /**
+     * The property name
+     */
+    key?: string | PropertyBindingInfo;
+
+    /**
+     * Defines the text for the label.
+     */
+    label?: string | PropertyBindingInfo;
+  }
+}
+
+declare module "sap/m/table/columnmenu/QuickGroup" {
+  import {
+    default as QuickActionBase,
+    $QuickActionBaseSettings,
+  } from "sap/m/table/columnmenu/QuickActionBase";
+
+  import QuickGroupItem from "sap/m/table/columnmenu/QuickGroupItem";
+
+  import Event from "sap/ui/base/Event";
+
+  import ElementMetadata from "sap/ui/core/ElementMetadata";
+
+  import { AggregationBindingInfo } from "sap/ui/base/ManagedObject";
+
+  /**
+   * @SINCE 1.110
+   *
+   * The `QuickGroup` class is used for quick grouping for the `sap.m.table.columnmenu.Menu`. It can be used
+   * to specify control- and application-specific quick actions for grouping.
+   */
+  export default class QuickGroup extends QuickActionBase {
+    /**
+     * Constructor for a new `QuickGroup`.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor(
+      /**
+       * Initial settings for the new `QuickGroup`
+       */
+      mSettings?: $QuickGroupSettings
+    );
+    /**
+     * Constructor for a new `QuickGroup`.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor(
+      /**
+       * ID for the new `QuickGroup`, generated automatically if no ID is given
+       */
+      sId?: string,
+      /**
+       * Initial settings for the new `QuickGroup`
+       */
+      mSettings?: $QuickGroupSettings
+    );
+
+    /**
+     * Creates a new subclass of class sap.m.table.columnmenu.QuickGroup with name `sClassName` and enriches
+     * it with the information contained in `oClassInfo`.
+     *
+     * `oClassInfo` might contain the same kind of information as described in {@link sap.m.table.columnmenu.QuickActionBase.extend}.
+     *
+     * @returns Created class / constructor function
+     */
+    static extend<T extends Record<string, unknown>>(
+      /**
+       * Name of the class being created
+       */
+      sClassName: string,
+      /**
+       * Object literal with information about the class
+       */
+      oClassInfo?: sap.ClassInfo<T, QuickGroup>,
+      /**
+       * Constructor function for the metadata object; if not given, it defaults to the metadata implementation
+       * used by this class
+       */
+      FNMetaImpl?: Function
+    ): Function;
+    /**
+     * Returns a metadata object for class sap.m.table.columnmenu.QuickGroup.
+     *
+     * @returns Metadata object describing this class
+     */
+    static getMetadata(): ElementMetadata;
+    /**
+     * Adds some item to the aggregation {@link #getItems items}.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    addItem(
+      /**
+       * The item to add; if empty, nothing is inserted
+       */
+      oItem: QuickGroupItem
+    ): this;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:change change} event of this `sap.m.table.columnmenu.QuickGroup`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.table.columnmenu.QuickGroup` itself.
+     *
+     * Fires the change event.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachChange(
+      /**
+       * An application-specific payload object that will be passed to the event handler along with the event
+       * object when firing the event
+       */
+      oData: object,
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.table.columnmenu.QuickGroup` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:change change} event of this `sap.m.table.columnmenu.QuickGroup`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.table.columnmenu.QuickGroup` itself.
+     *
+     * Fires the change event.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachChange(
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.table.columnmenu.QuickGroup` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Destroys all the items in the aggregation {@link #getItems items}.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    destroyItems(): this;
+    /**
+     * Detaches event handler `fnFunction` from the {@link #event:change change} event of this `sap.m.table.columnmenu.QuickGroup`.
+     *
+     * The passed function and listener object must match the ones used for event registration.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    detachChange(
+      /**
+       * The function to be called, when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object on which the given function had to be called
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Fires event {@link #event:change change} to attached listeners.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    fireChange(
+      /**
+       * Parameters to pass along with the event
+       */
+      mParameters?: {
+        /**
+         * The key of the property to be grouped.
+         */
+        key?: string;
+        /**
+         * The new grouped state.
+         */
+        grouped?: boolean;
+      }
+    ): this;
+    /**
+     * Gets content of aggregation {@link #getItems items}.
+     *
+     * The groupable properties and the initial state.
+     */
+    getItems(): QuickGroupItem[];
+    /**
+     * Checks for the provided `sap.m.table.columnmenu.QuickGroupItem` in the aggregation {@link #getItems items}.
+     * and returns its index if found or -1 otherwise.
+     *
+     * @returns The index of the provided control in the aggregation if found, or -1 otherwise
+     */
+    indexOfItem(
+      /**
+       * The item whose index is looked for
+       */
+      oItem: QuickGroupItem
+    ): int;
+    /**
+     * Inserts a item into the aggregation {@link #getItems items}.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    insertItem(
+      /**
+       * The item to insert; if empty, nothing is inserted
+       */
+      oItem: QuickGroupItem,
+      /**
+       * The `0`-based index the item should be inserted at; for a negative value of `iIndex`, the item is inserted
+       * at position 0; for a value greater than the current size of the aggregation, the item is inserted at
+       * the last position
+       */
+      iIndex: int
+    ): this;
+    /**
+     * Removes all the controls from the aggregation {@link #getItems items}.
+     *
+     * Additionally, it unregisters them from the hosting UIArea.
+     *
+     * @returns An array of the removed elements (might be empty)
+     */
+    removeAllItems(): QuickGroupItem[];
+    /**
+     * Removes a item from the aggregation {@link #getItems items}.
+     *
+     * @returns The removed item or `null`
+     */
+    removeItem(
+      /**
+       * The item to remove or its index or id
+       */
+      vItem: int | string | QuickGroupItem
+    ): QuickGroupItem | null;
+  }
+
+  export interface $QuickGroupSettings extends $QuickActionBaseSettings {
+    /**
+     * The groupable properties and the initial state.
+     */
+    items?:
+      | QuickGroupItem[]
+      | QuickGroupItem
+      | AggregationBindingInfo
+      | `{${string}}`;
+
+    /**
+     * Fires the change event.
+     */
+    change?: (oEvent: Event) => void;
+  }
+}
+
+declare module "sap/m/table/columnmenu/QuickGroupItem" {
+  import {
+    default as QuickActionItem,
+    $QuickActionItemSettings,
+  } from "sap/m/table/columnmenu/QuickActionItem";
+
+  import ElementMetadata from "sap/ui/core/ElementMetadata";
+
+  import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
+
+  /**
+   * @SINCE 1.110
+   *
+   * The `QuickGroupItem` class is used for items for the `sap.m.table.columnmenu.QuickGroup`. It can be used
+   * to specify control- and application-specific items for grouping.
+   */
+  export default class QuickGroupItem extends QuickActionItem {
+    /**
+     * Constructor for a new `QuickGroupItem`.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor(
+      /**
+       * Initial settings for the new `QuickGroupItem`
+       */
+      mSettings?: $QuickGroupItemSettings
+    );
+    /**
+     * Constructor for a new `QuickGroupItem`.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor(
+      /**
+       * ID for the new `QuickGroupItem`, generated automatically if no ID is given
+       */
+      sId?: string,
+      /**
+       * Initial settings for the new `QuickGroupItem`
+       */
+      mSettings?: $QuickGroupItemSettings
+    );
+
+    /**
+     * Creates a new subclass of class sap.m.table.columnmenu.QuickGroupItem with name `sClassName` and enriches
+     * it with the information contained in `oClassInfo`.
+     *
+     * `oClassInfo` might contain the same kind of information as described in {@link sap.m.table.columnmenu.QuickActionItem.extend}.
+     *
+     * @returns Created class / constructor function
+     */
+    static extend<T extends Record<string, unknown>>(
+      /**
+       * Name of the class being created
+       */
+      sClassName: string,
+      /**
+       * Object literal with information about the class
+       */
+      oClassInfo?: sap.ClassInfo<T, QuickGroupItem>,
+      /**
+       * Constructor function for the metadata object; if not given, it defaults to the metadata implementation
+       * used by this class
+       */
+      FNMetaImpl?: Function
+    ): Function;
+    /**
+     * Returns a metadata object for class sap.m.table.columnmenu.QuickGroupItem.
+     *
+     * @returns Metadata object describing this class
+     */
+    static getMetadata(): ElementMetadata;
+    /**
+     * Gets current value of property {@link #getGrouped grouped}.
+     *
+     * Specifies whether the respective column is grouped.
+     *
+     * Default value is `false`.
+     *
+     * @returns Value of property `grouped`
+     */
+    getGrouped(): boolean;
+    /**
+     * Sets a new value for property {@link #getGrouped grouped}.
+     *
+     * Specifies whether the respective column is grouped.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `false`.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setGrouped(
+      /**
+       * New value for property `grouped`
+       */
+      bGrouped?: boolean
+    ): this;
+  }
+
+  export interface $QuickGroupItemSettings extends $QuickActionItemSettings {
+    /**
+     * Specifies whether the respective column is grouped.
+     */
+    grouped?: boolean | PropertyBindingInfo | `{${string}}`;
+  }
+}
+
+declare module "sap/m/table/columnmenu/QuickSort" {
+  import {
+    default as QuickActionBase,
+    $QuickActionBaseSettings,
+  } from "sap/m/table/columnmenu/QuickActionBase";
+
+  import QuickSortItem from "sap/m/table/columnmenu/QuickSortItem";
+
+  import Event from "sap/ui/base/Event";
+
+  import { SortOrder } from "sap/ui/core/library";
+
+  import ElementMetadata from "sap/ui/core/ElementMetadata";
+
+  import { AggregationBindingInfo } from "sap/ui/base/ManagedObject";
+
+  /**
+   * @SINCE 1.110
+   *
+   * The `QuickSort` class is used for quick sorting for the `sap.m.table.columnmenu.Menu`. It can be used
+   * to specify control- and application-specific quick actions for sorting.
+   */
+  export default class QuickSort extends QuickActionBase {
+    /**
+     * Constructor for a new `QuickSort`.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor(
+      /**
+       * Initial settings for the new `QuickSort`
+       */
+      mSettings?: $QuickSortSettings
+    );
+    /**
+     * Constructor for a new `QuickSort`.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor(
+      /**
+       * ID for the new `QuickSort`, generated automatically if no ID is given
+       */
+      sId?: string,
+      /**
+       * Initial settings for the new `QuickSort`
+       */
+      mSettings?: $QuickSortSettings
+    );
+
+    /**
+     * Creates a new subclass of class sap.m.table.columnmenu.QuickSort with name `sClassName` and enriches
+     * it with the information contained in `oClassInfo`.
+     *
+     * `oClassInfo` might contain the same kind of information as described in {@link sap.m.table.columnmenu.QuickActionBase.extend}.
+     *
+     * @returns Created class / constructor function
+     */
+    static extend<T extends Record<string, unknown>>(
+      /**
+       * Name of the class being created
+       */
+      sClassName: string,
+      /**
+       * Object literal with information about the class
+       */
+      oClassInfo?: sap.ClassInfo<T, QuickSort>,
+      /**
+       * Constructor function for the metadata object; if not given, it defaults to the metadata implementation
+       * used by this class
+       */
+      FNMetaImpl?: Function
+    ): Function;
+    /**
+     * Returns a metadata object for class sap.m.table.columnmenu.QuickSort.
+     *
+     * @returns Metadata object describing this class
+     */
+    static getMetadata(): ElementMetadata;
+    /**
+     * Adds some item to the aggregation {@link #getItems items}.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    addItem(
+      /**
+       * The item to add; if empty, nothing is inserted
+       */
+      oItem: QuickSortItem
+    ): this;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:change change} event of this `sap.m.table.columnmenu.QuickSort`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.table.columnmenu.QuickSort` itself.
+     *
+     * Fires the change event.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachChange(
+      /**
+       * An application-specific payload object that will be passed to the event handler along with the event
+       * object when firing the event
+       */
+      oData: object,
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.table.columnmenu.QuickSort` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:change change} event of this `sap.m.table.columnmenu.QuickSort`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.table.columnmenu.QuickSort` itself.
+     *
+     * Fires the change event.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachChange(
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.table.columnmenu.QuickSort` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Destroys all the items in the aggregation {@link #getItems items}.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    destroyItems(): this;
+    /**
+     * Detaches event handler `fnFunction` from the {@link #event:change change} event of this `sap.m.table.columnmenu.QuickSort`.
+     *
+     * The passed function and listener object must match the ones used for event registration.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    detachChange(
+      /**
+       * The function to be called, when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object on which the given function had to be called
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Fires event {@link #event:change change} to attached listeners.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    fireChange(
+      /**
+       * Parameters to pass along with the event
+       */
+      mParameters?: {
+        /**
+         * The key of the property that is sorted.
+         */
+        key?: string;
+        /**
+         * The new sort order.
+         */
+        sortOrder?: SortOrder | keyof typeof SortOrder;
+      }
+    ): this;
+    /**
+     * Gets content of aggregation {@link #getItems items}.
+     *
+     * The sortable properties and the initial state.
+     */
+    getItems(): QuickSortItem[];
+    /**
+     * Checks for the provided `sap.m.table.columnmenu.QuickSortItem` in the aggregation {@link #getItems items}.
+     * and returns its index if found or -1 otherwise.
+     *
+     * @returns The index of the provided control in the aggregation if found, or -1 otherwise
+     */
+    indexOfItem(
+      /**
+       * The item whose index is looked for
+       */
+      oItem: QuickSortItem
+    ): int;
+    /**
+     * Inserts a item into the aggregation {@link #getItems items}.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    insertItem(
+      /**
+       * The item to insert; if empty, nothing is inserted
+       */
+      oItem: QuickSortItem,
+      /**
+       * The `0`-based index the item should be inserted at; for a negative value of `iIndex`, the item is inserted
+       * at position 0; for a value greater than the current size of the aggregation, the item is inserted at
+       * the last position
+       */
+      iIndex: int
+    ): this;
+    /**
+     * Removes all the controls from the aggregation {@link #getItems items}.
+     *
+     * Additionally, it unregisters them from the hosting UIArea.
+     *
+     * @returns An array of the removed elements (might be empty)
+     */
+    removeAllItems(): QuickSortItem[];
+    /**
+     * Removes a item from the aggregation {@link #getItems items}.
+     *
+     * @returns The removed item or `null`
+     */
+    removeItem(
+      /**
+       * The item to remove or its index or id
+       */
+      vItem: int | string | QuickSortItem
+    ): QuickSortItem | null;
+  }
+
+  export interface $QuickSortSettings extends $QuickActionBaseSettings {
+    /**
+     * The sortable properties and the initial state.
+     */
+    items?:
+      | QuickSortItem[]
+      | QuickSortItem
+      | AggregationBindingInfo
+      | `{${string}}`;
+
+    /**
+     * Fires the change event.
+     */
+    change?: (oEvent: Event) => void;
+  }
+}
+
+declare module "sap/m/table/columnmenu/QuickSortItem" {
+  import {
+    default as QuickActionItem,
+    $QuickActionItemSettings,
+  } from "sap/m/table/columnmenu/QuickActionItem";
+
+  import ElementMetadata from "sap/ui/core/ElementMetadata";
+
+  import { SortOrder } from "sap/ui/core/library";
+
+  import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
+
+  /**
+   * @SINCE 1.110
+   *
+   * The `QuickSortItem` class is used for items for the `sap.m.table.columnmenu.QuickSort`. It can be used
+   * to specify control- and application-specific items for sorting.
+   */
+  export default class QuickSortItem extends QuickActionItem {
+    /**
+     * Constructor for a new `QuickSortItem`.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor(
+      /**
+       * Initial settings for the new `QuickSortItem`
+       */
+      mSettings?: $QuickSortItemSettings
+    );
+    /**
+     * Constructor for a new `QuickSortItem`.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor(
+      /**
+       * ID for the new `QuickSortItem`, generated automatically if no ID is given
+       */
+      sId?: string,
+      /**
+       * Initial settings for the new `QuickSortItem`
+       */
+      mSettings?: $QuickSortItemSettings
+    );
+
+    /**
+     * Creates a new subclass of class sap.m.table.columnmenu.QuickSortItem with name `sClassName` and enriches
+     * it with the information contained in `oClassInfo`.
+     *
+     * `oClassInfo` might contain the same kind of information as described in {@link sap.m.table.columnmenu.QuickActionItem.extend}.
+     *
+     * @returns Created class / constructor function
+     */
+    static extend<T extends Record<string, unknown>>(
+      /**
+       * Name of the class being created
+       */
+      sClassName: string,
+      /**
+       * Object literal with information about the class
+       */
+      oClassInfo?: sap.ClassInfo<T, QuickSortItem>,
+      /**
+       * Constructor function for the metadata object; if not given, it defaults to the metadata implementation
+       * used by this class
+       */
+      FNMetaImpl?: Function
+    ): Function;
+    /**
+     * Returns a metadata object for class sap.m.table.columnmenu.QuickSortItem.
+     *
+     * @returns Metadata object describing this class
+     */
+    static getMetadata(): ElementMetadata;
+    /**
+     * Gets current value of property {@link #getSortOrder sortOrder}.
+     *
+     * Specifies the sort order that is applied for the respective column.
+     *
+     * Default value is `None`.
+     *
+     * @returns Value of property `sortOrder`
+     */
+    getSortOrder(): SortOrder | keyof typeof SortOrder;
+    /**
+     * Sets a new value for property {@link #getSortOrder sortOrder}.
+     *
+     * Specifies the sort order that is applied for the respective column.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `None`.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setSortOrder(
+      /**
+       * New value for property `sortOrder`
+       */
+      sSortOrder?: SortOrder | keyof typeof SortOrder
+    ): this;
+  }
+
+  export interface $QuickSortItemSettings extends $QuickActionItemSettings {
+    /**
+     * Specifies the sort order that is applied for the respective column.
+     */
+    sortOrder?:
+      | (SortOrder | keyof typeof SortOrder)
+      | PropertyBindingInfo
+      | `{${string}}`;
+  }
+}
+
+declare module "sap/m/table/columnmenu/QuickTotal" {
+  import {
+    default as QuickActionBase,
+    $QuickActionBaseSettings,
+  } from "sap/m/table/columnmenu/QuickActionBase";
+
+  import QuickTotalItem from "sap/m/table/columnmenu/QuickTotalItem";
+
+  import Event from "sap/ui/base/Event";
+
+  import ElementMetadata from "sap/ui/core/ElementMetadata";
+
+  import { AggregationBindingInfo } from "sap/ui/base/ManagedObject";
+
+  /**
+   * @SINCE 1.110
+   *
+   * The `QuickTotal` class is used for quick totalling for the `sap.m.table.columnmenu.Menu`. It can be used
+   * to specify control- and application-specific quick actions for totalling.
+   */
+  export default class QuickTotal extends QuickActionBase {
+    /**
+     * Constructor for a new `QuickTotal`.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor(
+      /**
+       * Initial settings for the new `QuickTotal`
+       */
+      mSettings?: $QuickTotalSettings
+    );
+    /**
+     * Constructor for a new `QuickTotal`.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor(
+      /**
+       * ID for the new `QuickTotal`, generated automatically if no ID is given
+       */
+      sId?: string,
+      /**
+       * Initial settings for the new `QuickTotal`
+       */
+      mSettings?: $QuickTotalSettings
+    );
+
+    /**
+     * Creates a new subclass of class sap.m.table.columnmenu.QuickTotal with name `sClassName` and enriches
+     * it with the information contained in `oClassInfo`.
+     *
+     * `oClassInfo` might contain the same kind of information as described in {@link sap.m.table.columnmenu.QuickActionBase.extend}.
+     *
+     * @returns Created class / constructor function
+     */
+    static extend<T extends Record<string, unknown>>(
+      /**
+       * Name of the class being created
+       */
+      sClassName: string,
+      /**
+       * Object literal with information about the class
+       */
+      oClassInfo?: sap.ClassInfo<T, QuickTotal>,
+      /**
+       * Constructor function for the metadata object; if not given, it defaults to the metadata implementation
+       * used by this class
+       */
+      FNMetaImpl?: Function
+    ): Function;
+    /**
+     * Returns a metadata object for class sap.m.table.columnmenu.QuickTotal.
+     *
+     * @returns Metadata object describing this class
+     */
+    static getMetadata(): ElementMetadata;
+    /**
+     * Adds some item to the aggregation {@link #getItems items}.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    addItem(
+      /**
+       * The item to add; if empty, nothing is inserted
+       */
+      oItem: QuickTotalItem
+    ): this;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:change change} event of this `sap.m.table.columnmenu.QuickTotal`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.table.columnmenu.QuickTotal` itself.
+     *
+     * Fires the change event.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachChange(
+      /**
+       * An application-specific payload object that will be passed to the event handler along with the event
+       * object when firing the event
+       */
+      oData: object,
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.table.columnmenu.QuickTotal` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:change change} event of this `sap.m.table.columnmenu.QuickTotal`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.table.columnmenu.QuickTotal` itself.
+     *
+     * Fires the change event.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachChange(
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.table.columnmenu.QuickTotal` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Destroys all the items in the aggregation {@link #getItems items}.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    destroyItems(): this;
+    /**
+     * Detaches event handler `fnFunction` from the {@link #event:change change} event of this `sap.m.table.columnmenu.QuickTotal`.
+     *
+     * The passed function and listener object must match the ones used for event registration.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    detachChange(
+      /**
+       * The function to be called, when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object on which the given function had to be called
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Fires event {@link #event:change change} to attached listeners.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    fireChange(
+      /**
+       * Parameters to pass along with the event
+       */
+      mParameters?: {
+        /**
+         * The key of the property.
+         */
+        key?: string;
+        /**
+         * The new value.
+         */
+        totaled?: boolean;
+      }
+    ): this;
+    /**
+     * Gets content of aggregation {@link #getItems items}.
+     *
+     * Defines the totalable properties and the initial state.
+     */
+    getItems(): QuickTotalItem[];
+    /**
+     * Checks for the provided `sap.m.table.columnmenu.QuickTotalItem` in the aggregation {@link #getItems items}.
+     * and returns its index if found or -1 otherwise.
+     *
+     * @returns The index of the provided control in the aggregation if found, or -1 otherwise
+     */
+    indexOfItem(
+      /**
+       * The item whose index is looked for
+       */
+      oItem: QuickTotalItem
+    ): int;
+    /**
+     * Inserts a item into the aggregation {@link #getItems items}.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    insertItem(
+      /**
+       * The item to insert; if empty, nothing is inserted
+       */
+      oItem: QuickTotalItem,
+      /**
+       * The `0`-based index the item should be inserted at; for a negative value of `iIndex`, the item is inserted
+       * at position 0; for a value greater than the current size of the aggregation, the item is inserted at
+       * the last position
+       */
+      iIndex: int
+    ): this;
+    /**
+     * Removes all the controls from the aggregation {@link #getItems items}.
+     *
+     * Additionally, it unregisters them from the hosting UIArea.
+     *
+     * @returns An array of the removed elements (might be empty)
+     */
+    removeAllItems(): QuickTotalItem[];
+    /**
+     * Removes a item from the aggregation {@link #getItems items}.
+     *
+     * @returns The removed item or `null`
+     */
+    removeItem(
+      /**
+       * The item to remove or its index or id
+       */
+      vItem: int | string | QuickTotalItem
+    ): QuickTotalItem | null;
+  }
+
+  export interface $QuickTotalSettings extends $QuickActionBaseSettings {
+    /**
+     * Defines the totalable properties and the initial state.
+     */
+    items?:
+      | QuickTotalItem[]
+      | QuickTotalItem
+      | AggregationBindingInfo
+      | `{${string}}`;
+
+    /**
+     * Fires the change event.
+     */
+    change?: (oEvent: Event) => void;
+  }
+}
+
+declare module "sap/m/table/columnmenu/QuickTotalItem" {
+  import {
+    default as QuickActionItem,
+    $QuickActionItemSettings,
+  } from "sap/m/table/columnmenu/QuickActionItem";
+
+  import ElementMetadata from "sap/ui/core/ElementMetadata";
+
+  import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
+
+  /**
+   * @SINCE 1.110
+   *
+   * The `QuickTotalItem` class is used for items for the `sap.m.table.columnmenu.QuickTotal`. It can be used
+   * to specify control- and application-specific items for totalling.
+   */
+  export default class QuickTotalItem extends QuickActionItem {
+    /**
+     * Constructor for a new `QuickTotalItem`.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor(
+      /**
+       * Initial settings for the new `QuickTotalItem`
+       */
+      mSettings?: $QuickTotalItemSettings
+    );
+    /**
+     * Constructor for a new `QuickTotalItem`.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor(
+      /**
+       * ID for the new `QuickTotalItem`, generated automatically if no ID is given
+       */
+      sId?: string,
+      /**
+       * Initial settings for the new `QuickTotalItem`
+       */
+      mSettings?: $QuickTotalItemSettings
+    );
+
+    /**
+     * Creates a new subclass of class sap.m.table.columnmenu.QuickTotalItem with name `sClassName` and enriches
+     * it with the information contained in `oClassInfo`.
+     *
+     * `oClassInfo` might contain the same kind of information as described in {@link sap.m.table.columnmenu.QuickActionItem.extend}.
+     *
+     * @returns Created class / constructor function
+     */
+    static extend<T extends Record<string, unknown>>(
+      /**
+       * Name of the class being created
+       */
+      sClassName: string,
+      /**
+       * Object literal with information about the class
+       */
+      oClassInfo?: sap.ClassInfo<T, QuickTotalItem>,
+      /**
+       * Constructor function for the metadata object; if not given, it defaults to the metadata implementation
+       * used by this class
+       */
+      FNMetaImpl?: Function
+    ): Function;
+    /**
+     * Returns a metadata object for class sap.m.table.columnmenu.QuickTotalItem.
+     *
+     * @returns Metadata object describing this class
+     */
+    static getMetadata(): ElementMetadata;
+    /**
+     * Gets current value of property {@link #getTotaled totaled}.
+     *
+     * Specifies whether a total for the respective column is shown.
+     *
+     * Default value is `false`.
+     *
+     * @returns Value of property `totaled`
+     */
+    getTotaled(): boolean;
+    /**
+     * Sets a new value for property {@link #getTotaled totaled}.
+     *
+     * Specifies whether a total for the respective column is shown.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `false`.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setTotaled(
+      /**
+       * New value for property `totaled`
+       */
+      bTotaled?: boolean
+    ): this;
+  }
+
+  export interface $QuickTotalItemSettings extends $QuickActionItemSettings {
+    /**
+     * Specifies whether a total for the respective column is shown.
+     */
+    totaled?: boolean | PropertyBindingInfo | `{${string}}`;
+  }
+}
+
 declare module "sap/m/TablePersoController" {
   import {
     default as ManagedObject,
@@ -118938,6 +124232,12 @@ declare module "sap/m/TableSelectDialog" {
      */
     getResizable(): boolean;
     /**
+     * Get the internal SearchField's placeholder property
+     *
+     * @returns the current placeholder text
+     */
+    getSearchPlaceholder(): string;
+    /**
      * @SINCE 1.58
      *
      * Gets current value of property {@link #getShowClearButton showClearButton}.
@@ -119293,6 +124593,17 @@ declare module "sap/m/TableSelectDialog" {
       bValue: boolean
     ): SelectDialog;
     /**
+     * Set the internal SearchField's placeholder property
+     *
+     * @returns `this` pointer for chaining
+     */
+    setSearchPlaceholder(
+      /**
+       * The placeholder text
+       */
+      sSearchPlaceholder: string
+    ): this;
+    /**
      * Sets the Clear button visible state
      *
      * @returns this pointer for chaining
@@ -119479,6 +124790,14 @@ declare module "sap/m/TableSelectDialog" {
       | `{${string}}`;
 
     /**
+     * @SINCE 1.110
+     *
+     * Allows overriding the SearchField's default placeholder text. If not set, the word "Search" in the current
+     * local language or English will be used as a placeholder.
+     */
+    searchPlaceholder?: string | PropertyBindingInfo;
+
+    /**
      * The items of the table.
      */
     items?:
@@ -119522,6 +124841,7 @@ declare module "sap/m/Text" {
     IShrinkable,
     IFormContent,
     ISemanticFormContent,
+    AccessibilityInfo,
     TextAlign,
     TextDirection,
     CSSSize,
@@ -119545,10 +124865,15 @@ declare module "sap/m/Text" {
    */
   export default class Text
     extends Control
-    implements IShrinkable, IFormContent, ISemanticFormContent {
+    implements
+      IShrinkable,
+      IFormContent,
+      ISemanticFormContent,
+      /* was: sap.m.IToolbarInteractiveControl */ Object {
     __implements__sap_ui_core_IShrinkable: boolean;
     __implements__sap_ui_core_IFormContent: boolean;
     __implements__sap_ui_core_ISemanticFormContent: boolean;
+    __implements__sap_m_IToolbarInteractiveControl: boolean;
     /**
      * Constructor for a new Text.
      *
@@ -119731,7 +125056,7 @@ declare module "sap/m/Text" {
      *
      * @returns Accessibility information for the text.
      */
-    getAccessibilityInfo(): object;
+    getAccessibilityInfo(): AccessibilityInfo;
     /**
      * @SINCE 1.22
      *
@@ -121946,6 +127271,8 @@ declare module "sap/m/TimePicker" {
 
   import Event from "sap/ui/base/Event";
 
+  import { AccessibilityInfo } from "sap/ui/core/library";
+
   import { TimePickerMaskMode } from "sap/m/library";
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
@@ -122345,7 +127672,7 @@ declare module "sap/m/TimePicker" {
      * 	 - value parameter of type `string` - the new value of the input
      * 	 - valid parameter of type `boolean` - indicator for a valid time
      *
-     * @returns `this` to allow method chaining
+     * @returns Reference to `this` for method chaining
      */
     fireChange(
       /**
@@ -122394,7 +127721,7 @@ declare module "sap/m/TimePicker" {
      *
      * @returns Current accessibility state of the control.
      */
-    getAccessibilityInfo(): object;
+    getAccessibilityInfo(): AccessibilityInfo;
     /**
      * Holds a reference to a JavaScript Date Object. The `value` (string) property will be set according to
      * it. Alternatively, if the `value` and `valueFormat` pair properties are supplied instead, the `dateValue`
@@ -122402,7 +127729,7 @@ declare module "sap/m/TimePicker" {
      *
      * @returns the value of property `dateValue`
      */
-    getDateValue(): object;
+    getDateValue(): Date;
     /**
      * Determines the format, displayed in the input field and the picker clocks/numeric inputs.
      *
@@ -122653,18 +127980,18 @@ declare module "sap/m/TimePicker" {
     /**
      * Sets the value of the date.
      *
-     * @returns this instance, used for chaining
+     * @returns Reference to `this` for method chaining
      */
     setDateValue(
       /**
-       * date object
+       * A JavaScript date
        */
-      oDate: object
+      oDate: Date
     ): this;
     /**
      * Sets the display format.
      *
-     * @returns this instance, used for chaining
+     * @returns Reference to `this` for method chaining
      */
     setDisplayFormat(
       /**
@@ -122705,7 +128032,7 @@ declare module "sap/m/TimePicker" {
      * Used for parsing and formatting the time values in languages different than English. Necessary for translation
      * and auto-complete of the day periods, such as AM and PM.
      *
-     * @returns this instance, used for chaining
+     * @returns Reference to `this` for method chaining
      */
     setLocaleId(
       /**
@@ -122762,14 +128089,14 @@ declare module "sap/m/TimePicker" {
     /**
      * Sets the minutes step of clocks and inputs.
      *
-     * @returns this
+     * @returns Reference to `this` for method chaining
      */
     setMinutesStep(
       /**
        * The step used to generate values for the minutes clock/input
        */
       step: int
-    ): any;
+    ): this;
     /**
      * Sets a new value for property {@link #getPlaceholderSymbol placeholderSymbol}.
      *
@@ -122790,7 +128117,7 @@ declare module "sap/m/TimePicker" {
     /**
      * Sets the seconds step of clocks and inputs.
      *
-     * @returns `this` to allow method chaining
+     * @returns Reference to `this` for method chaining
      */
     setSecondsStep(
       /**
@@ -122822,7 +128149,7 @@ declare module "sap/m/TimePicker" {
      *
      * Allows the control to use 24-hour format. Recommended usage is to not use it with am/pm format.
      *
-     * @returns this instance, used for chaining
+     * @returns Reference to `this` for method chaining
      */
     setSupport2400(bSupport2400: boolean): this;
   }
@@ -123632,6 +128959,7 @@ declare module "sap/m/Title" {
 
   import {
     IShrinkable,
+    AccessibilityInfo,
     ITitleContent,
     TitleLevel,
     TextAlign,
@@ -123676,8 +129004,11 @@ declare module "sap/m/Title" {
    * 	 - If the text is inside a text block.
    * 	 - If The text is inside a form element.
    */
-  export default class Title extends Control implements IShrinkable {
+  export default class Title
+    extends Control
+    implements IShrinkable, /* was: sap.m.IToolbarInteractiveControl */ Object {
     __implements__sap_ui_core_IShrinkable: boolean;
+    __implements__sap_m_IToolbarInteractiveControl: boolean;
     /**
      * Constructor for a new Title control.
      *
@@ -123757,7 +129088,7 @@ declare module "sap/m/Title" {
      *
      * @returns The accessibility info
      */
-    getAccessibilityInfo(): object;
+    getAccessibilityInfo(): AccessibilityInfo;
     /**
      * @SINCE 1.87
      *
@@ -124180,6 +129511,8 @@ declare module "sap/m/ToggleButton" {
 
   import Event from "sap/ui/base/Event";
 
+  import { AccessibilityInfo } from "sap/ui/core/library";
+
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
   import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
@@ -124190,7 +129523,10 @@ declare module "sap/m/ToggleButton" {
    * Clicking or tapping a `ToggleButton` changes its state to `pressed`. The button returns to its initial
    * state when the user clicks or taps it again.
    */
-  export default class ToggleButton extends Button {
+  export default class ToggleButton
+    extends Button
+    implements /* was: sap.m.IToolbarInteractiveControl */ Object {
+    __implements__sap_m_IToolbarInteractiveControl: boolean;
     /**
      * Constructor for a new `ToggleButton`.
      *
@@ -124339,7 +129675,7 @@ declare module "sap/m/ToggleButton" {
      *
      * @returns Current accessibility state of the control.
      */
-    getAccessibilityInfo(): object;
+    getAccessibilityInfo(): AccessibilityInfo;
     /**
      * Gets current value of property {@link #getPressed pressed}.
      *
@@ -125524,6 +130860,12 @@ declare module "sap/m/Tokenizer" {
      */
     getEditable(): boolean;
     /**
+     * Flag indicating if tabindex attribute should be rendered
+     *
+     * @returns True if tabindex should be rendered and false if not
+     */
+    getEffectiveTabIndex(): boolean;
+    /**
      * @SINCE 1.80
      *
      * Gets the count of hidden tokens that will be used for the n-More indicator. If the count is 0, there
@@ -125798,6 +131140,15 @@ declare module "sap/m/Tokenizer" {
        */
       sRenderMode?: string
     ): this;
+    /**
+     * Method for handling the state for tabindex rendering
+     */
+    setShouldRenderTabIndex(
+      /**
+       * If tabindex should be rendered
+       */
+      bShouldRenderTabIndex: boolean
+    ): void;
     /**
      * Sets a new value for property {@link #getWidth width}.
      *
@@ -126735,7 +132086,10 @@ declare module "sap/m/ToolbarLayoutData" {
 declare module "sap/m/ToolbarSeparator" {
   import { default as Control, $ControlSettings } from "sap/ui/core/Control";
 
-  import { IOverflowToolbarContent } from "sap/m/library";
+  import {
+    IOverflowToolbarContent,
+    OverflowToolbarConfig,
+  } from "sap/m/library";
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
@@ -126818,11 +132172,12 @@ declare module "sap/m/ToolbarSeparator" {
     /**
      * @SINCE 1.65
      *
-     * Sets the behavior of the `ToolbarSeparator` inside an `OverflowToolbar` configuration.
+     * Sets the behavior of the `ToolbarSeparator` inside an `OverflowToolbar` configuration. Required by the
+     * {@link sap.m.IOverflowToolbarContent} interface.
      *
      * @returns Configuration information for the `sap.m.IOverflowToolbarContent` interface.
      */
-    getOverflowToolbarConfig(): object;
+    getOverflowToolbarConfig(): OverflowToolbarConfig;
   }
 
   export interface $ToolbarSeparatorSettings extends $ControlSettings {}
@@ -129827,6 +135182,8 @@ declare module "sap/m/upload/UploadSet" {
      */
     getDefaultFileUploader(): FileUploader;
     /**
+     * @SINCE 1.107
+     *
      * Gets current value of property {@link #getDirectory directory}.
      *
      * Lets the user upload entire files from directories and sub directories.
@@ -130306,6 +135663,8 @@ declare module "sap/m/upload/UploadSet" {
       sCloudFilePickerServiceUrl?: URI
     ): this;
     /**
+     * @SINCE 1.107
+     *
      * Sets a new value for property {@link #getDirectory directory}.
      *
      * Lets the user upload entire files from directories and sub directories.
@@ -130848,6 +136207,8 @@ declare module "sap/m/upload/UploadSet" {
     cloudFilePickerButtonText?: string | PropertyBindingInfo;
 
     /**
+     * @SINCE 1.107
+     *
      * Lets the user upload entire files from directories and sub directories.
      */
     directory?: boolean | PropertyBindingInfo | `{${string}}`;
@@ -131315,7 +136676,12 @@ declare module "sap/m/upload/UploadSetItem" {
       /**
        * Parameters to pass along with the event
        */
-      mParameters?: object
+      mParameters?: {
+        /**
+         * The item on which the open action has been invoked.
+         */
+        item?: UploadSetItem;
+      }
     ): boolean;
     /**
      * Fires event {@link #event:removePressed removePressed} to attached listeners.
@@ -131329,7 +136695,12 @@ declare module "sap/m/upload/UploadSetItem" {
       /**
        * Parameters to pass along with the event
        */
-      mParameters?: object
+      mParameters?: {
+        /**
+         * The item on which the open action has been invoked.
+         */
+        item?: UploadSetItem;
+      }
     ): boolean;
     /**
      * Gets content of aggregation {@link #getAttributes attributes}.
@@ -132945,11 +138316,14 @@ declare module "sap/m/UploadCollection" {
          */
         fileName?: string;
         /**
-         * Adds a header parameter to the file that will be uploaded.
+         * A function that adds a header parameter to the file that will be uploaded. The function accepts one parameter
+         * of type `sap.m.UploadCollectionParameter` which specifies the header parameter that will be added.
          */
         addHeaderParameter?: Function;
         /**
-         * Returns the corresponding header parameter (type sap.m.UploadCollectionParameter) if available.
+         * A function that returns the corresponding header parameter (type `sap.m.UploadCollectionParameter`) if
+         * available. The function accepts one optional parameter of type `string`, which is the name of the header
+         * parameter. If no parameter is provided all header parameters are returned.
          */
         getHeaderParameter?: Function;
       }
@@ -133183,8 +138557,9 @@ declare module "sap/m/UploadCollection" {
          */
         fileName?: string;
         /**
-         * This callback function returns the corresponding header parameter (type sap.m.UploadCollectionParameter)
-         * if available.
+         * A function that returns the corresponding header parameter (type `sap.m.UploadCollectionParameter`) if
+         * available. The function accepts one optional parameter of type `string`, which is the name of the header
+         * parameter. If no parameter is provided all header parameters are returned.
          */
         getHeaderParameter?: Function;
       }
@@ -136277,9 +141652,13 @@ declare module "sap/m/ViewSettingsCustomItem" {
        */
       aLocalIds?: string[],
       /**
-       * configuration object
+       * configuration object {@link https://openui5.hana.ondemand.com/api/sap.ui.base.ManagedObject#methods/clone}
        */
-      oOptions?: object
+      oOptions?: {
+        cloneChildren: boolean;
+
+        cloneBindings: boolean;
+      }
     ): this;
     /**
      * Destroys the customControl in the aggregation {@link #getCustomControl customControl}.
@@ -136309,7 +141688,7 @@ declare module "sap/m/ViewSettingsCustomItem" {
      * Internally the control is handled as a managed object instead of an aggregation as this control is sometimes
      * aggregated in other controls like a popover or a dialog.
      *
-     * @returns this pointer for chaining
+     * @returns Reference to `this` for method chaining
      */
     setCustomControl(
       /**
@@ -136320,7 +141699,7 @@ declare module "sap/m/ViewSettingsCustomItem" {
     /**
      * Sets the filterCount without invalidating the control as it is never rendered directly.
      *
-     * @returns this pointer for chaining
+     * @returns Reference to `this` for method chaining
      */
     setFilterCount(
       /**
@@ -136567,1610 +141946,6 @@ declare module "sap/m/ViewSettingsCustomTab" {
      * The content of this Custom tab
      */
     content?: Control[] | Control | AggregationBindingInfo | `{${string}}`;
-  }
-}
-
-declare module "sap/m/ViewSettingsDialog" {
-  import { default as Control, $ControlSettings } from "sap/ui/core/Control";
-
-  import ViewSettingsItem from "sap/m/ViewSettingsItem";
-
-  import Event from "sap/ui/base/Event";
-
-  import {
-    AggregationBindingInfo,
-    PropertyBindingInfo,
-  } from "sap/ui/base/ManagedObject";
-
-  import ViewSettingsFilterItem from "sap/m/ViewSettingsFilterItem";
-
-  import ViewSettingsCustomTab from "sap/m/ViewSettingsCustomTab";
-
-  import { StringFilterOperator, TitleAlignment } from "sap/m/library";
-
-  import ElementMetadata from "sap/ui/core/ElementMetadata";
-
-  import { ID } from "sap/ui/core/library";
-
-  /**
-   * @SINCE 1.16
-   *
-   * Helps the user to sort, filter, or group data within a (master) {@link sap.m.List} or a {@link sap.m.Table}.
-   * The dialog is triggered by icon buttons in the table toolbar. Each button shows a dropdown list icon.
-   *
-   * Overview:
-   *
-   * The `ViewSettingsDialog` is a composite control, consisting of a modal {@link sap.m.Popover} and several
-   * internal lists. There are three different tabs (Sort, Group, Filter) in the dialog that can be activated
-   * by filling the respective associations. If only one association is filled, the other tabs are automatically
-   * hidden. The selected options can be used to create sorters and filters for the table.
-   *
-   * **Note:** If the app does not offer all three sorting, filtering, and grouping operations, but only one
-   * of these (such as sort), we recommend placing the icon button directly in the toolbar. Do not place sort,
-   * filter, or group buttons in the footer toolbar if they refer to a table. Place group, sort, and filter
-   * buttons in the footer toolbar if they refer to a master list.
-   *
-   * **Note:** If `ViewSettingsDialog` is used without custom tabs or custom items in any of its aggregations,
-   * then Reset button is enabled if the user selects any Filters or presetFilters or changes any of the Sort
-   * by, Sort order, Group by, or Group order values. When `ViewSettingsDialog` is used with custom tabs or
-   * custom items in any of its aggregations (sortItems, groupItems, filterItems or presetFilterItems), the
-   * Reset button is always enabled, because there is no way to determine the initial state of the custom
-   * tabs and compare it to their current state in order to determine the enable/disable state of the Reset
-   * button.
-   *
-   * Usage:
-   *
-   * When to use?
-   * 	 - If you need to allow the user to sort line items in a manageable list or table (up to 20 columns)
-   *
-   * 	 - If you need to offer custom filter settings in a manageable list or table (up to 20 columns)
-   * 	 - If you need to allow the user to group line items in a manageable list or table (up to 20 columns)
-   *
-   * When not to use?
-   * 	 - If you have complex tables (more than 20 columns)
-   * 	 - If you need to rearrange columns within your table (use the {@link sap.m.TablePersoDialog} instead)
-   *
-   * 	 - If you need very specific sort, filter, or column sorting options within complex tables (use the
-   * 			{@link sap.m.P13nDialog} instead)
-   *
-   * Responsive behavior:
-   *
-   * The popover dialog appears as a modal window on desktop and tablet screen sizes, but full screen on smartphones.
-   */
-  export default class ViewSettingsDialog extends Control {
-    /**
-     * Constructor for a new `ViewSettingsDialog`.
-     *
-     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
-     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
-     * of the syntax of the settings object.
-     * See:
-     * 	{@link fiori:https://experience.sap.com/fiori-design-web/view-settings-dialog/ View Settings Dialog}
-     */
-    constructor(
-      /**
-       * Initial settings for the new control
-       */
-      mSettings?: $ViewSettingsDialogSettings
-    );
-    /**
-     * Constructor for a new `ViewSettingsDialog`.
-     *
-     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
-     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
-     * of the syntax of the settings object.
-     * See:
-     * 	{@link fiori:https://experience.sap.com/fiori-design-web/view-settings-dialog/ View Settings Dialog}
-     */
-    constructor(
-      /**
-       * ID for the new control, generated automatically if no ID is given
-       */
-      sId?: string,
-      /**
-       * Initial settings for the new control
-       */
-      mSettings?: $ViewSettingsDialogSettings
-    );
-
-    /**
-     * Creates a new subclass of class sap.m.ViewSettingsDialog with name `sClassName` and enriches it with
-     * the information contained in `oClassInfo`.
-     *
-     * `oClassInfo` might contain the same kind of information as described in {@link sap.ui.core.Control.extend}.
-     *
-     * @returns Created class / constructor function
-     */
-    static extend<T extends Record<string, unknown>>(
-      /**
-       * Name of the class being created
-       */
-      sClassName: string,
-      /**
-       * Object literal with information about the class
-       */
-      oClassInfo?: sap.ClassInfo<T, ViewSettingsDialog>,
-      /**
-       * Constructor function for the metadata object; if not given, it defaults to the metadata implementation
-       * used by this class
-       */
-      FNMetaImpl?: Function
-    ): Function;
-    /**
-     * Returns a metadata object for class sap.m.ViewSettingsDialog.
-     *
-     * @returns Metadata object describing this class
-     */
-    static getMetadata(): ElementMetadata;
-    /**
-     * Overwrites the aggregation setter in order to have ID validation logic as some strings are reserved for
-     * the predefined tabs.
-     *
-     * @returns this pointer for chaining
-     */
-    addCustomTab(
-      /**
-       * The custom tab to be added
-       */
-      oCustomTab: object
-    ): this;
-    /**
-     * @SINCE 1.16
-     *
-     * Adds some filterItem to the aggregation {@link #getFilterItems filterItems}.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    addFilterItem(
-      /**
-       * The filterItem to add; if empty, nothing is inserted
-       */
-      oFilterItem: ViewSettingsItem
-    ): this;
-    /**
-     * Adds a group item and sets the association to reflect the selected state.
-     *
-     * @returns this pointer for chaining
-     */
-    addGroupItem(
-      /**
-       * The item to be added to the group items
-       */
-      oItem: ViewSettingsItem
-    ): this;
-    /**
-     * Adds a preset filter item and sets the association to reflect the selected state.
-     *
-     * @returns this pointer for chaining
-     */
-    addPresetFilterItem(
-      /**
-       * The selected item or a string with the key
-       */
-      oItem: ViewSettingsItem
-    ): this;
-    /**
-     * Adds a sort item and sets the association to reflect the selected state.
-     *
-     * @returns this pointer for chaining
-     */
-    addSortItem(
-      /**
-       * The item to be added to the aggregation
-       */
-      oItem: ViewSettingsItem
-    ): this;
-    /**
-     * Forward method to the inner dialog method: addStyleClass.
-     *
-     * @returns this pointer for chaining
-     */
-    addStyleClass(
-      /**
-       * CSS class name to add
-       */
-      sStyleClass: string
-    ): this;
-    /**
-     * Attaches event handler `fnFunction` to the {@link #event:cancel cancel} event of this `sap.m.ViewSettingsDialog`.
-     *
-     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
-     * otherwise it will be bound to this `sap.m.ViewSettingsDialog` itself.
-     *
-     * Called when the Cancel button is pressed. It can be used to set the state of custom filter controls.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    attachCancel(
-      /**
-       * An application-specific payload object that will be passed to the event handler along with the event
-       * object when firing the event
-       */
-      oData: object,
-      /**
-       * The function to be called when the event occurs
-       */
-      fnFunction: (p1: Event) => void,
-      /**
-       * Context object to call the event handler with. Defaults to this `sap.m.ViewSettingsDialog` itself
-       */
-      oListener?: object
-    ): this;
-    /**
-     * Attaches event handler `fnFunction` to the {@link #event:cancel cancel} event of this `sap.m.ViewSettingsDialog`.
-     *
-     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
-     * otherwise it will be bound to this `sap.m.ViewSettingsDialog` itself.
-     *
-     * Called when the Cancel button is pressed. It can be used to set the state of custom filter controls.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    attachCancel(
-      /**
-       * The function to be called when the event occurs
-       */
-      fnFunction: (p1: Event) => void,
-      /**
-       * Context object to call the event handler with. Defaults to this `sap.m.ViewSettingsDialog` itself
-       */
-      oListener?: object
-    ): this;
-    /**
-     * Attaches event handler `fnFunction` to the {@link #event:confirm confirm} event of this `sap.m.ViewSettingsDialog`.
-     *
-     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
-     * otherwise it will be bound to this `sap.m.ViewSettingsDialog` itself.
-     *
-     * Indicates that the user has pressed the OK button and the selected sort, group, and filter settings should
-     * be applied to the data on this page.
-     *
-     * **Note:** Custom tabs are not converted to event parameters automatically. For custom tabs, you have
-     * to read the state of your controls inside the callback of this event.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    attachConfirm(
-      /**
-       * An application-specific payload object that will be passed to the event handler along with the event
-       * object when firing the event
-       */
-      oData: object,
-      /**
-       * The function to be called when the event occurs
-       */
-      fnFunction: (p1: Event) => void,
-      /**
-       * Context object to call the event handler with. Defaults to this `sap.m.ViewSettingsDialog` itself
-       */
-      oListener?: object
-    ): this;
-    /**
-     * Attaches event handler `fnFunction` to the {@link #event:confirm confirm} event of this `sap.m.ViewSettingsDialog`.
-     *
-     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
-     * otherwise it will be bound to this `sap.m.ViewSettingsDialog` itself.
-     *
-     * Indicates that the user has pressed the OK button and the selected sort, group, and filter settings should
-     * be applied to the data on this page.
-     *
-     * **Note:** Custom tabs are not converted to event parameters automatically. For custom tabs, you have
-     * to read the state of your controls inside the callback of this event.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    attachConfirm(
-      /**
-       * The function to be called when the event occurs
-       */
-      fnFunction: (p1: Event) => void,
-      /**
-       * Context object to call the event handler with. Defaults to this `sap.m.ViewSettingsDialog` itself
-       */
-      oListener?: object
-    ): this;
-    /**
-     * Attaches event handler `fnFunction` to the {@link #event:filterDetailPageOpened filterDetailPageOpened}
-     * event of this `sap.m.ViewSettingsDialog`.
-     *
-     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
-     * otherwise it will be bound to this `sap.m.ViewSettingsDialog` itself.
-     *
-     * Fired when the filter detail page is opened.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    attachFilterDetailPageOpened(
-      /**
-       * An application-specific payload object that will be passed to the event handler along with the event
-       * object when firing the event
-       */
-      oData: object,
-      /**
-       * The function to be called when the event occurs
-       */
-      fnFunction: (p1: Event) => void,
-      /**
-       * Context object to call the event handler with. Defaults to this `sap.m.ViewSettingsDialog` itself
-       */
-      oListener?: object
-    ): this;
-    /**
-     * Attaches event handler `fnFunction` to the {@link #event:filterDetailPageOpened filterDetailPageOpened}
-     * event of this `sap.m.ViewSettingsDialog`.
-     *
-     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
-     * otherwise it will be bound to this `sap.m.ViewSettingsDialog` itself.
-     *
-     * Fired when the filter detail page is opened.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    attachFilterDetailPageOpened(
-      /**
-       * The function to be called when the event occurs
-       */
-      fnFunction: (p1: Event) => void,
-      /**
-       * Context object to call the event handler with. Defaults to this `sap.m.ViewSettingsDialog` itself
-       */
-      oListener?: object
-    ): this;
-    /**
-     * Attaches event handler `fnFunction` to the {@link #event:reset reset} event of this `sap.m.ViewSettingsDialog`.
-     *
-     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
-     * otherwise it will be bound to this `sap.m.ViewSettingsDialog` itself.
-     *
-     * Called when the Reset button is pressed. It can be used to set the state of custom tabs.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    attachReset(
-      /**
-       * An application-specific payload object that will be passed to the event handler along with the event
-       * object when firing the event
-       */
-      oData: object,
-      /**
-       * The function to be called when the event occurs
-       */
-      fnFunction: (p1: Event) => void,
-      /**
-       * Context object to call the event handler with. Defaults to this `sap.m.ViewSettingsDialog` itself
-       */
-      oListener?: object
-    ): this;
-    /**
-     * Attaches event handler `fnFunction` to the {@link #event:reset reset} event of this `sap.m.ViewSettingsDialog`.
-     *
-     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
-     * otherwise it will be bound to this `sap.m.ViewSettingsDialog` itself.
-     *
-     * Called when the Reset button is pressed. It can be used to set the state of custom tabs.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    attachReset(
-      /**
-       * The function to be called when the event occurs
-       */
-      fnFunction: (p1: Event) => void,
-      /**
-       * Context object to call the event handler with. Defaults to this `sap.m.ViewSettingsDialog` itself
-       */
-      oListener?: object
-    ): this;
-    /**
-     * Attaches event handler `fnFunction` to the {@link #event:resetFilters resetFilters} event of this `sap.m.ViewSettingsDialog`.
-     *
-     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
-     * otherwise it will be bound to this `sap.m.ViewSettingsDialog` itself.
-     *
-     * Called when the filters are being reset.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    attachResetFilters(
-      /**
-       * An application-specific payload object that will be passed to the event handler along with the event
-       * object when firing the event
-       */
-      oData: object,
-      /**
-       * The function to be called when the event occurs
-       */
-      fnFunction: (p1: Event) => void,
-      /**
-       * Context object to call the event handler with. Defaults to this `sap.m.ViewSettingsDialog` itself
-       */
-      oListener?: object
-    ): this;
-    /**
-     * Attaches event handler `fnFunction` to the {@link #event:resetFilters resetFilters} event of this `sap.m.ViewSettingsDialog`.
-     *
-     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
-     * otherwise it will be bound to this `sap.m.ViewSettingsDialog` itself.
-     *
-     * Called when the filters are being reset.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    attachResetFilters(
-      /**
-       * The function to be called when the event occurs
-       */
-      fnFunction: (p1: Event) => void,
-      /**
-       * Context object to call the event handler with. Defaults to this `sap.m.ViewSettingsDialog` itself
-       */
-      oListener?: object
-    ): this;
-    /**
-     * @SINCE 1.30
-     *
-     * Binds aggregation {@link #getCustomTabs customTabs} to model data.
-     *
-     * See {@link sap.ui.base.ManagedObject#bindAggregation ManagedObject.bindAggregation} for a detailed description
-     * of the possible properties of `oBindingInfo`.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    bindCustomTabs(
-      /**
-       * The binding information
-       */
-      oBindingInfo: AggregationBindingInfo
-    ): this;
-    /**
-     * @SINCE 1.16
-     *
-     * Binds aggregation {@link #getFilterItems filterItems} to model data.
-     *
-     * See {@link sap.ui.base.ManagedObject#bindAggregation ManagedObject.bindAggregation} for a detailed description
-     * of the possible properties of `oBindingInfo`.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    bindFilterItems(
-      /**
-       * The binding information
-       */
-      oBindingInfo: AggregationBindingInfo
-    ): this;
-    /**
-     * @SINCE 1.16
-     *
-     * Binds aggregation {@link #getGroupItems groupItems} to model data.
-     *
-     * See {@link sap.ui.base.ManagedObject#bindAggregation ManagedObject.bindAggregation} for a detailed description
-     * of the possible properties of `oBindingInfo`.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    bindGroupItems(
-      /**
-       * The binding information
-       */
-      oBindingInfo: AggregationBindingInfo
-    ): this;
-    /**
-     * @SINCE 1.16
-     *
-     * Binds aggregation {@link #getPresetFilterItems presetFilterItems} to model data.
-     *
-     * See {@link sap.ui.base.ManagedObject#bindAggregation ManagedObject.bindAggregation} for a detailed description
-     * of the possible properties of `oBindingInfo`.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    bindPresetFilterItems(
-      /**
-       * The binding information
-       */
-      oBindingInfo: AggregationBindingInfo
-    ): this;
-    /**
-     * @SINCE 1.16
-     *
-     * Binds aggregation {@link #getSortItems sortItems} to model data.
-     *
-     * See {@link sap.ui.base.ManagedObject#bindAggregation ManagedObject.bindAggregation} for a detailed description
-     * of the possible properties of `oBindingInfo`.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    bindSortItems(
-      /**
-       * The binding information
-       */
-      oBindingInfo: AggregationBindingInfo
-    ): this;
-    /**
-     * Clears the selected filters and navigates to the filter overview page
-     *
-     * @returns this pointer for chaining
-     */
-    clearFilters(): this;
-    /**
-     * @SINCE 1.30
-     *
-     * Destroys all the customTabs in the aggregation {@link #getCustomTabs customTabs}.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    destroyCustomTabs(): this;
-    /**
-     * @SINCE 1.16
-     *
-     * Destroys all the filterItems in the aggregation {@link #getFilterItems filterItems}.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    destroyFilterItems(): this;
-    /**
-     * @SINCE 1.16
-     *
-     * Destroys all the groupItems in the aggregation {@link #getGroupItems groupItems}.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    destroyGroupItems(): this;
-    /**
-     * @SINCE 1.16
-     *
-     * Destroys all the presetFilterItems in the aggregation {@link #getPresetFilterItems presetFilterItems}.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    destroyPresetFilterItems(): this;
-    /**
-     * @SINCE 1.16
-     *
-     * Destroys all the sortItems in the aggregation {@link #getSortItems sortItems}.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    destroySortItems(): this;
-    /**
-     * Detaches event handler `fnFunction` from the {@link #event:cancel cancel} event of this `sap.m.ViewSettingsDialog`.
-     *
-     * The passed function and listener object must match the ones used for event registration.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    detachCancel(
-      /**
-       * The function to be called, when the event occurs
-       */
-      fnFunction: (p1: Event) => void,
-      /**
-       * Context object on which the given function had to be called
-       */
-      oListener?: object
-    ): this;
-    /**
-     * Detaches event handler `fnFunction` from the {@link #event:confirm confirm} event of this `sap.m.ViewSettingsDialog`.
-     *
-     * The passed function and listener object must match the ones used for event registration.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    detachConfirm(
-      /**
-       * The function to be called, when the event occurs
-       */
-      fnFunction: (p1: Event) => void,
-      /**
-       * Context object on which the given function had to be called
-       */
-      oListener?: object
-    ): this;
-    /**
-     * Detaches event handler `fnFunction` from the {@link #event:filterDetailPageOpened filterDetailPageOpened}
-     * event of this `sap.m.ViewSettingsDialog`.
-     *
-     * The passed function and listener object must match the ones used for event registration.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    detachFilterDetailPageOpened(
-      /**
-       * The function to be called, when the event occurs
-       */
-      fnFunction: (p1: Event) => void,
-      /**
-       * Context object on which the given function had to be called
-       */
-      oListener?: object
-    ): this;
-    /**
-     * Detaches event handler `fnFunction` from the {@link #event:reset reset} event of this `sap.m.ViewSettingsDialog`.
-     *
-     * The passed function and listener object must match the ones used for event registration.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    detachReset(
-      /**
-       * The function to be called, when the event occurs
-       */
-      fnFunction: (p1: Event) => void,
-      /**
-       * Context object on which the given function had to be called
-       */
-      oListener?: object
-    ): this;
-    /**
-     * Detaches event handler `fnFunction` from the {@link #event:resetFilters resetFilters} event of this `sap.m.ViewSettingsDialog`.
-     *
-     * The passed function and listener object must match the ones used for event registration.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    detachResetFilters(
-      /**
-       * The function to be called, when the event occurs
-       */
-      fnFunction: (p1: Event) => void,
-      /**
-       * Context object on which the given function had to be called
-       */
-      oListener?: object
-    ): this;
-    /**
-     * Fires event {@link #event:cancel cancel} to attached listeners.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    fireCancel(
-      /**
-       * Parameters to pass along with the event
-       */
-      mParameters?: object
-    ): this;
-    /**
-     * Fires event {@link #event:confirm confirm} to attached listeners.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    fireConfirm(
-      /**
-       * Parameters to pass along with the event
-       */
-      mParameters?: {
-        /**
-         * The selected sort item.
-         */
-        sortItem?: ViewSettingsItem;
-        /**
-         * The selected sort order (true = descending, false = ascending).
-         */
-        sortDescending?: boolean;
-        /**
-         * The selected group item.
-         */
-        groupItem?: ViewSettingsItem;
-        /**
-         * The selected group order (true = descending, false = ascending).
-         */
-        groupDescending?: boolean;
-        /**
-         * The selected preset filter item.
-         */
-        presetFilterItem?: ViewSettingsItem;
-        /**
-         * The selected filters in an array of ViewSettingsItem.
-         */
-        filterItems?: ViewSettingsItem[];
-        /**
-         * The selected filter items in an object notation format: { key: boolean }. If a custom control filter
-         * was displayed (for example, the user clicked on the filter item), the value for its key is set to true
-         * to indicate that there has been an interaction with the control.
-         */
-        filterKeys?: object;
-        /**
-         * The selected filter items in an object notation format: { parentKey: { key: boolean, key2: boolean, ...
-         * }, ...}. If a custom control filter was displayed (for example, the user clicked on the filter item),
-         * the value for its key is set to true to indicate that there has been an interaction with the control.
-         */
-        filterCompoundKeys?: object;
-        /**
-         * The selected filter items in a string format to display in the control's header bar in format "Filtered
-         * by: key (subkey1, subkey2, subkey3)".
-         */
-        filterString?: string;
-      }
-    ): this;
-    /**
-     * Fires event {@link #event:filterDetailPageOpened filterDetailPageOpened} to attached listeners.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    fireFilterDetailPageOpened(
-      /**
-       * Parameters to pass along with the event
-       */
-      mParameters?: {
-        /**
-         * The filter item for which the details are opened.
-         */
-        parentFilterItem?: ViewSettingsFilterItem;
-      }
-    ): this;
-    /**
-     * Fires event {@link #event:reset reset} to attached listeners.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    fireReset(
-      /**
-       * Parameters to pass along with the event
-       */
-      mParameters?: object
-    ): this;
-    /**
-     * Fires event {@link #event:resetFilters resetFilters} to attached listeners.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    fireResetFilters(
-      /**
-       * Parameters to pass along with the event
-       */
-      mParameters?: object
-    ): this;
-    /**
-     * @SINCE 1.30
-     *
-     * Gets content of aggregation {@link #getCustomTabs customTabs}.
-     *
-     * The list of all the custom tabs.
-     */
-    getCustomTabs(): ViewSettingsCustomTab[];
-    /**
-     * Forward method to the inner dialog method: getDomRef.
-     *
-     * @returns The Element's DOM Element, sub DOM Element or `null`
-     */
-    getDomRef(): Element | null;
-    /**
-     * @SINCE 1.16
-     *
-     * Gets content of aggregation {@link #getFilterItems filterItems}.
-     *
-     * The list of items with key and value that can be filtered on (for example, a list of columns for a table).
-     * A filterItem is associated with one or more detail filters.
-     *
-     * **Note:** It is recommended to use the `sap.m.ViewSettingsFilterItem` as it fits best at the filter page.
-     */
-    getFilterItems(): ViewSettingsItem[];
-    /**
-     * @SINCE 1.42
-     *
-     * Gets current value of property {@link #getFilterSearchOperator filterSearchOperator}.
-     *
-     * Provides a string filter operator which is used when the user searches items in filter details page.
-     * Possible operators are: `AnyWordStartsWith`, `Contains`, `StartsWith`, `Equals`. This property will be
-     * ignored if a custom callback is provided through `setFilterSearchCallback` method.
-     *
-     * Default value is `StartsWith`.
-     *
-     * @returns Value of property `filterSearchOperator`
-     */
-    getFilterSearchOperator():
-      | StringFilterOperator
-      | keyof typeof StringFilterOperator;
-    /**
-     * Gets current value of property {@link #getGroupDescending groupDescending}.
-     *
-     * Determines whether the group order is descending or ascending (default).
-     *
-     * Default value is `false`.
-     *
-     * @returns Value of property `groupDescending`
-     */
-    getGroupDescending(): boolean;
-    /**
-     * @SINCE 1.16
-     *
-     * Gets content of aggregation {@link #getGroupItems groupItems}.
-     *
-     * The list of items with key and value that can be grouped on (for example, a list of columns for a table).
-     */
-    getGroupItems(): ViewSettingsItem[];
-    /**
-     * @SINCE 1.16
-     *
-     * Gets content of aggregation {@link #getPresetFilterItems presetFilterItems}.
-     *
-     * The list of preset filter items with key and value that allows the selection of more complex or custom
-     * filters. These entries are displayed at the top of the filter tab.
-     */
-    getPresetFilterItems(): ViewSettingsItem[];
-    /**
-     * @SINCE 1.42
-     *
-     * Gets the selected filter object in format { parent_key: { key: boolean, key2: boolean, ...}, ... }.
-     *
-     * @returns An object with item and sub-item keys
-     */
-    getSelectedFilterCompoundKeys(): object;
-    /**
-     * Returns the selected filters as an array of ViewSettingsItems.
-     *
-     * It can be used to create matching sorters and filters to apply the selected settings to the data.
-     *
-     * @returns An array of selected filter items
-     */
-    getSelectedFilterItems(): ViewSettingsItem[];
-    /**
-     * @deprecated (since 1.42) - replaced by `getSelectedFilterCompoundKeys` method
-     *
-     * Gets the selected filter object in format {key: boolean}.
-     *
-     * It can be used to create matching sorters and filters to apply the selected settings to the data.
-     *
-     * @returns An object with item and sub-item keys
-     */
-    getSelectedFilterKeys(): object;
-    /**
-     * Gets the filter string in format: "filter name (subfilter1 name, subfilter2 name, ...), ...". For custom
-     * and preset filters it will only add the filter name to the resulting string.
-     *
-     * @returns The selected filter string
-     */
-    getSelectedFilterString(): string;
-    /**
-     * ID of the element which is the current target of the association {@link #getSelectedGroupItem selectedGroupItem},
-     * or `null`.
-     */
-    getSelectedGroupItem(): ID;
-    /**
-     * ID of the element which is the current target of the association {@link #getSelectedPresetFilterItem
-     * selectedPresetFilterItem}, or `null`.
-     */
-    getSelectedPresetFilterItem(): ID;
-    /**
-     * ID of the element which is the current target of the association {@link #getSelectedSortItem selectedSortItem},
-     * or `null`.
-     */
-    getSelectedSortItem(): ID;
-    /**
-     * Gets current value of property {@link #getSortDescending sortDescending}.
-     *
-     * Determines whether the sort order is descending or ascending (default).
-     *
-     * Default value is `false`.
-     *
-     * @returns Value of property `sortDescending`
-     */
-    getSortDescending(): boolean;
-    /**
-     * @SINCE 1.16
-     *
-     * Gets content of aggregation {@link #getSortItems sortItems}.
-     *
-     * The list of items with key and value that can be sorted over (for example, a list of columns for a table).
-     */
-    getSortItems(): ViewSettingsItem[];
-    /**
-     * Gets current value of property {@link #getTitle title}.
-     *
-     * Defines the title of the dialog. If not set and there is only one active tab, the dialog uses the default
-     * "View" or "Sort", "Group", "Filter" respectively.
-     *
-     * @returns Value of property `title`
-     */
-    getTitle(): string;
-    /**
-     * @SINCE 1.72
-     *
-     * Gets current value of property {@link #getTitleAlignment titleAlignment}.
-     *
-     * Specifies the Title alignment (theme specific). If set to `TitleAlignment.None`, the automatic title
-     * alignment depending on the theme settings will be disabled. If set to `TitleAlignment.Auto`, the Title
-     * will be aligned as it is set in the theme (if not set, the default value is `center`); Other possible
-     * values are `TitleAlignment.Start` (left or right depending on LTR/RTL), and `TitleAlignment.Center` (centered)
-     *
-     * Default value is `Auto`.
-     *
-     * @returns Value of property `titleAlignment`
-     */
-    getTitleAlignment(): TitleAlignment | keyof typeof TitleAlignment;
-    /**
-     * Forward method to the inner dialog method: hasStyleClass.
-     *
-     * @returns true if the class is set, false otherwise
-     */
-    hasStyleClass(): boolean;
-    /**
-     * @SINCE 1.30
-     *
-     * Checks for the provided `sap.m.ViewSettingsCustomTab` in the aggregation {@link #getCustomTabs customTabs}.
-     * and returns its index if found or -1 otherwise.
-     *
-     * @returns The index of the provided control in the aggregation if found, or -1 otherwise
-     */
-    indexOfCustomTab(
-      /**
-       * The customTab whose index is looked for
-       */
-      oCustomTab: ViewSettingsCustomTab
-    ): int;
-    /**
-     * @SINCE 1.16
-     *
-     * Checks for the provided `sap.m.ViewSettingsItem` in the aggregation {@link #getFilterItems filterItems}.
-     * and returns its index if found or -1 otherwise.
-     *
-     * @returns The index of the provided control in the aggregation if found, or -1 otherwise
-     */
-    indexOfFilterItem(
-      /**
-       * The filterItem whose index is looked for
-       */
-      oFilterItem: ViewSettingsItem
-    ): int;
-    /**
-     * @SINCE 1.16
-     *
-     * Checks for the provided `sap.m.ViewSettingsItem` in the aggregation {@link #getGroupItems groupItems}.
-     * and returns its index if found or -1 otherwise.
-     *
-     * @returns The index of the provided control in the aggregation if found, or -1 otherwise
-     */
-    indexOfGroupItem(
-      /**
-       * The groupItem whose index is looked for
-       */
-      oGroupItem: ViewSettingsItem
-    ): int;
-    /**
-     * @SINCE 1.16
-     *
-     * Checks for the provided `sap.m.ViewSettingsItem` in the aggregation {@link #getPresetFilterItems presetFilterItems}.
-     * and returns its index if found or -1 otherwise.
-     *
-     * @returns The index of the provided control in the aggregation if found, or -1 otherwise
-     */
-    indexOfPresetFilterItem(
-      /**
-       * The presetFilterItem whose index is looked for
-       */
-      oPresetFilterItem: ViewSettingsItem
-    ): int;
-    /**
-     * @SINCE 1.16
-     *
-     * Checks for the provided `sap.m.ViewSettingsItem` in the aggregation {@link #getSortItems sortItems}.
-     * and returns its index if found or -1 otherwise.
-     *
-     * @returns The index of the provided control in the aggregation if found, or -1 otherwise
-     */
-    indexOfSortItem(
-      /**
-       * The sortItem whose index is looked for
-       */
-      oSortItem: ViewSettingsItem
-    ): int;
-    /**
-     * @SINCE 1.30
-     *
-     * Inserts a customTab into the aggregation {@link #getCustomTabs customTabs}.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    insertCustomTab(
-      /**
-       * The customTab to insert; if empty, nothing is inserted
-       */
-      oCustomTab: ViewSettingsCustomTab,
-      /**
-       * The `0`-based index the customTab should be inserted at; for a negative value of `iIndex`, the customTab
-       * is inserted at position 0; for a value greater than the current size of the aggregation, the customTab
-       * is inserted at the last position
-       */
-      iIndex: int
-    ): this;
-    /**
-     * @SINCE 1.16
-     *
-     * Inserts a filterItem into the aggregation {@link #getFilterItems filterItems}.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    insertFilterItem(
-      /**
-       * The filterItem to insert; if empty, nothing is inserted
-       */
-      oFilterItem: ViewSettingsItem,
-      /**
-       * The `0`-based index the filterItem should be inserted at; for a negative value of `iIndex`, the filterItem
-       * is inserted at position 0; for a value greater than the current size of the aggregation, the filterItem
-       * is inserted at the last position
-       */
-      iIndex: int
-    ): this;
-    /**
-     * @SINCE 1.16
-     *
-     * Inserts a groupItem into the aggregation {@link #getGroupItems groupItems}.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    insertGroupItem(
-      /**
-       * The groupItem to insert; if empty, nothing is inserted
-       */
-      oGroupItem: ViewSettingsItem,
-      /**
-       * The `0`-based index the groupItem should be inserted at; for a negative value of `iIndex`, the groupItem
-       * is inserted at position 0; for a value greater than the current size of the aggregation, the groupItem
-       * is inserted at the last position
-       */
-      iIndex: int
-    ): this;
-    /**
-     * @SINCE 1.16
-     *
-     * Inserts a presetFilterItem into the aggregation {@link #getPresetFilterItems presetFilterItems}.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    insertPresetFilterItem(
-      /**
-       * The presetFilterItem to insert; if empty, nothing is inserted
-       */
-      oPresetFilterItem: ViewSettingsItem,
-      /**
-       * The `0`-based index the presetFilterItem should be inserted at; for a negative value of `iIndex`, the
-       * presetFilterItem is inserted at position 0; for a value greater than the current size of the aggregation,
-       * the presetFilterItem is inserted at the last position
-       */
-      iIndex: int
-    ): this;
-    /**
-     * @SINCE 1.16
-     *
-     * Inserts a sortItem into the aggregation {@link #getSortItems sortItems}.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    insertSortItem(
-      /**
-       * The sortItem to insert; if empty, nothing is inserted
-       */
-      oSortItem: ViewSettingsItem,
-      /**
-       * The `0`-based index the sortItem should be inserted at; for a negative value of `iIndex`, the sortItem
-       * is inserted at position 0; for a value greater than the current size of the aggregation, the sortItem
-       * is inserted at the last position
-       */
-      iIndex: int
-    ): this;
-    /**
-     * Opens the ViewSettingsDialog relative to the parent control.
-     *
-     * @returns this pointer for chaining
-     */
-    open(
-      /**
-       * The ID of the initial page to be opened in the dialog. The available values are "sort", "group", "filter"
-       * or IDs of custom tabs.
-       */
-      sPageId?: string
-    ): this;
-    /**
-     * @SINCE 1.30
-     *
-     * Removes all the controls from the aggregation {@link #getCustomTabs customTabs}.
-     *
-     * Additionally, it unregisters them from the hosting UIArea.
-     *
-     * @returns An array of the removed elements (might be empty)
-     */
-    removeAllCustomTabs(): ViewSettingsCustomTab[];
-    /**
-     * Removes all filter Items and resets the remembered page if it was a filter detail page and all of its
-     * filter items are being removed.
-     *
-     * @returns the removed items
-     */
-    removeAllFilterItems(): ViewSettingsFilterItem[];
-    /**
-     * @SINCE 1.16
-     *
-     * Removes all the controls from the aggregation {@link #getGroupItems groupItems}.
-     *
-     * Additionally, it unregisters them from the hosting UIArea.
-     *
-     * @returns An array of the removed elements (might be empty)
-     */
-    removeAllGroupItems(): ViewSettingsItem[];
-    /**
-     * @SINCE 1.16
-     *
-     * Removes all the controls from the aggregation {@link #getPresetFilterItems presetFilterItems}.
-     *
-     * Additionally, it unregisters them from the hosting UIArea.
-     *
-     * @returns An array of the removed elements (might be empty)
-     */
-    removeAllPresetFilterItems(): ViewSettingsItem[];
-    /**
-     * @SINCE 1.16
-     *
-     * Removes all the controls from the aggregation {@link #getSortItems sortItems}.
-     *
-     * Additionally, it unregisters them from the hosting UIArea.
-     *
-     * @returns An array of the removed elements (might be empty)
-     */
-    removeAllSortItems(): ViewSettingsItem[];
-    /**
-     * @SINCE 1.30
-     *
-     * Removes a customTab from the aggregation {@link #getCustomTabs customTabs}.
-     *
-     * @returns The removed customTab or `null`
-     */
-    removeCustomTab(
-      /**
-       * The customTab to remove or its index or id
-       */
-      vCustomTab: int | string | ViewSettingsCustomTab
-    ): ViewSettingsCustomTab | null;
-    /**
-     * Removes a filter Item and resets the remembered page if it was the filter detail page of the removed
-     * filter.
-     *
-     * @returns The removed item or `null`
-     */
-    removeFilterItem(
-      /**
-       * The filter item's index, or the item itself, or its id
-       */
-      vFilterItem: int | ViewSettingsFilterItem | string
-    ): ViewSettingsFilterItem | null;
-    /**
-     * @SINCE 1.16
-     *
-     * Removes a groupItem from the aggregation {@link #getGroupItems groupItems}.
-     *
-     * @returns The removed groupItem or `null`
-     */
-    removeGroupItem(
-      /**
-       * The groupItem to remove or its index or id
-       */
-      vGroupItem: int | string | ViewSettingsItem
-    ): ViewSettingsItem | null;
-    /**
-     * @SINCE 1.16
-     *
-     * Removes a presetFilterItem from the aggregation {@link #getPresetFilterItems presetFilterItems}.
-     *
-     * @returns The removed presetFilterItem or `null`
-     */
-    removePresetFilterItem(
-      /**
-       * The presetFilterItem to remove or its index or id
-       */
-      vPresetFilterItem: int | string | ViewSettingsItem
-    ): ViewSettingsItem | null;
-    /**
-     * @SINCE 1.16
-     *
-     * Removes a sortItem from the aggregation {@link #getSortItems sortItems}.
-     *
-     * @returns The removed sortItem or `null`
-     */
-    removeSortItem(
-      /**
-       * The sortItem to remove or its index or id
-       */
-      vSortItem: int | string | ViewSettingsItem
-    ): ViewSettingsItem | null;
-    /**
-     * Forward method to the inner dialog method: removeStyleClass.
-     *
-     * @returns this pointer for chaining
-     */
-    removeStyleClass(
-      /**
-       * CSS class name to remove
-       */
-      sStyleClass: string
-    ): this;
-    /**
-     * Forward the busy state setting to the internal dialog instance. Needed because of the not-bullet proof
-     * implementation of setBusy in sap.ui.core.Control
-     *
-     * @returns this Instance for chaining
-     */
-    setBusy(
-      /**
-       * The busy state flag
-       */
-      bBusy: boolean
-    ): this;
-    /**
-     * @SINCE 1.42
-     *
-     * Sets a callback that will check the ViewSettingsItem's text against the search query. If a callback is
-     * set, `filterSearchOperator` property will be ignored, as it serves the same purpose.
-     *
-     * @returns this instance for chaining
-     */
-    setFilterSearchCallback(
-      /**
-       * A function that accepts two parameters fnTest({string} query, {string} value) and returns boolean if
-       * the value satisfies the query.
-       */
-      fnTest: Function
-    ): this;
-    /**
-     * @SINCE 1.42
-     *
-     * Sets a new value for property {@link #getFilterSearchOperator filterSearchOperator}.
-     *
-     * Provides a string filter operator which is used when the user searches items in filter details page.
-     * Possible operators are: `AnyWordStartsWith`, `Contains`, `StartsWith`, `Equals`. This property will be
-     * ignored if a custom callback is provided through `setFilterSearchCallback` method.
-     *
-     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
-     *
-     * Default value is `StartsWith`.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    setFilterSearchOperator(
-      /**
-       * New value for property `filterSearchOperator`
-       */
-      sFilterSearchOperator?:
-        | StringFilterOperator
-        | keyof typeof StringFilterOperator
-    ): this;
-    /**
-     * Sets a new value for property {@link #getGroupDescending groupDescending}.
-     *
-     * Determines whether the group order is descending or ascending (default).
-     *
-     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
-     *
-     * Default value is `false`.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    setGroupDescending(
-      /**
-       * New value for property `groupDescending`
-       */
-      bGroupDescending?: boolean
-    ): this;
-    /**
-     * @SINCE 1.42
-     *
-     * Sets the selected filter object in format { parent_key: { key: boolean, key2: boolean, ...}, ... }.
-     *
-     * @returns this pointer for chaining
-     */
-    setSelectedFilterCompoundKeys(
-      /**
-       * A configuration object with filter item and sub item keys in the format: { parent_key: { key: boolean,
-       * key2: boolean, ...}, ... }. Setting boolean to true will set the filter to true, false or omitting an
-       * entry will set the filter to false. It can be used to set the dialog state based on presets.
-       */
-      oSelectedFilterKeys: object
-    ): this;
-    /**
-     * @deprecated (since 1.42) - replaced by `setSelectedFilterCompoundKeys` method
-     *
-     * Sets the selected filter object in format {key: boolean}. **Note:** Do not use duplicated item keys with
-     * this method.
-     *
-     * @returns this pointer for chaining
-     */
-    setSelectedFilterKeys(
-      /**
-       * A configuration object with filter item and sub item keys in the format: { key: boolean }. Setting boolean
-       * to true will set the filter to true, false or omitting an entry will set the filter to false. It can
-       * be used to set the dialog state based on presets.
-       */
-      oSelectedFilterKeys: object
-    ): this;
-    /**
-     * Sets the selected group item (either by key, item id or item instance).
-     *
-     * @returns this pointer for chaining
-     */
-    setSelectedGroupItem(
-      /**
-       * The selected item, the item's string key or the item id
-       */
-      vItemOrKey: ViewSettingsItem | string
-    ): this;
-    /**
-     * Sets the selected preset filter item.
-     *
-     * @returns this pointer for chaining
-     */
-    setSelectedPresetFilterItem(
-      /**
-       * The selected item or the item's key string
-       */
-      vItemOrKey: ViewSettingsItem | string | null
-    ): this;
-    /**
-     * Sets the selected sort item (either by key, item id or item instance).
-     *
-     * @returns this pointer for chaining
-     */
-    setSelectedSortItem(
-      /**
-       * The selected item, the item's string key or the item id
-       */
-      vItemOrKey: ViewSettingsItem | string
-    ): this;
-    /**
-     * Sets a new value for property {@link #getSortDescending sortDescending}.
-     *
-     * Determines whether the sort order is descending or ascending (default).
-     *
-     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
-     *
-     * Default value is `false`.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    setSortDescending(
-      /**
-       * New value for property `sortDescending`
-       */
-      bSortDescending?: boolean
-    ): this;
-    /**
-     * Sets the title of the internal dialog.
-     *
-     * @returns this pointer for chaining
-     */
-    setTitle(
-      /**
-       * The title text for the dialog
-       */
-      sTitle: string
-    ): this;
-    /**
-     * @SINCE 1.72
-     *
-     * Sets a new value for property {@link #getTitleAlignment titleAlignment}.
-     *
-     * Specifies the Title alignment (theme specific). If set to `TitleAlignment.None`, the automatic title
-     * alignment depending on the theme settings will be disabled. If set to `TitleAlignment.Auto`, the Title
-     * will be aligned as it is set in the theme (if not set, the default value is `center`); Other possible
-     * values are `TitleAlignment.Start` (left or right depending on LTR/RTL), and `TitleAlignment.Center` (centered)
-     *
-     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
-     *
-     * Default value is `Auto`.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    setTitleAlignment(
-      /**
-       * New value for property `titleAlignment`
-       */
-      sTitleAlignment?: TitleAlignment | keyof typeof TitleAlignment
-    ): this;
-    /**
-     * Forward method to the inner dialog method: toggleStyleClass.
-     *
-     * @returns this pointer for chaining
-     */
-    toggleStyleClass(
-      /**
-       * CSS class name to add or remove
-       */
-      sStyleClass: string,
-      /**
-       * Whether style class should be added (or removed); when this parameter is not given, the given style class
-       * will be toggled (removed, if present, and added if not present)
-       */
-      bAdd?: boolean
-    ): this;
-    /**
-     * @SINCE 1.30
-     *
-     * Unbinds aggregation {@link #getCustomTabs customTabs} from model data.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    unbindCustomTabs(): this;
-    /**
-     * @SINCE 1.16
-     *
-     * Unbinds aggregation {@link #getFilterItems filterItems} from model data.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    unbindFilterItems(): this;
-    /**
-     * @SINCE 1.16
-     *
-     * Unbinds aggregation {@link #getGroupItems groupItems} from model data.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    unbindGroupItems(): this;
-    /**
-     * @SINCE 1.16
-     *
-     * Unbinds aggregation {@link #getPresetFilterItems presetFilterItems} from model data.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    unbindPresetFilterItems(): this;
-    /**
-     * @SINCE 1.16
-     *
-     * Unbinds aggregation {@link #getSortItems sortItems} from model data.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    unbindSortItems(): this;
-  }
-
-  export interface $ViewSettingsDialogSettings extends $ControlSettings {
-    /**
-     * Defines the title of the dialog. If not set and there is only one active tab, the dialog uses the default
-     * "View" or "Sort", "Group", "Filter" respectively.
-     */
-    title?: string | PropertyBindingInfo;
-
-    /**
-     * Determines whether the sort order is descending or ascending (default).
-     */
-    sortDescending?: boolean | PropertyBindingInfo | `{${string}}`;
-
-    /**
-     * Determines whether the group order is descending or ascending (default).
-     */
-    groupDescending?: boolean | PropertyBindingInfo | `{${string}}`;
-
-    /**
-     * @SINCE 1.42
-     *
-     * Provides a string filter operator which is used when the user searches items in filter details page.
-     * Possible operators are: `AnyWordStartsWith`, `Contains`, `StartsWith`, `Equals`. This property will be
-     * ignored if a custom callback is provided through `setFilterSearchCallback` method.
-     */
-    filterSearchOperator?:
-      | (StringFilterOperator | keyof typeof StringFilterOperator)
-      | PropertyBindingInfo
-      | `{${string}}`;
-
-    /**
-     * @SINCE 1.72
-     *
-     * Specifies the Title alignment (theme specific). If set to `TitleAlignment.None`, the automatic title
-     * alignment depending on the theme settings will be disabled. If set to `TitleAlignment.Auto`, the Title
-     * will be aligned as it is set in the theme (if not set, the default value is `center`); Other possible
-     * values are `TitleAlignment.Start` (left or right depending on LTR/RTL), and `TitleAlignment.Center` (centered)
-     */
-    titleAlignment?:
-      | (TitleAlignment | keyof typeof TitleAlignment)
-      | PropertyBindingInfo
-      | `{${string}}`;
-
-    /**
-     * @SINCE 1.16
-     *
-     * The list of items with key and value that can be sorted over (for example, a list of columns for a table).
-     */
-    sortItems?:
-      | ViewSettingsItem[]
-      | ViewSettingsItem
-      | AggregationBindingInfo
-      | `{${string}}`;
-
-    /**
-     * @SINCE 1.16
-     *
-     * The list of items with key and value that can be grouped on (for example, a list of columns for a table).
-     */
-    groupItems?:
-      | ViewSettingsItem[]
-      | ViewSettingsItem
-      | AggregationBindingInfo
-      | `{${string}}`;
-
-    /**
-     * @SINCE 1.16
-     *
-     * The list of items with key and value that can be filtered on (for example, a list of columns for a table).
-     * A filterItem is associated with one or more detail filters.
-     *
-     * **Note:** It is recommended to use the `sap.m.ViewSettingsFilterItem` as it fits best at the filter page.
-     */
-    filterItems?:
-      | ViewSettingsItem[]
-      | ViewSettingsItem
-      | AggregationBindingInfo
-      | `{${string}}`;
-
-    /**
-     * @SINCE 1.16
-     *
-     * The list of preset filter items with key and value that allows the selection of more complex or custom
-     * filters. These entries are displayed at the top of the filter tab.
-     */
-    presetFilterItems?:
-      | ViewSettingsItem[]
-      | ViewSettingsItem
-      | AggregationBindingInfo
-      | `{${string}}`;
-
-    /**
-     * @SINCE 1.30
-     *
-     * The list of all the custom tabs.
-     */
-    customTabs?:
-      | ViewSettingsCustomTab[]
-      | ViewSettingsCustomTab
-      | AggregationBindingInfo
-      | `{${string}}`;
-
-    /**
-     * The sort item that is selected. It can be set by either passing a key or the item itself to the function
-     * setSelectedSortItem.
-     */
-    selectedSortItem?: ViewSettingsItem | string;
-
-    /**
-     * The group item that is selected. It can be set by either passing a key or the item itself to the function
-     * setSelectedGroupItem. By default 'None' is selected. You can restore back to 'None' by setting this association
-     * to empty value.
-     */
-    selectedGroupItem?: ViewSettingsItem | string;
-
-    /**
-     * The preset filter item that is selected. It can be set by either passing a key or the item itself to
-     * the function setSelectedPresetFilterItem. Note that either a preset filter OR multiple detail filters
-     * can be active at the same time.
-     */
-    selectedPresetFilterItem?: ViewSettingsItem | string;
-
-    /**
-     * Indicates that the user has pressed the OK button and the selected sort, group, and filter settings should
-     * be applied to the data on this page.
-     *
-     * **Note:** Custom tabs are not converted to event parameters automatically. For custom tabs, you have
-     * to read the state of your controls inside the callback of this event.
-     */
-    confirm?: (oEvent: Event) => void;
-
-    /**
-     * Called when the Cancel button is pressed. It can be used to set the state of custom filter controls.
-     */
-    cancel?: (oEvent: Event) => void;
-
-    /**
-     * Called when the filters are being reset.
-     */
-    resetFilters?: (oEvent: Event) => void;
-
-    /**
-     * Called when the Reset button is pressed. It can be used to set the state of custom tabs.
-     */
-    reset?: (oEvent: Event) => void;
-
-    /**
-     * Fired when the filter detail page is opened.
-     */
-    filterDetailPageOpened?: (oEvent: Event) => void;
   }
 }
 
@@ -140709,22 +144484,16 @@ declare module "sap/m/WizardStep" {
       bOptional?: boolean
     ): this;
     /**
-     * Sets a new value for property {@link #getTitle title}.
+     * Sets the title property of the WizardStep.
      *
-     * Determines the title of the step. The title is visualized in the Wizard control.
-     *
-     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
-     *
-     * Default value is `empty string`.
-     *
-     * @returns Reference to `this` in order to allow method chaining
+     * @returns this instance for method chaining.
      */
     setTitle(
       /**
-       * New value for property `title`
+       * The new WizardStep title.
        */
-      sTitle?: string
-    ): this;
+      sNewTitle: string
+    ): WizardStep;
     /**
      * @SINCE 1.32
      *
@@ -141451,6 +145220,8 @@ declare namespace sap {
 
     "sap/m/p13n/GroupPanel": undefined;
 
+    "sap/m/p13n/MetadataHelper": undefined;
+
     "sap/m/p13n/modules/AdaptationProvider": undefined;
 
     "sap/m/p13n/Popup": undefined;
@@ -141514,6 +145285,8 @@ declare namespace sap {
     "sap/m/PlanningCalendarView": undefined;
 
     "sap/m/plugins/ColumnResizer": undefined;
+
+    "sap/m/plugins/CopyProvider": undefined;
 
     "sap/m/plugins/DataStateIndicator": undefined;
 
@@ -141694,6 +145467,34 @@ declare namespace sap {
     "sap/m/TabContainerItem": undefined;
 
     "sap/m/Table": undefined;
+
+    "sap/m/table/columnmenu/ActionItem": undefined;
+
+    "sap/m/table/columnmenu/Entry": undefined;
+
+    "sap/m/table/columnmenu/Item": undefined;
+
+    "sap/m/table/columnmenu/ItemBase": undefined;
+
+    "sap/m/table/columnmenu/Menu": undefined;
+
+    "sap/m/table/columnmenu/QuickAction": undefined;
+
+    "sap/m/table/columnmenu/QuickActionBase": undefined;
+
+    "sap/m/table/columnmenu/QuickActionItem": undefined;
+
+    "sap/m/table/columnmenu/QuickGroup": undefined;
+
+    "sap/m/table/columnmenu/QuickGroupItem": undefined;
+
+    "sap/m/table/columnmenu/QuickSort": undefined;
+
+    "sap/m/table/columnmenu/QuickSortItem": undefined;
+
+    "sap/m/table/columnmenu/QuickTotal": undefined;
+
+    "sap/m/table/columnmenu/QuickTotalItem": undefined;
 
     "sap/m/table/Util": undefined;
 

@@ -1,4 +1,4 @@
-// For Library Version: 1.110.0
+// For Library Version: 1.111.0
 
 declare module "sap/f/library" {
   export interface IShellBar {
@@ -17,10 +17,6 @@ declare module "sap/m/library" {
 
   import LocaleData from "sap/ui/core/LocaleData";
 
-  import Slider from "sap/m/Slider";
-
-  import RangeSlider from "sap/m/RangeSlider";
-
   import RenderManager from "sap/ui/core/RenderManager";
 
   import { CSSColor, URI } from "sap/ui/core/library";
@@ -30,6 +26,10 @@ declare module "sap/m/library" {
   import Icon from "sap/ui/core/Icon";
 
   import Event from "sap/ui/base/Event";
+
+  import Slider from "sap/m/Slider";
+
+  import RangeSlider from "sap/m/RangeSlider";
 
   /**
    * @SINCE 1.20
@@ -125,6 +125,66 @@ declare module "sap/m/library" {
      */
     Transparent = "Transparent",
   }
+  /**
+   * @SINCE 1.12
+   *
+   * Helper for rendering themable background.
+   */
+  export interface BackgroundHelper {
+    /**
+     * Adds CSS classes and styles to the given RenderManager, depending on the given configuration for background
+     * color and background image. To be called by control renderers supporting the global themable background
+     * image within their root tag, before they call openEnd, voidEnd, writeClasses() and writeStyles().
+     */
+    addBackgroundColorStyles(
+      /**
+       * The RenderManager
+       */
+      rm: RenderManager,
+      /**
+       * A configured custom background color for the control, if any
+       */
+      sBgColor?: CSSColor,
+      /**
+       * The configured custom background image for the control, if any
+       */
+      sBgImgUrl?: URI
+    ): void;
+    /**
+     * Renders an HTML tag into the given RenderManager which carries the background image which is either configured
+     * and given or coming from the current theme. Should be called right after the opening root tag has been
+     * completed, so this is the first child element inside the control.
+     */
+    renderBackgroundImageTag(
+      /**
+       * The RenderManager
+       */
+      rm: RenderManager,
+      /**
+       * Control within which the tag will be rendered; its ID will be used to generate the element ID
+       */
+      oControl: Control,
+      /**
+       * A CSS class or an array of CSS classes to add to the element
+       */
+      vCssClass: string | string[],
+      /**
+       * The image of a configured background image; if this is not given, the theme background will be used and
+       * also the other settings are ignored.
+       */
+      sBgImgUrl?: URI,
+      /**
+       * Whether the background image should be repeated/tiled (or stretched)
+       */
+      bRepeat?: boolean,
+      /**
+       * The background image opacity, if any
+       */
+      fOpacity?: float
+    ): void;
+  }
+  export const BackgroundHelper: BackgroundHelper;
+
   /**
    * @SINCE 1.87
    *
@@ -409,6 +469,24 @@ declare module "sap/m/library" {
      */
     Saving = "Saving",
   }
+  /**
+   * @SINCE 1.111
+   *
+   * Defines the `value` property of the DynamicDateRange control. The object has two properties: 'operator'
+   * - a string, the key of a DynamicDateOption 'values' - an array of parameters for the same option see
+   * {@link sap.m.DynamicDateRange}
+   */
+  export type DynamicDateRangeValue = {
+    /**
+     * The key of a DynamicDateOption.
+     */
+    operator: string;
+    /**
+     * An array of parameters for the same option.
+     */
+    values: Array<Date | int | string | any>;
+  };
+
   /**
    * @SINCE 1.87
    *
@@ -966,6 +1044,48 @@ declare module "sap/m/library" {
     Standard = "Standard",
   }
   /**
+   * @SINCE 1.12
+   *
+   * Helper for Images.
+   */
+  export interface ImageHelper {
+    /**
+     * Creates or updates an image control.
+     *
+     * @returns The new or updated image control or icon
+     */
+    getImageControl(
+      /**
+       * UD of the image to be dealt with.
+       */
+      sImgId: string,
+      /**
+       * The image to update. If undefined, a new image will be created.
+       */
+      oImage: Image,
+      /**
+       * oImageControl's parentControl.
+       */
+      oParent: Control,
+      /**
+       * Settings for the image control; the `src` property MUST be contained; the keys of the object must be
+       * valid names of image settings
+       */
+      mProperties: object,
+      /**
+       * Array of CSS classes which will be added if the image needs to be created.
+       */
+      aCssClassesToAdd: string[],
+      /**
+       * All CSS classes that oImageControl has and which are contained in this array are removed before adding
+       * the CSS classes listed in aCssClassesToAdd.
+       */
+      aCssClassesToRemove: string[]
+    ): Image | Icon;
+  }
+  export const ImageHelper: ImageHelper;
+
+  /**
    * @SINCE 1.30.0
    *
    * Determines how the source image is used on the output DOM element.
@@ -991,6 +1111,83 @@ declare module "sap/m/library" {
      */
     InlineSvg = "InlineSvg",
   }
+  /**
+   * @SINCE 1.111
+   *
+   * The object contains accessibility state for a control.
+   */
+  export type InputBaseAccessibilityState = {
+    /**
+     * The WAI-ARIA role which is implemented by the control.
+     */
+    role?: string;
+    /**
+     * Whether the control is invalid.
+     */
+    invalid?: boolean;
+    /**
+     * The errormessage property.
+     */
+    errormessage?: string;
+    /**
+     * The labelledby property.
+     */
+    labelledby?: {
+      value: string;
+
+      append: boolean;
+    };
+    /**
+     * The describedby property.
+     */
+    describedby?: {
+      value: string;
+
+      append: boolean;
+    };
+    /**
+     * Whether the control is disabled. If not relevant, it shouldn`t be set or set as `null`.
+     */
+    disabled?: boolean | null;
+    /**
+     * Whether the control is readonly. If not relevant, it shouldn`t be set or set as `null`.
+     */
+    readonly?: boolean | null;
+  };
+
+  /**
+   * @SINCE 1.21.2
+   *
+   * Suggestion helper for `sap.m.Input` fields when used with an OData model.
+   *
+   * Creates a multi-column suggest list for an `sap.m.Input` field based on a `ValueList` annotation. The
+   * `ValueList` annotation will be resolved via the binding information of the input field.
+   *
+   * If the annotation describes multiple input parameters, the suggest provider will resolve all of these
+   * relative to the context of the input field and use them for the suggest query. The suggest provider will
+   * write all values that are described as output parameters back to the model (relative to the context of
+   * the input field). This can only be done if the model runs in "TwoWay" binding mode. Both features can
+   * be switched off via the `bResolveInput/bResolveOutput` parameter of the suggest function.
+   */
+  export interface InputODataSuggestProvider {
+    suggest(
+      oEvent: Event,
+      /**
+       * SuggestProvider resolves all input parameters for the data query
+       */
+      bResolveInput: boolean,
+      /**
+       * SuggestProvider writes back all output parameters.
+       */
+      bResolveOutput: boolean,
+      /**
+       * If iLength is provided only these number of entries will be requested.
+       */
+      iLength: int
+    ): void;
+  }
+  export const InputODataSuggestProvider: InputODataSuggestProvider;
+
   /**
    * @SINCE 1.44.0
    *
@@ -1167,12 +1364,7 @@ declare module "sap/m/library" {
      *
      * @returns The number of tickmarks
      */
-    getTickmarksBetweenLabels(
-      /**
-       * The option array
-       */
-      mOptions: object
-    ): int;
+    getTickmarksBetweenLabels(): int;
     /**
      * Called, when the slider is getting resized.
      *
@@ -1998,6 +2190,31 @@ declare module "sap/m/library" {
     GridSmall = "GridSmall",
   }
   /**
+   * @SINCE 1.16.7
+   *
+   * Helper for Popups.
+   */
+  export interface PopupHelper {
+    /**
+     * Converts the given percentage value to an absolute number based on the given base size.
+     *
+     * @returns The calculated size string with "px" as unit or `null` when the format of given parameter is
+     * wrong.
+     */
+    calcPercentageSize(
+      /**
+       * A percentage value in string format, for example "25%"
+       */
+      sPercentage: string,
+      /**
+       * A float number which the calculation is based on.
+       */
+      fBaseSize: float
+    ): string | null;
+  }
+  export const PopupHelper: PopupHelper;
+
+  /**
    * Defines the priority for the TileContent in ActionMode
    */
   export enum Priority {
@@ -2316,6 +2533,14 @@ declare module "sap/m/library" {
      */
     LASTDAYYEAR = "LASTDAYYEAR",
     /**
+     * The range will contain the last X hours. The count of the hours is selected from a StepInput.
+     */
+    LASTHOURS = "LASTHOURS",
+    /**
+     * The range will contain the last X minutes. The count of the minutes is selected from a StepInput.
+     */
+    LASTMINUTES = "LASTMINUTES",
+    /**
      * The range will contain the days in the last month.
      */
     LASTMONTH = "LASTMONTH",
@@ -2351,6 +2576,14 @@ declare module "sap/m/library" {
      * The range will contain the next X days. The count of the days is selected from a StepInput.
      */
     NEXTDAYS = "NEXTDAYS",
+    /**
+     * The range will contain the next X hours. The count of the hours is selected from a StepInput.
+     */
+    NEXTHOURS = "NEXTHOURS",
+    /**
+     * The range will contain the next X minutes. The count of the minutes is selected from a StepInput.
+     */
+    NEXTMINUTES = "NEXTMINUTES",
     /**
      * The range will contain the days in the next month.
      */
@@ -3045,114 +3278,6 @@ declare module "sap/m/library" {
     Normal = "Normal",
   }
 
-  export namespace BackgroundHelper {
-    /**
-     * Adds CSS classes and styles to the given RenderManager, depending on the given configuration for background
-     * color and background image. To be called by control renderers supporting the global themable background
-     * image within their root tag, before they call openEnd, voidEnd, writeClasses() and writeStyles().
-     */
-    function addBackgroundColorStyles(
-      /**
-       * The RenderManager
-       */
-      rm: RenderManager,
-      /**
-       * A configured custom background color for the control, if any
-       */
-      sBgColor?: CSSColor,
-      /**
-       * The configured custom background image for the control, if any
-       */
-      sBgImgUrl?: URI
-    ): void;
-    /**
-     * Renders an HTML tag into the given RenderManager which carries the background image which is either configured
-     * and given or coming from the current theme. Should be called right after the opening root tag has been
-     * completed, so this is the first child element inside the control.
-     */
-    function renderBackgroundImageTag(
-      /**
-       * The RenderManager
-       */
-      rm: RenderManager,
-      /**
-       * Control within which the tag will be rendered; its ID will be used to generate the element ID
-       */
-      oControl: Control,
-      /**
-       * A CSS class or an array of CSS classes to add to the element
-       */
-      vCssClass: string | string[],
-      /**
-       * The image of a configured background image; if this is not given, the theme background will be used and
-       * also the other settings are ignored.
-       */
-      sBgImgUrl?: URI,
-      /**
-       * Whether the background image should be repeated/tiled (or stretched)
-       */
-      bRepeat?: boolean,
-      /**
-       * The background image opacity, if any
-       */
-      fOpacity?: float
-    ): void;
-  }
-
-  export namespace ImageHelper {
-    /**
-     * Creates or updates an image control.
-     *
-     * @returns The new or updated image control or icon
-     */
-    function getImageControl(
-      /**
-       * UD of the image to be dealt with.
-       */
-      sImgId: string,
-      /**
-       * The image to update. If undefined, a new image will be created.
-       */
-      oImage: Image,
-      /**
-       * oImageControl's parentControl.
-       */
-      oParent: Control,
-      /**
-       * Settings for the image control; the `src` property MUST be contained; the keys of the object must be
-       * valid names of image settings
-       */
-      mProperties: object,
-      /**
-       * Array of CSS classes which will be added if the image needs to be created.
-       */
-      aCssClassesToAdd: string[],
-      /**
-       * All CSS classes that oImageControl has and which are contained in this array are removed before adding
-       * the CSS classes listed in aCssClassesToAdd.
-       */
-      aCssClassesToRemove: string[]
-    ): Image | Icon;
-  }
-
-  export namespace InputODataSuggestProvider {
-    function suggest(
-      oEvent: Event,
-      /**
-       * SuggestProvider resolves all input parameters for the data query
-       */
-      bResolveInput: boolean,
-      /**
-       * SuggestProvider writes back all output parameters.
-       */
-      bResolveOutput: boolean,
-      /**
-       * If iLength is provided only these number of entries will be requested.
-       */
-      iLength: int
-    ): void;
-  }
-
   export namespace p13n {
     /**
      * @SINCE 1.97
@@ -3174,25 +3299,6 @@ declare module "sap/m/library" {
        */
       getTitle(): string;
     }
-  }
-
-  export namespace PopupHelper {
-    /**
-     * Converts the given percentage value to an absolute number based on the given base size.
-     *
-     * @returns The calculated size string with "px" as unit or `null` when the format of given parameter is
-     * wrong.
-     */
-    function calcPercentageSize(
-      /**
-       * A percentage value in string format, for example "25%"
-       */
-      sPercentage: string,
-      /**
-       * A float number which the calculation is based on.
-       */
-      fBaseSize: float
-    ): string | null;
   }
 
   export namespace semantic {
@@ -3300,6 +3406,47 @@ declare module "sap/m/library" {
       oTouch: Touch | number
     ): object | undefined;
   }
+}
+
+declare module "sap/m/Support" {
+  /**
+   * @SINCE 1.11.0
+   *
+   *
+   * ```javascript
+   *
+   * `sap.m.Support` shows the technical information for SAPUI5 Mobile Applications.
+   * This technical information includes:
+   *    * SAPUI5 Version
+   *    * User Agent
+   *    * Configurations (Bootstrap and Computed)
+   *    * URI parameters
+   *    * All loaded module names
+   *
+   * In order to show the device information, the user must follow the following gestures.
+   *    1 - Hold two fingers for 3 seconds minimum.
+   *    2 - Tab with a third finger while holding the first two fingers.
+   *
+   * NOTE: This class is internal and all its functions must not be used by an application
+   *
+   * Enable Support:
+   * --------------------------------------------------
+   * //import
+   * sap.ui.require("sap/m/Support", function (Support) {
+   *   // Support is initialized and is listening for fingers gestures combination
+   * });
+   *
+   * //By default after require, support is enabled but implicitly we can call
+   * Support.on();
+   *
+   * Disable Support:
+   * --------------------------------------------------
+   * Support.off();
+   * ```
+   */
+  const Support: undefined;
+
+  export default Support;
 }
 
 declare module "sap/m/ActionListItem" {
@@ -3439,6 +3586,7 @@ declare module "sap/m/ActionSelect" {
 
   /**
    * @SINCE 1.16
+   * @deprecated (since 1.111)
    *
    * The ActionSelect control provides a list of predefined items that allows end users to choose options
    * and additionally trigger some actions.
@@ -4244,7 +4392,7 @@ declare module "sap/m/ActionSheet" {
       /**
        * The control to which the ActionSheet is opened
        */
-      oControl: object
+      oControl: Control | HTMLElement
     ): void;
     /**
      * Removes all the controls from the aggregation {@link #getButtons buttons}.
@@ -10474,8 +10622,9 @@ declare module "sap/m/CheckBox" {
     /**
      * Gets current value of property {@link #getEnabled enabled}.
      *
-     * Disables the Checkbox. Disabled controls are not interactive and are rendered differently according to
-     * the theme.
+     * Whether the `CheckBox` is enabled.
+     *
+     * **Note:** Disabled `CheckBox` is not interactive and is rendered differently according to the theme.
      *
      * Default value is `true`.
      *
@@ -10714,8 +10863,9 @@ declare module "sap/m/CheckBox" {
     /**
      * Sets a new value for property {@link #getEnabled enabled}.
      *
-     * Disables the Checkbox. Disabled controls are not interactive and are rendered differently according to
-     * the theme.
+     * Whether the `CheckBox` is enabled.
+     *
+     * **Note:** Disabled `CheckBox` is not interactive and is rendered differently according to the theme.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -10964,8 +11114,9 @@ declare module "sap/m/CheckBox" {
     partiallySelected?: boolean | PropertyBindingInfo | `{${string}}`;
 
     /**
-     * Disables the Checkbox. Disabled controls are not interactive and are rendered differently according to
-     * the theme.
+     * Whether the `CheckBox` is enabled.
+     *
+     * **Note:** Disabled `CheckBox` is not interactive and is rendered differently according to the theme.
      */
     enabled?: boolean | PropertyBindingInfo | `{${string}}`;
 
@@ -14306,7 +14457,11 @@ declare module "sap/m/ComboBoxBase" {
       /**
        * A callback function called when typing in a ComboBoxBase control or ancestor.
        */
-      fnFilter: Function
+      fnFilter: (
+        p1: string,
+        p2: Item,
+        p3: boolean
+      ) => boolean | undefined | Function
     ): this;
     /**
      * @deprecated (since 1.110)
@@ -14428,7 +14583,7 @@ declare module "sap/m/ComboBoxBase" {
       /**
        * Function to filter the items shown in the SuggestionsPopover
        */
-      fnFilter: Function
+      fnFilter: Function | undefined
     ): void;
     /**
      * Creates picker if doesn't exist yet and sync with Control items To be overwritten by subclasses.
@@ -16821,15 +16976,15 @@ declare module "sap/m/DateRangeSelection" {
      */
     getFrom(): object;
     /**
-     * Gets current value of property {@link #getSecondDateValue secondDateValue}.
+     * Getter for property `secondDateValue`.
      *
      * The end date of the range as JavaScript Date object. This is independent from any formatter.
      *
      * **Note:** If this property is used, the `value` property should not be changed from the caller.
      *
-     * @returns Value of property `secondDateValue`
+     * @returns the value of property `secondDateValue`
      */
-    getSecondDateValue(): object;
+    getSecondDateValue(): Date;
     /**
      * @deprecated (since 1.22.0) - replaced by `secondDateValue` property
      *
@@ -16892,6 +17047,17 @@ declare module "sap/m/DateRangeSelection" {
        * New value for property `delimiter`
        */
       sDelimiter?: string
+    ): this;
+    /**
+     * Sets the displayFormat of the DatePicker.
+     *
+     * @returns Reference to `this` for method chaining
+     */
+    setDisplayFormat(
+      /**
+       * new value for `displayFormat`
+       */
+      sDisplayFormat: string
     ): this;
     /**
      * @deprecated (since 1.22.0) - replaced by `dateValue` property of the {@link sap.m.DateTimeField}
@@ -20692,8 +20858,16 @@ declare module "sap/m/DynamicDate" {
       /**
        * The value to be formatted
        */
-      oValue: object
-    ): object;
+      oValue: {
+        operator: string;
+
+        values: Array<number | string>;
+      }
+    ): {
+      operator: string;
+
+      values: Array<Date | number | string>;
+    };
     /**
      * Parses the given object value to a similar object. The whole value is in the following format { operator:
      * "KEY", values: [...array with JS dates or numbers to be parsed]}. Only parses the 'values' part of the
@@ -20706,12 +20880,22 @@ declare module "sap/m/DynamicDate" {
       /**
        * The value to be parsed
        */
-      oValue: object
-    ): object;
+      oValue: {
+        operator: string;
+
+        values: Array<Date | number | string>;
+      }
+    ): {
+      operator: string;
+
+      values: Array<number | string | null>;
+    };
   }
 }
 
 declare module "sap/m/DynamicDateFormat" {
+  import { DynamicDateRangeValue } from "sap/m/library";
+
   import Locale from "sap/ui/core/Locale";
 
   /**
@@ -20733,7 +20917,18 @@ declare module "sap/m/DynamicDateFormat" {
       /**
        * Object which defines the format options
        */
-      oFormatOptions?: object,
+      oFormatOptions?: DynamicDateFormatOptions,
+      /**
+       * Locale to get the formatter for
+       */
+      oLocale?: Locale
+    ): DynamicDateFormat;
+    /**
+     * Get an instance of the DynamicDateFormat which can be used for formatting.
+     *
+     * @returns Instance of the DynamicDateFormat
+     */
+    static getInstance(
       /**
        * Locale to get the formatter for
        */
@@ -20748,7 +20943,7 @@ declare module "sap/m/DynamicDateFormat" {
       /**
        * The value to format
        */
-      oObj: object,
+      oObj: DynamicDateRangeValue,
       /**
        * If set to `true` the formatter does not format to the equivalent user-friendly string. Instead, the formatter
        * uses the specified option key and parameters.
@@ -20769,8 +20964,14 @@ declare module "sap/m/DynamicDateFormat" {
        * String value of the key we will parse for
        */
       sKey: string
-    ): object;
+    ): DynamicDateRangeValue[];
   }
+  /**
+   * @SINCE 1.111
+   *
+   * Object which defines the format options
+   */
+  export type DynamicDateFormatOptions = () => object;
 }
 
 declare module "sap/m/DynamicDateOption" {
@@ -20778,7 +20979,11 @@ declare module "sap/m/DynamicDateOption" {
 
   import DynamicDateRange from "sap/m/DynamicDateRange";
 
+  import Event from "sap/ui/base/Event";
+
   import Control from "sap/ui/core/Control";
+
+  import { DynamicDateRangeValue } from "sap/m/library";
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
@@ -20868,7 +21073,7 @@ declare module "sap/m/DynamicDateOption" {
       /**
        * A callback invoked when any of the created controls updates its value
        */
-      fnControlsUpdated: Function
+      fnControlsUpdated: (p1: Event) => void
     ): Control[];
     /**
      * Controls whether the formatted date range should be concatenated to the formatted value when displayed.
@@ -20883,9 +21088,9 @@ declare module "sap/m/DynamicDateOption" {
      */
     format(
       /**
-       * A DynamicDateRange value
+       * A `sap.m.DynamicDateRangeValue`
        */
-      oValue: object
+      oValue: DynamicDateRangeValue
     ): string;
     /**
      * Provides the order index of the option's group. Used for grouping within the options list inside a DynamicDateRange's
@@ -20921,16 +21126,16 @@ declare module "sap/m/DynamicDateOption" {
       oControl: DynamicDateRange
     ): string;
     /**
-     * Gets the value help controls' output values and converts them to a DynamicDateRange value.
+     * Gets the value help controls' output values and converts them to a `sap.m.DynamicDateRangeValue`.
      *
-     * @returns A DynamicDateRange value
+     * @returns A `sap.m.DynamicDateRangeValue`
      */
     getValueHelpOutput(
       /**
        * The control instance
        */
       oControl: DynamicDateRange
-    ): object;
+    ): DynamicDateRangeValue;
     /**
      * Defines the UI types of the option. They are used to create predefined UI for the DynamicDateRange's
      * value help dialog corresponding to this option. The types are DynamicDateValueHelpUIType instances. Their
@@ -20955,16 +21160,16 @@ declare module "sap/m/DynamicDateOption" {
      */
     getValueTypes(): string[];
     /**
-     * Parses a string to a DynamicDateRange value.
+     * Parses a string to a `sap.m.DynamicDateRangeValue`.
      *
-     * @returns This option's DynamicDateRange value
+     * @returns This parsed value
      */
     parse(
       /**
        * An input string
        */
       sValue: string
-    ): object;
+    ): DynamicDateRangeValue;
     /**
      * Sets a new value for property {@link #getKey key}.
      *
@@ -21004,9 +21209,9 @@ declare module "sap/m/DynamicDateOption" {
      */
     toDates(
       /**
-       * A DynamicDateRange value
+       * A `sap.m.DynamicDateRangeValue`
        */
-      oValue: object
+      oValue: DynamicDateRangeValue
     ): /* was: sap.ui.core.date.UniversalDate */ any[];
     /**
      * Validates all input controls in the value help UI related to the current option. If one of the input
@@ -21045,7 +21250,11 @@ declare module "sap/m/DynamicDateRange" {
 
   import Event from "sap/ui/base/Event";
 
+  import CalendarWeekNumbering from "sap/ui/core/date/CalendarWeekNumbering";
+
   import ElementMetadata from "sap/ui/core/ElementMetadata";
+
+  import { DynamicDateRangeValue } from "sap/m/library";
 
   import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
 
@@ -21141,6 +21350,21 @@ declare module "sap/m/DynamicDateRange" {
      * @returns Metadata object describing this class
      */
     static getMetadata(): ElementMetadata;
+    /**
+     * Returns a date range from a provided object in the format of the DynamicDateRange's value.
+     *
+     * @returns An array of two date objects - start and end date
+     */
+    static toDates(
+      /**
+       * A `sap.m.DynamicDateRangeValue`
+       */
+      oValue: DynamicDateRangeValue,
+      /**
+       * The type of calendar week numbering
+       */
+      sCalendarWeekNumbering: string
+    ): Date[];
     /**
      * @SINCE 1.92
      *
@@ -21277,6 +21501,19 @@ declare module "sap/m/DynamicDateRange" {
      */
     getAriaLabelledBy(): ID[];
     /**
+     * @SINCE 1.111.0
+     *
+     * Gets current value of property {@link #getCalendarWeekNumbering calendarWeekNumbering}.
+     *
+     * If set, the calendar week numbering is used for display. If not set, the calendar week numbering of the
+     * global configuration is used.
+     *
+     * @returns Value of property `calendarWeekNumbering`
+     */
+    getCalendarWeekNumbering():
+      | CalendarWeekNumbering
+      | keyof typeof CalendarWeekNumbering;
+    /**
      * @SINCE 1.92
      *
      * Gets current value of property {@link #getEditable editable}.
@@ -21372,11 +21609,11 @@ declare module "sap/m/DynamicDateRange" {
      *
      * Default value is `["DATE", "TODAY", "YESTERDAY", "TOMORROW", "FIRSTDAYWEEK", "LASTDAYWEEK", "FIRSTDAYMONTH",
      * "LASTDAYMONTH", "FIRSTDAYQUARTER", "LASTDAYQUARTER", "FIRSTDAYYEAR", "LASTDAYYEAR", "DATERANGE", "DATETIMERANGE",
-     * "FROM", "TO", "FROMDATETIME", "TODATETIME", "YEARTODATE", "DATETOYEAR", "LASTDAYS", "LASTWEEKS", "LASTMONTHS",
-     * "LASTQUARTERS", "LASTYEARS", "NEXTDAYS", "NEXTWEEKS", "NEXTMONTHS", "NEXTQUARTERS", "NEXTYEARS", "TODAYFROMTO",
-     * "THISWEEK", "LASTWEEK", "NEXTWEEK", "SPECIFICMONTH", "SPECIFICMONTHINYEAR", "THISMONTH", "LASTMONTH",
-     * "NEXTMONTH", "THISQUARTER", "LASTQUARTER", "NEXTQUARTER", "QUARTER1", "QUARTER2", "QUARTER3", "QUARTER4",
-     * "THISYEAR", "LASTYEAR", "NEXTYEAR", "DATETIME"]`.
+     * "FROM", "TO", "FROMDATETIME", "TODATETIME", "YEARTODATE", "DATETOYEAR", "LASTMINUTES", "LASTHOURS", "LASTDAYS",
+     * "LASTWEEKS", "LASTMONTHS", "LASTQUARTERS", "LASTYEARS", "NEXTMINUTES", "NEXTHOURS", "NEXTDAYS", "NEXTWEEKS",
+     * "NEXTMONTHS", "NEXTQUARTERS", "NEXTYEARS", "TODAYFROMTO", "THISWEEK", "LASTWEEK", "NEXTWEEK", "SPECIFICMONTH",
+     * "SPECIFICMONTHINYEAR", "THISMONTH", "LASTMONTH", "NEXTMONTH", "THISQUARTER", "LASTQUARTER", "NEXTQUARTER",
+     * "QUARTER1", "QUARTER2", "QUARTER3", "QUARTER4", "THISYEAR", "LASTYEAR", "NEXTYEAR", "DATETIME"]`.
      *
      * @returns Value of property `options`
      */
@@ -21526,6 +21763,26 @@ declare module "sap/m/DynamicDateRange" {
       vAriaLabelledBy: int | ID | Control
     ): ID | null;
     /**
+     * @SINCE 1.111.0
+     *
+     * Sets a new value for property {@link #getCalendarWeekNumbering calendarWeekNumbering}.
+     *
+     * If set, the calendar week numbering is used for display. If not set, the calendar week numbering of the
+     * global configuration is used.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setCalendarWeekNumbering(
+      /**
+       * New value for property `calendarWeekNumbering`
+       */
+      sCalendarWeekNumbering?:
+        | CalendarWeekNumbering
+        | keyof typeof CalendarWeekNumbering
+    ): this;
+    /**
      * @SINCE 1.92
      *
      * Sets a new value for property {@link #getEditable editable}.
@@ -21657,11 +21914,11 @@ declare module "sap/m/DynamicDateRange" {
      *
      * Default value is `["DATE", "TODAY", "YESTERDAY", "TOMORROW", "FIRSTDAYWEEK", "LASTDAYWEEK", "FIRSTDAYMONTH",
      * "LASTDAYMONTH", "FIRSTDAYQUARTER", "LASTDAYQUARTER", "FIRSTDAYYEAR", "LASTDAYYEAR", "DATERANGE", "DATETIMERANGE",
-     * "FROM", "TO", "FROMDATETIME", "TODATETIME", "YEARTODATE", "DATETOYEAR", "LASTDAYS", "LASTWEEKS", "LASTMONTHS",
-     * "LASTQUARTERS", "LASTYEARS", "NEXTDAYS", "NEXTWEEKS", "NEXTMONTHS", "NEXTQUARTERS", "NEXTYEARS", "TODAYFROMTO",
-     * "THISWEEK", "LASTWEEK", "NEXTWEEK", "SPECIFICMONTH", "SPECIFICMONTHINYEAR", "THISMONTH", "LASTMONTH",
-     * "NEXTMONTH", "THISQUARTER", "LASTQUARTER", "NEXTQUARTER", "QUARTER1", "QUARTER2", "QUARTER3", "QUARTER4",
-     * "THISYEAR", "LASTYEAR", "NEXTYEAR", "DATETIME"]`.
+     * "FROM", "TO", "FROMDATETIME", "TODATETIME", "YEARTODATE", "DATETOYEAR", "LASTMINUTES", "LASTHOURS", "LASTDAYS",
+     * "LASTWEEKS", "LASTMONTHS", "LASTQUARTERS", "LASTYEARS", "NEXTMINUTES", "NEXTHOURS", "NEXTDAYS", "NEXTWEEKS",
+     * "NEXTMONTHS", "NEXTQUARTERS", "NEXTYEARS", "TODAYFROMTO", "THISWEEK", "LASTWEEK", "NEXTWEEK", "SPECIFICMONTH",
+     * "SPECIFICMONTHINYEAR", "THISMONTH", "LASTMONTH", "NEXTMONTH", "THISQUARTER", "LASTQUARTER", "NEXTQUARTER",
+     * "QUARTER1", "QUARTER2", "QUARTER3", "QUARTER4", "THISYEAR", "LASTYEAR", "NEXTYEAR", "DATETIME"]`.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -21708,25 +21965,6 @@ declare module "sap/m/DynamicDateRange" {
        * New value for property `required`
        */
       bRequired?: boolean
-    ): this;
-    /**
-     * @SINCE 1.92
-     *
-     * Sets a new value for property {@link #getValue value}.
-     *
-     * Defines the control value. The object has two properties 'operator' - a string, the key of a DynamicDateOption
-     * and 'values' - an array of parameters for the same option. The control uses a special wrong-value object,
-     * when the input receives an unrecognized string - { operator: "PARSEERROR", values: [...]}
-     *
-     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    setValue(
-      /**
-       * New value for property `value`
-       */
-      oValue: object
     ): this;
     /**
      * @SINCE 1.92
@@ -21896,6 +22134,17 @@ declare module "sap/m/DynamicDateRange" {
     hideInput?: boolean | PropertyBindingInfo | `{${string}}`;
 
     /**
+     * @SINCE 1.111.0
+     *
+     * If set, the calendar week numbering is used for display. If not set, the calendar week numbering of the
+     * global configuration is used.
+     */
+    calendarWeekNumbering?:
+      | (CalendarWeekNumbering | keyof typeof CalendarWeekNumbering)
+      | PropertyBindingInfo
+      | `{${string}}`;
+
+    /**
      * @SINCE 1.92
      *
      * Association to controls / IDs that label this control (see WAI-ARIA attribute aria-labelledby).
@@ -21921,6 +22170,8 @@ declare module "sap/m/DynamicDateUtil" {
   import DynamicDateOption from "sap/m/DynamicDateOption";
 
   import DynamicDateFormat from "sap/m/DynamicDateFormat";
+
+  import { DynamicDateRangeValue } from "sap/m/library";
 
   /**
    * @EXPERIMENTAL (since 1.92) - This class is experimental and provides only limited functionality. Also
@@ -21962,9 +22213,9 @@ declare module "sap/m/DynamicDateUtil" {
      */
     getStandardKeys(): string[];
     /**
-     * Parses a string to an array of objects in the DynamicDateRange's value format. Uses the provided formatter.
+     * Parses a string to an array of objects of type `sap.m.DynamicDateRangeValue`. Uses the provided formatter.
      *
-     * @returns An array of value objects in the DynamicDateRange's value format
+     * @returns An array of `sap.m.DynamicDateRangeValue` objects
      */
     parse(
       /**
@@ -21978,8 +22229,8 @@ declare module "sap/m/DynamicDateUtil" {
       /**
        * array of option names
        */
-      aOptionKeys: any[]
-    ): object[];
+      aOptionKeys: string[]
+    ): DynamicDateRangeValue[];
     /**
      * Returns a date in machine timezone setting, removing the offset added by the application configuration.
      *
@@ -22000,7 +22251,11 @@ declare module "sap/m/DynamicDateUtil" {
       /**
        * The provided value
        */
-      oValue: string
+      oValue: string,
+      /**
+       * The type of calendar week numbering
+       */
+      sCalendarWeekNumbering: string
     ): /* was: sap.ui.core.date.UniversalDate */ any[];
   }
   const DynamicDateUtil: DynamicDateUtil;
@@ -34125,8 +34380,8 @@ declare module "sap/m/IllustratedMessage" {
    *
    * An `IllustratedMessage` is a recommended combination of a solution-oriented message, an engaging illustration,
    * and conversational tone to better communicate an empty or a success state than just show a message alone.
-   * Empty states are moments in the user experience where there’s no data to display. Success states are
-   * occasions to celebrate and reward a user’s special accomplishment or the completion of an important task.
+   * Empty states are moments in the user experience where there's no data to display. Success states are
+   * occasions to celebrate and reward a user's special accomplishment or the completion of an important task.
    *
    * The `IllustratedMessage` control is meant to be used inside container controls, for example a `Card`,
    * a `Dialog`, or a `Page`.
@@ -34278,15 +34533,29 @@ declare module "sap/m/IllustratedMessage" {
      *
      * Defines the description displayed below the title.
      *
-     * If there is no initial input from the app developer and the default illustration set is being used, a
-     * default description for the current illustration type is going to be displayed. The default description
-     * is stored in the `sap.m` resource bundle.
+     * If there is no initial input from the app developer, `enableDefaultTitleAndDescription` is `true` and
+     * the default illustration set is being used, a default description for the current illustration type is
+     * going to be displayed. The default description is stored in the `sap.m` resource bundle.
      *
      * Default value is `empty string`.
      *
      * @returns Value of property `description`
      */
     getDescription(): string;
+    /**
+     * @SINCE 1.111
+     *
+     * Gets current value of property {@link #getEnableDefaultTitleAndDescription enableDefaultTitleAndDescription}.
+     *
+     * Defines whether the default title and description should be used when the input for their respective
+     * part is empty and the default illustration set is being used. Title and description are stored in the
+     * `sap.m` resource bundle.
+     *
+     * Default value is `true`.
+     *
+     * @returns Value of property `enableDefaultTitleAndDescription`
+     */
+    getEnableDefaultTitleAndDescription(): boolean;
     /**
      * @SINCE 1.98
      *
@@ -34365,8 +34634,9 @@ declare module "sap/m/IllustratedMessage" {
      *
      * Defines the title that is displayed below the illustration.
      *
-     * If there is no initial input from the app developer and the default illustration set is being used, a
-     * default title is displayed corresponding to the current `illustrationType`.
+     * If there is no initial input from the app developer, `enableDefaultTitleAndDescription` is `true` and
+     * the default illustration set is being used, a default title is displayed corresponding to the current
+     * `illustrationType`. The default title is stored in the `sap.m` resource bundle.
      *
      * Default value is `empty string`.
      *
@@ -34458,9 +34728,9 @@ declare module "sap/m/IllustratedMessage" {
      *
      * Defines the description displayed below the title.
      *
-     * If there is no initial input from the app developer and the default illustration set is being used, a
-     * default description for the current illustration type is going to be displayed. The default description
-     * is stored in the `sap.m` resource bundle.
+     * If there is no initial input from the app developer, `enableDefaultTitleAndDescription` is `true` and
+     * the default illustration set is being used, a default description for the current illustration type is
+     * going to be displayed. The default description is stored in the `sap.m` resource bundle.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -34473,6 +34743,27 @@ declare module "sap/m/IllustratedMessage" {
        * New value for property `description`
        */
       sDescription?: string
+    ): this;
+    /**
+     * @SINCE 1.111
+     *
+     * Sets a new value for property {@link #getEnableDefaultTitleAndDescription enableDefaultTitleAndDescription}.
+     *
+     * Defines whether the default title and description should be used when the input for their respective
+     * part is empty and the default illustration set is being used. Title and description are stored in the
+     * `sap.m` resource bundle.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `true`.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setEnableDefaultTitleAndDescription(
+      /**
+       * New value for property `enableDefaultTitleAndDescription`
+       */
+      bEnableDefaultTitleAndDescription?: boolean
     ): this;
     /**
      * @SINCE 1.98
@@ -34546,8 +34837,9 @@ declare module "sap/m/IllustratedMessage" {
      *
      * Defines the title that is displayed below the illustration.
      *
-     * If there is no initial input from the app developer and the default illustration set is being used, a
-     * default title is displayed corresponding to the current `illustrationType`.
+     * If there is no initial input from the app developer, `enableDefaultTitleAndDescription` is `true` and
+     * the default illustration set is being used, a default title is displayed corresponding to the current
+     * `illustrationType`. The default title is stored in the `sap.m` resource bundle.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -34569,11 +34861,23 @@ declare module "sap/m/IllustratedMessage" {
      *
      * Defines the description displayed below the title.
      *
-     * If there is no initial input from the app developer and the default illustration set is being used, a
-     * default description for the current illustration type is going to be displayed. The default description
-     * is stored in the `sap.m` resource bundle.
+     * If there is no initial input from the app developer, `enableDefaultTitleAndDescription` is `true` and
+     * the default illustration set is being used, a default description for the current illustration type is
+     * going to be displayed. The default description is stored in the `sap.m` resource bundle.
      */
     description?: string | PropertyBindingInfo;
+
+    /**
+     * @SINCE 1.111
+     *
+     * Defines whether the default title and description should be used when the input for their respective
+     * part is empty and the default illustration set is being used. Title and description are stored in the
+     * `sap.m` resource bundle.
+     */
+    enableDefaultTitleAndDescription?:
+      | boolean
+      | PropertyBindingInfo
+      | `{${string}}`;
 
     /**
      * @SINCE 1.98
@@ -34628,8 +34932,9 @@ declare module "sap/m/IllustratedMessage" {
      *
      * Defines the title that is displayed below the illustration.
      *
-     * If there is no initial input from the app developer and the default illustration set is being used, a
-     * default title is displayed corresponding to the current `illustrationType`.
+     * If there is no initial input from the app developer, `enableDefaultTitleAndDescription` is `true` and
+     * the default illustration set is being used, a default title is displayed corresponding to the current
+     * `illustrationType`. The default title is stored in the `sap.m` resource bundle.
      */
     title?: string | PropertyBindingInfo;
 
@@ -36739,7 +37044,13 @@ declare module "sap/m/ImageContent" {
 declare module "sap/m/Input" {
   import { default as InputBase, $InputBaseSettings } from "sap/m/InputBase";
 
-  import { IAccessKeySupport, CSSSize, ID, URI } from "sap/ui/core/library";
+  import {
+    IAccessKeySupport,
+    AccessibilityInfo,
+    CSSSize,
+    ID,
+    URI,
+  } from "sap/ui/core/library";
 
   import Column from "sap/m/Column";
 
@@ -37484,7 +37795,7 @@ declare module "sap/m/Input" {
      *
      * @returns Accessibility information.
      */
-    getAccessibilityInfo(): object;
+    getAccessibilityInfo(): AccessibilityInfo;
     /**
      * @SINCE 1.61
      *
@@ -38292,7 +38603,11 @@ declare module "sap/m/Input" {
        * one is the string that is currently typed in the input field and the second one is the item that is being
        * filtered. Returning true will add this item to the popup, returning false will not display it.
        */
-      fnFilter: Function
+      fnFilter: (
+        p1: string,
+        p2: Item,
+        p3: boolean
+      ) => boolean | undefined | Function
     ): this;
     /**
      * Sets a new value for property {@link #getFilterSuggests filterSuggests}.
@@ -38365,7 +38680,11 @@ declare module "sap/m/Input" {
        * The result function is called with one parameter: the sap.m.ColumnListItem that is selected. The function
        * must return a result string that will be displayed as the input field's value.
        */
-      fnFilter: Function
+      fnFilter: (
+        p1: string,
+        p2: Item,
+        p3: boolean
+      ) => boolean | undefined | Function
     ): this;
     /**
      * @SINCE 1.44
@@ -38716,7 +39035,7 @@ declare module "sap/m/Input" {
       /**
        * Function to filter the items shown in the SuggestionsPopover
        */
-      fnFilter: Function
+      fnFilter: Function | undefined
     ): void;
     /**
      * @SINCE 1.21.1
@@ -39059,6 +39378,8 @@ declare module "sap/m/InputBase" {
   import {
     IFormContent,
     ID,
+    FocusInfo,
+    AccessibilityInfo,
     TextAlign,
     TextDirection,
     ValueState,
@@ -39214,7 +39535,12 @@ declare module "sap/m/InputBase" {
      *
      * @returns Returns `this` to allow method chaining
      */
-    applyFocusInfo(oFocusInfo: object): this;
+    applyFocusInfo(
+      /**
+       * An object representing the serialized focus information.
+       */
+      oFocusInfo: FocusInfo
+    ): this;
     /**
      * Attaches event handler `fnFunction` to the {@link #event:change change} event of this `sap.m.InputBase`.
      *
@@ -39346,7 +39672,7 @@ declare module "sap/m/InputBase" {
      *
      * @returns The accessibility information for this `InputBase`
      */
-    getAccessibilityInfo(): object;
+    getAccessibilityInfo(): AccessibilityInfo;
     /**
      * @SINCE 1.90
      *
@@ -39398,7 +39724,7 @@ declare module "sap/m/InputBase" {
      *
      * @returns An object representing the serialized focus information.
      */
-    getFocusInfo(): object;
+    getFocusInfo(): FocusInfo;
     /**
      * @SINCE 1.78
      * @EXPERIMENTAL (since 1.78) - This aggregation is experimental and provides only limited functionality.
@@ -39558,7 +39884,10 @@ declare module "sap/m/InputBase" {
      * @returns true when change event is fired
      */
     onChange(
-      oEvent: object,
+      /**
+       * The event
+       */
+      oEvent: jQuery.Event,
       /**
        * Additional event parameters to be passed in to the change event handler if the value has changed
        */
@@ -39574,7 +39903,10 @@ declare module "sap/m/InputBase" {
      * @returns true when change event is fired
      */
     onChange(
-      oEvent: object,
+      /**
+       * The event
+       */
+      oEvent: jQuery.Event,
       /**
        * Passed value on change
        */
@@ -40052,6 +40384,8 @@ declare module "sap/m/InputBaseRenderer" {
 
   import InputBase from "sap/m/InputBase";
 
+  import { InputBaseAccessibilityState } from "sap/m/library";
+
   import Icon from "sap/ui/core/Icon";
 
   /**
@@ -40235,13 +40569,15 @@ declare module "sap/m/InputBaseRenderer" {
     ): void;
     /**
      * Returns the accessibility state of the control. Hook for the subclasses.
+     *
+     * @returns Accessibility state object
      */
     getAccessibilityState(
       /**
        * an object representation of the control.
        */
       oControl: InputBase
-    ): Object;
+    ): InputBaseAccessibilityState;
     /**
      * Returns the inner aria describedby ids for the accessibility. Hook for the subclasses.
      */
@@ -44832,6 +45168,8 @@ declare module "sap/m/ListBase" {
       iItems?: int
     ): void;
     /**
+     * @SINCE 1.76
+     *
      * Scrolls the list so that the item with the given index is in the viewport. If the index is -1, it scrolls
      * to the bottom of the list. If the growing feature is enabled, the list is scrolled to the last available
      * item.
@@ -44839,7 +45177,8 @@ declare module "sap/m/ListBase" {
      * Growing in combination with `growingScrollToLoad=true` can result in loading of new items when scrolling
      * to the bottom of the list.
      *
-     * @returns A `Promise` that resolves after the table scrolls to the row with the given index
+     * @returns A `Promise` that resolves after the table scrolls to the row with the given index.
+     *  **Note:** This method can only be used if the control is inside a scrollable scroll container (e.g `sap.m.Page`).
      */
     scrollToIndex(
       /**
@@ -47464,7 +47803,7 @@ declare module "sap/m/Menu" {
       /**
        * The control that defines the position for the menu
        */
-      oControl: object,
+      oControl: Control,
       /**
        * Whether the menu is opened with a shortcut or not
        */
@@ -48900,8 +49239,7 @@ declare module "sap/m/MessageBox" {
    * Provides easier methods to create sap.m.Dialog with type sap.m.DialogType.Message, such as standard alerts,
    * confirmation dialogs, or arbitrary message dialogs.
    *
-   * Because the `MessageBox` is a static class, a `sap.ui.require("sap/m/MessageBox");` statement must be
-   * explicitly executed prior using the class. MessageBox provides several functions:
+   * MessageBox provides several functions:
    * 	 - `show()` - This is the generic way to open a message dialog. You can customize its contents through
    * 			the `mOptions` parameter described below.
    * 	 - `alert()`, `confirm()`, `error()`, `information()`, `success()` and `warning()` - predefined templates
@@ -48909,10 +49247,10 @@ declare module "sap/m/MessageBox" {
    * 			to its semantic. Although the full set of `mOptions` (applicable to `show()`) are available to them,
    * 			it is recommended to only use the documented options.
    *
-   * **NOTE:** All options of show() are available for the other template functions as well, but it is recommended
-   * to use show() only in more specific scenarios. **NOTE:** Due to the static nature of the `MessageBox`
+   * **Note:** All options of show() are available for the other template functions as well, but it is recommended
+   * to use show() only in more specific scenarios. **Note:** Due to the static nature of the `MessageBox`
    * class, you cannot expect data binding support from its helper functions. If this is required you can
-   * use the `sap.m.Dialog` instead. **NOTE:** When using the `MessageBox.Error` method, there is no
+   * use the `sap.m.Dialog` instead. **Note:** When using the `MessageBox.Error` method, there is no
    * emphasized action by design.
    *
    * Example:
@@ -49038,13 +49376,16 @@ declare module "sap/m/MessageBox" {
          */
         horizontalScrolling?: boolean;
         /**
-         * Added since version 1.28.0. If 'details' is set, a link to view details is added. When the user clicks
-         * the link, the text area containing 'details' information is displayed. The initial visibility is not
-         * configurable and the details are hidden by default.
-         *  If object is given, it will be serialized using `JSON.stringify`.
-         *  Since version 1.103, a callback function can be used. It should return a promise, that resolves with
-         * a `string` value or a JSON object, which will be stringified, or rejects - in this case a default error
-         * message will be displayed.
+         * Added since version 1.28.0. If set, a link to view details is added. When the user clicks the link, the
+         * text area containing 'details' information is displayed. The initial visibility is not configurable and
+         * the details are hidden by default.
+         *  The following details can be used:
+         * 	 - `string` - text in HTML format. For full list of supported HTML tags see {@link sap.m.FormattedText}
+         *
+         * 	 - `object` - JSON object that will be serialized using `JSON.stringify`
+         * 	 - `function` - since version 1.103, a callback function that fetches the details asynchronously. It
+         * 			should return a promise that resolves with a `string` value or an `object`, or rejects - in this case
+         * 			a default error message will be displayed
          */
         details?: string | object | (() => Promise<string | object>);
         /**
@@ -49156,13 +49497,16 @@ declare module "sap/m/MessageBox" {
          */
         horizontalScrolling?: boolean;
         /**
-         * Added since version 1.28.0. If 'details' is set, a link to view details is added. When the user clicks
-         * the link, the text area containing 'details' information is displayed. The initial visibility is not
-         * configurable and the details are hidden by default.
-         *  If object is given, it will be serialized using `JSON.stringify`.
-         *  Since version 1.103, a callback function can be used. It should return a promise, that resolves with
-         * a `string` value or a JSON object, which will be stringified, or rejects - in this case a default error
-         * message will be displayed.
+         * Added since version 1.28.0. If set, a link to view details is added. When the user clicks the link, the
+         * text area containing 'details' information is displayed. The initial visibility is not configurable and
+         * the details are hidden by default.
+         *  The following details can be used:
+         * 	 - `string` - text in HTML format. For full list of supported HTML tags see {@link sap.m.FormattedText}
+         *
+         * 	 - `object` - JSON object that will be serialized using `JSON.stringify`
+         * 	 - `function` - since version 1.103, a callback function that fetches the details asynchronously. It
+         * 			should return a promise that resolves with a `string` value or an `object`, or rejects - in this case
+         * 			a default error message will be displayed
          */
         details?: string | object | (() => Promise<string | object>);
         /**
@@ -49269,13 +49613,16 @@ declare module "sap/m/MessageBox" {
          */
         horizontalScrolling?: boolean;
         /**
-         * Added since version 1.28.0. If 'details' is set, a link to view details is added. When the user clicks
-         * the link, the text area containing 'details' information is displayed. The initial visibility is not
-         * configurable and the details are hidden by default.
-         *  If object is given, it will be serialized using `JSON.stringify`.
-         *  Since version 1.103, a callback function can be used. It should return a promise, that resolves with
-         * a `string` value or a JSON object, which will be stringified, or rejects - in this case a default error
-         * message will be displayed.
+         * Added since version 1.28.0. If set, a link to view details is added. When the user clicks the link, the
+         * text area containing 'details' information is displayed. The initial visibility is not configurable and
+         * the details are hidden by default.
+         *  The following details can be used:
+         * 	 - `string` - text in HTML format. For full list of supported HTML tags see {@link sap.m.FormattedText}
+         *
+         * 	 - `object` - JSON object that will be serialized using `JSON.stringify`
+         * 	 - `function` - since version 1.103, a callback function that fetches the details asynchronously. It
+         * 			should return a promise that resolves with a `string` value or an `object`, or rejects - in this case
+         * 			a default error message will be displayed
          */
         details?: string | object | (() => Promise<string | object>);
         /**
@@ -49380,13 +49727,16 @@ declare module "sap/m/MessageBox" {
          */
         horizontalScrolling?: boolean;
         /**
-         * Added since version 1.28.0. If 'details' is set, a link to view details is added. When the user clicks
-         * the link, the text area containing 'details' information is displayed. The initial visibility is not
-         * configurable and the details are hidden by default.
-         *  If object is given, it will be serialized using `JSON.stringify`.
-         *  Since version 1.103, a callback function can be used. It should return a promise, that resolves with
-         * a `string` value or a JSON object, which will be stringified, or rejects - in this case a default error
-         * message will be displayed.
+         * Added since version 1.28.0. If set, a link to view details is added. When the user clicks the link, the
+         * text area containing 'details' information is displayed. The initial visibility is not configurable and
+         * the details are hidden by default.
+         *  The following details can be used:
+         * 	 - `string` - text in HTML format. For full list of supported HTML tags see {@link sap.m.FormattedText}
+         *
+         * 	 - `object` - JSON object that will be serialized using `JSON.stringify`
+         * 	 - `function` - since version 1.103, a callback function that fetches the details asynchronously. It
+         * 			should return a promise that resolves with a `string` value or an `object`, or rejects - in this case
+         * 			a default error message will be displayed
          */
         details?: string | object | (() => Promise<string | object>);
         /**
@@ -49401,8 +49751,7 @@ declare module "sap/m/MessageBox" {
      * and optionally other parts. After the user has tapped a button, the `onClose` function is invoked when
      * given.
      *
-     * The only mandatory parameter is `vMessage`. Either a string with the corresponding text or even a layout
-     * control could be provided.
+     * The only mandatory parameter is `vMessage`.
      *
      *
      * ```javascript
@@ -49501,13 +49850,16 @@ declare module "sap/m/MessageBox" {
          */
         horizontalScrolling?: boolean;
         /**
-         * Added since version 1.28.0. If 'details' is set, a link to view details is added. When the user clicks
-         * the link, the text area containing 'details' information is displayed. The initial visibility is not
-         * configurable and the details are hidden by default.
-         *  If object is given, it will be serialized using `JSON.stringify`.
-         *  Since version 1.103, a callback function can be used. It should return a promise, that resolves with
-         * a `string` value or a JSON object, which will be stringified, or rejects - in this case a default error
-         * message will be displayed.
+         * Added since version 1.28.0. If set, a link to view details is added. When the user clicks the link, the
+         * text area containing 'details' information is displayed. The initial visibility is not configurable and
+         * the details are hidden by default.
+         *  The following details can be used:
+         * 	 - `string` - text in HTML format. For full list of supported HTML tags see {@link sap.m.FormattedText}
+         *
+         * 	 - `object` - JSON object that will be serialized using `JSON.stringify`
+         * 	 - `function` - since version 1.103, a callback function that fetches the details asynchronously. It
+         * 			should return a promise that resolves with a `string` value or an `object`, or rejects - in this case
+         * 			a default error message will be displayed
          */
         details?: string | object | (() => Promise<string | object>);
         /**
@@ -49616,13 +49968,16 @@ declare module "sap/m/MessageBox" {
          */
         horizontalScrolling?: boolean;
         /**
-         * Added since version 1.28.0. If 'details' is set, a link to view details is added. When the user clicks
-         * the link, the text area containing 'details' information is displayed. The initial visibility is not
-         * configurable and the details are hidden by default.
-         *  If object is given, it will be serialized using `JSON.stringify`.
-         *  Since version 1.103, a callback function can be used. It should return a promise, that resolves with
-         * a `string` value or a JSON object, which will be stringified, or rejects - in this case a default error
-         * message will be displayed.
+         * Added since version 1.28.0. If set, a link to view details is added. When the user clicks the link, the
+         * text area containing 'details' information is displayed. The initial visibility is not configurable and
+         * the details are hidden by default.
+         *  The following details can be used:
+         * 	 - `string` - text in HTML format. For full list of supported HTML tags see {@link sap.m.FormattedText}
+         *
+         * 	 - `object` - JSON object that will be serialized using `JSON.stringify`
+         * 	 - `function` - since version 1.103, a callback function that fetches the details asynchronously. It
+         * 			should return a promise that resolves with a `string` value or an `object`, or rejects - in this case
+         * 			a default error message will be displayed
          */
         details?: string | object | (() => Promise<string | object>);
         /**
@@ -49727,13 +50082,16 @@ declare module "sap/m/MessageBox" {
          */
         horizontalScrolling?: boolean;
         /**
-         * Added since version 1.28.0. If 'details' is set, a link to view details is added. When the user clicks
-         * the link, the text area containing 'details' information is displayed. The initial visibility is not
-         * configurable and the details are hidden by default.
-         *  If object is given, it will be serialized using `JSON.stringify`.
-         *  Since version 1.103, a callback function can be used. It should return a promise, that resolves with
-         * a `string` value or a JSON object, which will be stringified, or rejects - in this case a default error
-         * message will be displayed.
+         * Added since version 1.28.0. If set, a link to view details is added. When the user clicks the link, the
+         * text area containing 'details' information is displayed. The initial visibility is not configurable and
+         * the details are hidden by default.
+         *  The following details can be used:
+         * 	 - `string` - text in HTML format. For full list of supported HTML tags see {@link sap.m.FormattedText}
+         *
+         * 	 - `object` - JSON object that will be serialized using `JSON.stringify`
+         * 	 - `function` - since version 1.103, a callback function that fetches the details asynchronously. It
+         * 			should return a promise that resolves with a `string` value or an `object`, or rejects - in this case
+         * 			a default error message will be displayed
          */
         details?: string | object | (() => Promise<string | object>);
         /**
@@ -51013,8 +51371,6 @@ declare module "sap/m/MessagePopover" {
 
   import MessageItem from "sap/m/MessageItem";
 
-  import MessagePopoverItem from "sap/m/MessagePopoverItem";
-
   import Event from "sap/ui/base/Event";
 
   import { MessageType } from "sap/ui/core/library";
@@ -51163,7 +51519,7 @@ declare module "sap/m/MessagePopover" {
       /**
        * The item to add; if empty, nothing is inserted
        */
-      vItem: MessageItem | MessagePopoverItem
+      oItem: MessageItem
     ): this;
     /**
      * @SINCE 1.58
@@ -51848,7 +52204,7 @@ declare module "sap/m/MessagePopover" {
         /**
          * Refers to the `MessagePopover` item that is being presented.
          */
-        item?: MessagePopoverItem;
+        item?: MessageItem;
         /**
          * Refers to the type of messages being shown.
          */
@@ -51946,7 +52302,7 @@ declare module "sap/m/MessagePopover" {
      *
      * A list with message items.
      */
-    getItems(): Array<MessageItem | MessagePopoverItem>;
+    getItems(): MessageItem[];
     /**
      * Gets current value of property {@link #getPlacement placement}.
      *
@@ -51969,7 +52325,7 @@ declare module "sap/m/MessagePopover" {
       /**
        * The item whose index is looked for
        */
-      vItem: MessageItem | MessagePopoverItem
+      oItem: MessageItem
     ): int;
     /**
      * Inserts a item into the aggregation {@link #getItems items}.
@@ -51980,7 +52336,7 @@ declare module "sap/m/MessagePopover" {
       /**
        * The item to insert; if empty, nothing is inserted
        */
-      vItem: MessageItem | MessagePopoverItem,
+      oItem: MessageItem,
       /**
        * The `0`-based index the item should be inserted at; for a negative value of `iIndex`, the item is inserted
        * at position 0; for a value greater than the current size of the aggregation, the item is inserted at
@@ -52017,7 +52373,7 @@ declare module "sap/m/MessagePopover" {
      *
      * @returns An array of the removed elements (might be empty)
      */
-    removeAllItems(): Array<MessageItem | MessagePopoverItem>;
+    removeAllItems(): MessageItem[];
     /**
      * Removes a item from the aggregation {@link #getItems items}.
      *
@@ -52027,8 +52383,8 @@ declare module "sap/m/MessagePopover" {
       /**
        * The item to remove or its index or id
        */
-      vItem: int | string | MessageItem | MessagePopoverItem
-    ): MessageItem | MessagePopoverItem | null;
+      vItem: int | string | MessageItem
+    ): MessageItem | null;
     /**
      * Sets a new value for property {@link #getAsyncDescriptionHandler asyncDescriptionHandler}.
      *
@@ -52184,8 +52540,7 @@ declare module "sap/m/MessagePopover" {
      * A list with message items.
      */
     items?:
-      | Array<MessagePopoverItem | MessageItem>
-      | MessagePopoverItem
+      | MessageItem[]
       | MessageItem
       | AggregationBindingInfo
       | `{${string}}`;
@@ -53808,9 +54163,9 @@ declare module "sap/m/MultiComboBox" {
 
   import Dialog from "sap/m/Dialog";
 
-  import ElementMetadata from "sap/ui/core/ElementMetadata";
+  import { AccessibilityInfo, ID } from "sap/ui/core/library";
 
-  import { ID } from "sap/ui/core/library";
+  import ElementMetadata from "sap/ui/core/ElementMetadata";
 
   import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
 
@@ -54155,7 +54510,7 @@ declare module "sap/m/MultiComboBox" {
      *
      * @returns The accessibility info
      */
-    getAccessibilityInfo(): object;
+    getAccessibilityInfo(): AccessibilityInfo;
     /**
      * Retrieves the selected item objects from the association named `selectedItems`.
      *
@@ -54330,7 +54685,7 @@ declare module "sap/m/MultiComboBox" {
 declare module "sap/m/MultiInput" {
   import { default as Input, $InputSettings } from "sap/m/Input";
 
-  import { ISemanticFormContent } from "sap/ui/core/library";
+  import { ISemanticFormContent, AccessibilityInfo } from "sap/ui/core/library";
 
   import Token from "sap/m/Token";
 
@@ -54730,7 +55085,7 @@ declare module "sap/m/MultiInput" {
      *
      * @returns The accessibility object
      */
-    getAccessibilityInfo(): object;
+    getAccessibilityInfo(): AccessibilityInfo;
     /**
      * Gets the picker header title.
      *
@@ -54837,7 +55192,7 @@ declare module "sap/m/MultiInput" {
       /**
        * Event object
        */
-      oEvent: object,
+      oEvent: jQuery.Event,
       /**
        * Additional event parameters to be passed in to the change event handler if * the value has changed
        */
@@ -54857,7 +55212,7 @@ declare module "sap/m/MultiInput" {
       /**
        * Event object
        */
-      oEvent: object,
+      oEvent: jQuery.Event,
       /**
        * Passed value on change
        */
@@ -55197,7 +55552,8 @@ declare module "sap/m/NavContainer" {
      *
      * The event is fired when navigation between two pages has completed (once all events to the child controls
      * have been fired). In case of animated transitions this event is fired with some delay after the "navigate"
-     * event.
+     * event. This event is only fired if the DOM ref of the `NavContainer` is available. If the DOM ref is
+     * not available, the `navigationFinished` event should be used instead.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -55226,7 +55582,8 @@ declare module "sap/m/NavContainer" {
      *
      * The event is fired when navigation between two pages has completed (once all events to the child controls
      * have been fired). In case of animated transitions this event is fired with some delay after the "navigate"
-     * event.
+     * event. This event is only fired if the DOM ref of the `NavContainer` is available. If the DOM ref is
+     * not available, the `navigationFinished` event should be used instead.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -55284,6 +55641,61 @@ declare module "sap/m/NavContainer" {
      * @returns Reference to `this` in order to allow method chaining
      */
     attachNavigate(
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.NavContainer` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * @SINCE 1.111.0
+     *
+     * Attaches event handler `fnFunction` to the {@link #event:navigationFinished navigationFinished} event
+     * of this `sap.m.NavContainer`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.NavContainer` itself.
+     *
+     * The event is fired when navigation between two pages has completed regardless of whether the DOM is ready
+     * or not. This event is useful when performing navigation without/before rendering of the `NavContainer`.
+     * Keep in mind that the DOM is not guaranteed to be ready when this event is fired.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachNavigationFinished(
+      /**
+       * An application-specific payload object that will be passed to the event handler along with the event
+       * object when firing the event
+       */
+      oData: object,
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.NavContainer` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * @SINCE 1.111.0
+     *
+     * Attaches event handler `fnFunction` to the {@link #event:navigationFinished navigationFinished} event
+     * of this `sap.m.NavContainer`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.NavContainer` itself.
+     *
+     * The event is fired when navigation between two pages has completed regardless of whether the DOM is ready
+     * or not. This event is useful when performing navigation without/before rendering of the `NavContainer`.
+     * Keep in mind that the DOM is not guaranteed to be ready when this event is fired.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachNavigationFinished(
       /**
        * The function to be called when the event occurs
        */
@@ -55469,6 +55881,26 @@ declare module "sap/m/NavContainer" {
       oListener?: object
     ): this;
     /**
+     * @SINCE 1.111.0
+     *
+     * Detaches event handler `fnFunction` from the {@link #event:navigationFinished navigationFinished} event
+     * of this `sap.m.NavContainer`.
+     *
+     * The passed function and listener object must match the ones used for event registration.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    detachNavigationFinished(
+      /**
+       * The function to be called, when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object on which the given function had to be called
+       */
+      oListener?: object
+    ): this;
+    /**
      * @SINCE 1.7.1
      *
      * Fires event {@link #event:afterNavigate afterNavigate} to attached listeners.
@@ -55581,6 +56013,61 @@ declare module "sap/m/NavContainer" {
         direction?: string;
       }
     ): boolean;
+    /**
+     * @SINCE 1.111.0
+     *
+     * Fires event {@link #event:navigationFinished navigationFinished} to attached listeners.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    fireNavigationFinished(
+      /**
+       * Parameters to pass along with the event
+       */
+      mParameters?: {
+        /**
+         * The page which had been shown before navigation.
+         */
+        from?: Control;
+        /**
+         * The ID of the page which had been shown before navigation.
+         */
+        fromId?: string;
+        /**
+         * The page which is now shown after navigation.
+         */
+        to?: Control;
+        /**
+         * The ID of the page which is now shown after navigation.
+         */
+        toId?: string;
+        /**
+         * Whether the "to" page (more precisely: a control with the ID of the page which has been navigated to)
+         * had not been shown/navigated to before.
+         */
+        firstTime?: boolean;
+        /**
+         * Whether was a forward navigation, triggered by "to()".
+         */
+        isTo?: boolean;
+        /**
+         * Whether this was a back navigation, triggered by "back()".
+         */
+        isBack?: boolean;
+        /**
+         * Whether this was a navigation to the root page, triggered by "backToTop()".
+         */
+        isBackToTop?: boolean;
+        /**
+         * Whether this was a navigation to a specific page, triggered by "backToPage()".
+         */
+        isBackToPage?: boolean;
+        /**
+         * How the navigation was triggered, possible values are "to", "back", "backToPage", and "backToTop".
+         */
+        direction?: string;
+      }
+    ): this;
     /**
      * @SINCE 1.30
      *
@@ -56077,9 +56564,19 @@ declare module "sap/m/NavContainer" {
      *
      * The event is fired when navigation between two pages has completed (once all events to the child controls
      * have been fired). In case of animated transitions this event is fired with some delay after the "navigate"
-     * event.
+     * event. This event is only fired if the DOM ref of the `NavContainer` is available. If the DOM ref is
+     * not available, the `navigationFinished` event should be used instead.
      */
     afterNavigate?: (oEvent: Event) => void;
+
+    /**
+     * @SINCE 1.111.0
+     *
+     * The event is fired when navigation between two pages has completed regardless of whether the DOM is ready
+     * or not. This event is useful when performing navigation without/before rendering of the `NavContainer`.
+     * Keep in mind that the DOM is not guaranteed to be ready when this event is fired.
+     */
+    navigationFinished?: (oEvent: Event) => void;
   }
 }
 
@@ -63980,6 +64477,8 @@ declare module "sap/m/OverflowToolbar" {
 
   import { IBar } from "sap/m/library";
 
+  import Control from "sap/ui/core/Control";
+
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
   import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
@@ -64135,6 +64634,20 @@ declare module "sap/m/OverflowToolbar" {
      * with "closeOverflowOnInteraction=false".
      */
     closeOverflow(): void;
+    /**
+     * This method is a hook for the RenderManager that gets called during the rendering of child Controls.
+     * It allows to add, remove and update existing accessibility attributes (ARIA) of those controls.
+     */
+    enhanceAccessibilityState(
+      /**
+       * The Control that gets rendered by the RenderManager
+       */
+      oElement: Control,
+      /**
+       * The mapping of "aria-" prefixed attributes
+       */
+      mAriaProps: object
+    ): void;
     /**
      * @SINCE 1.67
      *
@@ -64839,7 +65352,16 @@ declare module "sap/m/p13n/BasePanel" {
       /**
        * Parameters to pass along with the event
        */
-      mParameters?: object
+      mParameters?: {
+        /**
+         * The reason why the panel state has changed, for example, items have been added, removed, or moved.
+         */
+        reason?: string;
+        /**
+         * An object containing information about the specific item that has been changed.
+         */
+        item?: Item;
+      }
     ): this;
     /**
      * Gets current value of property {@link #getEnableReorder enableReorder}.
@@ -64973,7 +65495,15 @@ declare module "sap/m/p13n/BasePanel" {
 declare module "sap/m/p13n/Engine" {
   import Control from "sap/ui/core/Control";
 
+  import Event from "sap/ui/base/Event";
+
   import Metadata from "sap/ui/base/Metadata";
+
+  import Popup from "sap/m/p13n/Popup";
+
+  import MetadataHelper from "sap/m/p13n/MetadataHelper";
+
+  import SelectionController from "sap/m/p13n/SelectionController";
 
   /**
    * @SINCE 1.104
@@ -65049,8 +65579,8 @@ declare module "sap/m/p13n/Engine" {
       /**
        * The state object
        */
-      oState: object
-    ): Promise<any>;
+      oState: State
+    ): Promise<State>;
     /**
      * Attaches an event handler to the `StateHandlerRegistry` class. The event handler is fired every time
      * a user triggers a personalization change for a control instance during runtime.
@@ -65061,7 +65591,7 @@ declare module "sap/m/p13n/Engine" {
       /**
        * The handler function to call when the event occurs
        */
-      fnStateEventHandler: Function
+      fnStateEventHandler: (p1: Event) => void
     ): this;
     /**
      * Unregisters a registered control. By unregistering a control the control is removed from the `Engine`
@@ -65083,7 +65613,7 @@ declare module "sap/m/p13n/Engine" {
       /**
        * The handler function to detach from the event
        */
-      fnStateEventHandler: Function
+      fnStateEventHandler: (p1: Event) => void
     ): this;
 
     register(
@@ -65094,7 +65624,7 @@ declare module "sap/m/p13n/Engine" {
       /**
        * The Engine registration configuration
        */
-      oConfig: /* was: sap.m.p13n.EngineRegistrationConfig */ any
+      oConfig: EngineRegistrationConfig
     ): void;
     /**
      * This method can be used to trigger a reset to the provided control instance.
@@ -65110,7 +65640,7 @@ declare module "sap/m/p13n/Engine" {
        * The key for the affected configuration
        */
       aKeys: string
-    ): Promise<any>;
+    ): Promise<null>;
     /**
      * @EXPERIMENTAL (since 1.104) - Please note that the API of this control is not yet finalized!
      *
@@ -65124,8 +65654,8 @@ declare module "sap/m/p13n/Engine" {
       /**
        * The control instance implementing IxState to retrieve the externalized state
        */
-      oControl: object
-    ): Promise<any>;
+      oControl: Control
+    ): Promise<State>;
     /**
      * Opens the personalization dialog.
      *
@@ -65166,8 +65696,33 @@ declare module "sap/m/p13n/Engine" {
          */
         contentWidth?: object;
       }
-    ): Promise<any>;
+    ): Promise<Popup>;
   }
+  /**
+   * The central registration for personalization functionality. The registration is a precondition for using
+   * `Engine` functionality for a control instance. Once the control instance has been registered, it can
+   * be passed to the related `Engine` methods that always expect a control instance as parameter. Only registered
+   * control instances can be used for personalization through the `Engine`.
+   */
+  export type EngineRegistrationConfig = {
+    /**
+     * The `{@link sap.m.p13n.modification.MetadataHelper MetadataHelper}` to provide metadata-specific information.
+     */
+    helper: MetadataHelper;
+    /**
+     * A map of arbitrary keys that contain a controller instance as value. The key must be unique and needs
+     * to be provided for later access when using `Engine` functionality specific for one controller type.
+     */
+    controller: Record<string, SelectionController>;
+  };
+
+  export type State = {
+    /**
+     * A map of arbitrary keys that contain a controller instance as value. The key must be unique and needs
+     * to be provided for later access when using `Engine` functionality specific for one controller type.
+     */
+    controller: Record<string, Object[]>;
+  };
 }
 
 declare module "sap/m/p13n/GroupController" {
@@ -65612,7 +66167,12 @@ declare module "sap/m/p13n/Popup" {
       /**
        * Parameters to pass along with the event
        */
-      mParameters?: object
+      mParameters?: {
+        /**
+         * The corresponding reason for closing the dialog (Ok & Cancel).
+         */
+        reason?: string;
+      }
     ): this;
     /**
      * Gets content of aggregation {@link #getAdditionalButtons additionalButtons}.
@@ -81072,6 +81632,12 @@ declare module "sap/m/plugins/CopyProvider" {
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
+  import Context from "sap/ui/model/Context";
+
+  import ColumnListItem from "sap/m/ColumnListItem";
+
+  import Column from "sap/m/Column";
+
   import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
 
   /**
@@ -81271,7 +81837,7 @@ declare module "sap/m/plugins/CopyProvider" {
     /**
      * Gets current value of property {@link #getExcludeContext excludeContext}.
      *
-     * Defines a {@link sap.m.plugins.CopyProvider~excludeContextHandler callback function} which gets called
+     * Defines a {@link sap.m.plugins.CopyProvider.excludeContextHandler callback function} which gets called
      * to exclude certain contexts from being copied to the clipboard.
      *
      * This callback function gets called with the binding context or the row instance if there is no binding.
@@ -81283,7 +81849,7 @@ declare module "sap/m/plugins/CopyProvider" {
     /**
      * Gets current value of property {@link #getExtractData extractData}.
      *
-     * Defines a {@link sap.m.plugins.CopyProvider~extractDataHandler callback function} that gets called for
+     * Defines a {@link sap.m.plugins.CopyProvider.extractDataHandler callback function} that gets called for
      * each selected cell to extract the cell data that is copied to the clipboard.
      *
      * The callback function gets called with the binding context of the selected row and the column instance
@@ -81336,7 +81902,7 @@ declare module "sap/m/plugins/CopyProvider" {
     /**
      * Sets a new value for property {@link #getExcludeContext excludeContext}.
      *
-     * Defines a {@link sap.m.plugins.CopyProvider~excludeContextHandler callback function} which gets called
+     * Defines a {@link sap.m.plugins.CopyProvider.excludeContextHandler callback function} which gets called
      * to exclude certain contexts from being copied to the clipboard.
      *
      * This callback function gets called with the binding context or the row instance if there is no binding.
@@ -81355,7 +81921,7 @@ declare module "sap/m/plugins/CopyProvider" {
     /**
      * Sets a new value for property {@link #getExtractData extractData}.
      *
-     * Defines a {@link sap.m.plugins.CopyProvider~extractDataHandler callback function} that gets called for
+     * Defines a {@link sap.m.plugins.CopyProvider.extractDataHandler callback function} that gets called for
      * each selected cell to extract the cell data that is copied to the clipboard.
      *
      * The callback function gets called with the binding context of the selected row and the column instance
@@ -81384,10 +81950,27 @@ declare module "sap/m/plugins/CopyProvider" {
       fnExtractData: Function
     ): this;
   }
+  /**
+   * Callback function to exclude certain contexts from being copied to the clipboard.
+   */
+  export type excludeContextHandler = (
+    oContextOrRow: Context | ColumnListItem
+  ) => boolean;
+
+  /**
+   * Callback function to extract the cell data that is copied to the clipboard.
+   */
+  export type extractDataHandler = (
+    oContextOrRow: Context | ColumnListItem,
+    oColumn:
+      | Column
+      | /* was: sap.ui.table.Column */ any
+      | /* was: sap.ui.mdc.table.Column */ any
+  ) => any | any[] | undefined | null;
 
   export interface $CopyProviderSettings extends $ElementSettings {
     /**
-     * Defines a {@link sap.m.plugins.CopyProvider~extractDataHandler callback function} that gets called for
+     * Defines a {@link sap.m.plugins.CopyProvider.extractDataHandler callback function} that gets called for
      * each selected cell to extract the cell data that is copied to the clipboard.
      *
      * The callback function gets called with the binding context of the selected row and the column instance
@@ -81417,7 +82000,7 @@ declare module "sap/m/plugins/CopyProvider" {
     copySparse?: boolean | PropertyBindingInfo | `{${string}}`;
 
     /**
-     * Defines a {@link sap.m.plugins.CopyProvider~excludeContextHandler callback function} which gets called
+     * Defines a {@link sap.m.plugins.CopyProvider.excludeContextHandler callback function} which gets called
      * to exclude certain contexts from being copied to the clipboard.
      *
      * This callback function gets called with the binding context or the row instance if there is no binding.
@@ -82226,6 +82809,8 @@ declare module "sap/m/Popover" {
 
   import { PopupInterface, ID, CSSSize } from "sap/ui/core/library";
 
+  import Bar from "sap/m/Bar";
+
   import Event from "sap/ui/base/Event";
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
@@ -82379,7 +82964,7 @@ declare module "sap/m/Popover" {
      *
      * @returns The created header
      */
-    _getAnyHeader(): object;
+    _getAnyHeader(): Control | Bar;
     /**
      * Adds some ariaDescribedBy into the association {@link #getAriaDescribedBy ariaDescribedBy}.
      *
@@ -82848,9 +83433,7 @@ declare module "sap/m/Popover" {
      */
     getCustomHeader(): Control;
     /**
-     * @deprecated (since 1.15.0) - This property is deprecated. Please use properties verticalScrolling and
-     * horizontalScrolling instead. If you still use this property it will be mapped on the new properties verticalScrolling
-     * and horizontalScrolling.
+     * @deprecated (since 1.15.0)
      *
      * Gets current value of property {@link #getEnableScrolling enableScrolling}.
      *
@@ -83099,7 +83682,7 @@ declare module "sap/m/Popover" {
        * This is the control to which the Popover will be placed. It can be not only a UI5 control, but also an
        * existing DOM reference. The side of the placement depends on the placement property set in the Popover.
        */
-      oControl: object,
+      oControl: Control | HTMLElement,
       /**
        * Indicates whether popover should be managed by InstanceManager or not
        */
@@ -83259,9 +83842,7 @@ declare module "sap/m/Popover" {
       oCustomHeader: Control
     ): this;
     /**
-     * @deprecated (since 1.15.0) - This property is deprecated. Please use properties verticalScrolling and
-     * horizontalScrolling instead. If you still use this property it will be mapped on the new properties verticalScrolling
-     * and horizontalScrolling.
+     * @deprecated (since 1.15.0)
      *
      * Sets a new value for property {@link #getEnableScrolling enableScrolling}.
      *
@@ -83667,9 +84248,7 @@ declare module "sap/m/Popover" {
     contentHeight?: CSSSize | PropertyBindingInfo | `{${string}}`;
 
     /**
-     * @deprecated (since 1.15.0) - This property is deprecated. Please use properties verticalScrolling and
-     * horizontalScrolling instead. If you still use this property it will be mapped on the new properties verticalScrolling
-     * and horizontalScrolling.
+     * @deprecated (since 1.15.0)
      *
      * This property is deprecated. Please use properties verticalScrolling and horizontalScrolling instead.
      * If you still use this property it will be mapped on the new properties verticalScrolling and horizontalScrolling.
@@ -86539,6 +87118,8 @@ declare module "sap/m/QuickViewPage" {
      */
     getAvatar(): Avatar;
     /**
+     * @deprecated (since 1.111)
+     *
      * Gets current value of property {@link #getCrossAppNavCallback crossAppNavCallback}.
      *
      * Specifies the application which provides target and param configuration for cross-application navigation
@@ -86695,6 +87276,8 @@ declare module "sap/m/QuickViewPage" {
       oAvatar: Avatar
     ): this;
     /**
+     * @deprecated (since 1.111)
+     *
      * Sets a new value for property {@link #setCrossAppNavCallback crossAppNavCallback}.
      *
      * Specifies the application which provides target and param configuration for cross-application navigation
@@ -86878,6 +87461,8 @@ declare module "sap/m/QuickViewPage" {
     titleUrl?: string | PropertyBindingInfo;
 
     /**
+     * @deprecated (since 1.111) - Attach avatar `press` event instead.
+     *
      * Specifies the application which provides target and param configuration for cross-application navigation
      * from the 'page header'.
      */
@@ -88758,7 +89343,19 @@ declare module "sap/m/RatingIndicator" {
      *
      * @returns Current accessibility state of the control
      */
-    getAccessibilityInfo(): object;
+    getAccessibilityInfo(): {
+      role: string;
+
+      type: string;
+
+      description: string;
+
+      focusable: boolean;
+
+      enabled: boolean;
+
+      editable: boolean;
+    };
     /**
      * Returns array of IDs of the elements which are the current targets of the association {@link #getAriaDescribedBy
      * ariaDescribedBy}.
@@ -93335,7 +93932,7 @@ declare module "sap/m/SegmentedButton" {
        * Icon to be displayed as graphical element within the Button. Density related image will be loaded if
        * image with density awareness name in format [imageName]@[densityValue].[extension] is provided.
        */
-      sURI: URI,
+      sURI?: URI,
       /**
        * Enables the control. Buttons that are disabled have other colors than enabled ones, depending on custom
        * settings.
@@ -111313,7 +111910,11 @@ declare module "sap/m/Slider" {
       /**
        * The options object
        */
-      mOptions: object
+      mOptions:
+        | {
+            snapValue: boolean;
+          }
+        | object
     ): this;
     /**
      * Sets a new value for property {@link #getWidth width}.
@@ -114447,9 +115048,13 @@ declare module "sap/m/StandardDynamicDateOption" {
     $DynamicDateOptionSettings,
   } from "sap/m/DynamicDateOption";
 
+  import CalendarWeekNumbering from "sap/ui/core/date/CalendarWeekNumbering";
+
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
   import DynamicDateRange from "sap/m/DynamicDateRange";
+
+  import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
 
   /**
    * @EXPERIMENTAL (since 1.92) - This class is experimental and provides only limited functionality. Also
@@ -114464,9 +115069,6 @@ declare module "sap/m/StandardDynamicDateOption" {
      * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
      * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
      * of the syntax of the settings object.
-     *
-     * This class does not have its own settings, but all settings applicable to the base type {@link sap.m.DynamicDateOption#constructor
-     * sap.m.DynamicDateOption} can be used.
      */
     constructor(
       /**
@@ -114480,9 +115082,6 @@ declare module "sap/m/StandardDynamicDateOption" {
      * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
      * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
      * of the syntax of the settings object.
-     *
-     * This class does not have its own settings, but all settings applicable to the base type {@link sap.m.DynamicDateOption#constructor
-     * sap.m.DynamicDateOption} can be used.
      */
     constructor(
       /**
@@ -114525,6 +115124,39 @@ declare module "sap/m/StandardDynamicDateOption" {
      */
     static getMetadata(): ElementMetadata;
     /**
+     * @SINCE 1.111.0
+     *
+     * Gets current value of property {@link #getCalendarWeekNumbering calendarWeekNumbering}.
+     *
+     * If set, the calendar week numbering is used for display. If not set, the calendar week numbering of the
+     * global configuration is used.
+     *
+     * @returns Value of property `calendarWeekNumbering`
+     */
+    getCalendarWeekNumbering():
+      | CalendarWeekNumbering
+      | keyof typeof CalendarWeekNumbering;
+    /**
+     * @SINCE 1.111.0
+     *
+     * Sets a new value for property {@link #getCalendarWeekNumbering calendarWeekNumbering}.
+     *
+     * If set, the calendar week numbering is used for display. If not set, the calendar week numbering of the
+     * global configuration is used.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setCalendarWeekNumbering(
+      /**
+       * New value for property `calendarWeekNumbering`
+       */
+      sCalendarWeekNumbering?:
+        | CalendarWeekNumbering
+        | keyof typeof CalendarWeekNumbering
+    ): this;
+    /**
      * Validates all input controls in the value help UI related to the current option. If one of the input
      * controls contains invalid value, then validation will return `false`. If all input controls contain valid
      * value, then the validation will return `true`.
@@ -114540,7 +115172,18 @@ declare module "sap/m/StandardDynamicDateOption" {
   }
 
   export interface $StandardDynamicDateOptionSettings
-    extends $DynamicDateOptionSettings {}
+    extends $DynamicDateOptionSettings {
+    /**
+     * @SINCE 1.111.0
+     *
+     * If set, the calendar week numbering is used for display. If not set, the calendar week numbering of the
+     * global configuration is used.
+     */
+    calendarWeekNumbering?:
+      | (CalendarWeekNumbering | keyof typeof CalendarWeekNumbering)
+      | PropertyBindingInfo
+      | `{${string}}`;
+  }
 }
 
 declare module "sap/m/StandardListItem" {
@@ -119576,7 +120219,8 @@ declare module "sap/m/table/columnmenu/ActionItem" {
      * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
      * otherwise it will be bound to this `sap.m.table.columnmenu.ActionItem` itself.
      *
-     * This event is fired when the action item is pressed.
+     * This event is fired when the action item is pressed. The default behavior can be prevented by the application,
+     * in which case the menu will not close.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -119601,7 +120245,8 @@ declare module "sap/m/table/columnmenu/ActionItem" {
      * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
      * otherwise it will be bound to this `sap.m.table.columnmenu.ActionItem` itself.
      *
-     * This event is fired when the action item is pressed.
+     * This event is fired when the action item is pressed. The default behavior can be prevented by the application,
+     * in which case the menu will not close.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -119635,14 +120280,17 @@ declare module "sap/m/table/columnmenu/ActionItem" {
     /**
      * Fires event {@link #event:press press} to attached listeners.
      *
-     * @returns Reference to `this` in order to allow method chaining
+     * Listeners may prevent the default action of this event by calling the `preventDefault` method on the
+     * event object. The return value of this method indicates whether the default action should be executed.
+     *
+     * @returns Whether or not to prevent the default action
      */
     firePress(
       /**
        * Parameters to pass along with the event
        */
       mParameters?: object
-    ): this;
+    ): boolean;
     /**
      * Gets current value of property {@link #getIcon icon}.
      *
@@ -119703,7 +120351,8 @@ declare module "sap/m/table/columnmenu/ActionItem" {
     icon?: URI | PropertyBindingInfo | `{${string}}`;
 
     /**
-     * This event is fired when the action item is pressed.
+     * This event is fired when the action item is pressed. The default behavior can be prevented by the application,
+     * in which case the menu will not close.
      */
     press?: (oEvent: Event) => void;
   }
@@ -120656,7 +121305,10 @@ declare module "sap/m/table/columnmenu/Menu" {
     /**
      * Fires event {@link #event:beforeOpen beforeOpen} to attached listeners.
      *
-     * @returns Reference to `this` in order to allow method chaining
+     * Listeners may prevent the default action of this event by calling the `preventDefault` method on the
+     * event object. The return value of this method indicates whether the default action should be executed.
+     *
+     * @returns Whether or not to prevent the default action
      */
     fireBeforeOpen(
       /**
@@ -120669,7 +121321,7 @@ declare module "sap/m/table/columnmenu/Menu" {
          */
         openBy?: UI5Element;
       }
-    ): this;
+    ): boolean;
     /**
      * @SINCE 1.98.0
      *
@@ -120755,7 +121407,11 @@ declare module "sap/m/table/columnmenu/Menu" {
       /**
        * This is the control or HTMLElement where the popover is placed.
        */
-      oAnchor: Control | HTMLElement
+      oAnchor: Control | HTMLElement,
+      /**
+       * Whether to suppress the beforeOpen event.
+       */
+      bSuppressEvent?: boolean
     ): void;
     /**
      * Removes all the controls from the aggregation {@link #getItems items}.
@@ -120838,7 +121494,6 @@ declare module "sap/m/table/columnmenu/QuickAction" {
 
   /**
    * @SINCE 1.110
-   * @EXPERIMENTAL
    *
    * The `QuickAction` class is used for quick actions for the `sap.m.table.columnmenu.Menu`. It can be used
    * to specify control- and application-specific quick actions.
@@ -122072,8 +122727,8 @@ declare module "sap/m/table/columnmenu/QuickTotal" {
   /**
    * @SINCE 1.110
    *
-   * The `QuickTotal` class is used for quick totalling for the `sap.m.table.columnmenu.Menu`. It can be used
-   * to specify control- and application-specific quick actions for totalling.
+   * The `QuickTotal` class is used for quick totaling for the `sap.m.table.columnmenu.Menu`. It can be used
+   * to specify control- and application-specific quick actions for totaling.
    */
   export default class QuickTotal extends QuickActionBase {
     /**
@@ -122322,7 +122977,7 @@ declare module "sap/m/table/columnmenu/QuickTotalItem" {
    * @SINCE 1.110
    *
    * The `QuickTotalItem` class is used for items for the `sap.m.table.columnmenu.QuickTotal`. It can be used
-   * to specify control- and application-specific items for totalling.
+   * to specify control- and application-specific items for totaling.
    */
   export default class QuickTotalItem extends QuickActionItem {
     /**
@@ -144590,309 +145245,6 @@ declare namespace sap {
    */
   namespace m {
     /**
-     * @SINCE 1.11.0
-     *
-     *
-     * ```javascript
-     *
-     * `sap.m.Support` shows the technical information for SAPUI5 Mobile Applications.
-     * This technical information includes:
-     *    * SAPUI5 Version
-     *    * User Agent
-     *    * Configurations (Bootstrap and Computed)
-     *    * URI parameters
-     *    * All loaded module names
-     *
-     * In order to show the device information, the user must follow the following gestures.
-     *    1 - Hold two fingers for 3 seconds minimum.
-     *    2 - Tab with a third finger while holding the first two fingers.
-     *
-     * NOTE: This class is internal and all its functions must not be used by an application
-     *
-     * Enable Support:
-     * --------------------------------------------------
-     * //import
-     * sap.ui.require("sap/m/Support", function (Support) {
-     *   // Support is initialized and is listening for fingers gestures combination
-     * });
-     *
-     * //By default after require, support is enabled but implicitly we can call
-     * Support.on();
-     *
-     * Disable Support:
-     * --------------------------------------------------
-     * Support.off();
-     * ```
-     */
-    export const Support: undefined;
-
-    /**
-     * @SINCE 1.20
-     *
-     * Hide the soft keyboard.
-     */
-    function closeKeyboard(): void;
-    /**
-     * @SINCE 1.10
-     * @deprecated (since 1.12) - UI5 returns null for invalid date
-     *
-     * Returns invalid date value of UI5.
-     *
-     * @returns `null` as value for an invalid date
-     */
-    function getInvalidDate(): null;
-    /**
-     * @SINCE 1.11
-     *
-     * Search given control's parents and try to find iScroll.
-     *
-     * @returns iScroll reference or `undefined` if cannot find
-     */
-    function getIScroll(
-      /**
-       * Control to start the search at
-       */
-      oControl: import("sap/ui/core/Control").default
-    ): Object | undefined;
-    /**
-     * @SINCE 1.10
-     *
-     * Finds default locale settings once and returns always the same.
-     *
-     * We should not need to create new instance to get same locale settings This method keeps the locale instance
-     * in the scope and returns the same after first run
-     *
-     * @returns Locale instance
-     */
-    function getLocale(): import("sap/ui/core/Locale").default;
-    /**
-     * @SINCE 1.10
-     *
-     * Finds default locale data once and returns always the same.
-     *
-     * @returns LocaleData instance
-     */
-    function getLocaleData(): import("sap/ui/core/LocaleData").default;
-    /**
-     * @SINCE 1.11
-     *
-     * Search given control's parents and try to find a ScrollDelegate.
-     *
-     * @returns ScrollDelegate or `undefined` if it cannot be found
-     */
-    function getScrollDelegate(
-      /**
-       * Starting point for the search
-       */
-      oControl: import("sap/ui/core/Control").default,
-      /**
-       * Whether the search should stop on component level (`false`) or not
-       */
-      bGlobal: boolean
-    ): Object | undefined;
-    /**
-     * @SINCE 1.10
-     *
-     * Checks if the given parameter is a valid JsDate Object.
-     *
-     * @returns Whether the given parameter is a valid JsDate Object.
-     */
-    function isDate(
-      /**
-       * Any variable to test.
-       */
-      value: any
-    ): boolean;
-    /**
-     * @SINCE 1.12
-     *
-     * Helper for rendering themable background.
-     */
-    namespace BackgroundHelper {
-      /**
-       * Adds CSS classes and styles to the given RenderManager, depending on the given configuration for background
-       * color and background image. To be called by control renderers supporting the global themable background
-       * image within their root tag, before they call openEnd, voidEnd, writeClasses() and writeStyles().
-       */
-      function addBackgroundColorStyles(
-        /**
-         * The RenderManager
-         */
-        rm: import("sap/ui/core/RenderManager").default,
-        /**
-         * A configured custom background color for the control, if any
-         */
-        sBgColor?: import("sap/ui/core/library").CSSColor,
-        /**
-         * The configured custom background image for the control, if any
-         */
-        sBgImgUrl?: import("sap/ui/core/library").URI
-      ): void;
-      /**
-       * Renders an HTML tag into the given RenderManager which carries the background image which is either configured
-       * and given or coming from the current theme. Should be called right after the opening root tag has been
-       * completed, so this is the first child element inside the control.
-       */
-      function renderBackgroundImageTag(
-        /**
-         * The RenderManager
-         */
-        rm: import("sap/ui/core/RenderManager").default,
-        /**
-         * Control within which the tag will be rendered; its ID will be used to generate the element ID
-         */
-        oControl: import("sap/ui/core/Control").default,
-        /**
-         * A CSS class or an array of CSS classes to add to the element
-         */
-        vCssClass: string | string[],
-        /**
-         * The image of a configured background image; if this is not given, the theme background will be used and
-         * also the other settings are ignored.
-         */
-        sBgImgUrl?: import("sap/ui/core/library").URI,
-        /**
-         * Whether the background image should be repeated/tiled (or stretched)
-         */
-        bRepeat?: boolean,
-        /**
-         * The background image opacity, if any
-         */
-        fOpacity?: float
-      ): void;
-    }
-    /**
-     * @SINCE 1.12
-     *
-     * Helper for Images.
-     */
-    namespace ImageHelper {
-      /**
-       * Creates or updates an image control.
-       *
-       * @returns The new or updated image control or icon
-       */
-      function getImageControl(
-        /**
-         * UD of the image to be dealt with.
-         */
-        sImgId: string,
-        /**
-         * The image to update. If undefined, a new image will be created.
-         */
-        oImage: import("sap/m/Image").default,
-        /**
-         * oImageControl's parentControl.
-         */
-        oParent: import("sap/ui/core/Control").default,
-        /**
-         * Settings for the image control; the `src` property MUST be contained; the keys of the object must be
-         * valid names of image settings
-         */
-        mProperties: object,
-        /**
-         * Array of CSS classes which will be added if the image needs to be created.
-         */
-        aCssClassesToAdd: string[],
-        /**
-         * All CSS classes that oImageControl has and which are contained in this array are removed before adding
-         * the CSS classes listed in aCssClassesToAdd.
-         */
-        aCssClassesToRemove: string[]
-      ): import("sap/m/Image").default | import("sap/ui/core/Icon").default;
-    }
-    /**
-     * @SINCE 1.21.2
-     *
-     * Suggestion helper for `sap.m.Input` fields when used with an OData model.
-     *
-     * Creates a multi-column suggest list for an `sap.m.Input` field based on a `ValueList` annotation. The
-     * `ValueList` annotation will be resolved via the binding information of the input field.
-     *
-     * If the annotation describes multiple input parameters, the suggest provider will resolve all of these
-     * relative to the context of the input field and use them for the suggest query. The suggest provider will
-     * write all values that are described as output parameters back to the model (relative to the context of
-     * the input field). This can only be done if the model runs in "TwoWay" binding mode. Both features can
-     * be switched off via the `bResolveInput/bResolveOutput` parameter of the suggest function.
-     */
-    namespace InputODataSuggestProvider {
-      function suggest(
-        oEvent: import("sap/ui/base/Event").default,
-        /**
-         * SuggestProvider resolves all input parameters for the data query
-         */
-        bResolveInput: boolean,
-        /**
-         * SuggestProvider writes back all output parameters.
-         */
-        bResolveOutput: boolean,
-        /**
-         * If iLength is provided only these number of entries will be requested.
-         */
-        iLength: int
-      ): void;
-    }
-    /**
-     * @SINCE 1.16.7
-     *
-     * Helper for Popups.
-     */
-    namespace PopupHelper {
-      /**
-       * Converts the given percentage value to an absolute number based on the given base size.
-       *
-       * @returns The calculated size string with "px" as unit or `null` when the format of given parameter is
-       * wrong.
-       */
-      function calcPercentageSize(
-        /**
-         * A percentage value in string format, for example "25%"
-         */
-        sPercentage: string,
-        /**
-         * A float number which the calculation is based on.
-         */
-        fBaseSize: float
-      ): string | null;
-    }
-    /**
-     * Touch helper.
-     */
-    namespace touch {
-      /**
-       * Given a list of touches, count the number of touches related with the given element.
-       *
-       * @returns The number of touches related with the given element.
-       */
-      function countContained(
-        /**
-         * The list of touch objects to search.
-         */
-        oTouchList: TouchList,
-        /**
-         * A jQuery element or an element reference or an element id.
-         */
-        vElement: jQuery | Element | string
-      ): number;
-      /**
-       * Given a list of touch objects, find the touch that matches the given one.
-       *
-       * @returns The touch matching if any.
-       */
-      function find(
-        /**
-         * The list of touch objects to search.
-         */
-        oTouchList: TouchList,
-        /**
-         * A touch object to find or a Touch.identifier that uniquely identifies the current finger in the touch
-         * session.
-         */
-        oTouch: Touch | number
-      ): object | undefined;
-    }
-
-    /**
      * @SINCE 1.48.0
      *
      * The public facade of the {@link sap.m.SelectionDetailsItem} element.
@@ -145215,6 +145567,10 @@ declare namespace sap {
     "sap/m/p13n/Container": undefined;
 
     "sap/m/p13n/Engine": undefined;
+
+    "sap/m/p13n/enum/PersistenceMode": undefined;
+
+    "sap/m/p13n/enum/ProcessingStrategy": undefined;
 
     "sap/m/p13n/GroupController": undefined;
 

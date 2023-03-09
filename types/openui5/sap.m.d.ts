@@ -82930,8 +82930,8 @@ declare module "sap/m/Popover" {
        */
       oElement: HTMLElement,
       /**
-       * Determines if the margins should be included in the calculated outerHeight * @returns {number} The outer
-       * height of the element
+       * Determines if the margins should be included in the calculated outerHeight
+       * @returns The outer height of the element
        */
       bIncludeMargin?: boolean
     ): void;

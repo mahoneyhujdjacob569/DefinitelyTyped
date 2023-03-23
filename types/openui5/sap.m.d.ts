@@ -1,4 +1,4 @@
-// For Library Version: 1.111.0
+// For Library Version: 1.112.0
 
 declare module "sap/f/library" {
   export interface IShellBar {
@@ -14575,7 +14575,6 @@ declare module "sap/m/ComboBoxBase" {
     ): this;
     /**
      * @SINCE 1.64
-     * @EXPERIMENTAL (since 1.64)
      *
      * Opens the `SuggestionsPopover` with the available items.
      */
@@ -19077,6 +19076,8 @@ declare module "sap/m/Dialog" {
      */
     destroyEndButton(): this;
     /**
+     * @SINCE 1.110
+     *
      * Destroys the footer in the aggregation {@link #getFooter footer}.
      *
      * @returns Reference to `this` in order to allow method chaining
@@ -19357,6 +19358,8 @@ declare module "sap/m/Dialog" {
         }) => void)
       | null;
     /**
+     * @SINCE 1.110
+     *
      * Gets content of aggregation {@link #getFooter footer}.
      *
      * The footer of this dialog. It is always located at the bottom of the dialog. The footer aggregation can
@@ -19839,6 +19842,8 @@ declare module "sap/m/Dialog" {
       }) => void
     ): this;
     /**
+     * @SINCE 1.110
+     *
      * Sets the aggregated {@link #getFooter footer}.
      *
      * @returns Reference to `this` in order to allow method chaining
@@ -20348,6 +20353,8 @@ declare module "sap/m/Dialog" {
     buttons?: Button[] | Button | AggregationBindingInfo | `{${string}}`;
 
     /**
+     * @SINCE 1.110
+     *
      * The footer of this dialog. It is always located at the bottom of the dialog. The footer aggregation can
      * not be used together with the buttons aggregation.
      */
@@ -34360,7 +34367,7 @@ declare module "sap/m/IllustratedMessage" {
 
   import Button from "sap/m/Button";
 
-  import { ID } from "sap/ui/core/library";
+  import { ID, TitleLevel } from "sap/ui/core/library";
 
   import IllustratedMessageSize from "sap/m/IllustratedMessageSize";
 
@@ -34526,6 +34533,20 @@ declare module "sap/m/IllustratedMessage" {
      * **Note:** Not displayed when `illustrationSize` is set to `Base`.
      */
     getAdditionalContent(): Button[];
+    /**
+     * @SINCE 1.111
+     *
+     * Gets current value of property {@link #getAriaTitleLevel ariaTitleLevel}.
+     *
+     * Defines the semantic level of the title. When using `Auto`, no explicit level information is written.
+     *
+     * **Note:** Used for accessibility purposes only.
+     *
+     * Default value is `Auto`.
+     *
+     * @returns Value of property `ariaTitleLevel`
+     */
+    getAriaTitleLevel(): TitleLevel | keyof typeof TitleLevel;
     /**
      * @SINCE 1.98
      *
@@ -34721,6 +34742,27 @@ declare module "sap/m/IllustratedMessage" {
        */
       vIllustrationAriaLabelledBy: int | ID | Control
     ): ID | null;
+    /**
+     * @SINCE 1.111
+     *
+     * Sets a new value for property {@link #getAriaTitleLevel ariaTitleLevel}.
+     *
+     * Defines the semantic level of the title. When using `Auto`, no explicit level information is written.
+     *
+     * **Note:** Used for accessibility purposes only.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `Auto`.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setAriaTitleLevel(
+      /**
+       * New value for property `ariaTitleLevel`
+       */
+      sAriaTitleLevel?: TitleLevel | keyof typeof TitleLevel
+    ): this;
     /**
      * @SINCE 1.98
      *
@@ -34937,6 +34979,18 @@ declare module "sap/m/IllustratedMessage" {
      * `illustrationType`. The default title is stored in the `sap.m` resource bundle.
      */
     title?: string | PropertyBindingInfo;
+
+    /**
+     * @SINCE 1.111
+     *
+     * Defines the semantic level of the title. When using `Auto`, no explicit level information is written.
+     *
+     * **Note:** Used for accessibility purposes only.
+     */
+    ariaTitleLevel?:
+      | (TitleLevel | keyof typeof TitleLevel)
+      | PropertyBindingInfo
+      | `{${string}}`;
 
     /**
      * @SINCE 1.98
@@ -38775,15 +38829,27 @@ declare module "sap/m/Input" {
       bShowSuggestion?: boolean
     ): this;
     /**
-     * Shows value help suggestions in table.
+     * @SINCE 1.22.1
      *
-     * @returns this Input instance for chaining.
+     * Sets a new value for property {@link #getShowTableSuggestionValueHelp showTableSuggestionValueHelp}.
+     *
+     * For tabular suggestions, this flag will show/hide the button at the end of the suggestion table that
+     * triggers the event "valueHelpRequest" when pressed. The default value is true.
+     *
+     * **Note:** If suggestions are not tabular or no suggestions are used, the button will not be displayed
+     * and this flag is without effect.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `true`.
+     *
+     * @returns Reference to `this` in order to allow method chaining
      */
     setShowTableSuggestionValueHelp(
       /**
-       * Show suggestions.
+       * New value for property `showTableSuggestionValueHelp`
        */
-      bValue: boolean
+      bShowTableSuggestionValueHelp?: boolean
     ): this;
     /**
      * @SINCE 1.16
@@ -39026,7 +39092,6 @@ declare module "sap/m/Input" {
     ): boolean;
     /**
      * @SINCE 1.64
-     * @EXPERIMENTAL (since 1.64)
      *
      * Opens the `SuggestionsPopover` with the available items. **Note:** When `valueHelpOnly` property is set
      * to true, the `SuggestionsPopover` will not open.
@@ -50602,6 +50667,7 @@ declare module "sap/m/MessagePage" {
 
   /**
    * @SINCE 1.28
+   * @deprecated (since 1.112) - Use the {@link sap.m.IllustratedMessage} instead.
    *
    * Displays an empty page with an icon and a header when certain conditions are met. Overview: MessagePage
    * is displayed when there is no data or matching content. There are different use cases where a MessagePage
@@ -59151,6 +59217,13 @@ declare module "sap/m/ObjectAttribute" {
      * **Note:** It will only allow sap.m.Text and sap.m.Link controls.
      */
     getCustomContent(): Control;
+    /**
+     * See:
+     * 	sap.ui.core.Element.prototype.getFocusDomRef
+     *
+     * @returns Returns the DOM Element that should get the focus or `null`
+     */
+    getFocusDomRef(): Element | null;
     /**
      * Defines to which DOM reference the Popup should be docked.
      *
@@ -82934,7 +83007,7 @@ declare module "sap/m/Popover" {
        * @returns The outer height of the element
        */
       bIncludeMargin?: boolean
-    ): void;
+    ): number;
     /**
      * Calculate outerWidth of the element; used as hook for SVG elements
      *

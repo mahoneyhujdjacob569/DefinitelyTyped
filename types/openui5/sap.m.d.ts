@@ -1,4 +1,4 @@
-// For Library Version: 1.113.0
+// For Library Version: 1.114.0
 
 declare module "sap/f/library" {
   export interface IShellBar {
@@ -20,10 +20,6 @@ declare module "sap/m/library" {
   import RenderManager from "sap/ui/core/RenderManager";
 
   import { CSSColor, URI } from "sap/ui/core/library";
-
-  import Image from "sap/m/Image";
-
-  import Icon from "sap/ui/core/Icon";
 
   import Event from "sap/ui/base/Event";
 
@@ -282,6 +278,21 @@ declare module "sap/m/library" {
      * The separator will appear as "/"
      */
     Slash = "Slash",
+  }
+  /**
+   * @SINCE 1.114.0
+   *
+   * Enumeration for possible Button accessibility roles.
+   */
+  export enum ButtonAccessibleRole {
+    /**
+     * Default mode.
+     */
+    Default = "Default",
+    /**
+     * Button will receive `role="Link"` attibute.
+     */
+    Link = "Link",
   }
   /**
    * Different predefined button types for the {@link sap.m.Button sap.m.Button}.
@@ -1051,51 +1062,6 @@ declare module "sap/m/library" {
      */
     Standard = "Standard",
   }
-  /**
-   * @SINCE 1.12
-   * @PROTECTED - DO NOT USE IN APPLICATIONS (only for related classes in the framework)
-   *
-   * Helper for Images.
-   */
-  export interface ImageHelper {
-    /**
-     * @PROTECTED - DO NOT USE IN APPLICATIONS (only for related classes in the framework)
-     *
-     * Creates or updates an image control.
-     *
-     * @returns The new or updated image control or icon
-     */
-    getImageControl(
-      /**
-       * UD of the image to be dealt with.
-       */
-      sImgId: string,
-      /**
-       * The image to update. If undefined, a new image will be created.
-       */
-      oImage: Image,
-      /**
-       * oImageControl's parentControl.
-       */
-      oParent: Control,
-      /**
-       * Settings for the image control; the `src` property MUST be contained; the keys of the object must be
-       * valid names of image settings
-       */
-      mProperties: object,
-      /**
-       * Array of CSS classes which will be added if the image needs to be created.
-       */
-      aCssClassesToAdd: string[],
-      /**
-       * All CSS classes that oImageControl has and which are contained in this array are removed before adding
-       * the CSS classes listed in aCssClassesToAdd.
-       */
-      aCssClassesToRemove: string[]
-    ): Image | Icon;
-  }
-  export const ImageHelper: ImageHelper;
-
   /**
    * @SINCE 1.30.0
    *
@@ -2513,8 +2479,6 @@ declare module "sap/m/library" {
     StretchCompressMode = "StretchCompressMode",
   }
   /**
-   * @EXPERIMENTAL (since 1.92) - These keys are experimental. The API might be changed in future.
-   *
    * The option keys of all the standard options of a DynamicDateRange control.
    */
   export enum StandardDynamicDateRangeKeys {
@@ -8616,9 +8580,9 @@ declare module "sap/m/Button" {
 
   import Event from "sap/ui/base/Event";
 
-  import ElementMetadata from "sap/ui/core/ElementMetadata";
+  import { ButtonAccessibleRole, ButtonType } from "sap/m/library";
 
-  import { ButtonType } from "sap/m/library";
+  import ElementMetadata from "sap/ui/core/ElementMetadata";
 
   import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
 
@@ -8904,6 +8868,26 @@ declare module "sap/m/Button" {
      */
     getAccessibilityInfo(): AccessibilityInfo;
     /**
+     * @SINCE 1.114.0
+     *
+     * Gets current value of property {@link #getAccessibleRole accessibleRole}.
+     *
+     * Describes the accessibility role of the button:
+     * 	`ButtonAccessibleRole.Default` - The accessibility semantics is derived from the button tag and no role
+     * attribute is rendered. `ButtonAccessibleRole.Link` - The accessibility semantics is derived from
+     * a custom role attribute with "link" value.
+     *
+     * NOTE: Use link role only with a press handler, which performs a navigation. In all other scenarios the
+     * default button semantics is recommended.
+     *
+     * Default value is `Default`.
+     *
+     * @returns Value of property `accessibleRole`
+     */
+    getAccessibleRole():
+      | ButtonAccessibleRole
+      | keyof typeof ButtonAccessibleRole;
+    /**
      * Gets current value of property {@link #getActiveIcon activeIcon}.
      *
      * The source property of an alternative icon for the active (depressed) state of the button. Both active
@@ -9073,6 +9057,31 @@ declare module "sap/m/Button" {
        */
       vAriaLabelledBy: int | ID | Control
     ): ID | null;
+    /**
+     * @SINCE 1.114.0
+     *
+     * Sets a new value for property {@link #getAccessibleRole accessibleRole}.
+     *
+     * Describes the accessibility role of the button:
+     * 	`ButtonAccessibleRole.Default` - The accessibility semantics is derived from the button tag and no role
+     * attribute is rendered. `ButtonAccessibleRole.Link` - The accessibility semantics is derived from
+     * a custom role attribute with "link" value.
+     *
+     * NOTE: Use link role only with a press handler, which performs a navigation. In all other scenarios the
+     * default button semantics is recommended.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `Default`.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setAccessibleRole(
+      /**
+       * New value for property `accessibleRole`
+       */
+      sAccessibleRole?: ButtonAccessibleRole | keyof typeof ButtonAccessibleRole
+    ): this;
     /**
      * Sets a new value for property {@link #getActiveIcon activeIcon}.
      *
@@ -9365,6 +9374,22 @@ declare module "sap/m/Button" {
      */
     ariaHasPopup?:
       | (aria.HasPopup | keyof typeof aria.HasPopup)
+      | PropertyBindingInfo
+      | `{${string}}`;
+
+    /**
+     * @SINCE 1.114.0
+     *
+     * Describes the accessibility role of the button:
+     * 	`ButtonAccessibleRole.Default` - The accessibility semantics is derived from the button tag and no role
+     * attribute is rendered. `ButtonAccessibleRole.Link` - The accessibility semantics is derived from
+     * a custom role attribute with "link" value.
+     *
+     * NOTE: Use link role only with a press handler, which performs a navigation. In all other scenarios the
+     * default button semantics is recommended.
+     */
+    accessibleRole?:
+      | (ButtonAccessibleRole | keyof typeof ButtonAccessibleRole)
       | PropertyBindingInfo
       | `{${string}}`;
 
@@ -15076,410 +15101,6 @@ declare module "sap/m/ComboBoxTextField" {
   }
 }
 
-declare module "sap/m/CustomDynamicDateOption" {
-  import {
-    default as DynamicDateOption,
-    $DynamicDateOptionSettings,
-  } from "sap/m/DynamicDateOption";
-
-  import ElementMetadata from "sap/ui/core/ElementMetadata";
-
-  import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
-
-  /**
-   * @SINCE 1.92
-   * @EXPERIMENTAL (since 1.92) - This class is experimental and provides only limited functionality. Also
-   * the API might be changed in future.
-   *
-   * A custom option for the DynamicDateRange control.
-   */
-  export default class CustomDynamicDateOption extends DynamicDateOption {
-    /**
-     * Constructor for a new CustomDynamicDateOption.
-     *
-     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
-     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
-     * of the syntax of the settings object.
-     */
-    constructor(
-      /**
-       * initial settings for the new control
-       */
-      mSettings?: $CustomDynamicDateOptionSettings
-    );
-    /**
-     * Constructor for a new CustomDynamicDateOption.
-     *
-     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
-     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
-     * of the syntax of the settings object.
-     */
-    constructor(
-      /**
-       * id for the new control, generated automatically if no id is given
-       */
-      sId?: string,
-      /**
-       * initial settings for the new control
-       */
-      mSettings?: $CustomDynamicDateOptionSettings
-    );
-
-    /**
-     * Creates a new subclass of class sap.m.CustomDynamicDateOption with name `sClassName` and enriches it
-     * with the information contained in `oClassInfo`.
-     *
-     * `oClassInfo` might contain the same kind of information as described in {@link sap.m.DynamicDateOption.extend}.
-     *
-     * @returns Created class / constructor function
-     */
-    static extend<T extends Record<string, unknown>>(
-      /**
-       * Name of the class being created
-       */
-      sClassName: string,
-      /**
-       * Object literal with information about the class
-       */
-      oClassInfo?: sap.ClassInfo<T, CustomDynamicDateOption>,
-      /**
-       * Constructor function for the metadata object; if not given, it defaults to the metadata implementation
-       * used by this class
-       */
-      FNMetaImpl?: Function
-    ): Function;
-    /**
-     * Returns a metadata object for class sap.m.CustomDynamicDateOption.
-     *
-     * @returns Metadata object describing this class
-     */
-    static getMetadata(): ElementMetadata;
-    /**
-     * Gets current value of property {@link #getCreateValueHelpUI createValueHelpUI}.
-     *
-     * Defines a method that can create the option's value help UI. For custom scenarios where getValueHelpUITypes
-     * is not enough to define the UI.
-     *
-     * @returns Value of property `createValueHelpUI`
-     */
-    getCreateValueHelpUI(): Function;
-    /**
-     * Gets current value of property {@link #getEnhanceFormattedValue enhanceFormattedValue}.
-     *
-     * Defines a method that controls whether the formatted date range should be concatenated to the formatted
-     * value when displayed.
-     *
-     * @returns Value of property `enhanceFormattedValue`
-     */
-    getEnhanceFormattedValue(): Function;
-    /**
-     * Gets current value of property {@link #getFormat format}.
-     *
-     * Defines a method that formats the option's value to a string. See DynamicDateOption.format.
-     *
-     * @returns Value of property `format`
-     */
-    getFormat(): Function;
-    /**
-     * Gets current value of property {@link #getGetGroup getGroup}.
-     *
-     * Defines a method that provides the order index of the option's group. Used for grouping within the options
-     * list inside a DynamicDateRange's popup.
-     *
-     * @returns Value of property `getGroup`
-     */
-    getGetGroup(): Function;
-    /**
-     * Gets current value of property {@link #getGetGroupHeader getGroupHeader}.
-     *
-     * Defines a method that provides the option's group header text.
-     *
-     * @returns Value of property `getGroupHeader`
-     */
-    getGetGroupHeader(): Function;
-    /**
-     * Gets current value of property {@link #getGetText getText}.
-     *
-     * Defines a method that provides the option's label text.
-     *
-     * @returns Value of property `getText`
-     */
-    getGetText(): Function;
-    /**
-     * Gets current value of property {@link #getGetValueHelpOutput getValueHelpOutput}.
-     *
-     * Defines a method that can collect the value from the value help UI.
-     *
-     * @returns Value of property `getValueHelpOutput`
-     */
-    getGetValueHelpOutput(): Function;
-    /**
-     * Gets current value of property {@link #getGetValueHelpUITypes getValueHelpUITypes}.
-     *
-     * Defines a method that provides the option's value help UI types. Based on the types a functional value
-     * help dialog will be created. Types are DynamicDateValueHelpUIType instances.
-     *
-     * @returns Value of property `getValueHelpUITypes`
-     */
-    getGetValueHelpUITypes(): Function;
-    /**
-     * Gets current value of property {@link #getParse parse}.
-     *
-     * Defines a method that parses the option's value from a string. See DynamicDateOption.parse.
-     *
-     * @returns Value of property `parse`
-     */
-    getParse(): Function;
-    /**
-     * Gets current value of property {@link #getToDates toDates}.
-     *
-     * Defines a method that calculates an absolute date range from the options relative value. See DynamicDateOption.toDates.
-     *
-     * @returns Value of property `toDates`
-     */
-    getToDates(): Function;
-    /**
-     * Gets current value of property {@link #getValidateValueHelpUI validateValueHelpUI}.
-     *
-     * Defines a method that can validate all controls from the value help UI related to a given option.
-     *
-     * @returns Value of property `validateValueHelpUI`
-     */
-    getValidateValueHelpUI(): Function;
-    /**
-     * Sets a new value for property {@link #getCreateValueHelpUI createValueHelpUI}.
-     *
-     * Defines a method that can create the option's value help UI. For custom scenarios where getValueHelpUITypes
-     * is not enough to define the UI.
-     *
-     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    setCreateValueHelpUI(
-      /**
-       * New value for property `createValueHelpUI`
-       */
-      fnCreateValueHelpUI: Function
-    ): this;
-    /**
-     * Sets a new value for property {@link #getEnhanceFormattedValue enhanceFormattedValue}.
-     *
-     * Defines a method that controls whether the formatted date range should be concatenated to the formatted
-     * value when displayed.
-     *
-     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    setEnhanceFormattedValue(
-      /**
-       * New value for property `enhanceFormattedValue`
-       */
-      fnEnhanceFormattedValue: Function
-    ): this;
-    /**
-     * Sets a new value for property {@link #getFormat format}.
-     *
-     * Defines a method that formats the option's value to a string. See DynamicDateOption.format.
-     *
-     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    setFormat(
-      /**
-       * New value for property `format`
-       */
-      fnFormat: Function
-    ): this;
-    /**
-     * Sets a new value for property {@link #getGetGroup getGroup}.
-     *
-     * Defines a method that provides the order index of the option's group. Used for grouping within the options
-     * list inside a DynamicDateRange's popup.
-     *
-     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    setGetGroup(
-      /**
-       * New value for property `getGroup`
-       */
-      fnGetGroup: Function
-    ): this;
-    /**
-     * Sets a new value for property {@link #getGetGroupHeader getGroupHeader}.
-     *
-     * Defines a method that provides the option's group header text.
-     *
-     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    setGetGroupHeader(
-      /**
-       * New value for property `getGroupHeader`
-       */
-      fnGetGroupHeader: Function
-    ): this;
-    /**
-     * Sets a new value for property {@link #getGetText getText}.
-     *
-     * Defines a method that provides the option's label text.
-     *
-     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    setGetText(
-      /**
-       * New value for property `getText`
-       */
-      fnGetText: Function
-    ): this;
-    /**
-     * Sets a new value for property {@link #getGetValueHelpOutput getValueHelpOutput}.
-     *
-     * Defines a method that can collect the value from the value help UI.
-     *
-     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    setGetValueHelpOutput(
-      /**
-       * New value for property `getValueHelpOutput`
-       */
-      fnGetValueHelpOutput: Function
-    ): this;
-    /**
-     * Sets a new value for property {@link #getGetValueHelpUITypes getValueHelpUITypes}.
-     *
-     * Defines a method that provides the option's value help UI types. Based on the types a functional value
-     * help dialog will be created. Types are DynamicDateValueHelpUIType instances.
-     *
-     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    setGetValueHelpUITypes(
-      /**
-       * New value for property `getValueHelpUITypes`
-       */
-      fnGetValueHelpUITypes: Function
-    ): this;
-    /**
-     * Sets a new value for property {@link #getParse parse}.
-     *
-     * Defines a method that parses the option's value from a string. See DynamicDateOption.parse.
-     *
-     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    setParse(
-      /**
-       * New value for property `parse`
-       */
-      fnParse: Function
-    ): this;
-    /**
-     * Sets a new value for property {@link #getToDates toDates}.
-     *
-     * Defines a method that calculates an absolute date range from the options relative value. See DynamicDateOption.toDates.
-     *
-     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    setToDates(
-      /**
-       * New value for property `toDates`
-       */
-      fnToDates: Function
-    ): this;
-    /**
-     * Sets a new value for property {@link #getValidateValueHelpUI validateValueHelpUI}.
-     *
-     * Defines a method that can validate all controls from the value help UI related to a given option.
-     *
-     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    setValidateValueHelpUI(
-      /**
-       * New value for property `validateValueHelpUI`
-       */
-      fnValidateValueHelpUI: Function
-    ): this;
-  }
-
-  export interface $CustomDynamicDateOptionSettings
-    extends $DynamicDateOptionSettings {
-    /**
-     * Defines a method that provides the option's label text.
-     */
-    getText?: Function | PropertyBindingInfo | `{${string}}`;
-
-    /**
-     * Defines a method that provides the option's value help UI types. Based on the types a functional value
-     * help dialog will be created. Types are DynamicDateValueHelpUIType instances.
-     */
-    getValueHelpUITypes?: Function | PropertyBindingInfo | `{${string}}`;
-
-    /**
-     * Defines a method that can create the option's value help UI. For custom scenarios where getValueHelpUITypes
-     * is not enough to define the UI.
-     */
-    createValueHelpUI?: Function | PropertyBindingInfo | `{${string}}`;
-
-    /**
-     * Defines a method that can validate all controls from the value help UI related to a given option.
-     */
-    validateValueHelpUI?: Function | PropertyBindingInfo | `{${string}}`;
-
-    /**
-     * Defines a method that can collect the value from the value help UI.
-     */
-    getValueHelpOutput?: Function | PropertyBindingInfo | `{${string}}`;
-
-    /**
-     * Defines a method that provides the order index of the option's group. Used for grouping within the options
-     * list inside a DynamicDateRange's popup.
-     */
-    getGroup?: Function | PropertyBindingInfo | `{${string}}`;
-
-    /**
-     * Defines a method that provides the option's group header text.
-     */
-    getGroupHeader?: Function | PropertyBindingInfo | `{${string}}`;
-
-    /**
-     * Defines a method that formats the option's value to a string. See DynamicDateOption.format.
-     */
-    format?: Function | PropertyBindingInfo | `{${string}}`;
-
-    /**
-     * Defines a method that parses the option's value from a string. See DynamicDateOption.parse.
-     */
-    parse?: Function | PropertyBindingInfo | `{${string}}`;
-
-    /**
-     * Defines a method that calculates an absolute date range from the options relative value. See DynamicDateOption.toDates.
-     */
-    toDates?: Function | PropertyBindingInfo | `{${string}}`;
-
-    /**
-     * Defines a method that controls whether the formatted date range should be concatenated to the formatted
-     * value when displayed.
-     */
-    enhanceFormattedValue?: Function | PropertyBindingInfo | `{${string}}`;
-  }
-}
-
 declare module "sap/m/CustomListItem" {
   import {
     default as ListItemBase,
@@ -16012,6 +15633,8 @@ declare module "sap/m/DatePicker" {
 
   import CalendarWeekNumbering from "sap/ui/core/date/CalendarWeekNumbering";
 
+  import UI5Date from "sap/ui/core/date/UI5Date";
+
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
   import CalendarType from "sap/ui/core/CalendarType";
@@ -16049,45 +15672,14 @@ declare module "sap/m/DatePicker" {
    *
    * The user can enter a date by:
    * 	 - Using the calendar that opens in a popup
-   * 	 - Typing it in directly in the input field
+   * 	 - Typing it directly in the input field
    *
    * On app level, there are two options to provide a date for the `DatePicker` - as a string to the `value`
-   * property or as a JavaScript Date object to the `dateValue` property (only one of these properties should
-   * be used at a time):
+   * property or as a UI5Date or JavaScript Date object to the `dateValue` property (only one of these properties
+   * should be used at a time):
    *
    *
    * 	 - Use the `value` property if you want to bind the `DatePicker` to a model using the `sap.ui.model.type.Date`
-   *
-   * 	 - Use the `value` property if the date is provided as a string from the backend or inside the app (for
-   * 			example, as ABAP type DATS field)
-   * 	 - Use the `dateValue` property if the date is already provided as a JavaScript Date object or you want
-   * 			to work with a JavaScript Date object. Use `dateValue` as a helper property to easily obtain the day,
-   * 			month and year of the chosen date. Although possible to bind it, the recommendation is not to do it.
-   * 			When binding is needed, use `value` property instead
-   *
-   * Formatting:
-   *
-   * All formatting and parsing of dates from and to strings is done using the {@link sap.ui.core.format.DateFormat}.
-   * If a date is entered by typing it into the input field, it must fit to the used date format and locale.
-   *
-   * Supported format options are pattern-based on Unicode LDML Date Format notation. See {@link http://unicode.org/reports/tr35/#Date_Field_Symbol_Table}
-   *
-   * For example, if the `valueFormat` is "yyyy-MM-dd", the `displayFormat` is "MMM d, y", and the used locale
-   * is English, a valid value string is "2015-07-30", which leads to an output of "Jul 30, 2015".
-   *
-   * If no placeholder is set to the `DatePicker`, the used `displayFormat` is displayed as a placeholder.
-   * If another placeholder is needed, it must be set.
-   *
-   * **Note:** If the string does NOT match the `displayFormat` (from user input) or the `valueFormat` (on
-   * app level), the {@link sap.ui.core.format.DateFormat} makes an attempt to parse it based on the locale
-   * settings. For more information, see the respective documentation in the API Reference.
-   *
-   * Responsive behavior:
-   *
-   * The `DatePicker` is smaller in compact mode and provides a touch-friendly size in cozy mode.
-   *
-   * On mobile devices, one tap on the input field opens the `DatePicker` in full screen. To close the window,
-   * the user can select a date (which triggers the close event), or select Cancel.
    */
   export default class DatePicker extends DateTimeField {
     /**
@@ -16476,13 +16068,13 @@ declare module "sap/m/DatePicker" {
       | CalendarWeekNumbering
       | keyof typeof CalendarWeekNumbering;
     /**
-     * The date as JavaScript Date object. This is independent from any formatter.
+     * The date instance. This is independent from any formatter.
      *
      * **Note:** If this property is used, the `value` property should not be changed from the caller.
      *
      * @returns the value of property `dateValue`
      */
-    getDateValue(): Date;
+    getDateValue(): Date | UI5Date;
     /**
      * The date is displayed in the input field using this format. By default, the medium format of the used
      * locale is used.
@@ -16540,7 +16132,8 @@ declare module "sap/m/DatePicker" {
      *
      * Gets current value of property {@link #getMaxDate maxDate}.
      *
-     * Maximum date that can be shown and selected in the `DatePicker`. This must be a JavaScript date object.
+     * Maximum date that can be shown and selected in the `DatePicker`. This must be a UI5Date or JavaScript
+     * Date object.
      *
      * **Note:** If the `maxDate` is set to be before the `minDate`, the `maxDate` and the `minDate` are switched
      * before rendering.
@@ -16553,7 +16146,8 @@ declare module "sap/m/DatePicker" {
      *
      * Gets current value of property {@link #getMinDate minDate}.
      *
-     * Minimum date that can be shown and selected in the `DatePicker`. This must be a JavaScript date object.
+     * Minimum date that can be shown and selected in the `DatePicker`. This must be a UI5Date or JavaScript
+     * Date object.
      *
      * **Note:** If the `minDate` is set to be after the `maxDate`, the `maxDate` and the `minDate` are switched
      * before rendering.
@@ -16824,26 +16418,26 @@ declare module "sap/m/DatePicker" {
       oLegend: ID | CalendarLegend
     ): this;
     /**
-     * Set maximum date that can be shown and selected in the `DatePicker`. This must be a JavaScript date object.
+     * Set maximum date that can be shown and selected in the `DatePicker`. This must be a date instance.
      *
      * @returns Reference to `this` for method chaining
      */
     setMaxDate(
       /**
-       * A JavaScript Date
+       * A date instance
        */
-      oDate: Date
+      oDate: Date | UI5Date
     ): this;
     /**
-     * Set minimum date that can be shown and selected in the `DatePicker`. This must be a JavaScript date object.
+     * Set minimum date that can be shown and selected in the `DatePicker`. This must be a date instance.
      *
      * @returns Reference to `this` for method chaining
      */
     setMinDate(
       /**
-       * A JavaScript Date
+       * A date instance
        */
-      oDate: Date
+      oDate: Date | UI5Date
     ): this;
     /**
      * @SINCE 1.34.1
@@ -16955,7 +16549,8 @@ declare module "sap/m/DatePicker" {
     /**
      * @SINCE 1.38.0
      *
-     * Minimum date that can be shown and selected in the `DatePicker`. This must be a JavaScript date object.
+     * Minimum date that can be shown and selected in the `DatePicker`. This must be a UI5Date or JavaScript
+     * Date object.
      *
      * **Note:** If the `minDate` is set to be after the `maxDate`, the `maxDate` and the `minDate` are switched
      * before rendering.
@@ -16965,7 +16560,8 @@ declare module "sap/m/DatePicker" {
     /**
      * @SINCE 1.38.0
      *
-     * Maximum date that can be shown and selected in the `DatePicker`. This must be a JavaScript date object.
+     * Maximum date that can be shown and selected in the `DatePicker`. This must be a UI5Date or JavaScript
+     * Date object.
      *
      * **Note:** If the `maxDate` is set to be before the `minDate`, the `maxDate` and the `minDate` are switched
      * before rendering.
@@ -17070,6 +16666,8 @@ declare module "sap/m/DateRangeSelection" {
 
   import { AccessibilityInfo } from "sap/ui/core/library";
 
+  import UI5Date from "sap/ui/core/date/UI5Date";
+
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
   import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
@@ -17113,39 +16711,14 @@ declare module "sap/m/DateRangeSelection" {
    *
    * The user can enter a date by:
    * 	 - Using the calendar that opens in a popup
-   * 	 - Typing it in directly in the input field
+   * 	 - Typing it directly in the input field
    *
    * On app level, there are two options to provide a date for the `DateRangeSelection` - date range as a
-   * string to the `value` property or JavaScript Date objects to the `dateValue` and `secondDateValue` properties
-   * (only one of these options should be used at a time):
+   * string to the `value` property or UI5Date/JavaScript Date objects to the `dateValue` and `secondDateValue`
+   * properties (only one of these options should be used at a time):
    *
    *
    * 	 - Use the `value` property if the date range is already provided as a formatted string
-   * 	 - Use the `dateValue` and `secondDateValue` properties if the date range is already provided as JavaScript
-   * 			Date objects or you want to work with JavaScript Date objects
-   *
-   * Formatting:
-   *
-   * All formatting and parsing of dates from and to strings is done using the {@link sap.ui.core.format.DateFormat}.
-   * If a date is entered by typing it into the input field, it must fit to the used date format and locale.
-   *
-   * Supported format options are pattern-based on Unicode LDML Date Format notation. See {@link http://unicode.org/reports/tr35/#Date_Field_Symbol_Table}
-   *
-   * For example, if the `displayFormat` is "MMM d, y", delimiter is "-", and the used locale is English,
-   * a valid value string is "Jul 29, 2015 - Jul 31, 2015" and it is displayed in the same way in the input
-   * field.
-   *
-   * If no placeholder is set to the `DateRangeSelection`, the used `displayFormat` is displayed as a placeholder.
-   * If another placeholder is needed, it must be set.
-   *
-   * **Note:** If the string does NOT match the `displayFormat` (from user input) or the `valueFormat` (on
-   * app level), the {@link sap.ui.core.format.DateFormat} makes an attempt to parse it based on the locale
-   * settings. For more information, see the respective documentation in the API Reference.
-   *
-   * Responsive behavior:
-   *
-   * The `DateRangeSelection` is fully responsive. It is smaller in compact mode and provides a touch-friendly
-   * size in cozy mode.
    */
   export default class DateRangeSelection extends DatePicker {
     /**
@@ -17239,13 +16812,13 @@ declare module "sap/m/DateRangeSelection" {
     /**
      * Getter for property `dateValue`.
      *
-     * The start date of the range as JavaScript Date object. This is independent from any formatter.
+     * The start date of the range as UI5Date or JavaScript Date object. This is independent from any formatter.
      *
      * **Note:** If this property is used, the `value` property should not be changed from the caller.
      *
      * @returns the value of property `dateValue`
      */
-    getDateValue(): Date;
+    getDateValue(): Date | UI5Date;
     /**
      * Gets current value of property {@link #getDelimiter delimiter}.
      *
@@ -17268,13 +16841,13 @@ declare module "sap/m/DateRangeSelection" {
     /**
      * Getter for property `secondDateValue`.
      *
-     * The end date of the range as JavaScript Date object. This is independent from any formatter.
+     * The end date of the range as UI5Date or JavaScript Date object. This is independent from any formatter.
      *
      * **Note:** If this property is used, the `value` property should not be changed from the caller.
      *
      * @returns the value of property `secondDateValue`
      */
-    getSecondDateValue(): Date;
+    getSecondDateValue(): Date | UI5Date;
     /**
      * @deprecated (since 1.22.0) - replaced by `secondDateValue` property
      *
@@ -17282,7 +16855,7 @@ declare module "sap/m/DateRangeSelection" {
      *
      * @returns the end date of the date range
      */
-    getTo(): Date;
+    getTo(): Date | UI5Date;
     /**
      * Getter for property `value`.
      *
@@ -17306,7 +16879,7 @@ declare module "sap/m/DateRangeSelection" {
     /**
      * Setter for property `dateValue`.
      *
-     * The start date of the range as JavaScript Date object. This is independent from any formatter.
+     * The start date of the range as UI5Date or JavaScript Date object. This is independent from any formatter.
      *
      * **Note:** If this property is used, the `value` property should not be changed from the caller.
      *
@@ -17316,7 +16889,7 @@ declare module "sap/m/DateRangeSelection" {
       /**
        * New value for property `dateValue`
        */
-      oDateValue: Date
+      oDateValue: Date | UI5Date
     ): this;
     /**
      * Sets a new value for property {@link #getDelimiter delimiter}.
@@ -17356,36 +16929,38 @@ declare module "sap/m/DateRangeSelection" {
      */
     setFrom(
       /**
-       * A JavaScript Date
+       * A date instance
        */
-      oFrom: Date
+      oFrom: Date | UI5Date
     ): this;
     /**
-     * Set maximum date that can be shown and selected in the `DatePicker`. This must be a JavaScript date object.
+     * Set maximum date that can be shown and selected in the `DatePicker`. This must be a UI5Date or JavaScript
+     * Date object.
      *
      * @returns Reference to `this` for method chaining
      */
     setMaxDate(
       /**
-       * A JavaScript Date
+       * A date instance
        */
-      oDate: Date
+      oDate: Date | UI5Date
     ): this;
     /**
-     * Set minimum date that can be shown and selected in the `DatePicker`. This must be a JavaScript date object.
+     * Set minimum date that can be shown and selected in the `DatePicker`. This must be a UI5Date or JavaScript
+     * Date object.
      *
      * @returns Reference to `this` for method chaining
      */
     setMinDate(
       /**
-       * A JavaScript Date
+       * A date instance
        */
-      oDate: Date
+      oDate: Date | UI5Date
     ): this;
     /**
      * Setter for property `secondDateValue`.
      *
-     * The start date of the range as JavaScript Date object. This is independent from any formatter.
+     * The start date of the range as UI5Date or JavaScript Date object. This is independent from any formatter.
      *
      * **Note:** If this property is used, the `value` property should not be changed from the caller.
      *
@@ -17395,7 +16970,7 @@ declare module "sap/m/DateRangeSelection" {
       /**
        * New value for property `dateValue`
        */
-      oSecondDateValue: Date
+      oSecondDateValue: Date | UI5Date
     ): this;
     /**
      * @deprecated (since 1.22.0) - replaced by `secondDateValue` property
@@ -17406,9 +16981,9 @@ declare module "sap/m/DateRangeSelection" {
      */
     setTo(
       /**
-       * A JavaScript Date
+       * A date instance
        */
-      oTo: Date
+      oTo: Date | UI5Date
     ): this;
     /**
      * Setter for property `value`.
@@ -17450,7 +17025,7 @@ declare module "sap/m/DateRangeSelection" {
     delimiter?: string | PropertyBindingInfo;
 
     /**
-     * The end date of the range as JavaScript Date object. This is independent from any formatter.
+     * The end date of the range as UI5Date or JavaScript Date object. This is independent from any formatter.
      *
      * **Note:** If this property is used, the `value` property should not be changed from the caller.
      */
@@ -17478,6 +17053,8 @@ declare module "sap/m/DateTimeField" {
   import Event from "sap/ui/base/Event";
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
+
+  import UI5Date from "sap/ui/core/date/UI5Date";
 
   import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
 
@@ -17649,8 +17226,8 @@ declare module "sap/m/DateTimeField" {
     /**
      * Gets current value of property {@link #getDateValue dateValue}.
      *
-     * Holds a reference to a JavaScript Date Object. The `value` (string) property will be set according to
-     * it. Alternatively, if the `value` and `valueFormat` pair properties are supplied instead, the `dateValue`
+     * Holds a reference to a UI5Date or JavaScript Date object. The `value` (string) property will be set according
+     * to it. Alternatively, if the `value` and `valueFormat` pair properties are supplied instead, the `dateValue`
      * will be instantiated according to the parsed `value`. Use `dateValue` as a helper property to easily
      * obtain the day, month, year, hours, minutes and seconds of the chosen date and time. Although possible
      * to bind it, the recommendation is not to do it. When binding is needed, use `value` property instead.
@@ -17679,14 +17256,14 @@ declare module "sap/m/DateTimeField" {
      *
      * Gets current value of property {@link #getInitialFocusedDateValue initialFocusedDateValue}.
      *
-     * Holds a reference to a JavaScript Date Object to define the initially focused date/time when the picker
-     * popup is opened.
+     * Holds a reference to a UI5Date or JavaScript Date object to define the initially focused date/time when
+     * the picker popup is opened.
      *
      * **Notes:**
      * 	 - Setting this property does not change the `value` property.
      * 	 - Depending on the context this property is used in ({@link sap.m.TimePicker}, {@link sap.m.DatePicker}
      * 			or {@link sap.m.DateTimePicker}), it takes into account only the time part, only the date part or both
-     * 			parts of the JavaScript Date Object.
+     * 			parts of the UI5Date or JavaScript Date object.
      *
      * @returns Value of property `initialFocusedDateValue`
      */
@@ -17711,15 +17288,15 @@ declare module "sap/m/DateTimeField" {
     /**
      * Setter for property `dateValue`.
      *
-     * The date and time in DateTimeField as JavaScript Date object.
+     * The date and time in DateTimeField as UI5Date or JavaScript Date object.
      *
      * @returns Reference to `this` for method chaining
      */
     setDateValue(
       /**
-       * A JavaScript Date
+       * A date instance
        */
-      oDate: Date
+      oDate: Date | UI5Date
     ): this;
     /**
      * Sets a new value for property {@link #getDisplayFormat displayFormat}.
@@ -17741,14 +17318,14 @@ declare module "sap/m/DateTimeField" {
      *
      * Sets a new value for property {@link #getInitialFocusedDateValue initialFocusedDateValue}.
      *
-     * Holds a reference to a JavaScript Date Object to define the initially focused date/time when the picker
-     * popup is opened.
+     * Holds a reference to a UI5Date or JavaScript Date object to define the initially focused date/time when
+     * the picker popup is opened.
      *
      * **Notes:**
      * 	 - Setting this property does not change the `value` property.
      * 	 - Depending on the context this property is used in ({@link sap.m.TimePicker}, {@link sap.m.DatePicker}
      * 			or {@link sap.m.DateTimePicker}), it takes into account only the time part, only the date part or both
-     * 			parts of the JavaScript Date Object.
+     * 			parts of the UI5Date or JavaScript Date object.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -17789,8 +17366,8 @@ declare module "sap/m/DateTimeField" {
     valueFormat?: string | PropertyBindingInfo;
 
     /**
-     * Holds a reference to a JavaScript Date Object. The `value` (string) property will be set according to
-     * it. Alternatively, if the `value` and `valueFormat` pair properties are supplied instead, the `dateValue`
+     * Holds a reference to a UI5Date or JavaScript Date object. The `value` (string) property will be set according
+     * to it. Alternatively, if the `value` and `valueFormat` pair properties are supplied instead, the `dateValue`
      * will be instantiated according to the parsed `value`. Use `dateValue` as a helper property to easily
      * obtain the day, month, year, hours, minutes and seconds of the chosen date and time. Although possible
      * to bind it, the recommendation is not to do it. When binding is needed, use `value` property instead.
@@ -17800,14 +17377,14 @@ declare module "sap/m/DateTimeField" {
     /**
      * @SINCE 1.54
      *
-     * Holds a reference to a JavaScript Date Object to define the initially focused date/time when the picker
-     * popup is opened.
+     * Holds a reference to a UI5Date or JavaScript Date object to define the initially focused date/time when
+     * the picker popup is opened.
      *
      * **Notes:**
      * 	 - Setting this property does not change the `value` property.
      * 	 - Depending on the context this property is used in ({@link sap.m.TimePicker}, {@link sap.m.DatePicker}
      * 			or {@link sap.m.DateTimePicker}), it takes into account only the time part, only the date part or both
-     * 			parts of the JavaScript Date Object.
+     * 			parts of the UI5Date or JavaScript Date object.
      */
     initialFocusedDateValue?: object | PropertyBindingInfo | `{${string}}`;
 
@@ -18624,6 +18201,8 @@ declare module "sap/m/DateTimePicker" {
 
   import { AccessibilityInfo } from "sap/ui/core/library";
 
+  import UI5Date from "sap/ui/core/date/UI5Date";
+
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
   import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
@@ -18657,41 +18236,11 @@ declare module "sap/m/DateTimePicker" {
    * 	 - Typing it in directly in the input field
    *
    * On app level, there are two options to provide a date for the `DateTimePicker` - as a string to the `value`
-   * property or as a JavaScript Date object to the `dateValue` property (only one of these properties should
-   * be used at a time):
+   * property or as a UI5Date or JavaScript Date object to the `dateValue` property (only one of these properties
+   * should be used at a time):
    *
    *
    * 	 - Use the `value` property if you want to bind the `DateTimePicker` to a model using the `sap.ui.model.type.DateTime`
-   *
-   * 	 - Use the `value` property if the date is provided as a string from the backend or inside the app (for
-   * 			example, as ABAP type DATS field)
-   * 	 - Use the `dateValue` property if the date is already provided as a JavaScript Date object or you want
-   * 			to work with a JavaScript Date object. Use `dateValue` as a helper property to easily obtain the day,
-   * 			month, year, hours, minutes and seconds of the chosen date and time. Although possible to bind it, the
-   * 			recommendation is not to do it. When binding is needed, use `value` property instead
-   *
-   * Formatting:
-   *
-   * All formatting and parsing of dates from and to strings is done using the {@link sap.ui.core.format.DateFormat}.
-   * If a date is entered by typing it into the input field, it must fit to the used date format and locale.
-   *
-   * Supported format options are pattern-based on Unicode LDML Date Format notation. See {@link http://unicode.org/reports/tr35/#Date_Field_Symbol_Table}
-   *
-   * For example, if the `valueFormat` is "yyyy-MM-dd-HH-mm-ss", the `displayFormat` is "MMM d, y, HH:mm:ss",
-   * and the used locale is English, a valid value string is "2015-07-30-10-30-15", which leads to an output
-   * of "Jul 30, 2015, 10:30:15".
-   *
-   * If no placeholder is set to the `DateTimePicker`, the used `displayFormat` is displayed as a placeholder.
-   * If another placeholder is needed, it must be set.
-   *
-   * **Note:** If the string does NOT match the `displayFormat` (from user input) or the `valueFormat` (on
-   * app level), the {@link sap.ui.core.format.DateFormat} makes an attempt to parse it based on the locale
-   * settings. For more information, see the respective documentation in the API Reference.
-   *
-   * Responsive behavior:
-   *
-   * The `DateTimePicker` is responsive and fully adapts to all devices. For larger screens, such as tablet
-   * or desktop, it opens as a popover. For mobile devices, it opens in full screen.
    */
   export default class DateTimePicker extends DatePicker {
     /**
@@ -18772,9 +18321,9 @@ declare module "sap/m/DateTimePicker" {
      *
      * This method should not be used because it could produce unpredictable results. Use `getValue()` instead.
      *
-     * @returns A JavaScript Date
+     * @returns date instance
      */
-    getDateValue(): Date;
+    getDateValue(): Date | UI5Date;
     /**
      * @PROTECTED - DO NOT USE IN APPLICATIONS (only for related classes in the framework)
      *
@@ -18857,28 +18406,28 @@ declare module "sap/m/DateTimePicker" {
      */
     getTimezone(): string;
     /**
-     * Set maximum date that can be shown and selected in the `DateTimePicker`. This must be a JavaScript date
-     * object.
+     * Set maximum date that can be shown and selected in the `DateTimePicker`. This must be a UI5Date or JavaScript
+     * Date object.
      *
      * @returns Reference to `this` for method chaining
      */
     setMaxDate(
       /**
-       * A JavaScript Date
+       * A date instance
        */
-      oDate: Date
+      oDate: Date | UI5Date
     ): this;
     /**
-     * Set minimum date that can be shown and selected in the `DateTimePicker`. This must be a JavaScript date
-     * object.
+     * Set minimum date that can be shown and selected in the `DateTimePicker`. This must be a UI5Date or JavaScript
+     * Date object.
      *
      * @returns Reference to `this` for method chaining
      */
     setMinDate(
       /**
-       * A JavaScript Date
+       * A date instance
        */
-      oDate: Date
+      oDate: Date | UI5Date
     ): this;
     /**
      * @SINCE 1.56
@@ -21149,8 +20698,6 @@ declare module "sap/m/DynamicDate" {
 
   /**
    * @SINCE 1.92
-   * @EXPERIMENTAL (since 1.92) - This class is experimental and provides only limited functionality. Also
-   * the API might be changed in future.
    *
    * This class represents the dynamic date range type. Model values should be in the following format: {
    * operator: "KEY", values: [param1, param2] }. Where the supported parameters are timestamps, month indexes
@@ -21280,9 +20827,6 @@ declare module "sap/m/DynamicDateFormat" {
   import Locale from "sap/ui/core/Locale";
 
   /**
-   * @EXPERIMENTAL (since 1.92) - This class is experimental and provides only limited functionality. Also
-   * the API might be changed in future.
-   *
    * The DynamicDateFormat is a static class for formatting and parsing an array of strings in a locale-sensitive
    * manner according to a set of format options.
    */
@@ -21374,8 +20918,6 @@ declare module "sap/m/DynamicDateOption" {
 
   /**
    * @SINCE 1.92
-   * @EXPERIMENTAL (since 1.92) - This class is experimental and provides only limited functionality. Also
-   * the API might be changed in future.
    *
    * A base type for the options used by the DynamicDateRange control.
    */
@@ -21442,7 +20984,8 @@ declare module "sap/m/DynamicDateOption" {
     static getMetadata(): ElementMetadata;
     /**
      * Creates the option's value help UI. Mainly used for custom scenarios where getValueHelpUITypes is not
-     * enough to define the UI.
+     * enough to define the UI. In custom options, you can create different controls that are used by the user
+     * to input data via interaction.
      *
      * @returns An array with the option's value help UI controls
      */
@@ -21475,7 +21018,8 @@ declare module "sap/m/DynamicDateOption" {
     ): string;
     /**
      * Provides the order index of the option's group. Used for grouping within the options list inside a DynamicDateRange's
-     * popup. Standard options are arranged in 6 groups - from 1 to 6.
+     * popup. Standard options are arranged in 6 groups - from 1 to 6. 1 - Single Dates 2 - Date Ranges 3 -
+     * Weeks 4 - Months 5 - Quarters 6 - Years
      *
      * @returns A group index
      */
@@ -21520,8 +21064,8 @@ declare module "sap/m/DynamicDateOption" {
     /**
      * Defines the UI types of the option. They are used to create predefined UI for the DynamicDateRange's
      * value help dialog corresponding to this option. The types are DynamicDateValueHelpUIType instances. Their
-     * possible values are "date", "daterange", "month", "int". The created UI consists of Calendar or Input
-     * controls.
+     * possible values are "date", "datetime", "daterange", "month", "int". The created UI consists of Calendar
+     * or Input controls.
      *
      * @returns An array with the option's UI types
      */
@@ -21629,6 +21173,8 @@ declare module "sap/m/DynamicDateRange" {
 
   import { ID, ValueState, CSSSize } from "sap/ui/core/library";
 
+  import DynamicDateOption from "sap/m/DynamicDateOption";
+
   import Event from "sap/ui/base/Event";
 
   import CalendarWeekNumbering from "sap/ui/core/date/CalendarWeekNumbering";
@@ -21637,12 +21183,13 @@ declare module "sap/m/DynamicDateRange" {
 
   import { DynamicDateRangeValue } from "sap/m/library";
 
-  import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
+  import {
+    PropertyBindingInfo,
+    AggregationBindingInfo,
+  } from "sap/ui/base/ManagedObject";
 
   /**
    * @SINCE 1.92.0
-   * @EXPERIMENTAL (since 1.92) - This class is experimental and provides only limited functionality. Also
-   * the API might be changed in future.
    *
    * A control base type.
    *
@@ -21659,9 +21206,10 @@ declare module "sap/m/DynamicDateRange" {
    * 			of when you open the application)
    *
    * The `DynamicDateRange` control supports a number of standard options: see {@link sap.m.StandardDynamicDateRangeKeys}.
-   * A custom option could be defined by using the `sap.m.CustomDynamicDateOption` class and appending an
-   * instance of this class into the `sap.m.DynamicDateUtil` options. In order for a specific option to be
-   * used its key should be added into the `options` property of the control. No options are added by default.
+   * A custom option could be defined by extending the `sap.m.DynamicDateOption` class and adding an instance
+   * of this class into the `sap.m.DynamicDateRange` customOptions aggregation. In order for a specific option
+   * to be used its key should be added into the `standardOptions` property of the control. No options are
+   * added by default.
    *
    * Suggestions are available when the user types in the control input field.
    *
@@ -21773,11 +21321,22 @@ declare module "sap/m/DynamicDateRange" {
       vAriaLabelledBy: ID | Control
     ): this;
     /**
+     * Adds some customOption to the aggregation {@link #getCustomOptions customOptions}.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    addCustomOption(
+      /**
+       * The customOption to add; if empty, nothing is inserted
+       */
+      oCustomOption: DynamicDateOption
+    ): this;
+    /**
      * @SINCE 1.92
      *
-     * Appends an option key, identifying an additional option to be used by the control.
+     * Appends an option key, identifying an additional standard option to be used by the control.
      */
-    addOption(
+    addStandardOption(
       /**
        * option key
        */
@@ -21830,6 +21389,12 @@ declare module "sap/m/DynamicDateRange" {
        */
       oListener?: object
     ): this;
+    /**
+     * Destroys all the customOptions in the aggregation {@link #getCustomOptions customOptions}.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    destroyCustomOptions(): this;
     /**
      * Detaches event handler `fnFunction` from the {@link #event:change change} event of this `sap.m.DynamicDateRange`.
      *
@@ -21897,6 +21462,12 @@ declare module "sap/m/DynamicDateRange" {
       | CalendarWeekNumbering
       | keyof typeof CalendarWeekNumbering;
     /**
+     * Gets content of aggregation {@link #getCustomOptions customOptions}.
+     *
+     * Custom options for the `DynamicDateRange`.
+     */
+    getCustomOptions(): DynamicDateOption[];
+    /**
      * @SINCE 1.92
      *
      * Gets current value of property {@link #getEditable editable}.
@@ -21934,17 +21505,6 @@ declare module "sap/m/DynamicDateRange" {
      * @returns Value of property `enableGroupHeaders`
      */
     getEnableGroupHeaders(): boolean;
-    /**
-     * @SINCE 1.92
-     *
-     * Gets current value of property {@link #getFormatter formatter}.
-     *
-     * An instance of sap.m.DynamicDateFormat or a user defined format object with the corresponding formatting
-     * and parsing functionality.
-     *
-     * @returns Value of property `formatter`
-     */
-    getFormatter(): object;
     /**
      * @SINCE 1.105
      *
@@ -21984,23 +21544,16 @@ declare module "sap/m/DynamicDateRange" {
      */
     getName(): string;
     /**
-     * @SINCE 1.92
+     * Gets an option object by its key.
      *
-     * Gets current value of property {@link #getOptions options}.
-     *
-     * Array of standard and custom option keys
-     *
-     * Default value is `["DATE", "TODAY", "YESTERDAY", "TOMORROW", "FIRSTDAYWEEK", "LASTDAYWEEK", "FIRSTDAYMONTH",
-     * "LASTDAYMONTH", "FIRSTDAYQUARTER", "LASTDAYQUARTER", "FIRSTDAYYEAR", "LASTDAYYEAR", "DATERANGE", "DATETIMERANGE",
-     * "FROM", "TO", "FROMDATETIME", "TODATETIME", "YEARTODATE", "DATETOYEAR", "LASTMINUTES", "LASTHOURS", "LASTDAYS",
-     * "LASTWEEKS", "LASTMONTHS", "LASTQUARTERS", "LASTYEARS", "NEXTMINUTES", "NEXTHOURS", "NEXTDAYS", "NEXTWEEKS",
-     * "NEXTMONTHS", "NEXTQUARTERS", "NEXTYEARS", "TODAYFROMTO", "THISWEEK", "LASTWEEK", "NEXTWEEK", "SPECIFICMONTH",
-     * "SPECIFICMONTHINYEAR", "THISMONTH", "LASTMONTH", "NEXTMONTH", "THISQUARTER", "LASTQUARTER", "NEXTQUARTER",
-     * "QUARTER1", "QUARTER2", "QUARTER3", "QUARTER4", "THISYEAR", "LASTYEAR", "NEXTYEAR", "DATETIME"]`.
-     *
-     * @returns Value of property `options`
+     * @returns The option
      */
-    getOptions(): string[];
+    getOption(
+      /**
+       * The option key
+       */
+      sKey: string
+    ): DynamicDateOption;
     /**
      * @SINCE 1.92
      *
@@ -22028,15 +21581,21 @@ declare module "sap/m/DynamicDateRange" {
     /**
      * @SINCE 1.92
      *
-     * Gets current value of property {@link #getValue value}.
+     * Gets current value of property {@link #getStandardOptions standardOptions}.
      *
-     * Defines the control value. The object has two properties 'operator' - a string, the key of a DynamicDateOption
-     * and 'values' - an array of parameters for the same option. The control uses a special wrong-value object,
-     * when the input receives an unrecognized string - { operator: "PARSEERROR", values: [...]}
+     * Array of standard option keys
      *
-     * @returns Value of property `value`
+     * Default value is `["DATE", "TODAY", "YESTERDAY", "TOMORROW", "FIRSTDAYWEEK", "LASTDAYWEEK", "FIRSTDAYMONTH",
+     * "LASTDAYMONTH", "FIRSTDAYQUARTER", "LASTDAYQUARTER", "FIRSTDAYYEAR", "LASTDAYYEAR", "DATERANGE", "DATETIMERANGE",
+     * "FROM", "TO", "FROMDATETIME", "TODATETIME", "YEARTODATE", "DATETOYEAR", "LASTMINUTES", "LASTHOURS", "LASTDAYS",
+     * "LASTWEEKS", "LASTMONTHS", "LASTQUARTERS", "LASTYEARS", "NEXTMINUTES", "NEXTHOURS", "NEXTDAYS", "NEXTWEEKS",
+     * "NEXTMONTHS", "NEXTQUARTERS", "NEXTYEARS", "TODAYFROMTO", "THISWEEK", "LASTWEEK", "NEXTWEEK", "SPECIFICMONTH",
+     * "SPECIFICMONTHINYEAR", "THISMONTH", "LASTMONTH", "NEXTMONTH", "THISQUARTER", "LASTQUARTER", "NEXTQUARTER",
+     * "QUARTER1", "QUARTER2", "QUARTER3", "QUARTER4", "THISYEAR", "LASTYEAR", "NEXTYEAR", "DATETIME"]`.
+     *
+     * @returns Value of property `standardOptions`
      */
-    getValue(): object;
+    getStandardOptions(): string[];
     /**
      * @SINCE 1.92
      *
@@ -22070,6 +21629,35 @@ declare module "sap/m/DynamicDateRange" {
      * @returns Value of property `width`
      */
     getWidth(): CSSSize;
+    /**
+     * Checks for the provided `sap.m.DynamicDateOption` in the aggregation {@link #getCustomOptions customOptions}.
+     * and returns its index if found or -1 otherwise.
+     *
+     * @returns The index of the provided control in the aggregation if found, or -1 otherwise
+     */
+    indexOfCustomOption(
+      /**
+       * The customOption whose index is looked for
+       */
+      oCustomOption: DynamicDateOption
+    ): int;
+    /**
+     * Inserts a customOption into the aggregation {@link #getCustomOptions customOptions}.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    insertCustomOption(
+      /**
+       * The customOption to insert; if empty, nothing is inserted
+       */
+      oCustomOption: DynamicDateOption,
+      /**
+       * The `0`-based index the customOption should be inserted at; for a negative value of `iIndex`, the customOption
+       * is inserted at position 0; for a value greater than the current size of the aggregation, the customOption
+       * is inserted at the last position
+       */
+      iIndex: int
+    ): this;
     /**
      * @SINCE 1.92
      *
@@ -22120,6 +21708,14 @@ declare module "sap/m/DynamicDateRange" {
      */
     removeAllAriaLabelledBy(): ID[];
     /**
+     * Removes all the controls from the aggregation {@link #getCustomOptions customOptions}.
+     *
+     * Additionally, it unregisters them from the hosting UIArea.
+     *
+     * @returns An array of the removed elements (might be empty)
+     */
+    removeAllCustomOptions(): DynamicDateOption[];
+    /**
      * @SINCE 1.92
      *
      * Removes an ariaDescribedBy from the association named {@link #getAriaDescribedBy ariaDescribedBy}.
@@ -22145,6 +21741,17 @@ declare module "sap/m/DynamicDateRange" {
        */
       vAriaLabelledBy: int | ID | Control
     ): ID | null;
+    /**
+     * Removes a customOption from the aggregation {@link #getCustomOptions customOptions}.
+     *
+     * @returns The removed customOption or `null`
+     */
+    removeCustomOption(
+      /**
+       * The customOption to remove or its index or id
+       */
+      vCustomOption: int | string | DynamicDateOption
+    ): DynamicDateOption | null;
     /**
      * @SINCE 1.111.0
      *
@@ -22225,24 +21832,6 @@ declare module "sap/m/DynamicDateRange" {
       bEnableGroupHeaders?: boolean
     ): this;
     /**
-     * @SINCE 1.92
-     *
-     * Sets a new value for property {@link #getFormatter formatter}.
-     *
-     * An instance of sap.m.DynamicDateFormat or a user defined format object with the corresponding formatting
-     * and parsing functionality.
-     *
-     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    setFormatter(
-      /**
-       * New value for property `formatter`
-       */
-      oFormatter: object
-    ): this;
-    /**
      * @SINCE 1.105
      *
      * Sets a new value for property {@link #getHideInput hideInput}.
@@ -22289,31 +21878,6 @@ declare module "sap/m/DynamicDateRange" {
     /**
      * @SINCE 1.92
      *
-     * Sets a new value for property {@link #getOptions options}.
-     *
-     * Array of standard and custom option keys
-     *
-     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
-     *
-     * Default value is `["DATE", "TODAY", "YESTERDAY", "TOMORROW", "FIRSTDAYWEEK", "LASTDAYWEEK", "FIRSTDAYMONTH",
-     * "LASTDAYMONTH", "FIRSTDAYQUARTER", "LASTDAYQUARTER", "FIRSTDAYYEAR", "LASTDAYYEAR", "DATERANGE", "DATETIMERANGE",
-     * "FROM", "TO", "FROMDATETIME", "TODATETIME", "YEARTODATE", "DATETOYEAR", "LASTMINUTES", "LASTHOURS", "LASTDAYS",
-     * "LASTWEEKS", "LASTMONTHS", "LASTQUARTERS", "LASTYEARS", "NEXTMINUTES", "NEXTHOURS", "NEXTDAYS", "NEXTWEEKS",
-     * "NEXTMONTHS", "NEXTQUARTERS", "NEXTYEARS", "TODAYFROMTO", "THISWEEK", "LASTWEEK", "NEXTWEEK", "SPECIFICMONTH",
-     * "SPECIFICMONTHINYEAR", "THISMONTH", "LASTMONTH", "NEXTMONTH", "THISQUARTER", "LASTQUARTER", "NEXTQUARTER",
-     * "QUARTER1", "QUARTER2", "QUARTER3", "QUARTER4", "THISYEAR", "LASTYEAR", "NEXTYEAR", "DATETIME"]`.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    setOptions(
-      /**
-       * New value for property `options`
-       */
-      sOptions?: string[]
-    ): this;
-    /**
-     * @SINCE 1.92
-     *
      * Sets a new value for property {@link #getPlaceholder placeholder}.
      *
      * Defines a short hint intended to aid the user with data entry when the control has no value.
@@ -22348,6 +21912,31 @@ declare module "sap/m/DynamicDateRange" {
        * New value for property `required`
        */
       bRequired?: boolean
+    ): this;
+    /**
+     * @SINCE 1.92
+     *
+     * Sets a new value for property {@link #getStandardOptions standardOptions}.
+     *
+     * Array of standard option keys
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `["DATE", "TODAY", "YESTERDAY", "TOMORROW", "FIRSTDAYWEEK", "LASTDAYWEEK", "FIRSTDAYMONTH",
+     * "LASTDAYMONTH", "FIRSTDAYQUARTER", "LASTDAYQUARTER", "FIRSTDAYYEAR", "LASTDAYYEAR", "DATERANGE", "DATETIMERANGE",
+     * "FROM", "TO", "FROMDATETIME", "TODATETIME", "YEARTODATE", "DATETOYEAR", "LASTMINUTES", "LASTHOURS", "LASTDAYS",
+     * "LASTWEEKS", "LASTMONTHS", "LASTQUARTERS", "LASTYEARS", "NEXTMINUTES", "NEXTHOURS", "NEXTDAYS", "NEXTWEEKS",
+     * "NEXTMONTHS", "NEXTQUARTERS", "NEXTYEARS", "TODAYFROMTO", "THISWEEK", "LASTWEEK", "NEXTWEEK", "SPECIFICMONTH",
+     * "SPECIFICMONTHINYEAR", "THISMONTH", "LASTMONTH", "NEXTMONTH", "THISQUARTER", "LASTQUARTER", "NEXTQUARTER",
+     * "QUARTER1", "QUARTER2", "QUARTER3", "QUARTER4", "THISYEAR", "LASTYEAR", "NEXTYEAR", "DATETIME"]`.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setStandardOptions(
+      /**
+       * New value for property `standardOptions`
+       */
+      sStandardOptions?: string[]
     ): this;
     /**
      * @SINCE 1.92
@@ -22403,6 +21992,17 @@ declare module "sap/m/DynamicDateRange" {
        */
       sWidth?: CSSSize
     ): this;
+    /**
+     * Calculates a date range from a provided object in the format of the DynamicDateRange's value.
+     *
+     * @returns An array of two date objects - start and end date
+     */
+    toDates(
+      /**
+       * The provided value
+       */
+      oValue: string
+    ): /* was: sap.ui.core.date.UniversalDate */ any[];
   }
 
   export interface $DynamicDateRangeSettings extends $ControlSettings {
@@ -22497,9 +22097,9 @@ declare module "sap/m/DynamicDateRange" {
     /**
      * @SINCE 1.92
      *
-     * Array of standard and custom option keys
+     * Array of standard option keys
      */
-    options?: string[] | PropertyBindingInfo | `{${string}}`;
+    standardOptions?: string[] | PropertyBindingInfo | `{${string}}`;
 
     /**
      * @SINCE 1.105
@@ -22525,6 +22125,15 @@ declare module "sap/m/DynamicDateRange" {
     calendarWeekNumbering?:
       | (CalendarWeekNumbering | keyof typeof CalendarWeekNumbering)
       | PropertyBindingInfo
+      | `{${string}}`;
+
+    /**
+     * Custom options for the `DynamicDateRange`.
+     */
+    customOptions?:
+      | DynamicDateOption[]
+      | DynamicDateOption
+      | AggregationBindingInfo
       | `{${string}}`;
 
     /**
@@ -22557,8 +22166,7 @@ declare module "sap/m/DynamicDateUtil" {
   import { DynamicDateRangeValue } from "sap/m/library";
 
   /**
-   * @EXPERIMENTAL (since 1.92) - This class is experimental and provides only limited functionality. Also
-   * the API might be changed in future.
+   * @PROTECTED - DO NOT USE IN APPLICATIONS (only for related classes in the framework)
    *
    * The DynamicDateUtil is a utility class for working with the DynamicDateOption instances.
    */
@@ -22654,8 +22262,6 @@ declare module "sap/m/DynamicDateValueHelpUIType" {
 
   /**
    * @SINCE 1.92
-   * @EXPERIMENTAL (since 1.92) - This class is experimental and provides only limited functionality. Also
-   * the API might be changed in future.
    *
    * A class that describes the predefined value help UI type of DynamicDateRange options.
    */
@@ -28606,9 +28212,10 @@ declare module "sap/m/FormattedText" {
      * 	 - `dd`
      * 	 - `ul`
      * 	 - `ol`
-     * 	 - `li`  `class, style, dir,` and `target` attributes are allowed. If `target` is not set, links
-     * 			open in a new window by default. Only safe `href` attributes can be used. See {@link module:sap/base/security/URLListValidator
-     * 			URLListValidator}.
+     * 	 - `li`  `style, dir` and `target` attributes are allowed. The `class` attribute is allowed,
+     * 			but its value is sanitized to contain only supported CSS classes, see {@link topic:91a4946b0dcf4356aaaedc4e502864f4
+     * 			List of Supported CSS Classes}. If `target` is not set, links open in a new window by default. Only
+     * 			safe `href` attributes can be used. See {@link module:sap/base/security/URLListValidator URLListValidator}.
      *
      * **Note:** Keep in mind that not supported HTML tags and the content nested inside them are both not rendered
      * by the control.
@@ -28863,9 +28470,10 @@ declare module "sap/m/FormattedText" {
      * 	 - `dd`
      * 	 - `ul`
      * 	 - `ol`
-     * 	 - `li`  `class, style, dir,` and `target` attributes are allowed. If `target` is not set, links
-     * 			open in a new window by default. Only safe `href` attributes can be used. See {@link module:sap/base/security/URLListValidator
-     * 			URLListValidator}.
+     * 	 - `li`  `style, dir` and `target` attributes are allowed. The `class` attribute is allowed,
+     * 			but its value is sanitized to contain only supported CSS classes, see {@link topic:91a4946b0dcf4356aaaedc4e502864f4
+     * 			List of Supported CSS Classes}. If `target` is not set, links open in a new window by default. Only
+     * 			safe `href` attributes can be used. See {@link module:sap/base/security/URLListValidator URLListValidator}.
      *
      * **Note:** Keep in mind that not supported HTML tags and the content nested inside them are both not rendered
      * by the control.
@@ -77935,6 +77543,8 @@ declare module "sap/m/PlanningCalendar" {
 
   import CalendarWeekNumbering from "sap/ui/core/date/CalendarWeekNumbering";
 
+  import UI5Date from "sap/ui/core/date/UI5Date";
+
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
   import CalendarType from "sap/ui/core/CalendarType";
@@ -78585,11 +78195,11 @@ declare module "sap/m/PlanningCalendar" {
        */
       mParameters?: {
         /**
-         * Start date of the selected interval, as a JavaScript date object.
+         * Start date of the selected interval, as a UI5Date or JavaScript Date object.
          */
         startDate?: object;
         /**
-         * Interval end date as a JavaScript date object.
+         * Interval end date as a UI5Date or JavaScript Date object.
          */
         endDate?: object;
         /**
@@ -78780,9 +78390,9 @@ declare module "sap/m/PlanningCalendar" {
      *
      * Getter for the end point in time of the shown interval
      *
-     * @returns JavaScript date object with the end date
+     * @returns date instance with the end date
      */
-    getEndDate(): Date;
+    getEndDate(): Date | UI5Date;
     /**
      * @SINCE 1.94
      *
@@ -78838,7 +78448,7 @@ declare module "sap/m/PlanningCalendar" {
      * Gets current value of property {@link #getMaxDate maxDate}.
      *
      * Defines the maximum date that can be displayed and selected in the `PlanningCalendar`. This must be a
-     * JavaScript date object.
+     * UI5Date or JavaScript Date object.
      *
      * **Note:** If the `maxDate` is set to be before the current `minDate`, the `minDate` is set to the first
      * date of the month in which the `maxDate` belongs.
@@ -78852,7 +78462,7 @@ declare module "sap/m/PlanningCalendar" {
      * Gets current value of property {@link #getMinDate minDate}.
      *
      * Defines the minimum date that can be displayed and selected in the `PlanningCalendar`. This must be a
-     * JavaScript date object.
+     * UI5Date or JavaScript Date object.
      *
      * **Note:** If the `minDate` is set to be after the current `maxDate`, the `maxDate` is set to the last
      * date of the month in which the `minDate` belongs.
@@ -79013,7 +78623,8 @@ declare module "sap/m/PlanningCalendar" {
     /**
      * Gets current value of property {@link #getStartDate startDate}.
      *
-     * Determines the start date of the row, as a JavaScript date object. The current date is used as default.
+     * Determines the start date of the row, as a UI5Date or JavaScript Date object. The current date is used
+     * as default.
      *
      * @returns Value of property `startDate`
      */
@@ -79538,28 +79149,28 @@ declare module "sap/m/PlanningCalendar" {
       oLegend: ID | CalendarLegend
     ): this;
     /**
-     * Set maximum date that can be shown and selected in the `PlanningCalendar`. This must be a JavaScript
-     * date object.
+     * Set maximum date that can be shown and selected in the `PlanningCalendar`. This must be a UI5Date or
+     * JavaScript Date object.
      *
      * @returns Reference to `this` for method chaining
      */
     setMaxDate(
       /**
-       * A JavaScript Date
+       * A date instance
        */
-      oDate: Date
+      oDate: Date | UI5Date
     ): this;
     /**
-     * Set minimum date that can be shown and selected in the `PlanningCalendar`. This must be a JavaScript
-     * date object.
+     * Set minimum date that can be shown and selected in the `PlanningCalendar`. This must be a UI5Date or
+     * JavaScript Date object.
      *
      * @returns Reference to `this` for method chaining
      */
     setMinDate(
       /**
-       * A JavaScript Date
+       * A date instance
        */
-      oDate: Date
+      oDate: Date | UI5Date
     ): this;
     /**
      * @SINCE 1.97
@@ -79807,7 +79418,8 @@ declare module "sap/m/PlanningCalendar" {
 
   export interface $PlanningCalendarSettings extends $ControlSettings {
     /**
-     * Determines the start date of the row, as a JavaScript date object. The current date is used as default.
+     * Determines the start date of the row, as a UI5Date or JavaScript Date object. The current date is used
+     * as default.
      */
     startDate?: object | PropertyBindingInfo | `{${string}}`;
 
@@ -79934,7 +79546,7 @@ declare module "sap/m/PlanningCalendar" {
      * @SINCE 1.38.0
      *
      * Defines the minimum date that can be displayed and selected in the `PlanningCalendar`. This must be a
-     * JavaScript date object.
+     * UI5Date or JavaScript Date object.
      *
      * **Note:** If the `minDate` is set to be after the current `maxDate`, the `maxDate` is set to the last
      * date of the month in which the `minDate` belongs.
@@ -79945,7 +79557,7 @@ declare module "sap/m/PlanningCalendar" {
      * @SINCE 1.38.0
      *
      * Defines the maximum date that can be displayed and selected in the `PlanningCalendar`. This must be a
-     * JavaScript date object.
+     * UI5Date or JavaScript Date object.
      *
      * **Note:** If the `maxDate` is set to be before the current `minDate`, the `minDate` is set to the first
      * date of the month in which the `maxDate` belongs.
@@ -80865,11 +80477,11 @@ declare module "sap/m/PlanningCalendarRow" {
        */
       mParameters?: {
         /**
-         * Start date of the created appointment, as a JavaScript date object.
+         * Start date of the created appointment, as a UI5Date or JavaScript Date object.
          */
         startDate?: object;
         /**
-         * End date of the created appointment, as a JavaScript date object.
+         * End date of the created appointment, as a UI5Date or JavaScript Date object.
          */
         endDate?: object;
         /**
@@ -80899,11 +80511,11 @@ declare module "sap/m/PlanningCalendarRow" {
          */
         appointment?: CalendarAppointment;
         /**
-         * Start date of the dropped appointment, as a JavaScript date object.
+         * Start date of the dropped appointment, as a UI5Date or JavaScript Date object.
          */
         startDate?: object;
         /**
-         * Dropped appointment end date as a JavaScript date object.
+         * Dropped appointment end date as a UI5Date or JavaScript Date object.
          */
         endDate?: object;
         /**
@@ -80930,11 +80542,11 @@ declare module "sap/m/PlanningCalendarRow" {
          */
         appointment?: CalendarAppointment;
         /**
-         * Start date of the dropped appointment, as a JavaScript date object.
+         * Start date of the dropped appointment, as a UI5Date or JavaScript Date object.
          */
         startDate?: object;
         /**
-         * Dropped appointment end date as a JavaScript date object.
+         * Dropped appointment end date as a UI5Date or JavaScript Date object.
          */
         endDate?: object;
         /**
@@ -80965,11 +80577,11 @@ declare module "sap/m/PlanningCalendarRow" {
          */
         appointment?: CalendarAppointment;
         /**
-         * Start date of the resized appointment, as a JavaScript date object.
+         * Start date of the resized appointment, as a UI5Date or JavaScript Date object.
          */
         startDate?: object;
         /**
-         * End date of the resized appointment, as a JavaScript date object.
+         * End date of the resized appointment, as a UI5Date or JavaScript Date object.
          */
         endDate?: object;
       }
@@ -81020,7 +80632,7 @@ declare module "sap/m/PlanningCalendarRow" {
      * Hours:
      *  For views where the displayed intervals are hours, the placeholder snaps on every interval of 30 minutes.
      * After the appointment is dropped, the {@link #event:appointmentDrop appointmentDrop} event is fired,
-     * containing the new start and end JavaScript date objects.
+     * containing the new start and end UI5Date or JavaScript Date objects.
      *  For example, an appointment with start date "Nov 13 2017 12:17:00" and end date "Nov 13 2017 12:45:30"
      * lasts for 27 minutes and 30 seconds. After dragging and dropping to a new time, the possible new start
      * date has time that is either "hh:00:00" or "hh:30:00" because of the placeholder that can snap on every
@@ -81030,12 +80642,14 @@ declare module "sap/m/PlanningCalendarRow" {
      * Days:
      *  For views where intervals are days, the placeholder highlights the whole day and after the appointment
      * is dropped the {@link #event:appointmentDrop appointmentDrop} event is fired. The event contains the
-     * new start and end JavaScript date objects with changed date but the original time (hh:mm:ss) is preserved.
+     * new start and end UI5Date or JavaScript Date objects with changed date but the original time (hh:mm:ss)
+     * is preserved.
      *
      * Months:
      *  For views where intervals are months, the placeholder highlights the whole month and after the appointment
      * is dropped the {@link #event:appointmentDrop appointmentDrop} event is fired. The event contains the
-     * new start and end JavaScript date objects with changed month but the original date and time is preserved.
+     * new start and end UI5Date or JavaScript Date objects with changed month but the original date and time
+     * is preserved.
      *
      * **Note:** In "One month" view, the appointments are not draggable on small screen (as there they are
      * displayed as a list below the dates). Group appointments are also not draggable.
@@ -81058,15 +80672,15 @@ declare module "sap/m/PlanningCalendarRow" {
      *
      * Hours: For views where the displayed intervals are hours, the appointment snaps on every interval of
      * 30 minutes. After the resize is finished, the {@link #event:appointmentResize appointmentResize} event
-     * is fired, containing the new start and end JavaScript date objects.
+     * is fired, containing the new start and end UI5Date or JavaScript Date objects.
      *
      * Days: For views where intervals are days, the appointment snaps to the end of the day. After the resize
      * is finished, the {@link #event:appointmentResize appointmentResize} event is fired, containing the new
-     * start and end JavaScript date objects. The `endDate` time is changed to 00:00:00
+     * start and end UI5Date or JavaScript Date objects. The `endDate` time is changed to 00:00:00
      *
      * Months: For views where intervals are months, the appointment snaps to the end of the month. The {@link
-     * #event:appointmentResize appointmentResize} event is fired, containing the new start and end JavaScript
-     * date objects. The `endDate` is set to the 00:00:00 and first day of the following month.
+     * #event:appointmentResize appointmentResize} event is fired, containing the new start and end UI5Date
+     * or JavaScript Date objects. The `endDate` is set to the 00:00:00 and first day of the following month.
      *
      * **Notes:** In "One month" view, the appointments are not resizable on small screen (as there they are
      * displayed as a list below the dates). Group appointments are also not resizable
@@ -81452,7 +81066,7 @@ declare module "sap/m/PlanningCalendarRow" {
      * Hours:
      *  For views where the displayed intervals are hours, the placeholder snaps on every interval of 30 minutes.
      * After the appointment is dropped, the {@link #event:appointmentDrop appointmentDrop} event is fired,
-     * containing the new start and end JavaScript date objects.
+     * containing the new start and end UI5Date or JavaScript Date objects.
      *  For example, an appointment with start date "Nov 13 2017 12:17:00" and end date "Nov 13 2017 12:45:30"
      * lasts for 27 minutes and 30 seconds. After dragging and dropping to a new time, the possible new start
      * date has time that is either "hh:00:00" or "hh:30:00" because of the placeholder that can snap on every
@@ -81462,12 +81076,14 @@ declare module "sap/m/PlanningCalendarRow" {
      * Days:
      *  For views where intervals are days, the placeholder highlights the whole day and after the appointment
      * is dropped the {@link #event:appointmentDrop appointmentDrop} event is fired. The event contains the
-     * new start and end JavaScript date objects with changed date but the original time (hh:mm:ss) is preserved.
+     * new start and end UI5Date or JavaScript Date objects with changed date but the original time (hh:mm:ss)
+     * is preserved.
      *
      * Months:
      *  For views where intervals are months, the placeholder highlights the whole month and after the appointment
      * is dropped the {@link #event:appointmentDrop appointmentDrop} event is fired. The event contains the
-     * new start and end JavaScript date objects with changed month but the original date and time is preserved.
+     * new start and end UI5Date or JavaScript Date objects with changed month but the original date and time
+     * is preserved.
      *
      * **Note:** In "One month" view, the appointments are not draggable on small screen (as there they are
      * displayed as a list below the dates). Group appointments are also not draggable.
@@ -81497,15 +81113,15 @@ declare module "sap/m/PlanningCalendarRow" {
      *
      * Hours: For views where the displayed intervals are hours, the appointment snaps on every interval of
      * 30 minutes. After the resize is finished, the {@link #event:appointmentResize appointmentResize} event
-     * is fired, containing the new start and end JavaScript date objects.
+     * is fired, containing the new start and end UI5Date or JavaScript Date objects.
      *
      * Days: For views where intervals are days, the appointment snaps to the end of the day. After the resize
      * is finished, the {@link #event:appointmentResize appointmentResize} event is fired, containing the new
-     * start and end JavaScript date objects. The `endDate` time is changed to 00:00:00
+     * start and end UI5Date or JavaScript Date objects. The `endDate` time is changed to 00:00:00
      *
      * Months: For views where intervals are months, the appointment snaps to the end of the month. The {@link
-     * #event:appointmentResize appointmentResize} event is fired, containing the new start and end JavaScript
-     * date objects. The `endDate` is set to the 00:00:00 and first day of the following month.
+     * #event:appointmentResize appointmentResize} event is fired, containing the new start and end UI5Date
+     * or JavaScript Date objects. The `endDate` is set to the 00:00:00 and first day of the following month.
      *
      * **Notes:** In "One month" view, the appointments are not resizable on small screen (as there they are
      * displayed as a list below the dates). Group appointments are also not resizable
@@ -81724,7 +81340,7 @@ declare module "sap/m/PlanningCalendarRow" {
      * Hours:
      *  For views where the displayed intervals are hours, the placeholder snaps on every interval of 30 minutes.
      * After the appointment is dropped, the {@link #event:appointmentDrop appointmentDrop} event is fired,
-     * containing the new start and end JavaScript date objects.
+     * containing the new start and end UI5Date or JavaScript Date objects.
      *  For example, an appointment with start date "Nov 13 2017 12:17:00" and end date "Nov 13 2017 12:45:30"
      * lasts for 27 minutes and 30 seconds. After dragging and dropping to a new time, the possible new start
      * date has time that is either "hh:00:00" or "hh:30:00" because of the placeholder that can snap on every
@@ -81734,12 +81350,14 @@ declare module "sap/m/PlanningCalendarRow" {
      * Days:
      *  For views where intervals are days, the placeholder highlights the whole day and after the appointment
      * is dropped the {@link #event:appointmentDrop appointmentDrop} event is fired. The event contains the
-     * new start and end JavaScript date objects with changed date but the original time (hh:mm:ss) is preserved.
+     * new start and end UI5Date or JavaScript Date objects with changed date but the original time (hh:mm:ss)
+     * is preserved.
      *
      * Months:
      *  For views where intervals are months, the placeholder highlights the whole month and after the appointment
      * is dropped the {@link #event:appointmentDrop appointmentDrop} event is fired. The event contains the
-     * new start and end JavaScript date objects with changed month but the original date and time is preserved.
+     * new start and end UI5Date or JavaScript Date objects with changed month but the original date and time
+     * is preserved.
      *
      * **Note:** In "One month" view, the appointments are not draggable on small screen (as there they are
      * displayed as a list below the dates). Group appointments are also not draggable.
@@ -81760,15 +81378,15 @@ declare module "sap/m/PlanningCalendarRow" {
      *
      * Hours: For views where the displayed intervals are hours, the appointment snaps on every interval of
      * 30 minutes. After the resize is finished, the {@link #event:appointmentResize appointmentResize} event
-     * is fired, containing the new start and end JavaScript date objects.
+     * is fired, containing the new start and end UI5Date or JavaScript Date objects.
      *
      * Days: For views where intervals are days, the appointment snaps to the end of the day. After the resize
      * is finished, the {@link #event:appointmentResize appointmentResize} event is fired, containing the new
-     * start and end JavaScript date objects. The `endDate` time is changed to 00:00:00
+     * start and end UI5Date or JavaScript Date objects. The `endDate` time is changed to 00:00:00
      *
      * Months: For views where intervals are months, the appointment snaps to the end of the month. The {@link
-     * #event:appointmentResize appointmentResize} event is fired, containing the new start and end JavaScript
-     * date objects. The `endDate` is set to the 00:00:00 and first day of the following month.
+     * #event:appointmentResize appointmentResize} event is fired, containing the new start and end UI5Date
+     * or JavaScript Date objects. The `endDate` is set to the 00:00:00 and first day of the following month.
      *
      * **Notes:** In "One month" view, the appointments are not resizable on small screen (as there they are
      * displayed as a list below the dates). Group appointments are also not resizable
@@ -82589,6 +82207,8 @@ declare module "sap/m/plugins/CopyProvider" {
 
   import Event from "sap/ui/base/Event";
 
+  import OverflowToolbarButton from "sap/m/OverflowToolbarButton";
+
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
   import Context from "sap/ui/model/Context";
@@ -82782,6 +82402,20 @@ declare module "sap/m/plugins/CopyProvider" {
       }
     ): boolean;
     /**
+     * @SINCE 1.114
+     *
+     * Creates and returns a Copy button that can be used to trigger a copy action, for example, from the table
+     * toolbar.
+     *
+     * @returns The button instance
+     */
+    getCopyButton(
+      /**
+       * The settings of the button control
+       */
+      mSettings?: object
+    ): OverflowToolbarButton;
+    /**
      * Gets current value of property {@link #getCopySparse copySparse}.
      *
      * Determines whether unselected rows that are located between the selected rows are copied to the clipboard
@@ -82839,6 +82473,18 @@ declare module "sap/m/plugins/CopyProvider" {
      * @returns Two-dimensional extracted data from the selection.
      */
     getSelectionData(): any[][];
+    /**
+     * @SINCE 1.114
+     *
+     * Gets current value of property {@link #getVisible visible}.
+     *
+     * Defines the visibility of the Copy button created with the {@link #getCopyButton} API.
+     *
+     * Default value is `true`.
+     *
+     * @returns Value of property `visible`
+     */
+    getVisible(): boolean;
     /**
      * Sets a new value for property {@link #getCopySparse copySparse}.
      *
@@ -82910,6 +82556,25 @@ declare module "sap/m/plugins/CopyProvider" {
        */
       fnExtractData: Function
     ): this;
+    /**
+     * @SINCE 1.114
+     *
+     * Sets a new value for property {@link #getVisible visible}.
+     *
+     * Defines the visibility of the Copy button created with the {@link #getCopyButton} API.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `true`.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setVisible(
+      /**
+       * New value for property `visible`
+       */
+      bVisible?: boolean
+    ): this;
   }
   /**
    * Callback function to exclude certain contexts from being copied to the clipboard.
@@ -82968,6 +82633,13 @@ declare module "sap/m/plugins/CopyProvider" {
      * Return `true` to exclude the context, `false` otherwise.
      */
     excludeContext?: Function | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * @SINCE 1.114
+     *
+     * Defines the visibility of the Copy button created with the {@link #getCopyButton} API.
+     */
+    visible?: boolean | PropertyBindingInfo | `{${string}}`;
 
     /**
      * This event is fired if there is a selection, and the user triggers the copy action.
@@ -93990,6 +93662,10 @@ declare module "sap/m/SearchField" {
          * Indicates if the user pressed the clear icon.
          */
         clearButtonPressed?: boolean;
+        /**
+         * Indicates if the user pressed the search button.
+         */
+        searchButtonPressed?: boolean;
       }
     ): this;
     /**
@@ -109854,8 +109530,6 @@ declare module "sap/m/SinglePlanningCalendar" {
 
   import CalendarAppointment from "sap/ui/unified/CalendarAppointment";
 
-  import DateRange from "sap/ui/unified/DateRange";
-
   import DateTypeRange from "sap/ui/unified/DateTypeRange";
 
   import SinglePlanningCalendarView from "sap/m/SinglePlanningCalendarView";
@@ -109873,7 +109547,11 @@ declare module "sap/m/SinglePlanningCalendar" {
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
+  import DateRange from "sap/ui/unified/DateRange";
+
   import PlanningCalendarLegend from "sap/m/PlanningCalendarLegend";
+
+  import UI5Date from "sap/ui/core/date/UI5Date";
 
   import {
     PropertyBindingInfo,
@@ -110000,15 +109678,15 @@ declare module "sap/m/SinglePlanningCalendar" {
       oAppointment: CalendarAppointment
     ): this;
     /**
-     * Adds some selectedDate to the aggregation {@link #getSelectedDates selectedDates}.
+     * Adds a selected date to the grid.
      *
-     * @returns Reference to `this` in order to allow method chaining
+     * @returns Reference to `this` for method chaining
      */
     addSelectedDate(
       /**
-       * The selectedDate to add; if empty, nothing is inserted
+       * A DateRange object
        */
-      oSelectedDate: DateRange
+      oSelectedDate: object
     ): this;
     /**
      * @SINCE 1.66
@@ -110689,11 +110367,11 @@ declare module "sap/m/SinglePlanningCalendar" {
        */
       mParameters?: {
         /**
-         * Start date of the created appointment, as a JavaScript date object.
+         * Start date of the created appointment, as a UI5Date or JavaScript Date object.
          */
         startDate?: object;
         /**
-         * End date of the created appointment, as a JavaScript date object.
+         * End date of the created appointment, as a UI5Date or JavaScript Date object.
          */
         endDate?: object;
       }
@@ -110716,11 +110394,11 @@ declare module "sap/m/SinglePlanningCalendar" {
          */
         appointment?: CalendarAppointment;
         /**
-         * Start date of the dropped appointment, as a JavaScript date object.
+         * Start date of the dropped appointment, as a UI5Date or JavaScript Date object.
          */
         startDate?: object;
         /**
-         * Dropped appointment end date as a JavaScript date object.
+         * Dropped appointment end date as a UI5Date or JavaScript Date object.
          */
         endDate?: object;
         /**
@@ -110747,11 +110425,11 @@ declare module "sap/m/SinglePlanningCalendar" {
          */
         appointment?: CalendarAppointment;
         /**
-         * Start date of the resized appointment, as a JavaScript date object.
+         * Start date of the resized appointment, as a UI5Date or JavaScript Date object.
          */
         startDate?: object;
         /**
-         * End date of the resized appointment, as a JavaScript date object.
+         * End date of the resized appointment, as a UI5Date or JavaScript Date object.
          */
         endDate?: object;
       }
@@ -110792,11 +110470,11 @@ declare module "sap/m/SinglePlanningCalendar" {
        */
       mParameters?: {
         /**
-         * The start date as a JavaScript date object of the focused grid cell.
+         * The start date as a UI5Date or JavaScript Date object of the focused grid cell.
          */
         startDate?: object;
         /**
-         * The end date as a JavaScript date object of the focused grid cell.
+         * The end date as a UI5Date or JavaScript Date object of the focused grid cell.
          */
         endDate?: object;
       }
@@ -110814,7 +110492,7 @@ declare module "sap/m/SinglePlanningCalendar" {
        */
       mParameters?: {
         /**
-         * Date of the selected header, as a JavaScript date object. It is considered as a local date.
+         * Date of the selected header, as a UI5Date or JavaScript Date object. It is considered as a local date.
          */
         date?: object;
       }
@@ -110832,7 +110510,7 @@ declare module "sap/m/SinglePlanningCalendar" {
        */
       mParameters?: {
         /**
-         * The date as a JavaScript date object of the cell with the pressed more link.
+         * The date as a UI5Date or JavaScript Date object of the cell with the pressed more link.
          */
         date?: object;
       }
@@ -110850,7 +110528,7 @@ declare module "sap/m/SinglePlanningCalendar" {
        */
       mParameters?: {
         /**
-         * The new start date, as a JavaScript date object. It is considered as a local date.
+         * The new start date, as a UI5Date or JavaScript Date object. It is considered as a local date.
          */
         date?: object;
       }
@@ -110952,7 +110630,7 @@ declare module "sap/m/SinglePlanningCalendar" {
      * The resize interaction is visualized by making the appointment transparent.
      *
      * The appointment snaps on every interval of 30 minutes. After the resize is finished, the {@link #event:appointmentResize
-     * appointmentResize} event is fired, containing the new start and end JavaScript date objects.
+     * appointmentResize} event is fired, containing the new start and end UI5Date or JavaScript Date objects.
      *
      * Default value is `false`.
      *
@@ -111027,14 +110705,11 @@ declare module "sap/m/SinglePlanningCalendar" {
      */
     getSelectedAppointments(): CalendarAppointment[];
     /**
-     * Gets content of aggregation {@link #getSelectedDates selectedDates}.
+     * Gets the selected dates of the grid.
      *
-     * Dates or date ranges for selected dates.
-     *
-     * To set a single date (instead of a range), set only the `startDate` property of the {@link sap.ui.unified.DateRange}
-     * class.
+     * @returns An array of DateRange objects
      */
-    getSelectedDates(): DateRange[];
+    getSelectedDates(): object;
     /**
      * ID of the element which is the current target of the association {@link #getSelectedView selectedView},
      * or `null`.
@@ -111053,8 +110728,8 @@ declare module "sap/m/SinglePlanningCalendar" {
     /**
      * Gets current value of property {@link #getStartDate startDate}.
      *
-     * Determines the start date of the grid, as a JavaScript date object. It is considered as a local date.
-     * The time part will be ignored. The current date is used as default.
+     * Determines the start date of the grid, as a UI5Date or JavaScript Date object. It is considered as a
+     * local date. The time part will be ignored. The current date is used as default.
      *
      * @returns Value of property `startDate`
      */
@@ -111298,13 +110973,11 @@ declare module "sap/m/SinglePlanningCalendar" {
      */
     removeAllAppointments(): CalendarAppointment[];
     /**
-     * Removes all the controls from the aggregation {@link #getSelectedDates selectedDates}.
+     * Removes the selected dates of the grid.
      *
-     * Additionally, it unregisters them from the hosting UIArea.
-     *
-     * @returns An array of the removed elements (might be empty)
+     * @returns An array of the removed DateRange objects
      */
-    removeAllSelectedDates(): DateRange[];
+    removeAllSelectedDates(): object;
     /**
      * @SINCE 1.66
      *
@@ -111463,7 +111136,7 @@ declare module "sap/m/SinglePlanningCalendar" {
      * The resize interaction is visualized by making the appointment transparent.
      *
      * The appointment snaps on every interval of 30 minutes. After the resize is finished, the {@link #event:appointmentResize
-     * appointmentResize} event is fired, containing the new start and end JavaScript date objects.
+     * appointmentResize} event is fired, containing the new start and end UI5Date or JavaScript Date objects.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -111591,9 +111264,9 @@ declare module "sap/m/SinglePlanningCalendar" {
      */
     setStartDate(
       /**
-       * A JavaScript Date
+       * A date instance
        */
-      oDate: Date
+      oDate: Date | UI5Date
     ): this;
     /**
      * Sets a new value for property {@link #getStartHour startHour}.
@@ -111666,8 +111339,8 @@ declare module "sap/m/SinglePlanningCalendar" {
     title?: string | PropertyBindingInfo;
 
     /**
-     * Determines the start date of the grid, as a JavaScript date object. It is considered as a local date.
-     * The time part will be ignored. The current date is used as default.
+     * Determines the start date of the grid, as a UI5Date or JavaScript Date object. It is considered as a
+     * local date. The time part will be ignored. The current date is used as default.
      */
     startDate?: object | PropertyBindingInfo | `{${string}}`;
 
@@ -111735,7 +111408,7 @@ declare module "sap/m/SinglePlanningCalendar" {
      * The resize interaction is visualized by making the appointment transparent.
      *
      * The appointment snaps on every interval of 30 minutes. After the resize is finished, the {@link #event:appointmentResize
-     * appointmentResize} event is fired, containing the new start and end JavaScript date objects.
+     * appointmentResize} event is fired, containing the new start and end UI5Date or JavaScript Date objects.
      */
     enableAppointmentsResize?: boolean | PropertyBindingInfo | `{${string}}`;
 
@@ -112088,6 +111761,8 @@ declare module "sap/m/SinglePlanningCalendarMonthView" {
 declare module "sap/m/SinglePlanningCalendarView" {
   import { default as UI5Element, $ElementSettings } from "sap/ui/core/Element";
 
+  import UI5Date from "sap/ui/core/date/UI5Date";
+
   import CalendarWeekNumbering from "sap/ui/core/date/CalendarWeekNumbering";
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
@@ -112167,9 +111842,9 @@ declare module "sap/m/SinglePlanningCalendarView" {
      */
     calculateStartDate(
       /**
-       * A JavaScript Date
+       * A date instance
        */
-      oDate: Date
+      oDate: Date | UI5Date
     ): void;
     /**
      * @SINCE 1.110.0
@@ -116544,150 +116219,6 @@ declare module "sap/m/SplitContainer" {
      * this event is fired with some delay after the "navigate" event.
      */
     afterDetailNavigate?: (oEvent: Event) => void;
-  }
-}
-
-declare module "sap/m/StandardDynamicDateOption" {
-  import {
-    default as DynamicDateOption,
-    $DynamicDateOptionSettings,
-  } from "sap/m/DynamicDateOption";
-
-  import CalendarWeekNumbering from "sap/ui/core/date/CalendarWeekNumbering";
-
-  import ElementMetadata from "sap/ui/core/ElementMetadata";
-
-  import DynamicDateRange from "sap/m/DynamicDateRange";
-
-  import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
-
-  /**
-   * @EXPERIMENTAL (since 1.92) - This class is experimental and provides only limited functionality. Also
-   * the API might be changed in future.
-   *
-   * A control base type.
-   */
-  export default class StandardDynamicDateOption extends DynamicDateOption {
-    /**
-     * Constructor for a new StandardDynamicDateOption.
-     *
-     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
-     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
-     * of the syntax of the settings object.
-     */
-    constructor(
-      /**
-       * initial settings for the new control
-       */
-      mSettings?: $StandardDynamicDateOptionSettings
-    );
-    /**
-     * Constructor for a new StandardDynamicDateOption.
-     *
-     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
-     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
-     * of the syntax of the settings object.
-     */
-    constructor(
-      /**
-       * id for the new control, generated automatically if no id is given
-       */
-      sId?: string,
-      /**
-       * initial settings for the new control
-       */
-      mSettings?: $StandardDynamicDateOptionSettings
-    );
-
-    /**
-     * Creates a new subclass of class sap.m.StandardDynamicDateOption with name `sClassName` and enriches it
-     * with the information contained in `oClassInfo`.
-     *
-     * `oClassInfo` might contain the same kind of information as described in {@link sap.m.DynamicDateOption.extend}.
-     *
-     * @returns Created class / constructor function
-     */
-    static extend<T extends Record<string, unknown>>(
-      /**
-       * Name of the class being created
-       */
-      sClassName: string,
-      /**
-       * Object literal with information about the class
-       */
-      oClassInfo?: sap.ClassInfo<T, StandardDynamicDateOption>,
-      /**
-       * Constructor function for the metadata object; if not given, it defaults to the metadata implementation
-       * used by this class
-       */
-      FNMetaImpl?: Function
-    ): Function;
-    /**
-     * Returns a metadata object for class sap.m.StandardDynamicDateOption.
-     *
-     * @returns Metadata object describing this class
-     */
-    static getMetadata(): ElementMetadata;
-    /**
-     * @SINCE 1.111.0
-     *
-     * Gets current value of property {@link #getCalendarWeekNumbering calendarWeekNumbering}.
-     *
-     * If set, the calendar week numbering is used for display. If not set, the calendar week numbering of the
-     * global configuration is used.
-     *
-     * @returns Value of property `calendarWeekNumbering`
-     */
-    getCalendarWeekNumbering():
-      | CalendarWeekNumbering
-      | keyof typeof CalendarWeekNumbering;
-    /**
-     * @SINCE 1.111.0
-     *
-     * Sets a new value for property {@link #getCalendarWeekNumbering calendarWeekNumbering}.
-     *
-     * If set, the calendar week numbering is used for display. If not set, the calendar week numbering of the
-     * global configuration is used.
-     *
-     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    setCalendarWeekNumbering(
-      /**
-       * New value for property `calendarWeekNumbering`
-       */
-      sCalendarWeekNumbering?:
-        | CalendarWeekNumbering
-        | keyof typeof CalendarWeekNumbering
-    ): this;
-    /**
-     * Validates all input controls in the value help UI related to the current option. If one of the input
-     * controls contains invalid value, then validation will return `false`. If all input controls contain valid
-     * value, then the validation will return `true`.
-     *
-     * @returns value help UI validity indicator
-     */
-    validateValueHelpUI(
-      /**
-       * The control instance
-       */
-      oControl: DynamicDateRange
-    ): boolean;
-  }
-
-  export interface $StandardDynamicDateOptionSettings
-    extends $DynamicDateOptionSettings {
-    /**
-     * @SINCE 1.111.0
-     *
-     * If set, the calendar week numbering is used for display. If not set, the calendar week numbering of the
-     * global configuration is used.
-     */
-    calendarWeekNumbering?:
-      | (CalendarWeekNumbering | keyof typeof CalendarWeekNumbering)
-      | PropertyBindingInfo
-      | `{${string}}`;
   }
 }
 
@@ -129631,6 +129162,8 @@ declare module "sap/m/TimePicker" {
 
   import { AccessibilityInfo } from "sap/ui/core/library";
 
+  import UI5Date from "sap/ui/core/date/UI5Date";
+
   import { TimePickerMaskMode } from "sap/m/library";
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
@@ -129663,41 +129196,11 @@ declare module "sap/m/TimePicker" {
    * 			device - in another input field that opens in a popup after tap.
    *
    * On app level, there are two options to provide value for the `TimePicker` - as a string to the `value`
-   * property or as a JavaScript Date object to the `dateValue` property (only one of these properties should
-   * be used at a time):
+   * property or as a UI5Date or JavaScript Date object to the `dateValue` property (only one of these properties
+   * should be used at a time):
    *
    *
    * 	 - Use the `value` property if you want to bind the `TimePicker` to a model using the `sap.ui.model.type.Time`
-   *
-   * 	 - Use the `value` property if the date is provided as a string from the backend or inside the app (for
-   * 			example, as ABAP type DATS field)
-   * 	 - Use the `dateValue` property if the date is already provided as a JavaScript Date object or you want
-   * 			to work with a JavaScript Date object. Use `dateValue` as a helper property to easily obtain the hours,
-   * 			minutes and seconds of the chosen time. Although possible to bind it, the recommendation is to not to
-   * 			do it. When binding is needed, use `value` property instead
-   *
-   * Formatting:
-   *
-   * All formatting and parsing of values from and to strings is done using the {@link sap.ui.core.format.DateFormat}.
-   * If a value is entered by typing it into the input field, it must fit to the used time format and locale.
-   *
-   * Supported format options are pattern-based on Unicode LDML Date Format notation. See {@link http://unicode.org/reports/tr35/#Date_Field_Symbol_Table}
-   *
-   * A time format must be specified, otherwise the default "HH:mm:ss a" will be used. For example, if the
-   * `valueFormat` is "HH-mm-ss a", the `displayFormat` is "HH:mm:ss a", and the used locale is English, a
-   * valid value string is "10-30-15 AM", which leads to an output of "10:30:15 AM".
-   *
-   * If no placeholder is set to the `TimePicker`, the used `displayFormat` is displayed as a placeholder.
-   * If another placeholder is needed, it must be set.
-   *
-   * **Note:** If the string does NOT match the `displayFormat` (from user input) or the `valueFormat` (on
-   * app level), the {@link sap.ui.core.format.DateFormat} makes an attempt to parse it based on the locale
-   * settings. For more information, see the respective documentation in the API Reference.
-   *
-   * Responsive behavior:
-   *
-   * The `TimePicker` is responsive and fully adapts to all device types. For larger screens, such as tablet
-   * or desktop, it opens as a popover. For mobile devices, it opens in full screen.
    */
   export default class TimePicker extends DateTimeField {
     /**
@@ -130090,13 +129593,13 @@ declare module "sap/m/TimePicker" {
      */
     getAccessibilityInfo(): AccessibilityInfo;
     /**
-     * Holds a reference to a JavaScript Date Object. The `value` (string) property will be set according to
-     * it. Alternatively, if the `value` and `valueFormat` pair properties are supplied instead, the `dateValue`
+     * Holds a reference to a UI5Date or JavaScript Date object. The `value` (string) property will be set according
+     * to it. Alternatively, if the `value` and `valueFormat` pair properties are supplied instead, the `dateValue`
      * will be instantiated according to the parsed `value`.
      *
      * @returns the value of property `dateValue`
      */
-    getDateValue(): Date;
+    getDateValue(): Date | UI5Date;
     /**
      * Determines the format, displayed in the input field and the picker clocks/numeric inputs.
      *
@@ -130351,9 +129854,9 @@ declare module "sap/m/TimePicker" {
      */
     setDateValue(
       /**
-       * A JavaScript date
+       * A date instance
        */
-      oDate: Date
+      oDate: Date | UI5Date
     ): this;
     /**
      * Sets the display format.
@@ -130656,6 +130159,8 @@ declare module "sap/m/TimePickerClocks" {
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
+  import UI5Date from "sap/ui/core/date/UI5Date";
+
   /**
    * @SINCE 1.90
    *
@@ -130725,9 +130230,9 @@ declare module "sap/m/TimePickerClocks" {
     /**
      * Gets the time values from the clocks, as a date object.
      *
-     * @returns A JavaScript date object
+     * @returns A date instance
      */
-    getTimeValues(): Date;
+    getTimeValues(): Date | UI5Date;
     /**
      * Initializes the control.
      */
@@ -130758,6 +130263,8 @@ declare module "sap/m/TimePickerInputs" {
   import { default as Control, $ControlSettings } from "sap/ui/core/Control";
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
+
+  import UI5Date from "sap/ui/core/date/UI5Date";
 
   /**
    * @SINCE 1.90
@@ -130828,9 +130335,9 @@ declare module "sap/m/TimePickerInputs" {
     /**
      * Gets the time values from the clocks, as a date object.
      *
-     * @returns A JavaScript date object
+     * @returns A date instance
      */
-    getTimeValues(): Date;
+    getTimeValues(): Date | UI5Date;
     /**
      * Sets the value of the `TimePickerInputs` container.
      *
@@ -137650,7 +137157,7 @@ declare module "sap/m/upload/UploadSet" {
     /**
      * Gets current value of property {@link #getDragDropDescription dragDropDescription}.
      *
-     * Defines custom text for the 'No data' description label.
+     * Defines custom text for the drag and drop description label.
      *
      * @returns Value of property `dragDropDescription`
      */
@@ -137658,7 +137165,7 @@ declare module "sap/m/upload/UploadSet" {
     /**
      * Gets current value of property {@link #getDragDropText dragDropText}.
      *
-     * Defines custom text for the 'No data' text label.
+     * Defines custom text for the drag and drop text label.
      *
      * @returns Value of property `dragDropText`
      */
@@ -138138,7 +137645,7 @@ declare module "sap/m/upload/UploadSet" {
     /**
      * Sets a new value for property {@link #getDragDropDescription dragDropDescription}.
      *
-     * Defines custom text for the 'No data' description label.
+     * Defines custom text for the drag and drop description label.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -138153,7 +137660,7 @@ declare module "sap/m/upload/UploadSet" {
     /**
      * Sets a new value for property {@link #getDragDropText dragDropText}.
      *
-     * Defines custom text for the 'No data' text label.
+     * Defines custom text for the drag and drop text label.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -138556,12 +138063,12 @@ declare module "sap/m/upload/UploadSet" {
     noDataDescription?: string | PropertyBindingInfo;
 
     /**
-     * Defines custom text for the 'No data' text label.
+     * Defines custom text for the drag and drop text label.
      */
     dragDropText?: string | PropertyBindingInfo;
 
     /**
-     * Defines custom text for the 'No data' description label.
+     * Defines custom text for the drag and drop description label.
      */
     dragDropDescription?: string | PropertyBindingInfo;
 
@@ -143948,7 +143455,11 @@ declare module "sap/m/VariantItem" {
 declare module "sap/m/VBox" {
   import { default as FlexBox, $FlexBoxSettings } from "sap/m/FlexBox";
 
+  import { FlexDirection } from "sap/m/library";
+
   import ElementMetadata from "sap/ui/core/ElementMetadata";
+
+  import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
 
   /**
    * The VBox control builds the container for a vertical flexible box layout. VBox is a convenience control,
@@ -143963,9 +143474,6 @@ declare module "sap/m/VBox" {
      * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
      * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
      * of the syntax of the settings object.
-     *
-     * This class does not have its own settings, but all settings applicable to the base type {@link sap.m.FlexBox#constructor
-     * sap.m.FlexBox} can be used.
      * See:
      * 	https://www.w3.org/TR/css-flexbox-1/
      * 	https://www.w3.org/TR/css-flexbox-1/#propdef-justify-content
@@ -143984,9 +143492,6 @@ declare module "sap/m/VBox" {
      * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
      * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
      * of the syntax of the settings object.
-     *
-     * This class does not have its own settings, but all settings applicable to the base type {@link sap.m.FlexBox#constructor
-     * sap.m.FlexBox} can be used.
      * See:
      * 	https://www.w3.org/TR/css-flexbox-1/
      * 	https://www.w3.org/TR/css-flexbox-1/#propdef-justify-content
@@ -144033,9 +143538,44 @@ declare module "sap/m/VBox" {
      * @returns Metadata object describing this class
      */
     static getMetadata(): ElementMetadata;
+    /**
+     * Gets current value of property {@link #getDirection direction}.
+     *
+     * Determines the direction of the layout of child elements.
+     *
+     * Default value is `Column`.
+     *
+     * @returns Value of property `direction`
+     */
+    getDirection(): FlexDirection | keyof typeof FlexDirection;
+    /**
+     * Sets a new value for property {@link #getDirection direction}.
+     *
+     * Determines the direction of the layout of child elements.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `Column`.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setDirection(
+      /**
+       * New value for property `direction`
+       */
+      sDirection?: FlexDirection | keyof typeof FlexDirection
+    ): this;
   }
 
-  export interface $VBoxSettings extends $FlexBoxSettings {}
+  export interface $VBoxSettings extends $FlexBoxSettings {
+    /**
+     * Determines the direction of the layout of child elements.
+     */
+    direction?:
+      | (FlexDirection | keyof typeof FlexDirection)
+      | PropertyBindingInfo
+      | `{${string}}`;
+  }
 }
 
 declare module "sap/m/ViewSettingsCustomItem" {
@@ -147217,8 +146757,6 @@ declare namespace sap {
 
     "sap/m/ComboBoxTextField": undefined;
 
-    "sap/m/CustomDynamicDateOption": undefined;
-
     "sap/m/CustomListItem": undefined;
 
     "sap/m/CustomTile": undefined;
@@ -147654,8 +147192,6 @@ declare namespace sap {
     "sap/m/SplitButton": undefined;
 
     "sap/m/SplitContainer": undefined;
-
-    "sap/m/StandardDynamicDateOption": undefined;
 
     "sap/m/StandardListItem": undefined;
 

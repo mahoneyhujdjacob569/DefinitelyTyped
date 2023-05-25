@@ -13209,8 +13209,8 @@ declare namespace com.sun.star {
          * com.sun.star.container.XNameAccess} interface or {@link XPropertySet} .
          *
          * The {@link XMaterialHolder} interface has to be supported to give access to the inspected object.
-         * @@see XPropertySet
-         * @@see com::sun::star::beans::XExactName
+         * @see XPropertySet
+         * @see com::sun::star::beans::XExactName
          */
         interface XIntrospectionAccess extends uno.XInterface {
             /**
@@ -13844,7 +13844,7 @@ declare namespace com.sun.star {
              *
              * The value depends on the implementation of this interface. If this is a bound property, the value changes before the change events are fired. If this
              * is a constrained property, the vetoable event is fired before the property value changes.
-             * @@throws com::sun::star::lang::WrappedTargetException    if the implementation has an internal reason for the exception.      In this case the original ex
+             * @throws com::sun::star::lang::WrappedTargetException    if the implementation has an internal reason for the exception.      In this case the original ex
              */
             setToDefaultAsProperty(): void;
 
@@ -60720,7 +60720,7 @@ declare namespace com.sun.star {
              * returns `TRUE` if the method with the specified name exists, else `FALSE` .
              *
              * This optimizes the calling sequence ( {@link XInvocation.hasMethod()} , {@link XInvocation.invoke()} )!
-             * @@param aName        specifies the name of the method.
+             * @param aName        specifies the name of the method.
              */
             hasMethod(aName: string): boolean;
 
@@ -60736,7 +60736,7 @@ declare namespace com.sun.star {
              *     ( XInvocation::hasProperty(),
              *
              *     XInvocation::setValue() )!
-             * @@param aName    specifies the name of the property.
+             * @param aName    specifies the name of the property.
              */
             hasProperty(aName: string): boolean;
 
@@ -60851,13 +60851,13 @@ declare namespace com.sun.star {
 
             /**
              * returns `TRUE` , if the function is accessible through this library; otherwise it returns `FALSE` .
-             * @@param aFunctionName    the fully qualified name of a function.      (e.g., "UtilLibrary.ModuleDate.FunctionCurrentDate")
+             * @param aFunctionName    the fully qualified name of a function.      (e.g., "UtilLibrary.ModuleDate.FunctionCurrentDate")
              */
             isFunction(aFunctionName: string): boolean;
 
             /**
              * returns `TRUE` if a fully qualified function name begins with this name.
-             * @@param aPathName    a part of a function name (e.g., "UtilLibrary").
+             * @param aPathName    a part of a function name (e.g., "UtilLibrary").
              */
             isValidPath(aPathName: string): boolean;
 
@@ -68677,7 +68677,7 @@ declare namespace com.sun.star {
          * is called, the PooledConnection returns the connection which is pooled.
          *
          * </p>
-         * @@see com::sun::star::sdbc::XConnection
+         * @see com::sun::star::sdbc::XConnection
          */
         interface XPooledConnection extends uno.XInterface {
             /**
@@ -72201,7 +72201,7 @@ declare namespace com.sun.star {
              * specifies an arithmetic series for date values. <p>Cell by cell, the value used to fill the cells is increased
              *
              * by a specified number of days</p>
-             * @@see com::sun::star::sheet::FillDateMode  any date value matching the specified condition is valid.
+             * @see com::sun::star::sheet::FillDateMode  any date value matching the specified condition is valid.
              */
             DATE = 3,
             /**
@@ -72445,7 +72445,7 @@ declare namespace com.sun.star {
              * specifies an arithmetic series for date values. <p>Cell by cell, the value used to fill the cells is increased
              *
              * by a specified number of days</p>
-             * @@see com::sun::star::sheet::FillDateMode  any date value matching the specified condition is valid.
+             * @see com::sun::star::sheet::FillDateMode  any date value matching the specified condition is valid.
              */
             DATE = 3,
             /** any number matching the specified condition is valid. */
@@ -84906,7 +84906,7 @@ declare namespace com.sun.star {
              * Only of relevance, if PositionAndSpaceMode equals LABEL_ALIGNMENT.
              *
              * </p>
-             * @@since OOo 3.0
+             * @since OOo 3.0
              */
             FirstLineIndent: number;
 
@@ -84940,7 +84940,7 @@ declare namespace com.sun.star {
              * Only of relevance, if PositionAndSpaceMode equals LABEL_ALIGNMENT.
              *
              * </p>
-             * @@since OOo 3.0
+             * @since OOo 3.0
              */
             IndentAt: number;
 
@@ -84954,7 +84954,7 @@ declare namespace com.sun.star {
              * Only of relevance, if PositionAndSpaceMode equals LABEL_ALIGNMENT.
              *
              * </p>
-             * @@since OOo 3.0
+             * @since OOo 3.0
              */
             LabelFollowedBy: number;
 
@@ -84973,7 +84973,7 @@ declare namespace com.sun.star {
              * and LabelFollowedBy equal LABELFOLLOW_LISTTAB
              *
              * </p>
-             * @@since OOo 3.0
+             * @since OOo 3.0
              */
             ListtabStopPosition: number;
 
@@ -85005,7 +85005,7 @@ declare namespace com.sun.star {
              * ListtabStopPosition, FirstLineIndent, IndentAt are used.
              *
              * </p>
-             * @@since OOo 3.0
+             * @since OOo 3.0
              */
             PositionAndSpaceMode: number;
 
@@ -85834,7 +85834,7 @@ declare namespace com.sun.star {
 
             /**
              * determines the interpretation of the height and relative height properties.
-             * @@see SizeType
+             * @see SizeType
              */
             SizeType: number;
 
@@ -86547,7 +86547,7 @@ declare namespace com.sun.star {
 
             /**
              * If `TRUE` , the row is allowed to be split at page or column breaks.
-             * @@since OOo 2.0
+             * @since OOo 2.0
              */
             IsSplitAllowed: boolean;
 
@@ -88764,7 +88764,7 @@ declare namespace com.sun.star {
         namespace textfield {
             /**
              * specifies service of text field that visualizes a {@link DDE} connection.
-             * @@see com::sun::star::text::TextFieldMaster::DDE
+             * @see com::sun::star::text::TextFieldMaster::DDE
              * @since OOo 1.1.2
              */
             type DDE = TextField;
@@ -90296,8 +90296,8 @@ declare namespace com.sun.star {
 
         /**
          * Offers a simple access to resources, like files and folders located in a local file system or on an WebDAV server.
-         * @@author Andreas Bregas
-         * @@version 1.0 07/25/2000
+         * @author Andreas Bregas
+         * @version 1.0 07/25/2000
          */
         type SimpleFileAccess = XSimpleFileAccess3;
 

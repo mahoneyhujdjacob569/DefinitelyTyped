@@ -14761,11 +14761,11 @@ declare namespace Office {
          * @param options - An object literal that contains one or more of the following properties:-
          *        `asyncContext`: Developers can provide any object they wish to access in the callback function.
          * @param callback - When the method completes, the function passed in the `callback` parameter is called with a single parameter,
-         *        `asyncResult`, which is an `Office.AsyncResult` object. The properties of the selected messages are returned as an array of JSON objects in the
-         *        `asyncResult.value` property. These properties include the item ID, subject, item type (`Message` is the only supported type at this time), and item mode
-         *        (`Read` or `Compose`). The objects in the array follow the order in which messages were selected.
+         *        `asyncResult`, which is an `Office.AsyncResult` object. The properties of the selected messages, such as the item ID and subject, are returned as an array of
+         *        {@link Office.SelectedItemDetails | SelectedItemDetails} objects in the `asyncResult.value` property. The objects in the array follow the order in which
+         *        messages were selected.
          */
-        getSelectedItemsAsync(options: Office.AsyncContextOptions, callback: (asyncResult: Office.AsyncResult<object[]>) => void): void;
+        getSelectedItemsAsync(options: Office.AsyncContextOptions, callback: (asyncResult: Office.AsyncResult<SelectedItemDetails[]>) => void): void;
         /**
          * Gets currently selected messages on which an add-in can activate and perform operations. An add-in can activate on a maximum of 100 messages at a time.
          * To learn more about item multi-select, see
@@ -14783,11 +14783,11 @@ declare namespace Office {
          * @param options - An object literal that contains one or more of the following properties:-
          *        `asyncContext`: Developers can provide any object they wish to access in the callback function.
          * @param callback - When the method completes, the function passed in the `callback` parameter is called with a single parameter,
-         *        `asyncResult`, which is an `Office.AsyncResult` object. The properties of the selected messages are returned as an array of JSON objects in the
-         *        `asyncResult.value` property. These properties include the item ID, subject, item type (`Message` is the only supported type at this time), and item mode
-         *        (`Read` or `Compose`). The objects in the array follow the order in which messages were selected.
+         *        `asyncResult`, which is an `Office.AsyncResult` object. The properties of the selected messages, such as the item ID and subject, are returned as an array of
+         *        {@link Office.SelectedItemDetails | SelectedItemDetails} objects in the `asyncResult.value` property. The objects in the array follow the order in which
+         *        messages were selected.
          */
-        getSelectedItemsAsync(callback: (asyncResult: Office.AsyncResult<object[]>) => void): void;
+        getSelectedItemsAsync(callback: (asyncResult: Office.AsyncResult<SelectedItemDetails[]>) => void): void;
         /**
          * Gets a token identifying the user and the Office Add-in.
          *
@@ -18553,6 +18553,52 @@ declare namespace Office {
          * @param value - Specifies the value to be stored.
          */
         set(name: string, value: any): void;
+    }
+    /**
+     * Represents the properties of a message that's currently selected in Outlook.
+     *
+     * @remarks
+     * [Api set: Mailbox 1.13]
+     *
+     * **{@link https://learn.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: **read/write mailbox**
+     *
+     * **{@link https://learn.microsoft.com/office/dev/add-ins/outlook/outlook-add-ins-overview#extension-points | Applicable Outlook mode}**: Message Compose, Message Read
+     */
+    interface SelectedItemDetails {
+        /**
+         * The identifier of the message conversation that contains the message that's currently selected.
+         *
+         * @beta
+         */
+        conversationId: string;
+        /**
+         * Returns `true` if the message that's currently selected contains an attachment.
+         *
+         * @beta
+         */
+        hasAttachment: boolean;
+        /**
+         * The internet message identifier of the message that's currently selected.
+         *
+         * @beta
+         */
+        internetMessageId: string;
+        /**
+         * The Exchange Web Services (EWS) item identifier of the message that's currently selected.
+         */
+        itemId: string;
+        /**
+         * The Outlook mode (`Read` or `Compose`) of the message that's currently selected.
+         */
+        itemMode: string;
+        /**
+         * The type of the item that's currently selected. `Message` is the only supported type at this time.
+         */
+        itemType: MailboxEnums.ItemType | string;
+        /**
+         * The description that appears in the subject field of the message that's currently selected.
+         */
+        subject: string;
     }
     /**
      * Provides methods to get and set the sensitivity level of an appointment. To learn more about sensitivity levels, see

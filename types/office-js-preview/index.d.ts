@@ -13737,7 +13737,7 @@ declare namespace Office {
     }
     /**
      * The `InternetHeaders` object represents custom internet headers that are preserved after the message item leaves Exchange
-     * and is converted to a MIME message. These headers are stored as x-headers in the MIME message.
+     * and is converted to a MIME message.
      *
      * Internet headers are stored as string key-value pairs on a per-item basis.
      *
@@ -13770,7 +13770,7 @@ declare namespace Office {
     interface InternetHeaders {
         /**
          * Given an array of internet header names, this method returns a record containing those internet headers and their values.
-         * If the add-in requests an x-header that isn't available, that x-header will not be returned in the results.
+         * If the add-in requests a header that isn't available, that header won't be returned in the results.
          *
          * **Note**: This method is intended to return the values of the custom headers you set using the `setAsync` method.
          *
@@ -13791,7 +13791,7 @@ declare namespace Office {
         getAsync(names: string[], options: Office.AsyncContextOptions, callback: (asyncResult: Office.AsyncResult<Record<string, string>>) => void): void;
         /**
          * Given an array of internet header names, this method returns a record containing those internet headers and their values.
-         * If the add-in requests an x-header that isn't available, that x-header will not be returned in the results.
+         * If the add-in requests a header that isn't available, that header won't be returned in the results.
          *
          * **Note**: This method is intended to return the values of the custom headers you set using the `setAsync` method.
          *

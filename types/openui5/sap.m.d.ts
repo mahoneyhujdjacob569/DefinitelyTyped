@@ -123,13 +123,13 @@ declare module "sap/m/library" {
   }
   /**
    * @since 1.12
-   * Protected:  DO NOT USE IN APPLICATIONS (only for related classes in the framework)
+   * @ui5-protected DO NOT USE IN APPLICATIONS (only for related classes in the framework)
    *
    * Helper for rendering themable background.
    */
   interface BackgroundHelper {
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Adds CSS classes and styles to the given RenderManager, depending on the given configuration for background
      * color and background image. To be called by control renderers supporting the global themable background
@@ -150,7 +150,7 @@ declare module "sap/m/library" {
       sBgImgUrl?: URI
     ): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Renders an HTML tag into the given RenderManager which carries the background image which is either configured
      * and given or coming from the current theme. Should be called right after the opening root tag has been
@@ -800,7 +800,7 @@ declare module "sap/m/library" {
    */
   export enum FrameType {
     /**
-     * Protected:  DO NOT USE IN APPLICATIONS (only for related classes in the framework)
+     * @ui5-protected DO NOT USE IN APPLICATIONS (only for related classes in the framework)
      *
      * The Auto frame type that adjusts the size of the control to the content. Support for this type in sap.m.GenericTile
      * is deprecated since 1.48.0.
@@ -828,7 +828,7 @@ declare module "sap/m/library" {
     TwoByOne = "TwoByOne",
     /**
      * @deprecated (since 1.48.0)
-     * Protected:  DO NOT USE IN APPLICATIONS (only for related classes in the framework)
+     * @ui5-protected DO NOT USE IN APPLICATIONS (only for related classes in the framework)
      *
      * The 2/3 frame type.
      */
@@ -872,7 +872,7 @@ declare module "sap/m/library" {
    */
   export enum GenericTileMode {
     /**
-     * Experimental (since 1.96)
+     * @experimental (since 1.96)
      *
      * Action Mode (Two lines for the header).
      *
@@ -880,7 +880,7 @@ declare module "sap/m/library" {
      */
     ActionMode = "ActionMode",
     /**
-     * Experimental (since 1.96)
+     * @experimental (since 1.96)
      *
      * Article Mode (Two lines for the header and one line for the subtitle).
      *
@@ -897,7 +897,7 @@ declare module "sap/m/library" {
     HeaderMode = "HeaderMode",
     /**
      * @since 1.96
-     * Experimental (since 1.96)
+     * @experimental (since 1.96)
      *
      * Icon mode.
      *
@@ -1092,7 +1092,7 @@ declare module "sap/m/library" {
      */
     Image = "Image",
     /**
-     * Experimental (since 1.106)
+     * @experimental (since 1.106)
      *
      * The image is rendered with 'div' tag, containing the inline 'svg' **Note:** Please, be aware that this
      * feature works under the Browser's Cross-Origin Resource Sharing (CORS) policy. This means that a web
@@ -1103,31 +1103,31 @@ declare module "sap/m/library" {
   }
   /**
    * @since 1.111
-   * Protected:  DO NOT USE IN APPLICATIONS (only for related classes in the framework)
+   * @ui5-protected DO NOT USE IN APPLICATIONS (only for related classes in the framework)
    *
    * The object contains accessibility state for a control.
    */
   export type InputBaseAccessibilityState = {
     /**
-     * Protected:  DO NOT USE IN APPLICATIONS (only for related classes in the framework)
+     * @ui5-protected DO NOT USE IN APPLICATIONS (only for related classes in the framework)
      *
      * The WAI-ARIA role which is implemented by the control.
      */
     role?: string;
     /**
-     * Protected:  DO NOT USE IN APPLICATIONS (only for related classes in the framework)
+     * @ui5-protected DO NOT USE IN APPLICATIONS (only for related classes in the framework)
      *
      * Whether the control is invalid.
      */
     invalid?: boolean;
     /**
-     * Protected:  DO NOT USE IN APPLICATIONS (only for related classes in the framework)
+     * @ui5-protected DO NOT USE IN APPLICATIONS (only for related classes in the framework)
      *
      * The errormessage property.
      */
     errormessage?: string;
     /**
-     * Protected:  DO NOT USE IN APPLICATIONS (only for related classes in the framework)
+     * @ui5-protected DO NOT USE IN APPLICATIONS (only for related classes in the framework)
      *
      * The labelledby property.
      */
@@ -1137,7 +1137,7 @@ declare module "sap/m/library" {
       append: boolean;
     };
     /**
-     * Protected:  DO NOT USE IN APPLICATIONS (only for related classes in the framework)
+     * @ui5-protected DO NOT USE IN APPLICATIONS (only for related classes in the framework)
      *
      * The describedby property.
      */
@@ -1147,13 +1147,13 @@ declare module "sap/m/library" {
       append: boolean;
     };
     /**
-     * Protected:  DO NOT USE IN APPLICATIONS (only for related classes in the framework)
+     * @ui5-protected DO NOT USE IN APPLICATIONS (only for related classes in the framework)
      *
      * Whether the control is disabled. If not relevant, it shouldn`t be set or set as `null`.
      */
     disabled?: boolean | null;
     /**
-     * Protected:  DO NOT USE IN APPLICATIONS (only for related classes in the framework)
+     * @ui5-protected DO NOT USE IN APPLICATIONS (only for related classes in the framework)
      *
      * Whether the control is readonly. If not relevant, it shouldn`t be set or set as `null`.
      */
@@ -2196,13 +2196,13 @@ declare module "sap/m/library" {
   }
   /**
    * @since 1.16.7
-   * Protected:  DO NOT USE IN APPLICATIONS (only for related classes in the framework)
+   * @ui5-protected DO NOT USE IN APPLICATIONS (only for related classes in the framework)
    *
    * Helper for Popups.
    */
   interface PopupHelper {
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Converts the given percentage value to an absolute number based on the given base size.
      *
@@ -2363,25 +2363,25 @@ declare module "sap/m/library" {
 
   /**
    * @since 1.48
-   * Protected:  DO NOT USE IN APPLICATIONS (only for related classes in the framework)
+   * @ui5-protected DO NOT USE IN APPLICATIONS (only for related classes in the framework)
    *
    * Enumeration for different action levels in sap.m.SelectionDetails control.
    */
   export enum SelectionDetailsActionLevel {
     /**
-     * Protected:  DO NOT USE IN APPLICATIONS (only for related classes in the framework)
+     * @ui5-protected DO NOT USE IN APPLICATIONS (only for related classes in the framework)
      *
      * ActionGroup on SelectionDetails list level.
      */
     Group = "Group",
     /**
-     * Protected:  DO NOT USE IN APPLICATIONS (only for related classes in the framework)
+     * @ui5-protected DO NOT USE IN APPLICATIONS (only for related classes in the framework)
      *
      * Action on SelectionDetailsItem level.
      */
     Item = "Item",
     /**
-     * Protected:  DO NOT USE IN APPLICATIONS (only for related classes in the framework)
+     * @ui5-protected DO NOT USE IN APPLICATIONS (only for related classes in the framework)
      *
      * Action on SelectionDetails list level.
      */
@@ -3272,7 +3272,7 @@ declare module "sap/m/library" {
     Vertical = "Vertical",
   }
   /**
-   * Experimental (since 1.83)
+   * @experimental (since 1.83)
    *
    * Wizard rendering mode.
    */
@@ -3438,7 +3438,7 @@ declare module "sap/m/library" {
 declare module "sap/m/Support" {
   /**
    * @since 1.11.0
-   * Protected:  DO NOT USE IN APPLICATIONS (only for related classes in the framework)
+   * @ui5-protected DO NOT USE IN APPLICATIONS (only for related classes in the framework)
    *
    *
    * ```javascript
@@ -3559,7 +3559,7 @@ declare module "sap/m/ActionListItem" {
      */
     static getMetadata(): ElementMetadata;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Determines item specific mode.
      *
@@ -4235,7 +4235,7 @@ declare module "sap/m/ActionSheet" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:afterClose afterClose} to attached listeners.
      *
@@ -4248,7 +4248,7 @@ declare module "sap/m/ActionSheet" {
       mParameters?: ActionSheet$AfterCloseEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:afterOpen afterOpen} to attached listeners.
      *
@@ -4261,7 +4261,7 @@ declare module "sap/m/ActionSheet" {
       mParameters?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:beforeClose beforeClose} to attached listeners.
      *
@@ -4274,7 +4274,7 @@ declare module "sap/m/ActionSheet" {
       mParameters?: ActionSheet$BeforeCloseEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:beforeOpen beforeOpen} to attached listeners.
      *
@@ -4287,7 +4287,7 @@ declare module "sap/m/ActionSheet" {
       mParameters?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:cancelButtonPress cancelButtonPress} to attached listeners.
      *
@@ -4301,7 +4301,7 @@ declare module "sap/m/ActionSheet" {
     ): this;
     /**
      * @deprecated (since 1.20.0) - This event is deprecated, use the cancelButtonPress event instead.
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:cancelButtonTap cancelButtonTap} to attached listeners.
      *
@@ -4347,7 +4347,7 @@ declare module "sap/m/ActionSheet" {
      */
     getPlacement(): PlacementType | keyof typeof PlacementType;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Gets the ID of the hidden label
      *
@@ -4804,7 +4804,7 @@ declare module "sap/m/App" {
     ): this;
     /**
      * @deprecated (since 1.20.0) - use {@link sap.ui.Device.orientation.attachHandler} instead.
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:orientationChange orientationChange} to attached listeners.
      *
@@ -5441,7 +5441,7 @@ declare module "sap/m/Avatar" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:press press} to attached listeners.
      *
@@ -6465,7 +6465,7 @@ declare module "sap/m/BadgeCustomData" {
 declare module "sap/m/BadgeEnabler" {
   /**
    * @since 1.80
-   * Protected:  DO NOT USE IN APPLICATIONS (only for related classes in the framework)
+   * @ui5-protected DO NOT USE IN APPLICATIONS (only for related classes in the framework)
    *
    * A helper class for implementing the {@link sap.m.IBadge} interface.
    *
@@ -6489,7 +6489,7 @@ declare module "sap/m/BadgeEnabler" {
    */
   export default class BadgeEnabler {
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      */
     constructor();
   }
@@ -6595,7 +6595,7 @@ declare module "sap/m/Bar" {
      */
     static getMetadata(): ElementMetadata;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Sets classes according to the context of the page. Possible contexts are header, footer and subheader.
      *
@@ -6603,7 +6603,7 @@ declare module "sap/m/Bar" {
      */
     _applyContextClassFor(): IBar;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Sets HTML tag according to the context of the page. Possible contexts are header, footer and subheader.
      *
@@ -6655,7 +6655,7 @@ declare module "sap/m/Bar" {
       oContentRight: Control
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Sets classes and HTML tag according to the context of the page. Possible contexts are header, footer
      * and subheader.
@@ -6707,7 +6707,7 @@ declare module "sap/m/Bar" {
      */
     getContentRight(): Control[];
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Gets the available Bar contexts.
      *
@@ -6742,7 +6742,7 @@ declare module "sap/m/Bar" {
      */
     getEnableFlexBox(): boolean;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Gets the HTML tag of the root element.
      *
@@ -6866,7 +6866,7 @@ declare module "sap/m/Bar" {
       iIndex: int
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Determines whether the Bar is sensitive to the container context.
      *
@@ -6991,7 +6991,7 @@ declare module "sap/m/Bar" {
       bEnableFlexBox?: boolean
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Sets the HTML tag of the root element.
      *
@@ -7132,7 +7132,7 @@ declare module "sap/m/BarInPageEnabler" {
   import RenderManager from "sap/ui/core/RenderManager";
 
   /**
-   * Protected:  DO NOT USE IN APPLICATIONS (only for related classes in the framework)
+   * @ui5-protected DO NOT USE IN APPLICATIONS (only for related classes in the framework)
    *
    * The object contains the available parameters for Bar`s context (footer, header or subheader).
    */
@@ -7145,7 +7145,7 @@ declare module "sap/m/BarInPageEnabler" {
   };
 
   /**
-   * Protected:  DO NOT USE IN APPLICATIONS (only for related classes in the framework)
+   * @ui5-protected DO NOT USE IN APPLICATIONS (only for related classes in the framework)
    *
    * The object contains the Bar contexts inside page.
    */
@@ -7158,18 +7158,18 @@ declare module "sap/m/BarInPageEnabler" {
   };
 
   /**
-   * Protected:  DO NOT USE IN APPLICATIONS (only for related classes in the framework)
+   * @ui5-protected DO NOT USE IN APPLICATIONS (only for related classes in the framework)
    *
    * Helper Class for implementing the IBar interface. Should be created once per IBar instance.
    */
   export default class BarInPageEnabler extends BaseObject {
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      */
     constructor();
 
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Adds the sapMBarChildClass to a control.
      */
@@ -7180,7 +7180,7 @@ declare module "sap/m/BarInPageEnabler" {
       oControl: Control
     ): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Creates a new subclass of class sap.m.BarInPageEnabler with name `sClassName` and enriches it with the
      * information contained in `oClassInfo`.
@@ -7205,7 +7205,7 @@ declare module "sap/m/BarInPageEnabler" {
       FNMetaImpl?: Function
     ): Function;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Returns a metadata object for class sap.m.BarInPageEnabler.
      *
@@ -7213,7 +7213,7 @@ declare module "sap/m/BarInPageEnabler" {
      */
     static getMetadata(): Metadata;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Renders the tooltip for the given control
      */
@@ -7228,7 +7228,7 @@ declare module "sap/m/BarInPageEnabler" {
       oControl: Control
     ): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Sets classes and HTML tag according to the context of the page.
      *
@@ -7243,14 +7243,14 @@ declare module "sap/m/BarInPageEnabler" {
       sContext: string
     ): IBar;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      *
      * @returns with all available contexts.
      */
     getContext(): BarContexts;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Gets the HTML tag of the root domref.
      *
@@ -7258,7 +7258,7 @@ declare module "sap/m/BarInPageEnabler" {
      */
     getHTMLTag(): string;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Determines whether the bar is sensitive to the container context.
      *
@@ -7268,7 +7268,7 @@ declare module "sap/m/BarInPageEnabler" {
      */
     isContextSensitive(): boolean;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Renders the HTML for the given control, using the provided {@link sap.ui.core.RenderManager}.
      */
@@ -7283,7 +7283,7 @@ declare module "sap/m/BarInPageEnabler" {
       oControl: Control
     ): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Sets the HTML tag of the root element.
      *
@@ -7803,7 +7803,7 @@ declare module "sap/m/BusyDialog" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:close close} to attached listeners.
      *
@@ -8917,7 +8917,7 @@ declare module "sap/m/Button" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:press press} to attached listeners.
      *
@@ -8931,7 +8931,7 @@ declare module "sap/m/Button" {
     ): this;
     /**
      * @deprecated (since 1.20) - replaced by `press` event
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:tap tap} to attached listeners.
      *
@@ -8944,7 +8944,7 @@ declare module "sap/m/Button" {
       mParameters?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * See:
      * 	sap.ui.core.Control#getAccessibilityInfo
@@ -9058,7 +9058,7 @@ declare module "sap/m/Button" {
      */
     getIconFirst(): boolean;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Defines to which DOM reference the Popup should be docked
      *
@@ -9916,7 +9916,7 @@ declare module "sap/m/Carousel" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:beforePageChanged beforePageChanged} to attached listeners.
      *
@@ -9930,7 +9930,7 @@ declare module "sap/m/Carousel" {
     ): this;
     /**
      * @deprecated (since 1.18.7) - Since 1.18.7 pages are no longer loaded or unloaded
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:loadPage loadPage} to attached listeners.
      *
@@ -9943,7 +9943,7 @@ declare module "sap/m/Carousel" {
       mParameters?: Carousel$LoadPageEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:pageChanged pageChanged} to attached listeners.
      *
@@ -9957,7 +9957,7 @@ declare module "sap/m/Carousel" {
     ): this;
     /**
      * @deprecated (since 1.18.7) - Since 1.18.7 pages are no longer loaded or unloaded
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:unloadPage unloadPage} to attached listeners.
      *
@@ -10900,7 +10900,7 @@ declare module "sap/m/CheckBox" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:select select} to attached listeners.
      *
@@ -10913,7 +10913,7 @@ declare module "sap/m/CheckBox" {
       mParameters?: CheckBox$SelectEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * See:
      * 	sap.ui.core.Control#getAccessibilityInfo
@@ -11025,7 +11025,7 @@ declare module "sap/m/CheckBox" {
     getSelected(): boolean;
     /**
      * @since 1.22
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Returns the CheckBox`s tab index.
      *
@@ -11295,7 +11295,7 @@ declare module "sap/m/CheckBox" {
     ): this;
     /**
      * @since 1.16
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Sets the tab index of the control
      *
@@ -11831,7 +11831,7 @@ declare module "sap/m/ColorPalette" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:colorSelect colorSelect} to attached listeners.
      *
@@ -11845,7 +11845,7 @@ declare module "sap/m/ColorPalette" {
     ): this;
     /**
      * @since 1.85
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:liveChange liveChange} to attached listeners.
      *
@@ -12198,7 +12198,7 @@ declare module "sap/m/ColorPalettePopover" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:colorSelect colorSelect} to attached listeners.
      *
@@ -12212,7 +12212,7 @@ declare module "sap/m/ColorPalettePopover" {
     ): this;
     /**
      * @since 1.85
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:liveChange liveChange} to attached listeners.
      *
@@ -12639,7 +12639,7 @@ declare module "sap/m/Column" {
     static getMetadata(): ElementMetadata;
     /**
      * @since 1.20.4
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Clears the last value of the column if mergeDuplicates property is true
      */
@@ -12674,7 +12674,7 @@ declare module "sap/m/Column" {
      */
     getAutoPopinWidth(): float;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Returns CSS alignment according to column hAlign setting or given parameter for Begin/End values checks
      * the locale settings
@@ -12747,13 +12747,13 @@ declare module "sap/m/Column" {
      */
     getImportance(): Priority | keyof typeof Priority;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Gets the rendering index of the column
      */
     getIndex(): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Gets the initial order of the column
      *
@@ -12762,7 +12762,7 @@ declare module "sap/m/Column" {
     getInitialOrder(): int;
     /**
      * @since 1.16
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Gets the last value of the column
      */
@@ -12817,7 +12817,7 @@ declare module "sap/m/Column" {
      */
     getMinScreenWidth(): string;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Gets the order of the column
      *
@@ -12910,20 +12910,20 @@ declare module "sap/m/Column" {
      */
     getWidth(): CSSSize;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Determines whether the column is hidden without being in the popin area
      */
     isHidden(): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Determines whether the column is shown as pop-in or not
      */
     isPopin(): void;
     /**
      * @since 1.16
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Gets called from the Table when the all items are removed
      */
@@ -13050,7 +13050,7 @@ declare module "sap/m/Column" {
       sImportance?: Priority | keyof typeof Priority
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Sets the visible column index Negative index values can be used to clear
      */
@@ -13061,7 +13061,7 @@ declare module "sap/m/Column" {
       nIndex: int
     ): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Sets the initial order of the column
      */
@@ -13073,7 +13073,7 @@ declare module "sap/m/Column" {
     ): void;
     /**
      * @since 1.16
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Sets the last value of the column if mergeDuplicates property is true
      */
@@ -13154,7 +13154,7 @@ declare module "sap/m/Column" {
       sMinScreenWidth?: string
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Sets the order of the column Does not do the visual effect Table should be invalidate to re-render
      */
@@ -13555,7 +13555,7 @@ declare module "sap/m/ColumnListItem" {
     static getMetadata(): ElementMetadata;
     /**
      * @since 1.26
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Returns pop-in DOMRef as a jQuery Object
      */
@@ -13600,14 +13600,14 @@ declare module "sap/m/ColumnListItem" {
     getCells(): Control[];
     /**
      * @since 1.30.9
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Returns the pop-in element.
      */
     getPopin(): void;
     /**
      * @since 1.26
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Returns the tabbable DOM elements as a jQuery collection When popin is available this separated dom should
      * also be included
@@ -13630,7 +13630,7 @@ declare module "sap/m/ColumnListItem" {
      */
     getVAlign(): VerticalAlign | keyof typeof VerticalAlign;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Determines whether control has pop-in or not.
      */
@@ -13684,7 +13684,7 @@ declare module "sap/m/ColumnListItem" {
       vCell: int | string | Control
     ): Control | null;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Pemove pop-in from DOM
      */
@@ -13882,7 +13882,7 @@ declare module "sap/m/ComboBox" {
      */
     static getMetadata(): ElementMetadata;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Configures the SuggestionsPopover's list.
      */
@@ -13999,7 +13999,7 @@ declare module "sap/m/ComboBox" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Clears the selection.
      */
@@ -14018,7 +14018,7 @@ declare module "sap/m/ComboBox" {
       sIdSuffix?: string
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * `ComboBox` picker configuration
      */
@@ -14064,13 +14064,13 @@ declare module "sap/m/ComboBox" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * This method will be called when the ComboBox is being destroyed.
      */
     exit(): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:change change} to attached listeners.
      *
@@ -14083,7 +14083,7 @@ declare module "sap/m/ComboBox" {
       mParameters?: ComboBox$ChangeEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:selectionChange selectionChange} to attached listeners.
      *
@@ -14096,7 +14096,7 @@ declare module "sap/m/ComboBox" {
       mParameters?: ComboBox$SelectionChangeEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Gets the default selected item from the aggregation named `items`.
      *
@@ -14145,49 +14145,49 @@ declare module "sap/m/ComboBox" {
      */
     getSelectedKey(): string;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * This method will be called when the ComboBox is initially created.
      */
     init(): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * This event handler will be called after the ComboBox Picker's List is rendered.
      */
     onAfterRenderingList(): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * This event handler will be called after the ComboBox's Picker is rendered.
      */
     onAfterRenderingPicker(): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * This event handler is called before the picker popup is opened.
      */
     onBeforeOpen(): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * This event handler will be called before the ComboBox is rendered.
      */
     onBeforeRendering(): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * This event handler will be called before the ComboBox' Picker of type `sap.m.Popover` is rendered.
      */
     onBeforeRenderingDropdown(): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * This event handler will be called before the ComboBox Picker's List is rendered.
      */
     onBeforeRenderingList(): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * This event handler will be called before the ComboBox's Picker is rendered.
      */
@@ -14202,7 +14202,7 @@ declare module "sap/m/ComboBox" {
       oEvent: jQuery.Event
     ): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Opens the control's picker popup.
      *
@@ -14211,7 +14211,7 @@ declare module "sap/m/ComboBox" {
     open(): this;
     /**
      * @since 1.22.1
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Sets the start and end positions of the current text selection.
      *
@@ -14292,13 +14292,13 @@ declare module "sap/m/ComboBox" {
       sKey: string
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Synchronizes the `selectedItem` association and the `selectedItemId` property.
      */
     synchronizeSelection(): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Creates picker if doesn't exist yet and sync with Control items
      */
@@ -14463,7 +14463,7 @@ declare module "sap/m/ComboBoxBase" {
      */
     static getMetadata(): ElementMetadata;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Gets the ID of the hidden label for the group header items
      *
@@ -14565,7 +14565,7 @@ declare module "sap/m/ComboBoxBase" {
       oBindingInfo: AggregationBindingInfo
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Clears the selection. To be overwritten by subclasses.
      */
@@ -14577,7 +14577,7 @@ declare module "sap/m/ComboBoxBase" {
      */
     close(): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Base method for picker configuration
      */
@@ -14588,7 +14588,7 @@ declare module "sap/m/ComboBoxBase" {
       oPicker: Popover | Dialog
     ): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Creates a picker popup container where the selection should take place. To be overwritten by subclasses.
      *
@@ -14627,7 +14627,7 @@ declare module "sap/m/ComboBoxBase" {
     ): this;
     /**
      * @since 1.38
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:loadItems loadItems} to attached listeners.
      *
@@ -14660,7 +14660,7 @@ declare module "sap/m/ComboBoxBase" {
     getFirstItem(): Item | null;
     /**
      * @since 1.66
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Gets the input properties, which should be forwarded from the combobox text field to the picker text
      * field
@@ -14706,7 +14706,7 @@ declare module "sap/m/ComboBoxBase" {
     getLastItem(): Item | null;
     /**
      * @deprecated (since 1.62) - The list structure should not be used as per SAP note: 2746748.
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Gets the `list`.
      *
@@ -14726,7 +14726,7 @@ declare module "sap/m/ComboBoxBase" {
      */
     getOpen(): boolean;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Gets the control's picker popup.
      *
@@ -14734,7 +14734,7 @@ declare module "sap/m/ComboBoxBase" {
      */
     getPicker(): Dialog | Popover | null;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Gets the ID of the hidden label
      *
@@ -14743,7 +14743,7 @@ declare module "sap/m/ComboBoxBase" {
     getPickerInvisibleTextId(): string;
     /**
      * @since 1.42
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Gets the control's input from the picker.
      *
@@ -14751,7 +14751,7 @@ declare module "sap/m/ComboBoxBase" {
      */
     getPickerTextField(): ComboBoxTextField | Input | null;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Gets the property `_sPickerType`
      *
@@ -14759,7 +14759,7 @@ declare module "sap/m/ComboBoxBase" {
      */
     getPickerType(): string;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Gets the flag indicating whether the list items should be recreated
      *
@@ -14792,7 +14792,7 @@ declare module "sap/m/ComboBoxBase" {
      */
     getShowSecondaryValues(): boolean;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires when an object gets inserted in the items aggregation.
      */
@@ -14803,7 +14803,7 @@ declare module "sap/m/ComboBoxBase" {
       oItem: Item
     ): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires when an object gets removed from the items aggregation.
      */
@@ -14814,7 +14814,7 @@ declare module "sap/m/ComboBoxBase" {
       oItem: Item
     ): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Determines whether the control has content or not.
      *
@@ -14822,7 +14822,7 @@ declare module "sap/m/ComboBoxBase" {
      */
     hasContent(): boolean;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Handles highlighting of items after filtering.
      */
@@ -14862,7 +14862,7 @@ declare module "sap/m/ComboBoxBase" {
       iIndex: int
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Finds the common items of two arrays
      *
@@ -14886,7 +14886,7 @@ declare module "sap/m/ComboBoxBase" {
      */
     isOpen(): boolean;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Called when the composition of a passage of text has been completed or cancelled.
      */
@@ -14898,7 +14898,7 @@ declare module "sap/m/ComboBoxBase" {
     ): void;
     /**
      * @since 1.90
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Handles properties' changes of items in the aggregation named `items`.
      */
@@ -14913,7 +14913,7 @@ declare module "sap/m/ComboBoxBase" {
       bShowSecondaryValues: boolean
     ): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Opens the control's picker popup.
      *
@@ -14978,7 +14978,7 @@ declare module "sap/m/ComboBoxBase" {
       bOpen?: boolean
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Sets the property `_sPickerType`.
      */
@@ -14989,7 +14989,7 @@ declare module "sap/m/ComboBoxBase" {
       sPickerType: string
     ): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Sets whether the list items should be recreated.
      */
@@ -15000,7 +15000,7 @@ declare module "sap/m/ComboBoxBase" {
       bRecreate: boolean
     ): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Sets the selectable property of `sap.ui.core.Item`
      */
@@ -15054,7 +15054,7 @@ declare module "sap/m/ComboBoxBase" {
       bShowSecondaryValues?: boolean
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Sets the TextField handler
      */
@@ -15087,7 +15087,7 @@ declare module "sap/m/ComboBoxBase" {
       fnFilter: Function | undefined
     ): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Creates picker if doesn't exist yet and sync with Control items To be overwritten by subclasses.
      */
@@ -15198,7 +15198,7 @@ declare module "sap/m/ComboBoxTextField" {
       mSettings?: $ComboBoxTextFieldSettings
     );
     /**
-     * Protected:  DO NOT USE IN APPLICATIONS (only for related classes in the framework)
+     * @ui5-protected DO NOT USE IN APPLICATIONS (only for related classes in the framework)
      *
      * Returns the arrow icon
      *
@@ -15302,7 +15302,7 @@ declare module "sap/m/ComboBoxTextField" {
       bShowButton?: boolean
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Toggles the icon pressed style on or off.
      */
@@ -16209,7 +16209,7 @@ declare module "sap/m/DatePicker" {
     ): this;
     /**
      * @since 1.102.0
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:afterValueHelpClose afterValueHelpClose} to attached listeners.
      *
@@ -16223,7 +16223,7 @@ declare module "sap/m/DatePicker" {
     ): this;
     /**
      * @since 1.102.0
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:afterValueHelpOpen afterValueHelpOpen} to attached listeners.
      *
@@ -16236,7 +16236,7 @@ declare module "sap/m/DatePicker" {
       mParameters?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fire event change to attached listeners.
      *
@@ -16254,7 +16254,7 @@ declare module "sap/m/DatePicker" {
     ): this;
     /**
      * @since 1.46.0
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:navigate navigate} to attached listeners.
      *
@@ -16267,7 +16267,7 @@ declare module "sap/m/DatePicker" {
       mParameters?: DatePicker$NavigateEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * See:
      * 	sap.ui.core.Control#getAccessibilityInfo
@@ -16488,7 +16488,7 @@ declare module "sap/m/DatePicker" {
       iIndex: int
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Checks if the picker is open
      */
@@ -17034,7 +17034,7 @@ declare module "sap/m/DateRangeSelection" {
      */
     static getMetadata(): ElementMetadata;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fire event change to attached listeners.
      *
@@ -17053,7 +17053,7 @@ declare module "sap/m/DateRangeSelection" {
       mArguments?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * See:
      * 	sap.ui.core.Control#getAccessibilityInfo
@@ -17469,7 +17469,7 @@ declare module "sap/m/DateTimeField" {
     ): this;
     /**
      * @since 1.104.0
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:liveChange liveChange} to attached listeners.
      *
@@ -17502,7 +17502,7 @@ declare module "sap/m/DateTimeField" {
      */
     getDisplayFormat(): string;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Gets the inner input DOM value.
      *
@@ -17856,7 +17856,7 @@ declare module "sap/m/DateTimeInput" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:change change} to attached listeners.
      *
@@ -17869,7 +17869,7 @@ declare module "sap/m/DateTimeInput" {
       mParameters?: DateTimeInput$ChangeEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * See:
      * 	sap.ui.core.Control#getAccessibilityInfo
@@ -18584,7 +18584,7 @@ declare module "sap/m/DateTimePicker" {
      */
     static getMetadata(): ElementMetadata;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * See:
      * 	sap.ui.core.Control#getAccessibilityInfo
@@ -18601,7 +18601,7 @@ declare module "sap/m/DateTimePicker" {
      */
     getDateValue(): Date | UI5Date;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Apply the correct icon to the used Date control
      */
@@ -18989,7 +18989,7 @@ declare module "sap/m/Dialog" {
      */
     static getMetadata(): ElementMetadata;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Returns the custom header instance when the `customHeader` aggregation is set. Otherwise, it returns
      * the internal managed header instance. This method can be called within composite controls which use `sap.m.Dialog`
@@ -19351,7 +19351,7 @@ declare module "sap/m/Dialog" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:afterClose afterClose} to attached listeners.
      *
@@ -19364,7 +19364,7 @@ declare module "sap/m/Dialog" {
       mParameters?: Dialog$AfterCloseEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:afterOpen afterOpen} to attached listeners.
      *
@@ -19377,7 +19377,7 @@ declare module "sap/m/Dialog" {
       mParameters?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:beforeClose beforeClose} to attached listeners.
      *
@@ -19390,7 +19390,7 @@ declare module "sap/m/Dialog" {
       mParameters?: Dialog$BeforeCloseEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:beforeOpen beforeOpen} to attached listeners.
      *
@@ -21702,7 +21702,7 @@ declare module "sap/m/DynamicDateRange" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:change change} to attached listeners.
      *
@@ -22454,7 +22454,7 @@ declare module "sap/m/DynamicDateUtil" {
   import { DynamicDateRangeValue } from "sap/m/library";
 
   /**
-   * Protected:  DO NOT USE IN APPLICATIONS (only for related classes in the framework)
+   * @ui5-protected DO NOT USE IN APPLICATIONS (only for related classes in the framework)
    *
    * The DynamicDateUtil is a utility class for working with the DynamicDateOption instances.
    */
@@ -22851,7 +22851,7 @@ declare module "sap/m/ExpandableText" {
       oBindingInfo: PropertyBindingInfo
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Gets the accessibility information for the text.
      * See:
@@ -22940,7 +22940,7 @@ declare module "sap/m/ExpandableText" {
      */
     getTextDirection(): TextDirection | keyof typeof TextDirection;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Returns the text node container's DOM reference. This can be different from `getDomRef` when inner wrapper
      * is needed.
@@ -23455,7 +23455,7 @@ declare module "sap/m/FacetFilter" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:confirm confirm} to attached listeners.
      *
@@ -23468,7 +23468,7 @@ declare module "sap/m/FacetFilter" {
       mParameters?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:reset reset} to attached listeners.
      *
@@ -24271,7 +24271,7 @@ declare module "sap/m/FacetFilterList" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:listClose listClose} to attached listeners.
      *
@@ -24284,7 +24284,7 @@ declare module "sap/m/FacetFilterList" {
       mParameters?: FacetFilterList$ListCloseEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:listOpen listOpen} to attached listeners.
      *
@@ -24301,7 +24301,7 @@ declare module "sap/m/FacetFilterList" {
     ): boolean;
     /**
      * @since 1.76
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:search search} to attached listeners.
      *
@@ -24978,7 +24978,7 @@ declare module "sap/m/FeedContent" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:press press} to attached listeners.
      *
@@ -25340,7 +25340,7 @@ declare module "sap/m/FeedInput" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:post post} to attached listeners.
      *
@@ -26216,7 +26216,7 @@ declare module "sap/m/FeedListItem" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:iconPress iconPress} to attached listeners.
      *
@@ -26229,7 +26229,7 @@ declare module "sap/m/FeedListItem" {
       mParameters?: FeedListItem$IconPressEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:senderPress senderPress} to attached listeners.
      *
@@ -27161,7 +27161,7 @@ declare module "sap/m/FeedListItemAction" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:press press} to attached listeners.
      *
@@ -27460,7 +27460,7 @@ declare module "sap/m/FlexBox" {
      */
     destroyItems(): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Gets the accessibility information.
      * See:
@@ -28063,7 +28063,7 @@ declare module "sap/m/FlexItemData" {
      */
     getBaseSize(): CSSSize;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Returns the correct FlexBox item DOM reference.
      *
@@ -29056,7 +29056,7 @@ declare module "sap/m/GenericTag" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:press press} to attached listeners.
      *
@@ -29386,7 +29386,7 @@ declare module "sap/m/GenericTile" {
      */
     static getMetadata(): ElementMetadata;
     /**
-     * Experimental (since 1.96)
+     * @experimental (since 1.96)
      *
      * Adds some actionButton to the aggregation {@link #getActionButtons actionButtons}.
      *
@@ -29455,7 +29455,7 @@ declare module "sap/m/GenericTile" {
       oListener?: object
     ): this;
     /**
-     * Experimental (since 1.96)
+     * @experimental (since 1.96)
      *
      * Binds aggregation {@link #getActionButtons actionButtons} to model data.
      *
@@ -29485,7 +29485,7 @@ declare module "sap/m/GenericTile" {
       oBindingInfo: AggregationBindingInfo
     ): this;
     /**
-     * Experimental (since 1.96)
+     * @experimental (since 1.96)
      *
      * Destroys all the actionButtons in the aggregation {@link #getActionButtons actionButtons}.
      *
@@ -29525,7 +29525,7 @@ declare module "sap/m/GenericTile" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:press press} to attached listeners.
      *
@@ -29538,7 +29538,7 @@ declare module "sap/m/GenericTile" {
       mParameters?: GenericTile$PressEventParameters
     ): this;
     /**
-     * Experimental (since 1.96)
+     * @experimental (since 1.96)
      *
      * Gets content of aggregation {@link #getActionButtons actionButtons}.
      *
@@ -29557,7 +29557,7 @@ declare module "sap/m/GenericTile" {
     getAdditionalTooltip(): string;
     /**
      * @since 1.92.0
-     * Experimental (since 1.92)
+     * @experimental (since 1.92)
      *
      * Gets current value of property {@link #getAppShortcut appShortcut}.
      *
@@ -29598,7 +29598,7 @@ declare module "sap/m/GenericTile" {
     getAriaRoleDescription(): string;
     /**
      * @since 1.96
-     * Experimental (since 1.96)
+     * @experimental (since 1.96)
      *
      * Gets current value of property {@link #getBackgroundColor backgroundColor}.
      *
@@ -29618,8 +29618,8 @@ declare module "sap/m/GenericTile" {
      */
     getBackgroundImage(): URI;
     /**
-     * Experimental (since 1.44.1) - This method's implementation is subject to change
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @experimental (since 1.44.1) - This method's implementation is subject to change
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Provides an interface to the tile's layout information consistent in all modes and content densities.
      *
@@ -29627,7 +29627,7 @@ declare module "sap/m/GenericTile" {
      */
     getBoundingRects(): object[];
     /**
-     * Experimental (since 1.96)
+     * @experimental (since 1.96)
      *
      * Gets current value of property {@link #getEnableNavigationButton enableNavigationButton}.
      *
@@ -29687,7 +29687,7 @@ declare module "sap/m/GenericTile" {
     getIcon(): Control;
     /**
      * @since 1.103
-     * Experimental (since 1.103)
+     * @experimental (since 1.103)
      *
      * Gets current value of property {@link #getIconLoaded iconLoaded}.
      *
@@ -29717,7 +29717,7 @@ declare module "sap/m/GenericTile" {
      */
     getMode(): GenericTileMode | keyof typeof GenericTileMode;
     /**
-     * Experimental (since 1.96)
+     * @experimental (since 1.96)
      *
      * Gets current value of property {@link #getNavigationButtonText navigationButtonText}.
      *
@@ -29727,7 +29727,7 @@ declare module "sap/m/GenericTile" {
      */
     getNavigationButtonText(): string;
     /**
-     * Experimental (since 1.96)
+     * @experimental (since 1.96)
      *
      * Gets current value of property {@link #getPressEnabled pressEnabled}.
      *
@@ -29740,7 +29740,7 @@ declare module "sap/m/GenericTile" {
     getPressEnabled(): boolean;
     /**
      * @since 1.106
-     * Experimental (since 1.106)
+     * @experimental (since 1.106)
      *
      * Gets current value of property {@link #getRenderOnThemeChange renderOnThemeChange}.
      *
@@ -29808,7 +29808,7 @@ declare module "sap/m/GenericTile" {
     getSubheader(): string;
     /**
      * @since 1.92.0
-     * Experimental (since 1.92)
+     * @experimental (since 1.92)
      *
      * Gets current value of property {@link #getSystemInfo systemInfo}.
      *
@@ -29819,7 +29819,7 @@ declare module "sap/m/GenericTile" {
     getSystemInfo(): string;
     /**
      * @since 1.113
-     * Experimental (since 1.113)
+     * @experimental (since 1.113)
      *
      * Gets current value of property {@link #getTileBadge tileBadge}.
      *
@@ -29840,7 +29840,7 @@ declare module "sap/m/GenericTile" {
     getTileContent(): TileContent[];
     /**
      * @since 1.96
-     * Experimental (since 1.96)
+     * @experimental (since 1.96)
      *
      * Gets current value of property {@link #getTileIcon tileIcon}.
      *
@@ -29861,7 +29861,7 @@ declare module "sap/m/GenericTile" {
     getUrl(): URI;
     /**
      * @since 1.95
-     * Experimental (since 1.95)
+     * @experimental (since 1.95)
      *
      * Gets current value of property {@link #getValueColor valueColor}.
      *
@@ -29895,7 +29895,7 @@ declare module "sap/m/GenericTile" {
      */
     getWrappingType(): WrappingType | keyof typeof WrappingType;
     /**
-     * Experimental (since 1.96)
+     * @experimental (since 1.96)
      *
      * Checks for the provided `sap.m.Button` in the aggregation {@link #getActionButtons actionButtons}. and
      * returns its index if found or -1 otherwise.
@@ -29921,7 +29921,7 @@ declare module "sap/m/GenericTile" {
       oTileContent: TileContent
     ): int;
     /**
-     * Experimental (since 1.96)
+     * @experimental (since 1.96)
      *
      * Inserts a actionButton into the aggregation {@link #getActionButtons actionButtons}.
      *
@@ -29957,7 +29957,7 @@ declare module "sap/m/GenericTile" {
       iIndex: int
     ): this;
     /**
-     * Experimental (since 1.96)
+     * @experimental (since 1.96)
      *
      * Removes a actionButton from the aggregation {@link #getActionButtons actionButtons}.
      *
@@ -29970,7 +29970,7 @@ declare module "sap/m/GenericTile" {
       vActionButton: int | string | Button
     ): Button | null;
     /**
-     * Experimental (since 1.96)
+     * @experimental (since 1.96)
      *
      * Removes all the controls from the aggregation {@link #getActionButtons actionButtons}.
      *
@@ -30017,7 +30017,7 @@ declare module "sap/m/GenericTile" {
     ): this;
     /**
      * @since 1.92.0
-     * Experimental (since 1.92)
+     * @experimental (since 1.92)
      *
      * Sets a new value for property {@link #getAppShortcut appShortcut}.
      *
@@ -30086,7 +30086,7 @@ declare module "sap/m/GenericTile" {
     ): this;
     /**
      * @since 1.96
-     * Experimental (since 1.96)
+     * @experimental (since 1.96)
      *
      * Sets a new value for property {@link #getBackgroundColor backgroundColor}.
      *
@@ -30120,7 +30120,7 @@ declare module "sap/m/GenericTile" {
       sBackgroundImage?: URI
     ): this;
     /**
-     * Experimental (since 1.96)
+     * @experimental (since 1.96)
      *
      * Sets a new value for property {@link #getEnableNavigationButton enableNavigationButton}.
      *
@@ -30219,7 +30219,7 @@ declare module "sap/m/GenericTile" {
     ): this;
     /**
      * @since 1.103
-     * Experimental (since 1.103)
+     * @experimental (since 1.103)
      *
      * Sets a new value for property {@link #getIconLoaded iconLoaded}.
      *
@@ -30270,7 +30270,7 @@ declare module "sap/m/GenericTile" {
       sMode?: GenericTileMode | keyof typeof GenericTileMode
     ): this;
     /**
-     * Experimental (since 1.96)
+     * @experimental (since 1.96)
      *
      * Sets a new value for property {@link #getNavigationButtonText navigationButtonText}.
      *
@@ -30288,7 +30288,7 @@ declare module "sap/m/GenericTile" {
     ): this;
     /**
      * @since 1.46
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Provides an interface to switch on or off the tile's press event. Used in SlideTile for Actions scope.
      */
@@ -30300,7 +30300,7 @@ declare module "sap/m/GenericTile" {
     ): void;
     /**
      * @since 1.106
-     * Experimental (since 1.106)
+     * @experimental (since 1.106)
      *
      * Sets a new value for property {@link #getRenderOnThemeChange renderOnThemeChange}.
      *
@@ -30410,7 +30410,7 @@ declare module "sap/m/GenericTile" {
     ): this;
     /**
      * @since 1.92.0
-     * Experimental (since 1.92)
+     * @experimental (since 1.92)
      *
      * Sets a new value for property {@link #getSystemInfo systemInfo}.
      *
@@ -30428,7 +30428,7 @@ declare module "sap/m/GenericTile" {
     ): this;
     /**
      * @since 1.113
-     * Experimental (since 1.113)
+     * @experimental (since 1.113)
      *
      * Sets a new value for property {@link #getTileBadge tileBadge}.
      *
@@ -30450,7 +30450,7 @@ declare module "sap/m/GenericTile" {
     ): this;
     /**
      * @since 1.96
-     * Experimental (since 1.96)
+     * @experimental (since 1.96)
      *
      * Sets a new value for property {@link #getTileIcon tileIcon}.
      *
@@ -30485,7 +30485,7 @@ declare module "sap/m/GenericTile" {
     ): this;
     /**
      * @since 1.95
-     * Experimental (since 1.95)
+     * @experimental (since 1.95)
      *
      * Sets a new value for property {@link #getValueColor valueColor}.
      *
@@ -30541,7 +30541,7 @@ declare module "sap/m/GenericTile" {
     ): this;
     /**
      * @since 1.46
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Shows the actions scope view of GenericTile without changing the scope. Used in SlideTile for Actions
      * scope.
@@ -30553,7 +30553,7 @@ declare module "sap/m/GenericTile" {
       value: boolean
     ): void;
     /**
-     * Experimental (since 1.96)
+     * @experimental (since 1.96)
      *
      * Unbinds aggregation {@link #getActionButtons actionButtons} from model data.
      *
@@ -30611,7 +30611,7 @@ declare module "sap/m/GenericTile" {
 
     /**
      * @since 1.92.0
-     * Experimental (since 1.92)
+     * @experimental (since 1.92)
      *
      * Backend system context information
      */
@@ -30619,7 +30619,7 @@ declare module "sap/m/GenericTile" {
 
     /**
      * @since 1.92.0
-     * Experimental (since 1.92)
+     * @experimental (since 1.92)
      *
      * Application information such as ID/Shortcut
      */
@@ -30698,7 +30698,7 @@ declare module "sap/m/GenericTile" {
     url?: URI | PropertyBindingInfo | `{${string}}`;
 
     /**
-     * Experimental (since 1.96)
+     * @experimental (since 1.96)
      *
      * Renders the given link as a button, enabling the option of opening the link in new tab/window functionality.
      * Works only in ArticleMode.
@@ -30706,14 +30706,14 @@ declare module "sap/m/GenericTile" {
     enableNavigationButton?: boolean | PropertyBindingInfo | `{${string}}`;
 
     /**
-     * Experimental (since 1.96)
+     * @experimental (since 1.96)
      *
      * Disables press event for the tile control.
      */
     pressEnabled?: boolean | PropertyBindingInfo | `{${string}}`;
 
     /**
-     * Experimental (since 1.96)
+     * @experimental (since 1.96)
      *
      * Text for navigate action button. Default Value is "Read More". Works only in ArticleMode.
      */
@@ -30745,7 +30745,7 @@ declare module "sap/m/GenericTile" {
 
     /**
      * @since 1.96
-     * Experimental (since 1.96)
+     * @experimental (since 1.96)
      *
      * Icon of the GenericTile. Only applicable for IconMode.
      */
@@ -30753,7 +30753,7 @@ declare module "sap/m/GenericTile" {
 
     /**
      * @since 1.96
-     * Experimental (since 1.96)
+     * @experimental (since 1.96)
      *
      * Background color of the GenericTile. Only applicable for IconMode.
      */
@@ -30761,7 +30761,7 @@ declare module "sap/m/GenericTile" {
 
     /**
      * @since 1.95
-     * Experimental (since 1.95)
+     * @experimental (since 1.95)
      *
      * The semantic color of the value.
      */
@@ -30772,7 +30772,7 @@ declare module "sap/m/GenericTile" {
 
     /**
      * @since 1.103
-     * Experimental (since 1.103)
+     * @experimental (since 1.103)
      *
      * The load state of the tileIcon.
      */
@@ -30780,7 +30780,7 @@ declare module "sap/m/GenericTile" {
 
     /**
      * @since 1.106
-     * Experimental (since 1.106)
+     * @experimental (since 1.106)
      *
      * The Tile rerenders on theme change.
      */
@@ -30788,7 +30788,7 @@ declare module "sap/m/GenericTile" {
 
     /**
      * @since 1.113
-     * Experimental (since 1.113)
+     * @experimental (since 1.113)
      *
      * Show Badge Information associated with a Tile. Limited to 3 characters. When enabled, the badge information
      * is displayed inside a folder icon. Display limited only for tile in IconMode in TwoByHalf frameType.
@@ -30815,7 +30815,7 @@ declare module "sap/m/GenericTile" {
     icon?: Control;
 
     /**
-     * Experimental (since 1.96)
+     * @experimental (since 1.96)
      *
      * Action buttons added in ActionMode.
      */
@@ -31088,7 +31088,7 @@ declare module "sap/m/GrowingEnablement" {
 
   export default class GrowingEnablement extends BaseObject {
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Creates a GrowingEnablement delegate that can be attached to ListBase Controls requiring capabilities
      * for growing
@@ -31101,7 +31101,7 @@ declare module "sap/m/GrowingEnablement" {
     );
 
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Creates a new subclass of class sap.m.GrowingEnablement with name `sClassName` and enriches it with the
      * information contained in `oClassInfo`.
@@ -31126,7 +31126,7 @@ declare module "sap/m/GrowingEnablement" {
       FNMetaImpl?: Function
     ): Function;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Returns a metadata object for class sap.m.GrowingEnablement.
      *
@@ -31607,7 +31607,7 @@ declare module "sap/m/HeaderContainer" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:scroll scroll} to attached listeners.
      *
@@ -31644,7 +31644,7 @@ declare module "sap/m/HeaderContainer" {
     getContent(): Control[];
     /**
      * @since 1.99
-     * Experimental (since 1.99)
+     * @experimental (since 1.99)
      *
      * Gets current value of property {@link #getGridLayout gridLayout}.
      *
@@ -31825,7 +31825,7 @@ declare module "sap/m/HeaderContainer" {
     ): this;
     /**
      * @since 1.99
-     * Experimental (since 1.99)
+     * @experimental (since 1.99)
      *
      * Sets a new value for property {@link #getGridLayout gridLayout}.
      *
@@ -32042,7 +32042,7 @@ declare module "sap/m/HeaderContainer" {
 
     /**
      * @since 1.99
-     * Experimental (since 1.99)
+     * @experimental (since 1.99)
      *
      * Enables grid layout in mobile view.
      */
@@ -32378,7 +32378,7 @@ declare module "sap/m/IconTabBar" {
     ): this;
     /**
      * @since 1.15.0
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:expand expand} to attached listeners.
      *
@@ -32391,7 +32391,7 @@ declare module "sap/m/IconTabBar" {
       mParameters?: IconTabBar$ExpandEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:select select} to attached listeners.
      *
@@ -33559,7 +33559,7 @@ declare module "sap/m/IconTabFilter" {
       vItem: int | string | IconTab
     ): IconTab | null;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Renders this item in the IconTabHeader.
      */
@@ -33578,7 +33578,7 @@ declare module "sap/m/IconTabFilter" {
       iVisibleItemsCount: int
     ): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Renders this item in the IconTabSelectList.
      */
@@ -33979,7 +33979,7 @@ declare module "sap/m/IconTabHeader" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:select select} to attached listeners.
      *
@@ -34683,7 +34683,7 @@ declare module "sap/m/IconTabSeparator" {
      */
     getVisible(): boolean;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Renders the item in the IconTabHeader.
      */
@@ -34694,7 +34694,7 @@ declare module "sap/m/IconTabSeparator" {
       oRM: RenderManager
     ): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Renders this item in the IconTabSelectList.
      */
@@ -34940,7 +34940,7 @@ declare module "sap/m/IllustratedMessage" {
     destroyAdditionalContent(): this;
     /**
      * @since 1.101
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * See:
      * 	sap.ui.core.Control#getAccessibilityInfo
@@ -34950,7 +34950,7 @@ declare module "sap/m/IllustratedMessage" {
     getAccessibilityInfo(): object;
     /**
      * @since 1.98.0
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Returns object with ID references of the title and description containers.
      *
@@ -36147,7 +36147,7 @@ declare module "sap/m/Image" {
      */
     static getMetadata(): ElementMetadata;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Checks if the given value is valid for the `background-position` CSS property
      *
@@ -36160,7 +36160,7 @@ declare module "sap/m/Image" {
       sValue: string
     ): boolean;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Checks if the given value is valid for the `background-size` CSS property
      *
@@ -36497,7 +36497,7 @@ declare module "sap/m/Image" {
     ): this;
     /**
      * @since 1.36.2
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:error error} to attached listeners.
      *
@@ -36511,7 +36511,7 @@ declare module "sap/m/Image" {
     ): this;
     /**
      * @since 1.36.2
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:load load} to attached listeners.
      *
@@ -36524,7 +36524,7 @@ declare module "sap/m/Image" {
       mParameters?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:press press} to attached listeners.
      *
@@ -36538,7 +36538,7 @@ declare module "sap/m/Image" {
     ): this;
     /**
      * @deprecated (since 1.107.0)
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:tap tap} to attached listeners.
      *
@@ -36551,7 +36551,7 @@ declare module "sap/m/Image" {
       mParameters?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Returns the `sap.m.Image` accessibility information.
      * See:
@@ -37491,7 +37491,7 @@ declare module "sap/m/ImageContent" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:press press} to attached listeners.
      *
@@ -38209,7 +38209,7 @@ declare module "sap/m/Input" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:liveChange liveChange} to attached listeners.
      *
@@ -38223,7 +38223,7 @@ declare module "sap/m/Input" {
     ): this;
     /**
      * @since 1.33.0
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:submit submit} to attached listeners.
      *
@@ -38237,7 +38237,7 @@ declare module "sap/m/Input" {
     ): this;
     /**
      * @since 1.16.1
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:suggest suggest} to attached listeners.
      *
@@ -38251,7 +38251,7 @@ declare module "sap/m/Input" {
     ): this;
     /**
      * @since 1.16.3
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:suggestionItemSelected suggestionItemSelected} to attached listeners.
      *
@@ -38265,7 +38265,7 @@ declare module "sap/m/Input" {
     ): this;
     /**
      * @since 1.16
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:valueHelpRequest valueHelpRequest} to attached listeners.
      *
@@ -38278,7 +38278,7 @@ declare module "sap/m/Input" {
       mParameters?: Input$ValueHelpRequestEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Gets accessibility information for the input.
      * See:
@@ -38323,7 +38323,7 @@ declare module "sap/m/Input" {
      */
     getDescription(): string;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Gets the inner input DOM value.
      *
@@ -38779,13 +38779,13 @@ declare module "sap/m/Input" {
       iIndex: int
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Invalidates the control.
      */
     invalidate(): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Indicates whether the control should use `sap.m.Dialog` or not.
      *
@@ -38793,7 +38793,7 @@ declare module "sap/m/Input" {
      */
     isMobileDevice(): boolean;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Gets the supported openers for the valueHelpOnly. In the context of the Input, all targets are valid.
      *
@@ -38875,7 +38875,7 @@ declare module "sap/m/Input" {
       oEvent: jQuery.Event
     ): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Finalizes autocomplete and fires liveChange event eventually.
      */
@@ -38891,7 +38891,7 @@ declare module "sap/m/Input" {
     ): void;
     /**
      * @since 1.46
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Hook method to prevent the change event from being fired when the text input field loses focus.
      *
@@ -39023,7 +39023,7 @@ declare module "sap/m/Input" {
       sDescription?: string
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Sets the inner input DOM value.
      */
@@ -39532,7 +39532,7 @@ declare module "sap/m/Input" {
       sValueStateText: string
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * A helper function calculating if the SuggestionsPopover should be opened on mobile.
      *
@@ -39573,7 +39573,7 @@ declare module "sap/m/Input" {
      */
     unbindSuggestionRows(): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Updates the inner input field.
      */
@@ -40036,14 +40036,14 @@ declare module "sap/m/InputBase" {
       mSettings?: $InputBaseSettings
     );
     /**
-     * Protected:  DO NOT USE IN APPLICATIONS (only for related classes in the framework)
+     * @ui5-protected DO NOT USE IN APPLICATIONS (only for related classes in the framework)
      *
      * Indicates whether the input field is in the rendering phase.
      */
     bRenderingPhase: undefined;
 
     /**
-     * Protected:  DO NOT USE IN APPLICATIONS (only for related classes in the framework)
+     * @ui5-protected DO NOT USE IN APPLICATIONS (only for related classes in the framework)
      *
      * Use labels as placeholder configuration. It can be necessary for the subclasses to overwrite this when
      * native placeholder usage causes undesired input events or when placeholder attribute is not supported
@@ -40109,7 +40109,7 @@ declare module "sap/m/InputBase" {
       vAriaLabelledBy: ID | Control
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Adds an icon to the beginning of the input
      * See:
@@ -40122,7 +40122,7 @@ declare module "sap/m/InputBase" {
       oIconSettings: object
     ): null | Icon;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Adds an icon to the end of the input
      * See:
@@ -40139,7 +40139,7 @@ declare module "sap/m/InputBase" {
       iPosition: int
     ): null | Icon;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Applies the focus info. To be overwritten by subclasses.
      *
@@ -40214,14 +40214,14 @@ declare module "sap/m/InputBase" {
     ): this;
     /**
      * @since 1.26
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Close value state message popup.
      */
     closeValueStateMessage(): void;
     /**
      * @since 1.78
-     * Experimental (since 1.78) - This aggregation is experimental and provides only limited functionality.
+     * @experimental (since 1.78) - This aggregation is experimental and provides only limited functionality.
      * Also the API might be changed in future.
      *
      * Destroys the formattedValueStateText in the aggregation {@link #getFormattedValueStateText formattedValueStateText}.
@@ -40247,7 +40247,7 @@ declare module "sap/m/InputBase" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:change change} to attached listeners.
      *
@@ -40261,7 +40261,7 @@ declare module "sap/m/InputBase" {
     ): this;
     /**
      * @since 1.22.1
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires the change event for the listeners
      */
@@ -40276,7 +40276,7 @@ declare module "sap/m/InputBase" {
       oParams?: object
     ): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * See:
      * 	sap.ui.core.Control#getAccessibilityInfo
@@ -40298,7 +40298,7 @@ declare module "sap/m/InputBase" {
     getAriaLabelledBy(): ID[];
     /**
      * @since 1.26
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Gets the DOM element reference where the message popup is attached.
      *
@@ -40330,7 +40330,7 @@ declare module "sap/m/InputBase" {
      */
     getEnabled(): boolean;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Returns an object representing the serialized focus information. To be overwritten by subclasses.
      *
@@ -40339,7 +40339,7 @@ declare module "sap/m/InputBase" {
     getFocusInfo(): FocusInfo;
     /**
      * @since 1.78
-     * Experimental (since 1.78) - This aggregation is experimental and provides only limited functionality.
+     * @experimental (since 1.78) - This aggregation is experimental and provides only limited functionality.
      * Also the API might be changed in future.
      *
      * Gets content of aggregation {@link #getFormattedValueStateText formattedValueStateText}.
@@ -40350,7 +40350,7 @@ declare module "sap/m/InputBase" {
     getFormattedValueStateText(): FormattedText;
     /**
      * @since 1.48
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Gets the labels referencing this control.
      *
@@ -40360,7 +40360,7 @@ declare module "sap/m/InputBase" {
     getLabels(): Label[];
     /**
      * @since 1.78
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Gets the last value of the InputBase
      */
@@ -40397,7 +40397,7 @@ declare module "sap/m/InputBase" {
     getRequired(): boolean;
     /**
      * @since 1.32
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Retrieves the selected text. Only supported for input control's type of Text, Url, Tel and Password.
      *
@@ -40449,7 +40449,7 @@ declare module "sap/m/InputBase" {
      */
     getValue(): string;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Gets the value of the accessibility description info field.
      *
@@ -40489,7 +40489,7 @@ declare module "sap/m/InputBase" {
      */
     getWidth(): CSSSize;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * indicating if a character is currently composing.
      *
@@ -40498,7 +40498,7 @@ declare module "sap/m/InputBase" {
      */
     isComposingCharacter(): boolean;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Handles the change event.
      *
@@ -40519,7 +40519,7 @@ declare module "sap/m/InputBase" {
       sNewValue: string
     ): boolean | undefined;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Handles the change event.
      *
@@ -40537,7 +40537,7 @@ declare module "sap/m/InputBase" {
     ): boolean | undefined;
     /**
      * @since 1.26
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Hook method that gets called when the input value is reverted with hitting escape. It may require to
      * re-implement this method from sub classes for control specific behaviour.
@@ -40550,14 +40550,14 @@ declare module "sap/m/InputBase" {
     ): void;
     /**
      * @since 1.26
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Open value state message popup.
      */
     openValueStateMessage(): void;
     /**
      * @since 1.46
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Hook method to prevent the change event from being fired when the text input field loses focus.
      *
@@ -40613,7 +40613,7 @@ declare module "sap/m/InputBase" {
     ): ID | null;
     /**
      * @since 1.22.1
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Selects the text within the input field between the specified start and end positions. Only supported
      * for input control's type of Text, Url, Tel and Password.
@@ -40670,7 +40670,7 @@ declare module "sap/m/InputBase" {
     ): this;
     /**
      * @since 1.78
-     * Experimental (since 1.78) - This aggregation is experimental and provides only limited functionality.
+     * @experimental (since 1.78) - This aggregation is experimental and provides only limited functionality.
      * Also the API might be changed in future.
      *
      * Sets the aggregated {@link #getFormattedValueStateText formattedValueStateText}.
@@ -40685,7 +40685,7 @@ declare module "sap/m/InputBase" {
     ): this;
     /**
      * @since 1.78
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Sets the last value of the InputBase
      */
@@ -40872,7 +40872,7 @@ declare module "sap/m/InputBase" {
     unbindValue(): this;
     /**
      * @since 1.22
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Sets the DOM value of the input field and handles placeholder visibility.
      *
@@ -40978,7 +40978,7 @@ declare module "sap/m/InputBase" {
 
     /**
      * @since 1.78
-     * Experimental (since 1.78) - This aggregation is experimental and provides only limited functionality.
+     * @experimental (since 1.78) - This aggregation is experimental and provides only limited functionality.
      * Also the API might be changed in future.
      *
      * Defines the formatted text that appears in the value state message pop-up. It can include links. If both
@@ -41027,13 +41027,13 @@ declare module "sap/m/InputBaseRenderer" {
   import Icon from "sap/ui/core/Icon";
 
   /**
-   * Protected:  DO NOT USE IN APPLICATIONS (only for related classes in the framework)
+   * @ui5-protected DO NOT USE IN APPLICATIONS (only for related classes in the framework)
    *
    * InputBase renderer.
    */
   interface InputBaseRenderer {
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * This method is reserved for derived class to set width inline style
      */
@@ -41048,7 +41048,7 @@ declare module "sap/m/InputBaseRenderer" {
       oControl: InputBase
     ): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Add cursor class to input container.
      */
@@ -41063,7 +41063,7 @@ declare module "sap/m/InputBaseRenderer" {
       oControl: InputBase
     ): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * This method is reserved for derived classes to add extra classes for input element.
      */
@@ -41078,7 +41078,7 @@ declare module "sap/m/InputBaseRenderer" {
       oControl: InputBase
     ): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * This method is reserved for derived classes to add extra styles for input element.
      */
@@ -41093,7 +41093,7 @@ declare module "sap/m/InputBaseRenderer" {
       oControl: InputBase
     ): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * This method is reserved for derived classes to add extra classes for input container.
      */
@@ -41108,7 +41108,7 @@ declare module "sap/m/InputBaseRenderer" {
       oControl: InputBase
     ): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * This method is reserved for derived class to add extra styles for input container.
      */
@@ -41123,7 +41123,7 @@ declare module "sap/m/InputBaseRenderer" {
       oControl: InputBase
     ): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Add a padding class to input container. May be overwritten by subclasses.
      */
@@ -41139,7 +41139,7 @@ declare module "sap/m/InputBaseRenderer" {
     ): void;
     /**
      * @deprecated (since 1.58.0)
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Adds custom placeholder classes, if native placeholder is not used. To be overwritten by subclasses.
      * Note that this method should not be used anymore as native placeholder is used on all browsers
@@ -41156,7 +41156,7 @@ declare module "sap/m/InputBaseRenderer" {
     ): void;
     /**
      * @deprecated (since 1.58.0)
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * This method is reserved for derived classes to add extra styles for the placeholder, if rendered as label.
      */
@@ -41171,7 +41171,7 @@ declare module "sap/m/InputBaseRenderer" {
       oControl: InputBase
     ): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Add the CSS value state classes to the control's root element using the provided {@link sap.ui.core.RenderManager}.
      * To be overwritten by subclasses.
@@ -41187,7 +41187,7 @@ declare module "sap/m/InputBaseRenderer" {
       oControl: InputBase
     ): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * This method is reserved for derived classes to add extra styles for input element.
      */
@@ -41202,7 +41202,7 @@ declare module "sap/m/InputBaseRenderer" {
       oControl: InputBase
     ): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Write the closing tag name of the input.
      */
@@ -41217,7 +41217,7 @@ declare module "sap/m/InputBaseRenderer" {
       oControl: InputBase
     ): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Ends opened input tag.
      */
@@ -41232,7 +41232,7 @@ declare module "sap/m/InputBaseRenderer" {
       oControl: InputBase
     ): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Returns the accessibility state of the control. Hook for the subclasses.
      *
@@ -41245,7 +41245,7 @@ declare module "sap/m/InputBaseRenderer" {
       oControl: InputBase
     ): InputBaseAccessibilityState;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Returns the inner aria describedby ids for the accessibility. Hook for the subclasses.
      */
@@ -41256,7 +41256,7 @@ declare module "sap/m/InputBaseRenderer" {
       oControl: InputBase
     ): string | undefined;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Returns the inner aria labelledby ids for the accessibility. Hook for the subclasses.
      */
@@ -41267,7 +41267,7 @@ declare module "sap/m/InputBaseRenderer" {
       oControl: InputBase
     ): string | undefined;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Returns aria accessibility role for the control. Hook for the subclasses.
      */
@@ -41278,7 +41278,7 @@ declare module "sap/m/InputBaseRenderer" {
       oControl: InputBase
     ): string;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Returns the inner aria describedby announcement texts for the accessibility. Hook for the subclasses.
      */
@@ -41289,7 +41289,7 @@ declare module "sap/m/InputBaseRenderer" {
       oControl: InputBase
     ): string;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Defines the ID suffix of the inner element
      *
@@ -41297,7 +41297,7 @@ declare module "sap/m/InputBaseRenderer" {
      */
     getInnerSuffix(): string;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Returns the inner aria labelledby announcement texts for the accessibility. Hook for the subclasses.
      */
@@ -41308,7 +41308,7 @@ declare module "sap/m/InputBaseRenderer" {
       oControl: InputBase
     ): string;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Write the opening tag name of the input.
      */
@@ -41323,7 +41323,7 @@ declare module "sap/m/InputBaseRenderer" {
       oControl: InputBase
     ): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * This method is reserved for derived classes to prepend inner content.
      */
@@ -41338,7 +41338,7 @@ declare module "sap/m/InputBaseRenderer" {
       oControl: InputBase
     ): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Renders the hidden aria labelledby node for the accessibility. Hook for the subclasses.
      */
@@ -41353,7 +41353,7 @@ declare module "sap/m/InputBaseRenderer" {
       oControl: InputBase
     ): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Renders the hidden aria labelledby node for the accessibility. Hook for the subclasses.
      */
@@ -41368,7 +41368,7 @@ declare module "sap/m/InputBaseRenderer" {
       oControl: InputBase
     ): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Renders the hidden aria describedby and errormessage nodes for the accessibility.
      */
@@ -41383,7 +41383,7 @@ declare module "sap/m/InputBaseRenderer" {
       oControl: InputBase
     ): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Writes the accessibility state of the control. Hook for the subclasses.
      */
@@ -41398,7 +41398,7 @@ declare module "sap/m/InputBaseRenderer" {
       oControl: InputBase
     ): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Write the decorations of the input - description and value-help icon.
      */
@@ -41413,7 +41413,7 @@ declare module "sap/m/InputBaseRenderer" {
       oControl: InputBase
     ): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Renders icons from the icon aggregations.
      */
@@ -41428,7 +41428,7 @@ declare module "sap/m/InputBaseRenderer" {
       aIcons: Icon[]
     ): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * This method is reserved for derived classes to add extra attributes for the input element.
      */
@@ -41443,7 +41443,7 @@ declare module "sap/m/InputBaseRenderer" {
       oControl: InputBase
     ): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Write the value of the input.
      */
@@ -41458,7 +41458,7 @@ declare module "sap/m/InputBaseRenderer" {
       oControl: InputBase
     ): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Write the value of the input.
      */
@@ -41473,7 +41473,7 @@ declare module "sap/m/InputBaseRenderer" {
       oControl: InputBase
     ): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * This method is reserved for derived class to add extra attributes for input container.
      */
@@ -41756,7 +41756,7 @@ declare module "sap/m/InputRenderer" {
   import Input from "sap/m/Input";
 
   /**
-   * Protected:  DO NOT USE IN APPLICATIONS (only for related classes in the framework)
+   * @ui5-protected DO NOT USE IN APPLICATIONS (only for related classes in the framework)
    *
    * Input renderer.
    *
@@ -41764,7 +41764,7 @@ declare module "sap/m/InputRenderer" {
    */
   interface InputRenderer {
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Adds inner css classes to the input field
      */
@@ -41779,7 +41779,7 @@ declare module "sap/m/InputRenderer" {
       oControl: Input
     ): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Adds control specific class
      */
@@ -41794,7 +41794,7 @@ declare module "sap/m/InputRenderer" {
       oControl: Input
     ): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Adds extra styles to the wrapper of the input field.
      */
@@ -41809,7 +41809,7 @@ declare module "sap/m/InputRenderer" {
       oControl: Input
     ): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Returns the inner aria describedby ids for the accessibility.
      */
@@ -41820,7 +41820,7 @@ declare module "sap/m/InputRenderer" {
       oControl: Input
     ): string | undefined;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Returns aria accessibility role for the control. Hook for the subclasses.
      */
@@ -41831,7 +41831,7 @@ declare module "sap/m/InputRenderer" {
       oControl: Input
     ): string;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Write the decorations of the input - description and value-help icon.
      */
@@ -41846,7 +41846,7 @@ declare module "sap/m/InputRenderer" {
       oControl: Input
     ): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * add extra attributes to Input
      */
@@ -41891,7 +41891,7 @@ declare module "sap/m/InstanceManager" {
    */
   interface InstanceManager {
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Adds a control to predefined dialog category in instance manager.
      *
@@ -41905,7 +41905,7 @@ declare module "sap/m/InstanceManager" {
       oDialog: Control
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Adds an instance to the given category. If the instance is already added to the same category, it won't
      * be added again.
@@ -41923,7 +41923,7 @@ declare module "sap/m/InstanceManager" {
       oInstance: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Adds a control to predefined lightbox category in instance manager.
      *
@@ -41936,7 +41936,7 @@ declare module "sap/m/InstanceManager" {
       oLightBox: LightBox
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Adds a control to predefined popover category in instance manager.
      *
@@ -41968,7 +41968,7 @@ declare module "sap/m/InstanceManager" {
      */
     closeAllPopovers(): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Returns an array of managed instances in the given category.
      *
@@ -42020,7 +42020,7 @@ declare module "sap/m/InstanceManager" {
      */
     hasOpenPopover(): boolean;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Returns if there's no managed instance in the given category.
      *
@@ -42049,7 +42049,7 @@ declare module "sap/m/InstanceManager" {
       oDialog: Control
     ): boolean;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Checks if an instance is managed under the given category.
      *
@@ -42098,7 +42098,7 @@ declare module "sap/m/InstanceManager" {
       oPopover: Control
     ): boolean;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Removes control from predefined dialog category in instance manager.
      *
@@ -42111,7 +42111,7 @@ declare module "sap/m/InstanceManager" {
       oDialog: Control
     ): Control | null;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Removes a managed instance from the given category.
      *
@@ -42128,7 +42128,7 @@ declare module "sap/m/InstanceManager" {
       oInstance: object
     ): object | null;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Removes control from predefined lightbox category in instance manager.
      *
@@ -42141,7 +42141,7 @@ declare module "sap/m/InstanceManager" {
       oLightBox: LightBox
     ): LightBox | null;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Removes control from predefined popover category in instance manager.
      *
@@ -42281,7 +42281,7 @@ declare module "sap/m/Label" {
      */
     static getMetadata(): ElementMetadata;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Provides the current accessibility state of the control.
      * See:
@@ -42924,7 +42924,7 @@ declare module "sap/m/LightBox" {
       oImageContent: LightBoxItem
     ): int;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Sets up the initial values of the control.
      */
@@ -43413,7 +43413,7 @@ declare module "sap/m/Link" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:press press} to attached listeners.
      *
@@ -43429,7 +43429,7 @@ declare module "sap/m/Link" {
       mParameters?: Link$PressEventParameters
     ): boolean;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Returns the `sap.m.Link` accessibility information.
      * See:
@@ -45176,7 +45176,7 @@ declare module "sap/m/ListBase" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * This method is a hook for the RenderManager that gets called during the rendering of child Controls.
      * It allows to add, remove and update existing accessibility attributes (ARIA) of those controls.
@@ -45193,7 +45193,7 @@ declare module "sap/m/ListBase" {
     ): void;
     /**
      * @since 1.54
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:beforeOpenContextMenu beforeOpenContextMenu} to attached listeners.
      *
@@ -45209,7 +45209,7 @@ declare module "sap/m/ListBase" {
       mParameters?: ListBase$BeforeOpenContextMenuEventParameters
     ): boolean;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:delete delete} to attached listeners.
      *
@@ -45224,7 +45224,7 @@ declare module "sap/m/ListBase" {
     /**
      * @since 1.16
      * @deprecated (since 1.16.3) - Instead, use "updateFinished" event.
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:growingFinished growingFinished} to attached listeners.
      *
@@ -45239,7 +45239,7 @@ declare module "sap/m/ListBase" {
     /**
      * @since 1.16
      * @deprecated (since 1.16.3) - Instead, use `updateStarted` event with listening `changeReason`.
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:growingStarted growingStarted} to attached listeners.
      *
@@ -45253,7 +45253,7 @@ declare module "sap/m/ListBase" {
     ): this;
     /**
      * @since 1.20
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:itemPress itemPress} to attached listeners.
      *
@@ -45267,7 +45267,7 @@ declare module "sap/m/ListBase" {
     ): this;
     /**
      * @deprecated (since 1.16) - Use the `selectionChange` event instead.
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:select select} to attached listeners.
      *
@@ -45281,7 +45281,7 @@ declare module "sap/m/ListBase" {
     ): this;
     /**
      * @since 1.16
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:selectionChange selectionChange} to attached listeners.
      *
@@ -45294,7 +45294,7 @@ declare module "sap/m/ListBase" {
       mParameters?: ListBase$SelectionChangeEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:swipe swipe} to attached listeners.
      *
@@ -45311,7 +45311,7 @@ declare module "sap/m/ListBase" {
     ): boolean;
     /**
      * @since 1.16.3
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:updateFinished updateFinished} to attached listeners.
      *
@@ -45325,7 +45325,7 @@ declare module "sap/m/ListBase" {
     ): this;
     /**
      * @since 1.16.3
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:updateStarted updateStarted} to attached listeners.
      *
@@ -45517,7 +45517,7 @@ declare module "sap/m/ListBase" {
     getInset(): boolean;
     /**
      * @since 1.16.5
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Returns the ItemNavigation delegate of the list
      */
@@ -45541,7 +45541,7 @@ declare module "sap/m/ListBase" {
      */
     getKeyboardMode(): ListKeyboardMode | keyof typeof ListKeyboardMode;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Returns the last list mode, the mode that is rendered This can be used to detect mode changes during
      * rendering
@@ -47277,7 +47277,7 @@ declare module "sap/m/ListItemBase" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:detailPress detailPress} to attached listeners.
      *
@@ -47291,7 +47291,7 @@ declare module "sap/m/ListItemBase" {
     ): this;
     /**
      * @deprecated (since 1.20.0) - Instead, use `detailPress` event.
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:detailTap detailTap} to attached listeners.
      *
@@ -47304,7 +47304,7 @@ declare module "sap/m/ListItemBase" {
       mParameters?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:press press} to attached listeners.
      *
@@ -47318,7 +47318,7 @@ declare module "sap/m/ListItemBase" {
     ): this;
     /**
      * @deprecated (since 1.20.0) - Instead, use `press` event.
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:tap tap} to attached listeners.
      *
@@ -47337,7 +47337,7 @@ declare module "sap/m/ListItemBase" {
      */
     getAriaLabelledBy(): ID[];
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Returns the accessibility announcement for the content.
      *
@@ -47413,7 +47413,7 @@ declare module "sap/m/ListItemBase" {
     getSelected(): boolean;
     /**
      * @since 1.26
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Returns the tabbable DOM elements as a jQuery collection
      *
@@ -47942,7 +47942,7 @@ declare module "sap/m/MaskInput" {
     ): this;
     /**
      * @since 1.104.0
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:liveChange liveChange} to attached listeners.
      *
@@ -48560,7 +48560,7 @@ declare module "sap/m/Menu" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:closed closed} to attached listeners.
      *
@@ -48573,7 +48573,7 @@ declare module "sap/m/Menu" {
       mParameters?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:itemSelected itemSelected} to attached listeners.
      *
@@ -49003,7 +49003,7 @@ declare module "sap/m/MenuButton" {
     ): this;
     /**
      * @since 1.94.0
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:beforeMenuOpen beforeMenuOpen} to attached listeners.
      *
@@ -49016,7 +49016,7 @@ declare module "sap/m/MenuButton" {
       mParameters?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:defaultAction defaultAction} to attached listeners.
      *
@@ -49865,7 +49865,7 @@ declare module "sap/m/MenuItem" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:aggregationChanged aggregationChanged} to attached listeners.
      *
@@ -49878,7 +49878,7 @@ declare module "sap/m/MenuItem" {
       mParameters?: MenuItem$AggregationChangedEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:press press} to attached listeners.
      *
@@ -49891,7 +49891,7 @@ declare module "sap/m/MenuItem" {
       mParameters?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:propertyChanged propertyChanged} to attached listeners.
      *
@@ -51713,7 +51713,7 @@ declare module "sap/m/MessagePage" {
     ): this;
     /**
      * @since 1.28.1
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:navButtonPress navButtonPress} to attached listeners.
      *
@@ -52403,7 +52403,7 @@ declare module "sap/m/MessagePopover" {
      */
     static getMetadata(): ElementMetadata;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Setter for default description and URL validation callbacks across all instances of MessagePopover
      */
@@ -53023,7 +53023,7 @@ declare module "sap/m/MessagePopover" {
     ): this;
     /**
      * @since 1.58
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:activeTitlePress activeTitlePress} to attached listeners.
      *
@@ -53036,7 +53036,7 @@ declare module "sap/m/MessagePopover" {
       mParameters?: MessagePopover$ActiveTitlePressEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:afterClose afterClose} to attached listeners.
      *
@@ -53049,7 +53049,7 @@ declare module "sap/m/MessagePopover" {
       mParameters?: MessagePopover$AfterCloseEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:afterOpen afterOpen} to attached listeners.
      *
@@ -53062,7 +53062,7 @@ declare module "sap/m/MessagePopover" {
       mParameters?: MessagePopover$AfterOpenEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:beforeClose beforeClose} to attached listeners.
      *
@@ -53075,7 +53075,7 @@ declare module "sap/m/MessagePopover" {
       mParameters?: MessagePopover$BeforeCloseEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:beforeOpen beforeOpen} to attached listeners.
      *
@@ -53088,7 +53088,7 @@ declare module "sap/m/MessagePopover" {
       mParameters?: MessagePopover$BeforeOpenEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:itemSelect itemSelect} to attached listeners.
      *
@@ -53101,7 +53101,7 @@ declare module "sap/m/MessagePopover" {
       mParameters?: MessagePopover$ItemSelectEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:listSelect listSelect} to attached listeners.
      *
@@ -53114,7 +53114,7 @@ declare module "sap/m/MessagePopover" {
       mParameters?: MessagePopover$ListSelectEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:longtextLoaded longtextLoaded} to attached listeners.
      *
@@ -53127,7 +53127,7 @@ declare module "sap/m/MessagePopover" {
       mParameters?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:urlValidated urlValidated} to attached listeners.
      *
@@ -53817,7 +53817,7 @@ declare module "sap/m/MessageStrip" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:close close} to attached listeners.
      *
@@ -54341,7 +54341,7 @@ declare module "sap/m/MessageView" {
      */
     static getMetadata(): ElementMetadata;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Setter for default description and URL validation callbacks across all instances of MessageView
      */
@@ -54775,7 +54775,7 @@ declare module "sap/m/MessageView" {
     ): this;
     /**
      * @since 1.58
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:activeTitlePress activeTitlePress} to attached listeners.
      *
@@ -54789,7 +54789,7 @@ declare module "sap/m/MessageView" {
     ): this;
     /**
      * @deprecated (since 1.72) - Use the appropriate event from the wrapper control, instead.
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:afterOpen afterOpen} to attached listeners.
      *
@@ -54802,7 +54802,7 @@ declare module "sap/m/MessageView" {
       mParameters?: MessageView$AfterOpenEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:itemSelect itemSelect} to attached listeners.
      *
@@ -54815,7 +54815,7 @@ declare module "sap/m/MessageView" {
       mParameters?: MessageView$ItemSelectEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:listSelect listSelect} to attached listeners.
      *
@@ -54828,7 +54828,7 @@ declare module "sap/m/MessageView" {
       mParameters?: MessageView$ListSelectEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:longtextLoaded longtextLoaded} to attached listeners.
      *
@@ -54841,7 +54841,7 @@ declare module "sap/m/MessageView" {
       mParameters?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:urlValidated urlValidated} to attached listeners.
      *
@@ -55417,7 +55417,7 @@ declare module "sap/m/MultiComboBox" {
       sIdSuffix: string
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * `MultiComboBox` picker configuration
      */
@@ -55470,7 +55470,7 @@ declare module "sap/m/MultiComboBox" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:selectionChange selectionChange} to attached listeners.
      *
@@ -55483,7 +55483,7 @@ declare module "sap/m/MultiComboBox" {
       mParameters?: MultiComboBox$SelectionChangeEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:selectionFinish selectionFinish} to attached listeners.
      *
@@ -55496,7 +55496,7 @@ declare module "sap/m/MultiComboBox" {
       mParameters?: MultiComboBox$SelectionFinishEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Gets the accessibility info for the control
      * See:
@@ -55544,25 +55544,25 @@ declare module "sap/m/MultiComboBox" {
       oItem: Item
     ): boolean;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * This hook method is called after the MultiComboBox's Pop-up is rendered.
      */
     onAfterRenderingPicker(): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * This hook method is called before the MultiComboBox is rendered.
      */
     onBeforeRendering(): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Handles control click event.
      */
     onclick(oEvent: undefined): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Opens the control's picker popup.
      *
@@ -55642,7 +55642,7 @@ declare module "sap/m/MultiComboBox" {
       bShowSelectAll?: boolean
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Creates picker if doesn't exist yet and sync with Control items
      *
@@ -56051,7 +56051,7 @@ declare module "sap/m/MultiInput" {
     ): this;
     /**
      * @deprecated (since 1.46) - Please use the new event tokenUpdate.
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:tokenChange tokenChange} to attached listeners.
      *
@@ -56065,7 +56065,7 @@ declare module "sap/m/MultiInput" {
     ): this;
     /**
      * @since 1.46
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:tokenUpdate tokenUpdate} to attached listeners.
      *
@@ -56081,7 +56081,7 @@ declare module "sap/m/MultiInput" {
       mParameters?: MultiInput$TokenUpdateEventParameters
     ): boolean;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * See:
      * 	sap.ui.core.Control#getAccessibilityInfo
@@ -56090,7 +56090,7 @@ declare module "sap/m/MultiInput" {
      */
     getAccessibilityInfo(): AccessibilityInfo;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Gets the picker header title.
      *
@@ -56098,7 +56098,7 @@ declare module "sap/m/MultiInput" {
      */
     getDialogTitle(): Title | null;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Get the reference element which the message popup should dock to
      *
@@ -56192,7 +56192,7 @@ declare module "sap/m/MultiInput" {
       iIndex: int
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Gets the supported openers for the valueHelpOnly.
      *
@@ -56205,7 +56205,7 @@ declare module "sap/m/MultiInput" {
       oTarget: HTMLElement
     ): boolean;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Overwrites the change event handler of the {@link sap.m.InputBase}. In case of added token it will not
      * reset the value.
@@ -56227,7 +56227,7 @@ declare module "sap/m/MultiInput" {
       sNewValue: string
     ): boolean | undefined;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Overwrites the change event handler of the {@link sap.m.InputBase}. In case of added token it will not
      * reset the value.
@@ -56382,7 +56382,7 @@ declare module "sap/m/MultiInput" {
       aTokens: Token[]
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Updates the inner input field.
      */
@@ -57010,7 +57010,7 @@ declare module "sap/m/NavContainer" {
     ): this;
     /**
      * @since 1.7.1
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:afterNavigate afterNavigate} to attached listeners.
      *
@@ -57024,7 +57024,7 @@ declare module "sap/m/NavContainer" {
     ): this;
     /**
      * @since 1.7.1
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:navigate navigate} to attached listeners.
      *
@@ -57041,7 +57041,7 @@ declare module "sap/m/NavContainer" {
     ): boolean;
     /**
      * @since 1.111.0
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:navigationFinished navigationFinished} to attached listeners.
      *
@@ -57261,7 +57261,7 @@ declare module "sap/m/NavContainer" {
      */
     removeAllPages(): Control[];
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Removes a page.
      *
@@ -57872,7 +57872,7 @@ declare module "sap/m/NewsContent" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:press press} to attached listeners.
      *
@@ -58265,7 +58265,7 @@ declare module "sap/m/NotificationListBase" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:close close} to attached listeners.
      *
@@ -58757,7 +58757,7 @@ declare module "sap/m/NotificationListGroup" {
     ): this;
     /**
      * @since 1.44
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:onCollapse onCollapse} to attached listeners.
      *
@@ -59579,7 +59579,7 @@ declare module "sap/m/NumericContent" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:press press} to attached listeners.
      *
@@ -59593,7 +59593,7 @@ declare module "sap/m/NumericContent" {
     ): this;
     /**
      * @since 1.73
-     * Experimental (since 1.73) - Disclaimer: this property is in a beta state - incompatible API changes
+     * @experimental (since 1.73) - Disclaimer: this property is in a beta state - incompatible API changes
      * may be done before its official public release. Use at your own discretion.
      *
      * Gets current value of property {@link #getAdaptiveFontSize adaptiveFontSize}.
@@ -59746,7 +59746,7 @@ declare module "sap/m/NumericContent" {
     getWithMargin(): boolean;
     /**
      * @since 1.73
-     * Experimental (since 1.73) - Disclaimer: this property is in a beta state - incompatible API changes
+     * @experimental (since 1.73) - Disclaimer: this property is in a beta state - incompatible API changes
      * may be done before its official public release. Use at your own discretion.
      *
      * Sets a new value for property {@link #getAdaptiveFontSize adaptiveFontSize}.
@@ -60096,7 +60096,7 @@ declare module "sap/m/NumericContent" {
 
     /**
      * @since 1.73
-     * Experimental (since 1.73) - Disclaimer: this property is in a beta state - incompatible API changes
+     * @experimental (since 1.73) - Disclaimer: this property is in a beta state - incompatible API changes
      * may be done before its official public release. Use at your own discretion.
      *
      * If set to its default value true this property applies the appropriate font style class based on the
@@ -60266,7 +60266,7 @@ declare module "sap/m/ObjectAttribute" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:press press} to attached listeners.
      *
@@ -60322,7 +60322,7 @@ declare module "sap/m/ObjectAttribute" {
      */
     getCustomContent(): Control;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * See:
      * 	sap.ui.core.Element.prototype.getFocusDomRef
@@ -60331,7 +60331,7 @@ declare module "sap/m/ObjectAttribute" {
      */
     getFocusDomRef(): Element | null;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Defines to which DOM reference the Popup should be docked.
      *
@@ -61036,7 +61036,7 @@ declare module "sap/m/ObjectHeader" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:iconPress iconPress} to attached listeners.
      *
@@ -61049,7 +61049,7 @@ declare module "sap/m/ObjectHeader" {
       mParameters?: ObjectHeader$IconPressEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:introPress introPress} to attached listeners.
      *
@@ -61062,7 +61062,7 @@ declare module "sap/m/ObjectHeader" {
       mParameters?: ObjectHeader$IntroPressEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:titlePress titlePress} to attached listeners.
      *
@@ -61076,7 +61076,7 @@ declare module "sap/m/ObjectHeader" {
     ): this;
     /**
      * @since 1.16.0
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:titleSelectorPress titleSelectorPress} to attached listeners.
      *
@@ -62916,7 +62916,7 @@ declare module "sap/m/ObjectIdentifier" {
     ): this;
     /**
      * @since 1.26
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:titlePress titlePress} to attached listeners.
      *
@@ -62929,7 +62929,7 @@ declare module "sap/m/ObjectIdentifier" {
       mParameters?: ObjectIdentifier$TitlePressEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * See:
      * 	sap.ui.core.Control#getAccessibilityInfo
@@ -64238,7 +64238,7 @@ declare module "sap/m/ObjectMarker" {
       vAriaLabelledBy: ID | Control
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:press press} to attached listeners.
      *
@@ -64650,7 +64650,7 @@ declare module "sap/m/ObjectNumber" {
     ): this;
     /**
      * @since 1.86
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:press press} to attached listeners.
      *
@@ -64663,7 +64663,7 @@ declare module "sap/m/ObjectNumber" {
       mParameters?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * See:
      * 	sap.ui.core.Control#getAccessibilityInfo
@@ -65287,7 +65287,7 @@ declare module "sap/m/ObjectStatus" {
     ): this;
     /**
      * @since 1.54
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:press press} to attached listeners.
      *
@@ -65300,7 +65300,7 @@ declare module "sap/m/ObjectStatus" {
       mParameters?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * See:
      * 	sap.ui.core.Control#getAccessibilityInfo
@@ -65894,7 +65894,7 @@ declare module "sap/m/OverflowToolbar" {
      */
     closeOverflow(): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * This method is a hook for the RenderManager that gets called during the rendering of child Controls.
      * It allows to add, remove and update existing accessibility attributes (ARIA) of those controls.
@@ -66603,7 +66603,7 @@ declare module "sap/m/p13n/BasePanel" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:change change} to attached listeners.
      *
@@ -66832,7 +66832,7 @@ declare module "sap/m/p13n/Engine" {
      */
     static getMetadata(): Metadata;
     /**
-     * Experimental (since 1.104) - Please note that the API of this control is not yet finalized!
+     * @experimental (since 1.104) - Please note that the API of this control is not yet finalized!
      *
      * Applies a state to a control by passing an object that contains the registered controller key and an
      * object matching the inner subcontroller logic.
@@ -66910,7 +66910,7 @@ declare module "sap/m/p13n/Engine" {
       aKeys: string
     ): Promise<null>;
     /**
-     * Experimental (since 1.104) - Please note that the API of this control is not yet finalized!
+     * @experimental (since 1.104) - Please note that the API of this control is not yet finalized!
      *
      * Retrieves the state for a given control instance after all necessary changes have been applied (e.g.
      * modification handler appliance). After the returned `Promise` has been resolved, the returned state is
@@ -67427,7 +67427,7 @@ declare module "sap/m/p13n/Popup" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:close close} to attached listeners.
      *
@@ -68876,7 +68876,7 @@ declare module "sap/m/P13nColumnsPanel" {
     /**
      * @since 1.26.0
      * @deprecated (since 1.50) - replaced by extended event {@link sap.m.P13nColumnsPanel#event:changeColumnsItems}
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:addColumnsItem addColumnsItem} to attached listeners.
      *
@@ -68890,7 +68890,7 @@ declare module "sap/m/P13nColumnsPanel" {
     ): this;
     /**
      * @since 1.26.7
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:changeColumnsItems changeColumnsItems} to attached listeners.
      *
@@ -68905,7 +68905,7 @@ declare module "sap/m/P13nColumnsPanel" {
     /**
      * @since 1.26.7
      * @deprecated (since 1.50) - the event `setData` is obsolete.
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:setData setData} to attached listeners.
      *
@@ -69180,7 +69180,7 @@ declare module "sap/m/P13nConditionPanel" {
 
   /**
    * @since 1.26.0
-   * Experimental (since 1.26) - !!! THIS CONTROL IS ONLY FOR INTERNAL USE !!!
+   * @experimental (since 1.26) - !!! THIS CONTROL IS ONLY FOR INTERNAL USE !!!
    *
    * The ConditionPanel Control will be used to implement the Sorting, Filtering and Grouping panel of the
    * new Personalization dialog.
@@ -69362,7 +69362,7 @@ declare module "sap/m/P13nConditionPanel" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:dataChange dataChange} to attached listeners.
      *
@@ -70144,7 +70144,7 @@ declare module "sap/m/P13nDialog" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:cancel cancel} to attached listeners.
      *
@@ -70157,7 +70157,7 @@ declare module "sap/m/P13nDialog" {
       mParameters?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:ok ok} to attached listeners.
      *
@@ -70170,7 +70170,7 @@ declare module "sap/m/P13nDialog" {
       mParameters?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:reset reset} to attached listeners.
      *
@@ -70909,7 +70909,7 @@ declare module "sap/m/P13nDimMeasurePanel" {
     ): this;
     /**
      * @since 1.50.0
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:changeChartType changeChartType} to attached listeners.
      *
@@ -70923,7 +70923,7 @@ declare module "sap/m/P13nDimMeasurePanel" {
     ): this;
     /**
      * @since 1.50.0
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:changeDimMeasureItems changeDimMeasureItems} to attached listeners.
      *
@@ -71490,7 +71490,7 @@ declare module "sap/m/P13nFilterPanel" {
       oListener?: object
     ): this;
     /**
-     * Experimental (since 1.56)
+     * @experimental (since 1.56)
      *
      * Attaches event handler `fnFunction` to the {@link #event:filterItemChanged filterItemChanged} event of
      * this `sap.m.P13nFilterPanel`.
@@ -71518,7 +71518,7 @@ declare module "sap/m/P13nFilterPanel" {
       oListener?: object
     ): this;
     /**
-     * Experimental (since 1.56)
+     * @experimental (since 1.56)
      *
      * Attaches event handler `fnFunction` to the {@link #event:filterItemChanged filterItemChanged} event of
      * this `sap.m.P13nFilterPanel`.
@@ -71679,7 +71679,7 @@ declare module "sap/m/P13nFilterPanel" {
       oListener?: object
     ): this;
     /**
-     * Experimental (since 1.56)
+     * @experimental (since 1.56)
      *
      * Detaches event handler `fnFunction` from the {@link #event:filterItemChanged filterItemChanged} event
      * of this `sap.m.P13nFilterPanel`.
@@ -71735,7 +71735,7 @@ declare module "sap/m/P13nFilterPanel" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:addFilterItem addFilterItem} to attached listeners.
      *
@@ -71748,8 +71748,8 @@ declare module "sap/m/P13nFilterPanel" {
       mParameters?: object
     ): this;
     /**
-     * Experimental (since 1.56)
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @experimental (since 1.56)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:filterItemChanged filterItemChanged} to attached listeners.
      *
@@ -71762,7 +71762,7 @@ declare module "sap/m/P13nFilterPanel" {
       mParameters?: P13nFilterPanel$FilterItemChangedEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:removeFilterItem removeFilterItem} to attached listeners.
      *
@@ -71775,7 +71775,7 @@ declare module "sap/m/P13nFilterPanel" {
       mParameters?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:updateFilterItem updateFilterItem} to attached listeners.
      *
@@ -72144,7 +72144,7 @@ declare module "sap/m/P13nFilterPanel" {
     updateFilterItem?: (oEvent: Event) => void;
 
     /**
-     * Experimental (since 1.56)
+     * @experimental (since 1.56)
      *
      * Event raised if a filter item has been changed. reason can be added, updated or removed.
      */
@@ -72662,7 +72662,7 @@ declare module "sap/m/P13nGroupPanel" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:addGroupItem addGroupItem} to attached listeners.
      *
@@ -72675,7 +72675,7 @@ declare module "sap/m/P13nGroupPanel" {
       mParameters?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:removeGroupItem removeGroupItem} to attached listeners.
      *
@@ -72688,7 +72688,7 @@ declare module "sap/m/P13nGroupPanel" {
       mParameters?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:updateGroupItem updateGroupItem} to attached listeners.
      *
@@ -73844,7 +73844,7 @@ declare module "sap/m/P13nPanel" {
     ): this;
     /**
      * @since 1.28.0
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:beforeNavigationTo beforeNavigationTo} to attached listeners.
      *
@@ -74617,7 +74617,7 @@ declare module "sap/m/P13nSortPanel" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:addSortItem addSortItem} to attached listeners.
      *
@@ -74630,7 +74630,7 @@ declare module "sap/m/P13nSortPanel" {
       mParameters?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:removeSortItem removeSortItem} to attached listeners.
      *
@@ -74643,7 +74643,7 @@ declare module "sap/m/P13nSortPanel" {
       mParameters?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:updateSortItem updateSortItem} to attached listeners.
      *
@@ -75157,7 +75157,7 @@ declare module "sap/m/Page" {
     ): this;
     /**
      * @since 1.12.2
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:navButtonPress navButtonPress} to attached listeners.
      *
@@ -75171,7 +75171,7 @@ declare module "sap/m/Page" {
     ): this;
     /**
      * @deprecated (since 1.12.2) - the navButtonPress event is replacing this event
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:navButtonTap navButtonTap} to attached listeners.
      *
@@ -76701,7 +76701,7 @@ declare module "sap/m/PagingButton" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:positionChange positionChange} to attached listeners.
      *
@@ -77105,7 +77105,7 @@ declare module "sap/m/Panel" {
     ): this;
     /**
      * @since 1.22
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:expand expand} to attached listeners.
      *
@@ -77889,7 +77889,7 @@ declare module "sap/m/PDFViewer" {
      */
     downloadPDF(): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:error error} to attached listeners.
      *
@@ -77902,7 +77902,7 @@ declare module "sap/m/PDFViewer" {
       mParameters?: PDFViewer$ErrorEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:loaded loaded} to attached listeners.
      *
@@ -77915,7 +77915,7 @@ declare module "sap/m/PDFViewer" {
       mParameters?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:sourceValidationFailed sourceValidationFailed} to attached listeners.
      *
@@ -79027,7 +79027,7 @@ declare module "sap/m/PlanningCalendar" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:appointmentSelect appointmentSelect} to attached listeners.
      *
@@ -79040,7 +79040,7 @@ declare module "sap/m/PlanningCalendar" {
       mParameters?: PlanningCalendar$AppointmentSelectEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:intervalSelect intervalSelect} to attached listeners.
      *
@@ -79054,7 +79054,7 @@ declare module "sap/m/PlanningCalendar" {
     ): this;
     /**
      * @since 1.46.0
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:rowHeaderClick rowHeaderClick} to attached listeners.
      *
@@ -79067,7 +79067,7 @@ declare module "sap/m/PlanningCalendar" {
       mParameters?: PlanningCalendar$RowHeaderClickEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:rowSelectionChange rowSelectionChange} to attached listeners.
      *
@@ -79080,7 +79080,7 @@ declare module "sap/m/PlanningCalendar" {
       mParameters?: PlanningCalendar$RowSelectionChangeEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:startDateChange startDateChange} to attached listeners.
      *
@@ -79093,7 +79093,7 @@ declare module "sap/m/PlanningCalendar" {
       mParameters?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:viewChange viewChange} to attached listeners.
      *
@@ -79121,7 +79121,7 @@ declare module "sap/m/PlanningCalendar" {
       | keyof typeof CalendarAppointmentHeight;
     /**
      * @since 1.81.0
-     * Experimental (since 1.81.0)
+     * @experimental (since 1.81.0)
      *
      * Gets current value of property {@link #getAppointmentRoundWidth appointmentRoundWidth}.
      *
@@ -79770,7 +79770,7 @@ declare module "sap/m/PlanningCalendar" {
     ): this;
     /**
      * @since 1.81.0
-     * Experimental (since 1.81.0)
+     * @experimental (since 1.81.0)
      *
      * Sets a new value for property {@link #getAppointmentRoundWidth appointmentRoundWidth}.
      *
@@ -80334,7 +80334,7 @@ declare module "sap/m/PlanningCalendar" {
 
     /**
      * @since 1.81.0
-     * Experimental (since 1.81.0)
+     * @experimental (since 1.81.0)
      *
      * Defines rounding of the width `CalendarAppoinment` **Note:** This property is applied, when the calendar
      * interval type is day and the view shows more than 20 days
@@ -80997,7 +80997,7 @@ declare module "sap/m/PlanningCalendarRow" {
     ): this;
     /**
      * @since 1.67
-     * Experimental (since 1.67) - providing only limited functionality. Also, the API might be changed in
+     * @experimental (since 1.67) - providing only limited functionality. Also, the API might be changed in
      * the future.
      *
      * Adds some headerContent to the aggregation {@link #getHeaderContent headerContent}.
@@ -81260,7 +81260,7 @@ declare module "sap/m/PlanningCalendarRow" {
     destroyAppointments(): this;
     /**
      * @since 1.67
-     * Experimental (since 1.67) - providing only limited functionality. Also, the API might be changed in
+     * @experimental (since 1.67) - providing only limited functionality. Also, the API might be changed in
      * the future.
      *
      * Destroys all the headerContent in the aggregation {@link #getHeaderContent headerContent}.
@@ -81364,7 +81364,7 @@ declare module "sap/m/PlanningCalendarRow" {
     ): this;
     /**
      * @since 1.56
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:appointmentCreate appointmentCreate} to attached listeners.
      *
@@ -81378,7 +81378,7 @@ declare module "sap/m/PlanningCalendarRow" {
     ): this;
     /**
      * @since 1.56
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:appointmentDragEnter appointmentDragEnter} to attached listeners.
      *
@@ -81395,7 +81395,7 @@ declare module "sap/m/PlanningCalendarRow" {
     ): boolean;
     /**
      * @since 1.54
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:appointmentDrop appointmentDrop} to attached listeners.
      *
@@ -81409,7 +81409,7 @@ declare module "sap/m/PlanningCalendarRow" {
     ): this;
     /**
      * @since 1.56
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:appointmentResize appointmentResize} to attached listeners.
      *
@@ -81527,7 +81527,7 @@ declare module "sap/m/PlanningCalendarRow" {
     getEnableAppointmentsResize(): boolean;
     /**
      * @since 1.67
-     * Experimental (since 1.67) - providing only limited functionality. Also, the API might be changed in
+     * @experimental (since 1.67) - providing only limited functionality. Also, the API might be changed in
      * the future.
      *
      * Gets content of aggregation {@link #getHeaderContent headerContent}.
@@ -81655,7 +81655,7 @@ declare module "sap/m/PlanningCalendarRow" {
     ): int;
     /**
      * @since 1.67
-     * Experimental (since 1.67) - providing only limited functionality. Also, the API might be changed in
+     * @experimental (since 1.67) - providing only limited functionality. Also, the API might be changed in
      * the future.
      *
      * Checks for the provided `sap.ui.core.Control` in the aggregation {@link #getHeaderContent headerContent}.
@@ -81714,7 +81714,7 @@ declare module "sap/m/PlanningCalendarRow" {
     ): this;
     /**
      * @since 1.67
-     * Experimental (since 1.67) - providing only limited functionality. Also, the API might be changed in
+     * @experimental (since 1.67) - providing only limited functionality. Also, the API might be changed in
      * the future.
      *
      * Inserts a headerContent into the aggregation {@link #getHeaderContent headerContent}.
@@ -81779,7 +81779,7 @@ declare module "sap/m/PlanningCalendarRow" {
     removeAllAppointments(): CalendarAppointment[];
     /**
      * @since 1.67
-     * Experimental (since 1.67) - providing only limited functionality. Also, the API might be changed in
+     * @experimental (since 1.67) - providing only limited functionality. Also, the API might be changed in
      * the future.
      *
      * Removes all the controls from the aggregation {@link #getHeaderContent headerContent}.
@@ -81820,7 +81820,7 @@ declare module "sap/m/PlanningCalendarRow" {
     ): CalendarAppointment | null;
     /**
      * @since 1.67
-     * Experimental (since 1.67) - providing only limited functionality. Also, the API might be changed in
+     * @experimental (since 1.67) - providing only limited functionality. Also, the API might be changed in
      * the future.
      *
      * Removes a headerContent from the aggregation {@link #getHeaderContent headerContent}.
@@ -82291,7 +82291,7 @@ declare module "sap/m/PlanningCalendarRow" {
 
     /**
      * @since 1.67
-     * Experimental (since 1.67) - providing only limited functionality. Also, the API might be changed in
+     * @experimental (since 1.67) - providing only limited functionality. Also, the API might be changed in
      * the future.
      *
      * Holds the header content of the row.
@@ -82546,7 +82546,7 @@ declare module "sap/m/PlanningCalendarView" {
     getDescription(): string;
     /**
      * @since 1.93
-     * Experimental (since 1.93) - This class is experimental and provides only limited functionality. Also
+     * @experimental (since 1.93) - This class is experimental and provides only limited functionality. Also
      * the API might be changed in future.
      *
      * Gets current value of property {@link #getIntervalLabelFormatter intervalLabelFormatter}.
@@ -82558,7 +82558,7 @@ declare module "sap/m/PlanningCalendarView" {
     getIntervalLabelFormatter(): object;
     /**
      * @since 1.93
-     * Experimental (since 1.93) - This class is experimental and provides only limited functionality. Also
+     * @experimental (since 1.93) - This class is experimental and provides only limited functionality. Also
      * the API might be changed in future.
      *
      * Gets current value of property {@link #getIntervalSize intervalSize}.
@@ -82626,7 +82626,7 @@ declare module "sap/m/PlanningCalendarView" {
     getKey(): string;
     /**
      * @since 1.93
-     * Experimental (since 1.93) - This class is experimental and provides only limited functionality. Also
+     * @experimental (since 1.93) - This class is experimental and provides only limited functionality. Also
      * the API might be changed in future.
      *
      * Gets current value of property {@link #getRelative relative}.
@@ -82692,7 +82692,7 @@ declare module "sap/m/PlanningCalendarView" {
     ): this;
     /**
      * @since 1.93
-     * Experimental (since 1.93) - This class is experimental and provides only limited functionality. Also
+     * @experimental (since 1.93) - This class is experimental and provides only limited functionality. Also
      * the API might be changed in future.
      *
      * Sets a new value for property {@link #getIntervalLabelFormatter intervalLabelFormatter}.
@@ -82711,7 +82711,7 @@ declare module "sap/m/PlanningCalendarView" {
     ): this;
     /**
      * @since 1.93
-     * Experimental (since 1.93) - This class is experimental and provides only limited functionality. Also
+     * @experimental (since 1.93) - This class is experimental and provides only limited functionality. Also
      * the API might be changed in future.
      *
      * Sets a new value for property {@link #getIntervalSize intervalSize}.
@@ -82821,7 +82821,7 @@ declare module "sap/m/PlanningCalendarView" {
     ): this;
     /**
      * @since 1.93
-     * Experimental (since 1.93) - This class is experimental and provides only limited functionality. Also
+     * @experimental (since 1.93) - This class is experimental and provides only limited functionality. Also
      * the API might be changed in future.
      *
      * Sets a new value for property {@link #getRelative relative}.
@@ -82881,7 +82881,7 @@ declare module "sap/m/PlanningCalendarView" {
 
     /**
      * @since 1.93
-     * Experimental (since 1.93) - This class is experimental and provides only limited functionality. Also
+     * @experimental (since 1.93) - This class is experimental and provides only limited functionality. Also
      * the API might be changed in future.
      *
      * An integer that defines the period size.
@@ -82890,7 +82890,7 @@ declare module "sap/m/PlanningCalendarView" {
 
     /**
      * @since 1.93
-     * Experimental (since 1.93) - This class is experimental and provides only limited functionality. Also
+     * @experimental (since 1.93) - This class is experimental and provides only limited functionality. Also
      * the API might be changed in future.
      *
      * A function that formats the interval.
@@ -82899,7 +82899,7 @@ declare module "sap/m/PlanningCalendarView" {
 
     /**
      * @since 1.93
-     * Experimental (since 1.93) - This class is experimental and provides only limited functionality. Also
+     * @experimental (since 1.93) - This class is experimental and provides only limited functionality. Also
      * the API might be changed in future.
      *
      * Defines if the view will be relative. NOTE: Relative views, can be only used with intervalType - Day
@@ -83091,7 +83091,7 @@ declare module "sap/m/plugins/ColumnResizer" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:columnResize columnResize} to attached listeners.
      *
@@ -83107,7 +83107,7 @@ declare module "sap/m/plugins/ColumnResizer" {
       mParameters?: ColumnResizer$ColumnResizeEventParameters
     ): boolean;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Displays the resize handle for the provided column `DOM` reference.
      */
@@ -83319,7 +83319,7 @@ declare module "sap/m/plugins/CopyProvider" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:copy copy} to attached listeners.
      *
@@ -83954,7 +83954,7 @@ declare module "sap/m/plugins/DataStateIndicator" {
     ): this;
     /**
      * @since 1.89
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:applyFilter applyFilter} to attached listeners.
      *
@@ -83971,7 +83971,7 @@ declare module "sap/m/plugins/DataStateIndicator" {
     ): boolean;
     /**
      * @since 1.89
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:clearFilter clearFilter} to attached listeners.
      *
@@ -83988,7 +83988,7 @@ declare module "sap/m/plugins/DataStateIndicator" {
     ): boolean;
     /**
      * @since 1.103
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:close close} to attached listeners.
      *
@@ -84001,7 +84001,7 @@ declare module "sap/m/plugins/DataStateIndicator" {
       mParameters?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:dataStateChange dataStateChange} to attached listeners.
      *
@@ -84344,7 +84344,7 @@ declare module "sap/m/plugins/PasteProvider" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:paste paste} to attached listeners.
      *
@@ -84527,7 +84527,7 @@ declare module "sap/m/Popover" {
      */
     static getMetadata(): ElementMetadata;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Calculate outerHeight of the element; used as hook for SVG elements
      *
@@ -84544,7 +84544,7 @@ declare module "sap/m/Popover" {
       bIncludeMargin?: boolean
     ): number;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Calculate outerWidth of the element; used as hook for SVG elements
      *
@@ -84561,19 +84561,19 @@ declare module "sap/m/Popover" {
       bIncludeMargin?: boolean
     ): number;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Hook called after adjusment of the Popover position.
      */
     _afterAdjustPositionAndArrowHook(): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Hook called before adjusment of the Popover position.
      */
     _beforeAdjustPositionAndArrowHook(): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * If customHeader is set, this will return the customHeaer. Otherwise it creates a header and put the title
      * and buttons if needed inside, and finally return this newly create header.
@@ -84911,7 +84911,7 @@ declare module "sap/m/Popover" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:afterClose afterClose} to attached listeners.
      *
@@ -84924,7 +84924,7 @@ declare module "sap/m/Popover" {
       mParameters?: Popover$AfterCloseEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:afterOpen afterOpen} to attached listeners.
      *
@@ -84937,7 +84937,7 @@ declare module "sap/m/Popover" {
       mParameters?: Popover$AfterOpenEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:beforeClose beforeClose} to attached listeners.
      *
@@ -84950,7 +84950,7 @@ declare module "sap/m/Popover" {
       mParameters?: Popover$BeforeCloseEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:beforeOpen beforeOpen} to attached listeners.
      *
@@ -85142,7 +85142,7 @@ declare module "sap/m/Popover" {
     getPlacement(): PlacementType | keyof typeof PlacementType;
     /**
      * @since 1.36.4
-     * Experimental (since 1.36.4) - Do not use directly on Popover while in experimental mode!
+     * @experimental (since 1.36.4) - Do not use directly on Popover while in experimental mode!
      *
      * Gets current value of property {@link #getResizable resizable}.
      *
@@ -85357,7 +85357,7 @@ declare module "sap/m/Popover" {
       oBeginButton: Control
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Setter for property `bounce`.
      *
@@ -85480,7 +85480,7 @@ declare module "sap/m/Popover" {
     ): this;
     /**
      * @since 1.16.8
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * The followOf feature closes the Popover when the position of the control that opened the Popover changes
      * by at least 32 pixels (on desktop browsers). This may lead to unwanted closing of the Popover.
@@ -85624,7 +85624,7 @@ declare module "sap/m/Popover" {
     ): this;
     /**
      * @since 1.36.4
-     * Experimental (since 1.36.4) - Do not use directly on Popover while in experimental mode!
+     * @experimental (since 1.36.4) - Do not use directly on Popover while in experimental mode!
      *
      * Sets a new value for property {@link #getResizable resizable}.
      *
@@ -85894,7 +85894,7 @@ declare module "sap/m/Popover" {
 
     /**
      * @since 1.36.4
-     * Experimental (since 1.36.4) - Do not use directly on Popover while in experimental mode!
+     * @experimental (since 1.36.4) - Do not use directly on Popover while in experimental mode!
      *
      * Whether resize option is enabled. *Note:* This property is effective only on Desktop
      */
@@ -86167,7 +86167,7 @@ declare module "sap/m/ProgressIndicator" {
       vAriaLabelledBy: ID | Control
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Returns the `sap.m.ProgressIndicator` accessibility information.
      * See:
@@ -86760,7 +86760,7 @@ declare module "sap/m/PullToRefresh" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:refresh refresh} to attached listeners.
      *
@@ -87283,7 +87283,7 @@ declare module "sap/m/QuickView" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:afterClose afterClose} to attached listeners.
      *
@@ -87296,7 +87296,7 @@ declare module "sap/m/QuickView" {
       mParameters?: QuickView$AfterCloseEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:afterOpen afterOpen} to attached listeners.
      *
@@ -87309,7 +87309,7 @@ declare module "sap/m/QuickView" {
       mParameters?: QuickView$AfterOpenEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:beforeClose beforeClose} to attached listeners.
      *
@@ -87322,7 +87322,7 @@ declare module "sap/m/QuickView" {
       mParameters?: QuickView$BeforeCloseEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:beforeOpen beforeOpen} to attached listeners.
      *
@@ -87713,7 +87713,7 @@ declare module "sap/m/QuickViewBase" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:afterNavigate afterNavigate} to attached listeners.
      *
@@ -87726,7 +87726,7 @@ declare module "sap/m/QuickViewBase" {
       mParameters?: QuickViewBase$AfterNavigateEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:navigate navigate} to attached listeners.
      *
@@ -89436,7 +89436,7 @@ declare module "sap/m/RadioButton" {
      */
     exit(): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:select select} to attached listeners.
      *
@@ -89449,7 +89449,7 @@ declare module "sap/m/RadioButton" {
       mParameters?: RadioButton$SelectEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * See:
      * 	sap.ui.core.Control#getAccessibilityInfo
@@ -89715,7 +89715,7 @@ declare module "sap/m/RadioButton" {
     ): this;
     /**
      * @since 1.16
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Sets the tab index of the control
      */
@@ -90178,7 +90178,7 @@ declare module "sap/m/RadioButtonGroup" {
      */
     exit(): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:select select} to attached listeners.
      *
@@ -90741,7 +90741,7 @@ declare module "sap/m/RangeSlider" {
       fValue2?: float
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Updates values of the advanced tooltips.
      */
@@ -91024,7 +91024,7 @@ declare module "sap/m/RatingIndicator" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:change change} to attached listeners.
      *
@@ -91037,7 +91037,7 @@ declare module "sap/m/RatingIndicator" {
       mParameters?: RatingIndicator$ChangeEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:liveChange liveChange} to attached listeners.
      *
@@ -91050,7 +91050,7 @@ declare module "sap/m/RatingIndicator" {
       mParameters?: RatingIndicator$LiveChangeEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * See:
      * 	sap.ui.core.Control#getAccessibilityInfo
@@ -91968,7 +91968,7 @@ declare module "sap/m/ResponsivePopover" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:afterClose afterClose} to attached listeners.
      *
@@ -91981,7 +91981,7 @@ declare module "sap/m/ResponsivePopover" {
       mParameters?: ResponsivePopover$AfterCloseEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:afterOpen afterOpen} to attached listeners.
      *
@@ -91994,7 +91994,7 @@ declare module "sap/m/ResponsivePopover" {
       mParameters?: ResponsivePopover$AfterOpenEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:beforeClose beforeClose} to attached listeners.
      *
@@ -92007,7 +92007,7 @@ declare module "sap/m/ResponsivePopover" {
       mParameters?: ResponsivePopover$BeforeCloseEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:beforeOpen beforeOpen} to attached listeners.
      *
@@ -92130,7 +92130,7 @@ declare module "sap/m/ResponsivePopover" {
     getPlacement(): PlacementType | keyof typeof PlacementType;
     /**
      * @since 1.36.4
-     * Experimental (since 1.36.4) - Do not use directly on ResponsivePopover while in experimental mode!
+     * @experimental (since 1.36.4) - Do not use directly on ResponsivePopover while in experimental mode!
      *
      * Gets current value of property {@link #getResizable resizable}.
      *
@@ -92491,7 +92491,7 @@ declare module "sap/m/ResponsivePopover" {
     ): this;
     /**
      * @since 1.36.4
-     * Experimental (since 1.36.4) - Do not use directly on ResponsivePopover while in experimental mode!
+     * @experimental (since 1.36.4) - Do not use directly on ResponsivePopover while in experimental mode!
      *
      * Sets a new value for property {@link #getResizable resizable}.
      *
@@ -92703,7 +92703,7 @@ declare module "sap/m/ResponsivePopover" {
 
     /**
      * @since 1.36.4
-     * Experimental (since 1.36.4) - Do not use directly on ResponsivePopover while in experimental mode!
+     * @experimental (since 1.36.4) - Do not use directly on ResponsivePopover while in experimental mode!
      *
      * Whether resize option is enabled.
      */
@@ -94695,7 +94695,7 @@ declare module "sap/m/SearchField" {
     ): this;
     /**
      * @since 1.77
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:change change} to attached listeners.
      *
@@ -94709,7 +94709,7 @@ declare module "sap/m/SearchField" {
     ): this;
     /**
      * @since 1.9.1
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:liveChange liveChange} to attached listeners.
      *
@@ -94722,7 +94722,7 @@ declare module "sap/m/SearchField" {
       mParameters?: SearchField$LiveChangeEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:search search} to attached listeners.
      *
@@ -94736,7 +94736,7 @@ declare module "sap/m/SearchField" {
     ): this;
     /**
      * @since 1.34
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:suggest suggest} to attached listeners.
      *
@@ -94802,7 +94802,7 @@ declare module "sap/m/SearchField" {
     getPlaceholder(): string;
     /**
      * @since 1.34
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Function returns DOM element which acts as reference point for the opening suggestion menu
      *
@@ -95832,7 +95832,7 @@ declare module "sap/m/SegmentedButton" {
     ): this;
     /**
      * @deprecated (since 1.52) - replaced by `selectionChange` event
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:select select} to attached listeners.
      *
@@ -95846,7 +95846,7 @@ declare module "sap/m/SegmentedButton" {
     ): this;
     /**
      * @since 1.52
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:selectionChange selectionChange} to attached listeners.
      *
@@ -95859,7 +95859,7 @@ declare module "sap/m/SegmentedButton" {
       mParameters?: SegmentedButton$SelectionChangeEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * See:
      * 	sap.ui.core.Control#getAccessibilityInfo
@@ -95898,7 +95898,7 @@ declare module "sap/m/SegmentedButton" {
      */
     getEnabled(): boolean;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * `SegmentedButton` must not be stretched in Form because ResizeHandler is used internally in order to
      * manage the width of the SegmentedButton depending on the container size
@@ -96436,13 +96436,13 @@ declare module "sap/m/SegmentedButtonItem" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Cleanup
      */
     exit(): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:press press} to attached listeners.
      *
@@ -96482,7 +96482,7 @@ declare module "sap/m/SegmentedButtonItem" {
      */
     getWidth(): CSSSize;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Called once during the element's initialization
      */
@@ -96839,7 +96839,7 @@ declare module "sap/m/Select" {
      */
     close(): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Creates a picker popup container where the selection should take place.
      *
@@ -96894,7 +96894,7 @@ declare module "sap/m/Select" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:change change} to attached listeners.
      *
@@ -96908,7 +96908,7 @@ declare module "sap/m/Select" {
     ): this;
     /**
      * @since 1.100
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:liveChange liveChange} to attached listeners.
      *
@@ -96921,7 +96921,7 @@ declare module "sap/m/Select" {
       mParameters?: Select$LiveChangeEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Returns the `sap.m.Select` accessibility information.
      * See:
@@ -97014,7 +97014,7 @@ declare module "sap/m/Select" {
      */
     getFirstItem(): Item | null;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Returns the DOM Element that should get the focus.
      *
@@ -97338,7 +97338,7 @@ declare module "sap/m/Select" {
     isOpen(): boolean;
     /**
      * @since 1.16
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Open the control's picker popup.
      *
@@ -98477,7 +98477,7 @@ declare module "sap/m/SelectDialog" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:cancel cancel} to attached listeners.
      *
@@ -98490,7 +98490,7 @@ declare module "sap/m/SelectDialog" {
       mParameters?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:confirm confirm} to attached listeners.
      *
@@ -98503,7 +98503,7 @@ declare module "sap/m/SelectDialog" {
       mParameters?: SelectDialog$ConfirmEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:liveChange liveChange} to attached listeners.
      *
@@ -98516,7 +98516,7 @@ declare module "sap/m/SelectDialog" {
       mParameters?: SelectDialog$LiveChangeEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:search search} to attached listeners.
      *
@@ -98732,7 +98732,7 @@ declare module "sap/m/SelectDialog" {
       iIndex: int
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Invalidates the dialog instead of this control (we don't have a renderer)
      *
@@ -98740,7 +98740,7 @@ declare module "sap/m/SelectDialog" {
      */
     invalidate(): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Is called after renderer is finished to show the busy state
      *
@@ -99535,7 +99535,7 @@ declare module "sap/m/SelectDialogBase" {
     ): this;
     /**
      * @since 1.93
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:selectionChange selectionChange} to attached listeners.
      *
@@ -99549,7 +99549,7 @@ declare module "sap/m/SelectDialogBase" {
     ): this;
     /**
      * @since 1.93
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:updateFinished updateFinished} to attached listeners.
      *
@@ -99563,7 +99563,7 @@ declare module "sap/m/SelectDialogBase" {
     ): this;
     /**
      * @since 1.93
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:updateStarted updateStarted} to attached listeners.
      *
@@ -100320,7 +100320,7 @@ declare module "sap/m/ViewSettingsDialog" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:cancel cancel} to attached listeners.
      *
@@ -100333,7 +100333,7 @@ declare module "sap/m/ViewSettingsDialog" {
       mParameters?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:confirm confirm} to attached listeners.
      *
@@ -100346,7 +100346,7 @@ declare module "sap/m/ViewSettingsDialog" {
       mParameters?: ViewSettingsDialog$ConfirmEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:filterDetailPageOpened filterDetailPageOpened} to attached listeners.
      *
@@ -100359,7 +100359,7 @@ declare module "sap/m/ViewSettingsDialog" {
       mParameters?: ViewSettingsDialog$FilterDetailPageOpenedEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:reset reset} to attached listeners.
      *
@@ -100372,7 +100372,7 @@ declare module "sap/m/ViewSettingsDialog" {
       mParameters?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:resetFilters resetFilters} to attached listeners.
      *
@@ -101334,7 +101334,7 @@ declare module "sap/m/SelectionDetails" {
 
   /**
    * @since 1.48.0
-   * Protected:  DO NOT USE IN APPLICATIONS (only for related classes in the framework)
+   * @ui5-protected DO NOT USE IN APPLICATIONS (only for related classes in the framework)
    *
    * The protected control provides a popover that displays the details of the items selected in the chart.
    * This control should only be used in the toolbars of sap.suite.ui.commons.ChartContainer and sap.ui.comp.smartchart.SmartChart
@@ -101343,7 +101343,7 @@ declare module "sap/m/SelectionDetails" {
    */
   export default class SelectionDetails extends Control {
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Constructor for a new SelectionDetails.
      *
@@ -101358,7 +101358,7 @@ declare module "sap/m/SelectionDetails" {
       mSettings?: $SelectionDetailsSettings
     );
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Constructor for a new SelectionDetails.
      *
@@ -101378,7 +101378,7 @@ declare module "sap/m/SelectionDetails" {
     );
 
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Creates a new subclass of class sap.m.SelectionDetails with name `sClassName` and enriches it with the
      * information contained in `oClassInfo`.
@@ -101403,7 +101403,7 @@ declare module "sap/m/SelectionDetails" {
       FNMetaImpl?: Function
     ): Function;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Returns a metadata object for class sap.m.SelectionDetails.
      *
@@ -101411,7 +101411,7 @@ declare module "sap/m/SelectionDetails" {
      */
     static getMetadata(): ElementMetadata;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Adds some action to the aggregation {@link #getActions actions}.
      *
@@ -101424,7 +101424,7 @@ declare module "sap/m/SelectionDetails" {
       oAction: Item
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Adds some actionGroup to the aggregation {@link #getActionGroups actionGroups}.
      *
@@ -101437,7 +101437,7 @@ declare module "sap/m/SelectionDetails" {
       oActionGroup: Item
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Adds some item to the aggregation {@link #getItems items}.
      *
@@ -101450,7 +101450,7 @@ declare module "sap/m/SelectionDetails" {
       oItem: SelectionDetailsItem
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Attaches event handler `fnFunction` to the {@link #event:actionPress actionPress} event of this `sap.m.SelectionDetails`.
      *
@@ -101477,7 +101477,7 @@ declare module "sap/m/SelectionDetails" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Attaches event handler `fnFunction` to the {@link #event:actionPress actionPress} event of this `sap.m.SelectionDetails`.
      *
@@ -101499,7 +101499,7 @@ declare module "sap/m/SelectionDetails" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Attaches event handler `fnFunction` to the {@link #event:beforeClose beforeClose} event of this `sap.m.SelectionDetails`.
      *
@@ -101526,7 +101526,7 @@ declare module "sap/m/SelectionDetails" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Attaches event handler `fnFunction` to the {@link #event:beforeClose beforeClose} event of this `sap.m.SelectionDetails`.
      *
@@ -101548,7 +101548,7 @@ declare module "sap/m/SelectionDetails" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Attaches event handler `fnFunction` to the {@link #event:beforeOpen beforeOpen} event of this `sap.m.SelectionDetails`.
      *
@@ -101575,7 +101575,7 @@ declare module "sap/m/SelectionDetails" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Attaches event handler `fnFunction` to the {@link #event:beforeOpen beforeOpen} event of this `sap.m.SelectionDetails`.
      *
@@ -101597,7 +101597,7 @@ declare module "sap/m/SelectionDetails" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Attaches event handler `fnFunction` to the {@link #event:navigate navigate} event of this `sap.m.SelectionDetails`.
      *
@@ -101624,7 +101624,7 @@ declare module "sap/m/SelectionDetails" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Attaches event handler `fnFunction` to the {@link #event:navigate navigate} event of this `sap.m.SelectionDetails`.
      *
@@ -101646,7 +101646,7 @@ declare module "sap/m/SelectionDetails" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Attaches an event handler to the given listener to react to user selection interaction.
      *
@@ -101663,7 +101663,7 @@ declare module "sap/m/SelectionDetails" {
       listener: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Binds aggregation {@link #getItems items} to model data.
      *
@@ -101679,7 +101679,7 @@ declare module "sap/m/SelectionDetails" {
       oBindingInfo: AggregationBindingInfo
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Destroys all the actionGroups in the aggregation {@link #getActionGroups actionGroups}.
      *
@@ -101687,7 +101687,7 @@ declare module "sap/m/SelectionDetails" {
      */
     destroyActionGroups(): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Destroys all the actions in the aggregation {@link #getActions actions}.
      *
@@ -101695,7 +101695,7 @@ declare module "sap/m/SelectionDetails" {
      */
     destroyActions(): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Destroys all the items in the aggregation {@link #getItems items}.
      *
@@ -101703,7 +101703,7 @@ declare module "sap/m/SelectionDetails" {
      */
     destroyItems(): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Detaches event handler `fnFunction` from the {@link #event:actionPress actionPress} event of this `sap.m.SelectionDetails`.
      *
@@ -101722,7 +101722,7 @@ declare module "sap/m/SelectionDetails" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Detaches event handler `fnFunction` from the {@link #event:beforeClose beforeClose} event of this `sap.m.SelectionDetails`.
      *
@@ -101741,7 +101741,7 @@ declare module "sap/m/SelectionDetails" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Detaches event handler `fnFunction` from the {@link #event:beforeOpen beforeOpen} event of this `sap.m.SelectionDetails`.
      *
@@ -101760,7 +101760,7 @@ declare module "sap/m/SelectionDetails" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Detaches event handler `fnFunction` from the {@link #event:navigate navigate} event of this `sap.m.SelectionDetails`.
      *
@@ -101779,7 +101779,7 @@ declare module "sap/m/SelectionDetails" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Detaches the event which was attached by `attachSelectionHandler`.
      *
@@ -101787,7 +101787,7 @@ declare module "sap/m/SelectionDetails" {
      */
     detachSelectionHandler(): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:actionPress actionPress} to attached listeners.
      *
@@ -101800,7 +101800,7 @@ declare module "sap/m/SelectionDetails" {
       mParameters?: SelectionDetails$ActionPressEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:beforeClose beforeClose} to attached listeners.
      *
@@ -101813,7 +101813,7 @@ declare module "sap/m/SelectionDetails" {
       mParameters?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:beforeOpen beforeOpen} to attached listeners.
      *
@@ -101826,7 +101826,7 @@ declare module "sap/m/SelectionDetails" {
       mParameters?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:navigate navigate} to attached listeners.
      *
@@ -101839,7 +101839,7 @@ declare module "sap/m/SelectionDetails" {
       mParameters?: SelectionDetails$NavigateEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Gets content of aggregation {@link #getActionGroups actionGroups}.
      *
@@ -101849,7 +101849,7 @@ declare module "sap/m/SelectionDetails" {
      */
     getActionGroups(): Item[];
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Gets content of aggregation {@link #getActions actions}.
      *
@@ -101857,7 +101857,7 @@ declare module "sap/m/SelectionDetails" {
      */
     getActions(): Item[];
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Returns the public facade of the SelectionDetails control for non inner framework usages.
      *
@@ -101865,7 +101865,7 @@ declare module "sap/m/SelectionDetails" {
      */
     getFacade(): Interface;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Gets content of aggregation {@link #getItems items}.
      *
@@ -101873,7 +101873,7 @@ declare module "sap/m/SelectionDetails" {
      */
     getItems(): SelectionDetailsItem[];
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Checks for the provided `sap.ui.core.Item` in the aggregation {@link #getActions actions}. and returns
      * its index if found or -1 otherwise.
@@ -101887,7 +101887,7 @@ declare module "sap/m/SelectionDetails" {
       oAction: Item
     ): int;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Checks for the provided `sap.ui.core.Item` in the aggregation {@link #getActionGroups actionGroups}.
      * and returns its index if found or -1 otherwise.
@@ -101901,7 +101901,7 @@ declare module "sap/m/SelectionDetails" {
       oActionGroup: Item
     ): int;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Checks for the provided `sap.m.SelectionDetailsItem` in the aggregation {@link #getItems items}. and
      * returns its index if found or -1 otherwise.
@@ -101915,7 +101915,7 @@ declare module "sap/m/SelectionDetails" {
       oItem: SelectionDetailsItem
     ): int;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Inserts a action into the aggregation {@link #getActions actions}.
      *
@@ -101934,7 +101934,7 @@ declare module "sap/m/SelectionDetails" {
       iIndex: int
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Inserts a actionGroup into the aggregation {@link #getActionGroups actionGroups}.
      *
@@ -101953,7 +101953,7 @@ declare module "sap/m/SelectionDetails" {
       iIndex: int
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Inserts a item into the aggregation {@link #getItems items}.
      *
@@ -101972,7 +101972,7 @@ declare module "sap/m/SelectionDetails" {
       iIndex: int
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Method to register the factory function that creates the SelectionDetailsItems. The factory function
      * is called for every selected entry separately with three parameters. First parameter is the display data
@@ -101993,7 +101993,7 @@ declare module "sap/m/SelectionDetails" {
       factory: Function
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Removes a action from the aggregation {@link #getActions actions}.
      *
@@ -102006,7 +102006,7 @@ declare module "sap/m/SelectionDetails" {
       vAction: int | string | Item
     ): Item | null;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Removes a actionGroup from the aggregation {@link #getActionGroups actionGroups}.
      *
@@ -102019,7 +102019,7 @@ declare module "sap/m/SelectionDetails" {
       vActionGroup: int | string | Item
     ): Item | null;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Removes all the controls from the aggregation {@link #getActionGroups actionGroups}.
      *
@@ -102029,7 +102029,7 @@ declare module "sap/m/SelectionDetails" {
      */
     removeAllActionGroups(): Item[];
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Removes all the controls from the aggregation {@link #getActions actions}.
      *
@@ -102039,7 +102039,7 @@ declare module "sap/m/SelectionDetails" {
      */
     removeAllActions(): Item[];
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Removes all the controls from the aggregation {@link #getItems items}.
      *
@@ -102049,7 +102049,7 @@ declare module "sap/m/SelectionDetails" {
      */
     removeAllItems(): SelectionDetailsItem[];
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Removes a item from the aggregation {@link #getItems items}.
      *
@@ -102062,7 +102062,7 @@ declare module "sap/m/SelectionDetails" {
       vItem: int | string | SelectionDetailsItem
     ): SelectionDetailsItem | null;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Sets the popover to modal or non-modal based on the given parameter. This only takes effect on desktop
      * or tablet. Please see the documentation {@link sap.m.ResponsivePopover#modal}.
@@ -102076,7 +102076,7 @@ declare module "sap/m/SelectionDetails" {
       modal: boolean
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Unbinds aggregation {@link #getItems items} from model data.
      *
@@ -102201,7 +102201,7 @@ declare module "sap/m/SelectionDetailsFacade" {
     constructor();
 
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Adds some action to the aggregation {@link #getActions actions}.
      *
@@ -102214,7 +102214,7 @@ declare module "sap/m/SelectionDetailsFacade" {
       oAction: Item
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Adds some actionGroup to the aggregation {@link #getActionGroups actionGroups}.
      *
@@ -102227,7 +102227,7 @@ declare module "sap/m/SelectionDetailsFacade" {
       oActionGroup: Item
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Attaches event handler `fnFunction` to the {@link #event:actionPress actionPress} event of this `sap.m.SelectionDetails`.
      *
@@ -102254,7 +102254,7 @@ declare module "sap/m/SelectionDetailsFacade" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Attaches event handler `fnFunction` to the {@link #event:actionPress actionPress} event of this `sap.m.SelectionDetails`.
      *
@@ -102276,7 +102276,7 @@ declare module "sap/m/SelectionDetailsFacade" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Attaches event handler `fnFunction` to the {@link #event:beforeClose beforeClose} event of this `sap.m.SelectionDetails`.
      *
@@ -102303,7 +102303,7 @@ declare module "sap/m/SelectionDetailsFacade" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Attaches event handler `fnFunction` to the {@link #event:beforeClose beforeClose} event of this `sap.m.SelectionDetails`.
      *
@@ -102325,7 +102325,7 @@ declare module "sap/m/SelectionDetailsFacade" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Attaches event handler `fnFunction` to the {@link #event:beforeOpen beforeOpen} event of this `sap.m.SelectionDetails`.
      *
@@ -102352,7 +102352,7 @@ declare module "sap/m/SelectionDetailsFacade" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Attaches event handler `fnFunction` to the {@link #event:beforeOpen beforeOpen} event of this `sap.m.SelectionDetails`.
      *
@@ -102374,7 +102374,7 @@ declare module "sap/m/SelectionDetailsFacade" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Attaches event handler `fnFunction` to the {@link #event:navigate navigate} event of this `sap.m.SelectionDetails`.
      *
@@ -102401,7 +102401,7 @@ declare module "sap/m/SelectionDetailsFacade" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Attaches event handler `fnFunction` to the {@link #event:navigate navigate} event of this `sap.m.SelectionDetails`.
      *
@@ -102429,7 +102429,7 @@ declare module "sap/m/SelectionDetailsFacade" {
      */
     close(): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Detaches event handler `fnFunction` from the {@link #event:actionPress actionPress} event of this `sap.m.SelectionDetails`.
      *
@@ -102448,7 +102448,7 @@ declare module "sap/m/SelectionDetailsFacade" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Detaches event handler `fnFunction` from the {@link #event:beforeClose beforeClose} event of this `sap.m.SelectionDetails`.
      *
@@ -102467,7 +102467,7 @@ declare module "sap/m/SelectionDetailsFacade" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Detaches event handler `fnFunction` from the {@link #event:beforeOpen beforeOpen} event of this `sap.m.SelectionDetails`.
      *
@@ -102486,7 +102486,7 @@ declare module "sap/m/SelectionDetailsFacade" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Detaches event handler `fnFunction` from the {@link #event:navigate navigate} event of this `sap.m.SelectionDetails`.
      *
@@ -102542,7 +102542,7 @@ declare module "sap/m/SelectionDetailsFacade" {
       content: Control
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Removes a action from the aggregation {@link #getActions actions}.
      *
@@ -102555,7 +102555,7 @@ declare module "sap/m/SelectionDetailsFacade" {
       vAction: int | string | Item
     ): Item | null;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Removes a actionGroup from the aggregation {@link #getActionGroups actionGroups}.
      *
@@ -102568,7 +102568,7 @@ declare module "sap/m/SelectionDetailsFacade" {
       vActionGroup: int | string | Item
     ): Item | null;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Removes all the controls from the aggregation {@link #getActionGroups actionGroups}.
      *
@@ -102578,7 +102578,7 @@ declare module "sap/m/SelectionDetailsFacade" {
      */
     removeAllActionGroups(): Item[];
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Removes all the controls from the aggregation {@link #getActions actions}.
      *
@@ -102619,7 +102619,7 @@ declare module "sap/m/SelectionDetailsItem" {
 
   /**
    * @since 1.48.0
-   * Protected:  DO NOT USE IN APPLICATIONS (only for related classes in the framework)
+   * @ui5-protected DO NOT USE IN APPLICATIONS (only for related classes in the framework)
    *
    * This protected element provides an item for {@link sap.m.SelectionDetails} that is shown inside a list.
    * The item includes SelectionDetailsItemLine as its lines that are displayed in one block above the optional
@@ -102627,7 +102627,7 @@ declare module "sap/m/SelectionDetailsItem" {
    */
   export default class SelectionDetailsItem extends UI5Element {
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Constructor for a new SelectionDetailsItem.
      *
@@ -102642,7 +102642,7 @@ declare module "sap/m/SelectionDetailsItem" {
       mSettings?: $SelectionDetailsItemSettings
     );
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Constructor for a new SelectionDetailsItem.
      *
@@ -102662,7 +102662,7 @@ declare module "sap/m/SelectionDetailsItem" {
     );
 
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Creates a new subclass of class sap.m.SelectionDetailsItem with name `sClassName` and enriches it with
      * the information contained in `oClassInfo`.
@@ -102687,7 +102687,7 @@ declare module "sap/m/SelectionDetailsItem" {
       FNMetaImpl?: Function
     ): Function;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Returns a metadata object for class sap.m.SelectionDetailsItem.
      *
@@ -102695,7 +102695,7 @@ declare module "sap/m/SelectionDetailsItem" {
      */
     static getMetadata(): ElementMetadata;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Adds some action to the aggregation {@link #getActions actions}.
      *
@@ -102708,7 +102708,7 @@ declare module "sap/m/SelectionDetailsItem" {
       oAction: Item
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Adds some line to the aggregation {@link #getLines lines}.
      *
@@ -102721,7 +102721,7 @@ declare module "sap/m/SelectionDetailsItem" {
       oLine: SelectionDetailsItemLine
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Binds aggregation {@link #getLines lines} to model data.
      *
@@ -102737,7 +102737,7 @@ declare module "sap/m/SelectionDetailsItem" {
       oBindingInfo: AggregationBindingInfo
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Destroys all the actions in the aggregation {@link #getActions actions}.
      *
@@ -102745,7 +102745,7 @@ declare module "sap/m/SelectionDetailsItem" {
      */
     destroyActions(): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Destroys all the lines in the aggregation {@link #getLines lines}.
      *
@@ -102753,7 +102753,7 @@ declare module "sap/m/SelectionDetailsItem" {
      */
     destroyLines(): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Gets content of aggregation {@link #getActions actions}.
      *
@@ -102761,7 +102761,7 @@ declare module "sap/m/SelectionDetailsItem" {
      */
     getActions(): Item[];
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Gets current value of property {@link #getEnableNav enableNav}.
      *
@@ -102773,7 +102773,7 @@ declare module "sap/m/SelectionDetailsItem" {
      */
     getEnableNav(): boolean;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Returns the public facade of the SelectionDetailsItem for non inner framework usages.
      *
@@ -102781,7 +102781,7 @@ declare module "sap/m/SelectionDetailsItem" {
      */
     getFacade(): Interface;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Gets content of aggregation {@link #getLines lines}.
      *
@@ -102790,7 +102790,7 @@ declare module "sap/m/SelectionDetailsItem" {
      */
     getLines(): SelectionDetailsItemLine[];
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Checks for the provided `sap.ui.core.Item` in the aggregation {@link #getActions actions}. and returns
      * its index if found or -1 otherwise.
@@ -102804,7 +102804,7 @@ declare module "sap/m/SelectionDetailsItem" {
       oAction: Item
     ): int;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Checks for the provided `sap.m.SelectionDetailsItemLine` in the aggregation {@link #getLines lines}.
      * and returns its index if found or -1 otherwise.
@@ -102818,7 +102818,7 @@ declare module "sap/m/SelectionDetailsItem" {
       oLine: SelectionDetailsItemLine
     ): int;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Inserts a action into the aggregation {@link #getActions actions}.
      *
@@ -102837,7 +102837,7 @@ declare module "sap/m/SelectionDetailsItem" {
       iIndex: int
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Inserts a line into the aggregation {@link #getLines lines}.
      *
@@ -102856,7 +102856,7 @@ declare module "sap/m/SelectionDetailsItem" {
       iIndex: int
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Removes a action from the aggregation {@link #getActions actions}.
      *
@@ -102869,7 +102869,7 @@ declare module "sap/m/SelectionDetailsItem" {
       vAction: int | string | Item
     ): Item | null;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Removes all the controls from the aggregation {@link #getActions actions}.
      *
@@ -102879,7 +102879,7 @@ declare module "sap/m/SelectionDetailsItem" {
      */
     removeAllActions(): Item[];
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Removes all the controls from the aggregation {@link #getLines lines}.
      *
@@ -102889,7 +102889,7 @@ declare module "sap/m/SelectionDetailsItem" {
      */
     removeAllLines(): SelectionDetailsItemLine[];
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Removes a line from the aggregation {@link #getLines lines}.
      *
@@ -102902,7 +102902,7 @@ declare module "sap/m/SelectionDetailsItem" {
       vLine: int | string | SelectionDetailsItemLine
     ): SelectionDetailsItemLine | null;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Sets a new value for property {@link #getEnableNav enableNav}.
      *
@@ -102921,7 +102921,7 @@ declare module "sap/m/SelectionDetailsItem" {
       bEnableNav?: boolean
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Unbinds aggregation {@link #getLines lines} from model data.
      *
@@ -102962,7 +102962,7 @@ declare module "sap/m/SelectionDetailsItemLine" {
 
   /**
    * @since 1.48.0
-   * Protected:  DO NOT USE IN APPLICATIONS (only for related classes in the framework)
+   * @ui5-protected DO NOT USE IN APPLICATIONS (only for related classes in the framework)
    *
    * This Element provides a means to fill an {@link sap.m.SelectionDetailsItem} with content. It is used
    * for a form-like display of a label followed by a value with an optional unit. If the unit is used, the
@@ -102971,7 +102971,7 @@ declare module "sap/m/SelectionDetailsItemLine" {
    */
   export default class SelectionDetailsItemLine extends UI5Element {
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Constructor for a new SelectionDetailsItemLine.
      *
@@ -102986,7 +102986,7 @@ declare module "sap/m/SelectionDetailsItemLine" {
       mSettings?: $SelectionDetailsItemLineSettings
     );
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Constructor for a new SelectionDetailsItemLine.
      *
@@ -103006,7 +103006,7 @@ declare module "sap/m/SelectionDetailsItemLine" {
     );
 
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Creates a new subclass of class sap.m.SelectionDetailsItemLine with name `sClassName` and enriches it
      * with the information contained in `oClassInfo`.
@@ -103031,7 +103031,7 @@ declare module "sap/m/SelectionDetailsItemLine" {
       FNMetaImpl?: Function
     ): Function;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Returns a metadata object for class sap.m.SelectionDetailsItemLine.
      *
@@ -103039,7 +103039,7 @@ declare module "sap/m/SelectionDetailsItemLine" {
      */
     static getMetadata(): ElementMetadata;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Gets current value of property {@link #getDisplayValue displayValue}.
      *
@@ -103050,7 +103050,7 @@ declare module "sap/m/SelectionDetailsItemLine" {
      */
     getDisplayValue(): string;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Gets current value of property {@link #getLabel label}.
      *
@@ -103061,7 +103061,7 @@ declare module "sap/m/SelectionDetailsItemLine" {
      */
     getLabel(): string;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Gets current value of property {@link #getLineMarker lineMarker}.
      *
@@ -103072,7 +103072,7 @@ declare module "sap/m/SelectionDetailsItemLine" {
      */
     getLineMarker(): string;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Gets current value of property {@link #getUnit unit}.
      *
@@ -103082,7 +103082,7 @@ declare module "sap/m/SelectionDetailsItemLine" {
      */
     getUnit(): string;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Gets current value of property {@link #getValue value}.
      *
@@ -103093,7 +103093,7 @@ declare module "sap/m/SelectionDetailsItemLine" {
      */
     getValue(): any;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Sets a new value for property {@link #getDisplayValue displayValue}.
      *
@@ -103111,7 +103111,7 @@ declare module "sap/m/SelectionDetailsItemLine" {
       sDisplayValue?: string
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Sets a new value for property {@link #getLabel label}.
      *
@@ -103129,7 +103129,7 @@ declare module "sap/m/SelectionDetailsItemLine" {
       sLabel: string
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Sets a new value for property {@link #getLineMarker lineMarker}.
      *
@@ -103147,7 +103147,7 @@ declare module "sap/m/SelectionDetailsItemLine" {
       sLineMarker?: string
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Sets a new value for property {@link #getUnit unit}.
      *
@@ -103164,7 +103164,7 @@ declare module "sap/m/SelectionDetailsItemLine" {
       sUnit?: string
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Sets a new value for property {@link #getValue value}.
      *
@@ -103440,7 +103440,7 @@ declare module "sap/m/SelectList" {
       oBindingInfo: AggregationBindingInfo
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Clear the selection.
      */
@@ -103490,7 +103490,7 @@ declare module "sap/m/SelectList" {
     ): this;
     /**
      * @since 1.32.4
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:itemPress itemPress} to attached listeners.
      *
@@ -103503,7 +103503,7 @@ declare module "sap/m/SelectList" {
       mParameters?: SelectList$ItemPressEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:selectionChange selectionChange} to attached listeners.
      *
@@ -103522,7 +103522,7 @@ declare module "sap/m/SelectList" {
      */
     getAriaLabelledBy(): ID[];
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Retrieves the default selected item from the aggregation named `items`.
      */
@@ -103865,7 +103865,7 @@ declare module "sap/m/SelectList" {
       sKey: string
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Updates and synchronizes `selectedItem` association, `selectedItemId` and `selectedKey` properties.
      */
@@ -108034,7 +108034,7 @@ declare module "sap/m/semantic/SemanticButton" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:press press} to attached listeners.
      *
@@ -108463,7 +108463,7 @@ declare module "sap/m/semantic/SemanticPage" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:navButtonPress navButtonPress} to attached listeners.
      *
@@ -109226,7 +109226,7 @@ declare module "sap/m/semantic/SemanticSelect" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:change change} to attached listeners.
      *
@@ -110298,7 +110298,7 @@ declare module "sap/m/Shell" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:logout logout} to attached listeners.
      *
@@ -111606,7 +111606,7 @@ declare module "sap/m/SinglePlanningCalendar" {
     ): this;
     /**
      * @since 1.65
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:appointmentCreate appointmentCreate} to attached listeners.
      *
@@ -111620,7 +111620,7 @@ declare module "sap/m/SinglePlanningCalendar" {
     ): this;
     /**
      * @since 1.64
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:appointmentDrop appointmentDrop} to attached listeners.
      *
@@ -111634,7 +111634,7 @@ declare module "sap/m/SinglePlanningCalendar" {
     ): this;
     /**
      * @since 1.65
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:appointmentResize appointmentResize} to attached listeners.
      *
@@ -111647,7 +111647,7 @@ declare module "sap/m/SinglePlanningCalendar" {
       mParameters?: SinglePlanningCalendar$AppointmentResizeEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:appointmentSelect appointmentSelect} to attached listeners.
      *
@@ -111661,7 +111661,7 @@ declare module "sap/m/SinglePlanningCalendar" {
     ): this;
     /**
      * @since 1.65
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:cellPress cellPress} to attached listeners.
      *
@@ -111674,7 +111674,7 @@ declare module "sap/m/SinglePlanningCalendar" {
       mParameters?: SinglePlanningCalendar$CellPressEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:headerDateSelect headerDateSelect} to attached listeners.
      *
@@ -111687,7 +111687,7 @@ declare module "sap/m/SinglePlanningCalendar" {
       mParameters?: SinglePlanningCalendar$HeaderDateSelectEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:moreLinkPress moreLinkPress} to attached listeners.
      *
@@ -111700,7 +111700,7 @@ declare module "sap/m/SinglePlanningCalendar" {
       mParameters?: SinglePlanningCalendar$MoreLinkPressEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:startDateChange startDateChange} to attached listeners.
      *
@@ -111714,7 +111714,7 @@ declare module "sap/m/SinglePlanningCalendar" {
     ): this;
     /**
      * @since 1.71.0
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:viewChange viewChange} to attached listeners.
      *
@@ -113639,7 +113639,7 @@ declare module "sap/m/Slider" {
       oCustomTooltip: SliderTooltipBase
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Creates default tooltips, if needed, and forwards properties to them
      */
@@ -113650,7 +113650,7 @@ declare module "sap/m/Slider" {
       aTooltipIds?: any[]
     ): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Creates custom tooltips, if needed, and forwards properties to them
      */
@@ -113801,7 +113801,7 @@ declare module "sap/m/Slider" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:change change} to attached listeners.
      *
@@ -113814,7 +113814,7 @@ declare module "sap/m/Slider" {
       mParameters?: Slider$ChangeEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:liveChange liveChange} to attached listeners.
      *
@@ -113827,7 +113827,7 @@ declare module "sap/m/Slider" {
       mParameters?: Slider$LiveChangeEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Forwards properties to a given control
      */
@@ -113842,7 +113842,7 @@ declare module "sap/m/Slider" {
       oControl?: UI5Element
     ): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Forwards properties to default tooltips
      */
@@ -113995,7 +113995,7 @@ declare module "sap/m/Slider" {
      */
     getStep(): float;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Gets the tooltips that should be shown. Returns custom tooltips if provided. Otherwise - default tooltips
      *
@@ -114026,7 +114026,7 @@ declare module "sap/m/Slider" {
      */
     getWidth(): CSSSize;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Handles change of Tooltip's inputs.
      */
@@ -114046,7 +114046,7 @@ declare module "sap/m/Slider" {
       oCustomTooltip: SliderTooltipBase
     ): int;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Assigns tooltips and forwards properties to them
      */
@@ -114057,7 +114057,7 @@ declare module "sap/m/Slider" {
       aTooltipIds?: any[]
     ): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Creates a default SliderTooltip instance and adds it as an aggregation
      */
@@ -114068,7 +114068,7 @@ declare module "sap/m/Slider" {
       sId?: string
     ): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Creates a SliderTooltipContainer
      */
@@ -114398,7 +114398,7 @@ declare module "sap/m/Slider" {
       iStep?: int
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Updates value of the advanced tooltip.
      */
@@ -114627,7 +114627,7 @@ declare module "sap/m/SliderTooltipBase" {
      */
     static getMetadata(): ElementMetadata;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Gets the value of the tooltip.
      *
@@ -114635,7 +114635,7 @@ declare module "sap/m/SliderTooltipBase" {
      */
     getValue(): float;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Called once the value of the Slider is changed by interaction.
      */
@@ -114835,7 +114835,7 @@ declare module "sap/m/SlideTile" {
     ): this;
     /**
      * @since 1.46.0
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:press press} to attached listeners.
      *
@@ -115330,7 +115330,7 @@ declare module "sap/m/SplitApp" {
     ): this;
     /**
      * @deprecated (since 1.87) - use {@link sap.ui.Device.orientation.attachHandler} instead.
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:orientationChange orientationChange} to attached listeners.
      *
@@ -116376,7 +116376,7 @@ declare module "sap/m/SplitContainer" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:afterDetailNavigate afterDetailNavigate} to attached listeners.
      *
@@ -116389,7 +116389,7 @@ declare module "sap/m/SplitContainer" {
       mParameters?: SplitContainer$AfterDetailNavigateEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:afterMasterClose afterMasterClose} to attached listeners.
      *
@@ -116402,7 +116402,7 @@ declare module "sap/m/SplitContainer" {
       mParameters?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:afterMasterNavigate afterMasterNavigate} to attached listeners.
      *
@@ -116415,7 +116415,7 @@ declare module "sap/m/SplitContainer" {
       mParameters?: SplitContainer$AfterMasterNavigateEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:afterMasterOpen afterMasterOpen} to attached listeners.
      *
@@ -116428,7 +116428,7 @@ declare module "sap/m/SplitContainer" {
       mParameters?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:beforeMasterClose beforeMasterClose} to attached listeners.
      *
@@ -116441,7 +116441,7 @@ declare module "sap/m/SplitContainer" {
       mParameters?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:beforeMasterOpen beforeMasterOpen} to attached listeners.
      *
@@ -116454,7 +116454,7 @@ declare module "sap/m/SplitContainer" {
       mParameters?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:detailNavigate detailNavigate} to attached listeners.
      *
@@ -116470,7 +116470,7 @@ declare module "sap/m/SplitContainer" {
       mParameters?: SplitContainer$DetailNavigateEventParameters
     ): boolean;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:masterButton masterButton} to attached listeners.
      *
@@ -116483,7 +116483,7 @@ declare module "sap/m/SplitContainer" {
       mParameters?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:masterNavigate masterNavigate} to attached listeners.
      *
@@ -119078,7 +119078,7 @@ declare module "sap/m/StepInput" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:change change} to attached listeners.
      *
@@ -119949,7 +119949,7 @@ declare module "sap/m/SuggestionItem" {
      */
     getIcon(): string;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Return suggestion text. By default, it is the value of the `text` property.
      *
@@ -119959,7 +119959,7 @@ declare module "sap/m/SuggestionItem" {
      */
     getSuggestionText(): string;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Produces the HTML of the suggestion item and writes it to render-output-buffer.
      *
@@ -120198,7 +120198,7 @@ declare module "sap/m/Switch" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:change change} to attached listeners.
      *
@@ -120814,7 +120814,7 @@ declare module "sap/m/TabContainer" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:addNewButtonPress addNewButtonPress} to attached listeners.
      *
@@ -120827,7 +120827,7 @@ declare module "sap/m/TabContainer" {
       mParameters?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:itemClose itemClose} to attached listeners.
      *
@@ -120843,7 +120843,7 @@ declare module "sap/m/TabContainer" {
       mParameters?: TabContainer$ItemCloseEventParameters
     ): boolean;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:itemSelect itemSelect} to attached listeners.
      *
@@ -121233,7 +121233,7 @@ declare module "sap/m/TabContainerItem" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:itemPropertyChanged itemPropertyChanged} to attached listeners.
      *
@@ -121246,7 +121246,7 @@ declare module "sap/m/TabContainerItem" {
       mParameters?: TabContainerItem$ItemPropertyChangedEventParameters
     ): this;
     /**
-     * Experimental (since 1.63) - Disclaimer: this property is in a beta state - incompatible API changes
+     * @experimental (since 1.63) - Disclaimer: this property is in a beta state - incompatible API changes
      * may be done before its official public release. Use at your own discretion.
      *
      * Gets current value of property {@link #getAdditionalText additionalText}.
@@ -121265,7 +121265,7 @@ declare module "sap/m/TabContainerItem" {
      */
     getContent(): Control[];
     /**
-     * Experimental (since 1.63) - Disclaimer: this property is in a beta state - incompatible API changes
+     * @experimental (since 1.63) - Disclaimer: this property is in a beta state - incompatible API changes
      * may be done before its official public release. Use at your own discretion.
      *
      * Gets current value of property {@link #getIcon icon}.
@@ -121277,7 +121277,7 @@ declare module "sap/m/TabContainerItem" {
      */
     getIcon(): URI;
     /**
-     * Experimental (since 1.63) - Disclaimer: this property is in a beta state - incompatible API changes
+     * @experimental (since 1.63) - Disclaimer: this property is in a beta state - incompatible API changes
      * may be done before its official public release. Use at your own discretion.
      *
      * Gets current value of property {@link #getIconTooltip iconTooltip}.
@@ -121365,7 +121365,7 @@ declare module "sap/m/TabContainerItem" {
       vContent: int | string | Control
     ): Control | null;
     /**
-     * Experimental (since 1.63) - Disclaimer: this property is in a beta state - incompatible API changes
+     * @experimental (since 1.63) - Disclaimer: this property is in a beta state - incompatible API changes
      * may be done before its official public release. Use at your own discretion.
      *
      * Sets a new value for property {@link #getAdditionalText additionalText}.
@@ -121396,7 +121396,7 @@ declare module "sap/m/TabContainerItem" {
       sIcon: URI
     ): this;
     /**
-     * Experimental (since 1.63) - Disclaimer: this property is in a beta state - incompatible API changes
+     * @experimental (since 1.63) - Disclaimer: this property is in a beta state - incompatible API changes
      * may be done before its official public release. Use at your own discretion.
      *
      * Sets a new value for property {@link #getIconTooltip iconTooltip}.
@@ -121491,7 +121491,7 @@ declare module "sap/m/TabContainerItem" {
     name?: string | PropertyBindingInfo;
 
     /**
-     * Experimental (since 1.63) - Disclaimer: this property is in a beta state - incompatible API changes
+     * @experimental (since 1.63) - Disclaimer: this property is in a beta state - incompatible API changes
      * may be done before its official public release. Use at your own discretion.
      *
      * Determines additional text to be displayed for the item.
@@ -121499,7 +121499,7 @@ declare module "sap/m/TabContainerItem" {
     additionalText?: string | PropertyBindingInfo;
 
     /**
-     * Experimental (since 1.63) - Disclaimer: this property is in a beta state - incompatible API changes
+     * @experimental (since 1.63) - Disclaimer: this property is in a beta state - incompatible API changes
      * may be done before its official public release. Use at your own discretion.
      *
      * Defines the icon to be displayed as graphical element within the `TabContainerItem`. It can be an image
@@ -121508,7 +121508,7 @@ declare module "sap/m/TabContainerItem" {
     icon?: URI | PropertyBindingInfo | `{${string}}`;
 
     /**
-     * Experimental (since 1.63) - Disclaimer: this property is in a beta state - incompatible API changes
+     * @experimental (since 1.63) - Disclaimer: this property is in a beta state - incompatible API changes
      * may be done before its official public release. Use at your own discretion.
      *
      * Determines the tooltip text of the `TabContainerItem`'s icon.
@@ -121897,7 +121897,7 @@ declare module "sap/m/Table" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * This method is a hook for the RenderManager that gets called during the rendering of child Controls.
      * It allows to add, remove and update existing accessibility attributes (ARIA) of those controls.
@@ -121914,7 +121914,7 @@ declare module "sap/m/Table" {
     ): void;
     /**
      * @since 1.54
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:beforeOpenContextMenu beforeOpenContextMenu} to attached listeners.
      *
@@ -121931,7 +121931,7 @@ declare module "sap/m/Table" {
     ): boolean;
     /**
      * @since 1.60
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:paste paste} to attached listeners.
      *
@@ -121948,7 +121948,7 @@ declare module "sap/m/Table" {
     ): boolean;
     /**
      * @since 1.77
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:popinChanged popinChanged} to attached listeners.
      *
@@ -122764,7 +122764,7 @@ declare module "sap/m/table/columnmenu/ActionItem" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:press press} to attached listeners.
      *
@@ -123249,7 +123249,7 @@ declare module "sap/m/table/columnmenu/Item" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:cancel cancel} to attached listeners.
      *
@@ -123262,7 +123262,7 @@ declare module "sap/m/table/columnmenu/Item" {
       mParameters?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:confirm confirm} to attached listeners.
      *
@@ -123275,7 +123275,7 @@ declare module "sap/m/table/columnmenu/Item" {
       mParameters?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:reset reset} to attached listeners.
      *
@@ -123541,7 +123541,7 @@ declare module "sap/m/table/columnmenu/ItemBase" {
      */
     static getMetadata(): ElementMetadata;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Changes the button settings of an item.
      */
@@ -123552,7 +123552,7 @@ declare module "sap/m/table/columnmenu/ItemBase" {
       oButtonSettings: object
     ): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Retrieves the button settings.
      *
@@ -123560,7 +123560,7 @@ declare module "sap/m/table/columnmenu/ItemBase" {
      */
     getButtonSettings(): object;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Retrieves the effective items of the item.
      *
@@ -123571,7 +123571,7 @@ declare module "sap/m/table/columnmenu/ItemBase" {
      */
     getEffectiveItems(): ItemBase[];
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Retrieves the icon specified for an item.
      *
@@ -123579,7 +123579,7 @@ declare module "sap/m/table/columnmenu/ItemBase" {
      */
     getIcon(): URI;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Event handler for a back event.
      */
@@ -123590,7 +123590,7 @@ declare module "sap/m/table/columnmenu/ItemBase" {
       oEvent: jQuery.Event
     ): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Event handler for a cancel event.
      */
@@ -123601,7 +123601,7 @@ declare module "sap/m/table/columnmenu/ItemBase" {
       oEvent: jQuery.Event
     ): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Event handler for a confirm event.
      */
@@ -123612,7 +123612,7 @@ declare module "sap/m/table/columnmenu/ItemBase" {
       oEvent: jQuery.Event
     ): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Event handler for a press event.
      */
@@ -123623,7 +123623,7 @@ declare module "sap/m/table/columnmenu/ItemBase" {
       oEvent: jQuery.Event
     ): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Event handler for a reset event.
      */
@@ -123900,7 +123900,7 @@ declare module "sap/m/table/columnmenu/Menu" {
     ): this;
     /**
      * @since 1.112
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:afterClose afterClose} to attached listeners.
      *
@@ -123913,7 +123913,7 @@ declare module "sap/m/table/columnmenu/Menu" {
       mParameters?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:beforeOpen beforeOpen} to attached listeners.
      *
@@ -124757,7 +124757,7 @@ declare module "sap/m/table/columnmenu/QuickGroup" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:change change} to attached listeners.
      *
@@ -125133,7 +125133,7 @@ declare module "sap/m/table/columnmenu/QuickSort" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:change change} to attached listeners.
      *
@@ -125512,7 +125512,7 @@ declare module "sap/m/table/columnmenu/QuickTotal" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:change change} to attached listeners.
      *
@@ -125933,13 +125933,13 @@ declare module "sap/m/TablePersoController" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Do some clean up: remove event delegates, etc
      */
     exit(): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:personalizationsDone personalizationsDone} to attached listeners.
      *
@@ -126040,7 +126040,7 @@ declare module "sap/m/TablePersoController" {
      */
     getTables(): ID[];
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Initializes the TablePersoController instance after creation.
      */
@@ -126474,7 +126474,7 @@ declare module "sap/m/TablePersoDialog" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:cancel cancel} to attached listeners.
      *
@@ -126487,7 +126487,7 @@ declare module "sap/m/TablePersoDialog" {
       mParameters?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:confirm confirm} to attached listeners.
      *
@@ -126562,7 +126562,7 @@ declare module "sap/m/TablePersoDialog" {
      */
     getShowSelectAll(): boolean;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Initializes the TablePersoDialog instance after creation.
      */
@@ -126864,7 +126864,7 @@ declare module "sap/m/TablePersoProvider" {
      */
     getResetPersData(): void;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Initializes the TablePersoProvider instance after creation.
      */
@@ -127348,7 +127348,7 @@ declare module "sap/m/TableSelectDialog" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:cancel cancel} to attached listeners.
      *
@@ -127361,7 +127361,7 @@ declare module "sap/m/TableSelectDialog" {
       mParameters?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:confirm confirm} to attached listeners.
      *
@@ -127374,7 +127374,7 @@ declare module "sap/m/TableSelectDialog" {
       mParameters?: TableSelectDialog$ConfirmEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:liveChange liveChange} to attached listeners.
      *
@@ -127387,7 +127387,7 @@ declare module "sap/m/TableSelectDialog" {
       mParameters?: TableSelectDialog$LiveChangeEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:search search} to attached listeners.
      *
@@ -127647,7 +127647,7 @@ declare module "sap/m/TableSelectDialog" {
       iIndex: int
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Invalidates the dialog instead of this control, as there is no renderer.
      *
@@ -127655,7 +127655,7 @@ declare module "sap/m/TableSelectDialog" {
      */
     invalidate(): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Shows the busy state and is called after the renderer is finished.
      *
@@ -128279,7 +128279,7 @@ declare module "sap/m/Text" {
     );
     /**
      * @since 1.22
-     * Protected:  DO NOT USE IN APPLICATIONS (only for related classes in the framework)
+     * @ui5-protected DO NOT USE IN APPLICATIONS (only for related classes in the framework)
      *
      * Determines per instance whether line height should be cached or not.
      *
@@ -128289,7 +128289,7 @@ declare module "sap/m/Text" {
 
     /**
      * @since 1.13.2
-     * Protected:  DO NOT USE IN APPLICATIONS (only for related classes in the framework)
+     * @ui5-protected DO NOT USE IN APPLICATIONS (only for related classes in the framework)
      *
      * Ellipsis(...) text to indicate more text when clampText function is used.
      *
@@ -128299,7 +128299,7 @@ declare module "sap/m/Text" {
 
     /**
      * @since 1.13.2
-     * Protected:  DO NOT USE IN APPLICATIONS (only for related classes in the framework)
+     * @ui5-protected DO NOT USE IN APPLICATIONS (only for related classes in the framework)
      *
      * Defines whether browser supports native line clamp or not
      */
@@ -128307,7 +128307,7 @@ declare module "sap/m/Text" {
 
     /**
      * @since 1.22
-     * Protected:  DO NOT USE IN APPLICATIONS (only for related classes in the framework)
+     * @ui5-protected DO NOT USE IN APPLICATIONS (only for related classes in the framework)
      *
      * Default line height value as a number when line height is normal.
      *
@@ -128349,7 +128349,7 @@ declare module "sap/m/Text" {
     static getMetadata(): ElementMetadata;
     /**
      * @since 1.30.3
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * To prevent from the layout thrashing of the `textContent` call, this method first tries to set the `nodeValue`
      * of the first child if it exists.
@@ -128380,7 +128380,7 @@ declare module "sap/m/Text" {
     ): this;
     /**
      * @since 1.20
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Decides whether the control can use native line clamp feature or not.
      *
@@ -128389,7 +128389,7 @@ declare module "sap/m/Text" {
     canUseNativeLineClamp(): boolean;
     /**
      * @since 1.22
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Sets the max height to support `maxLines` property.
      *
@@ -128403,7 +128403,7 @@ declare module "sap/m/Text" {
     ): int;
     /**
      * @since 1.20
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Clamps the wrapping text according to max lines and returns the found ellipsis position. Parameters can
      * be used for better performance.
@@ -128425,7 +128425,7 @@ declare module "sap/m/Text" {
       iEndPos?: int
     ): int | undefined;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Gets the accessibility information for the text.
      * See:
@@ -128436,7 +128436,7 @@ declare module "sap/m/Text" {
     getAccessibilityInfo(): AccessibilityInfo;
     /**
      * @since 1.22
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Returns the max height according to max lines and line height calculation. This is not calculated max
      * height!
@@ -128465,7 +128465,7 @@ declare module "sap/m/Text" {
       | keyof typeof EmptyIndicatorMode;
     /**
      * @since 1.22
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Caches and returns the computed line height of the text.
      * See:
@@ -128540,7 +128540,7 @@ declare module "sap/m/Text" {
     getTextDirection(): TextDirection | keyof typeof TextDirection;
     /**
      * @since 1.22
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Returns the text node container's DOM reference. This can be different from `getDomRef` when inner wrapper
      * is needed.
@@ -128583,7 +128583,7 @@ declare module "sap/m/Text" {
     getWrappingType(): WrappingType | keyof typeof WrappingType;
     /**
      * @since 1.22
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Determines whether max lines should be rendered or not.
      *
@@ -129012,7 +129012,7 @@ declare module "sap/m/TextArea" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:liveChange liveChange} to attached listeners.
      *
@@ -129523,7 +129523,7 @@ declare module "sap/m/Tile" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:press press} to attached listeners.
      *
@@ -129882,7 +129882,7 @@ declare module "sap/m/TileContainer" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:tileAdd tileAdd} to attached listeners.
      *
@@ -129895,7 +129895,7 @@ declare module "sap/m/TileContainer" {
       mParameters?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:tileDelete tileDelete} to attached listeners.
      *
@@ -129908,7 +129908,7 @@ declare module "sap/m/TileContainer" {
       mParameters?: TileContainer$TileDeleteEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:tileMove tileMove} to attached listeners.
      *
@@ -130339,7 +130339,7 @@ declare module "sap/m/TileContent" {
      */
     getFrameType(): FrameType | keyof typeof FrameType;
     /**
-     * Experimental (since 1.96)
+     * @experimental (since 1.96)
      *
      * Gets current value of property {@link #getPriority priority}.
      *
@@ -130351,7 +130351,7 @@ declare module "sap/m/TileContent" {
      */
     getPriority(): Priority | keyof typeof Priority;
     /**
-     * Experimental (since 1.103)
+     * @experimental (since 1.103)
      *
      * Gets current value of property {@link #getPriorityText priorityText}.
      *
@@ -130474,7 +130474,7 @@ declare module "sap/m/TileContent" {
       sFrameType?: FrameType | keyof typeof FrameType
     ): this;
     /**
-     * Experimental (since 1.96)
+     * @experimental (since 1.96)
      *
      * Sets a new value for property {@link #getPriority priority}.
      *
@@ -130493,7 +130493,7 @@ declare module "sap/m/TileContent" {
       sPriority?: Priority | keyof typeof Priority
     ): this;
     /**
-     * Experimental (since 1.103)
+     * @experimental (since 1.103)
      *
      * Sets a new value for property {@link #getPriorityText priorityText}.
      *
@@ -130510,7 +130510,7 @@ declare module "sap/m/TileContent" {
       sPriorityText?: string
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Setter for protected property to enable or disable content rendering. This function does not invalidate
      * the control.
@@ -130524,7 +130524,7 @@ declare module "sap/m/TileContent" {
       value: boolean
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Setter for protected property to enable or disable footer rendering. This function does not invalidate
      * the control.
@@ -130644,7 +130644,7 @@ declare module "sap/m/TileContent" {
       | `{${string}}`;
 
     /**
-     * Experimental (since 1.96)
+     * @experimental (since 1.96)
      *
      * Adds a priority badge before the content. Works only in Generic Tile ActionMode.
      */
@@ -130654,7 +130654,7 @@ declare module "sap/m/TileContent" {
       | `{${string}}`;
 
     /**
-     * Experimental (since 1.103)
+     * @experimental (since 1.103)
      *
      * Sets the Text inside the Priority badge in Generic Tile ActionMode.
      */
@@ -131032,7 +131032,7 @@ declare module "sap/m/TimePicker" {
     ): this;
     /**
      * @since 1.102.0
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:afterValueHelpClose afterValueHelpClose} to attached listeners.
      *
@@ -131046,7 +131046,7 @@ declare module "sap/m/TimePicker" {
     ): this;
     /**
      * @since 1.102.0
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:afterValueHelpOpen afterValueHelpOpen} to attached listeners.
      *
@@ -131059,7 +131059,7 @@ declare module "sap/m/TimePicker" {
       mParameters?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires change event to attached listeners.
      *
@@ -131076,7 +131076,7 @@ declare module "sap/m/TimePicker" {
       mArguments?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires the change event for the listeners.
      */
@@ -131092,7 +131092,7 @@ declare module "sap/m/TimePicker" {
     ): void;
     /**
      * @since 1.104.0
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:liveChange liveChange} to attached listeners.
      *
@@ -131105,7 +131105,7 @@ declare module "sap/m/TimePicker" {
       mParameters?: TimePicker$LiveChangeEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * See:
      * 	sap.ui.core.Control#getAccessibilityInfo
@@ -132045,7 +132045,7 @@ declare module "sap/m/TimePickerSliders" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:change change} to attached listeners.
      *
@@ -132506,7 +132506,7 @@ declare module "sap/m/Title" {
      */
     destroyContent(): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Gets the accessibility information for the `sap.m.Title` control.
      * See:
@@ -133084,7 +133084,7 @@ declare module "sap/m/ToggleButton" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:press press} to attached listeners.
      *
@@ -133097,7 +133097,7 @@ declare module "sap/m/ToggleButton" {
       mParameters?: ToggleButton$PressEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * See:
      * 	sap.ui.core.Control#getAccessibilityInfo
@@ -133512,7 +133512,7 @@ declare module "sap/m/Token" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:delete delete} to attached listeners.
      *
@@ -133525,7 +133525,7 @@ declare module "sap/m/Token" {
       mParameters?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:deselect deselect} to attached listeners.
      *
@@ -133538,7 +133538,7 @@ declare module "sap/m/Token" {
       mParameters?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:press press} to attached listeners.
      *
@@ -133551,7 +133551,7 @@ declare module "sap/m/Token" {
       mParameters?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:select select} to attached listeners.
      *
@@ -134212,7 +134212,7 @@ declare module "sap/m/Tokenizer" {
     ): this;
     /**
      * @deprecated (since 1.82) - replaced by `tokenDelete` event.
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:tokenChange tokenChange} to attached listeners.
      *
@@ -134226,7 +134226,7 @@ declare module "sap/m/Tokenizer" {
     ): this;
     /**
      * @since 1.82
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:tokenDelete tokenDelete} to attached listeners.
      *
@@ -134241,7 +134241,7 @@ declare module "sap/m/Tokenizer" {
     /**
      * @since 1.46
      * @deprecated (since 1.82) - replaced by `tokenDelete` event.
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:tokenUpdate tokenUpdate} to attached listeners.
      *
@@ -134275,7 +134275,7 @@ declare module "sap/m/Tokenizer" {
      */
     getEditable(): boolean;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Flag indicating if tabindex attribute should be rendered
      *
@@ -134339,7 +134339,7 @@ declare module "sap/m/Tokenizer" {
      */
     getTokens(): Token[];
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Gets the accessibility text aggregation id.
      *
@@ -134355,7 +134355,7 @@ declare module "sap/m/Tokenizer" {
      */
     getWidth(): CSSSize;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Checks if the token is one and truncated.
      */
@@ -134390,7 +134390,7 @@ declare module "sap/m/Tokenizer" {
       iIndex: int
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Handle the focus event on the control.
      */
@@ -134507,7 +134507,7 @@ declare module "sap/m/Tokenizer" {
       bEditable?: boolean
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Sets the first token truncation.
      *
@@ -134566,7 +134566,7 @@ declare module "sap/m/Tokenizer" {
       sRenderMode?: string
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Method for handling the state for tabindex rendering
      */
@@ -134838,7 +134838,7 @@ declare module "sap/m/Toolbar" {
      */
     static getMetadata(): ElementMetadata;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Sets classes according to the context of the page. Possible contexts are header, footer and subheader.
      *
@@ -134846,7 +134846,7 @@ declare module "sap/m/Toolbar" {
      */
     _applyContextClassFor(): IBar;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Sets HTML tag according to the context of the page. Possible contexts are header, footer and subheader.
      *
@@ -134876,7 +134876,7 @@ declare module "sap/m/Toolbar" {
       oContent: Control
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Sets classes and HTML tag according to the context of the page. Possible contexts are header, footer,
      * subheader
@@ -134953,7 +134953,7 @@ declare module "sap/m/Toolbar" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:press press} to attached listeners.
      *
@@ -135043,7 +135043,7 @@ declare module "sap/m/Toolbar" {
      */
     getHeight(): CSSSize;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Gets the HTML tag of the root domref
      *
@@ -135066,7 +135066,7 @@ declare module "sap/m/Toolbar" {
     getStyle(): ToolbarStyle | keyof typeof ToolbarStyle;
     /**
      * @since 1.44
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Returns the first sap.m.Title control instance inside the toolbar for the accessibility
      *
@@ -135075,7 +135075,7 @@ declare module "sap/m/Toolbar" {
     getTitleControl(): Title | undefined;
     /**
      * @since 1.28
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Returns the first sap.m.Title control id inside the toolbar for the accessibility
      *
@@ -135121,7 +135121,7 @@ declare module "sap/m/Toolbar" {
       iIndex: int
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Returns if the bar is sensitive to the container context. Implementation of the IBar interface
      *
@@ -135267,7 +135267,7 @@ declare module "sap/m/Toolbar" {
       sHeight?: CSSSize
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Sets the HTML tag of the root domref
      *
@@ -136032,7 +136032,7 @@ declare module "sap/m/Tree" {
     ): this;
     /**
      * @since 1.50
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:toggleOpenState toggleOpenState} to attached listeners.
      *
@@ -136622,7 +136622,7 @@ declare module "sap/m/upload/Uploader" {
       bAskForLocation: boolean
     ): boolean;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:uploadAborted uploadAborted} to attached listeners.
      *
@@ -136635,7 +136635,7 @@ declare module "sap/m/upload/Uploader" {
       mParameters?: Uploader$UploadAbortedEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:uploadCompleted uploadCompleted} to attached listeners.
      *
@@ -136648,7 +136648,7 @@ declare module "sap/m/upload/Uploader" {
       mParameters?: Uploader$UploadCompletedEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:uploadProgressed uploadProgressed} to attached listeners.
      *
@@ -136661,7 +136661,7 @@ declare module "sap/m/upload/Uploader" {
       mParameters?: Uploader$UploadProgressedEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:uploadStarted uploadStarted} to attached listeners.
      *
@@ -138340,7 +138340,7 @@ declare module "sap/m/upload/UploadSet" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:afterItemAdded afterItemAdded} to attached listeners.
      *
@@ -138354,7 +138354,7 @@ declare module "sap/m/upload/UploadSet" {
     ): this;
     /**
      * @since 1.83
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:afterItemEdited afterItemEdited} to attached listeners.
      *
@@ -138368,7 +138368,7 @@ declare module "sap/m/upload/UploadSet" {
     ): this;
     /**
      * @since 1.83
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:afterItemRemoved afterItemRemoved} to attached listeners.
      *
@@ -138381,7 +138381,7 @@ declare module "sap/m/upload/UploadSet" {
       mParameters?: UploadSet$AfterItemRemovedEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:beforeItemAdded beforeItemAdded} to attached listeners.
      *
@@ -138397,7 +138397,7 @@ declare module "sap/m/upload/UploadSet" {
       mParameters?: UploadSet$BeforeItemAddedEventParameters
     ): boolean;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:beforeItemEdited beforeItemEdited} to attached listeners.
      *
@@ -138413,7 +138413,7 @@ declare module "sap/m/upload/UploadSet" {
       mParameters?: UploadSet$BeforeItemEditedEventParameters
     ): boolean;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:beforeItemRemoved beforeItemRemoved} to attached listeners.
      *
@@ -138429,7 +138429,7 @@ declare module "sap/m/upload/UploadSet" {
       mParameters?: UploadSet$BeforeItemRemovedEventParameters
     ): boolean;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:beforeUploadStarts beforeUploadStarts} to attached listeners.
      *
@@ -138445,7 +138445,7 @@ declare module "sap/m/upload/UploadSet" {
       mParameters?: UploadSet$BeforeUploadStartsEventParameters
     ): boolean;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:beforeUploadTermination beforeUploadTermination} to attached listeners.
      *
@@ -138461,7 +138461,7 @@ declare module "sap/m/upload/UploadSet" {
       mParameters?: UploadSet$BeforeUploadTerminationEventParameters
     ): boolean;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:fileNameLengthExceeded fileNameLengthExceeded} to attached listeners.
      *
@@ -138475,7 +138475,7 @@ declare module "sap/m/upload/UploadSet" {
     ): this;
     /**
      * @since 1.100.0
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:fileRenamed fileRenamed} to attached listeners.
      *
@@ -138488,7 +138488,7 @@ declare module "sap/m/upload/UploadSet" {
       mParameters?: UploadSet$FileRenamedEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:fileSizeExceeded fileSizeExceeded} to attached listeners.
      *
@@ -138501,7 +138501,7 @@ declare module "sap/m/upload/UploadSet" {
       mParameters?: UploadSet$FileSizeExceededEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:fileTypeMismatch fileTypeMismatch} to attached listeners.
      *
@@ -138515,7 +138515,7 @@ declare module "sap/m/upload/UploadSet" {
     ): this;
     /**
      * @since 1.99
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:itemDragStart itemDragStart} to attached listeners.
      *
@@ -138529,7 +138529,7 @@ declare module "sap/m/upload/UploadSet" {
     ): this;
     /**
      * @since 1.99
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:itemDrop itemDrop} to attached listeners.
      *
@@ -138542,7 +138542,7 @@ declare module "sap/m/upload/UploadSet" {
       mParameters?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:mediaTypeMismatch mediaTypeMismatch} to attached listeners.
      *
@@ -138555,7 +138555,7 @@ declare module "sap/m/upload/UploadSet" {
       mParameters?: UploadSet$MediaTypeMismatchEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:selectionChanged selectionChanged} to attached listeners.
      *
@@ -138568,7 +138568,7 @@ declare module "sap/m/upload/UploadSet" {
       mParameters?: UploadSet$SelectionChangedEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:uploadCompleted uploadCompleted} to attached listeners.
      *
@@ -138581,7 +138581,7 @@ declare module "sap/m/upload/UploadSet" {
       mParameters?: UploadSet$UploadCompletedEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:uploadTerminated uploadTerminated} to attached listeners.
      *
@@ -138594,7 +138594,7 @@ declare module "sap/m/upload/UploadSet" {
       mParameters?: UploadSet$UploadTerminatedEventParameters
     ): this;
     /**
-     * Experimental (since 1.106)
+     * @experimental (since 1.106)
      *
      * Gets current value of property {@link #getCloudFilePickerButtonText cloudFilePickerButtonText}.
      *
@@ -138607,7 +138607,7 @@ declare module "sap/m/upload/UploadSet" {
      */
     getCloudFilePickerButtonText(): string;
     /**
-     * Experimental (since 1.106)
+     * @experimental (since 1.106)
      *
      * Gets current value of property {@link #getCloudFilePickerEnabled cloudFilePickerEnabled}.
      *
@@ -138619,7 +138619,7 @@ declare module "sap/m/upload/UploadSet" {
      */
     getCloudFilePickerEnabled(): boolean;
     /**
-     * Experimental (since 1.106)
+     * @experimental (since 1.106)
      *
      * Gets current value of property {@link #getCloudFilePickerServiceUrl cloudFilePickerServiceUrl}.
      *
@@ -139062,7 +139062,7 @@ declare module "sap/m/upload/UploadSet" {
      */
     selectAll(): this;
     /**
-     * Experimental (since 1.106)
+     * @experimental (since 1.106)
      *
      * Sets a new value for property {@link #getCloudFilePickerButtonText cloudFilePickerButtonText}.
      *
@@ -139082,7 +139082,7 @@ declare module "sap/m/upload/UploadSet" {
       sCloudFilePickerButtonText?: string
     ): this;
     /**
-     * Experimental (since 1.106)
+     * @experimental (since 1.106)
      *
      * Sets a new value for property {@link #getCloudFilePickerEnabled cloudFilePickerEnabled}.
      *
@@ -139101,7 +139101,7 @@ declare module "sap/m/upload/UploadSet" {
       bCloudFilePickerEnabled?: boolean
     ): this;
     /**
-     * Experimental (since 1.106)
+     * @experimental (since 1.106)
      *
      * Sets a new value for property {@link #getCloudFilePickerServiceUrl cloudFilePickerServiceUrl}.
      *
@@ -139642,21 +139642,21 @@ declare module "sap/m/upload/UploadSet" {
       | `{${string}}`;
 
     /**
-     * Experimental (since 1.106)
+     * @experimental (since 1.106)
      *
      * Enables CloudFile picker feature to upload files from cloud.
      */
     cloudFilePickerEnabled?: boolean | PropertyBindingInfo | `{${string}}`;
 
     /**
-     * Experimental (since 1.106)
+     * @experimental (since 1.106)
      *
      * Url of the FileShare OData V4 service supplied for CloudFile picker control.
      */
     cloudFilePickerServiceUrl?: URI | PropertyBindingInfo | `{${string}}`;
 
     /**
-     * Experimental (since 1.106)
+     * @experimental (since 1.106)
      *
      * The text of the CloudFile picker button. The default text is "Upload from cloud" (translated to the respective
      * language).
@@ -140323,7 +140323,7 @@ declare module "sap/m/upload/UploadSetItem" {
       bAskForLocation: boolean
     ): boolean;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:openPressed openPressed} to attached listeners.
      *
@@ -140339,7 +140339,7 @@ declare module "sap/m/upload/UploadSetItem" {
       mParameters?: UploadSetItem$OpenPressedEventParameters
     ): boolean;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:removePressed removePressed} to attached listeners.
      *
@@ -141972,7 +141972,7 @@ declare module "sap/m/UploadCollection" {
       askForLocation: boolean
     ): boolean;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:beforeUploadStarts beforeUploadStarts} to attached listeners.
      *
@@ -141985,7 +141985,7 @@ declare module "sap/m/UploadCollection" {
       mParameters?: UploadCollection$BeforeUploadStartsEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:change change} to attached listeners.
      *
@@ -141998,7 +141998,7 @@ declare module "sap/m/UploadCollection" {
       mParameters?: UploadCollection$ChangeEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:fileDeleted fileDeleted} to attached listeners.
      *
@@ -142011,7 +142011,7 @@ declare module "sap/m/UploadCollection" {
       mParameters?: UploadCollection$FileDeletedEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:filenameLengthExceed filenameLengthExceed} to attached listeners.
      *
@@ -142024,7 +142024,7 @@ declare module "sap/m/UploadCollection" {
       mParameters?: UploadCollection$FilenameLengthExceedEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:fileRenamed fileRenamed} to attached listeners.
      *
@@ -142037,7 +142037,7 @@ declare module "sap/m/UploadCollection" {
       mParameters?: UploadCollection$FileRenamedEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:fileSizeExceed fileSizeExceed} to attached listeners.
      *
@@ -142051,7 +142051,7 @@ declare module "sap/m/UploadCollection" {
     ): this;
     /**
      * @since 1.36.0
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:selectionChange selectionChange} to attached listeners.
      *
@@ -142064,7 +142064,7 @@ declare module "sap/m/UploadCollection" {
       mParameters?: UploadCollection$SelectionChangeEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:typeMissmatch typeMissmatch} to attached listeners.
      *
@@ -142077,7 +142077,7 @@ declare module "sap/m/UploadCollection" {
       mParameters?: UploadCollection$TypeMissmatchEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:uploadComplete uploadComplete} to attached listeners.
      *
@@ -142090,7 +142090,7 @@ declare module "sap/m/UploadCollection" {
       mParameters?: UploadCollection$UploadCompleteEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:uploadTerminated uploadTerminated} to attached listeners.
      *
@@ -143672,7 +143672,7 @@ declare module "sap/m/UploadCollectionItem" {
     ): boolean;
     /**
      * @since 1.50.0
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:deletePress deletePress} to attached listeners.
      *
@@ -143686,7 +143686,7 @@ declare module "sap/m/UploadCollectionItem" {
     ): this;
     /**
      * @since 1.50.0
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:press press} to attached listeners.
      *
@@ -145923,7 +145923,7 @@ declare module "sap/m/ViewSettingsFilterItem" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:filterDetailItemsAggregationChange filterDetailItemsAggregationChange} to attached
      * listeners.
@@ -146198,7 +146198,7 @@ declare module "sap/m/ViewSettingsItem" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:itemPropertyChanged itemPropertyChanged} to attached listeners.
      *
@@ -146564,7 +146564,7 @@ declare module "sap/m/WheelSlider" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:collapsed collapsed} to attached listeners.
      *
@@ -146577,7 +146577,7 @@ declare module "sap/m/WheelSlider" {
       mParameters?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:expanded expanded} to attached listeners.
      *
@@ -146590,7 +146590,7 @@ declare module "sap/m/WheelSlider" {
       mParameters?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:selectedKeyChange selectedKeyChange} to attached listeners.
      *
@@ -147434,7 +147434,7 @@ declare module "sap/m/Wizard" {
       bPreserveNextStep: boolean
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:complete complete} to attached listeners.
      *
@@ -147448,7 +147448,7 @@ declare module "sap/m/Wizard" {
     ): this;
     /**
      * @since 1.101
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:navigationChange navigationChange} to attached listeners.
      *
@@ -147461,7 +147461,7 @@ declare module "sap/m/Wizard" {
       mParameters?: Wizard$NavigationChangeEventParameters
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:stepActivate stepActivate} to attached listeners.
      *
@@ -148159,7 +148159,7 @@ declare module "sap/m/WizardStep" {
       oListener?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:activate activate} to attached listeners.
      *
@@ -148172,7 +148172,7 @@ declare module "sap/m/WizardStep" {
       mParameters?: object
     ): this;
     /**
-     * Protected:  Do not call from applications (only from related classes in the framework)
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:complete complete} to attached listeners.
      *
@@ -148498,7 +148498,7 @@ declare namespace sap {
       constructor();
 
       /**
-       * Protected:  Do not call from applications (only from related classes in the framework)
+       * @ui5-protected Do not call from applications (only from related classes in the framework)
        *
        * Adds some action to the aggregation {@link #getActions actions}.
        *
@@ -148511,7 +148511,7 @@ declare namespace sap {
         oAction: import("sap/ui/core/Item").default
       ): this;
       /**
-       * Protected:  Do not call from applications (only from related classes in the framework)
+       * @ui5-protected Do not call from applications (only from related classes in the framework)
        *
        * Gets current value of property {@link #getEnableNav enableNav}.
        *
@@ -148523,7 +148523,7 @@ declare namespace sap {
        */
       getEnableNav(): boolean;
       /**
-       * Protected:  Do not call from applications (only from related classes in the framework)
+       * @ui5-protected Do not call from applications (only from related classes in the framework)
        *
        * Removes a action from the aggregation {@link #getActions actions}.
        *
@@ -148536,7 +148536,7 @@ declare namespace sap {
         vAction: int | string | import("sap/ui/core/Item").default
       ): import("sap/ui/core/Item").default | null;
       /**
-       * Protected:  Do not call from applications (only from related classes in the framework)
+       * @ui5-protected Do not call from applications (only from related classes in the framework)
        *
        * Sets a new value for property {@link #getEnableNav enableNav}.
        *

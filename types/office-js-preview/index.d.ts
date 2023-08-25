@@ -64643,7 +64643,7 @@ declare namespace Excel {
         unsupportedSheet = "UnsupportedSheet",
         invalidOperationInCellEditMode = "InvalidOperationInCellEditMode"
     }
-    module Interfaces {
+    namespace Interfaces {
         /**
         * Provides ways to load properties of only a subset of members of a collection.
         */
@@ -100924,7 +100924,7 @@ declare namespace Word {
         searchDialogIsOpen = "SearchDialogIsOpen",
         searchStringInvalidOrTooLong = "SearchStringInvalidOrTooLong",
     }
-    module Interfaces {
+    namespace Interfaces {
         /**
         * Provides ways to load properties of only a subset of members of a collection.
         */
@@ -112730,7 +112730,7 @@ declare namespace OneNote {
         notSupported = "NotSupported",
         operationAborted = "OperationAborted",
     }
-    module Interfaces {
+    namespace Interfaces {
         /**
         * Provides ways to load properties of only a subset of members of a collection.
         */
@@ -117808,7 +117808,7 @@ declare namespace Visio {
         notImplemented = "NotImplemented",
         unsupportedOperation = "UnsupportedOperation",
     }
-    module Interfaces {
+    namespace Interfaces {
         /**
         * Provides ways to load properties of only a subset of members of a collection.
         */
@@ -122313,7 +122313,7 @@ declare namespace PowerPoint {
     enum ErrorCodes {
         generalException = "GeneralException",
     }
-    module Interfaces {
+    namespace Interfaces {
         /**
         * Provides ways to load properties of only a subset of members of a collection.
         */

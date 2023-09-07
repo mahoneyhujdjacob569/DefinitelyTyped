@@ -1,4 +1,4 @@
-// For Library Version: 1.117.0
+// For Library Version: 1.118.0
 
 declare module "sap/f/library" {
   export interface IShellBar {
@@ -497,6 +497,37 @@ declare module "sap/m/library" {
      * Indicates that the draft currently is being saved
      */
     Saving = "Saving",
+  }
+  /**
+   * @since 1.118
+   *
+   * Defines the groups in {@link sap.m.DynamicDateRange}.
+   */
+  export enum DynamicDateRangeGroups {
+    /**
+     * Group of options that provide selection of date ranges.
+     */
+    DateRanges = "DateRanges",
+    /**
+     * Group of options that provide selection of month related ranges.
+     */
+    Month = "Month",
+    /**
+     * Group of options that provide selection of quarter related ranges.
+     */
+    Quarters = "Quarters",
+    /**
+     * Group of options that provide selection of single dates.
+     */
+    SingleDates = "SingleDates",
+    /**
+     * Group of options that provide selection of week related ranges.
+     */
+    Weeks = "Weeks",
+    /**
+     * Group of options that provide selection of year related ranges.
+     */
+    Years = "Years",
   }
   /**
    * @since 1.111
@@ -1495,18 +1526,19 @@ declare module "sap/m/library" {
    */
   export enum ListKeyboardMode {
     /**
-     * This mode is suitable if the number of items is limited and if there are editable fields within the item.
+     * This mode is suitable if there are only editable fields within the item.
      *
-     * While the last/first interactive element within an item has the focus, pressing tab/shift+tab moves the
-     * focus to the next/previous element in the tab chain after/before the item .
+     * In this mode, the first focus goes to the first interactive element within the first item and this is
+     * the only difference between the `Edit` and `Navigation` mode.
      */
     Edit = "Edit",
     /**
-     * This default mode is suitable if the number of items is unlimited or if there is no editable field within
-     * the item.
+     * This default mode is suitable if the List or Table contains editable and/or non-editable fields.
      *
-     * While the last/first interactive element within an item has the focus, pressing tab/shift+tab moves the
-     * focus to the next/previous element in the tab chain after/before the `sap.m.List` or `sap.m.Table`.
+     * In this mode, the first focus goes to the first item. If the focus is on the item, or cell, pressing
+     * tab/shift+tab moves the focus to the next/previous element in the tab chain after/before the `sap.m.List`
+     * or `sap.m.Table` control. If the focus is on the interactive element, pressing tab/shift+tab moves the
+     * focus to the next/previous element in the tab chain after/before the focused interactive element.
      */
     Navigation = "Navigation",
   }
@@ -3339,23 +3371,28 @@ declare module "sap/m/library" {
   export namespace p13n {
     /**
      * @since 1.97
-     * @experimental
      *
      * Interface for P13nPopup which are suitable as content for the `sap.m.p13n.Popup`. Implementation of this
      * interface should include the following methods:
      * 	 - `getTitle`
+     * 	 - `getVerticalScrolling`
      */
     interface IContent {
       __implements__sap_m_p13n_IContent: boolean;
 
       /**
-       * @experimental
-       *
        * Returns the title, which should be displayed in the P13nPopup to describe related content.
        *
        * @returns The title for the corresponding content to be displayed in the `sap.m.p13n.Popup`.
        */
       getTitle(): string;
+      /**
+       * Optionally returns the enablement of the contents vertical scrolling in case only one panel is used to
+       * determine if the content provides its own scrolling capabilites.
+       *
+       * @returns The enablement of the vertical scrolling enablement for the `sap.m.p13n.Popup`.
+       */
+      getVerticalScrolling?(): boolean;
     }
   }
 
@@ -21475,9 +21512,9 @@ declare module "sap/m/DynamicDateOption" {
      * popup. Standard options are arranged in 6 groups - from 1 to 6. 1 - Single Dates 2 - Date Ranges 3 -
      * Weeks 4 - Months 5 - Quarters 6 - Years
      *
-     * @returns A group index
+     * @returns A group key from {@link sap.m.DynamicDateRangeGroups}
      */
-    getGroup(): int;
+    getGroup(): int | string;
     /**
      * Provides the option's group header text.
      *
@@ -21788,6 +21825,21 @@ declare module "sap/m/DynamicDateRange" {
       oCustomOption: DynamicDateOption
     ): this;
     /**
+     * @since 1.118
+     *
+     * Adds a group to the enumeration containing the current groups in `sap.m.DynamicDateRange`
+     */
+    addGroup(
+      /**
+       * the name that the group will be selected by.
+       */
+      sGroupName: string,
+      /**
+       * the group header that will be presented in the list.
+       */
+      sGroupHeader: string
+    ): void;
+    /**
      * @since 1.92
      *
      * Appends an option key, identifying an additional standard option to be used by the control.
@@ -21948,6 +22000,14 @@ declare module "sap/m/DynamicDateRange" {
      * @returns Value of property `enableGroupHeaders`
      */
     getEnableGroupHeaders(): boolean;
+    /**
+     * @since 1.118
+     *
+     * Provides the option's group header text.
+     *
+     * @returns A group header
+     */
+    getGroupHeader(): string;
     /**
      * @since 1.105
      *
@@ -22198,6 +22258,10 @@ declare module "sap/m/DynamicDateRange" {
       vAriaLabelledBy: int | ID | Control
     ): ID | null;
     /**
+     * Removes all additionally added groups
+     */
+    removeCustomGroups(): void;
+    /**
      * Removes a customOption from the aggregation {@link #getCustomOptions customOptions}.
      *
      * @returns The removed customOption or `null`
@@ -22285,6 +22349,19 @@ declare module "sap/m/DynamicDateRange" {
        */
       bEnableGroupHeaders?: boolean
     ): this;
+    /**
+     * Sets a new header to an existing custom group.
+     */
+    setGroupHeader(
+      /**
+       * the name that the group will be selected by.
+       */
+      sGroupName: string,
+      /**
+       * the group header that will be presented in the list.
+       */
+      sGroupHeader: string
+    ): void;
     /**
      * @since 1.105
      *
@@ -24117,23 +24194,6 @@ declare module "sap/m/FacetFilterItem" {
      */
     getText(): string;
     /**
-     * @deprecated (since 1.18.11) - replaced by `setCounter` method
-     *
-     * Sets a new value for property {@link #getCount count}.
-     *
-     * Defines the number of objects that match this item in the target data set.
-     *
-     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    setCount(
-      /**
-       * New value for property `count`
-       */
-      iCount?: int
-    ): this;
-    /**
      * Sets a new value for property {@link #getKey key}.
      *
      * Can be used as input for subsequent actions.
@@ -24785,27 +24845,6 @@ declare module "sap/m/FacetFilterList" {
        * The list mode
        */
       mode: ListMode | keyof typeof ListMode
-    ): this;
-    /**
-     * @deprecated (since 1.20.0) - replaced by `setMode` method. `FacetFilterList` overrides the `setMode`
-     * method to restrict the possible modes to `MultiSelect` and `SingleSelectMaster`. All other modes are
-     * ignored and will not be set.
-     *
-     * Sets a new value for property {@link #getMultiSelect multiSelect}.
-     *
-     * Specifies whether multiple or single selection is used.
-     *
-     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
-     *
-     * Default value is `true`.
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    setMultiSelect(
-      /**
-       * New value for property `multiSelect`
-       */
-      bMultiSelect?: boolean
     ): this;
     /**
      * @since 1.22.1
@@ -29873,6 +29912,20 @@ declare module "sap/m/GenericTile" {
      */
     getBoundingRects(): object[];
     /**
+     * @since 1.118
+     * @experimental (since 1.113)
+     *
+     * Gets current value of property {@link #getDropAreaOffset dropAreaOffset}.
+     *
+     * Sets the offset for the Drop Area associated with a Generic Tile. The offset is applied uniformly to
+     * all the tile edges.
+     *
+     * Default value is `0`.
+     *
+     * @returns Value of property `dropAreaOffset`
+     */
+    getDropAreaOffset(): int;
+    /**
      * @experimental (since 1.96)
      *
      * Gets current value of property {@link #getEnableNavigationButton enableNavigationButton}.
@@ -30364,6 +30417,27 @@ declare module "sap/m/GenericTile" {
        * New value for property `backgroundImage`
        */
       sBackgroundImage?: URI
+    ): this;
+    /**
+     * @since 1.118
+     * @experimental (since 1.113)
+     *
+     * Sets a new value for property {@link #getDropAreaOffset dropAreaOffset}.
+     *
+     * Sets the offset for the Drop Area associated with a Generic Tile. The offset is applied uniformly to
+     * all the tile edges.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `0`.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setDropAreaOffset(
+      /**
+       * New value for property `dropAreaOffset`
+       */
+      iDropAreaOffset?: int
     ): this;
     /**
      * @experimental (since 1.96)
@@ -31041,6 +31115,15 @@ declare module "sap/m/GenericTile" {
      * Characters currently trimmed to 3.
      */
     tileBadge?: string | PropertyBindingInfo;
+
+    /**
+     * @since 1.118
+     * @experimental (since 1.113)
+     *
+     * Sets the offset for the Drop Area associated with a Generic Tile. The offset is applied uniformly to
+     * all the tile edges.
+     */
+    dropAreaOffset?: int | PropertyBindingInfo | `{${string}}`;
 
     /**
      * The content of the tile.
@@ -36252,6 +36335,20 @@ declare module "sap/m/IllustrationPool" {
    */
   interface IllustrationPool {
     /**
+     * @since 1.116.0
+     *
+     * Returns the metadata of an Illustration Set. The metadata contains the names of the symbols and the theme
+     * mappings. If the Illustration Set is not registered, an error is logged and null is returned.
+     *
+     * @returns The metadata of the Illustration Set
+     */
+    getIllustrationSetMetadata(
+      /**
+       * The name of the illustration set
+       */
+      sSet: string
+    ): object;
+    /**
      * Loads an SVG asset depending on the input asset ID.
      */
     loadAsset(
@@ -36262,7 +36359,13 @@ declare module "sap/m/IllustrationPool" {
       /**
        * the ID of the Illustration instance which is requiring the asset
        */
-      sInstanceId: string
+      sInstanceId: string,
+      /**
+       * The prefix of the path of the asset being loaded. Used for loading assets from different collections.
+       * Used to store the asset ID in the DOM pool, so it can be distinguished from other assets with the same
+       * ID.
+       */
+      sIdPrefix: string
     ): void;
     /**
      * Loads the rest of the SVG assets for a given illustration set.
@@ -45454,22 +45557,6 @@ declare module "sap/m/ListBase" {
       oListener?: object
     ): this;
     /**
-     * @ui5-protected Do not call from applications (only from related classes in the framework)
-     *
-     * This method is a hook for the RenderManager that gets called during the rendering of child Controls.
-     * It allows to add, remove and update existing accessibility attributes (ARIA) of those controls.
-     */
-    enhanceAccessibilityState(
-      /**
-       * The Control that gets rendered by the RenderManager
-       */
-      oElement: Control,
-      /**
-       * The mapping of "aria-" prefixed attributes
-       */
-      mAriaProps: object
-    ): void;
-    /**
      * @since 1.54
      * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
@@ -45832,7 +45919,7 @@ declare module "sap/m/ListBase" {
      *
      * Defines keyboard handling behavior of the control.
      *
-     * Default value is `Navigation`.
+     * Default value is `"Navigation"`.
      *
      * @returns Value of property `keyboardMode`
      */
@@ -46444,7 +46531,7 @@ declare module "sap/m/ListBase" {
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
-     * Default value is `Navigation`.
+     * Default value is `"Navigation"`.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -51685,7 +51772,7 @@ declare module "sap/m/MessageItem" {
      *
      * @returns Value of property `type`
      */
-    getType(): MessageType | keyof typeof MessageType;
+    getType(): MessageType;
     /**
      * @since 1.58
      *
@@ -51840,7 +51927,7 @@ declare module "sap/m/MessageItem" {
       /**
        * Type of Message
        */
-      sType: MessageType | keyof typeof MessageType
+      sType: MessageType
     ): this;
   }
 
@@ -51848,10 +51935,7 @@ declare module "sap/m/MessageItem" {
     /**
      * Specifies the type of the message
      */
-    type?:
-      | (MessageType | keyof typeof MessageType)
-      | PropertyBindingInfo
-      | `{${string}}`;
+    type?: MessageType | PropertyBindingInfo | `{${string}}`;
 
     /**
      * Specifies the title of the message
@@ -53975,7 +54059,7 @@ declare module "sap/m/MessagePopover" {
     /**
      * Refers to the type of messages being shown.
      */
-    messageTypeFilter?: MessageType | keyof typeof MessageType;
+    messageTypeFilter?: MessageType;
   }
 
   export type MessagePopover$ItemSelectEvent = Event<
@@ -53987,7 +54071,7 @@ declare module "sap/m/MessagePopover" {
     /**
      * This parameter refers to the type of messages being shown.
      */
-    messageTypeFilter?: MessageType | keyof typeof MessageType;
+    messageTypeFilter?: MessageType;
   }
 
   export type MessagePopover$ListSelectEvent = Event<
@@ -54353,7 +54437,7 @@ declare module "sap/m/MessageStrip" {
      *
      * @returns Value of property `type`
      */
-    getType(): MessageType | keyof typeof MessageType;
+    getType(): MessageType;
     /**
      * Sets a new value for property {@link #getCustomIcon customIcon}.
      *
@@ -54473,7 +54557,7 @@ declare module "sap/m/MessageStrip" {
       /**
        * New value for property `type`
        */
-      sType?: MessageType | keyof typeof MessageType
+      sType?: MessageType
     ): this;
   }
 
@@ -54488,10 +54572,7 @@ declare module "sap/m/MessageStrip" {
      * (default), Success, Warning, Error. If None is passed, the value is set to Information and a warning
      * is displayed in the console.
      */
-    type?:
-      | (MessageType | keyof typeof MessageType)
-      | PropertyBindingInfo
-      | `{${string}}`;
+    type?: MessageType | PropertyBindingInfo | `{${string}}`;
 
     /**
      * Determines a custom icon which is displayed. If none is set, the default icon for this message type is
@@ -55589,7 +55670,7 @@ declare module "sap/m/MessageView" {
     /**
      * Refers to the type of messages being shown. See sap.ui.core.MessageType values for types.
      */
-    messageTypeFilter?: MessageType | keyof typeof MessageType;
+    messageTypeFilter?: MessageType;
   }
 
   export type MessageView$ItemSelectEvent = Event<
@@ -55601,7 +55682,7 @@ declare module "sap/m/MessageView" {
     /**
      * This parameter refers to the type of messages being shown.
      */
-    messageTypeFilter?: MessageType | keyof typeof MessageType;
+    messageTypeFilter?: MessageType;
   }
 
   export type MessageView$ListSelectEvent = Event<
@@ -79094,6 +79175,8 @@ declare module "sap/m/PlanningCalendar" {
 
   import UI5Date from "sap/ui/core/date/UI5Date";
 
+  import AvatarShape from "sap/m/AvatarShape";
+
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
   import CalendarType from "sap/ui/core/CalendarType";
@@ -79933,6 +80016,16 @@ declare module "sap/m/PlanningCalendar" {
      */
     getHeight(): CSSSize;
     /**
+     * Gets current value of property {@link #getIconShape iconShape}.
+     *
+     * Defines the shape of the `Avatar`.
+     *
+     * Default value is `Circle`.
+     *
+     * @returns Value of property `iconShape`
+     */
+    getIconShape(): AvatarShape | keyof typeof AvatarShape;
+    /**
      * @since 1.40.0
      *
      * ID of the element which is the current target of the association {@link #getLegend legend}, or `null`.
@@ -80629,6 +80722,23 @@ declare module "sap/m/PlanningCalendar" {
       sHeight?: CSSSize
     ): this;
     /**
+     * Sets a new value for property {@link #getIconShape iconShape}.
+     *
+     * Defines the shape of the `Avatar`.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `Circle`.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setIconShape(
+      /**
+       * New value for property `iconShape`
+       */
+      sIconShape?: AvatarShape | keyof typeof AvatarShape
+    ): this;
+    /**
      * @since 1.40.0
      *
      * Sets the associated {@link #getLegend legend}.
@@ -81159,6 +81269,14 @@ declare module "sap/m/PlanningCalendar" {
      */
     multipleAppointmentsSelection?:
       | boolean
+      | PropertyBindingInfo
+      | `{${string}}`;
+
+    /**
+     * Defines the shape of the `Avatar`.
+     */
+    iconShape?:
+      | (AvatarShape | keyof typeof AvatarShape)
       | PropertyBindingInfo
       | `{${string}}`;
 
@@ -124279,27 +124397,33 @@ declare module "sap/m/table/columnmenu/Item" {
      *
      * Fires event {@link #event:cancel cancel} to attached listeners.
      *
-     * @returns Reference to `this` in order to allow method chaining
+     * Listeners may prevent the default action of this event by calling the `preventDefault` method on the
+     * event object. The return value of this method indicates whether the default action should be executed.
+     *
+     * @returns Whether or not to prevent the default action
      */
     fireCancel(
       /**
        * Parameters to pass along with the event
        */
       mParameters?: object
-    ): this;
+    ): boolean;
     /**
      * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:confirm confirm} to attached listeners.
      *
-     * @returns Reference to `this` in order to allow method chaining
+     * Listeners may prevent the default action of this event by calling the `preventDefault` method on the
+     * event object. The return value of this method indicates whether the default action should be executed.
+     *
+     * @returns Whether or not to prevent the default action
      */
     fireConfirm(
       /**
        * Parameters to pass along with the event
        */
       mParameters?: object
-    ): this;
+    ): boolean;
     /**
      * @ui5-protected Do not call from applications (only from related classes in the framework)
      *

@@ -19893,7 +19893,7 @@ declare namespace Office {
          *
          * @beta
          */
-        sendModeOverride?: Office.MailboxEnums.SendModeOverride | string;
+        sendModeOverride?: MailboxEnums.SendModeOverride | string;
     }
     /**
      * Provides information about the `Office.EventType.SpamReporting` event that occurs when an unsolicited message is reported.
@@ -19977,7 +19977,7 @@ declare namespace Office {
          *
          * @beta
          */
-        moveItemTo?: Office.MailboxEnums.MoveSpamItemTo;
+        moveItemTo?: MailboxEnums.MoveSpamItemTo;
         /**
          * When set to `true`, deletes a reported message if an error occurs while the message is processed.
          * If this property is set to `false` or isn't specified in the {@link Office.MailboxEvent.completed | completed method},

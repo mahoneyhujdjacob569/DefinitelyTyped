@@ -1,4 +1,4 @@
-// For Library Version: 1.118.0
+// For Library Version: 1.119.0
 
 declare module "sap/f/library" {
   export interface IShellBar {
@@ -1414,6 +1414,15 @@ declare module "sap/m/library" {
        */
       oEvent: jQuery.Event
     ): void;
+  }
+
+  /**
+   * @since 1.119
+   *
+   * Common interface for sap.m.ColumnListItem and sap.m.GroupHeaderListItem
+   */
+  export interface ITableItem {
+    __implements__sap_m_ITableItem: boolean;
   }
 
   /**
@@ -3393,6 +3402,26 @@ declare module "sap/m/library" {
        * @returns The enablement of the vertical scrolling enablement for the `sap.m.p13n.Popup`.
        */
       getVerticalScrolling?(): boolean;
+    }
+  }
+
+  export namespace plugins {
+    /**
+     * @since 1.119
+     *
+     * Enumeration of the `copyPreference` in `CopyProvider`. Determines what is copied during a copy operation.
+     */
+    enum CopyPreference {
+      /**
+       * If cells are selected, only the content of the selected cells is copied, regardless of any other rows
+       * or elements that might also be selected. If no cells are selected, the copy operation will default to
+       * copying the selected rows.
+       */
+      Cells = "Cells",
+      /**
+       * The entire selected scope is copied, including both row and cell selection.
+       */
+      Full = "Full",
     }
   }
 
@@ -13632,6 +13661,8 @@ declare module "sap/m/ColumnListItem" {
     $ListItemBaseSettings,
   } from "sap/m/ListItemBase";
 
+  import { ITableItem } from "sap/m/library";
+
   import Control from "sap/ui/core/Control";
 
   import {
@@ -13652,7 +13683,10 @@ declare module "sap/m/ColumnListItem" {
    * **Note:** This control should only be used within the `sap.m.Table` control. The inherited `counter`
    * property of `sap.m.ListItemBase` is not supported.
    */
-  export default class ColumnListItem extends ListItemBase {
+  export default class ColumnListItem
+    extends ListItemBase
+    implements ITableItem {
+    __implements__sap_m_ITableItem: boolean;
     /**
      * Constructor for a new ColumnListItem.
      *
@@ -25623,11 +25657,12 @@ declare module "sap/m/FeedInput" {
       mParameters?: FeedInput$PostEventParameters
     ): this;
     /**
+     * @deprecated (since 1.88) - This will not have any effect in code now.
+     *
      * Gets current value of property {@link #getAriaLabelForPicture ariaLabelForPicture}.
      *
      * Text for Picture which will be read by screenreader. If a new ariaLabelForPicture is set, any previously
-     * set ariaLabelForPicture is deactivated. Deprecated as of version 1.88. This will not have any effect
-     * in code now.
+     * set ariaLabelForPicture is deactivated.
      *
      * @returns Value of property `ariaLabelForPicture`
      */
@@ -25688,6 +25723,8 @@ declare module "sap/m/FeedInput" {
      */
     getIcon(): URI;
     /**
+     * @deprecated (since 1.88) - Image replaced by {@link sap.m.Avatar }
+     *
      * Gets current value of property {@link #getIconDensityAware iconDensityAware}.
      *
      * Some mobile devices support higher resolution images while others do not. Therefore, you should provide
@@ -25699,8 +25736,6 @@ declare module "sap/m/FeedInput" {
      * round-trips.
      *
      * Please be aware that this property is relevant only for images and not for icons.
-     *
-     * Deprecated as of version 1.88. Image is replaced by avatar.
      *
      * Default value is `true`.
      *
@@ -25810,11 +25845,12 @@ declare module "sap/m/FeedInput" {
      */
     getValue(): string;
     /**
+     * @deprecated (since 1.88) - This will not have any effect in code now.
+     *
      * Sets a new value for property {@link #getAriaLabelForPicture ariaLabelForPicture}.
      *
      * Text for Picture which will be read by screenreader. If a new ariaLabelForPicture is set, any previously
-     * set ariaLabelForPicture is deactivated. Deprecated as of version 1.88. This will not have any effect
-     * in code now.
+     * set ariaLabelForPicture is deactivated.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -25917,6 +25953,8 @@ declare module "sap/m/FeedInput" {
       sIcon?: URI
     ): this;
     /**
+     * @deprecated (since 1.88) - Image replaced by {@link sap.m.Avatar }
+     *
      * Sets a new value for property {@link #getIconDensityAware iconDensityAware}.
      *
      * Some mobile devices support higher resolution images while others do not. Therefore, you should provide
@@ -25928,8 +25966,6 @@ declare module "sap/m/FeedInput" {
      * round-trips.
      *
      * Please be aware that this property is relevant only for images and not for icons.
-     *
-     * Deprecated as of version 1.88. Image is replaced by avatar.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -26200,6 +26236,8 @@ declare module "sap/m/FeedInput" {
     showIcon?: boolean | PropertyBindingInfo | `{${string}}`;
 
     /**
+     * @deprecated (since 1.88) - Image replaced by {@link sap.m.Avatar }
+     *
      * Some mobile devices support higher resolution images while others do not. Therefore, you should provide
      * image resources for all relevant densities. If the property is set to "true", one or more requests are
      * sent to the server to try and get the perfect density version of an image. If an image of a certain density
@@ -26209,8 +26247,6 @@ declare module "sap/m/FeedInput" {
      * round-trips.
      *
      * Please be aware that this property is relevant only for images and not for icons.
-     *
-     * Deprecated as of version 1.88. Image is replaced by avatar.
      */
     iconDensityAware?: boolean | PropertyBindingInfo | `{${string}}`;
 
@@ -26224,9 +26260,10 @@ declare module "sap/m/FeedInput" {
     buttonTooltip?: TooltipBase | PropertyBindingInfo | `{${string}}`;
 
     /**
+     * @deprecated (since 1.88) - This will not have any effect in code now.
+     *
      * Text for Picture which will be read by screenreader. If a new ariaLabelForPicture is set, any previously
-     * set ariaLabelForPicture is deactivated. Deprecated as of version 1.88. This will not have any effect
-     * in code now.
+     * set ariaLabelForPicture is deactivated.
      */
     ariaLabelForPicture?: string | PropertyBindingInfo;
 
@@ -26578,14 +26615,14 @@ declare module "sap/m/FeedListItem" {
      */
     getIconActive(): boolean;
     /**
+     * @deprecated (since 1.88) - Image is replaced by {@link sap.m.Avatar }
+     *
      * Gets current value of property {@link #getIconDensityAware iconDensityAware}.
      *
      * By default, this is set to true but then one or more requests are sent trying to get the density perfect
      * version of image if this version of image doesn't exist on the server.
      *
      * If bandwidth is the key for the application, set this value to false.
-     *
-     * Deprecated as of version 1.88. Image is replaced by avatar.
      *
      * Default value is `true`.
      *
@@ -26864,14 +26901,14 @@ declare module "sap/m/FeedListItem" {
       bIconActive?: boolean
     ): this;
     /**
+     * @deprecated (since 1.88) - Image is replaced by {@link sap.m.Avatar }
+     *
      * Sets a new value for property {@link #getIconDensityAware iconDensityAware}.
      *
      * By default, this is set to true but then one or more requests are sent trying to get the density perfect
      * version of image if this version of image doesn't exist on the server.
      *
      * If bandwidth is the key for the application, set this value to false.
-     *
-     * Deprecated as of version 1.88. Image is replaced by avatar.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -27198,12 +27235,12 @@ declare module "sap/m/FeedListItem" {
     iconActive?: boolean | PropertyBindingInfo | `{${string}}`;
 
     /**
+     * @deprecated (since 1.88) - Image is replaced by {@link sap.m.Avatar }
+     *
      * By default, this is set to true but then one or more requests are sent trying to get the density perfect
      * version of image if this version of image doesn't exist on the server.
      *
      * If bandwidth is the key for the application, set this value to false.
-     *
-     * Deprecated as of version 1.88. Image is replaced by avatar.
      */
     iconDensityAware?: boolean | PropertyBindingInfo | `{${string}}`;
 
@@ -31188,6 +31225,8 @@ declare module "sap/m/GroupHeaderListItem" {
     $ListItemBaseSettings,
   } from "sap/m/ListItemBase";
 
+  import { ITableItem } from "sap/m/library";
+
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
   import { TextDirection } from "sap/ui/core/library";
@@ -31201,7 +31240,10 @@ declare module "sap/m/GroupHeaderListItem" {
    * in `sap.m.List` and `sap.m.Table`. **Note:** The inherited properties `unread`, `selected`, `counter`
    * and `press` event from `sap.m.ListItemBase` are not supported.
    */
-  export default class GroupHeaderListItem extends ListItemBase {
+  export default class GroupHeaderListItem
+    extends ListItemBase
+    implements ITableItem {
+    __implements__sap_m_ITableItem: boolean;
     /**
      * Constructor for a new GroupHeaderListItem.
      *
@@ -37960,9 +38002,7 @@ declare module "sap/m/Input" {
 
   import Item from "sap/ui/core/Item";
 
-  import ColumnListItem from "sap/m/ColumnListItem";
-
-  import GroupHeaderListItem from "sap/m/GroupHeaderListItem";
+  import { ITableItem, InputTextFormatMode, InputType } from "sap/m/library";
 
   import {
     AggregationBindingInfo,
@@ -37971,7 +38011,7 @@ declare module "sap/m/Input" {
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
-  import { InputTextFormatMode, InputType } from "sap/m/library";
+  import ColumnListItem from "sap/m/ColumnListItem";
 
   import Event from "sap/ui/base/Event";
 
@@ -38143,7 +38183,7 @@ declare module "sap/m/Input" {
       /**
        * The suggestionRow to add; if empty, nothing is inserted
        */
-      vSuggestionRow: ColumnListItem | GroupHeaderListItem
+      oSuggestionRow: ITableItem
     ): this;
     /**
      * Attaches event handler `fnFunction` to the {@link #event:liveChange liveChange} event of this `sap.m.Input`.
@@ -38941,7 +38981,7 @@ declare module "sap/m/Input" {
      * event method. **Note:** If `suggestionItems` & `suggestionRows` are set in parallel, the last aggeragtion
      * to come would overwrite the previous ones.
      */
-    getSuggestionRows(): Array<ColumnListItem | GroupHeaderListItem>;
+    getSuggestionRows(): ITableItem[];
     /**
      * @since 1.44
      *
@@ -39011,6 +39051,7 @@ declare module "sap/m/Input" {
     getValueHelpIconSrc(): URI;
     /**
      * @since 1.21.0
+     * @deprecated (since 1.119) - The property valueHelpOnly should not be used anymore
      *
      * Gets current value of property {@link #getValueHelpOnly valueHelpOnly}.
      *
@@ -39083,7 +39124,7 @@ declare module "sap/m/Input" {
     /**
      * @since 1.21.1
      *
-     * Checks for the provided `sap.m.ColumnListItem` in the aggregation {@link #getSuggestionRows suggestionRows}.
+     * Checks for the provided `sap.m.ITableItem` in the aggregation {@link #getSuggestionRows suggestionRows}.
      * and returns its index if found or -1 otherwise.
      *
      * @returns The index of the provided control in the aggregation if found, or -1 otherwise
@@ -39092,7 +39133,7 @@ declare module "sap/m/Input" {
       /**
        * The suggestionRow whose index is looked for
        */
-      vSuggestionRow: ColumnListItem | GroupHeaderListItem
+      oSuggestionRow: ITableItem
     ): int;
     /**
      * @since 1.21.1
@@ -39139,7 +39180,7 @@ declare module "sap/m/Input" {
       /**
        * The suggestionRow to insert; if empty, nothing is inserted
        */
-      vSuggestionRow: ColumnListItem | GroupHeaderListItem,
+      oSuggestionRow: ITableItem,
       /**
        * The `0`-based index the suggestionRow should be inserted at; for a negative value of `iIndex`, the suggestionRow
        * is inserted at position 0; for a value greater than the current size of the aggregation, the suggestionRow
@@ -39162,6 +39203,7 @@ declare module "sap/m/Input" {
      */
     isMobileDevice(): boolean;
     /**
+     * @deprecated (since 1.119) - the property valueHelpOnly should not be used anymore
      * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Gets the supported openers for the valueHelpOnly. In the context of the Input, all targets are valid.
@@ -39297,7 +39339,7 @@ declare module "sap/m/Input" {
      *
      * @returns An array of the removed elements (might be empty)
      */
-    removeAllSuggestionRows(): Array<ColumnListItem | GroupHeaderListItem>;
+    removeAllSuggestionRows(): ITableItem[];
     /**
      * @since 1.21.1
      *
@@ -39333,8 +39375,8 @@ declare module "sap/m/Input" {
       /**
        * The suggestionRow to remove or its index or id
        */
-      vSuggestionRow: int | string | ColumnListItem | GroupHeaderListItem
-    ): ColumnListItem | GroupHeaderListItem | null;
+      vSuggestionRow: int | string | ITableItem
+    ): ITableItem | null;
     /**
      * @since 1.61
      *
@@ -39841,6 +39883,7 @@ declare module "sap/m/Input" {
     ): this;
     /**
      * @since 1.21.0
+     * @deprecated (since 1.119) - The property valueHelpOnly should not be used anymore
      *
      * Sets a new value for property {@link #getValueHelpOnly valueHelpOnly}.
      *
@@ -40015,6 +40058,7 @@ declare module "sap/m/Input" {
 
     /**
      * @since 1.21.0
+     * @deprecated (since 1.119) - The property valueHelpOnly should not be used anymore
      *
      * If set to true, direct text input is disabled and the control will trigger the event "valueHelpRequest"
      * for all user interactions. The properties "showValueHelp", "editable", and "enabled" must be set to true,
@@ -40198,9 +40242,8 @@ declare module "sap/m/Input" {
      * to come would overwrite the previous ones.
      */
     suggestionRows?:
-      | Array<GroupHeaderListItem | ColumnListItem>
-      | GroupHeaderListItem
-      | ColumnListItem
+      | ITableItem[]
+      | ITableItem
       | AggregationBindingInfo
       | `{${string}}`;
 
@@ -56750,6 +56793,7 @@ declare module "sap/m/MultiInput" {
       iIndex: int
     ): this;
     /**
+     * @deprecated (since 1.119) - the property valueHelpOnly should not be used anymore
      * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Gets the supported openers for the valueHelpOnly.
@@ -68424,6 +68468,8 @@ declare module "sap/m/p13n/SelectionPanel" {
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
+  import { MultiSelectMode } from "sap/m/library";
+
   import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
 
   /**
@@ -68537,6 +68583,16 @@ declare module "sap/m/p13n/SelectionPanel" {
      */
     getItemFactory(): Function;
     /**
+     * Gets current value of property {@link #getMultiSelectMode multiSelectMode}.
+     *
+     * Defines the multi-selection mode for the inner list control.
+     *
+     * Default value is `ClearAll`.
+     *
+     * @returns Value of property `multiSelectMode`
+     */
+    getMultiSelectMode(): MultiSelectMode | keyof typeof MultiSelectMode;
+    /**
      * Gets current value of property {@link #getShowHeader showHeader}.
      *
      * /** Shows an additional header with a search field and the Show Selected button.
@@ -68629,6 +68685,23 @@ declare module "sap/m/p13n/SelectionPanel" {
       fnItemFactory: Function
     ): this;
     /**
+     * Sets a new value for property {@link #getMultiSelectMode multiSelectMode}.
+     *
+     * Defines the multi-selection mode for the inner list control.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `ClearAll`.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setMultiSelectMode(
+      /**
+       * New value for property `multiSelectMode`
+       */
+      sMultiSelectMode?: MultiSelectMode | keyof typeof MultiSelectMode
+    ): this;
+    /**
      * Sets the personalization state of the panel instance.
      *
      * @returns The `SelectionPanel` instance
@@ -68712,6 +68785,14 @@ declare module "sap/m/p13n/SelectionPanel" {
      * a focusable children control to provide the `labelFor` reference for the associated text.
      */
     itemFactory?: Function | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * Defines the multi-selection mode for the inner list control.
+     */
+    multiSelectMode?:
+      | (MultiSelectMode | keyof typeof MultiSelectMode)
+      | PropertyBindingInfo
+      | `{${string}}`;
   }
 }
 
@@ -79458,6 +79539,7 @@ declare module "sap/m/PlanningCalendar" {
     ): this;
     /**
      * @since 1.46.0
+     * @deprecated (since 1.119)
      *
      * Attaches event handler `fnFunction` to the {@link #event:rowHeaderClick rowHeaderClick} event of this
      * `sap.m.PlanningCalendar`.
@@ -79486,6 +79568,7 @@ declare module "sap/m/PlanningCalendar" {
     ): this;
     /**
      * @since 1.46.0
+     * @deprecated (since 1.119)
      *
      * Attaches event handler `fnFunction` to the {@link #event:rowHeaderClick rowHeaderClick} event of this
      * `sap.m.PlanningCalendar`.
@@ -79502,6 +79585,57 @@ declare module "sap/m/PlanningCalendar" {
        * The function to be called when the event occurs
        */
       fnFunction: (p1: PlanningCalendar$RowHeaderClickEvent) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.PlanningCalendar` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * @since 1.119.0
+     *
+     * Attaches event handler `fnFunction` to the {@link #event:rowHeaderPress rowHeaderPress} event of this
+     * `sap.m.PlanningCalendar`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.PlanningCalendar` itself.
+     *
+     * Fires when a row header press is triggered with mouse click, SPACE or ENTER press.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachRowHeaderPress(
+      /**
+       * An application-specific payload object that will be passed to the event handler along with the event
+       * object when firing the event
+       */
+      oData: object,
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: PlanningCalendar$RowHeaderPressEvent) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.PlanningCalendar` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * @since 1.119.0
+     *
+     * Attaches event handler `fnFunction` to the {@link #event:rowHeaderPress rowHeaderPress} event of this
+     * `sap.m.PlanningCalendar`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.PlanningCalendar` itself.
+     *
+     * Fires when a row header press is triggered with mouse click, SPACE or ENTER press.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachRowHeaderPress(
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: PlanningCalendar$RowHeaderPressEvent) => void,
       /**
        * Context object to call the event handler with. Defaults to this `sap.m.PlanningCalendar` itself
        */
@@ -79714,6 +79848,7 @@ declare module "sap/m/PlanningCalendar" {
     ): this;
     /**
      * @since 1.46.0
+     * @deprecated (since 1.119)
      *
      * Detaches event handler `fnFunction` from the {@link #event:rowHeaderClick rowHeaderClick} event of this
      * `sap.m.PlanningCalendar`.
@@ -79727,6 +79862,26 @@ declare module "sap/m/PlanningCalendar" {
        * The function to be called, when the event occurs
        */
       fnFunction: (p1: PlanningCalendar$RowHeaderClickEvent) => void,
+      /**
+       * Context object on which the given function had to be called
+       */
+      oListener?: object
+    ): this;
+    /**
+     * @since 1.119.0
+     *
+     * Detaches event handler `fnFunction` from the {@link #event:rowHeaderPress rowHeaderPress} event of this
+     * `sap.m.PlanningCalendar`.
+     *
+     * The passed function and listener object must match the ones used for event registration.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    detachRowHeaderPress(
+      /**
+       * The function to be called, when the event occurs
+       */
+      fnFunction: (p1: PlanningCalendar$RowHeaderPressEvent) => void,
       /**
        * Context object on which the given function had to be called
        */
@@ -79813,6 +79968,7 @@ declare module "sap/m/PlanningCalendar" {
     ): this;
     /**
      * @since 1.46.0
+     * @deprecated (since 1.119)
      * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * Fires event {@link #event:rowHeaderClick rowHeaderClick} to attached listeners.
@@ -79824,6 +79980,20 @@ declare module "sap/m/PlanningCalendar" {
        * Parameters to pass along with the event
        */
       mParameters?: PlanningCalendar$RowHeaderClickEventParameters
+    ): this;
+    /**
+     * @since 1.119.0
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
+     *
+     * Fires event {@link #event:rowHeaderPress rowHeaderPress} to attached listeners.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    fireRowHeaderPress(
+      /**
+       * Parameters to pass along with the event
+       */
+      mParameters?: PlanningCalendar$RowHeaderPressEventParameters
     ): this;
     /**
      * @ui5-protected Do not call from applications (only from related classes in the framework)
@@ -79896,6 +80066,7 @@ declare module "sap/m/PlanningCalendar" {
       | keyof typeof CalendarAppointmentRoundWidth;
     /**
      * @since 1.38.0
+     * @deprecated (since 1.119) - Please use the `appointmentHeight` with value "Automatic" property instead.
      *
      * Gets current value of property {@link #getAppointmentsReducedHeight appointmentsReducedHeight}.
      *
@@ -80562,6 +80733,7 @@ declare module "sap/m/PlanningCalendar" {
     ): this;
     /**
      * @since 1.38.0
+     * @deprecated (since 1.119) - Please use the `appointmentHeight` with value "Automatic" property instead.
      *
      * Sets a new value for property {@link #getAppointmentsReducedHeight appointmentsReducedHeight}.
      *
@@ -81100,6 +81272,7 @@ declare module "sap/m/PlanningCalendar" {
 
     /**
      * @since 1.38.0
+     * @deprecated (since 1.119) - Please use the `appointmentHeight` with value "Automatic" property instead.
      *
      * Determines whether the appointments that have only title without text are rendered with smaller height.
      *
@@ -81370,10 +81543,18 @@ declare module "sap/m/PlanningCalendar" {
 
     /**
      * @since 1.46.0
+     * @deprecated (since 1.119)
      *
      * Fires when a row header is clicked.
      */
     rowHeaderClick?: (oEvent: PlanningCalendar$RowHeaderClickEvent) => void;
+
+    /**
+     * @since 1.119.0
+     *
+     * Fires when a row header press is triggered with mouse click, SPACE or ENTER press.
+     */
+    rowHeaderPress?: (oEvent: PlanningCalendar$RowHeaderPressEvent) => void;
   }
 
   export interface PlanningCalendar$AppointmentSelectEventParameters {
@@ -81448,6 +81629,26 @@ declare module "sap/m/PlanningCalendar" {
 
   export type PlanningCalendar$RowHeaderClickEvent = Event<
     PlanningCalendar$RowHeaderClickEventParameters,
+    PlanningCalendar
+  >;
+
+  export interface PlanningCalendar$RowHeaderPressEventParameters {
+    /**
+     * The ID of the `PlanningCalendarRowHeader` of the selected appointment.
+     *
+     * **Note:** Intended to be used as an easy way to get an ID of a `PlanningCalendarRowHeader`. Do NOT use
+     * for modification.
+     */
+    headerId?: string;
+
+    /**
+     * The row user pressed.
+     */
+    row?: PlanningCalendarRow;
+  }
+
+  export type PlanningCalendar$RowHeaderPressEvent = Event<
+    PlanningCalendar$RowHeaderPressEventParameters,
     PlanningCalendar
   >;
 
@@ -83776,6 +83977,160 @@ declare module "sap/m/PlanningCalendarView" {
   }
 }
 
+declare module "sap/m/plugins/CellSelector" {
+  import { default as UI5Element, $ElementSettings } from "sap/ui/core/Element";
+
+  import ElementMetadata from "sap/ui/core/ElementMetadata";
+
+  import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
+
+  /**
+   * @since 1.119
+   * @experimental (since 1.119) - This class is experimental. The API might be changed in the future.
+   *
+   * The `CellSelector` plugin enables cell selection inside the table when it is added as a dependent to
+   * the control. It allows the user to individually select a cell block.
+   *
+   * The `CellSelector` plugin currently does not offer touch support.
+   *
+   * The `CellSelector` plugin cannot be used if the following applies:
+   * 	 - Drag for rows is active
+   * 	 - The target control is not a {@link sap.ui.table.Table}
+   * 	 - If used in combination with {@link sap.ui.table.Table#cellClick} If used in combination with
+   *     the following selection behavior: `sap.ui.table.SelectionBehavior.RowOnly` and `sap.ui.table.SelectionBehavior.Row`
+   *
+   *
+   * When the `CellSelector` is used in combination with the {@link sap.ui.mdc.Table}, modifying the following
+   * settings on the {@link sap.ui.mdc.Table} may lead to problems:
+   * 	 - attaching a {@link sap.ui.mdc.Table#rowPress rowPress} event to the table after initialization of
+   *     table and plugin
+   * 	 - changing {@link sap.ui.mdc.Table#getSelectionMode selectionMode} to something else than `Multi`
+   */
+  export default class CellSelector extends UI5Element {
+    /**
+     * Constructor for a new CellSelector plugin.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor(
+      /**
+       * Initial settings for the new `CellSelector`
+       */
+      mSettings?: $CellSelectorSettings
+    );
+    /**
+     * Constructor for a new CellSelector plugin.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor(
+      /**
+       * ID for the new `CellSelector`, generated automatically if no id is given
+       */
+      sId?: string,
+      /**
+       * Initial settings for the new `CellSelector`
+       */
+      mSettings?: $CellSelectorSettings
+    );
+
+    /**
+     * Creates a new subclass of class sap.m.plugins.CellSelector with name `sClassName` and enriches it with
+     * the information contained in `oClassInfo`.
+     *
+     * `oClassInfo` might contain the same kind of information as described in {@link sap.ui.core.Element.extend}.
+     *
+     * @returns Created class / constructor function
+     */
+    static extend<T extends Record<string, unknown>>(
+      /**
+       * Name of the class being created
+       */
+      sClassName: string,
+      /**
+       * Object literal with information about the class
+       */
+      oClassInfo?: sap.ClassInfo<T, CellSelector>,
+      /**
+       * Constructor function for the metadata object; if not given, it defaults to the metadata implementation
+       * used by this class
+       */
+      FNMetaImpl?: Function
+    ): Function;
+    /**
+     * Returns a metadata object for class sap.m.plugins.CellSelector.
+     *
+     * @returns Metadata object describing this class
+     */
+    static getMetadata(): ElementMetadata;
+    /**
+     * Gets current value of property {@link #getRangeLimit rangeLimit}.
+     *
+     * For the {@link sap.ui.table.Table} control, defines the number of row contexts that needs to be retrived
+     * from the binding when the range selection (e.g. enhancing the cell selection block to cover all rows
+     * of a column) is triggered by the user. This helps to make the contexts already available for the user
+     * actions after the cell selection (e.g. copy to clipboard). This property accepts positive integer values.
+     * **Note:** To avoid performance problems, the `rangeLimit` should only be set higher than the default
+     * value of 200 in the following cases:
+     * 	 - With client-side models
+     * 	 - With server-side models if they are used in client mode
+     * 	 - If the entity set is small  In other cases, it is recommended to set the `rangeLimit` to at
+     *     least double the value of the {@link sap.ui.table.Table#getThreshold threshold} property.
+     *
+     * Default value is `200`.
+     *
+     * @returns Value of property `rangeLimit`
+     */
+    getRangeLimit(): int;
+    /**
+     * Sets a new value for property {@link #getRangeLimit rangeLimit}.
+     *
+     * For the {@link sap.ui.table.Table} control, defines the number of row contexts that needs to be retrived
+     * from the binding when the range selection (e.g. enhancing the cell selection block to cover all rows
+     * of a column) is triggered by the user. This helps to make the contexts already available for the user
+     * actions after the cell selection (e.g. copy to clipboard). This property accepts positive integer values.
+     * **Note:** To avoid performance problems, the `rangeLimit` should only be set higher than the default
+     * value of 200 in the following cases:
+     * 	 - With client-side models
+     * 	 - With server-side models if they are used in client mode
+     * 	 - If the entity set is small  In other cases, it is recommended to set the `rangeLimit` to at
+     *     least double the value of the {@link sap.ui.table.Table#getThreshold threshold} property.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `200`.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setRangeLimit(
+      /**
+       * New value for property `rangeLimit`
+       */
+      iRangeLimit?: int
+    ): this;
+  }
+
+  export interface $CellSelectorSettings extends $ElementSettings {
+    /**
+     * For the {@link sap.ui.table.Table} control, defines the number of row contexts that needs to be retrived
+     * from the binding when the range selection (e.g. enhancing the cell selection block to cover all rows
+     * of a column) is triggered by the user. This helps to make the contexts already available for the user
+     * actions after the cell selection (e.g. copy to clipboard). This property accepts positive integer values.
+     * **Note:** To avoid performance problems, the `rangeLimit` should only be set higher than the default
+     * value of 200 in the following cases:
+     * 	 - With client-side models
+     * 	 - With server-side models if they are used in client mode
+     * 	 - If the entity set is small  In other cases, it is recommended to set the `rangeLimit` to at
+     *     least double the value of the {@link sap.ui.table.Table#getThreshold threshold} property.
+     */
+    rangeLimit?: int | PropertyBindingInfo | `{${string}}`;
+  }
+}
+
 declare module "sap/m/plugins/ColumnResizer" {
   import { default as UI5Element, $ElementSettings } from "sap/ui/core/Element";
 
@@ -83972,6 +84327,8 @@ declare module "sap/m/plugins/CopyProvider" {
   import { default as UI5Element, $ElementSettings } from "sap/ui/core/Element";
 
   import OverflowToolbarButton from "sap/m/OverflowToolbarButton";
+
+  import { plugins } from "sap/m/library";
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
@@ -84176,6 +84533,25 @@ declare module "sap/m/plugins/CopyProvider" {
       mSettings?: object
     ): OverflowToolbarButton;
     /**
+     * @since 1.119
+     *
+     * Gets current value of property {@link #getCopyPreference copyPreference}.
+     *
+     * This property determines the copy preference when performing a copy operation.
+     *
+     * If the property is set to `Full`, all selected content is copied. This includes selected rows and cells.
+     *
+     * If the property is set to `Cells`, cell selection takes precedence during copying. If cells are selected
+     * along with rows, only the cell selection is copied. If no cells are selected, the row selection is copied.
+     *
+     * Default value is `Cells`.
+     *
+     * @returns Value of property `copyPreference`
+     */
+    getCopyPreference():
+      | plugins.CopyPreference
+      | keyof typeof plugins.CopyPreference;
+    /**
      * Gets current value of property {@link #getCopySparse copySparse}.
      *
      * Determines whether unselected rows that are located between the selected rows are copied to the clipboard
@@ -84245,6 +84621,32 @@ declare module "sap/m/plugins/CopyProvider" {
      * @returns Value of property `visible`
      */
     getVisible(): boolean;
+    /**
+     * @since 1.119
+     *
+     * Sets a new value for property {@link #getCopyPreference copyPreference}.
+     *
+     * This property determines the copy preference when performing a copy operation.
+     *
+     * If the property is set to `Full`, all selected content is copied. This includes selected rows and cells.
+     *
+     * If the property is set to `Cells`, cell selection takes precedence during copying. If cells are selected
+     * along with rows, only the cell selection is copied. If no cells are selected, the row selection is copied.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `Cells`.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setCopyPreference(
+      /**
+       * New value for property `copyPreference`
+       */
+      sCopyPreference?:
+        | plugins.CopyPreference
+        | keyof typeof plugins.CopyPreference
+    ): this;
     /**
      * Sets a new value for property {@link #getCopySparse copySparse}.
      *
@@ -84400,6 +84802,21 @@ declare module "sap/m/plugins/CopyProvider" {
      * Defines the visibility of the Copy button created with the {@link #getCopyButton} API.
      */
     visible?: boolean | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * @since 1.119
+     *
+     * This property determines the copy preference when performing a copy operation.
+     *
+     * If the property is set to `Full`, all selected content is copied. This includes selected rows and cells.
+     *
+     * If the property is set to `Cells`, cell selection takes precedence during copying. If cells are selected
+     * along with rows, only the cell selection is copied. If no cells are selected, the row selection is copied.
+     */
+    copyPreference?:
+      | (plugins.CopyPreference | keyof typeof plugins.CopyPreference)
+      | PropertyBindingInfo
+      | `{${string}}`;
 
     /**
      * This event is fired if there is a selection, and the user triggers the copy action.
@@ -121716,16 +122133,16 @@ declare module "sap/m/TabContainer" {
      * @returns Metadata object describing this class
      */
     static getMetadata(): ElementMetadata;
-    /**
-     * Adds some item to the aggregation {@link #getItems items}.
+    /**	
+     * Adds some item to the aggregation {@link #getItems items}.	
      *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    addItem(
-      /**
-       * The item to add; if empty, nothing is inserted
-       */
-      oItem: TabContainerItem
+     * @returns Reference to `this` in order to allow method chaining	
+     */	
+     addItem(	
+      /**	
+       * The item to add; if empty, nothing is inserted	
+       */	
+      oItem: TabContainerItem	
     ): this;
     /**
      * Attaches event handler `fnFunction` to the {@link #event:addNewButtonPress addNewButtonPress} event of
@@ -121878,12 +122295,12 @@ declare module "sap/m/TabContainer" {
        */
       oBindingInfo: AggregationBindingInfo
     ): this;
-    /**
-     * Destroys all the items in the aggregation {@link #getItems items}.
+    /**	
+     * Destroys all the items in the aggregation {@link #getItems items}.	
      *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    destroyItems(): this;
+     * @returns Reference to `this` in order to allow method chaining	
+     */	
+     destroyItems(): this;
     /**
      * Detaches event handler `fnFunction` from the {@link #event:addNewButtonPress addNewButtonPress} event
      * of this `sap.m.TabContainer`.
@@ -122028,30 +122445,30 @@ declare module "sap/m/TabContainer" {
        */
       oItem: TabContainerItem
     ): int;
-    /**
-     * Inserts a item into the aggregation {@link #getItems items}.
+    /**	
+     * Inserts a item into the aggregation {@link #getItems items}.	
      *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    insertItem(
-      /**
-       * The item to insert; if empty, nothing is inserted
-       */
-      oItem: TabContainerItem,
-      /**
-       * The `0`-based index the item should be inserted at; for a negative value of `iIndex`, the item is inserted
-       * at position 0; for a value greater than the current size of the aggregation, the item is inserted at
-       * the last position
-       */
-      iIndex: int
-    ): this;
-    /**
-     * Removes all the controls from the aggregation {@link #getItems items}.
+     * @returns Reference to `this` in order to allow method chaining	
+     */	
+     insertItem(	
+      /**	
+       * The item to insert; if empty, nothing is inserted	
+       */	
+      oItem: TabContainerItem,	
+      /**	
+       * The `0`-based index the item should be inserted at; for a negative value of `iIndex`, the item is inserted	
+       * at position 0; for a value greater than the current size of the aggregation, the item is inserted at	
+       * the last position	
+       */	
+      iIndex: int	
+    ): this;	
+    /**	
+     * Removes all the controls from the aggregation {@link #getItems items}.	
      *
-     * Additionally, it unregisters them from the hosting UIArea.
+     * Additionally, it unregisters them from the hosting UIArea.	
      *
-     * @returns An array of the removed elements (might be empty)
-     */
+     * @returns An array of the removed elements (might be empty)	
+     */	
     removeAllItems(): TabContainerItem[];
     /**
      * Removes an item from the aggregation named `items`.
@@ -142568,6 +142985,30 @@ declare module "sap/m/upload/UploadSetToolbarPlaceholder" {
     extends $ControlSettings {}
 }
 
+declare module "sap/m/upload/UploadSetwithTable" {
+  /**
+   * Item info object sent as paramter to {@link sap.m.upload.UploadSetwithTable.itemValidationHandler itemValidationHandler callback}
+   */
+  export type ItemInfo = {
+    /**
+     * Current item queued for upload.
+     */
+    oItem: /* was: sap.m.upload.UploadSetwithTableItem */ any;
+    /**
+     * Total count of items queued for upload.
+     */
+    iTotalItemsForUpload: number;
+  };
+
+  /**
+   * Callback function to perform additional validations or configurations for the item queued up for upload
+   * and to finally trigger the upload.
+   */
+  export type itemValidationHandler = (
+    oItemInfo: ItemInfo
+  ) => Promise</* was: sap.m.upload.UploadSetwithTableItem */ any>;
+}
+
 declare module "sap/m/UploadCollection" {
   import { default as Control, $ControlSettings } from "sap/ui/core/Control";
 
@@ -150402,6 +150843,8 @@ declare namespace sap {
 
     "sap/m/PlanningCalendarView": undefined;
 
+    "sap/m/plugins/CellSelector": undefined;
+
     "sap/m/plugins/ColumnResizer": undefined;
 
     "sap/m/plugins/CopyProvider": undefined;
@@ -150669,6 +151112,8 @@ declare namespace sap {
     "sap/m/upload/UploadSetItem": undefined;
 
     "sap/m/upload/UploadSetToolbarPlaceholder": undefined;
+
+    "sap/m/upload/UploadSetwithTable": undefined;
 
     "sap/m/UploadCollection": undefined;
 

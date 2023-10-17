@@ -1,14 +1,3 @@
-// Type definitions for Office.js 1.0
-// Project: https://github.com/OfficeDev/office-js
-// Definitions by: OfficeDev <https://github.com/OfficeDev>,
-//                 Ricky Kirkham <https://github.com/Rick-Kirkham>,
-//                 Alex Jerabek <https://github.com/AlexJerabek>,
-//                 Elizabeth Samuel <https://github.com/ElizabethSamuel-MSFT>,
-//                 Alison McKay <https://github.com/alison-mk>,
-//                 Sam Ramon <https://github.com/samantharamon>
-// Definitions: https://github.com/DefinitelyTyped/DefinitelyTyped
-// TypeScript Version: 2.4
-
 /*
 office-js
 Copyright (c) Microsoft Corporation

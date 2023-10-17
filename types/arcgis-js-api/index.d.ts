@@ -1,11 +1,3 @@
-// Type definitions for ArcGIS Maps SDK for JavaScript 4.27
-// Project: http://js.arcgis.com
-// Definitions by: Esri <https://github.com/Esri>
-//                 Andy Gup <https://github.com/andygup>
-//                 Bjorn Svensson <https://github.com/bsvensson>
-// Definitions: https://github.com/DefinitelyTyped/DefinitelyTyped
-// TypeScript Version: 3.7
-
 /* tslint:disable:no-any-union no-unnecessary-class no-unnecessary-generics */
 
 type HashMap<T> = Record<string, T>;

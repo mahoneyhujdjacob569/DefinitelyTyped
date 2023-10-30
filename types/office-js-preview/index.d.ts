@@ -19949,6 +19949,38 @@ declare namespace Office {
      */
     export interface SpamReportingEventArgs {
         /**
+         * The text provided by the user in the preprocessing dialog of a spam-reporting add-in.
+         *
+         * @remarks
+         * [Api set: Mailbox preview]
+         *
+         * To add an optional text box to the preprocessing dialog of your spam-reporting add-in, you must configure the
+         * {@link https://learn.microsoft.com/javascript/api/manifest/preprocessingdialog?view=outlook-js-preview&preserve-view=true#child-elements | FreeTextLabel}
+         * element in the manifest of your add-in.
+         *
+         * To learn more about how to develop a spam-reporting add-in, see
+         * {@link https://learn.microsoft.com/office/dev/add-ins/outlook/spam-reporting | Implement an integrated spam-reporting add-in (preview)}.
+         *
+         * @beta
+         */
+        freeText: string;
+        /**
+         * Returns `true` for each reporting option selected by the user in the preprocessing dialog of a spam-reporting add-in.
+         *
+         * @remarks
+         * [Api set: Mailbox preview]
+         *
+         * The order of the booleans in the array corresponds to the order of the reporting options specified in the
+         * {@link https://learn.microsoft.com/javascript/api/manifest/reportingoptions?view=outlook-js-preview&preserve-view=true | ReportingOptions}
+         * element of your add-in's manifest.
+         *
+         * To learn more about how to develop a spam-reporting add-in, see
+         * {@link https://learn.microsoft.com/office/dev/add-ins/outlook/spam-reporting | Implement an integrated spam-reporting add-in (preview)}.
+         *
+         * @beta
+         */
+        options: boolean[];
+        /**
          * The type of event that was raised. For details, see {@link https://learn.microsoft.com/javascript/api/office/office.eventtype | Office.EventType}.
          *
          * @remarks

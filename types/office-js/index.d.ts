@@ -83796,6 +83796,22 @@ declare namespace Word {
          */
         createDocument(base64File?: string): Word.DocumentCreated;
         /**
+         * Opens a document and displays it in a new tab or window.
+                     The following are examples for the various supported clients and platforms.
+                    
+                     - Remote or cloud location example: `https://microsoft.sharepoint.com/some/path/Document.docx`
+                    
+                     - Local location examples for Windows: `C:\\Users\\Someone\\Documents\\Document.docx` (includes required escaped backslashes), `file://mycomputer/myfolder/Document.docx`
+                    
+                     - Local location example for Mac and iOS: `/User/someone/document.docx`
+         *
+         * @remarks
+         * [Api set: WordApi 1.6]
+         *
+         * @param filePath Required. The absolute path of the .docx file. Word on the web only supports remote (cloud) locations, while Word on Windows, on Mac, and on iOS support local and remote locations.
+         */
+        openDocument(filePath: string): void;
+        /**
          * Parse styles from template Base64 file and return JSON format of retrieved styles as a string.
          *
          * @remarks
@@ -83861,7 +83877,7 @@ declare namespace Word {
          */
         readonly footnotes: Word.NoteItemCollection;
         /**
-         * Gets the collection of InlinePicture objects in the body. The collection does not include floating images.
+         * Gets the collection of InlinePicture objects in the body. The collection doesn't include floating images.
          *
          * @remarks
          * [Api set: WordApi 1.1]
@@ -83875,10 +83891,12 @@ declare namespace Word {
          */
         readonly lists: Word.ListCollection;
         /**
-         * Gets the collection of paragraph objects in the body. **Important**: Paragraphs in tables are not returned for requirement sets 1.1 and 1.2. From requirement set 1.3, paragraphs in tables are also returned.
+         * Gets the collection of paragraph objects in the body.
          *
          * @remarks
          * [Api set: WordApi 1.1]
+         *
+         * Important: Paragraphs in tables aren't returned for requirement sets 1.1 and 1.2. From requirement set 1.3, paragraphs in tables are also returned.
          */
         readonly paragraphs: Word.ParagraphCollection;
         /**
@@ -83981,18 +83999,20 @@ declare namespace Word {
          */
         getComments(): Word.CommentCollection;
         /**
-         * Gets the currently supported content controls in the body. **Important**: If specific types are provided in the options parameter, only content controls of supported types are returned.
-                    Be aware that an exception will be thrown on using methods of a generic {@link Word.ContentControl} that aren't relevant for the specific type.
-                    With time, additional types of content controls may be supported. Therefore, your add-in should request and handle specific types of content controls.
+         * Gets the currently supported content controls in the body.
          *
          * @remarks
          * [Api set: WordApi 1.5]
+         *
+         * Important: If specific types are provided in the options parameter, only content controls of supported types are returned.
+         * Be aware that an exception will be thrown on using methods of a generic {@link Word.ContentControl} that aren't relevant for the specific type.
+         * With time, additional types of content controls may be supported. Therefore, your add-in should request and handle specific types of content controls.
          *
          * @param options Optional. Options that define which content controls are returned.
          */
         getContentControls(options?: Word.ContentControlOptions): Word.ContentControlCollection;
         /**
-         * Gets an HTML representation of the body object. When rendered in a web page or HTML viewer, the formatting will be a close, but not exact, match for of the formatting of the document. This method does not return the exact same HTML for the same document on different platforms (Windows, Mac, Word on the web, etc.). If you need exact fidelity, or consistency across platforms, use `Body.getOoxml()` and convert the returned XML to HTML.
+         * Gets an HTML representation of the body object. When rendered in a web page or HTML viewer, the formatting will be a close, but not exact, match for of the formatting of the document. This method doesn't return the exact same HTML for the same document on different platforms (Windows, Mac, Word on the web, etc.). If you need exact fidelity, or consistency across platforms, use `Body.getOoxml()` and convert the returned XML to HTML.
          *
          * @remarks
          * [Api set: WordApi 1.1]
@@ -84032,6 +84052,13 @@ declare namespace Word {
          * @param changeTrackingVersion Optional. The value must be 'Original' or 'Current'. The default is 'Current'.
          */
         getReviewedText(changeTrackingVersion?: "Original" | "Current"): OfficeExtension.ClientResult<string>;
+        /**
+         * Gets the collection of the TrackedChange objects in the body.
+         *
+         * @remarks
+         * [Api set: WordApi 1.6]
+         */
+        getTrackedChanges(): Word.TrackedChangeCollection;
         /**
          * Inserts a break at the specified location in the main document.
          *
@@ -84436,7 +84463,7 @@ declare namespace Word {
          */
         readonly text: string;
         /**
-         * Specifies a value that indicates the comment text's underline type. 'None' if the comment text is not underlined.
+         * Specifies a value that indicates the comment text's underline type. 'None' if the comment text isn't underlined.
          *
          * @remarks
          * [Api set: WordApi 1.4]
@@ -84705,7 +84732,7 @@ declare namespace Word {
          */
         readonly footnotes: Word.NoteItemCollection;
         /**
-         * Gets the collection of InlinePicture objects in the content control. The collection does not include floating images.
+         * Gets the collection of InlinePicture objects in the content control. The collection doesn't include floating images.
          *
          * @remarks
          * [Api set: WordApi 1.1]
@@ -84719,10 +84746,12 @@ declare namespace Word {
          */
         readonly lists: Word.ListCollection;
         /**
-         * Gets the collection of paragraph objects in the content control. **Important**: For requirement sets 1.1 and 1.2, paragraphs in tables wholly contained within this content control are not returned. From requirement set 1.3, paragraphs in such tables are also returned.
+         * Gets the collection of paragraph objects in the content control.
          *
          * @remarks
          * [Api set: WordApi 1.1]
+         *
+         * Important: For requirement sets 1.1 and 1.2, paragraphs in tables wholly contained within this content control aren't returned. From requirement set 1.3, paragraphs in such tables are also returned.
          */
         readonly paragraphs: Word.ParagraphCollection;
         /**
@@ -84747,28 +84776,28 @@ declare namespace Word {
          */
         readonly parentContentControlOrNullObject: Word.ContentControl;
         /**
-         * Gets the table that contains the content control. Throws an `ItemNotFound` error if it is not contained in a table.
+         * Gets the table that contains the content control. Throws an `ItemNotFound` error if it isn't contained in a table.
          *
          * @remarks
          * [Api set: WordApi 1.3]
          */
         readonly parentTable: Word.Table;
         /**
-         * Gets the table cell that contains the content control. Throws an `ItemNotFound` error if it is not contained in a table cell.
+         * Gets the table cell that contains the content control. Throws an `ItemNotFound` error if it isn't contained in a table cell.
          *
          * @remarks
          * [Api set: WordApi 1.3]
          */
         readonly parentTableCell: Word.TableCell;
         /**
-         * Gets the table cell that contains the content control. If it is not contained in a table cell, then this method will return an object with its `isNullObject` property set to `true`. For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+         * Gets the table cell that contains the content control. If it isn't contained in a table cell, then this method will return an object with its `isNullObject` property set to `true`. For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: WordApi 1.3]
          */
         readonly parentTableCellOrNullObject: Word.TableCell;
         /**
-         * Gets the table that contains the content control. If it is not contained in a table, then this method will return an object with its `isNullObject` property set to `true`. For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+         * Gets the table that contains the content control. If it isn't contained in a table, then this method will return an object with its `isNullObject` property set to `true`. For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: WordApi 1.3]
@@ -84817,7 +84846,9 @@ declare namespace Word {
          */
         readonly id: number;
         /**
-         * Specifies the placeholder text of the content control. Dimmed text will be displayed when the content control is empty. **Note**: The set operation for this property is not supported in Word on the web.
+         * Specifies the placeholder text of the content control. Dimmed text will be displayed when the content control is empty.
+                    
+                    Note: The set operation for this property isn't supported in Word on the web.
          *
          * @remarks
          * [Api set: WordApi 1.1]
@@ -84895,12 +84926,12 @@ declare namespace Word {
          */
         clear(): void;
         /**
-         * Deletes the content control and its content. If keepContent is set to true, the content is not deleted.
+         * Deletes the content control and its content. If `keepContent` is set to true, the content isn't deleted.
          *
          * @remarks
          * [Api set: WordApi 1.1]
          *
-         * @param keepContent Required. Indicates whether the content should be deleted with the content control. If keepContent is set to true, the content is not deleted.
+         * @param keepContent Required. Indicates whether the content should be deleted with the content control. If `keepContent` is set to true, the content isn't deleted.
          */
         delete(keepContent: boolean): void;
         /**
@@ -84911,18 +84942,20 @@ declare namespace Word {
          */
         getComments(): Word.CommentCollection;
         /**
-         * Gets the currently supported child content controls in this content control. **Important**: If specific types are provided in the options parameter, only content controls of supported types are returned.
-                    Be aware that an exception will be thrown on using methods of a generic {@link Word.ContentControl} that aren't relevant for the specific type.
-                    With time, additional types of content controls may be supported. Therefore, your add-in should request and handle specific types of content controls.
+         * Gets the currently supported child content controls in this content control.
          *
          * @remarks
          * [Api set: WordApi 1.5]
+         *
+         * Important: If specific types are provided in the options parameter, only content controls of supported types are returned.
+         * Be aware that an exception will be thrown on using methods of a generic {@link Word.ContentControl} that aren't relevant for the specific type.
+         * With time, additional types of content controls may be supported. Therefore, your add-in should request and handle specific types of content controls.
          *
          * @param options Optional. Options that define which content controls are returned.
          */
         getContentControls(options?: Word.ContentControlOptions): Word.ContentControlCollection;
         /**
-         * Gets an HTML representation of the content control object. When rendered in a web page or HTML viewer, the formatting will be a close, but not exact, match for of the formatting of the document. This method does not return the exact same HTML for the same document on different platforms (Windows, Mac, Word on the web, etc.). If you need exact fidelity, or consistency across platforms, use `ContentControl.getOoxml()` and convert the returned XML to HTML.
+         * Gets an HTML representation of the content control object. When rendered in a web page or HTML viewer, the formatting will be a close, but not exact, match for of the formatting of the document. This method doesn't return the exact same HTML for the same document on different platforms (Windows, Mac, Word on the web, etc.). If you need exact fidelity, or consistency across platforms, use `ContentControl.getOoxml()` and convert the returned XML to HTML.
          *
          * @remarks
          * [Api set: WordApi 1.1]
@@ -84972,6 +85005,13 @@ declare namespace Word {
          * @param trimSpacing Optional. Indicates whether to trim spacing characters (spaces, tabs, column breaks, and paragraph end marks) from the start and end of the ranges returned in the range collection. Default is false which indicates that spacing characters at the start and end of the ranges are included in the range collection.
          */
         getTextRanges(endingMarks: string[], trimSpacing?: boolean): Word.RangeCollection;
+        /**
+         * Gets the collection of the TrackedChange objects in the content control.
+         *
+         * @remarks
+         * [Api set: WordApi 1.6]
+         */
+        getTrackedChanges(): Word.TrackedChangeCollection;
         /**
          * Inserts a break at the specified location in the main document. This method cannot be used with 'RichTextTable', 'RichTextTableRow' and 'RichTextTableCell' content controls.
          *
@@ -85437,7 +85477,7 @@ declare namespace Word {
          */
         getCount(): OfficeExtension.ClientResult<number>;
         /**
-         * Gets a custom property object by its key, which is case-insensitive. Throws an `ItemNotFound` error if the custom property does not exist.
+         * Gets a custom property object by its key, which is case-insensitive. Throws an `ItemNotFound` error if the custom property doesn't exist.
          *
          * @remarks
          * [Api set: WordApi 1.3]
@@ -85446,7 +85486,7 @@ declare namespace Word {
          */
         getItem(key: string): Word.CustomProperty;
         /**
-         * Gets a custom property object by its key, which is case-insensitive. If the custom property does not exist, then this method will return an object with its `isNullObject` property set to `true`. For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+         * Gets a custom property object by its key, which is case-insensitive. If the custom property doesn't exist, then this method will return an object with its `isNullObject` property set to `true`. For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: WordApi 1.3]
@@ -85538,7 +85578,7 @@ declare namespace Word {
          * "http:\/\/calendartypes.org\/xsds\/GregorianCalendar" in the namespaceMappings parameter.
          *
          * @param xpath Required. Absolute path to the single element in XPath notation.
-         * @param namespaceMappings Required. An object whose property values are namespace names and whose property names are aliases for the corresponding namespaces. For example, `{greg: "http://calendartypes.org/xsds/GregorianCalendar"}`. The property names (such as "greg") can be any string that does not used reserved XPath characters, such as the forward slash "/".
+         * @param namespaceMappings Required. An object whose property values are namespace names and whose property names are aliases for the corresponding namespaces. For example, `{greg: "http://calendartypes.org/xsds/GregorianCalendar"}`. The property names (such as "greg") can be any string that doesn't used reserved XPath characters, such as the forward slash "/".
          * @param name Required. Name of the attribute.
          */
         deleteAttribute(xpath: string, namespaceMappings: {
@@ -85566,7 +85606,7 @@ declare namespace Word {
          * "http:\/\/calendartypes.org\/xsds\/GregorianCalendar" in the namespaceMappings parameter.
          *
          * @param xpath Required. Absolute path to the single element in XPath notation.
-         * @param namespaceMappings Required. An object whose property values are namespace names and whose property names are aliases for the corresponding namespaces. For example, `{greg: "http://calendartypes.org/xsds/GregorianCalendar"}`. The property names (such as "greg") can be any string that does not used reserved XPath characters, such as the forward slash "/".
+         * @param namespaceMappings Required. An object whose property values are namespace names and whose property names are aliases for the corresponding namespaces. For example, `{greg: "http://calendartypes.org/xsds/GregorianCalendar"}`. The property names (such as "greg") can be any string that doesn't used reserved XPath characters, such as the forward slash "/".
          */
         deleteElement(xpath: string, namespaceMappings: {
             [key: string]: string;
@@ -85600,7 +85640,7 @@ declare namespace Word {
          * "http:\/\/calendartypes.org\/xsds\/GregorianCalendar" in the namespaceMappings parameter.
          *
          * @param xpath Required. Absolute path to the single element in XPath notation.
-         * @param namespaceMappings Required. An object whose property values are namespace names and whose property names are aliases for the corresponding namespaces. For example, `{greg: "http://calendartypes.org/xsds/GregorianCalendar"}`. The property names (such as "greg") can be any string that does not used reserved XPath characters, such as the forward slash "/".
+         * @param namespaceMappings Required. An object whose property values are namespace names and whose property names are aliases for the corresponding namespaces. For example, `{greg: "http://calendartypes.org/xsds/GregorianCalendar"}`. The property names (such as "greg") can be any string that doesn't used reserved XPath characters, such as the forward slash "/".
          * @param name Required. Name of the attribute.
          * @param value Required. Value of the attribute.
          */
@@ -85630,7 +85670,7 @@ declare namespace Word {
          *
          * @param xpath Required. Absolute path to the single parent element in XPath notation.
          * @param xml Required. XML content to be inserted.
-         * @param namespaceMappings Required. An object whose property values are namespace names and whose property names are aliases for the corresponding namespaces. For example, `{greg: "http://calendartypes.org/xsds/GregorianCalendar"}`. The property names (such as "greg") can be any string that does not used reserved XPath characters, such as the forward slash "/".
+         * @param namespaceMappings Required. An object whose property values are namespace names and whose property names are aliases for the corresponding namespaces. For example, `{greg: "http://calendartypes.org/xsds/GregorianCalendar"}`. The property names (such as "greg") can be any string that doesn't used reserved XPath characters, such as the forward slash "/".
          * @param index Optional. Zero-based position at which the new XML to be inserted. If omitted, the XML will be appended as the last child of this parent.
          */
         insertElement(xpath: string, xml: string, namespaceMappings: {
@@ -85658,7 +85698,7 @@ declare namespace Word {
          * "http:\/\/calendartypes.org\/xsds\/GregorianCalendar" in the namespaceMappings parameter.
          *
          * @param xpath Required. An XPath query.
-         * @param namespaceMappings Required. An object whose property values are namespace names and whose property names are aliases for the corresponding namespaces. For example, `{greg: "http://calendartypes.org/xsds/GregorianCalendar"}`. The property names (such as "greg") can be any string that does not used reserved XPath characters, such as the forward slash "/".
+         * @param namespaceMappings Required. An object whose property values are namespace names and whose property names are aliases for the corresponding namespaces. For example, `{greg: "http://calendartypes.org/xsds/GregorianCalendar"}`. The property names (such as "greg") can be any string that doesn't used reserved XPath characters, such as the forward slash "/".
          * @returns An array where each item represents an entry matched by the XPath query.
          */
         query(xpath: string, namespaceMappings: {
@@ -85695,7 +85735,7 @@ declare namespace Word {
          * "http:\/\/calendartypes.org\/xsds\/GregorianCalendar" in the namespaceMappings parameter.
          *
          * @param xpath Required. Absolute path to the single element in XPath notation.
-         * @param namespaceMappings Required. An object whose property values are namespace names and whose property names are aliases for the corresponding namespaces. For example, `{greg: "http://calendartypes.org/xsds/GregorianCalendar"}`. The property names (such as "greg") can be any string that does not used reserved XPath characters, such as the forward slash "/".
+         * @param namespaceMappings Required. An object whose property values are namespace names and whose property names are aliases for the corresponding namespaces. For example, `{greg: "http://calendartypes.org/xsds/GregorianCalendar"}`. The property names (such as "greg") can be any string that doesn't used reserved XPath characters, such as the forward slash "/".
          * @param name Required. Name of the attribute.
          * @param value Required. New value of the attribute.
          */
@@ -85725,7 +85765,7 @@ declare namespace Word {
          *
          * @param xpath Required. Absolute path to the single element in XPath notation.
          * @param xml Required. New XML content to be stored.
-         * @param namespaceMappings Required. An object whose property values are namespace names and whose property names are aliases for the corresponding namespaces. For example, `{greg: "http://calendartypes.org/xsds/GregorianCalendar"}`. The property names (such as "greg") can be any string that does not used reserved XPath characters, such as the forward slash "/".
+         * @param namespaceMappings Required. An object whose property values are namespace names and whose property names are aliases for the corresponding namespaces. For example, `{greg: "http://calendartypes.org/xsds/GregorianCalendar"}`. The property names (such as "greg") can be any string that doesn't used reserved XPath characters, such as the forward slash "/".
          */
         updateElement(xpath: string, xml: string, namespaceMappings: {
             [key: string]: string;
@@ -85811,7 +85851,7 @@ declare namespace Word {
          */
         getItem(id: string): Word.CustomXmlPart;
         /**
-         * Gets a custom XML part based on its ID. If the CustomXmlPart does not exist, then this method will return an object with its `isNullObject` property set to `true`. For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+         * Gets a custom XML part based on its ID. If the CustomXmlPart doesn't exist, then this method will return an object with its `isNullObject` property set to `true`. For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: WordApi 1.4]
@@ -85879,7 +85919,7 @@ declare namespace Word {
          */
         getItem(id: string): Word.CustomXmlPart;
         /**
-         * Gets a custom XML part based on its ID. If the CustomXmlPart does not exist in the collection, then this method will return an object with its `isNullObject` property set to `true`. For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+         * Gets a custom XML part based on its ID. If the CustomXmlPart doesn't exist in the collection, then this method will return an object with its `isNullObject` property set to `true`. For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: WordApi 1.4]
@@ -86027,7 +86067,7 @@ declare namespace Word {
          */
         addStyle(name: string, type: "Character" | "List" | "Paragraph" | "Table"): Word.Style;
         /**
-         * Close current document.
+         * Closes the current document.
          *
          * @remarks
          * [Api set: WordApi 1.5]
@@ -86036,7 +86076,7 @@ declare namespace Word {
          */
         close(closeBehavior?: Word.CloseBehavior): void;
         /**
-         * Close current document.
+         * Closes the current document.
          *
          * @remarks
          * [Api set: WordApi 1.5]
@@ -86054,7 +86094,7 @@ declare namespace Word {
          */
         deleteBookmark(name: string): void;
         /**
-         * Gets a bookmark's range. Throws an `ItemNotFound` error if the bookmark does not exist.
+         * Gets a bookmark's range. Throws an `ItemNotFound` error if the bookmark doesn't exist.
          *
          * @remarks
          * [Api set: WordApi 1.4]
@@ -86063,7 +86103,7 @@ declare namespace Word {
          */
         getBookmarkRange(name: string): Word.Range;
         /**
-         * Gets a bookmark's range. If the bookmark does not exist, then this method will return an object with its `isNullObject` property set to `true`. For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+         * Gets a bookmark's range. If the bookmark doesn't exist, then this method will return an object with its `isNullObject` property set to `true`. For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: WordApi 1.4]
@@ -86072,12 +86112,14 @@ declare namespace Word {
          */
         getBookmarkRangeOrNullObject(name: string): Word.Range;
         /**
-         * Gets the currently supported content controls in the document. **Important**: If specific types are provided in the options parameter, only content controls of supported types are returned.
-                    Be aware that an exception will be thrown on using methods of a generic {@link Word.ContentControl} that aren't relevant for the specific type.
-                    With time, additional types of content controls may be supported. Therefore, your add-in should request and handle specific types of content controls.
+         * Gets the currently supported content controls in the document.
          *
          * @remarks
          * [Api set: WordApi 1.5]
+         *
+         * Important: If specific types are provided in the options parameter, only content controls of supported types are returned.
+         * Be aware that an exception will be thrown on using methods of a generic {@link Word.ContentControl} that aren't relevant for the specific type.
+         * With time, additional types of content controls may be supported. Therefore, your add-in should request and handle specific types of content controls.
          *
          * @param options Optional. Options that define which content controls are returned.
          */
@@ -86099,7 +86141,16 @@ declare namespace Word {
          */
         getFootnoteBody(): Word.Body;
         /**
-         * Gets the current selection of the document. Multiple selections are not supported.
+         * Gets the paragraph by its unique local ID. Throws an `ItemNotFound` error if the collection is empty.
+         *
+         * @remarks
+         * [Api set: WordApi 1.6]
+         *
+         * @param id Required. Unique local ID in standard 8-4-4-4-12 GUID format without curly braces. Note that the ID differs across sessions and coauthors.
+         */
+        getParagraphByUniqueLocalId(id: string): Word.Paragraph;
+        /**
+         * Gets the current selection of the document. Multiple selections aren't supported.
          *
          * @remarks
          * [Api set: WordApi 1.1]
@@ -86112,6 +86163,15 @@ declare namespace Word {
          * [Api set: WordApi 1.5]
          */
         getStyles(): Word.StyleCollection;
+        /**
+         * Import styles from a JSON-formatted string.
+         *
+         * @remarks
+         * [Api set: WordApi 1.6]
+         *
+         * @param stylesJson Required. A JSON-formatted string representing the styles.
+         */
+        importStylesFromJson(stylesJson: string): OfficeExtension.ClientResult<string[]>;
         /**
          * Inserts a document into the target document at a specific location with additional properties.
                     Headers, footers, watermarks, and other section properties are copied by default.
@@ -86195,6 +86255,33 @@ declare namespace Word {
          * @eventproperty
          */
         readonly onContentControlAdded: OfficeExtension.EventHandlers<Word.ContentControlAddedEventArgs>;
+        /**
+         * Occurs when the user adds new paragraphs.
+         *
+         * @remarks
+         * [Api set: WordApi 1.6]
+         *
+         * @eventproperty
+         */
+        readonly onParagraphAdded: OfficeExtension.EventHandlers<Word.ParagraphAddedEventArgs>;
+        /**
+         * Occurs when the user changes paragraphs.
+         *
+         * @remarks
+         * [Api set: WordApi 1.6]
+         *
+         * @eventproperty
+         */
+        readonly onParagraphChanged: OfficeExtension.EventHandlers<Word.ParagraphChangedEventArgs>;
+        /**
+         * Occurs when the user deletes paragraphs.
+         *
+         * @remarks
+         * [Api set: WordApi 1.6]
+         *
+         * @eventproperty
+         */
+        readonly onParagraphDeleted: OfficeExtension.EventHandlers<Word.ParagraphDeletedEventArgs>;
         /**
          * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for {@link https://learn.microsoft.com/javascript/api/office/officeextension.clientrequestcontext#office-officeextension-clientrequestcontext-trackedobjects-member | context.trackedObjects.add(thisObject)}. If you're using this object across `.sync` calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you need to add the object to the tracked object collection when the object was first created. If this object is part of a collection, you should also track the parent collection.
          */
@@ -86305,7 +86392,7 @@ declare namespace Word {
          */
         deleteBookmark(name: string): void;
         /**
-         * Gets a bookmark's range. Throws an `ItemNotFound` error if the bookmark does not exist.
+         * Gets a bookmark's range. Throws an `ItemNotFound` error if the bookmark doesn't exist.
          *
          * @remarks
          * [Api set: WordApiHiddenDocument 1.4]
@@ -86314,21 +86401,23 @@ declare namespace Word {
          */
         getBookmarkRange(name: string): Word.Range;
         /**
-         * Gets a bookmark's range. If the bookmark does not exist, then this method will return an object with its `isNullObject` property set to `true`. For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+         * Gets a bookmark's range. If the bookmark doesn't exist, then this method will return an object with its `isNullObject` property set to `true`. For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: WordApiHiddenDocument 1.4]
          *
-         * @param name Required. The case-insensitive bookmark name.
+         * @param name Required. The case-insensitive bookmark name. Only alphanumeric and underscore characters are supported. It must begin with a letter but if you want to tag the bookmark as hidden, then start the name with an underscore character. Names can't be longer than 40 characters.
          */
         getBookmarkRangeOrNullObject(name: string): Word.Range;
         /**
-         * Gets the currently supported content controls in the document. **Important**: If specific types are provided in the options parameter, only content controls of supported types are returned.
-                    Be aware that an exception will be thrown on using methods of a generic {@link Word.ContentControl} that aren't relevant for the specific type.
-                    With time, additional types of content controls may be supported. Therefore, your add-in should request and handle specific types of content controls.
+         * Gets the currently supported content controls in the document.
          *
          * @remarks
          * [Api set: WordApiHiddenDocument 1.5]
+         *
+         * Important: If specific types are provided in the options parameter, only content controls of supported types are returned.
+         * Be aware that an exception will be thrown on using methods of a generic {@link Word.ContentControl} that aren't relevant for the specific type.
+         * With time, additional types of content controls may be supported. Therefore, your add-in should request and handle specific types of content controls.
          *
          * @param options Optional. Options that define which content controls are returned.
          */
@@ -86631,14 +86720,14 @@ declare namespace Word {
          */
         readonly parentContentControlOrNullObject: Word.ContentControl;
         /**
-         * Gets the table that contains the field. Throws an `ItemNotFound` error if it is not contained in a table.
+         * Gets the table that contains the field. Throws an `ItemNotFound` error if it isn't contained in a table.
          *
          * @remarks
          * [Api set: WordApi 1.4]
          */
         readonly parentTable: Word.Table;
         /**
-         * Gets the table cell that contains the field. Throws an `ItemNotFound` error if it is not contained in a table cell.
+         * Gets the table cell that contains the field. Throws an `ItemNotFound` error if it isn't contained in a table cell.
          *
          * @remarks
          * [Api set: WordApi 1.4]
@@ -86939,7 +87028,7 @@ declare namespace Word {
          */
         superscript: boolean;
         /**
-         * Specifies a value that indicates the font's underline type. 'None' if the font is not underlined.
+         * Specifies a value that indicates the font's underline type. 'None' if the font isn't underlined.
          *
          * @remarks
          * [Api set: WordApi 1.1]
@@ -87019,14 +87108,14 @@ declare namespace Word {
          */
         readonly parentContentControlOrNullObject: Word.ContentControl;
         /**
-         * Gets the table that contains the inline image. Throws an `ItemNotFound` error if it is not contained in a table.
+         * Gets the table that contains the inline image. Throws an `ItemNotFound` error if it isn't contained in a table.
          *
          * @remarks
          * [Api set: WordApi 1.3]
          */
         readonly parentTable: Word.Table;
         /**
-         * Gets the table cell that contains the inline image. Throws an `ItemNotFound` error if it is not contained in a table cell.
+         * Gets the table cell that contains the inline image. Throws an `ItemNotFound` error if it isn't contained in a table cell.
          *
          * @remarks
          * [Api set: WordApi 1.3]
@@ -87632,7 +87721,7 @@ declare namespace Word {
         /** Sets multiple properties on the object at the same time, based on an existing loaded object. */
         set(properties: Word.ListItem): void;
         /**
-         * Gets the list item parent, or the closest ancestor if the parent does not exist. Throws an `ItemNotFound` error if the list item has no ancestor.
+         * Gets the list item parent, or the closest ancestor if the parent doesn't exist. Throws an `ItemNotFound` error if the list item has no ancestor.
          *
          * @remarks
          * [Api set: WordApi 1.3]
@@ -87641,7 +87730,7 @@ declare namespace Word {
          */
         getAncestor(parentOnly?: boolean): Word.Paragraph;
         /**
-         * Gets the list item parent, or the closest ancestor if the parent does not exist. If the list item has no ancestor, then this method will return an object with its `isNullObject` property set to `true`. For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+         * Gets the list item parent, or the closest ancestor if the parent doesn't exist. If the list item has no ancestor, then this method will return an object with its `isNullObject` property set to `true`. For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: WordApi 1.3]
@@ -87889,21 +87978,21 @@ declare namespace Word {
          */
         readonly footnotes: Word.NoteItemCollection;
         /**
-         * Gets the collection of InlinePicture objects in the paragraph. The collection does not include floating images.
+         * Gets the collection of InlinePicture objects in the paragraph. The collection doesn't include floating images.
          *
          * @remarks
          * [Api set: WordApi 1.1]
          */
         readonly inlinePictures: Word.InlinePictureCollection;
         /**
-         * Gets the List to which this paragraph belongs. Throws an `ItemNotFound` error if the paragraph is not in a list.
+         * Gets the List to which this paragraph belongs. Throws an `ItemNotFound` error if the paragraph isn't in a list.
          *
          * @remarks
          * [Api set: WordApi 1.3]
          */
         readonly list: Word.List;
         /**
-         * Gets the ListItem for the paragraph. Throws an `ItemNotFound` error if the paragraph is not part of a list.
+         * Gets the ListItem for the paragraph. Throws an `ItemNotFound` error if the paragraph isn't part of a list.
          *
          * @remarks
          * [Api set: WordApi 1.3]
@@ -87945,14 +88034,14 @@ declare namespace Word {
          */
         readonly parentContentControlOrNullObject: Word.ContentControl;
         /**
-         * Gets the table that contains the paragraph. Throws an `ItemNotFound` error if it is not contained in a table.
+         * Gets the table that contains the paragraph. Throws an `ItemNotFound` error if it isn't contained in a table.
          *
          * @remarks
          * [Api set: WordApi 1.3]
          */
         readonly parentTable: Word.Table;
         /**
-         * Gets the table cell that contains the paragraph. Throws an `ItemNotFound` error if it is not contained in a table cell.
+         * Gets the table cell that contains the paragraph. Throws an `ItemNotFound` error if it isn't contained in a table cell.
          *
          * @remarks
          * [Api set: WordApi 1.3]
@@ -88071,7 +88160,7 @@ declare namespace Word {
          */
         styleBuiltIn: Word.BuiltInStyleName | "Other" | "Normal" | "Heading1" | "Heading2" | "Heading3" | "Heading4" | "Heading5" | "Heading6" | "Heading7" | "Heading8" | "Heading9" | "Toc1" | "Toc2" | "Toc3" | "Toc4" | "Toc5" | "Toc6" | "Toc7" | "Toc8" | "Toc9" | "FootnoteText" | "Header" | "Footer" | "Caption" | "FootnoteReference" | "EndnoteReference" | "EndnoteText" | "Title" | "Subtitle" | "Hyperlink" | "Strong" | "Emphasis" | "NoSpacing" | "ListParagraph" | "Quote" | "IntenseQuote" | "SubtleEmphasis" | "IntenseEmphasis" | "SubtleReference" | "IntenseReference" | "BookTitle" | "Bibliography" | "TocHeading" | "TableGrid" | "PlainTable1" | "PlainTable2" | "PlainTable3" | "PlainTable4" | "PlainTable5" | "TableGridLight" | "GridTable1Light" | "GridTable1Light_Accent1" | "GridTable1Light_Accent2" | "GridTable1Light_Accent3" | "GridTable1Light_Accent4" | "GridTable1Light_Accent5" | "GridTable1Light_Accent6" | "GridTable2" | "GridTable2_Accent1" | "GridTable2_Accent2" | "GridTable2_Accent3" | "GridTable2_Accent4" | "GridTable2_Accent5" | "GridTable2_Accent6" | "GridTable3" | "GridTable3_Accent1" | "GridTable3_Accent2" | "GridTable3_Accent3" | "GridTable3_Accent4" | "GridTable3_Accent5" | "GridTable3_Accent6" | "GridTable4" | "GridTable4_Accent1" | "GridTable4_Accent2" | "GridTable4_Accent3" | "GridTable4_Accent4" | "GridTable4_Accent5" | "GridTable4_Accent6" | "GridTable5Dark" | "GridTable5Dark_Accent1" | "GridTable5Dark_Accent2" | "GridTable5Dark_Accent3" | "GridTable5Dark_Accent4" | "GridTable5Dark_Accent5" | "GridTable5Dark_Accent6" | "GridTable6Colorful" | "GridTable6Colorful_Accent1" | "GridTable6Colorful_Accent2" | "GridTable6Colorful_Accent3" | "GridTable6Colorful_Accent4" | "GridTable6Colorful_Accent5" | "GridTable6Colorful_Accent6" | "GridTable7Colorful" | "GridTable7Colorful_Accent1" | "GridTable7Colorful_Accent2" | "GridTable7Colorful_Accent3" | "GridTable7Colorful_Accent4" | "GridTable7Colorful_Accent5" | "GridTable7Colorful_Accent6" | "ListTable1Light" | "ListTable1Light_Accent1" | "ListTable1Light_Accent2" | "ListTable1Light_Accent3" | "ListTable1Light_Accent4" | "ListTable1Light_Accent5" | "ListTable1Light_Accent6" | "ListTable2" | "ListTable2_Accent1" | "ListTable2_Accent2" | "ListTable2_Accent3" | "ListTable2_Accent4" | "ListTable2_Accent5" | "ListTable2_Accent6" | "ListTable3" | "ListTable3_Accent1" | "ListTable3_Accent2" | "ListTable3_Accent3" | "ListTable3_Accent4" | "ListTable3_Accent5" | "ListTable3_Accent6" | "ListTable4" | "ListTable4_Accent1" | "ListTable4_Accent2" | "ListTable4_Accent3" | "ListTable4_Accent4" | "ListTable4_Accent5" | "ListTable4_Accent6" | "ListTable5Dark" | "ListTable5Dark_Accent1" | "ListTable5Dark_Accent2" | "ListTable5Dark_Accent3" | "ListTable5Dark_Accent4" | "ListTable5Dark_Accent5" | "ListTable5Dark_Accent6" | "ListTable6Colorful" | "ListTable6Colorful_Accent1" | "ListTable6Colorful_Accent2" | "ListTable6Colorful_Accent3" | "ListTable6Colorful_Accent4" | "ListTable6Colorful_Accent5" | "ListTable6Colorful_Accent6" | "ListTable7Colorful" | "ListTable7Colorful_Accent1" | "ListTable7Colorful_Accent2" | "ListTable7Colorful_Accent3" | "ListTable7Colorful_Accent4" | "ListTable7Colorful_Accent5" | "ListTable7Colorful_Accent6";
         /**
-         * Gets the level of the paragraph's table. It returns 0 if the paragraph is not in a table.
+         * Gets the level of the paragraph's table. It returns 0 if the paragraph isn't in a table.
          *
          * @remarks
          * [Api set: WordApi 1.3]
@@ -88084,6 +88173,13 @@ declare namespace Word {
          * [Api set: WordApi 1.1]
          */
         readonly text: string;
+        /**
+         * Gets a string that represents the paragraph identifier in the current session. ID is in standard 8-4-4-4-12 GUID format without curly braces and differs across sessions and coauthors.
+         *
+         * @remarks
+         * [Api set: WordApi 1.6]
+         */
+        readonly uniqueLocalId: string;
         /**
          * Sets multiple properties of an object at the same time. You can pass either a plain object with the appropriate properties, or another API object of the same type.
          * @param properties A JavaScript object with properties that are structured isomorphically to the properties of the object on which the method is called.
@@ -88131,18 +88227,20 @@ declare namespace Word {
          */
         getComments(): Word.CommentCollection;
         /**
-         * Gets the currently supported content controls in the paragraph. **Important**: If specific types are provided in the options parameter, only content controls of supported types are returned.
-                    Be aware that an exception will be thrown on using methods of a generic {@link Word.ContentControl} that aren't relevant for the specific type.
-                    With time, additional types of content controls may be supported. Therefore, your add-in should request and handle specific types of content controls.
+         * Gets the currently supported content controls in the paragraph.
          *
          * @remarks
          * [Api set: WordApi 1.5]
+         *
+         * Important: If specific types are provided in the options parameter, only content controls of supported types are returned.
+         * Be aware that an exception will be thrown on using methods of a generic {@link Word.ContentControl} that aren't relevant for the specific type.
+         * With time, additional types of content controls may be supported. Therefore, your add-in should request and handle specific types of content controls.
          *
          * @param options Optional. Options that define which content controls are returned.
          */
         getContentControls(options?: Word.ContentControlOptions): Word.ContentControlCollection;
         /**
-         * Gets an HTML representation of the paragraph object. When rendered in a web page or HTML viewer, the formatting will be a close, but not exact, match for of the formatting of the document. This method does not return the exact same HTML for the same document on different platforms (Windows, Mac, Word on the web, etc.). If you need exact fidelity, or consistency across platforms, use `Paragraph.getOoxml()` and convert the returned XML to HTML.
+         * Gets an HTML representation of the paragraph object. When rendered in a web page or HTML viewer, the formatting will be a close, but not exact, match for of the formatting of the document. This method doesn't return the exact same HTML for the same document on different platforms (Windows, Mac, Word on the web, etc.). If you need exact fidelity, or consistency across platforms, use `Paragraph.getOoxml()` and convert the returned XML to HTML.
          *
          * @remarks
          * [Api set: WordApi 1.1]
@@ -88220,6 +88318,13 @@ declare namespace Word {
          * @param trimSpacing Optional. Indicates whether to trim spacing characters (spaces, tabs, column breaks, and paragraph end marks) from the start and end of the ranges returned in the range collection. Default is false which indicates that spacing characters at the start and end of the ranges are included in the range collection.
          */
         getTextRanges(endingMarks: string[], trimSpacing?: boolean): Word.RangeCollection;
+        /**
+         * Gets the collection of the TrackedChange objects in the paragraph.
+         *
+         * @remarks
+         * [Api set: WordApi 1.6]
+         */
+        getTrackedChanges(): Word.TrackedChangeCollection;
         /**
          * Inserts a break at the specified location in the main document.
          *
@@ -88684,10 +88789,12 @@ declare namespace Word {
          */
         readonly lists: Word.ListCollection;
         /**
-         * Gets the collection of paragraph objects in the range. **Important**: For requirement sets 1.1 and 1.2, paragraphs in tables wholly contained within this range are not returned. From requirement set 1.3, paragraphs in such tables are also returned.
+         * Gets the collection of paragraph objects in the range.
          *
          * @remarks
          * [Api set: WordApi 1.1]
+         *
+         * Important: For requirement sets 1.1 and 1.2, paragraphs in tables wholly contained within this range aren't returned. From requirement set 1.3, paragraphs in such tables are also returned.
          */
         readonly paragraphs: Word.ParagraphCollection;
         /**
@@ -88712,14 +88819,14 @@ declare namespace Word {
          */
         readonly parentContentControlOrNullObject: Word.ContentControl;
         /**
-         * Gets the table that contains the range. Throws an `ItemNotFound` error if it is not contained in a table.
+         * Gets the table that contains the range. Throws an `ItemNotFound` error if it isn't contained in a table.
          *
          * @remarks
          * [Api set: WordApi 1.3]
          */
         readonly parentTable: Word.Table;
         /**
-         * Gets the table cell that contains the range. Throws an `ItemNotFound` error if it is not contained in a table cell.
+         * Gets the table cell that contains the range. Throws an `ItemNotFound` error if it isn't contained in a table cell.
          *
          * @remarks
          * [Api set: WordApi 1.3]
@@ -88813,7 +88920,7 @@ declare namespace Word {
          */
         delete(): void;
         /**
-         * Returns a new range that extends from this range in either direction to cover another range. This range is not changed. Throws an `ItemNotFound` error if the two ranges do not have a union.
+         * Returns a new range that extends from this range in either direction to cover another range. This range isn't changed. Throws an `ItemNotFound` error if the two ranges do not have a union.
          *
          * @remarks
          * [Api set: WordApi 1.3]
@@ -88849,18 +88956,20 @@ declare namespace Word {
          */
         getComments(): Word.CommentCollection;
         /**
-         * Gets the currently supported content controls in the range. **Important**: If specific types are provided in the options parameter, only content controls of supported types are returned.
-                    Be aware that an exception will be thrown on using methods of a generic {@link Word.ContentControl} that aren't relevant for the specific type.
-                    With time, additional types of content controls may be supported. Therefore, your add-in should request and handle specific types of content controls.
+         * Gets the currently supported content controls in the range.
          *
          * @remarks
          * [Api set: WordApi 1.5]
+         *
+         * **Important**: If specific types are provided in the options parameter, only content controls of supported types are returned.
+         * Be aware that an exception will be thrown on using methods of a generic {@link Word.ContentControl} that aren't relevant for the specific type.
+         * With time, additional types of content controls may be supported. Therefore, your add-in should request and handle specific types of content controls.
          *
          * @param options Optional. Options that define which content controls are returned.
          */
         getContentControls(options?: Word.ContentControlOptions): Word.ContentControlCollection;
         /**
-         * Gets an HTML representation of the range object. When rendered in a web page or HTML viewer, the formatting will be a close, but not exact, match for of the formatting of the document. This method does not return the exact same HTML for the same document on different platforms (Windows, Mac, Word on the web, etc.). If you need exact fidelity, or consistency across platforms, use `Range.getOoxml()` and convert the returned XML to HTML.
+         * Gets an HTML representation of the range object. When rendered in a web page or HTML viewer, the formatting will be a close, but not exact, match for of the formatting of the document. This method doesn't return the exact same HTML for the same document on different platforms (Windows, Mac, Word on the web, etc.). If you need exact fidelity, or consistency across platforms, use `Range.getOoxml()` and convert the returned XML to HTML.
          *
          * @remarks
          * [Api set: WordApi 1.1]
@@ -88937,6 +89046,13 @@ declare namespace Word {
          * @param trimSpacing Optional. Indicates whether to trim spacing characters (spaces, tabs, column breaks, and paragraph end marks) from the start and end of the ranges returned in the range collection. Default is false which indicates that spacing characters at the start and end of the ranges are included in the range collection.
          */
         getTextRanges(endingMarks: string[], trimSpacing?: boolean): Word.RangeCollection;
+        /**
+         * Gets the collection of the TrackedChange objects in the range.
+         *
+         * @remarks
+         * [Api set: WordApi 1.6]
+         */
+        getTrackedChanges(): Word.TrackedChangeCollection;
         /**
          * Inserts a bookmark on the range. If a bookmark of the same name exists somewhere, it is deleted first.
          *
@@ -89124,7 +89240,7 @@ declare namespace Word {
          */
         insertText(text: string, insertLocation: Word.InsertLocation | "Replace" | "Start" | "End" | "Before" | "After"): Word.Range;
         /**
-         * Returns a new range as the intersection of this range with another range. This range is not changed. Throws an `ItemNotFound` error if the two ranges are not overlapped or adjacent.
+         * Returns a new range as the intersection of this range with another range. This range isn't changed. Throws an `ItemNotFound` error if the two ranges aren't overlapped or adjacent.
          *
          * @remarks
          * [Api set: WordApi 1.3]
@@ -89296,6 +89412,20 @@ declare namespace Word {
          */
         importChangeTrackingMode?: boolean;
         /**
+         * Represents whether the custom properties from the source document should be imported. Overwrites existing properties with the same name.
+         *
+         * @remarks
+         * [Api set: WordApi 1.6]
+         */
+        importCustomProperties?: boolean;
+        /**
+         * Represents whether the custom XML parts from the source document should be imported.
+         *
+         * @remarks
+         * [Api set: WordApi 1.6]
+         */
+        importCustomXmlParts?: boolean;
+        /**
          * Represents whether the page color and other background information from the source document should be imported.
          *
          * @remarks
@@ -89432,7 +89562,7 @@ declare namespace Word {
         /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
         context: RequestContext;
         /**
-         * Gets the body object of the section. This does not include the header/footer and other section metadata.
+         * Gets the body object of the section. This doesn't include the header/footer and other section metadata.
          *
          * @remarks
          * [Api set: WordApi 1.1]
@@ -89697,7 +89827,7 @@ declare namespace Word {
          */
         getCount(): OfficeExtension.ClientResult<number>;
         /**
-         * Gets a setting object by its key, which is case-sensitive. Throws an `ItemNotFound` error if the setting does not exist.
+         * Gets a setting object by its key, which is case-sensitive. Throws an `ItemNotFound` error if the setting doesn't exist.
          *
          * @remarks
          * [Api set: WordApi 1.4]
@@ -89847,12 +89977,28 @@ declare namespace Word {
          */
         readonly paragraphFormat: Word.ParagraphFormat;
         /**
-         * Gets the name of an existing style to use as the base formatting of another style.
+         * Gets a Shading object that represents the shading for the specified style. Not applicable to List style.
+         *
+         * @remarks
+         * [Api set: WordApi 1.6]
+         */
+        readonly shading: Word.Shading;
+        /**
+         * Gets a TableStyle object representing Style properties that can be applied to a table.
+         *
+         * @remarks
+         * [Api set: WordApi 1.6]
+         */
+        readonly tableStyle: Word.TableStyle;
+        /**
+         * Specifies the name of an existing style to use as the base formatting of another style.
          *
          * @remarks
          * [Api set: WordApi 1.5]
+         *
+         * Note: The ability to set `baseStyle` was introduced in WordApi 1.6.
          */
-        readonly baseStyle: string;
+        baseStyle: string;
         /**
          * Gets whether the specified style is a built-in style.
          *
@@ -89882,12 +90028,14 @@ declare namespace Word {
          */
         readonly nameLocal: string;
         /**
-         * Gets the name of the style to be applied automatically to a new paragraph that is inserted after a paragraph formatted with the specified style.
+         * Specifies the name of the style to be applied automatically to a new paragraph that is inserted after a paragraph formatted with the specified style.
          *
          * @remarks
          * [Api set: WordApi 1.5]
+         *
+         * Note: The ability to set `nextParagraphStyle` was introduced in WordApi 1.6.
          */
-        readonly nextParagraphStyle: string;
+        nextParagraphStyle: string;
         /**
          * Specifies the priority.
          *
@@ -89974,6 +90122,65 @@ declare namespace Word {
         toJSON(): Word.Interfaces.StyleData;
     }
     /**
+     * Represents the shading object.
+     *
+     * @remarks
+     * [Api set: WordApi 1.6]
+     */
+    class Shading extends OfficeExtension.ClientObject {
+        /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
+        context: RequestContext;
+        /**
+         * Specifies the color for the background of the object. You can provide the value in the '#RRGGBB' format or the color name.
+         *
+         * @remarks
+         * [Api set: WordApi 1.6]
+         */
+        backgroundPatternColor: string;
+        /**
+         * Sets multiple properties of an object at the same time. You can pass either a plain object with the appropriate properties, or another API object of the same type.
+         * @param properties A JavaScript object with properties that are structured isomorphically to the properties of the object on which the method is called.
+         * @param options Provides an option to suppress errors if the properties object tries to set any read-only properties.
+         */
+        set(properties: Interfaces.ShadingUpdateData, options?: OfficeExtension.UpdateOptions): void;
+        /** Sets multiple properties on the object at the same time, based on an existing loaded object. */
+        set(properties: Word.Shading): void;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param options Provides options for which properties of the object to load.
+         */
+        load(options?: Word.Interfaces.ShadingLoadOptions): Word.Shading;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): Word.Shading;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: {
+            select?: string;
+            expand?: string;
+        }): Word.Shading;
+        /**
+         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for {@link https://learn.microsoft.com/javascript/api/office/officeextension.clientrequestcontext#office-officeextension-clientrequestcontext-trackedobjects-member | context.trackedObjects.add(thisObject)}. If you're using this object across `.sync` calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you need to add the object to the tracked object collection when the object was first created. If this object is part of a collection, you should also track the parent collection.
+         */
+        track(): Word.Shading;
+        /**
+         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for {@link https://learn.microsoft.com/javascript/api/office/officeextension.clientrequestcontext#office-officeextension-clientrequestcontext-trackedobjects-member | context.trackedObjects.remove(thisObject)}. Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call `context.sync()` before the memory release takes effect.
+         */
+        untrack(): Word.Shading;
+        /**
+        * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
+        * Whereas the original Word.Shading object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.ShadingData`) that contains shallow copies of any loaded child properties from the original object.
+        */
+        toJSON(): Word.Interfaces.ShadingData;
+    }
+    /**
      * Represents a table in a Word document.
      *
      * @remarks
@@ -90032,14 +90239,14 @@ declare namespace Word {
          */
         readonly parentContentControlOrNullObject: Word.ContentControl;
         /**
-         * Gets the table that contains this table. Throws an `ItemNotFound` error if it is not contained in a table.
+         * Gets the table that contains this table. Throws an `ItemNotFound` error if it isn't contained in a table.
          *
          * @remarks
          * [Api set: WordApi 1.3]
          */
         readonly parentTable: Word.Table;
         /**
-         * Gets the table cell that contains this table. Throws an `ItemNotFound` error if it is not contained in a table cell.
+         * Gets the table cell that contains this table. Throws an `ItemNotFound` error if it isn't contained in a table cell.
          *
          * @remarks
          * [Api set: WordApi 1.3]
@@ -90289,7 +90496,7 @@ declare namespace Word {
          */
         getBorder(borderLocation: "Top" | "Left" | "Bottom" | "Right" | "InsideHorizontal" | "InsideVertical" | "Inside" | "Outside" | "All"): Word.TableBorder;
         /**
-         * Gets the table cell at a specified row and column. Throws an `ItemNotFound` error if the specified table cell does not exist.
+         * Gets the table cell at a specified row and column. Throws an `ItemNotFound` error if the specified table cell doesn't exist.
          *
          * @remarks
          * [Api set: WordApi 1.3]
@@ -90508,6 +90715,93 @@ declare namespace Word {
         * Whereas the original Word.Table object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.TableData`) that contains shallow copies of any loaded child properties from the original object.
         */
         toJSON(): Word.Interfaces.TableData;
+    }
+    /**
+     * Represents the TableStyle object.
+     *
+     * @remarks
+     * [Api set: WordApi 1.6]
+     */
+    class TableStyle extends OfficeExtension.ClientObject {
+        /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
+        context: RequestContext;
+        /**
+         * Specifies the amount of space to add between the contents and the bottom borders of the cells.
+         *
+         * @remarks
+         * [Api set: WordApi 1.6]
+         */
+        bottomCellMargin: number;
+        /**
+         * Specifies the spacing (in points) between the cells in a table style.
+         *
+         * @remarks
+         * [Api set: WordApi 1.6]
+         */
+        cellSpacing: number;
+        /**
+         * Specifies the amount of space to add between the contents and the left borders of the cells.
+         *
+         * @remarks
+         * [Api set: WordApi 1.6]
+         */
+        leftCellMargin: number;
+        /**
+         * Specifies the amount of space to add between the contents and the right borders of the cells.
+         *
+         * @remarks
+         * [Api set: WordApi 1.6]
+         */
+        rightCellMargin: number;
+        /**
+         * Specifies the amount of space to add between the contents and the top borders of the cells.
+         *
+         * @remarks
+         * [Api set: WordApi 1.6]
+         */
+        topCellMargin: number;
+        /**
+         * Sets multiple properties of an object at the same time. You can pass either a plain object with the appropriate properties, or another API object of the same type.
+         * @param properties A JavaScript object with properties that are structured isomorphically to the properties of the object on which the method is called.
+         * @param options Provides an option to suppress errors if the properties object tries to set any read-only properties.
+         */
+        set(properties: Interfaces.TableStyleUpdateData, options?: OfficeExtension.UpdateOptions): void;
+        /** Sets multiple properties on the object at the same time, based on an existing loaded object. */
+        set(properties: Word.TableStyle): void;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param options Provides options for which properties of the object to load.
+         */
+        load(options?: Word.Interfaces.TableStyleLoadOptions): Word.TableStyle;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): Word.TableStyle;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: {
+            select?: string;
+            expand?: string;
+        }): Word.TableStyle;
+        /**
+         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for {@link https://learn.microsoft.com/javascript/api/office/officeextension.clientrequestcontext#office-officeextension-clientrequestcontext-trackedobjects-member | context.trackedObjects.add(thisObject)}. If you're using this object across `.sync` calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you need to add the object to the tracked object collection when the object was first created. If this object is part of a collection, you should also track the parent collection.
+         */
+        track(): Word.TableStyle;
+        /**
+         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for {@link https://learn.microsoft.com/javascript/api/office/officeextension.clientrequestcontext#office-officeextension-clientrequestcontext-trackedobjects-member | context.trackedObjects.remove(thisObject)}. Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call `context.sync()` before the memory release takes effect.
+         */
+        untrack(): Word.TableStyle;
+        /**
+        * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
+        * Whereas the original Word.TableStyle object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.TableStyleData`) that contains shallow copies of any loaded child properties from the original object.
+        */
+        toJSON(): Word.Interfaces.TableStyleData;
     }
     /**
      * Contains the collection of the document's Table objects.
@@ -91287,6 +91581,184 @@ declare namespace Word {
         toJSON(): Word.Interfaces.TableBorderData;
     }
     /**
+     * Represents a tracked change in a Word document.
+     *
+     * @remarks
+     * [Api set: WordApi 1.6]
+     */
+    class TrackedChange extends OfficeExtension.ClientObject {
+        /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
+        context: RequestContext;
+        /**
+         * Gets the author of the tracked change.
+         *
+         * @remarks
+         * [Api set: WordApi 1.6]
+         */
+        readonly author: string;
+        /**
+         * Gets the date of the tracked change.
+         *
+         * @remarks
+         * [Api set: WordApi 1.6]
+         */
+        readonly date: Date;
+        /**
+         * Gets the text of the tracked change.
+         *
+         * @remarks
+         * [Api set: WordApi 1.6]
+         */
+        readonly text: string;
+        /**
+         * Gets the type of the tracked change.
+         *
+         * @remarks
+         * [Api set: WordApi 1.6]
+         */
+        readonly type: Word.TrackedChangeType | "None" | "Added" | "Deleted" | "Formatted";
+        /**
+         * Accepts the tracked change.
+         *
+         * @remarks
+         * [Api set: WordApi 1.6]
+         */
+        accept(): void;
+        /**
+         * Gets the next tracked change. Throws an `ItemNotFound` error if this tracked change is the last one.
+         *
+         * @remarks
+         * [Api set: WordApi 1.6]
+         */
+        getNext(): Word.TrackedChange;
+        /**
+         * Gets the next tracked change. If this tracked change is the last one, then this method will return an object with its `isNullObject` property set to `true`. For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+         *
+         * @remarks
+         * [Api set: WordApi 1.6]
+         */
+        getNextOrNullObject(): Word.TrackedChange;
+        /**
+         * Gets the range of the tracked change.
+         *
+         * @remarks
+         * [Api set: WordApi 1.6]
+         */
+        getRange(rangeLocation?: Word.RangeLocation.whole | Word.RangeLocation.start | Word.RangeLocation.end | "Whole" | "Start" | "End"): Word.Range;
+        /**
+         * Rejects the tracked change.
+         *
+         * @remarks
+         * [Api set: WordApi 1.6]
+         */
+        reject(): void;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param options Provides options for which properties of the object to load.
+         */
+        load(options?: Word.Interfaces.TrackedChangeLoadOptions): Word.TrackedChange;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): Word.TrackedChange;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: {
+            select?: string;
+            expand?: string;
+        }): Word.TrackedChange;
+        /**
+         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for {@link https://learn.microsoft.com/javascript/api/office/officeextension.clientrequestcontext#office-officeextension-clientrequestcontext-trackedobjects-member | context.trackedObjects.add(thisObject)}. If you're using this object across `.sync` calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you need to add the object to the tracked object collection when the object was first created. If this object is part of a collection, you should also track the parent collection.
+         */
+        track(): Word.TrackedChange;
+        /**
+         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for {@link https://learn.microsoft.com/javascript/api/office/officeextension.clientrequestcontext#office-officeextension-clientrequestcontext-trackedobjects-member | context.trackedObjects.remove(thisObject)}. Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call `context.sync()` before the memory release takes effect.
+         */
+        untrack(): Word.TrackedChange;
+        /**
+        * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
+        * Whereas the original Word.TrackedChange object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.TrackedChangeData`) that contains shallow copies of any loaded child properties from the original object.
+        */
+        toJSON(): Word.Interfaces.TrackedChangeData;
+    }
+    /**
+     * Contains a collection of {@link Word.TrackedChange} objects.
+     *
+     * @remarks
+     * [Api set: WordApi 1.6]
+     */
+    class TrackedChangeCollection extends OfficeExtension.ClientObject {
+        /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
+        context: RequestContext;
+        /** Gets the loaded child items in this collection. */
+        readonly items: Word.TrackedChange[];
+        /**
+         * Accepts all the tracked changes in the collection.
+         *
+         * @remarks
+         * [Api set: WordApi 1.6]
+         */
+        acceptAll(): void;
+        /**
+         * Gets the first TrackedChange in this collection. Throws an `ItemNotFound` error if this collection is empty.
+         *
+         * @remarks
+         * [Api set: WordApi 1.6]
+         */
+        getFirst(): Word.TrackedChange;
+        /**
+         * Gets the first TrackedChange in this collection. If this collection is empty, then this method will return an object with its `isNullObject` property set to `true`. For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+         *
+         * @remarks
+         * [Api set: WordApi 1.6]
+         */
+        getFirstOrNullObject(): Word.TrackedChange;
+        /**
+         * Rejects all the tracked changes in the collection.
+         *
+         * @remarks
+         * [Api set: WordApi 1.6]
+         */
+        rejectAll(): void;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param options Provides options for which properties of the object to load.
+         */
+        load(options?: Word.Interfaces.TrackedChangeCollectionLoadOptions & Word.Interfaces.CollectionLoadOptions): Word.TrackedChangeCollection;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): Word.TrackedChangeCollection;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: OfficeExtension.LoadOption): Word.TrackedChangeCollection;
+        /**
+         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for {@link https://learn.microsoft.com/javascript/api/office/officeextension.clientrequestcontext#office-officeextension-clientrequestcontext-trackedobjects-member | context.trackedObjects.add(thisObject)}. If you're using this object across `.sync` calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you need to add the object to the tracked object collection when the object was first created. If this object is part of a collection, you should also track the parent collection.
+         */
+        track(): Word.TrackedChangeCollection;
+        /**
+         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for {@link https://learn.microsoft.com/javascript/api/office/officeextension.clientrequestcontext#office-officeextension-clientrequestcontext-trackedobjects-member | context.trackedObjects.remove(thisObject)}. Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You will need to call `context.sync()` before the memory release takes effect.
+         */
+        untrack(): Word.TrackedChangeCollection;
+        /**
+        * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
+        * Whereas the original `Word.TrackedChangeCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.TrackedChangeCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
+        */
+        toJSON(): Word.Interfaces.TrackedChangeCollectionData;
+    }
+    /**
      * ChangeTracking mode.
      *
      * @remarks
@@ -91359,6 +91831,38 @@ declare namespace Word {
         deleted = "Deleted",
     }
     /**
+     * TrackedChange type.
+     *
+     * @remarks
+     * [Api set: WordApi 1.6]
+     */
+    enum TrackedChangeType {
+        /**
+         * No revision.
+         * @remarks
+         * [Api set: WordApi 1.6]
+         */
+        none = "None",
+        /**
+         * Add change.
+         * @remarks
+         * [Api set: WordApi 1.6]
+         */
+        added = "Added",
+        /**
+         * Delete change.
+         * @remarks
+         * [Api set: WordApi 1.6]
+         */
+        deleted = "Deleted",
+        /**
+         * Format change.
+         * @remarks
+         * [Api set: WordApi 1.6]
+         */
+        formatted = "Formatted",
+    }
+    /**
      * Note item type
      *
      * @remarks
@@ -91419,6 +91923,24 @@ declare namespace Word {
          * [Api set: WordApi 1.5]
          */
         contentControlExited = "ContentControlExited",
+        /**
+         * Represents that one or more new paragraphs were added.
+         * @remarks
+         * [Api set: WordApi 1.6]
+         */
+        paragraphAdded = "ParagraphAdded",
+        /**
+         * Represents that one or more paragraphs were changed.
+         * @remarks
+         * [Api set: WordApi 1.6]
+         */
+        paragraphChanged = "ParagraphChanged",
+        /**
+         * Represents that one or more paragraphs were deleted.
+         * @remarks
+         * [Api set: WordApi 1.6]
+         */
+        paragraphDeleted = "ParagraphDeleted",
     }
     /**
      * An enum that specifies an event's source. It can be local or remote (through coauthoring).
@@ -91451,7 +91973,7 @@ declare namespace Word {
          * @remarks
          * [Api set: WordApi 1.5]
          */
-        eventType: Word.EventType | "ContentControlDeleted" | "ContentControlSelectionChanged" | "ContentControlDataChanged" | "ContentControlAdded" | "ContentControlEntered" | "ContentControlExited";
+        eventType: Word.EventType | "ContentControlDeleted" | "ContentControlSelectionChanged" | "ContentControlDataChanged" | "ContentControlAdded" | "ContentControlEntered" | "ContentControlExited" | "ParagraphAdded" | "ParagraphChanged" | "ParagraphDeleted";
         /**
          * Gets the content control IDs.
          *
@@ -91480,7 +92002,7 @@ declare namespace Word {
          * @remarks
          * [Api set: WordApi 1.5]
          */
-        eventType: Word.EventType | "ContentControlDeleted" | "ContentControlSelectionChanged" | "ContentControlDataChanged" | "ContentControlAdded" | "ContentControlEntered" | "ContentControlExited";
+        eventType: Word.EventType | "ContentControlDeleted" | "ContentControlSelectionChanged" | "ContentControlDataChanged" | "ContentControlAdded" | "ContentControlEntered" | "ContentControlExited" | "ParagraphAdded" | "ParagraphChanged" | "ParagraphDeleted";
         /**
          * Gets the content control IDs.
          *
@@ -91509,7 +92031,7 @@ declare namespace Word {
          * @remarks
          * [Api set: WordApi 1.5]
          */
-        eventType: Word.EventType | "ContentControlDeleted" | "ContentControlSelectionChanged" | "ContentControlDataChanged" | "ContentControlAdded" | "ContentControlEntered" | "ContentControlExited";
+        eventType: Word.EventType | "ContentControlDeleted" | "ContentControlSelectionChanged" | "ContentControlDataChanged" | "ContentControlAdded" | "ContentControlEntered" | "ContentControlExited" | "ParagraphAdded" | "ParagraphChanged" | "ParagraphDeleted";
         /**
          * Gets the content control IDs.
          *
@@ -91538,7 +92060,7 @@ declare namespace Word {
          * @remarks
          * [Api set: WordApi 1.5]
          */
-        eventType: Word.EventType | "ContentControlDeleted" | "ContentControlSelectionChanged" | "ContentControlDataChanged" | "ContentControlAdded" | "ContentControlEntered" | "ContentControlExited";
+        eventType: Word.EventType | "ContentControlDeleted" | "ContentControlSelectionChanged" | "ContentControlDataChanged" | "ContentControlAdded" | "ContentControlEntered" | "ContentControlExited" | "ParagraphAdded" | "ParagraphChanged" | "ParagraphDeleted";
         /**
          * Gets the content control IDs.
          *
@@ -91567,7 +92089,7 @@ declare namespace Word {
          * @remarks
          * [Api set: WordApi 1.5]
          */
-        eventType: Word.EventType | "ContentControlDeleted" | "ContentControlSelectionChanged" | "ContentControlDataChanged" | "ContentControlAdded" | "ContentControlEntered" | "ContentControlExited";
+        eventType: Word.EventType | "ContentControlDeleted" | "ContentControlSelectionChanged" | "ContentControlDataChanged" | "ContentControlAdded" | "ContentControlEntered" | "ContentControlExited" | "ParagraphAdded" | "ParagraphChanged" | "ParagraphDeleted";
         /**
          * Gets the content control IDs.
          *
@@ -91596,7 +92118,7 @@ declare namespace Word {
          * @remarks
          * [Api set: WordApi 1.5]
          */
-        eventType: Word.EventType | "ContentControlDeleted" | "ContentControlSelectionChanged" | "ContentControlDataChanged" | "ContentControlAdded" | "ContentControlEntered" | "ContentControlExited";
+        eventType: Word.EventType | "ContentControlDeleted" | "ContentControlSelectionChanged" | "ContentControlDataChanged" | "ContentControlAdded" | "ContentControlEntered" | "ContentControlExited" | "ParagraphAdded" | "ParagraphChanged" | "ParagraphDeleted";
         /**
          * Gets the content control IDs.
          *
@@ -91611,6 +92133,93 @@ declare namespace Word {
          * [Api set: WordApi 1.5]
          */
         source: Word.EventSource | "Local" | "Remote";
+    }
+    /**
+     * Provides information about the paragraphs that raised the paragraphAdded event.
+     *
+     * @remarks
+     * [Api set: WordApi 1.6]
+     */
+    interface ParagraphAddedEventArgs {
+        /**
+         * The source of the event. It can be local or remote (through coauthoring).
+         *
+         * @remarks
+         * [Api set: WordApi 1.6]
+         */
+        source: Word.EventSource | "Local" | "Remote";
+        /**
+         * The event type. See Word.EventType for details.
+         *
+         * @remarks
+         * [Api set: WordApi 1.6]
+         */
+        type: Word.EventType | "ContentControlDeleted" | "ContentControlSelectionChanged" | "ContentControlDataChanged" | "ContentControlAdded" | "ContentControlEntered" | "ContentControlExited" | "ParagraphAdded" | "ParagraphChanged" | "ParagraphDeleted";
+        /**
+         * Gets the unique IDs of the involved paragraphs. IDs are in standard 8-4-4-4-12 GUID format without curly braces and differ across sessions and coauthors.
+         *
+         * @remarks
+         * [Api set: WordApi 1.6]
+         */
+        uniqueLocalIds: string[];
+    }
+    /**
+     * Provides information about the paragraphs that raised the paragraphChanged event.
+     *
+     * @remarks
+     * [Api set: WordApi 1.6]
+     */
+    interface ParagraphChangedEventArgs {
+        /**
+         * The source of the event. It can be local or remote (through coauthoring).
+         *
+         * @remarks
+         * [Api set: WordApi 1.6]
+         */
+        source: Word.EventSource | "Local" | "Remote";
+        /**
+         * The event type. See Word.EventType for details.
+         *
+         * @remarks
+         * [Api set: WordApi 1.6]
+         */
+        type: Word.EventType | "ContentControlDeleted" | "ContentControlSelectionChanged" | "ContentControlDataChanged" | "ContentControlAdded" | "ContentControlEntered" | "ContentControlExited" | "ParagraphAdded" | "ParagraphChanged" | "ParagraphDeleted";
+        /**
+         * Gets the unique IDs of the involved paragraphs. IDs are in standard 8-4-4-4-12 GUID format without curly braces and differ across sessions and coauthors.
+         *
+         * @remarks
+         * [Api set: WordApi 1.6]
+         */
+        uniqueLocalIds: string[];
+    }
+    /**
+     * Provides information about the paragraphs that raised the paragraphDeleted event.
+     *
+     * @remarks
+     * [Api set: WordApi 1.6]
+     */
+    interface ParagraphDeletedEventArgs {
+        /**
+         * The source of the event. It can be local or remote (through coauthoring).
+         *
+         * @remarks
+         * [Api set: WordApi 1.6]
+         */
+        source: Word.EventSource | "Local" | "Remote";
+        /**
+         * The event type. See Word.EventType for details.
+         *
+         * @remarks
+         * [Api set: WordApi 1.6]
+         */
+        type: Word.EventType | "ContentControlDeleted" | "ContentControlSelectionChanged" | "ContentControlDataChanged" | "ContentControlAdded" | "ContentControlEntered" | "ContentControlExited" | "ParagraphAdded" | "ParagraphChanged" | "ParagraphDeleted";
+        /**
+         * Gets the unique IDs of the involved paragraphs. IDs are in standard 8-4-4-4-12 GUID format without curly braces and differ across sessions and coauthors.
+         *
+         * @remarks
+         * [Api set: WordApi 1.6]
+         */
+        uniqueLocalIds: string[];
     }
     /**
      * Specifies supported content control types and subtypes.
@@ -91731,7 +92340,7 @@ declare namespace Word {
          */
         tags = "Tags",
         /**
-         * Represents a content control that is not shown.
+         * Represents a content control that isn't shown.
          * @remarks
          * [Api set: WordApi 1.1]
          */
@@ -92159,13 +92768,13 @@ declare namespace Word {
          */
         equal = "Equal",
         /**
-         * Indicates that this instance contains the range and that it shares the same start character. The range does not share the same end character as this instance.
+         * Indicates that this instance contains the range and that it shares the same start character. The range doesn't share the same end character as this instance.
          * @remarks
          * [Api set: WordApi 1.3]
          */
         containsStart = "ContainsStart",
         /**
-         * Indicates that this instance contains the range and that it shares the same end character. The range does not share the same start character as this instance.
+         * Indicates that this instance contains the range and that it shares the same end character. The range doesn't share the same start character as this instance.
          * @remarks
          * [Api set: WordApi 1.3]
          */
@@ -92177,19 +92786,19 @@ declare namespace Word {
          */
         contains = "Contains",
         /**
-         * Indicates that this instance is inside the range and that it shares the same start character. The range does not share the same end character as this instance.
+         * Indicates that this instance is inside the range and that it shares the same start character. The range doesn't share the same end character as this instance.
          * @remarks
          * [Api set: WordApi 1.3]
          */
         insideStart = "InsideStart",
         /**
-         * Indicates that this instance is inside the range and that it shares the same end character. The range does not share the same start character as this instance.
+         * Indicates that this instance is inside the range and that it shares the same end character. The range doesn't share the same start character as this instance.
          * @remarks
          * [Api set: WordApi 1.3]
          */
         insideEnd = "InsideEnd",
         /**
-         * Indicates that this instance is inside the range. The range does not share the same start and end characters as this instance.
+         * Indicates that this instance is inside the range. The range doesn't share the same start and end characters as this instance.
          * @remarks
          * [Api set: WordApi 1.3]
          */
@@ -92201,7 +92810,7 @@ declare namespace Word {
          */
         adjacentBefore = "AdjacentBefore",
         /**
-         * Indicates that this instance starts before the range and overlaps the range’s first character.
+         * Indicates that this instance starts before the range and overlaps the range's first character.
          * @remarks
          * [Api set: WordApi 1.3]
          */
@@ -92561,10 +93170,10 @@ declare namespace Word {
     /**
      * Represents the built-in style in a Word document.
      *
-     * Important: This enum was renamed from `Style` to `BuiltInStyleName` in WordApi 1.5.
-     *
      * @remarks
      * [Api set: WordApi 1.3]
+     *
+     * Important: This enum was renamed from `Style` to `BuiltInStyleName` in WordApi 1.5.
      */
     enum BuiltInStyleName {
         /**
@@ -93454,7 +94063,7 @@ declare namespace Word {
      */
     enum CloseBehavior {
         /**
-         * Save the changes before closing the document.
+         * Saves the changes before closing the document.
          * @remarks
          * [Api set: WordApi 1.5]
          */
@@ -94174,7 +94783,7 @@ declare namespace Word {
              */
             strikeThrough?: boolean;
             /**
-             * Specifies a value that indicates the comment text's underline type. 'None' if the comment text is not underlined.
+             * Specifies a value that indicates the comment text's underline type. 'None' if the comment text isn't underlined.
              *
              * @remarks
              * [Api set: WordApi 1.4]
@@ -94247,7 +94856,9 @@ declare namespace Word {
              */
             color?: string;
             /**
-             * Specifies the placeholder text of the content control. Dimmed text will be displayed when the content control is empty. **Note**: The set operation for this property is not supported in Word on the web.
+             * Specifies the placeholder text of the content control. Dimmed text will be displayed when the content control is empty.
+                        
+                        Note: The set operation for this property isn't supported in Word on the web.
              *
              * @remarks
              * [Api set: WordApi 1.1]
@@ -94436,6 +95047,8 @@ declare namespace Word {
              *
              * @remarks
              * [Api set: WordApi 1.4]
+             *
+             * Note: The ability to set the code was introduced in WordApi 1.5.
              */
             code?: string;
             /**
@@ -94530,7 +95143,7 @@ declare namespace Word {
              */
             superscript?: boolean;
             /**
-             * Specifies a value that indicates the font's underline type. 'None' if the font is not underlined.
+             * Specifies a value that indicates the font's underline type. 'None' if the font isn't underlined.
              *
              * @remarks
              * [Api set: WordApi 1.1]
@@ -94631,7 +95244,7 @@ declare namespace Word {
             */
             font?: Word.Interfaces.FontUpdateData;
             /**
-            * Gets the ListItem for the paragraph. Throws an `ItemNotFound` error if the paragraph is not part of a list.
+            * Gets the ListItem for the paragraph. Throws an `ItemNotFound` error if the paragraph isn't part of a list.
             *
             * @remarks
             * [Api set: WordApi 1.3]
@@ -94924,7 +95537,7 @@ declare namespace Word {
         /** An interface for updating data on the Section object, for use in `section.set({ ... })`. */
         interface SectionUpdateData {
             /**
-            * Gets the body object of the section. This does not include the header/footer and other section metadata.
+            * Gets the body object of the section. This doesn't include the header/footer and other section metadata.
             *
             * @remarks
             * [Api set: WordApi 1.1]
@@ -94970,6 +95583,38 @@ declare namespace Word {
             */
             paragraphFormat?: Word.Interfaces.ParagraphFormatUpdateData;
             /**
+            * Gets a Shading object that represents the shading for the specified style. Not applicable to List style.
+            *
+            * @remarks
+            * [Api set: WordApi 1.6]
+            */
+            shading?: Word.Interfaces.ShadingUpdateData;
+            /**
+            * Gets a TableStyle object representing Style properties that can be applied to a table.
+            *
+            * @remarks
+            * [Api set: WordApi 1.6]
+            */
+            tableStyle?: Word.Interfaces.TableStyleUpdateData;
+            /**
+             * Specifies the name of an existing style to use as the base formatting of another style.
+             *
+             * @remarks
+             * [Api set: WordApi 1.5]
+             *
+             * Note: The ability to set `baseStyle` was introduced in WordApi 1.6.
+             */
+            baseStyle?: string;
+            /**
+             * Specifies the name of the style to be applied automatically to a new paragraph that is inserted after a paragraph formatted with the specified style.
+             *
+             * @remarks
+             * [Api set: WordApi 1.5]
+             *
+             * Note: The ability to set `nextParagraphStyle` was introduced in WordApi 1.6.
+             */
+            nextParagraphStyle?: string;
+            /**
              * Specifies the priority.
              *
              * @remarks
@@ -94997,6 +95642,16 @@ declare namespace Word {
              * [Api set: WordApi 1.5]
              */
             visibility?: boolean;
+        }
+        /** An interface for updating data on the Shading object, for use in `shading.set({ ... })`. */
+        interface ShadingUpdateData {
+            /**
+             * Specifies the color for the background of the object. You can provide the value in the '#RRGGBB' format or the color name.
+             *
+             * @remarks
+             * [Api set: WordApi 1.6]
+             */
+            backgroundPatternColor?: string;
         }
         /** An interface for updating data on the Table object, for use in `table.set({ ... })`. */
         interface TableUpdateData {
@@ -95105,6 +95760,44 @@ declare namespace Word {
              * [Api set: WordApi 1.3]
              */
             width?: number;
+        }
+        /** An interface for updating data on the TableStyle object, for use in `tableStyle.set({ ... })`. */
+        interface TableStyleUpdateData {
+            /**
+             * Specifies the amount of space to add between the contents and the bottom borders of the cells.
+             *
+             * @remarks
+             * [Api set: WordApi 1.6]
+             */
+            bottomCellMargin?: number;
+            /**
+             * Specifies the spacing (in points) between the cells in a table style.
+             *
+             * @remarks
+             * [Api set: WordApi 1.6]
+             */
+            cellSpacing?: number;
+            /**
+             * Specifies the amount of space to add between the contents and the left borders of the cells.
+             *
+             * @remarks
+             * [Api set: WordApi 1.6]
+             */
+            leftCellMargin?: number;
+            /**
+             * Specifies the amount of space to add between the contents and the right borders of the cells.
+             *
+             * @remarks
+             * [Api set: WordApi 1.6]
+             */
+            rightCellMargin?: number;
+            /**
+             * Specifies the amount of space to add between the contents and the top borders of the cells.
+             *
+             * @remarks
+             * [Api set: WordApi 1.6]
+             */
+            topCellMargin?: number;
         }
         /** An interface for updating data on the TableCollection object, for use in `tableCollection.set({ ... })`. */
         interface TableCollectionUpdateData {
@@ -95232,6 +95925,10 @@ declare namespace Word {
              */
             width?: number;
         }
+        /** An interface for updating data on the TrackedChangeCollection object, for use in `trackedChangeCollection.set({ ... })`. */
+        interface TrackedChangeCollectionUpdateData {
+            items?: Word.Interfaces.TrackedChangeData[];
+        }
         /** An interface describing the data returned by calling `body.toJSON()`. */
         interface BodyData {
             /**
@@ -95256,7 +95953,7 @@ declare namespace Word {
             */
             font?: Word.Interfaces.FontData;
             /**
-            * Gets the collection of InlinePicture objects in the body. The collection does not include floating images.
+            * Gets the collection of InlinePicture objects in the body. The collection doesn't include floating images.
             *
             * @remarks
             * [Api set: WordApi 1.1]
@@ -95270,10 +95967,12 @@ declare namespace Word {
             */
             lists?: Word.Interfaces.ListData[];
             /**
-            * Gets the collection of paragraph objects in the body. **Important**: Paragraphs in tables are not returned for requirement sets 1.1 and 1.2. From requirement set 1.3, paragraphs in tables are also returned.
+            * Gets the collection of paragraph objects in the body.
             *
             * @remarks
             * [Api set: WordApi 1.1]
+            *
+            * Important: Paragraphs in tables aren't returned for requirement sets 1.1 and 1.2. From requirement set 1.3, paragraphs in tables are also returned.
             */
             paragraphs?: Word.Interfaces.ParagraphData[];
             /**
@@ -95420,7 +96119,7 @@ declare namespace Word {
              */
             text?: string;
             /**
-             * Specifies a value that indicates the comment text's underline type. 'None' if the comment text is not underlined.
+             * Specifies a value that indicates the comment text's underline type. 'None' if the comment text isn't underlined.
              *
              * @remarks
              * [Api set: WordApi 1.4]
@@ -95507,7 +96206,7 @@ declare namespace Word {
             */
             font?: Word.Interfaces.FontData;
             /**
-            * Gets the collection of InlinePicture objects in the content control. The collection does not include floating images.
+            * Gets the collection of InlinePicture objects in the content control. The collection doesn't include floating images.
             *
             * @remarks
             * [Api set: WordApi 1.1]
@@ -95521,10 +96220,12 @@ declare namespace Word {
             */
             lists?: Word.Interfaces.ListData[];
             /**
-            * Gets the collection of paragraph objects in the content control. **Important**: For requirement sets 1.1 and 1.2, paragraphs in tables wholly contained within this content control are not returned. From requirement set 1.3, paragraphs in such tables are also returned.
+            * Gets the collection of paragraph objects in the content control.
             *
             * @remarks
             * [Api set: WordApi 1.1]
+            *
+            * Important: For requirement sets 1.1 and 1.2, paragraphs in tables wholly contained within this content control aren't returned. From requirement set 1.3, paragraphs in such tables are also returned.
             */
             paragraphs?: Word.Interfaces.ParagraphData[];
             /**
@@ -95570,7 +96271,9 @@ declare namespace Word {
              */
             id?: number;
             /**
-             * Specifies the placeholder text of the content control. Dimmed text will be displayed when the content control is empty. **Note**: The set operation for this property is not supported in Word on the web.
+             * Specifies the placeholder text of the content control. Dimmed text will be displayed when the content control is empty.
+                        
+                        Note: The set operation for this property isn't supported in Word on the web.
              *
              * @remarks
              * [Api set: WordApi 1.1]
@@ -96054,7 +96757,7 @@ declare namespace Word {
              */
             superscript?: boolean;
             /**
-             * Specifies a value that indicates the font's underline type. 'None' if the font is not underlined.
+             * Specifies a value that indicates the font's underline type. 'None' if the font isn't underlined.
              *
              * @remarks
              * [Api set: WordApi 1.1]
@@ -96214,14 +96917,14 @@ declare namespace Word {
             */
             font?: Word.Interfaces.FontData;
             /**
-            * Gets the collection of InlinePicture objects in the paragraph. The collection does not include floating images.
+            * Gets the collection of InlinePicture objects in the paragraph. The collection doesn't include floating images.
             *
             * @remarks
             * [Api set: WordApi 1.1]
             */
             inlinePictures?: Word.Interfaces.InlinePictureData[];
             /**
-            * Gets the ListItem for the paragraph. Throws an `ItemNotFound` error if the paragraph is not part of a list.
+            * Gets the ListItem for the paragraph. Throws an `ItemNotFound` error if the paragraph isn't part of a list.
             *
             * @remarks
             * [Api set: WordApi 1.3]
@@ -96333,7 +97036,7 @@ declare namespace Word {
              */
             styleBuiltIn?: Word.BuiltInStyleName | "Other" | "Normal" | "Heading1" | "Heading2" | "Heading3" | "Heading4" | "Heading5" | "Heading6" | "Heading7" | "Heading8" | "Heading9" | "Toc1" | "Toc2" | "Toc3" | "Toc4" | "Toc5" | "Toc6" | "Toc7" | "Toc8" | "Toc9" | "FootnoteText" | "Header" | "Footer" | "Caption" | "FootnoteReference" | "EndnoteReference" | "EndnoteText" | "Title" | "Subtitle" | "Hyperlink" | "Strong" | "Emphasis" | "NoSpacing" | "ListParagraph" | "Quote" | "IntenseQuote" | "SubtleEmphasis" | "IntenseEmphasis" | "SubtleReference" | "IntenseReference" | "BookTitle" | "Bibliography" | "TocHeading" | "TableGrid" | "PlainTable1" | "PlainTable2" | "PlainTable3" | "PlainTable4" | "PlainTable5" | "TableGridLight" | "GridTable1Light" | "GridTable1Light_Accent1" | "GridTable1Light_Accent2" | "GridTable1Light_Accent3" | "GridTable1Light_Accent4" | "GridTable1Light_Accent5" | "GridTable1Light_Accent6" | "GridTable2" | "GridTable2_Accent1" | "GridTable2_Accent2" | "GridTable2_Accent3" | "GridTable2_Accent4" | "GridTable2_Accent5" | "GridTable2_Accent6" | "GridTable3" | "GridTable3_Accent1" | "GridTable3_Accent2" | "GridTable3_Accent3" | "GridTable3_Accent4" | "GridTable3_Accent5" | "GridTable3_Accent6" | "GridTable4" | "GridTable4_Accent1" | "GridTable4_Accent2" | "GridTable4_Accent3" | "GridTable4_Accent4" | "GridTable4_Accent5" | "GridTable4_Accent6" | "GridTable5Dark" | "GridTable5Dark_Accent1" | "GridTable5Dark_Accent2" | "GridTable5Dark_Accent3" | "GridTable5Dark_Accent4" | "GridTable5Dark_Accent5" | "GridTable5Dark_Accent6" | "GridTable6Colorful" | "GridTable6Colorful_Accent1" | "GridTable6Colorful_Accent2" | "GridTable6Colorful_Accent3" | "GridTable6Colorful_Accent4" | "GridTable6Colorful_Accent5" | "GridTable6Colorful_Accent6" | "GridTable7Colorful" | "GridTable7Colorful_Accent1" | "GridTable7Colorful_Accent2" | "GridTable7Colorful_Accent3" | "GridTable7Colorful_Accent4" | "GridTable7Colorful_Accent5" | "GridTable7Colorful_Accent6" | "ListTable1Light" | "ListTable1Light_Accent1" | "ListTable1Light_Accent2" | "ListTable1Light_Accent3" | "ListTable1Light_Accent4" | "ListTable1Light_Accent5" | "ListTable1Light_Accent6" | "ListTable2" | "ListTable2_Accent1" | "ListTable2_Accent2" | "ListTable2_Accent3" | "ListTable2_Accent4" | "ListTable2_Accent5" | "ListTable2_Accent6" | "ListTable3" | "ListTable3_Accent1" | "ListTable3_Accent2" | "ListTable3_Accent3" | "ListTable3_Accent4" | "ListTable3_Accent5" | "ListTable3_Accent6" | "ListTable4" | "ListTable4_Accent1" | "ListTable4_Accent2" | "ListTable4_Accent3" | "ListTable4_Accent4" | "ListTable4_Accent5" | "ListTable4_Accent6" | "ListTable5Dark" | "ListTable5Dark_Accent1" | "ListTable5Dark_Accent2" | "ListTable5Dark_Accent3" | "ListTable5Dark_Accent4" | "ListTable5Dark_Accent5" | "ListTable5Dark_Accent6" | "ListTable6Colorful" | "ListTable6Colorful_Accent1" | "ListTable6Colorful_Accent2" | "ListTable6Colorful_Accent3" | "ListTable6Colorful_Accent4" | "ListTable6Colorful_Accent5" | "ListTable6Colorful_Accent6" | "ListTable7Colorful" | "ListTable7Colorful_Accent1" | "ListTable7Colorful_Accent2" | "ListTable7Colorful_Accent3" | "ListTable7Colorful_Accent4" | "ListTable7Colorful_Accent5" | "ListTable7Colorful_Accent6";
             /**
-             * Gets the level of the paragraph's table. It returns 0 if the paragraph is not in a table.
+             * Gets the level of the paragraph's table. It returns 0 if the paragraph isn't in a table.
              *
              * @remarks
              * [Api set: WordApi 1.3]
@@ -96346,6 +97049,13 @@ declare namespace Word {
              * [Api set: WordApi 1.1]
              */
             text?: string;
+            /**
+             * Gets a string that represents the paragraph identifier in the current session. ID is in standard 8-4-4-4-12 GUID format without curly braces and differs across sessions and coauthors.
+             *
+             * @remarks
+             * [Api set: WordApi 1.6]
+             */
+            uniqueLocalId?: string;
         }
         /** An interface describing the data returned by calling `paragraphCollection.toJSON()`. */
         interface ParagraphCollectionData {
@@ -96570,7 +97280,7 @@ declare namespace Word {
         /** An interface describing the data returned by calling `section.toJSON()`. */
         interface SectionData {
             /**
-            * Gets the body object of the section. This does not include the header/footer and other section metadata.
+            * Gets the body object of the section. This doesn't include the header/footer and other section metadata.
             *
             * @remarks
             * [Api set: WordApi 1.1]
@@ -96623,10 +97333,26 @@ declare namespace Word {
             */
             paragraphFormat?: Word.Interfaces.ParagraphFormatData;
             /**
-             * Gets the name of an existing style to use as the base formatting of another style.
+            * Gets a Shading object that represents the shading for the specified style. Not applicable to List style.
+            *
+            * @remarks
+            * [Api set: WordApi 1.6]
+            */
+            shading?: Word.Interfaces.ShadingData;
+            /**
+            * Gets a TableStyle object representing Style properties that can be applied to a table.
+            *
+            * @remarks
+            * [Api set: WordApi 1.6]
+            */
+            tableStyle?: Word.Interfaces.TableStyleData;
+            /**
+             * Specifies the name of an existing style to use as the base formatting of another style.
              *
              * @remarks
              * [Api set: WordApi 1.5]
+             *
+             * Note: The ability to set `baseStyle` was introduced in WordApi 1.6.
              */
             baseStyle?: string;
             /**
@@ -96658,10 +97384,12 @@ declare namespace Word {
              */
             nameLocal?: string;
             /**
-             * Gets the name of the style to be applied automatically to a new paragraph that is inserted after a paragraph formatted with the specified style.
+             * Specifies the name of the style to be applied automatically to a new paragraph that is inserted after a paragraph formatted with the specified style.
              *
              * @remarks
              * [Api set: WordApi 1.5]
+             *
+             * Note: The ability to set `nextParagraphStyle` was introduced in WordApi 1.6.
              */
             nextParagraphStyle?: string;
             /**
@@ -96699,6 +97427,16 @@ declare namespace Word {
              * [Api set: WordApi 1.5]
              */
             visibility?: boolean;
+        }
+        /** An interface describing the data returned by calling `shading.toJSON()`. */
+        interface ShadingData {
+            /**
+             * Specifies the color for the background of the object. You can provide the value in the '#RRGGBB' format or the color name.
+             *
+             * @remarks
+             * [Api set: WordApi 1.6]
+             */
+            backgroundPatternColor?: string;
         }
         /** An interface describing the data returned by calling `table.toJSON()`. */
         interface TableData {
@@ -96849,6 +97587,44 @@ declare namespace Word {
              * [Api set: WordApi 1.3]
              */
             width?: number;
+        }
+        /** An interface describing the data returned by calling `tableStyle.toJSON()`. */
+        interface TableStyleData {
+            /**
+             * Specifies the amount of space to add between the contents and the bottom borders of the cells.
+             *
+             * @remarks
+             * [Api set: WordApi 1.6]
+             */
+            bottomCellMargin?: number;
+            /**
+             * Specifies the spacing (in points) between the cells in a table style.
+             *
+             * @remarks
+             * [Api set: WordApi 1.6]
+             */
+            cellSpacing?: number;
+            /**
+             * Specifies the amount of space to add between the contents and the left borders of the cells.
+             *
+             * @remarks
+             * [Api set: WordApi 1.6]
+             */
+            leftCellMargin?: number;
+            /**
+             * Specifies the amount of space to add between the contents and the right borders of the cells.
+             *
+             * @remarks
+             * [Api set: WordApi 1.6]
+             */
+            rightCellMargin?: number;
+            /**
+             * Specifies the amount of space to add between the contents and the top borders of the cells.
+             *
+             * @remarks
+             * [Api set: WordApi 1.6]
+             */
+            topCellMargin?: number;
         }
         /** An interface describing the data returned by calling `tableCollection.toJSON()`. */
         interface TableCollectionData {
@@ -97031,6 +97807,41 @@ declare namespace Word {
              * [Api set: WordApi 1.3]
              */
             width?: number;
+        }
+        /** An interface describing the data returned by calling `trackedChange.toJSON()`. */
+        interface TrackedChangeData {
+            /**
+             * Gets the author of the tracked change.
+             *
+             * @remarks
+             * [Api set: WordApi 1.6]
+             */
+            author?: string;
+            /**
+             * Gets the date of the tracked change.
+             *
+             * @remarks
+             * [Api set: WordApi 1.6]
+             */
+            date?: Date;
+            /**
+             * Gets the text of the tracked change.
+             *
+             * @remarks
+             * [Api set: WordApi 1.6]
+             */
+            text?: string;
+            /**
+             * Gets the type of the tracked change.
+             *
+             * @remarks
+             * [Api set: WordApi 1.6]
+             */
+            type?: Word.TrackedChangeType | "None" | "Added" | "Deleted" | "Formatted";
+        }
+        /** An interface describing the data returned by calling `trackedChangeCollection.toJSON()`. */
+        interface TrackedChangeCollectionData {
+            items?: Word.Interfaces.TrackedChangeData[];
         }
         /**
          * Represents the body of a document or a section.
@@ -97295,7 +98106,7 @@ declare namespace Word {
              */
             text?: boolean;
             /**
-             * Specifies a value that indicates the comment text's underline type. 'None' if the comment text is not underlined.
+             * Specifies a value that indicates the comment text's underline type. 'None' if the comment text isn't underlined.
              *
              * @remarks
              * [Api set: WordApi 1.4]
@@ -97464,14 +98275,14 @@ declare namespace Word {
             */
             parentContentControlOrNullObject?: Word.Interfaces.ContentControlLoadOptions;
             /**
-            * Gets the table that contains the content control. Throws an `ItemNotFound` error if it is not contained in a table.
+            * Gets the table that contains the content control. Throws an `ItemNotFound` error if it isn't contained in a table.
             *
             * @remarks
             * [Api set: WordApi 1.3]
             */
             parentTable?: Word.Interfaces.TableLoadOptions;
             /**
-            * Gets the table cell that contains the content control. Throws an `ItemNotFound` error if it is not contained in a table cell.
+            * Gets the table cell that contains the content control. Throws an `ItemNotFound` error if it isn't contained in a table cell.
             *
             * @remarks
             * [Api set: WordApi 1.3]
@@ -97527,7 +98338,9 @@ declare namespace Word {
              */
             id?: boolean;
             /**
-             * Specifies the placeholder text of the content control. Dimmed text will be displayed when the content control is empty. **Note**: The set operation for this property is not supported in Word on the web.
+             * Specifies the placeholder text of the content control. Dimmed text will be displayed when the content control is empty.
+                        
+                        Note: The set operation for this property isn't supported in Word on the web.
              *
              * @remarks
              * [Api set: WordApi 1.1]
@@ -97630,14 +98443,14 @@ declare namespace Word {
             */
             parentContentControlOrNullObject?: Word.Interfaces.ContentControlLoadOptions;
             /**
-            * For EACH ITEM in the collection: Gets the table that contains the content control. Throws an `ItemNotFound` error if it is not contained in a table.
+            * For EACH ITEM in the collection: Gets the table that contains the content control. Throws an `ItemNotFound` error if it isn't contained in a table.
             *
             * @remarks
             * [Api set: WordApi 1.3]
             */
             parentTable?: Word.Interfaces.TableLoadOptions;
             /**
-            * For EACH ITEM in the collection: Gets the table cell that contains the content control. Throws an `ItemNotFound` error if it is not contained in a table cell.
+            * For EACH ITEM in the collection: Gets the table cell that contains the content control. Throws an `ItemNotFound` error if it isn't contained in a table cell.
             *
             * @remarks
             * [Api set: WordApi 1.3]
@@ -97693,7 +98506,9 @@ declare namespace Word {
              */
             id?: boolean;
             /**
-             * For EACH ITEM in the collection: Specifies the placeholder text of the content control. Dimmed text will be displayed when the content control is empty. **Note**: The set operation for this property is not supported in Word on the web.
+             * For EACH ITEM in the collection: Specifies the placeholder text of the content control. Dimmed text will be displayed when the content control is empty.
+                        
+                        Note: The set operation for this property isn't supported in Word on the web.
              *
              * @remarks
              * [Api set: WordApi 1.1]
@@ -98137,14 +98952,14 @@ declare namespace Word {
             */
             parentContentControlOrNullObject?: Word.Interfaces.ContentControlLoadOptions;
             /**
-            * Gets the table that contains the field. Throws an `ItemNotFound` error if it is not contained in a table.
+            * Gets the table that contains the field. Throws an `ItemNotFound` error if it isn't contained in a table.
             *
             * @remarks
             * [Api set: WordApi 1.4]
             */
             parentTable?: Word.Interfaces.TableLoadOptions;
             /**
-            * Gets the table cell that contains the field. Throws an `ItemNotFound` error if it is not contained in a table cell.
+            * Gets the table cell that contains the field. Throws an `ItemNotFound` error if it isn't contained in a table cell.
             *
             * @remarks
             * [Api set: WordApi 1.4]
@@ -98242,14 +99057,14 @@ declare namespace Word {
             */
             parentContentControlOrNullObject?: Word.Interfaces.ContentControlLoadOptions;
             /**
-            * For EACH ITEM in the collection: Gets the table that contains the field. Throws an `ItemNotFound` error if it is not contained in a table.
+            * For EACH ITEM in the collection: Gets the table that contains the field. Throws an `ItemNotFound` error if it isn't contained in a table.
             *
             * @remarks
             * [Api set: WordApi 1.4]
             */
             parentTable?: Word.Interfaces.TableLoadOptions;
             /**
-            * For EACH ITEM in the collection: Gets the table cell that contains the field. Throws an `ItemNotFound` error if it is not contained in a table cell.
+            * For EACH ITEM in the collection: Gets the table cell that contains the field. Throws an `ItemNotFound` error if it isn't contained in a table cell.
             *
             * @remarks
             * [Api set: WordApi 1.4]
@@ -98396,7 +99211,7 @@ declare namespace Word {
              */
             superscript?: boolean;
             /**
-             * Specifies a value that indicates the font's underline type. 'None' if the font is not underlined.
+             * Specifies a value that indicates the font's underline type. 'None' if the font isn't underlined.
              *
              * @remarks
              * [Api set: WordApi 1.1]
@@ -98415,53 +99230,53 @@ declare namespace Word {
              */
             $all?: boolean;
             /**
-            * Gets the parent paragraph that contains the inline image.
-            *
-            * @remarks
-            * [Api set: WordApi 1.2]
-            */
+             * Gets the parent paragraph that contains the inline image.
+             *
+             * @remarks
+             * [Api set: WordApi 1.2]
+             */
             paragraph?: Word.Interfaces.ParagraphLoadOptions;
             /**
-            * Gets the content control that contains the inline image. Throws an `ItemNotFound` error if there isn't a parent content control.
-            *
-            * @remarks
-            * [Api set: WordApi 1.1]
-            */
+             * Gets the content control that contains the inline image. Throws an `ItemNotFound` error if there isn't a parent content control.
+             *
+             * @remarks
+             * [Api set: WordApi 1.1]
+             */
             parentContentControl?: Word.Interfaces.ContentControlLoadOptions;
             /**
-            * Gets the content control that contains the inline image. If there isn't a parent content control, then this method will return an object with its `isNullObject` property set to `true`. For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
-            *
-            * @remarks
-            * [Api set: WordApi 1.3]
-            */
+             * Gets the content control that contains the inline image. If there isn't a parent content control, then this method will return an object with its `isNullObject` property set to `true`. For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+             *
+             * @remarks
+             * [Api set: WordApi 1.3]
+             */
             parentContentControlOrNullObject?: Word.Interfaces.ContentControlLoadOptions;
             /**
-            * Gets the table that contains the inline image. Throws an `ItemNotFound` error if it is not contained in a table.
-            *
-            * @remarks
-            * [Api set: WordApi 1.3]
-            */
+             * Gets the table that contains the inline image. Throws an `ItemNotFound` error if it isn't contained in a table.
+             *
+             * @remarks
+             * [Api set: WordApi 1.3]
+             */
             parentTable?: Word.Interfaces.TableLoadOptions;
             /**
-            * Gets the table cell that contains the inline image. Throws an `ItemNotFound` error if it is not contained in a table cell.
-            *
-            * @remarks
-            * [Api set: WordApi 1.3]
-            */
+             * Gets the table cell that contains the inline image. Throws an `ItemNotFound` error if it isn't contained in a table cell.
+             *
+             * @remarks
+             * [Api set: WordApi 1.3]
+             */
             parentTableCell?: Word.Interfaces.TableCellLoadOptions;
             /**
-            * Gets the table cell that contains the inline image. If it isn't contained in a table cell, then this method will return an object with its `isNullObject` property set to `true`. For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
-            *
-            * @remarks
-            * [Api set: WordApi 1.3]
-            */
+             * Gets the table cell that contains the inline image. If it isn't contained in a table cell, then this method will return an object with its `isNullObject` property set to `true`. For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+             *
+             * @remarks
+             * [Api set: WordApi 1.3]
+             */
             parentTableCellOrNullObject?: Word.Interfaces.TableCellLoadOptions;
             /**
-            * Gets the table that contains the inline image. If it isn't contained in a table, then this method will return an object with its `isNullObject` property set to `true`. For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
-            *
-            * @remarks
-            * [Api set: WordApi 1.3]
-            */
+             * Gets the table that contains the inline image. If it isn't contained in a table, then this method will return an object with its `isNullObject` property set to `true`. For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+             *
+             * @remarks
+             * [Api set: WordApi 1.3]
+             */
             parentTableOrNullObject?: Word.Interfaces.TableLoadOptions;
             /**
              * Specifies a string that represents the alternative text associated with the inline image.
@@ -98518,53 +99333,53 @@ declare namespace Word {
              */
             $all?: boolean;
             /**
-            * For EACH ITEM in the collection: Gets the parent paragraph that contains the inline image.
-            *
-            * @remarks
-            * [Api set: WordApi 1.2]
-            */
+             * For EACH ITEM in the collection: Gets the parent paragraph that contains the inline image.
+             *
+             * @remarks
+             * [Api set: WordApi 1.2]
+             */
             paragraph?: Word.Interfaces.ParagraphLoadOptions;
             /**
-            * For EACH ITEM in the collection: Gets the content control that contains the inline image. Throws an `ItemNotFound` error if there isn't a parent content control.
-            *
-            * @remarks
-            * [Api set: WordApi 1.1]
-            */
+             * For EACH ITEM in the collection: Gets the content control that contains the inline image. Throws an `ItemNotFound` error if there isn't a parent content control.
+             *
+             * @remarks
+             * [Api set: WordApi 1.1]
+             */
             parentContentControl?: Word.Interfaces.ContentControlLoadOptions;
             /**
-            * For EACH ITEM in the collection: Gets the content control that contains the inline image. If there isn't a parent content control, then this method will return an object with its `isNullObject` property set to `true`. For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
-            *
-            * @remarks
-            * [Api set: WordApi 1.3]
-            */
+             * For EACH ITEM in the collection: Gets the content control that contains the inline image. If there isn't a parent content control, then this method will return an object with its `isNullObject` property set to `true`. For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+             *
+             * @remarks
+             * [Api set: WordApi 1.3]
+             */
             parentContentControlOrNullObject?: Word.Interfaces.ContentControlLoadOptions;
             /**
-            * For EACH ITEM in the collection: Gets the table that contains the inline image. Throws an `ItemNotFound` error if it is not contained in a table.
-            *
-            * @remarks
-            * [Api set: WordApi 1.3]
-            */
+             * For EACH ITEM in the collection: Gets the table that contains the inline image. Throws an `ItemNotFound` error if it isn't contained in a table.
+             *
+             * @remarks
+             * [Api set: WordApi 1.3]
+             */
             parentTable?: Word.Interfaces.TableLoadOptions;
             /**
-            * For EACH ITEM in the collection: Gets the table cell that contains the inline image. Throws an `ItemNotFound` error if it is not contained in a table cell.
-            *
-            * @remarks
-            * [Api set: WordApi 1.3]
-            */
+             * For EACH ITEM in the collection: Gets the table cell that contains the inline image. Throws an `ItemNotFound` error if it isn't contained in a table cell.
+             *
+             * @remarks
+             * [Api set: WordApi 1.3]
+             */
             parentTableCell?: Word.Interfaces.TableCellLoadOptions;
             /**
-            * For EACH ITEM in the collection: Gets the table cell that contains the inline image. If it isn't contained in a table cell, then this method will return an object with its `isNullObject` property set to `true`. For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
-            *
-            * @remarks
-            * [Api set: WordApi 1.3]
-            */
+             * For EACH ITEM in the collection: Gets the table cell that contains the inline image. If it isn't contained in a table cell, then this method will return an object with its `isNullObject` property set to `true`. For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+             *
+             * @remarks
+             * [Api set: WordApi 1.3]
+             */
             parentTableCellOrNullObject?: Word.Interfaces.TableCellLoadOptions;
             /**
-            * For EACH ITEM in the collection: Gets the table that contains the inline image. If it isn't contained in a table, then this method will return an object with its `isNullObject` property set to `true`. For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
-            *
-            * @remarks
-            * [Api set: WordApi 1.3]
-            */
+             * For EACH ITEM in the collection: Gets the table that contains the inline image. If it isn't contained in a table, then this method will return an object with its `isNullObject` property set to `true`. For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+             *
+             * @remarks
+             * [Api set: WordApi 1.3]
+             */
             parentTableOrNullObject?: Word.Interfaces.TableLoadOptions;
             /**
              * For EACH ITEM in the collection: Specifies a string that represents the alternative text associated with the inline image.
@@ -98786,88 +99601,88 @@ declare namespace Word {
              */
             $all?: boolean;
             /**
-            * Gets the text format of the paragraph. Use this to get and set font name, size, color, and other properties.
-            *
-            * @remarks
-            * [Api set: WordApi 1.1]
-            */
+             * Gets the text format of the paragraph. Use this to get and set font name, size, color, and other properties.
+             *
+             * @remarks
+             * [Api set: WordApi 1.1]
+             */
             font?: Word.Interfaces.FontLoadOptions;
             /**
-            * Gets the List to which this paragraph belongs. Throws an `ItemNotFound` error if the paragraph is not in a list.
-            *
-            * @remarks
-            * [Api set: WordApi 1.3]
-            */
+             * Gets the List to which this paragraph belongs. Throws an `ItemNotFound` error if the paragraph isn't in a list.
+             *
+             * @remarks
+             * [Api set: WordApi 1.3]
+             */
             list?: Word.Interfaces.ListLoadOptions;
             /**
-            * Gets the ListItem for the paragraph. Throws an `ItemNotFound` error if the paragraph is not part of a list.
-            *
-            * @remarks
-            * [Api set: WordApi 1.3]
-            */
+             * Gets the ListItem for the paragraph. Throws an `ItemNotFound` error if the paragraph isn't part of a list.
+             *
+             * @remarks
+             * [Api set: WordApi 1.3]
+             */
             listItem?: Word.Interfaces.ListItemLoadOptions;
             /**
-            * Gets the ListItem for the paragraph. If the paragraph isn't part of a list, then this method will return an object with its `isNullObject` property set to `true`. For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
-            *
-            * @remarks
-            * [Api set: WordApi 1.3]
-            */
+             * Gets the ListItem for the paragraph. If the paragraph isn't part of a list, then this method will return an object with its `isNullObject` property set to `true`. For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+             *
+             * @remarks
+             * [Api set: WordApi 1.3]
+             */
             listItemOrNullObject?: Word.Interfaces.ListItemLoadOptions;
             /**
-            * Gets the List to which this paragraph belongs. If the paragraph isn't in a list, then this method will return an object with its `isNullObject` property set to `true`. For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
-            *
-            * @remarks
-            * [Api set: WordApi 1.3]
-            */
+             * Gets the List to which this paragraph belongs. If the paragraph isn't in a list, then this method will return an object with its `isNullObject` property set to `true`. For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+             *
+             * @remarks
+             * [Api set: WordApi 1.3]
+             */
             listOrNullObject?: Word.Interfaces.ListLoadOptions;
             /**
-            * Gets the parent body of the paragraph.
-            *
-            * @remarks
-            * [Api set: WordApi 1.3]
-            */
+             * Gets the parent body of the paragraph.
+             *
+             * @remarks
+             * [Api set: WordApi 1.3]
+             */
             parentBody?: Word.Interfaces.BodyLoadOptions;
             /**
-            * Gets the content control that contains the paragraph. Throws an `ItemNotFound` error if there isn't a parent content control.
-            *
-            * @remarks
-            * [Api set: WordApi 1.1]
-            */
+             * Gets the content control that contains the paragraph. Throws an `ItemNotFound` error if there isn't a parent content control.
+             *
+             * @remarks
+             * [Api set: WordApi 1.1]
+             */
             parentContentControl?: Word.Interfaces.ContentControlLoadOptions;
             /**
-            * Gets the content control that contains the paragraph. If there isn't a parent content control, then this method will return an object with its `isNullObject` property set to `true`. For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
-            *
-            * @remarks
-            * [Api set: WordApi 1.3]
-            */
+             * Gets the content control that contains the paragraph. If there isn't a parent content control, then this method will return an object with its `isNullObject` property set to `true`. For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+             *
+             * @remarks
+             * [Api set: WordApi 1.3]
+             */
             parentContentControlOrNullObject?: Word.Interfaces.ContentControlLoadOptions;
             /**
-            * Gets the table that contains the paragraph. Throws an `ItemNotFound` error if it is not contained in a table.
-            *
-            * @remarks
-            * [Api set: WordApi 1.3]
-            */
+             * Gets the table that contains the paragraph. Throws an `ItemNotFound` error if it isn't contained in a table.
+             *
+             * @remarks
+             * [Api set: WordApi 1.3]
+             */
             parentTable?: Word.Interfaces.TableLoadOptions;
             /**
-            * Gets the table cell that contains the paragraph. Throws an `ItemNotFound` error if it is not contained in a table cell.
-            *
-            * @remarks
-            * [Api set: WordApi 1.3]
-            */
+             * Gets the table cell that contains the paragraph. Throws an `ItemNotFound` error if it isn't contained in a table cell.
+             *
+             * @remarks
+             * [Api set: WordApi 1.3]
+             */
             parentTableCell?: Word.Interfaces.TableCellLoadOptions;
             /**
-            * Gets the table cell that contains the paragraph. If it isn't contained in a table cell, then this method will return an object with its `isNullObject` property set to `true`. For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
-            *
-            * @remarks
-            * [Api set: WordApi 1.3]
-            */
+             * Gets the table cell that contains the paragraph. If it isn't contained in a table cell, then this method will return an object with its `isNullObject` property set to `true`. For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+             *
+             * @remarks
+             * [Api set: WordApi 1.3]
+             */
             parentTableCellOrNullObject?: Word.Interfaces.TableCellLoadOptions;
             /**
-            * Gets the table that contains the paragraph. If it isn't contained in a table, then this method will return an object with its `isNullObject` property set to `true`. For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
-            *
-            * @remarks
-            * [Api set: WordApi 1.3]
-            */
+             * Gets the table that contains the paragraph. If it isn't contained in a table, then this method will return an object with its `isNullObject` property set to `true`. For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+             *
+             * @remarks
+             * [Api set: WordApi 1.3]
+             */
             parentTableOrNullObject?: Word.Interfaces.TableLoadOptions;
             /**
              * Specifies the alignment for a paragraph. The value can be 'left', 'centered', 'right', or 'justified'.
@@ -98968,7 +99783,7 @@ declare namespace Word {
              */
             styleBuiltIn?: boolean;
             /**
-             * Gets the level of the paragraph's table. It returns 0 if the paragraph is not in a table.
+             * Gets the level of the paragraph's table. It returns 0 if the paragraph isn't in a table.
              *
              * @remarks
              * [Api set: WordApi 1.3]
@@ -98981,6 +99796,13 @@ declare namespace Word {
              * [Api set: WordApi 1.1]
              */
             text?: boolean;
+            /**
+             * Gets a string that represents the paragraph identifier in the current session. ID is in standard 8-4-4-4-12 GUID format without curly braces and differs across sessions and coauthors.
+             *
+             * @remarks
+             * [Api set: WordApi 1.6]
+             */
+            uniqueLocalId?: boolean;
         }
         /**
          * Contains a collection of {@link Word.Paragraph} objects.
@@ -99001,14 +99823,14 @@ declare namespace Word {
             */
             font?: Word.Interfaces.FontLoadOptions;
             /**
-            * For EACH ITEM in the collection: Gets the List to which this paragraph belongs. Throws an `ItemNotFound` error if the paragraph is not in a list.
+            * For EACH ITEM in the collection: Gets the List to which this paragraph belongs. Throws an `ItemNotFound` error if the paragraph isn't in a list.
             *
             * @remarks
             * [Api set: WordApi 1.3]
             */
             list?: Word.Interfaces.ListLoadOptions;
             /**
-            * For EACH ITEM in the collection: Gets the ListItem for the paragraph. Throws an `ItemNotFound` error if the paragraph is not part of a list.
+            * For EACH ITEM in the collection: Gets the ListItem for the paragraph. Throws an `ItemNotFound` error if the paragraph isn't part of a list.
             *
             * @remarks
             * [Api set: WordApi 1.3]
@@ -99050,14 +99872,14 @@ declare namespace Word {
             */
             parentContentControlOrNullObject?: Word.Interfaces.ContentControlLoadOptions;
             /**
-            * For EACH ITEM in the collection: Gets the table that contains the paragraph. Throws an `ItemNotFound` error if it is not contained in a table.
+            * For EACH ITEM in the collection: Gets the table that contains the paragraph. Throws an `ItemNotFound` error if it isn't contained in a table.
             *
             * @remarks
             * [Api set: WordApi 1.3]
             */
             parentTable?: Word.Interfaces.TableLoadOptions;
             /**
-            * For EACH ITEM in the collection: Gets the table cell that contains the paragraph. Throws an `ItemNotFound` error if it is not contained in a table cell.
+            * For EACH ITEM in the collection: Gets the table cell that contains the paragraph. Throws an `ItemNotFound` error if it isn't contained in a table cell.
             *
             * @remarks
             * [Api set: WordApi 1.3]
@@ -99176,7 +99998,7 @@ declare namespace Word {
              */
             styleBuiltIn?: boolean;
             /**
-             * For EACH ITEM in the collection: Gets the level of the paragraph's table. It returns 0 if the paragraph is not in a table.
+             * For EACH ITEM in the collection: Gets the level of the paragraph's table. It returns 0 if the paragraph isn't in a table.
              *
              * @remarks
              * [Api set: WordApi 1.3]
@@ -99189,6 +100011,13 @@ declare namespace Word {
              * [Api set: WordApi 1.1]
              */
             text?: boolean;
+            /**
+             * For EACH ITEM in the collection: Gets a string that represents the paragraph identifier in the current session. ID is in standard 8-4-4-4-12 GUID format without curly braces and differs across sessions and coauthors.
+             *
+             * @remarks
+             * [Api set: WordApi 1.6]
+             */
+            uniqueLocalId?: boolean;
         }
         /**
          * Represents a style of paragraph in a document.
@@ -99340,14 +100169,14 @@ declare namespace Word {
             */
             parentContentControlOrNullObject?: Word.Interfaces.ContentControlLoadOptions;
             /**
-            * Gets the table that contains the range. Throws an `ItemNotFound` error if it is not contained in a table.
+            * Gets the table that contains the range. Throws an `ItemNotFound` error if it isn't contained in a table.
             *
             * @remarks
             * [Api set: WordApi 1.3]
             */
             parentTable?: Word.Interfaces.TableLoadOptions;
             /**
-            * Gets the table cell that contains the range. Throws an `ItemNotFound` error if it is not contained in a table cell.
+            * Gets the table cell that contains the range. Throws an `ItemNotFound` error if it isn't contained in a table cell.
             *
             * @remarks
             * [Api set: WordApi 1.3]
@@ -99443,14 +100272,14 @@ declare namespace Word {
             */
             parentContentControlOrNullObject?: Word.Interfaces.ContentControlLoadOptions;
             /**
-            * For EACH ITEM in the collection: Gets the table that contains the range. Throws an `ItemNotFound` error if it is not contained in a table.
+            * For EACH ITEM in the collection: Gets the table that contains the range. Throws an `ItemNotFound` error if it isn't contained in a table.
             *
             * @remarks
             * [Api set: WordApi 1.3]
             */
             parentTable?: Word.Interfaces.TableLoadOptions;
             /**
-            * For EACH ITEM in the collection: Gets the table cell that contains the range. Throws an `ItemNotFound` error if it is not contained in a table cell.
+            * For EACH ITEM in the collection: Gets the table cell that contains the range. Throws an `ItemNotFound` error if it isn't contained in a table cell.
             *
             * @remarks
             * [Api set: WordApi 1.3]
@@ -99580,7 +100409,7 @@ declare namespace Word {
              */
             $all?: boolean;
             /**
-            * Gets the body object of the section. This does not include the header/footer and other section metadata.
+            * Gets the body object of the section. This doesn't include the header/footer and other section metadata.
             *
             * @remarks
             * [Api set: WordApi 1.1]
@@ -99599,7 +100428,7 @@ declare namespace Word {
              */
             $all?: boolean;
             /**
-            * For EACH ITEM in the collection: Gets the body object of the section. This does not include the header/footer and other section metadata.
+            * For EACH ITEM in the collection: Gets the body object of the section. This doesn't include the header/footer and other section metadata.
             *
             * @remarks
             * [Api set: WordApi 1.1]
@@ -99684,10 +100513,26 @@ declare namespace Word {
             */
             paragraphFormat?: Word.Interfaces.ParagraphFormatLoadOptions;
             /**
-             * For EACH ITEM in the collection: Gets the name of an existing style to use as the base formatting of another style.
+            * For EACH ITEM in the collection: Gets a Shading object that represents the shading for the specified style. Not applicable to List style.
+            *
+            * @remarks
+            * [Api set: WordApi 1.6]
+            */
+            shading?: Word.Interfaces.ShadingLoadOptions;
+            /**
+            * For EACH ITEM in the collection: Gets a TableStyle object representing Style properties that can be applied to a table.
+            *
+            * @remarks
+            * [Api set: WordApi 1.6]
+            */
+            tableStyle?: Word.Interfaces.TableStyleLoadOptions;
+            /**
+             * For EACH ITEM in the collection: Specifies the name of an existing style to use as the base formatting of another style.
              *
              * @remarks
              * [Api set: WordApi 1.5]
+             *
+             * Note: The ability to set `baseStyle` was introduced in WordApi 1.6.
              */
             baseStyle?: boolean;
             /**
@@ -99719,10 +100564,12 @@ declare namespace Word {
              */
             nameLocal?: boolean;
             /**
-             * For EACH ITEM in the collection: Gets the name of the style to be applied automatically to a new paragraph that is inserted after a paragraph formatted with the specified style.
+             * For EACH ITEM in the collection: Specifies the name of the style to be applied automatically to a new paragraph that is inserted after a paragraph formatted with the specified style.
              *
              * @remarks
              * [Api set: WordApi 1.5]
+             *
+             * Note: The ability to set `nextParagraphStyle` was introduced in WordApi 1.6.
              */
             nextParagraphStyle?: boolean;
             /**
@@ -99773,24 +100620,40 @@ declare namespace Word {
              */
             $all?: boolean;
             /**
-            * Gets a font object that represents the character formatting of the specified style.
-            *
-            * @remarks
-            * [Api set: WordApi 1.5]
-            */
-            font?: Word.Interfaces.FontLoadOptions;
-            /**
-            * Gets a ParagraphFormat object that represents the paragraph settings for the specified style.
-            *
-            * @remarks
-            * [Api set: WordApi 1.5]
-            */
-            paragraphFormat?: Word.Interfaces.ParagraphFormatLoadOptions;
-            /**
-             * Gets the name of an existing style to use as the base formatting of another style.
+             * Gets a font object that represents the character formatting of the specified style.
              *
              * @remarks
              * [Api set: WordApi 1.5]
+             */
+            font?: Word.Interfaces.FontLoadOptions;
+            /**
+             * Gets a ParagraphFormat object that represents the paragraph settings for the specified style.
+             *
+             * @remarks
+             * [Api set: WordApi 1.5]
+             */
+            paragraphFormat?: Word.Interfaces.ParagraphFormatLoadOptions;
+            /**
+             * Gets a Shading object that represents the shading for the specified style. Not applicable to List style.
+             *
+             * @remarks
+             * [Api set: WordApi 1.6]
+             */
+            shading?: Word.Interfaces.ShadingLoadOptions;
+            /**
+             * Gets a TableStyle object representing Style properties that can be applied to a table.
+             *
+             * @remarks
+             * [Api set: WordApi 1.6]
+             */
+            tableStyle?: Word.Interfaces.TableStyleLoadOptions;
+            /**
+             * Specifies the name of an existing style to use as the base formatting of another style.
+             *
+             * @remarks
+             * [Api set: WordApi 1.5]
+             *
+             * Note: The ability to set `baseStyle` was introduced in WordApi 1.6.
              */
             baseStyle?: boolean;
             /**
@@ -99822,10 +100685,12 @@ declare namespace Word {
              */
             nameLocal?: boolean;
             /**
-             * Gets the name of the style to be applied automatically to a new paragraph that is inserted after a paragraph formatted with the specified style.
+             * Specifies the name of the style to be applied automatically to a new paragraph that is inserted after a paragraph formatted with the specified style.
              *
              * @remarks
              * [Api set: WordApi 1.5]
+             *
+             * Note: The ability to set `nextParagraphStyle` was introduced in WordApi 1.6.
              */
             nextParagraphStyle?: boolean;
             /**
@@ -99865,6 +100730,25 @@ declare namespace Word {
             visibility?: boolean;
         }
         /**
+         * Represents the shading object.
+         *
+         * @remarks
+         * [Api set: WordApi 1.6]
+         */
+        interface ShadingLoadOptions {
+            /**
+              Specifying `$all` for the LoadOptions loads all the scalar properties (e.g.: `Range.address`) but not the navigational properties (e.g.: `Range.format.fill.color`).
+             */
+            $all?: boolean;
+            /**
+             * Specifies the color for the background of the object. You can provide the value in the '#RRGGBB' format or the color name.
+             *
+             * @remarks
+             * [Api set: WordApi 1.6]
+             */
+            backgroundPatternColor?: boolean;
+        }
+        /**
          * Represents a table in a Word document.
          *
          * @remarks
@@ -99876,60 +100760,60 @@ declare namespace Word {
              */
             $all?: boolean;
             /**
-            * Gets the font. Use this to get and set font name, size, color, and other properties.
-            *
-            * @remarks
-            * [Api set: WordApi 1.3]
-            */
+             * Gets the font. Use this to get and set font name, size, color, and other properties.
+             *
+             * @remarks
+             * [Api set: WordApi 1.3]
+             */
             font?: Word.Interfaces.FontLoadOptions;
             /**
-            * Gets the parent body of the table.
-            *
-            * @remarks
-            * [Api set: WordApi 1.3]
-            */
+             * Gets the parent body of the table.
+             *
+             * @remarks
+             * [Api set: WordApi 1.3]
+             */
             parentBody?: Word.Interfaces.BodyLoadOptions;
             /**
-            * Gets the content control that contains the table. Throws an `ItemNotFound` error if there isn't a parent content control.
-            *
-            * @remarks
-            * [Api set: WordApi 1.3]
-            */
+             * Gets the content control that contains the table. Throws an `ItemNotFound` error if there isn't a parent content control.
+             *
+             * @remarks
+             * [Api set: WordApi 1.3]
+             */
             parentContentControl?: Word.Interfaces.ContentControlLoadOptions;
             /**
-            * Gets the content control that contains the table. If there isn't a parent content control, then this method will return an object with its `isNullObject` property set to `true`. For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
-            *
-            * @remarks
-            * [Api set: WordApi 1.3]
-            */
+             * Gets the content control that contains the table. If there isn't a parent content control, then this method will return an object with its `isNullObject` property set to `true`. For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+             *
+             * @remarks
+             * [Api set: WordApi 1.3]
+             */
             parentContentControlOrNullObject?: Word.Interfaces.ContentControlLoadOptions;
             /**
-            * Gets the table that contains this table. Throws an `ItemNotFound` error if it is not contained in a table.
-            *
-            * @remarks
-            * [Api set: WordApi 1.3]
-            */
+             * Gets the table that contains this table. Throws an `ItemNotFound` error if it isn't contained in a table.
+             *
+             * @remarks
+             * [Api set: WordApi 1.3]
+             */
             parentTable?: Word.Interfaces.TableLoadOptions;
             /**
-            * Gets the table cell that contains this table. Throws an `ItemNotFound` error if it is not contained in a table cell.
-            *
-            * @remarks
-            * [Api set: WordApi 1.3]
-            */
+             * Gets the table cell that contains this table. Throws an `ItemNotFound` error if it isn't contained in a table cell.
+             *
+             * @remarks
+             * [Api set: WordApi 1.3]
+             */
             parentTableCell?: Word.Interfaces.TableCellLoadOptions;
             /**
-            * Gets the table cell that contains this table. If it isn't contained in a table cell, then this method will return an object with its `isNullObject` property set to `true`. For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
-            *
-            * @remarks
-            * [Api set: WordApi 1.3]
-            */
+             * Gets the table cell that contains this table. If it isn't contained in a table cell, then this method will return an object with its `isNullObject` property set to `true`. For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+             *
+             * @remarks
+             * [Api set: WordApi 1.3]
+             */
             parentTableCellOrNullObject?: Word.Interfaces.TableCellLoadOptions;
             /**
-            * Gets the table that contains this table. If it isn't contained in a table, then this method will return an object with its `isNullObject` property set to `true`. For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
-            *
-            * @remarks
-            * [Api set: WordApi 1.3]
-            */
+             * Gets the table that contains this table. If it isn't contained in a table, then this method will return an object with its `isNullObject` property set to `true`. For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+             *
+             * @remarks
+             * [Api set: WordApi 1.3]
+             */
             parentTableOrNullObject?: Word.Interfaces.TableLoadOptions;
             /**
              * Specifies the alignment of the table against the page column. The value can be 'Left', 'Centered', or 'Right'.
@@ -100052,6 +100936,53 @@ declare namespace Word {
             width?: boolean;
         }
         /**
+         * Represents the TableStyle object.
+         *
+         * @remarks
+         * [Api set: WordApi 1.6]
+         */
+        interface TableStyleLoadOptions {
+            /**
+              Specifying `$all` for the LoadOptions loads all the scalar properties (e.g.: `Range.address`) but not the navigational properties (e.g.: `Range.format.fill.color`).
+             */
+            $all?: boolean;
+            /**
+             * Specifies the amount of space to add between the contents and the bottom borders of the cells.
+             *
+             * @remarks
+             * [Api set: WordApi 1.6]
+             */
+            bottomCellMargin?: boolean;
+            /**
+             * Specifies the spacing (in points) between the cells in a table style.
+             *
+             * @remarks
+             * [Api set: WordApi 1.6]
+             */
+            cellSpacing?: boolean;
+            /**
+             * Specifies the amount of space to add between the contents and the left borders of the cells.
+             *
+             * @remarks
+             * [Api set: WordApi 1.6]
+             */
+            leftCellMargin?: boolean;
+            /**
+             * Specifies the amount of space to add between the contents and the right borders of the cells.
+             *
+             * @remarks
+             * [Api set: WordApi 1.6]
+             */
+            rightCellMargin?: boolean;
+            /**
+             * Specifies the amount of space to add between the contents and the top borders of the cells.
+             *
+             * @remarks
+             * [Api set: WordApi 1.6]
+             */
+            topCellMargin?: boolean;
+        }
+        /**
          * Contains the collection of the document's Table objects.
          *
          * @remarks
@@ -100063,60 +100994,60 @@ declare namespace Word {
              */
             $all?: boolean;
             /**
-            * For EACH ITEM in the collection: Gets the font. Use this to get and set font name, size, color, and other properties.
-            *
-            * @remarks
-            * [Api set: WordApi 1.3]
-            */
+             * For EACH ITEM in the collection: Gets the font. Use this to get and set font name, size, color, and other properties.
+             *
+             * @remarks
+             * [Api set: WordApi 1.3]
+             */
             font?: Word.Interfaces.FontLoadOptions;
             /**
-            * For EACH ITEM in the collection: Gets the parent body of the table.
-            *
-            * @remarks
-            * [Api set: WordApi 1.3]
-            */
+             * For EACH ITEM in the collection: Gets the parent body of the table.
+             *
+             * @remarks
+             * [Api set: WordApi 1.3]
+             */
             parentBody?: Word.Interfaces.BodyLoadOptions;
             /**
-            * For EACH ITEM in the collection: Gets the content control that contains the table. Throws an `ItemNotFound` error if there isn't a parent content control.
-            *
-            * @remarks
-            * [Api set: WordApi 1.3]
-            */
+             * For EACH ITEM in the collection: Gets the content control that contains the table. Throws an `ItemNotFound` error if there isn't a parent content control.
+             *
+             * @remarks
+             * [Api set: WordApi 1.3]
+             */
             parentContentControl?: Word.Interfaces.ContentControlLoadOptions;
             /**
-            * For EACH ITEM in the collection: Gets the content control that contains the table. If there isn't a parent content control, then this method will return an object with its `isNullObject` property set to `true`. For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
-            *
-            * @remarks
-            * [Api set: WordApi 1.3]
-            */
+             * For EACH ITEM in the collection: Gets the content control that contains the table. If there isn't a parent content control, then this method will return an object with its `isNullObject` property set to `true`. For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+             *
+             * @remarks
+             * [Api set: WordApi 1.3]
+             */
             parentContentControlOrNullObject?: Word.Interfaces.ContentControlLoadOptions;
             /**
-            * For EACH ITEM in the collection: Gets the table that contains this table. Throws an `ItemNotFound` error if it is not contained in a table.
-            *
-            * @remarks
-            * [Api set: WordApi 1.3]
-            */
+             * For EACH ITEM in the collection: Gets the table that contains this table. Throws an `ItemNotFound` error if it isn't contained in a table.
+             *
+             * @remarks
+             * [Api set: WordApi 1.3]
+             */
             parentTable?: Word.Interfaces.TableLoadOptions;
             /**
-            * For EACH ITEM in the collection: Gets the table cell that contains this table. Throws an `ItemNotFound` error if it is not contained in a table cell.
-            *
-            * @remarks
-            * [Api set: WordApi 1.3]
-            */
+             * For EACH ITEM in the collection: Gets the table cell that contains this table. Throws an `ItemNotFound` error if it isn't contained in a table cell.
+             *
+             * @remarks
+             * [Api set: WordApi 1.3]
+             */
             parentTableCell?: Word.Interfaces.TableCellLoadOptions;
             /**
-            * For EACH ITEM in the collection: Gets the table cell that contains this table. If it isn't contained in a table cell, then this method will return an object with its `isNullObject` property set to `true`. For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
-            *
-            * @remarks
-            * [Api set: WordApi 1.3]
-            */
+             * For EACH ITEM in the collection: Gets the table cell that contains this table. If it isn't contained in a table cell, then this method will return an object with its `isNullObject` property set to `true`. For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+             *
+             * @remarks
+             * [Api set: WordApi 1.3]
+             */
             parentTableCellOrNullObject?: Word.Interfaces.TableCellLoadOptions;
             /**
-            * For EACH ITEM in the collection: Gets the table that contains this table. If it isn't contained in a table, then this method will return an object with its `isNullObject` property set to `true`. For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
-            *
-            * @remarks
-            * [Api set: WordApi 1.3]
-            */
+             * For EACH ITEM in the collection: Gets the table that contains this table. If it isn't contained in a table, then this method will return an object with its `isNullObject` property set to `true`. For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+             *
+             * @remarks
+             * [Api set: WordApi 1.3]
+             */
             parentTableOrNullObject?: Word.Interfaces.TableLoadOptions;
             /**
              * For EACH ITEM in the collection: Specifies the alignment of the table against the page column. The value can be 'Left', 'Centered', or 'Right'.
@@ -100612,6 +101543,86 @@ declare namespace Word {
              * [Api set: WordApi 1.3]
              */
             width?: boolean;
+        }
+        /**
+         * Represents a tracked change in a Word document.
+         *
+         * @remarks
+         * [Api set: WordApi 1.6]
+         */
+        interface TrackedChangeLoadOptions {
+            /**
+              Specifying `$all` for the LoadOptions loads all the scalar properties (e.g.: `Range.address`) but not the navigational properties (e.g.: `Range.format.fill.color`).
+             */
+            $all?: boolean;
+            /**
+             * Gets the author of the tracked change.
+             *
+             * @remarks
+             * [Api set: WordApi 1.6]
+             */
+            author?: boolean;
+            /**
+             * Gets the date of the tracked change.
+             *
+             * @remarks
+             * [Api set: WordApi 1.6]
+             */
+            date?: boolean;
+            /**
+             * Gets the text of the tracked change.
+             *
+             * @remarks
+             * [Api set: WordApi 1.6]
+             */
+            text?: boolean;
+            /**
+             * Gets the type of the tracked change.
+             *
+             * @remarks
+             * [Api set: WordApi 1.6]
+             */
+            type?: boolean;
+        }
+        /**
+         * Contains a collection of {@link Word.TrackedChange} objects.
+         *
+         * @remarks
+         * [Api set: WordApi 1.6]
+         */
+        interface TrackedChangeCollectionLoadOptions {
+            /**
+              Specifying `$all` for the LoadOptions loads all the scalar properties (e.g.: `Range.address`) but not the navigational properties (e.g.: `Range.format.fill.color`).
+             */
+            $all?: boolean;
+            /**
+             * For EACH ITEM in the collection: Gets the author of the tracked change.
+             *
+             * @remarks
+             * [Api set: WordApi 1.6]
+             */
+            author?: boolean;
+            /**
+             * For EACH ITEM in the collection: Gets the date of the tracked change.
+             *
+             * @remarks
+             * [Api set: WordApi 1.6]
+             */
+            date?: boolean;
+            /**
+             * For EACH ITEM in the collection: Gets the text of the tracked change.
+             *
+             * @remarks
+             * [Api set: WordApi 1.6]
+             */
+            text?: boolean;
+            /**
+             * For EACH ITEM in the collection: Gets the type of the tracked change.
+             *
+             * @remarks
+             * [Api set: WordApi 1.6]
+             */
+            type?: boolean;
         }
     }
 }

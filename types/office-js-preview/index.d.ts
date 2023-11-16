@@ -25555,6 +25555,14 @@ declare namespace Excel {
         */
         error = "Error",
         /**
+        * Represents an `ExternalCodeServiceObjectCellValue`.
+        *
+        * @remarks
+        * [Api set: ExcelApi BETA (PREVIEW ONLY)]
+        * @beta
+        */
+        externalCodeServiceObject = "ExternalCodeServiceObject",
+        /**
         * Represents a `FormattedNumberCellValue`.
         *
         * @remarks
@@ -25572,7 +25580,8 @@ declare namespace Excel {
         * Represents a `LocalImageCellValue`.
         *
         * @remarks
-        * [Api set: ExcelApi 1.16]
+        * [Api set: ExcelApi BETA (PREVIEW ONLY)]
+        * @beta
         */
         localImage = "LocalImage",
         /**
@@ -25610,7 +25619,7 @@ declare namespace Excel {
     * @remarks
     * [Api set: ExcelApi 1.16]
     */
-    type CellValue = (ArrayCellValue | BooleanCellValue | DoubleCellValue | EntityCellValue | EmptyCellValue | ErrorCellValue | FormattedNumberCellValue | LinkedEntityCellValue | LocalImageCellValue | ReferenceCellValue | StringCellValue | ValueTypeNotAvailableCellValue | WebImageCellValue) & CellValueExtraProperties;
+    type CellValue = (ArrayCellValue | BooleanCellValue | DoubleCellValue | EntityCellValue | EmptyCellValue | ErrorCellValue | ExternalCodeServiceObjectCellValue | FormattedNumberCellValue | LinkedEntityCellValue | LocalImageCellValue | ReferenceCellValue | StringCellValue | ValueTypeNotAvailableCellValue | WebImageCellValue) & CellValueExtraProperties;
     /**
     * These extra properties may appear on a `CellValue` and provide information about that `CellValue`, but the extra properties are not part of the value in the cell.
     *
@@ -25819,6 +25828,49 @@ declare namespace Excel {
         * [Api set: ExcelApi 1.16]
         */
         dotNotation?: boolean;
+    }
+    /**
+    * Represents the value of a cell containing a #PYTHON! error.
+    *
+    * @remarks
+    * [Api set: ExcelApi BETA (PREVIEW ONLY)]
+    * @beta
+    */
+    interface PythonErrorCellValue {
+        /**
+        * Represents the type of this cell value.
+        *
+        * @remarks
+        * [Api set: ExcelApi BETA (PREVIEW ONLY)]
+        * @beta
+        */
+        type: CellValueType.error | "Error";
+        /**
+        * Represents the value that would be returned by `Range.values` for a cell with this value.
+        * When accessed through a `valuesAsJson` property, this string value aligns with the en-US locale.
+        * When accessed through a `valuesAsJsonLocal` property, this string value aligns with the user's display locale.
+        *
+        * @remarks
+        * [Api set: ExcelApi BETA (PREVIEW ONLY)]
+        * @beta
+        */
+        basicValue?: "#PYTHON!" | string;
+        /**
+        * Represents the value that would be returned by `Range.valueTypes` for a cell with this value.
+        *
+        * @remarks
+        * [Api set: ExcelApi BETA (PREVIEW ONLY)]
+        * @beta
+        */
+        basicType?: RangeValueType.error | "Error";
+        /**
+        * Represents the type of `ErrorCellValue`.
+        *
+        * @remarks
+        * [Api set: ExcelApi BETA (PREVIEW ONLY)]
+        * @beta
+        */
+        errorType?: ErrorCellValueType.python | "Python";
     }
     /**
     * Represents types of #CONNECT! errors.
@@ -26316,6 +26368,14 @@ declare namespace Excel {
         */
         placeholder = "Placeholder",
         /**
+        * Represents a `PythonErrorCellValue`.
+        *
+        * @remarks
+        * [Api set: ExcelApi BETA (PREVIEW ONLY)]
+        * @beta
+        */
+        python = "Python",
+        /**
         * Represents a `RefErrorCellValue`.
         *
         * @remarks
@@ -26330,6 +26390,14 @@ declare namespace Excel {
         */
         spill = "Spill",
         /**
+        * Represents a `TimeoutErrorCellValue`.
+        *
+        * @remarks
+        * [Api set: ExcelApi BETA (PREVIEW ONLY)]
+        * @beta
+        */
+        timeout = "Timeout",
+        /**
         * Represents a `ValueErrorCellValue`.
         *
         * @remarks
@@ -26343,7 +26411,7 @@ declare namespace Excel {
     * @remarks
     * [Api set: ExcelApi 1.16]
     */
-    type ErrorCellValue = BlockedErrorCellValue | BusyErrorCellValue | CalcErrorCellValue | ConnectErrorCellValue | Div0ErrorCellValue | ExternalErrorCellValue | FieldErrorCellValue | GettingDataErrorCellValue | NotAvailableErrorCellValue | NameErrorCellValue | NullErrorCellValue | NumErrorCellValue | PlaceholderErrorCellValue | RefErrorCellValue | SpillErrorCellValue | ValueErrorCellValue;
+    type ErrorCellValue = BlockedErrorCellValue | BusyErrorCellValue | CalcErrorCellValue | ConnectErrorCellValue | Div0ErrorCellValue | ExternalErrorCellValue | FieldErrorCellValue | GettingDataErrorCellValue | NotAvailableErrorCellValue | NameErrorCellValue | NullErrorCellValue | NumErrorCellValue | PlaceholderErrorCellValue | PythonErrorCellValue | RefErrorCellValue | SpillErrorCellValue | TimeoutErrorCellValue | ValueErrorCellValue;
     /**
     * Represents types of #EXTERNAL! errors.
     *
@@ -26405,6 +26473,79 @@ declare namespace Excel {
         errorSubType?: ExternalErrorCellValueSubType | "Unknown";
     }
     /**
+    * Represents the value of a cell containing an External Code Service Object, such as Python code formula.
+    *
+    * @remarks
+    * [Api set: ExcelApi BETA (PREVIEW ONLY)]
+    * @beta
+    */
+    interface ExternalCodeServiceObjectCellValue {
+        /**
+        * Represents the type of this cell value.
+        *
+        * @remarks
+        * [Api set: ExcelApi BETA (PREVIEW ONLY)]
+        * @beta
+        */
+        type: CellValueType.externalCodeServiceObject | "ExternalCodeServiceObject";
+        /**
+        * Represents the value that would be returned by `Range.values` for a cell with this value.
+        *
+        * @remarks
+        * [Api set: ExcelApi BETA (PREVIEW ONLY)]
+        * @beta
+        */
+        basicValue?: boolean | number | string;
+        /**
+        * Represents the value that would be returned by `Range.valueTypes` for a cell with this value.
+        *
+        * @remarks
+        * [Api set: ExcelApi BETA (PREVIEW ONLY)]
+        * @beta
+        */
+        basicType?: RangeValueType | "Boolean" | "Double" | "Error" | "Empty" | "String";
+        /**
+        * Represents the preview value shown in the cell.
+        *
+        * @remarks
+        * [Api set: ExcelApi BETA (PREVIEW ONLY)]
+        * @beta
+        */
+        preview?: CellValue;
+        /**
+        * Represents the runtime language of this external code service.
+        *
+        * @remarks
+        * [Api set: ExcelApi BETA (PREVIEW ONLY)]
+        * @beta
+        */
+        language: "Python";
+        /**
+        * Represents the full type name of this object.
+        *
+        * @remarks
+        * [Api set: ExcelApi BETA (PREVIEW ONLY)]
+        * @beta
+        */
+        Python_type: string;
+        /**
+        * Represents the short type name of this object.
+        *
+        * @remarks
+        * [Api set: ExcelApi BETA (PREVIEW ONLY)]
+        * @beta
+        */
+        Python_typeName: string;
+        /**
+        * Represents the output of str() function when used on this object.
+        *
+        * @remarks
+        * [Api set: ExcelApi BETA (PREVIEW ONLY)]
+        * @beta
+        */
+        Python_str: string;
+    }
+    /**
     * Represents types of #FIELD! errors.
     *
     * @remarks
@@ -26436,7 +26577,7 @@ declare namespace Excel {
         * An error caused by a missing file. In this case, the RichValueRel.xml file is missing from the metro package. Displays as error type #FIELD! in Excel.
         *
         * @remarks
-        * [Api set: 1.16]
+        * [Api set: ExcelApi 1.16]
         */
         richValueRelMissingFilePart = "RichValueRelMissingFilePart"
     }
@@ -27166,6 +27307,82 @@ declare namespace Excel {
         * [Api set: ExcelApi 1.16]
         */
         basicType?: RangeValueType.string | "String";
+    }
+    /**
+    * Represents types of #TIMEOUT! errors.
+    *
+    * @remarks
+    * [Api set: ExcelApi BETA (PREVIEW ONLY)]
+    * @beta
+    */
+    enum TimeoutErrorCellValueSubType {
+        /**
+        * An unknown type of error. Displays as error type #TIMEOUT! in Excel.
+        *
+        * @remarks
+        * [Api set: ExcelApi BETA (PREVIEW ONLY)]
+        * @beta
+        */
+        unknown = "Unknown",
+        /**
+        * Python function timed out. Displays as error type #TIMEOUT! in Excel.
+        *
+        * @remarks
+        * [Api set: ExcelApi BETA (PREVIEW ONLY)]
+        * @beta
+        */
+        pythonTimeoutLimitReached = "PythonTimeoutLimitReached"
+    }
+    /**
+    * Represents the value of a cell containing a #TIMEOUT! error.
+    *
+    * @remarks
+    * [Api set: ExcelApi BETA (PREVIEW ONLY)]
+    * @beta
+    */
+    interface TimeoutErrorCellValue {
+        /**
+        * Represents the type of this cell value.
+        *
+        * @remarks
+        * [Api set: ExcelApi BETA (PREVIEW ONLY)]
+        * @beta
+        */
+        type: CellValueType.error | "Error";
+        /**
+        * Represents the value that would be returned by `Range.values` for a cell with this value.
+        * When accessed through a `valuesAsJson` property, this string value aligns with the en-US locale.
+        * When accessed through a `valuesAsJsonLocal` property, this string value aligns with the user's display locale.
+        *
+        * @remarks
+        * [Api set: ExcelApi BETA (PREVIEW ONLY)]
+        * @beta
+        */
+        basicValue?: "#TIMEOUT!" | string;
+        /**
+        * Represents the value that would be returned by `Range.valueTypes` for a cell with this value.
+        *
+        * @remarks
+        * [Api set: ExcelApi BETA (PREVIEW ONLY)]
+        * @beta
+        */
+        basicType?: RangeValueType.error | "Error";
+        /**
+        * Represents the type of `ErrorCellValue`.
+        *
+        * @remarks
+        * [Api set: ExcelApi BETA (PREVIEW ONLY)]
+        * @beta
+        */
+        errorType?: ErrorCellValueType.timeout | "Timeout";
+        /**
+        * Represents the type of `TimeoutErrorCellValue`.
+        *
+        * @remarks
+        * [Api set: ExcelApi BETA (PREVIEW ONLY)]
+        * @beta
+        */
+        errorSubType?: TimeoutErrorCellValueSubType | "Unknown" | "PythonTimeoutLimitReached";
     }
     /**
     * Represents types of #VALUE! errors.
@@ -28333,7 +28550,7 @@ declare namespace Excel {
          * [Api set: ExcelApiOnline 1.1]
          *
          * @param key The title of the `AllowEditRange`.
-         * @returns The `AllowEditRange` with the title. If there is no `AllowEditRange` with the given title, then this method returns an object with its `isNullObject` property set to `true`. For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+         * @returns The `AllowEditRange` with the title. If there is no `AllowEditRange` with the given title, then this method returns an object with its `isNullObject` property set to `true`. For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          */
         getItemOrNullObject(key: string): Excel.AllowEditRange;
         /**
@@ -28829,7 +29046,7 @@ declare namespace Excel {
         getItem(key: string): Excel.LinkedWorkbook;
         /**
          * Gets information about a linked workbook by its URL. If the workbook does not exist, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties  | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties  | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApiOnline 1.1]
@@ -29473,7 +29690,7 @@ declare namespace Excel {
          *
          * @param key The ID of the task.
          * @returns The task with the given ID. If there is no task with the given ID, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          */
         getItemOrNullObject(key: string): Excel.DocumentTask;
         /**
@@ -31572,7 +31789,7 @@ declare namespace Excel {
     interface ChangeDirectionState {
         /**
          * Represents the direction (such as up or to the left) that the remaining cells will shift when a cell or cells are deleted.
-                    Note：`insertShiftDirection` and `deleteShiftDirection` are exclusive and both enums can't have a value at the same time. If one has a value, then the other will return `undefined`.
+                    Note: `insertShiftDirection` and `deleteShiftDirection` are exclusive and both enums can't have a value at the same time. If one has a value, then the other will return `undefined`.
          *
          * @remarks
          * [Api set: ExcelApi 1.14]
@@ -31580,7 +31797,7 @@ declare namespace Excel {
         deleteShiftDirection: Excel.DeleteShiftDirection | "Up" | "Left";
         /**
          * Represents the direction (such as down or to the right) that the existing cells will shift when a new cell or cells are inserted.
-                    Note：`insertShiftDirection` and `deleteShiftDirection` are exclusive and both enums can't have a value at the same time. If one has a value, then the other will return `undefined`.
+                    Note: `insertShiftDirection` and `deleteShiftDirection` are exclusive and both enums can't have a value at the same time. If one has a value, then the other will return `undefined`.
          *
          * @remarks
          * [Api set: ExcelApi 1.14]
@@ -33043,7 +33260,7 @@ declare namespace Excel {
     }
     /**
      * Workbook is the top level object which contains related workbook objects such as worksheets, tables, and ranges.
-                To learn more about the workbook object model, read {@link https://docs.microsoft.com/office/dev/add-ins/excel/excel-add-ins-workbooks | Work with workbooks using the Excel JavaScript API}.
+                To learn more about the workbook object model, read {@link https://learn.microsoft.com/office/dev/add-ins/excel/excel-add-ins-workbooks | Work with workbooks using the Excel JavaScript API}.
      *
      * @remarks
      * [Api set: ExcelApi 1.1]
@@ -33340,7 +33557,7 @@ declare namespace Excel {
         getActiveChart(): Excel.Chart;
         /**
          * Gets the currently active chart in the workbook. If there is no active chart, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApi 1.9]
@@ -33355,7 +33572,7 @@ declare namespace Excel {
         getActiveSlicer(): Excel.Slicer;
         /**
          * Gets the currently active slicer in the workbook. If there is no active slicer, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApi 1.10]
@@ -33411,7 +33628,7 @@ declare namespace Excel {
          * @remarks
          * [Api set: ExcelApi 1.11]
          *
-         * @param saveBehavior Workbook save behavior.
+         * @param saveBehavior The save behavior must be "Save" or "Prompt". Default value is "Save".
          */
         save(saveBehavior?: Excel.SaveBehavior): void;
         /**
@@ -33420,7 +33637,7 @@ declare namespace Excel {
          * @remarks
          * [Api set: ExcelApi 1.11]
          *
-         * @param saveBehavior Workbook save behavior.
+         * @param saveBehavior The save behavior must be "Save" or "Prompt". Default value is "Save".
          */
         save(saveBehavior?: "Save" | "Prompt"): void;
         /**
@@ -33570,7 +33787,7 @@ declare namespace Excel {
     }
     /**
      * An Excel worksheet is a grid of cells. It can contain data, tables, charts, etc.
-                To learn more about the worksheet object model, read {@link https://docs.microsoft.com/office/dev/add-ins/excel/excel-add-ins-worksheets | Work with worksheets using the Excel JavaScript API}.
+                To learn more about the worksheet object model, read {@link https://learn.microsoft.com/office/dev/add-ins/excel/excel-add-ins-worksheets | Work with worksheets using the Excel JavaScript API}.
      *
      * @remarks
      * [Api set: ExcelApi 1.1]
@@ -33845,7 +34062,7 @@ declare namespace Excel {
          * @param text The string to find.
          * @param criteria Additional search criteria, including whether the search needs to match the entire cell or be case-sensitive.
          * @returns A `RangeAreas` object, comprising one or more rectangular ranges, that matches the search criteria. If there are no matches, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          */
         findAllOrNullObject(text: string, criteria: Excel.WorksheetSearchCriteria): Excel.RangeAreas;
         /**
@@ -33869,7 +34086,7 @@ declare namespace Excel {
         getNext(visibleOnly?: boolean): Excel.Worksheet;
         /**
          * Gets the worksheet that follows this one. If there are no worksheets following this one, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApi 1.5]
@@ -33888,7 +34105,7 @@ declare namespace Excel {
         getPrevious(visibleOnly?: boolean): Excel.Worksheet;
         /**
          * Gets the worksheet that precedes this one. If there are no previous worksheets, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApi 1.5]
@@ -33936,7 +34153,7 @@ declare namespace Excel {
          */
         getUsedRange(valuesOnly?: boolean): Excel.Range;
         /**
-         * The used range is the smallest range that encompasses any cells that have a value or formatting assigned to them. If the entire worksheet is blank, then this method returns an object with its `isNullObject` property set to `true`. For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+         * The used range is the smallest range that encompasses any cells that have a value or formatting assigned to them. If the entire worksheet is blank, then this method returns an object with its `isNullObject` property set to `true`. For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApi 1.4]
@@ -34225,7 +34442,7 @@ declare namespace Excel {
         getItem(key: string): Excel.Worksheet;
         /**
          * Gets a worksheet object using its name or ID. If the worksheet does not exist, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApi 1.4]
@@ -34494,7 +34711,7 @@ declare namespace Excel {
         /**
          * Specifies if the password can be used to unlock worksheet protection.
                     This method doesn't change the worksheet protection state.
-                    If a password is input but no password is required to unlock worksheet protection, this method will return false.
+                    If a password is entered but no password is required to unlock worksheet protection, this method will return false.
          *
          * @remarks
          * [Api set: ExcelApiOnline 1.1]
@@ -34746,7 +34963,7 @@ declare namespace Excel {
          * Gets a range that describes the frozen cells in the active worksheet view.
                     The frozen range corresponds to cells that are frozen in the top- and left-most pane.
                     If there is no frozen pane, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApi 1.7]
@@ -34798,7 +35015,7 @@ declare namespace Excel {
     }
     /**
      * Range represents a set of one or more contiguous cells such as a cell, a row, a column, or a block of cells.
-                To learn more about how ranges are used throughout the API, start with {@link https://docs.microsoft.com/office/dev/add-ins/excel/excel-add-ins-core-concepts#ranges | Ranges in the Excel JavaScript API}.
+                To learn more about how ranges are used throughout the API, start with {@link https://learn.microsoft.com/office/dev/add-ins/excel/excel-add-ins-core-concepts#ranges | Ranges in the Excel JavaScript API}.
      *
      * @remarks
      * [Api set: ExcelApi 1.1]
@@ -35096,7 +35313,7 @@ declare namespace Excel {
          * @remarks
          * [Api set: ExcelApi 1.9, ExcelApi Preview for null `destinationRange`]
          *
-         * @param destinationRange The destination range to AutoFill. If the destination range is `null`, data is filled out based on the surrounding cells (which is the behavior when double-clicking the UI’s range fill handle).
+         * @param destinationRange The destination range to AutoFill. If the destination range is `null`, data is filled out based on the surrounding cells (which is the behavior when double-clicking the UI's range fill handle).
          * @param autoFillType The type of AutoFill. Specifies how the destination range is to be filled, based on the contents of the current range. Default is "FillDefault".
          */
         autoFill(destinationRange?: Range | string, autoFillType?: Excel.AutoFillType): void;
@@ -35110,7 +35327,7 @@ declare namespace Excel {
          * @remarks
          * [Api set: ExcelApi 1.9, ExcelApi Preview for null `destinationRange`]
          *
-         * @param destinationRange The destination range to AutoFill. If the destination range is `null`, data is filled out based on the surrounding cells (which is the behavior when double-clicking the UI’s range fill handle).
+         * @param destinationRange The destination range to AutoFill. If the destination range is `null`, data is filled out based on the surrounding cells (which is the behavior when double-clicking the UI's range fill handle).
          * @param autoFillType The type of AutoFill. Specifies how the destination range is to be filled, based on the contents of the current range. Default is "FillDefault".
          */
         autoFill(destinationRange?: Range | string, autoFillType?: "FillDefault" | "FillCopy" | "FillSeries" | "FillFormats" | "FillValues" | "FillDays" | "FillWeekdays" | "FillMonths" | "FillYears" | "LinearTrend" | "GrowthTrend" | "FlashFill"): void;
@@ -35181,7 +35398,7 @@ declare namespace Excel {
          * @param skipBlanks True if to skip blank cells in the source range. Default is false.
          * @param transpose True if to transpose the cells in the destination range. Default is false.
          */
-        copyFrom(sourceRange: Range | RangeAreas | string, copyType?: "All" | "Formulas" | "Values" | "Formats", skipBlanks?: boolean, transpose?: boolean): void;
+        copyFrom(sourceRange: Range | RangeAreas | string, copyType?: "All" | "Formulas" | "Values" | "Formats" | "Link", skipBlanks?: boolean, transpose?: boolean): void;
         /**
          * Deletes the cells associated with the range.
          *
@@ -35216,7 +35433,7 @@ declare namespace Excel {
          * Finds the given string based on the criteria specified.
                     If the current range is larger than a single cell, then the search will be limited to that range, else the search will cover the entire sheet starting after that cell.
                     If there are no matches, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApi 1.9]
@@ -35383,7 +35600,7 @@ declare namespace Excel {
         getIntersection(anotherRange: Range | string): Excel.Range;
         /**
          * Gets the range object that represents the rectangular intersection of the given ranges. If no intersection is found, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApi 1.4]
@@ -35414,7 +35631,7 @@ declare namespace Excel {
         getLastRow(): Excel.Range;
         /**
          * Returns a `RangeAreas` object that represents the merged areas in this range. Note that if the merged areas count in this range is more than 512, then this method will fail to return the result. If the `RangeAreas` object doesn't exist, then this function will return an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApi 1.13]
@@ -35539,7 +35756,7 @@ declare namespace Excel {
         /**
          * Gets the `RangeAreas` object, comprising one or more ranges, that represents all the cells that match the specified type and value.
                     If no special cells are found, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApi 1.9]
@@ -35551,7 +35768,7 @@ declare namespace Excel {
         /**
          * Gets the `RangeAreas` object, comprising one or more ranges, that represents all the cells that match the specified type and value.
                     If no special cells are found, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApi 1.9]
@@ -35570,7 +35787,7 @@ declare namespace Excel {
         /**
          * Gets the range object containing the anchor cell for the cell getting spilled into.
                     If it's not a spilled cell, or more than one cell is given, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApi 1.12]
@@ -35586,7 +35803,7 @@ declare namespace Excel {
         /**
          * Gets the range object containing the spill range when called on an anchor cell.
                     If the range isn't an anchor cell or the spill range can't be found, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApi 1.12]
@@ -35619,7 +35836,7 @@ declare namespace Excel {
         getUsedRange(valuesOnly?: boolean): Excel.Range;
         /**
          * Returns the used range of the given range object. If there are no used cells within the range, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApi 1.4]
@@ -35915,7 +36132,7 @@ declare namespace Excel {
     }
     /**
      * `RangeAreas` represents a collection of one or more rectangular ranges in the same worksheet.
-                To learn how to use discontiguous ranges, read {@link https://docs.microsoft.com/office/dev/add-ins/excel/excel-add-ins-multiple-ranges | Work with multiple ranges simultaneously in Excel add-ins}.
+                To learn how to use discontiguous ranges, read {@link https://learn.microsoft.com/office/dev/add-ins/excel/excel-add-ins-multiple-ranges | Work with multiple ranges simultaneously in Excel add-ins}.
      *
      * @remarks
      * [Api set: ExcelApi 1.9]
@@ -36084,7 +36301,7 @@ declare namespace Excel {
          * @param skipBlanks True if to skip blank cells in the source range or `RangeAreas`. Default is false.
          * @param transpose True if to transpose the cells in the destination `RangeAreas`. Default is false.
          */
-        copyFrom(sourceRange: Range | RangeAreas | string, copyType?: "All" | "Formulas" | "Values" | "Formats", skipBlanks?: boolean, transpose?: boolean): void;
+        copyFrom(sourceRange: Range | RangeAreas | string, copyType?: "All" | "Formulas" | "Values" | "Formats" | "Link", skipBlanks?: boolean, transpose?: boolean): void;
         /**
          * Returns a `RangeAreas` object that represents the entire columns of the `RangeAreas` (for example, if the current `RangeAreas` represents cells "B4:E11, H2", it returns a `RangeAreas` that represents columns "B:E, H:H").
          *
@@ -36110,7 +36327,7 @@ declare namespace Excel {
         getIntersection(anotherRange: Range | RangeAreas | string): Excel.RangeAreas;
         /**
          * Returns the `RangeAreas` object that represents the intersection of the given ranges or `RangeAreas`. If no intersection is found, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApi 1.9]
@@ -36150,7 +36367,7 @@ declare namespace Excel {
         getSpecialCells(cellType: "ConditionalFormats" | "DataValidations" | "Blanks" | "Constants" | "Formulas" | "SameConditionalFormat" | "SameDataValidation" | "Visible", cellValueType?: "All" | "Errors" | "ErrorsLogical" | "ErrorsNumbers" | "ErrorsText" | "ErrorsLogicalNumber" | "ErrorsLogicalText" | "ErrorsNumberText" | "Logical" | "LogicalNumbers" | "LogicalText" | "LogicalNumbersText" | "Numbers" | "NumbersText" | "Text"): Excel.RangeAreas;
         /**
          * Returns a `RangeAreas` object that represents all the cells that match the specified type and value. If no special cells are found that match the criteria, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApi 1.9]
@@ -36161,7 +36378,7 @@ declare namespace Excel {
         getSpecialCellsOrNullObject(cellType: Excel.SpecialCellType, cellValueType?: Excel.SpecialCellValueType): Excel.RangeAreas;
         /**
          * Returns a `RangeAreas` object that represents all the cells that match the specified type and value. If no special cells are found that match the criteria, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApi 1.9]
@@ -36192,7 +36409,7 @@ declare namespace Excel {
         /**
          * Returns the used `RangeAreas` that comprises all the used areas of individual rectangular ranges in the `RangeAreas` object.
                     If there are no used cells within the `RangeAreas`, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApi 1.9]
@@ -36283,7 +36500,7 @@ declare namespace Excel {
         getRangeAreasBySheet(key: string): Excel.RangeAreas;
         /**
          * Returns the `RangeAreas` object based on worksheet name or ID in the collection. If the worksheet does not exist, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApi 1.12]
@@ -37048,7 +37265,7 @@ declare namespace Excel {
         getItem(key: string): Excel.Setting;
         /**
          * Gets a setting entry via the key. If the setting does not exist, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApi 1.4]
@@ -37207,7 +37424,7 @@ declare namespace Excel {
         getItem(name: string): Excel.NamedItem;
         /**
          * Gets a `NamedItem` object using its name. If the object does not exist, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApi 1.4]
@@ -37264,7 +37481,7 @@ declare namespace Excel {
         readonly worksheet: Excel.Worksheet;
         /**
          * Returns the worksheet to which the named item is scoped. If the item is scoped to the workbook instead, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApi 1.4]
@@ -37306,8 +37523,8 @@ declare namespace Excel {
          */
         readonly type: Excel.NamedItemType | "String" | "Integer" | "Double" | "Boolean" | "Range" | "Error" | "Array";
         /**
-         * Represents the value computed by the name's formula. For a named range it will return the range address.
-         * Note: This API returns the #VALUE! error in the Excel UI if it refers to a custom function.
+         * Represents the value computed by the name's formula. For a named range, it will return the range address.
+                    This API returns the #VALUE! error in the Excel UI if it refers to a user-defined function.
          *
          * @remarks
          * [Api set: ExcelApi 1.1]
@@ -37362,7 +37579,7 @@ declare namespace Excel {
         getRange(): Excel.Range;
         /**
          * Returns the range object that is associated with the name. If the named item's type is not a range, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApi 1.4]
@@ -37674,7 +37891,7 @@ declare namespace Excel {
         getItemAt(index: number): Excel.Binding;
         /**
          * Gets a binding object by ID. If the binding object does not exist, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApi 1.4]
@@ -37761,7 +37978,7 @@ declare namespace Excel {
         getItemAt(index: number): Excel.Table;
         /**
          * Gets a table by name or ID. If the table doesn't exist, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApi 1.4]
@@ -37867,7 +38084,7 @@ declare namespace Excel {
         /**
          * Gets a table by name or ID.
                     If the table object does not exist, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties  | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties  | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApi 1.14]
@@ -37901,7 +38118,7 @@ declare namespace Excel {
     }
     /**
      * Represents an Excel table.
-                To learn more about the table object model, read {@link https://docs.microsoft.com/office/dev/add-ins/excel/excel-add-ins-tables | Work with tables using the Excel JavaScript API}.
+                To learn more about the table object model, read {@link https://learn.microsoft.com/office/dev/add-ins/excel/excel-add-ins-tables | Work with tables using the Excel JavaScript API}.
      *
      * @remarks
      * [Api set: ExcelApi 1.1]
@@ -38245,7 +38462,7 @@ declare namespace Excel {
         getItemAt(index: number): Excel.TableColumn;
         /**
          * Gets a column object by name or ID. If the column doesn't exist, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApi 1.4]
@@ -38631,7 +38848,7 @@ declare namespace Excel {
     }
     /**
      * Represents the data validation applied to the current range.
-                To learn more about the data validation object model, read {@link https://docs.microsoft.com/office/dev/add-ins/excel/excel-add-ins-data-validation | Add data validation to Excel ranges}.
+                To learn more about the data validation object model, read {@link https://learn.microsoft.com/office/dev/add-ins/excel/excel-add-ins-data-validation | Add data validation to Excel ranges}.
      *
      * @remarks
      * [Api set: ExcelApi 1.8]
@@ -39061,7 +39278,7 @@ declare namespace Excel {
          */
         autoIndent: boolean;
         /**
-         * Specifies the width of all colums within the range. If the column widths are not uniform, `null` will be returned.
+         * Specifies the width of all columns within the range. If the column widths are not uniform, `null` will be returned.
          *
          * @remarks
          * [Api set: ExcelApi 1.2]
@@ -39699,7 +39916,7 @@ declare namespace Excel {
         getItemAt(index: number): Excel.Chart;
         /**
          * Gets a chart using its name. If there are multiple charts with the same name, the first one will be returned. If the chart doesn't exist, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApi 1.4]
@@ -39769,7 +39986,7 @@ declare namespace Excel {
     }
     /**
      * Represents a chart object in a workbook.
-                To learn more about the chart object model, see {@link https://docs.microsoft.com/office/dev/add-ins/excel/excel-add-ins-charts | Work with charts using the Excel JavaScript API}.
+                To learn more about the chart object model, see {@link https://learn.microsoft.com/office/dev/add-ins/excel/excel-add-ins-charts | Work with charts using the Excel JavaScript API}.
      *
      * @remarks
      * [Api set: ExcelApi 1.1]
@@ -39979,7 +40196,7 @@ declare namespace Excel {
         getDataRange(): OfficeExtension.ClientResult<string>;
         /**
          * Gets the data source of the whole chart. If the data range is empty, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApi BETA (PREVIEW ONLY)]
@@ -39995,7 +40212,7 @@ declare namespace Excel {
         getDataTable(): Excel.ChartDataTable;
         /**
          * Gets the data table on the chart. If the chart doesn't allow a data table, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApi 1.14]
@@ -40740,7 +40957,7 @@ declare namespace Excel {
          */
         setValues(sourceData: Range): void;
         /**
-         * Sets the values of the x-axis for a chart series. Only works for scatter charts.
+         * Sets the values of the x-axis for a chart series.
          *
          * @remarks
          * [Api set: ExcelApi 1.7]
@@ -41574,7 +41791,7 @@ declare namespace Excel {
          */
         textOrientation: number;
         /**
-         * Specifies if the axis title is visibile.
+         * Specifies if the axis title is visible.
          *
          * @remarks
          * [Api set: ExcelApi 1.1]
@@ -42956,7 +43173,7 @@ declare namespace Excel {
          */
         verticalAlignment: Excel.ChartTextVerticalAlignment | "Center" | "Bottom" | "Top" | "Justify" | "Distributed";
         /**
-         * Specifies if the chart title is visibile.
+         * Specifies if the chart title is visible.
          *
          * @remarks
          * [Api set: ExcelApi 1.1]
@@ -44726,7 +44943,7 @@ declare namespace Excel {
         /**
          * Returns the `Range` object that represents the range to which the AutoFilter applies.
                     If there is no `Range` object associated with the AutoFilter, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApi 1.9]
@@ -45012,7 +45229,7 @@ declare namespace Excel {
         /**
          * Gets a custom XML part based on its ID.
                     If the `CustomXmlPart` does not exist, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApi 1.5]
@@ -45108,7 +45325,7 @@ declare namespace Excel {
         /**
          * Gets a custom XML part based on its ID.
                     If the `CustomXmlPart` does not exist, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApi 1.5]
@@ -45241,7 +45458,7 @@ declare namespace Excel {
         /**
          * Gets the first PivotTable in the collection. The PivotTables in the collection are sorted top-to-bottom and left-to-right, such that the top-left table is the first PivotTable in the collection.
                     If the collection is empty, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApi 1.15]
@@ -45258,7 +45475,7 @@ declare namespace Excel {
         getItem(key: string): Excel.PivotTable;
         /**
          * Gets a PivotTable by name. If the PivotTable does not exist, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApi 1.12]
@@ -45331,7 +45548,7 @@ declare namespace Excel {
         getItem(name: string): Excel.PivotTable;
         /**
          * Gets a PivotTable by name. If the PivotTable does not exist, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApi 1.4]
@@ -45421,7 +45638,7 @@ declare namespace Excel {
     }
     /**
      * Represents an Excel PivotTable.
-                To learn more about the PivotTable object model, read {@link https://docs.microsoft.com/office/dev/add-ins/excel/excel-add-ins-pivottables | Work with PivotTables using the Excel JavaScript API}.
+                To learn more about the PivotTable object model, read {@link https://learn.microsoft.com/office/dev/add-ins/excel/excel-add-ins-pivottables | Work with PivotTables using the Excel JavaScript API}.
      *
      * @remarks
      * [Api set: ExcelApi 1.3]
@@ -45889,7 +46106,7 @@ declare namespace Excel {
         getItem(name: string): Excel.PivotHierarchy;
         /**
          * Gets a PivotHierarchy by name. If the PivotHierarchy does not exist, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApi 1.8]
@@ -46023,7 +46240,7 @@ declare namespace Excel {
         getItem(name: string): Excel.RowColumnPivotHierarchy;
         /**
          * Gets a RowColumnPivotHierarchy by name. If the RowColumnPivotHierarchy does not exist, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApi 1.8]
@@ -46178,7 +46395,7 @@ declare namespace Excel {
         getItem(name: string): Excel.FilterPivotHierarchy;
         /**
          * Gets a FilterPivotHierarchy by name. If the FilterPivotHierarchy does not exist, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApi 1.8]
@@ -46339,7 +46556,7 @@ declare namespace Excel {
         getItem(name: string): Excel.DataPivotHierarchy;
         /**
          * Gets a DataPivotHierarchy by name. If the DataPivotHierarchy does not exist, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApi 1.8]
@@ -46534,7 +46751,7 @@ declare namespace Excel {
         getItem(name: string): Excel.PivotField;
         /**
          * Gets a PivotField by name. If the PivotField does not exist, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApi 1.8]
@@ -46776,7 +46993,7 @@ declare namespace Excel {
         getItem(name: string): Excel.PivotItem;
         /**
          * Gets a PivotItem by name. If the PivotItem does not exist, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApi 1.8]
@@ -47302,7 +47519,7 @@ declare namespace Excel {
         getItem(key: string): Excel.WorksheetCustomProperty;
         /**
          * Gets a custom property object by its key, which is case-insensitive. If the custom property doesn't exist, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApi 1.12]
@@ -47580,7 +47797,7 @@ declare namespace Excel {
         getItem(key: string): Excel.CustomProperty;
         /**
          * Gets a custom property object by its key, which is case-insensitive. If the custom property doesn't exist, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApi 1.7]
@@ -47677,7 +47894,7 @@ declare namespace Excel {
         /**
          * Returns a conditional format identified by its ID.
                     If the conditional format object does not exist, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties  | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties  | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApi 1.14]
@@ -47711,7 +47928,7 @@ declare namespace Excel {
     }
     /**
      * An object encapsulating a conditional format's range, format, rule, and other properties.
-                To learn more about the conditional formatting object model, read {@link https://docs.microsoft.com/office/dev/add-ins/excel/excel-add-ins-conditional-formatting | Apply conditional formatting to Excel ranges}.
+                To learn more about the conditional formatting object model, read {@link https://learn.microsoft.com/office/dev/add-ins/excel/excel-add-ins-conditional-formatting | Apply conditional formatting to Excel ranges}.
      *
      * @remarks
      * [Api set: ExcelApi 1.6]
@@ -47958,7 +48175,7 @@ declare namespace Excel {
         getRange(): Excel.Range;
         /**
          * Returns the range to which the conditonal format is applied. If the conditional format is applied to multiple ranges, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApi 1.6]
@@ -48053,7 +48270,7 @@ declare namespace Excel {
          */
         barDirection: Excel.ConditionalDataBarDirection | "Context" | "LeftToRight" | "RightToLeft";
         /**
-         * The rule for what consistutes the lower bound (and how to calculate it, if applicable) for a data bar.
+         * The rule for what constitutes the lower bound (and how to calculate it, if applicable) for a data bar.
                     The `ConditionalDataBarRule` object must be set as a JSON object (use `x.lowerBoundRule = {...}` instead of `x.lowerBoundRule.formula = ...`).
          *
          * @remarks
@@ -49584,7 +49801,7 @@ declare namespace Excel {
         /**
          * Gets a style by name.
                     If the style object does not exist, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties  | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties  | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApi 1.14]
@@ -49665,7 +49882,7 @@ declare namespace Excel {
         getItem(name: string): Excel.TableStyle;
         /**
          * Gets a `TableStyle` by name. If the table style does not exist, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApi 1.10]
@@ -49829,7 +50046,7 @@ declare namespace Excel {
         getItem(name: string): Excel.PivotTableStyle;
         /**
          * Gets a `PivotTableStyle` by name. If the `PivotTableStyle` does not exist, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApi 1.10]
@@ -49993,7 +50210,7 @@ declare namespace Excel {
         getItem(name: string): Excel.SlicerStyle;
         /**
          * Gets a `SlicerStyle` by name. If the slicer style doesn't exist, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApi 1.10]
@@ -50157,7 +50374,7 @@ declare namespace Excel {
         getItem(name: string): Excel.TimelineStyle;
         /**
          * Gets a `TimelineStyle` by name. If the timeline style doesn't exist, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApi 1.10]
@@ -50439,7 +50656,7 @@ declare namespace Excel {
         getPrintArea(): Excel.RangeAreas;
         /**
          * Gets the `RangeAreas` object, comprising one or more rectangular ranges, that represents the print area for the worksheet. If there is no print area, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApi 1.9]
@@ -50454,7 +50671,7 @@ declare namespace Excel {
         getPrintTitleColumns(): Excel.Range;
         /**
          * Gets the range object representing the title columns. If not set, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApi 1.9]
@@ -50469,7 +50686,7 @@ declare namespace Excel {
         getPrintTitleRows(): Excel.Range;
         /**
          * Gets the range object representing the title rows. If not set, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApi 1.9]
@@ -51171,7 +51388,7 @@ declare namespace Excel {
          */
         getItemAt(index: number): Excel.Comment;
         /**
-         * Gets the comment from the specified cell.
+         * Gets the comment from the specified cell. If there is no comment in the cell, an error is thrown.
          *
          * @remarks
          * [Api set: ExcelApi 1.10]
@@ -51191,7 +51408,7 @@ declare namespace Excel {
         /**
          * Gets a comment from the collection based on its ID.
                     If the comment object does not exist, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties  | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties  | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApi 1.14]
@@ -51371,7 +51588,7 @@ declare namespace Excel {
         getTask(): Excel.DocumentTask;
         /**
          * Gets the task associated with this comment. If there is no task for the comment thread, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApi BETA (PREVIEW ONLY)]
@@ -51473,7 +51690,7 @@ declare namespace Excel {
         /**
          * Returns a comment reply identified by its ID.
                     If the comment reply object does not exist, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties  | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties  | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApi 1.14]
@@ -51626,7 +51843,7 @@ declare namespace Excel {
         getTask(): Excel.DocumentTask;
         /**
          * Gets the task associated with this comment reply's thread. If there is no task for the comment thread, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApi BETA (PREVIEW ONLY)]
@@ -51789,7 +52006,7 @@ declare namespace Excel {
         /**
          * Gets a shape using its name or ID.
                     If the shape object does not exist, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties  | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties  | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApi 1.14]
@@ -51823,7 +52040,7 @@ declare namespace Excel {
     }
     /**
      * Represents a generic shape object in the worksheet. A shape could be a geometric shape, a line, a group of shapes, etc.
-                To learn more about the shape object model, read {@link https://docs.microsoft.com/office/dev/add-ins/excel/excel-add-ins-shapes | Work with shapes using the Excel JavaScript API}.
+                To learn more about the shape object model, read {@link https://learn.microsoft.com/office/dev/add-ins/excel/excel-add-ins-shapes | Work with shapes using the Excel JavaScript API}.
      *
      * @remarks
      * [Api set: ExcelApi 1.9]
@@ -52407,7 +52624,7 @@ declare namespace Excel {
         /**
          * Gets a shape using its name or ID.
                     If the shape object does not exist, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties  | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties  | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApi 1.14]
@@ -53324,7 +53541,7 @@ declare namespace Excel {
         getItemAt(index: number): Excel.Slicer;
         /**
          * Gets a slicer using its name or ID. If the slicer doesn't exist, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApi 1.10]
@@ -53468,7 +53685,7 @@ declare namespace Excel {
         getItemAt(index: number): Excel.SlicerItem;
         /**
          * Gets a slicer item using its key or name. If the slicer item doesn't exist, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApi 1.10]
@@ -53670,7 +53887,7 @@ declare namespace Excel {
         getItemAt(index: number): Excel.LinkedDataType;
         /**
          * Gets a linked data type by ID. If the linked data type doesn't exist, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApi BETA (PREVIEW ONLY)]
@@ -54742,7 +54959,7 @@ declare namespace Excel {
     }
     /**
      * Specifies the data source type of the chart series.
-     * 
+     *
      * @remarks
      * [Api set: ExcelApi 1.15]
      */
@@ -57394,6 +57611,8 @@ declare namespace Excel {
         fill = "Fill"
     }
     /**
+     * Determines the direction in which existing cells will be shifted to accommodate what is being inserted.
+     *
      * @remarks
      * [Api set: ExcelApi 1.1]
      */
@@ -57645,6 +57864,8 @@ declare namespace Excel {
         columns = "Columns"
     }
     /**
+     * Represents the part of the cell used as the sorting criteria.
+     *
      * @remarks
      * [Api set: ExcelApi 1.2]
      */
@@ -58186,13 +58407,6 @@ declare namespace Excel {
          * [Api set: ExcelApi BETA (PREVIEW ONLY)]
          */
         annotationAdded = "AnnotationAdded",
-        /**
-         * Workbook Action Recorded represents the type of event registered when the workbook records an action.
-         * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
-         */
-        workbookActionRecorded = "WorkbookActionRecorded"
     }
     /**
      * @remarks
@@ -58898,6 +59112,8 @@ declare namespace Excel {
         notAvailable = "NotAvailable"
     }
     /**
+     * The position of a worksheet relative to another worksheet or the entire worksheet collection.
+     *
      * @remarks
      * [Api set: ExcelApi 1.7]
      */
@@ -59050,7 +59266,7 @@ declare namespace Excel {
          */
         fillSeries = "FillSeries",
         /**
-         * Populates the adjacent cells with the selected formulas.
+         * Populates the adjacent cells with the selected formats.
          * @remarks
          * [Api set: ExcelApi 1.9]
          */
@@ -59146,7 +59362,12 @@ declare namespace Excel {
          * @remarks
          * [Api set: ExcelApi 1.9]
          */
-        formats = "Formats"
+        formats = "Formats",
+        /**
+         * @remarks
+         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
+         */
+        link = "Link"
     }
     /**
      * @remarks
@@ -60972,7 +61193,7 @@ declare namespace Excel {
         /**
          * Gets a sheet view using its name.
                     If the sheet view object does not exist, then this method returns an object with its `isNullObject` property set to `true`.
-                    For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties  | *OrNullObject methods and properties}.
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties  | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: ExcelApi BETA (PREVIEW ONLY)]
@@ -65605,7 +65826,7 @@ declare namespace Excel {
              */
             autoIndent?: boolean;
             /**
-             * Specifies the width of all colums within the range. If the column widths are not uniform, `null` will be returned.
+             * Specifies the width of all columns within the range. If the column widths are not uniform, `null` will be returned.
              *
              * @remarks
              * [Api set: ExcelApi 1.2]
@@ -66770,7 +66991,7 @@ declare namespace Excel {
              */
             textOrientation?: number;
             /**
-             * Specifies if the axis title is visibile.
+             * Specifies if the axis title is visible.
              *
              * @remarks
              * [Api set: ExcelApi 1.1]
@@ -67390,7 +67611,7 @@ declare namespace Excel {
              */
             verticalAlignment?: Excel.ChartTextVerticalAlignment | "Center" | "Bottom" | "Top" | "Justify" | "Distributed";
             /**
-             * Specifies if the chart title is visibile.
+             * Specifies if the chart title is visible.
              *
              * @remarks
              * [Api set: ExcelApi 1.1]
@@ -68486,7 +68707,7 @@ declare namespace Excel {
              */
             barDirection?: Excel.ConditionalDataBarDirection | "Context" | "LeftToRight" | "RightToLeft";
             /**
-             * The rule for what consistutes the lower bound (and how to calculate it, if applicable) for a data bar.
+             * The rule for what constitutes the lower bound (and how to calculate it, if applicable) for a data bar.
                         The `ConditionalDataBarRule` object must be set as a JSON object (use `x.lowerBoundRule = {...}` instead of `x.lowerBoundRule.formula = ...`).
              *
              * @remarks
@@ -71231,8 +71452,8 @@ declare namespace Excel {
              */
             type?: Excel.NamedItemType | "String" | "Integer" | "Double" | "Boolean" | "Range" | "Error" | "Array";
             /**
-             * Represents the value computed by the name's formula. For a named range it will return the range address.
-             * Note: This API returns the #VALUE! error in the Excel UI if it refers to a custom function.
+             * Represents the value computed by the name's formula. For a named range, it will return the range address.
+                        This API returns the #VALUE! error in the Excel UI if it refers to a user-defined function.
              *
              * @remarks
              * [Api set: ExcelApi 1.1]
@@ -71649,7 +71870,7 @@ declare namespace Excel {
              */
             autoIndent?: boolean;
             /**
-             * Specifies the width of all colums within the range. If the column widths are not uniform, `null` will be returned.
+             * Specifies the width of all columns within the range. If the column widths are not uniform, `null` will be returned.
              *
              * @remarks
              * [Api set: ExcelApi 1.2]
@@ -72904,7 +73125,7 @@ declare namespace Excel {
              */
             textOrientation?: number;
             /**
-             * Specifies if the axis title is visibile.
+             * Specifies if the axis title is visible.
              *
              * @remarks
              * [Api set: ExcelApi 1.1]
@@ -73587,7 +73808,7 @@ declare namespace Excel {
              */
             verticalAlignment?: Excel.ChartTextVerticalAlignment | "Center" | "Bottom" | "Top" | "Justify" | "Distributed";
             /**
-             * Specifies if the chart title is visibile.
+             * Specifies if the chart title is visible.
              *
              * @remarks
              * [Api set: ExcelApi 1.1]
@@ -75033,7 +75254,7 @@ declare namespace Excel {
              */
             barDirection?: Excel.ConditionalDataBarDirection | "Context" | "LeftToRight" | "RightToLeft";
             /**
-             * The rule for what consistutes the lower bound (and how to calculate it, if applicable) for a data bar.
+             * The rule for what constitutes the lower bound (and how to calculate it, if applicable) for a data bar.
                         The `ConditionalDataBarRule` object must be set as a JSON object (use `x.lowerBoundRule = {...}` instead of `x.lowerBoundRule.formula = ...`).
              *
              * @remarks
@@ -77595,7 +77816,7 @@ declare namespace Excel {
         }
         /**
          * Workbook is the top level object which contains related workbook objects such as worksheets, tables, and ranges.
-                    To learn more about the workbook object model, read {@link https://docs.microsoft.com/office/dev/add-ins/excel/excel-add-ins-workbooks | Work with workbooks using the Excel JavaScript API}.
+                    To learn more about the workbook object model, read {@link https://learn.microsoft.com/office/dev/add-ins/excel/excel-add-ins-workbooks | Work with workbooks using the Excel JavaScript API}.
          *
          * @remarks
          * [Api set: ExcelApi 1.1]
@@ -77753,7 +77974,7 @@ declare namespace Excel {
         }
         /**
          * An Excel worksheet is a grid of cells. It can contain data, tables, charts, etc.
-                    To learn more about the worksheet object model, read {@link https://docs.microsoft.com/office/dev/add-ins/excel/excel-add-ins-worksheets | Work with worksheets using the Excel JavaScript API}.
+                    To learn more about the worksheet object model, read {@link https://learn.microsoft.com/office/dev/add-ins/excel/excel-add-ins-worksheets | Work with worksheets using the Excel JavaScript API}.
          *
          * @remarks
          * [Api set: ExcelApi 1.1]
@@ -78065,7 +78286,7 @@ declare namespace Excel {
         }
         /**
          * Range represents a set of one or more contiguous cells such as a cell, a row, a column, or a block of cells.
-                    To learn more about how ranges are used throughout the API, start with {@link https://docs.microsoft.com/office/dev/add-ins/excel/excel-add-ins-core-concepts#ranges | Ranges in the Excel JavaScript API}.
+                    To learn more about how ranges are used throughout the API, start with {@link https://learn.microsoft.com/office/dev/add-ins/excel/excel-add-ins-core-concepts#ranges | Ranges in the Excel JavaScript API}.
          *
          * @remarks
          * [Api set: ExcelApi 1.1]
@@ -78336,7 +78557,7 @@ declare namespace Excel {
         }
         /**
          * `RangeAreas` represents a collection of one or more rectangular ranges in the same worksheet.
-                    To learn how to use discontiguous ranges, read {@link https://docs.microsoft.com/office/dev/add-ins/excel/excel-add-ins-multiple-ranges | Work with multiple ranges simultaneously in Excel add-ins}.
+                    To learn how to use discontiguous ranges, read {@link https://learn.microsoft.com/office/dev/add-ins/excel/excel-add-ins-multiple-ranges | Work with multiple ranges simultaneously in Excel add-ins}.
          *
          * @remarks
          * [Api set: ExcelApi 1.9]
@@ -78731,7 +78952,7 @@ declare namespace Excel {
             worksheet?: Excel.Interfaces.WorksheetLoadOptions;
             /**
             * For EACH ITEM in the collection: Returns the worksheet to which the named item is scoped. If the item is scoped to the workbook instead, then this method returns an object with its `isNullObject` property set to `true`.
-            For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+            For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
             *
             * @remarks
             * [Api set: ExcelApi 1.4]
@@ -78773,8 +78994,8 @@ declare namespace Excel {
              */
             type?: boolean;
             /**
-             * For EACH ITEM in the collection: Represents the value computed by the name's formula. For a named range it will return the range address.
-             * Note: This API returns the #VALUE! error in the Excel UI if it refers to a custom function.
+             * For EACH ITEM in the collection: Represents the value computed by the name's formula. For a named range, it will return the range address.
+                        This API returns the #VALUE! error in the Excel UI if it refers to a user-defined function.
              *
              * @remarks
              * [Api set: ExcelApi 1.1]
@@ -78833,7 +79054,7 @@ declare namespace Excel {
             worksheet?: Excel.Interfaces.WorksheetLoadOptions;
             /**
             * Returns the worksheet to which the named item is scoped. If the item is scoped to the workbook instead, then this method returns an object with its `isNullObject` property set to `true`.
-            For further information, see {@link https://docs.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+            For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
             *
             * @remarks
             * [Api set: ExcelApi 1.4]
@@ -78875,8 +79096,8 @@ declare namespace Excel {
              */
             type?: boolean;
             /**
-             * Represents the value computed by the name's formula. For a named range, will return the range address.
-             * Note: This API returns the #VALUE! error in the Excel UI if it refers to a custom function.
+             * Represents the value computed by the name's formula. For a named range, it will return the range address.
+                        This API returns the #VALUE! error in the Excel UI if it refers to a user-defined function.
              *
              * @remarks
              * [Api set: ExcelApi 1.1]
@@ -79274,7 +79495,7 @@ declare namespace Excel {
         }
         /**
          * Represents an Excel table.
-                    To learn more about the table object model, read {@link https://docs.microsoft.com/office/dev/add-ins/excel/excel-add-ins-tables | Work with tables using the Excel JavaScript API}.
+                    To learn more about the table object model, read {@link https://learn.microsoft.com/office/dev/add-ins/excel/excel-add-ins-tables | Work with tables using the Excel JavaScript API}.
          *
          * @remarks
          * [Api set: ExcelApi 1.1]
@@ -79641,7 +79862,7 @@ declare namespace Excel {
         }
         /**
          * Represents the data validation applied to the current range.
-                    To learn more about the data validation object model, read {@link https://docs.microsoft.com/office/dev/add-ins/excel/excel-add-ins-data-validation | Add data validation to Excel ranges}.
+                    To learn more about the data validation object model, read {@link https://learn.microsoft.com/office/dev/add-ins/excel/excel-add-ins-data-validation | Add data validation to Excel ranges}.
          *
          * @remarks
          * [Api set: ExcelApi 1.8]
@@ -79769,7 +79990,7 @@ declare namespace Excel {
              */
             autoIndent?: boolean;
             /**
-             * Specifies the width of all colums within the range. If the column widths are not uniform, `null` will be returned.
+             * Specifies the width of all columns within the range. If the column widths are not uniform, `null` will be returned.
              *
              * @remarks
              * [Api set: ExcelApi 1.2]
@@ -80301,7 +80522,7 @@ declare namespace Excel {
         }
         /**
          * Represents a chart object in a workbook.
-                    To learn more about the chart object model, see {@link https://docs.microsoft.com/office/dev/add-ins/excel/excel-add-ins-charts | Work with charts using the Excel JavaScript API}.
+                    To learn more about the chart object model, see {@link https://learn.microsoft.com/office/dev/add-ins/excel/excel-add-ins-charts | Work with charts using the Excel JavaScript API}.
          *
          * @remarks
          * [Api set: ExcelApi 1.1]
@@ -81771,7 +81992,7 @@ declare namespace Excel {
              */
             textOrientation?: boolean;
             /**
-             * Specifies if the axis title is visibile.
+             * Specifies if the axis title is visible.
              *
              * @remarks
              * [Api set: ExcelApi 1.1]
@@ -82632,7 +82853,7 @@ declare namespace Excel {
              */
             verticalAlignment?: boolean;
             /**
-             * Specifies if the chart title is visibile.
+             * Specifies if the chart title is visible.
              *
              * @remarks
              * [Api set: ExcelApi 1.1]
@@ -83765,7 +83986,7 @@ declare namespace Excel {
         }
         /**
          * Represents an Excel PivotTable.
-                    To learn more about the PivotTable object model, read {@link https://docs.microsoft.com/office/dev/add-ins/excel/excel-add-ins-pivottables | Work with PivotTables using the Excel JavaScript API}.
+                    To learn more about the PivotTable object model, read {@link https://learn.microsoft.com/office/dev/add-ins/excel/excel-add-ins-pivottables | Work with PivotTables using the Excel JavaScript API}.
          *
          * @remarks
          * [Api set: ExcelApi 1.3]
@@ -84797,7 +85018,7 @@ declare namespace Excel {
         }
         /**
          * An object encapsulating a conditional format's range, format, rule, and other properties.
-                    To learn more about the conditional formatting object model, read {@link https://docs.microsoft.com/office/dev/add-ins/excel/excel-add-ins-conditional-formatting | Apply conditional formatting to Excel ranges}.
+                    To learn more about the conditional formatting object model, read {@link https://learn.microsoft.com/office/dev/add-ins/excel/excel-add-ins-conditional-formatting | Apply conditional formatting to Excel ranges}.
          *
          * @remarks
          * [Api set: ExcelApi 1.6]
@@ -85005,7 +85226,7 @@ declare namespace Excel {
              */
             barDirection?: boolean;
             /**
-             * The rule for what consistutes the lower bound (and how to calculate it, if applicable) for a data bar.
+             * The rule for what constitutes the lower bound (and how to calculate it, if applicable) for a data bar.
                         The `ConditionalDataBarRule` object must be set as a JSON object (use `x.lowerBoundRule = {...}` instead of `x.lowerBoundRule.formula = ...`).
              *
              * @remarks
@@ -87231,7 +87452,7 @@ declare namespace Excel {
         }
         /**
          * Represents a generic shape object in the worksheet. A shape could be a geometric shape, a line, a group of shapes, etc.
-                    To learn more about the shape object model, read {@link https://docs.microsoft.com/office/dev/add-ins/excel/excel-add-ins-shapes | Work with shapes using the Excel JavaScript API}.
+                    To learn more about the shape object model, read {@link https://learn.microsoft.com/office/dev/add-ins/excel/excel-add-ins-shapes | Work with shapes using the Excel JavaScript API}.
          *
          * @remarks
          * [Api set: ExcelApi 1.9]

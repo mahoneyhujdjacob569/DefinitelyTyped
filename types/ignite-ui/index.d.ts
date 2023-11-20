@@ -49479,7 +49479,7 @@ interface IgGrid {
      * "object" ddataSource as an object
      * "string" dataSource as a string
      */
-    dataSource?: Array<any> | Object | string | undefined;
+    dataSource?: any[] | Object | string | undefined;
 
     /**
      * Specifies a remote URL as a data source, from which data will be retrieved using the [$.ig.DataSource](ig.datasource).
@@ -50595,7 +50595,7 @@ interface JQuery {
      * Can be any valid data source accepted by [$.ig.DataSource](ig.datasource), or an instance of an $.ig.DataSource itself
      */
 
-    igGrid(optionLiteral: "option", optionName: "dataSource"): Array<any> | Object | string;
+    igGrid(optionLiteral: "option", optionName: "dataSource"): any[] | Object | string;
 
     /**
      * Can be any valid data source accepted by [$.ig.DataSource](ig.datasource), or an instance of an $.ig.DataSource itself
@@ -50603,7 +50603,7 @@ interface JQuery {
      * @param optionValue New value to be set.
      */
 
-    igGrid(optionLiteral: "option", optionName: "dataSource", optionValue: Array<any> | Object | string): void;
+    igGrid(optionLiteral: "option", optionName: "dataSource", optionValue: any[] | Object | string): void;
 
     /**
      * Gets a remote URL as a data source, from which data will be retrieved using the [$.ig.DataSource](ig.datasource).
@@ -55268,7 +55268,7 @@ interface IgHierarchicalGrid {
      * "array" DataSource as an array.
      * "object" DataSource as an object. For example a JSON object
      */
-    dataSource?: string | Array<any> | Object | undefined;
+    dataSource?: string | any[] | Object | undefined;
 
     /**
      * Specifies a remote URL as a data source, from which data will be retrieved using the [$.ig.DataSource](ig.datasource).
@@ -56160,7 +56160,7 @@ interface JQuery {
      * Can be any valid data source accepted by [$.ig.DataSource](ig.datasource), or an instance of an $.ig.DataSource itself
      */
 
-    igHierarchicalGrid(optionLiteral: "option", optionName: "dataSource"): string | Array<any> | Object;
+    igHierarchicalGrid(optionLiteral: "option", optionName: "dataSource"): string | any[] | Object;
 
     /**
      * Can be any valid data source accepted by [$.ig.DataSource](ig.datasource), or an instance of an $.ig.DataSource itself
@@ -56171,7 +56171,7 @@ interface JQuery {
     igHierarchicalGrid(
         optionLiteral: "option",
         optionName: "dataSource",
-        optionValue: string | Array<any> | Object,
+        optionValue: string | any[] | Object,
     ): void;
 
     /**
@@ -64870,7 +64870,7 @@ interface IgGridUpdating {
     /**
      * Specifies how end-users are able to start edit mode. Possible values: "click", "dblclick", "F2", "enter" and their combinations separated by coma or in array. The keyboard triggers have effect only if the grid cells can receive focus (the grid's [tabIndex](ui.iggrid#options:tabIndex) property should not have a negative value) or Selection is enabled. If "dblclick" is included, then "click" has no effect.
      */
-    startEditTriggers?: string | Array<any> | undefined;
+    startEditTriggers?: string | any[] | undefined;
 
     /**
      * Determines if pressing Enter to navigate away from the currently edited cell should move the focus horizontally or vertically (default).
@@ -65381,7 +65381,7 @@ interface JQuery {
      * Gets how end-users are able to start edit mode. Possible values: "click", "dblclick", "F2", "enter" and their combinations separated by coma or in array. The keyboard triggers have effect only if the grid cells can receive focus (the grid's [tabIndex](ui.iggrid#options:tabIndex) property should not have a negative value) or Selection is enabled. If "dblclick" is included, then "click" has no effect.
      */
 
-    igGridUpdating(optionLiteral: "option", optionName: "startEditTriggers"): string | Array<any>;
+    igGridUpdating(optionLiteral: "option", optionName: "startEditTriggers"): string | any[];
 
     /**
      * Sets how end-users are able to start edit mode. Possible values: "click", "dblclick", "F2", "enter" and their combinations separated by coma or in array. The keyboard triggers have effect only if the grid cells can receive focus (the grid's [tabIndex](ui.iggrid#options:tabIndex) property should not have a negative value) or Selection is enabled. If "dblclick" is included, then "click" has no effect.
@@ -65389,7 +65389,7 @@ interface JQuery {
      * @param optionValue New value to be set.
      */
 
-    igGridUpdating(optionLiteral: "option", optionName: "startEditTriggers", optionValue: string | Array<any>): void;
+    igGridUpdating(optionLiteral: "option", optionName: "startEditTriggers", optionValue: string | any[]): void;
 
     /**
      * Determines if pressing Enter to navigate away from the currently edited cell should move the focus horizontally or vertically (default).
@@ -66996,7 +66996,7 @@ interface IgLayoutManagerGridLayout {
      *                         has an asterisk value, the remaining height will be equally distributed between these columns.
      *                     array The column height can be set as an array of heights.
      */
-    columnHeight?: string | number | Array<any> | undefined;
+    columnHeight?: string | number | any[] | undefined;
 
     /**
      * Accepts number or string with width in px, percents                        or asterisk (*) which will distribute all the width between all the columns equally.
@@ -67004,7 +67004,7 @@ interface IgLayoutManagerGridLayout {
      *                         has an asterisk value, the remaining width will be equally distributed between these columns.
      *                     array The column width can be set as an array of widths.
      */
-    columnWidth?: string | number | Array<any> | undefined;
+    columnWidth?: string | number | any[] | undefined;
 
     /**
      * Specifies the margin left css property for items
@@ -72256,7 +72256,7 @@ interface IgPivotDataSelectorDragAndDropSettings {
     /**
      * Specifies the containment for the drag helper. The area inside of which thehelper is contained would be scrollable while dragging.
      */
-    containment?: boolean | string | Array<any> | undefined;
+    containment?: boolean | string | any[] | undefined;
 
     /**
      * Specifies z-index that would be set for the drag helper.
@@ -73777,7 +73777,7 @@ interface IgPivotGridDragAndDropSettings {
     /**
      * Specifies the containment for the drag helper. The area inside of which thehelper is contained would be scrollable while dragging.
      */
-    containment?: boolean | string | Array<any> | undefined;
+    containment?: boolean | string | any[] | undefined;
 
     /**
      * Specifies z-index that would be set for the drag helper.
@@ -75751,7 +75751,7 @@ interface IgPivotViewPivotGridOptionsDragAndDropSettings {
     /**
      * Specifies the containment for the drag helper. The area inside of which thehelper is contained would be scrollable while dragging.
      */
-    containment?: boolean | string | Array<any> | undefined;
+    containment?: boolean | string | any[] | undefined;
 
     /**
      * Specifies z-index that would be set for the drag helper.
@@ -75913,7 +75913,7 @@ interface IgPivotViewDataSelectorOptionsDragAndDropSettings {
     /**
      * Specifies the containment for the drag helper. The area inside of which thehelper is contained would be scrollable while dragging.
      */
-    containment?: boolean | string | Array<any> | undefined;
+    containment?: boolean | string | any[] | undefined;
 
     /**
      * Specifies z-index that would be set for the drag helper.
@@ -90536,7 +90536,7 @@ interface IgTileManager {
      * "array" The column width can be set as an array, specifying width for each column. If more than one column has an asterisk value, the remaining width will be equally distributed between these columns.
      * "null" The column width will be calculated based on the container width and the other options.
      */
-    columnWidth?: string | number | Array<any> | undefined;
+    columnWidth?: string | number | any[] | undefined;
 
     /**
      * Gets/Sets the height of each column in the container.
@@ -90547,7 +90547,7 @@ interface IgTileManager {
      * "array" The column height can be set as an array, specifying height for each column. If more than one column has an asterisk value, the remaining height will be equally distributed between these columns.
      * "null" The column height will be calculated based on the container height and the other options.
      */
-    columnHeight?: string | number | Array<any> | undefined;
+    columnHeight?: string | number | any[] | undefined;
 
     /**
      * Gets/Sets the columns count in the container.
@@ -90961,7 +90961,7 @@ interface JQuery {
      * Gets/Sets the width of each column in the container.
      */
 
-    igTileManager(optionLiteral: "option", optionName: "columnWidth"): string | number | Array<any>;
+    igTileManager(optionLiteral: "option", optionName: "columnWidth"): string | number | any[];
 
     /**
      * /Sets the width of each column in the container.
@@ -90969,13 +90969,13 @@ interface JQuery {
      * @param optionValue New value to be set.
      */
 
-    igTileManager(optionLiteral: "option", optionName: "columnWidth", optionValue: string | number | Array<any>): void;
+    igTileManager(optionLiteral: "option", optionName: "columnWidth", optionValue: string | number | any[]): void;
 
     /**
      * Gets/Sets the height of each column in the container.
      */
 
-    igTileManager(optionLiteral: "option", optionName: "columnHeight"): string | number | Array<any>;
+    igTileManager(optionLiteral: "option", optionName: "columnHeight"): string | number | any[];
 
     /**
      * /Sets the height of each column in the container.
@@ -90983,7 +90983,7 @@ interface JQuery {
      * @param optionValue New value to be set.
      */
 
-    igTileManager(optionLiteral: "option", optionName: "columnHeight", optionValue: string | number | Array<any>): void;
+    igTileManager(optionLiteral: "option", optionName: "columnHeight", optionValue: string | number | any[]): void;
 
     /**
      * Gets/Sets the columns count in the container.
@@ -92538,7 +92538,7 @@ interface IgTreeDragAndDropSettings {
      * "string" Possible values: "parent", "document", "window".
      * "array" An array defining a bounding box in the form [ x1, y1, x2, y2 ].
      */
-    containment?: boolean | string | Object | Array<any> | undefined;
+    containment?: boolean | string | Object | any[] | undefined;
 
     /**
      * Gets the HTML markup for the invalid helper.
@@ -98241,7 +98241,7 @@ interface IgTreeGrid {
      * "object" ddataSource as an object
      * "string" dataSource as a string
      */
-    dataSource?: Array<any> | Object | string | undefined;
+    dataSource?: any[] | Object | string | undefined;
 
     /**
      * Specifies a remote URL as a data source, from which data will be retrieved using the [$.ig.DataSource](ig.datasource).
@@ -99556,7 +99556,7 @@ interface JQuery {
      * Can be any valid data source accepted by [$.ig.DataSource](ig.datasource), or an instance of an $.ig.DataSource itself
      */
 
-    igTreeGrid(optionLiteral: "option", optionName: "dataSource"): Array<any> | Object | string;
+    igTreeGrid(optionLiteral: "option", optionName: "dataSource"): any[] | Object | string;
 
     /**
      * Can be any valid data source accepted by [$.ig.DataSource](ig.datasource), or an instance of an $.ig.DataSource itself
@@ -99564,7 +99564,7 @@ interface JQuery {
      * @param optionValue New value to be set.
      */
 
-    igTreeGrid(optionLiteral: "option", optionName: "dataSource", optionValue: Array<any> | Object | string): void;
+    igTreeGrid(optionLiteral: "option", optionName: "dataSource", optionValue: any[] | Object | string): void;
 
     /**
      * Gets a remote URL as a data source, from which data will be retrieved using the [$.ig.DataSource](ig.datasource).
@@ -104154,7 +104154,7 @@ interface IgTreeGridUpdating {
     /**
      * Specifies how end-users are able to start edit mode. Possible values: "click", "dblclick", "F2", "enter" and their combinations separated by coma or in array. The keyboard triggers have effect only if the grid cells can receive focus (the grid's [tabIndex](ui.iggrid#options:tabIndex) property should not have a negative value) or Selection is enabled. If "dblclick" is included, then "click" has no effect.
      */
-    startEditTriggers?: string | Array<any> | undefined;
+    startEditTriggers?: string | any[] | undefined;
 
     /**
      * Determines if pressing Enter to navigate away from the currently edited cell should move the focus horizontally or vertically (default).
@@ -104741,7 +104741,7 @@ interface JQuery {
      * Gets how end-users are able to start edit mode. Possible values: "click", "dblclick", "F2", "enter" and their combinations separated by coma or in array. The keyboard triggers have effect only if the grid cells can receive focus (the grid's [tabIndex](ui.iggrid#options:tabIndex) property should not have a negative value) or Selection is enabled. If "dblclick" is included, then "click" has no effect.
      */
 
-    igTreeGridUpdating(optionLiteral: "option", optionName: "startEditTriggers"): string | Array<any>;
+    igTreeGridUpdating(optionLiteral: "option", optionName: "startEditTriggers"): string | any[];
 
     /**
      * Sets how end-users are able to start edit mode. Possible values: "click", "dblclick", "F2", "enter" and their combinations separated by coma or in array. The keyboard triggers have effect only if the grid cells can receive focus (the grid's [tabIndex](ui.iggrid#options:tabIndex) property should not have a negative value) or Selection is enabled. If "dblclick" is included, then "click" has no effect.
@@ -104752,7 +104752,7 @@ interface JQuery {
     igTreeGridUpdating(
         optionLiteral: "option",
         optionName: "startEditTriggers",
-        optionValue: string | Array<any>,
+        optionValue: string | any[],
     ): void;
 
     /**
@@ -107344,7 +107344,7 @@ interface IgValidator {
      * "array" An array of two numbers, where the first value is the minimum and the second is the maximum. (e.g. lengthRange: [ 1, 10] )
      * "object" A configuration object with optional error message. Message strings can contain format items for min and max respectively (e.g. lengthRange: { min: 6, max: 20, errorMessage: "Password must be at least {0} long and no more than {1}." } )
      */
-    lengthRange?: Array<any> | Object | undefined;
+    lengthRange?: any[] | Object | undefined;
 
     /**
      * Gets/Sets a minimum and/or maximum value. Null values are ignored.
@@ -107353,7 +107353,7 @@ interface IgValidator {
      * "array" An array of two numbers or dates, where the first is the minimum and the second is the maximum. (e.g. valueRange: [ 1, 10] )
      * "object" A configuration object with optional error message. Message strings can contain format items for min and max respectively (e.g. lengthRange: { min: 6, max: 20, errorMessage: "Value must be between {0} and {1}." } )
      */
-    valueRange?: Array<any> | Object | undefined;
+    valueRange?: any[] | Object | undefined;
 
     /**
      * Gets/Sets Credit Card number validation rule options.Note: This rule will only validate the checksum of the number using Luhn algorithm irregardless of card type.
@@ -108236,7 +108236,7 @@ interface JQuery {
      * Gets/Sets a minimum and/or maximum length of text or number of selected items. Null or 0 values are ignored.
      */
 
-    igValidator(optionLiteral: "option", optionName: "lengthRange"): Array<any> | Object;
+    igValidator(optionLiteral: "option", optionName: "lengthRange"): any[] | Object;
 
     /**
      * /Sets a minimum and/or maximum length of text or number of selected items. Null or 0 values are ignored.
@@ -108244,13 +108244,13 @@ interface JQuery {
      * @param optionValue New value to be set.
      */
 
-    igValidator(optionLiteral: "option", optionName: "lengthRange", optionValue: Array<any> | Object): void;
+    igValidator(optionLiteral: "option", optionName: "lengthRange", optionValue: any[] | Object): void;
 
     /**
      * Gets/Sets a minimum and/or maximum value. Null values are ignored.
      */
 
-    igValidator(optionLiteral: "option", optionName: "valueRange"): Array<any> | Object;
+    igValidator(optionLiteral: "option", optionName: "valueRange"): any[] | Object;
 
     /**
      * /Sets a minimum and/or maximum value. Null values are ignored.
@@ -108258,7 +108258,7 @@ interface JQuery {
      * @param optionValue New value to be set.
      */
 
-    igValidator(optionLiteral: "option", optionName: "valueRange", optionValue: Array<any> | Object): void;
+    igValidator(optionLiteral: "option", optionName: "valueRange", optionValue: any[] | Object): void;
 
     /**
      * Gets/Sets Credit Card number validation rule options.Note: This rule will only validate the checksum of the number using Luhn algorithm irregardless of card type.

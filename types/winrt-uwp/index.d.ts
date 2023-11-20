@@ -26990,12 +26990,12 @@ declare namespace Windows {
                  * Returns the raw buffer of the message in binary protocol description unit (PDU) format as a byte array.
                  * @return A byte array representing message data. If there is no message data, the returned array is empty.
                  */
-                getData(): Array<number>;
+                getData(): number[];
                 /**
                  * Specifies the raw binary payload of the SMS message. It should be formatted according to the protocol description unit (PDU) standard.
                  * @param value A byte array representing message data, formatted according to the protocol description unit (PDU) standard.
                  */
-                setData(value: Array<number>): void;
+                setData(value: number[]): void;
                 /** Retrieves the detected protocol description unit (PDU) format of this message. */
                 format: Windows.Devices.Sms.SmsDataFormat;
             }
@@ -34246,7 +34246,7 @@ declare namespace Windows {
                     /** Gets the HdmiDisplayMode object, which provides info about the current display mode of a connected device, like a TV. */
                     getCurrentDisplayMode(): Windows.Graphics.Display.Core.HdmiDisplayMode;
                     /** Gets the display modes that are supported by your current display. This is determined in combination by your device type, specifications, and settings. */
-                    getSupportedDisplayModes(): Array<Windows.Graphics.Display.Core.HdmiDisplayMode>;
+                    getSupportedDisplayModes(): Windows.Graphics.Display.Core.HdmiDisplayMode[];
                     /** Sends request to set only the display mode for the display. */
                     requestSetCurrentDisplayModeAsync(
                         hdmiDisplayMode: Windows.Graphics.Display.Core.HdmiDisplayMode,
@@ -47534,7 +47534,7 @@ declare namespace Windows {
                      * @param uri The URI from which the download engine gets content.
                      * @param sessionIDBytes The session identifier used to identify the session. The session identifier must be 16 bytes.
                      */
-                    open(uri: Windows.Foundation.Uri, sessionIDBytes: Array<number>): void;
+                    open(uri: Windows.Foundation.Uri, sessionIDBytes: number[]): void;
                     /** Notifies the download engine to pause downloading. */
                     pause(): void;
                     /** Notifies the download engine to resume a paused download. */
@@ -47571,7 +47571,7 @@ declare namespace Windows {
                      * Parses samples from a PlayReady-ND media stream.
                      * @param dataBytes The data to be parsed.
                      */
-                    parseData(dataBytes: Array<number>): void;
+                    parseData(dataBytes: number[]): void;
                     /** Gets the stream parser notifier that will provide notification of stream parser events from the transmitter. */
                     notifier: Windows.Media.Protection.PlayReady.NDStreamParserNotifier;
                 }
@@ -47584,8 +47584,8 @@ declare namespace Windows {
                      * @return The result of the license fetch request.
                      */
                     sendLicenseFetchRequestAsync(
-                        sessionIDBytes: Array<number>,
-                        challengeDataBytes: Array<number>,
+                        sessionIDBytes: number[],
+                        challengeDataBytes: number[],
                     ): Windows.Foundation.IPromiseWithIAsyncOperation<Windows.Media.Protection.PlayReady.INDSendResult>;
                     /**
                      * Sends the specified data in an asynchronous proximity detection response message.
@@ -47597,9 +47597,9 @@ declare namespace Windows {
                      */
                     sendProximityDetectionResponseAsync(
                         pdType: Windows.Media.Protection.PlayReady.NDProximityDetectionType,
-                        transmitterChannelBytes: Array<number>,
-                        sessionIDBytes: Array<number>,
-                        responseDataBytes: Array<number>,
+                        transmitterChannelBytes: number[],
+                        sessionIDBytes: number[],
+                        responseDataBytes: number[],
                     ): Windows.Foundation.IPromiseWithIAsyncOperation<Windows.Media.Protection.PlayReady.INDSendResult>;
                     /**
                      * Sends the specified data in an asynchronous proximity detection start message.
@@ -47611,9 +47611,9 @@ declare namespace Windows {
                      */
                     sendProximityDetectionStartAsync(
                         pdType: Windows.Media.Protection.PlayReady.NDProximityDetectionType,
-                        transmitterChannelBytes: Array<number>,
-                        sessionIDBytes: Array<number>,
-                        challengeDataBytes: Array<number>,
+                        transmitterChannelBytes: number[],
+                        sessionIDBytes: number[],
+                        challengeDataBytes: number[],
                     ): Windows.Foundation.IPromiseWithIAsyncOperation<Windows.Media.Protection.PlayReady.INDSendResult>;
                     /**
                      * Sends the specified data in an asynchronous registration request message.
@@ -47622,8 +47622,8 @@ declare namespace Windows {
                      * @return The result of the license fetch request.
                      */
                     sendRegistrationRequestAsync(
-                        sessionIDBytes: Array<number>,
-                        challengeDataBytes: Array<number>,
+                        sessionIDBytes: number[],
+                        challengeDataBytes: number[],
                     ): Windows.Foundation.IPromiseWithIAsyncOperation<Windows.Media.Protection.PlayReady.INDSendResult>;
                 }
                 /** Provides the result, in the form of a response message, from the PlayReady-ND messenger. */
@@ -47653,7 +47653,7 @@ declare namespace Windows {
                      * @param responseBytes The response result to be processed.
                      * @return If the methods succeeds, it returns S_OK. If it fails, it returns an error code.
                      */
-                    processManualEnablingResponse(responseBytes: Array<number>): WinRTError;
+                    processManualEnablingResponse(responseBytes: number[]): WinRTError;
                     /** Gets or sets the custom data of the request challenge. */
                     challengeCustomData: string;
                     /** Gets the custom data that was returned in the response from the service. */

@@ -57971,22 +57971,22 @@ declare namespace Windows {
                 /**
                  * Retrieves a Windows Store collections ID key that can be used to query for product entitlements or to consume product entitlements that are owned by the current user.
                  * @param serviceTicket An Azure Active Directory access token that identifies the publisher of the current app. For more information about generating this token, see Manage product entitlements from a service.
-                 * @param publisherUserId An anonymous ID that identifies the current user in the context of services that are managed by the publisher of the current app. If the publisher maintains anonymous user IDs for use in their services, they can use this parameter to correlate these user IDs with the calls they make to Windows Store services. This parameter is optional.
+                 * @param publisherUserId An anonymous ID that identifies the current user in the context of services that are managed by the publisher of the current app. If the publisher maintains anonymous user IDs for use in their services, they can use this parameter to correlate these user IDs with the calls they make to Windows Store services. If there's no need to link a user ID with the Microsoft Store ID key, provide any string value instead.
                  * @return An asynchronous operation that, on successful completion, returns the collections ID key for the current user. This key is valid for 90 days.
                  */
                 getCustomerCollectionsIdAsync(
                     serviceTicket: string,
-                    publisherUserId?: string,
+                    publisherUserId: string,
                 ): Windows.Foundation.IPromiseWithIAsyncOperation<string>;
                 /**
                  * Retrieves a Windows Store purchase ID key that can be used to grant entitlements for free products on behalf of the current user.
                  * @param serviceTicket An Azure Active Directory access token that identifies the publisher of the current app. For more information about generating this token, see Manage product entitlements from a service.
-                 * @param publisherUserId An anonymous ID that identifies the current user in the context of services that are managed by the publisher of the current app. If the publisher maintains anonymous user IDs for use in their services, they can use this parameter to correlate these user IDs with the calls they make to Windows Store services. This parameter is optional.
+                 * @param publisherUserId An anonymous ID that identifies the current user in the context of services that are managed by the publisher of the current app. If the publisher maintains anonymous user IDs for use in their services, they can use this parameter to correlate these user IDs with the calls they make to Windows Store services.  If there's no need to link a user ID with the Microsoft Store ID key, provide any string value instead.
                  * @return An asynchronous operation that, on successful completion, returns the purchase ID key for the current user. This key is valid for 90 days.
                  */
                 getCustomerPurchaseIdAsync(
                     serviceTicket: string,
-                    publisherUserId?: string,
+                    publisherUserId: string,
                 ): Windows.Foundation.IPromiseWithIAsyncOperation<string>;
                 /**
                  * Gets a StoreContext object that can be used to access and manage Windows Store-related data for the current user in the context of the current app.

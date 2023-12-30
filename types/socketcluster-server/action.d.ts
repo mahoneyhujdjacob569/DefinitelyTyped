@@ -80,6 +80,7 @@ declare namespace AGAction {
         type: typeof HANDSHAKE_SC;
         request: IncomingMessage;
         socket: AGServerSocket;
+        data: any;
     }
 
     interface AGActionMessage extends AGActionBase {

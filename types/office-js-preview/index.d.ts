@@ -12931,7 +12931,7 @@ declare namespace Office {
          */
         setSelectedDataAsync(data: string, callback?: (asyncResult: Office.AsyncResult<void>) => void): void;
         /**
-         * Adds or replaces the signature of the item body.
+         * Adds a signature to the item body if it doesn't have an existing signature. If there's already a signature in the body, replaces that signature.
          *
          * @remarks
          * [Api set: Mailbox 1.10]
@@ -12971,7 +12971,7 @@ declare namespace Office {
          */
         setSignatureAsync(data: string, options: Office.AsyncContextOptions & CoercionTypeOptions, callback?: (asyncResult: Office.AsyncResult<void>) => void): void;
         /**
-         * Adds or replaces the signature of the item body.
+         * Adds a signature to the item body if it doesn't have an existing signature. If there's already a signature in the body, replaces that signature.
          *
          * @remarks
          * [Api set: Mailbox 1.10]

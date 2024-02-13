@@ -948,11 +948,11 @@ declare namespace Office {
          */
         officeTheme: OfficeTheme;
         /**
-         * Gets a partition key for local storage. Add-ins should use this key as the location to securely store data.
+         * Gets a partition key for local storage. Add-ins should use this partition key as part of the storage key to securely store data. The partition key is `undefined` in environments without partitioning, such as the browser controls for Windows applications.
          *
          * @remarks
          *
-         * The hashed value of the UserPrincipalName (UPN) for the add-in's current partition.
+         * See the article {@link https://learn.microsoft.com/office/dev/add-ins/develop/persisting-add-in-state-and-settings | Persist add-in state and settings} for more information.
          */
         partitionKey: string;
         /**

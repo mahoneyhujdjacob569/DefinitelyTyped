@@ -91492,7 +91492,7 @@ declare namespace Word {
          *
          * @param contentControlState State to be set.
          */
-        setState(contentControlState: "Error"): void;
+        setState(contentControlState: "Error" | "Warning"): void;
         /**
          * Splits the content control into child ranges by using delimiters.
          *
@@ -99689,6 +99689,13 @@ declare namespace Word {
          * @beta
          */
         error = "Error",
+        /**
+         * Warning state.
+         * @remarks
+         * [Api set: WordApi BETA (PREVIEW ONLY)]
+         * @beta
+         */
+        warning = "Warning",
     }
     /**
      * The supported styles for underline format.

@@ -1,4 +1,4 @@
-// For Library Version: 1.121.0
+// For Library Version: 1.122.0
 
 declare module "sap/f/library" {
   export interface IShellBar {
@@ -435,6 +435,24 @@ declare module "sap/m/library" {
      * Pages will be scrolled, depending on the value of `visiblePagesCount`
      */
     VisiblePages = "VisiblePages",
+  }
+  /**
+   * Defines the rendering type of the TileAttribute
+   *
+   * This enum is part of the 'sap/m/library' module export and must be accessed by the property 'ContentConfigType'.
+   *
+   * @since 1.122
+   * @experimental (since 1.122)
+   */
+  export enum ContentConfigType {
+    /**
+     * Renders a link inside the TileAttribute
+     */
+    Link = "Link",
+    /**
+     * Renders a text inside the TileAttribute
+     */
+    Text = "Text",
   }
   /**
    * A subset of DateTimeInput types that fit to a simple API returning one string.
@@ -3629,6 +3647,48 @@ declare module "sap/m/library" {
   export type ValueCSSColor = string;
 
   /**
+   * An object type that represents the {@link sap.m.VariantManagement} `manage`-event property `exe`.
+   */
+  export type VariantManagementExe = {
+    /**
+     * the variant key.
+     */
+    key: string;
+    /**
+     * flag describing the associated Appy Automatically indicator.
+     */
+    exe: boolean;
+  };
+
+  /**
+   * An object type that represents the {@link sap.m.VariantManagement} `manage`-event property `fav`.
+   */
+  export type VariantManagementFav = {
+    /**
+     * the variant key.
+     */
+    key: string;
+    /**
+     * flag describing the associated Favorite indicator.
+     */
+    visible: boolean;
+  };
+
+  /**
+   * An object type that represents the {@link sap.m.VariantManagement} `manage`-event property `rename`.
+   */
+  export type VariantManagementRename = {
+    /**
+     * the variant key.
+     */
+    key: string;
+    /**
+     * the new title of the variant.
+     */
+    name: string;
+  };
+
+  /**
    * Types for the placement of message Popover control.
    *
    * This enum is part of the 'sap/m/library' module export and must be accessed by the property 'VerticalPlacementType'.
@@ -5135,6 +5195,386 @@ declare module "sap/m/ActionSheet" {
   export type ActionSheet$CancelButtonTapEvent = Event<
     ActionSheet$CancelButtonTapEventParameters,
     ActionSheet
+  >;
+}
+
+declare module "sap/m/ActionTile" {
+  import {
+    default as GenericTile,
+    $GenericTileSettings,
+  } from "sap/m/GenericTile";
+
+  import ElementMetadata from "sap/ui/core/ElementMetadata";
+
+  /**
+   * Used to create a customizable tile for your todos and situations within the new My Home in SAP S/4HANA
+   * cloud
+   *
+   * @since 1.122
+   * @experimental (since 1.122)
+   */
+  export default class ActionTile extends GenericTile {
+    /**
+     * Constructor for a new sap.m.ActionTile control.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     *
+     * This class does not have its own settings, but all settings applicable to the base type {@link sap.m.GenericTile#constructor sap.m.GenericTile }
+     * can be used.
+     */
+    constructor(
+      /**
+       * initial settings for the new control
+       */
+      mSettings?: $ActionTileSettings
+    );
+    /**
+     * Constructor for a new sap.m.ActionTile control.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     *
+     * This class does not have its own settings, but all settings applicable to the base type {@link sap.m.GenericTile#constructor sap.m.GenericTile }
+     * can be used.
+     */
+    constructor(
+      /**
+       * ID for the new control, generated automatically if no ID is given
+       */
+      sId?: string,
+      /**
+       * initial settings for the new control
+       */
+      mSettings?: $ActionTileSettings
+    );
+
+    /**
+     * Creates a new subclass of class sap.m.ActionTile with name `sClassName` and enriches it with the information
+     * contained in `oClassInfo`.
+     *
+     * `oClassInfo` might contain the same kind of information as described in {@link sap.m.GenericTile.extend}.
+     *
+     *
+     * @returns Created class / constructor function
+     */
+    static extend<T extends Record<string, unknown>>(
+      /**
+       * Name of the class being created
+       */
+      sClassName: string,
+      /**
+       * Object literal with information about the class
+       */
+      oClassInfo?: sap.ClassInfo<T, ActionTile>,
+      /**
+       * Constructor function for the metadata object; if not given, it defaults to the metadata implementation
+       * used by this class
+       */
+      FNMetaImpl?: Function
+    ): Function;
+    /**
+     * Returns a metadata object for class sap.m.ActionTile.
+     *
+     *
+     * @returns Metadata object describing this class
+     */
+    static getMetadata(): ElementMetadata;
+  }
+
+  export interface $ActionTileSettings extends $GenericTileSettings {}
+}
+
+declare module "sap/m/ActionTileContent" {
+  import {
+    default as TileContent,
+    $TileContentSettings,
+  } from "sap/m/TileContent";
+
+  import TileAttribute from "sap/m/TileAttribute";
+
+  import ElementMetadata from "sap/ui/core/ElementMetadata";
+
+  import { AggregationBindingInfo } from "sap/ui/base/ManagedObject";
+
+  import Link from "sap/m/Link";
+
+  import Event from "sap/ui/base/Event";
+
+  /**
+   * This control is used within the ActionTile control and it renders the values from the custom attribute
+   *
+   * @since 1.122
+   * @experimental (since 1.122)
+   */
+  export default class ActionTileContent extends TileContent {
+    /**
+     * Constructor for a new sap.m.ActionTileContent control.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor(
+      /**
+       * initial settings for the new control
+       */
+      mSettings?: $ActionTileContentSettings
+    );
+    /**
+     * Constructor for a new sap.m.ActionTileContent control.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor(
+      /**
+       * id for the new control, generated automatically if no id is given
+       */
+      sId?: string,
+      /**
+       * initial settings for the new control
+       */
+      mSettings?: $ActionTileContentSettings
+    );
+
+    /**
+     * Creates a new subclass of class sap.m.ActionTileContent with name `sClassName` and enriches it with the
+     * information contained in `oClassInfo`.
+     *
+     * `oClassInfo` might contain the same kind of information as described in {@link sap.m.TileContent.extend}.
+     *
+     *
+     * @returns Created class / constructor function
+     */
+    static extend<T extends Record<string, unknown>>(
+      /**
+       * Name of the class being created
+       */
+      sClassName: string,
+      /**
+       * Object literal with information about the class
+       */
+      oClassInfo?: sap.ClassInfo<T, ActionTileContent>,
+      /**
+       * Constructor function for the metadata object; if not given, it defaults to the metadata implementation
+       * used by this class
+       */
+      FNMetaImpl?: Function
+    ): Function;
+    /**
+     * Returns a metadata object for class sap.m.ActionTileContent.
+     *
+     *
+     * @returns Metadata object describing this class
+     */
+    static getMetadata(): ElementMetadata;
+    /**
+     * Adds some attribute to the aggregation {@link #getAttributes attributes}.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    addAttribute(
+      /**
+       * The attribute to add; if empty, nothing is inserted
+       */
+      oAttribute: TileAttribute
+    ): this;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:linkPress linkPress} event of this `sap.m.ActionTileContent`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.ActionTileContent` itself.
+     *
+     * The event is triggered when the user clicks on the link
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachLinkPress(
+      /**
+       * An application-specific payload object that will be passed to the event handler along with the event
+       * object when firing the event
+       */
+      oData: object,
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: ActionTileContent$LinkPressEvent) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.ActionTileContent` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:linkPress linkPress} event of this `sap.m.ActionTileContent`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.ActionTileContent` itself.
+     *
+     * The event is triggered when the user clicks on the link
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachLinkPress(
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: ActionTileContent$LinkPressEvent) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.ActionTileContent` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Destroys all the attributes in the aggregation {@link #getAttributes attributes}.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    destroyAttributes(): this;
+    /**
+     * Detaches event handler `fnFunction` from the {@link #event:linkPress linkPress} event of this `sap.m.ActionTileContent`.
+     *
+     * The passed function and listener object must match the ones used for event registration.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    detachLinkPress(
+      /**
+       * The function to be called, when the event occurs
+       */
+      fnFunction: (p1: ActionTileContent$LinkPressEvent) => void,
+      /**
+       * Context object on which the given function had to be called
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Fires event {@link #event:linkPress linkPress} to attached listeners.
+     *
+     * Listeners may prevent the default action of this event by calling the `preventDefault` method on the
+     * event object. The return value of this method indicates whether the default action should be executed.
+     *
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
+     *
+     * @returns Whether or not to prevent the default action
+     */
+    fireLinkPress(
+      /**
+       * Parameters to pass along with the event
+       */
+      mParameters?: ActionTileContent$LinkPressEventParameters
+    ): boolean;
+    /**
+     * Gets content of aggregation {@link #getAttributes attributes}.
+     *
+     * Holds detail of an attribute used in the ActionTile.
+     */
+    getAttributes(): TileAttribute[];
+    /**
+     * Checks for the provided `sap.m.TileAttribute` in the aggregation {@link #getAttributes attributes}. and
+     * returns its index if found or -1 otherwise.
+     *
+     *
+     * @returns The index of the provided control in the aggregation if found, or -1 otherwise
+     */
+    indexOfAttribute(
+      /**
+       * The attribute whose index is looked for
+       */
+      oAttribute: TileAttribute
+    ): int;
+    /**
+     * Inserts a attribute into the aggregation {@link #getAttributes attributes}.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    insertAttribute(
+      /**
+       * The attribute to insert; if empty, nothing is inserted
+       */
+      oAttribute: TileAttribute,
+      /**
+       * The `0`-based index the attribute should be inserted at; for a negative value of `iIndex`, the attribute
+       * is inserted at position 0; for a value greater than the current size of the aggregation, the attribute
+       * is inserted at the last position
+       */
+      iIndex: int
+    ): this;
+    /**
+     * Removes all the controls from the aggregation {@link #getAttributes attributes}.
+     *
+     * Additionally, it unregisters them from the hosting UIArea.
+     *
+     *
+     * @returns An array of the removed elements (might be empty)
+     */
+    removeAllAttributes(): TileAttribute[];
+    /**
+     * Removes a attribute from the aggregation {@link #getAttributes attributes}.
+     *
+     *
+     * @returns The removed attribute or `null`
+     */
+    removeAttribute(
+      /**
+       * The attribute to remove or its index or id
+       */
+      vAttribute: int | string | TileAttribute
+    ): TileAttribute | null;
+  }
+
+  export interface $ActionTileContentSettings extends $TileContentSettings {
+    /**
+     * Holds detail of an attribute used in the ActionTile.
+     */
+    attributes?:
+      | TileAttribute[]
+      | TileAttribute
+      | AggregationBindingInfo
+      | `{${string}}`;
+
+    /**
+     * The event is triggered when the user clicks on the link
+     */
+    linkPress?: (oEvent: ActionTileContent$LinkPressEvent) => void;
+  }
+
+  export interface ActionTileContent$LinkPressEventParameters {
+    /**
+     * Indicates whether the CTRL key was pressed when the link was selected.
+     */
+    ctrlKey?: boolean;
+
+    /**
+     * Indicates whether the "meta" key was pressed when the link was selected.
+     *
+     * On Macintosh keyboards, this is the command key (⌘). On Windows keyboards, this is the windows key (⊞).
+     */
+    metaKey?: boolean;
+
+    /**
+     * Returns the TileAttribute instance of the clicked link
+     */
+    attribute?: TileAttribute;
+
+    /**
+     * Returns the link instance
+     */
+    link?: Link;
+  }
+
+  export type ActionTileContent$LinkPressEvent = Event<
+    ActionTileContent$LinkPressEventParameters,
+    ActionTileContent
   >;
 }
 
@@ -12638,7 +13078,8 @@ declare module "sap/m/ColorPalette" {
      * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
      * otherwise it will be bound to this `sap.m.ColorPalette` itself.
      *
-     * Fired when the user selects a color.
+     * Fired when the user selects a color. Note: The `selectedColor` property is updated after the event is
+     * fired. Use the event parameter `value` to retrieve the new value for `selectedColor`.
      *
      *
      * @returns Reference to `this` in order to allow method chaining
@@ -12664,7 +13105,8 @@ declare module "sap/m/ColorPalette" {
      * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
      * otherwise it will be bound to this `sap.m.ColorPalette` itself.
      *
-     * Fired when the user selects a color.
+     * Fired when the user selects a color. Note: The `selectedColor` property is updated after the event is
+     * fired. Use the event parameter `value` to retrieve the new value for `selectedColor`.
      *
      *
      * @returns Reference to `this` in order to allow method chaining
@@ -12805,10 +13247,21 @@ declare module "sap/m/ColorPalette" {
      */
     getColors(): CSSColor[];
     /**
+     * Gets current value of property {@link #getSelectedColor selectedColor}.
+     *
+     * The last selected color in the ColorPalette.
+     *
+     * @since 1.122
+     * @experimental (since 1.122) - this property is in a beta state.
+     *
+     * @returns Value of property `selectedColor`
+     */
+    getSelectedColor(): CSSColor;
+    /**
      * Sets a selected color for the ColorPicker control.
      *
      *
-     * @returns `this` for method chaining
+     * @returns Reference to `this` for method chaining
      */
     setColorPickerSelectedColor(
       /**
@@ -12835,6 +13288,24 @@ declare module "sap/m/ColorPalette" {
        */
       sColors?: CSSColor[]
     ): this;
+    /**
+     * Sets a new value for property {@link #getSelectedColor selectedColor}.
+     *
+     * The last selected color in the ColorPalette.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * @since 1.122
+     * @experimental (since 1.122) - this property is in a beta state.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setSelectedColor(
+      /**
+       * New value for property `selectedColor`
+       */
+      sSelectedColor?: CSSColor
+    ): this;
   }
 
   export interface $ColorPaletteSettings extends $ControlSettings {
@@ -12844,7 +13315,16 @@ declare module "sap/m/ColorPalette" {
     colors?: CSSColor[] | PropertyBindingInfo | `{${string}}`;
 
     /**
-     * Fired when the user selects a color.
+     * The last selected color in the ColorPalette.
+     *
+     * @since 1.122
+     * @experimental (since 1.122) - this property is in a beta state.
+     */
+    selectedColor?: CSSColor | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * Fired when the user selects a color. Note: The `selectedColor` property is updated after the event is
+     * fired. Use the event parameter `value` to retrieve the new value for `selectedColor`.
      */
     colorSelect?: (oEvent: ColorPalette$ColorSelectEvent) => void;
 
@@ -13211,6 +13691,17 @@ declare module "sap/m/ColorPalettePopover" {
       | ColorPickerDisplayMode
       | keyof typeof ColorPickerDisplayMode;
     /**
+     * Gets current value of property {@link #getSelectedColor selectedColor}.
+     *
+     * The last selected color in the ColorPalette.
+     *
+     * @since 1.122
+     * @experimental (since 1.122) - this property is in a beta state.
+     *
+     * @returns Value of property `selectedColor`
+     */
+    getSelectedColor(): CSSColor;
+    /**
      * Gets current value of property {@link #getShowDefaultColorButton showDefaultColorButton}.
      *
      * Indicates if the button for default color selection is available.
@@ -13259,7 +13750,7 @@ declare module "sap/m/ColorPalettePopover" {
        * When displayed on a tablet or desktop device, the `ColorPalettePopover` is positioned relative to this
        * control
        */
-      oCpntrol: Control
+      oControl: Control
     ): Control;
     /**
      * Sets a selected color for the ColorPicker control.
@@ -13331,6 +13822,24 @@ declare module "sap/m/ColorPalettePopover" {
         | keyof typeof ColorPickerDisplayMode
     ): this;
     /**
+     * Sets a new value for property {@link #getSelectedColor selectedColor}.
+     *
+     * The last selected color in the ColorPalette.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * @since 1.122
+     * @experimental (since 1.122) - this property is in a beta state.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setSelectedColor(
+      /**
+       * New value for property `selectedColor`
+       */
+      sSelectedColor?: CSSColor
+    ): this;
+    /**
      * Sets a new value for property {@link #getShowDefaultColorButton showDefaultColorButton}.
      *
      * Indicates if the button for default color selection is available.
@@ -13399,6 +13908,14 @@ declare module "sap/m/ColorPalettePopover" {
      * Defines the list of colors displayed in the palette. Minimum is 2 colors, maximum is 15 colors.
      */
     colors?: CSSColor[] | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * The last selected color in the ColorPalette.
+     *
+     * @since 1.122
+     * @experimental (since 1.122) - this property is in a beta state.
+     */
+    selectedColor?: CSSColor | PropertyBindingInfo | `{${string}}`;
 
     /**
      * Indicates if the button for default color selection is available.
@@ -16376,6 +16893,255 @@ declare module "sap/m/ComboBoxTextField" {
      * @since 1.38
      */
     showButton?: boolean | PropertyBindingInfo | `{${string}}`;
+  }
+}
+
+declare module "sap/m/ContentConfig" {
+  import { default as UI5Element, $ElementSettings } from "sap/ui/core/Element";
+
+  import { LinkAccessibleRole, ContentConfigType } from "sap/m/library";
+
+  import { URI } from "sap/ui/core/library";
+
+  import Link from "sap/m/Link";
+
+  import Text from "sap/m/Text";
+
+  import ElementMetadata from "sap/ui/core/ElementMetadata";
+
+  import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
+
+  /**
+   * This element is used within the TileAttribute control that generates either a link or text
+   *
+   * @since 1.122
+   * @experimental (since 1.122)
+   */
+  export default class ContentConfig extends UI5Element {
+    /**
+     * Constructor for a new ContentConfig.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor(
+      /**
+       * Initial settings for the new control.
+       */
+      mSettings?: $ContentConfigSettings
+    );
+    /**
+     * Constructor for a new ContentConfig.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor(
+      /**
+       * ID for the new control, it is generated automatically if an ID is not provided.
+       */
+      sId?: string,
+      /**
+       * Initial settings for the new control.
+       */
+      mSettings?: $ContentConfigSettings
+    );
+
+    /**
+     * Creates a new subclass of class sap.m.ContentConfig with name `sClassName` and enriches it with the information
+     * contained in `oClassInfo`.
+     *
+     * `oClassInfo` might contain the same kind of information as described in {@link sap.ui.core.Element.extend}.
+     *
+     *
+     * @returns Created class / constructor function
+     */
+    static extend<T extends Record<string, unknown>>(
+      /**
+       * Name of the class being created
+       */
+      sClassName: string,
+      /**
+       * Object literal with information about the class
+       */
+      oClassInfo?: sap.ClassInfo<T, ContentConfig>,
+      /**
+       * Constructor function for the metadata object; if not given, it defaults to the metadata implementation
+       * used by this class
+       */
+      FNMetaImpl?: Function
+    ): Function;
+    /**
+     * Returns a metadata object for class sap.m.ContentConfig.
+     *
+     *
+     * @returns Metadata object describing this class
+     */
+    static getMetadata(): ElementMetadata;
+    /**
+     * Gets current value of property {@link #getAccessibleRole accessibleRole}.
+     *
+     * Describes the accessibility role of the link:
+     * 	 - `LinkAccessibleRole.Default` - a navigation is expected to the location given in `href` property
+     *
+     * 	 - `LinkAccessibleRole.Button` - there will be `role` attribute with value "Button" rendered. In this
+     *     scenario the `href` property value shouldn't be set as navigation isn't expected to occur.
+     *
+     * Default value is `Default`.
+     *
+     *
+     * @returns Value of property `accessibleRole`
+     */
+    getAccessibleRole(): LinkAccessibleRole | keyof typeof LinkAccessibleRole;
+    /**
+     * Gets current value of property {@link #getHref href}.
+     *
+     * Defines the link target URI. Supports standard hyperlink behavior. **Note:** Don't set `href` property
+     * if an action should be triggered by the link. Instead set `accessibleRole` property to `LinkAccessibleRole.Button`
+     * and register a `press` event handler.
+     *
+     *
+     * @returns Value of property `href`
+     */
+    getHref(): URI;
+    /**
+     * Returns the current element instance
+     */
+    getInnerControl(): Record<string, Link> | Record<string, Text>;
+    /**
+     * Gets current value of property {@link #getText text}.
+     *
+     * Defines the displayed text.
+     *
+     * Default value is `empty string`.
+     *
+     *
+     * @returns Value of property `text`
+     */
+    getText(): string;
+    /**
+     * Gets current value of property {@link #getType type}.
+     *
+     * The type of the ContentConfig.
+     *
+     * Default value is `Text`.
+     *
+     *
+     * @returns Value of property `type`
+     */
+    getType(): ContentConfigType | keyof typeof ContentConfigType;
+    /**
+     * Sets a new value for property {@link #getAccessibleRole accessibleRole}.
+     *
+     * Describes the accessibility role of the link:
+     * 	 - `LinkAccessibleRole.Default` - a navigation is expected to the location given in `href` property
+     *
+     * 	 - `LinkAccessibleRole.Button` - there will be `role` attribute with value "Button" rendered. In this
+     *     scenario the `href` property value shouldn't be set as navigation isn't expected to occur.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `Default`.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setAccessibleRole(
+      /**
+       * New value for property `accessibleRole`
+       */
+      sAccessibleRole?: LinkAccessibleRole | keyof typeof LinkAccessibleRole
+    ): this;
+    /**
+     * Sets a new value for property {@link #getHref href}.
+     *
+     * Defines the link target URI. Supports standard hyperlink behavior. **Note:** Don't set `href` property
+     * if an action should be triggered by the link. Instead set `accessibleRole` property to `LinkAccessibleRole.Button`
+     * and register a `press` event handler.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setHref(
+      /**
+       * New value for property `href`
+       */
+      sHref?: URI
+    ): this;
+    /**
+     * Sets a new value for property {@link #getText text}.
+     *
+     * Defines the displayed text.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `empty string`.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setText(
+      /**
+       * New value for property `text`
+       */
+      sText?: string
+    ): this;
+    /**
+     * Sets a new value for property {@link #getType type}.
+     *
+     * The type of the ContentConfig.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `Text`.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setType(
+      /**
+       * New value for property `type`
+       */
+      sType?: ContentConfigType | keyof typeof ContentConfigType
+    ): this;
+  }
+
+  export interface $ContentConfigSettings extends $ElementSettings {
+    /**
+     * The type of the ContentConfig.
+     */
+    type?:
+      | (ContentConfigType | keyof typeof ContentConfigType)
+      | PropertyBindingInfo
+      | `{${string}}`;
+
+    /**
+     * Defines the displayed text.
+     */
+    text?: string | PropertyBindingInfo;
+
+    /**
+     * Defines the link target URI. Supports standard hyperlink behavior. **Note:** Don't set `href` property
+     * if an action should be triggered by the link. Instead set `accessibleRole` property to `LinkAccessibleRole.Button`
+     * and register a `press` event handler.
+     */
+    href?: URI | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * Describes the accessibility role of the link:
+     * 	 - `LinkAccessibleRole.Default` - a navigation is expected to the location given in `href` property
+     *
+     * 	 - `LinkAccessibleRole.Button` - there will be `role` attribute with value "Button" rendered. In this
+     *     scenario the `href` property value shouldn't be set as navigation isn't expected to occur.
+     */
+    accessibleRole?:
+      | (LinkAccessibleRole | keyof typeof LinkAccessibleRole)
+      | PropertyBindingInfo
+      | `{${string}}`;
   }
 }
 
@@ -37718,7 +38484,7 @@ declare module "sap/m/IllustratedMessageSize" {
 
 declare module "sap/m/IllustratedMessageType" {
   /**
-   * Available `Illustration` types for the {@link sap.f.IllustratedMessage} control.
+   * Available `Illustration` types for the {@link sap.m.IllustratedMessage} control.
    *
    * @since 1.98
    */
@@ -40703,10 +41469,11 @@ declare module "sap/m/Input" {
     /**
      * Gets current value of property {@link #getMaxSuggestionWidth maxSuggestionWidth}.
      *
-     * If set, the value of this parameter will control the horizontal size of the suggestion list to display
-     * more data. This allows suggestion lists to be wider than the input field if there is enough space available.
-     * By default, the suggestion list is always as wide as the input field. **Note:** The value will be ignored
-     * if the actual width of the input field is larger than the specified parameter value.
+     * If set, this parameter will control the horizontal size of the suggestion list to display more data.
+     * By default, the suggestion list has a minimum width equal to the input field's width and a maximum width
+     * of 640px. This property allows the suggestion list to contract or expand based on available space, potentially
+     * exceeding 640px. **Note:** If the actual width of the input field exceeds the specified parameter value,
+     * the value will be ignored.
      *
      * @since 1.21.1
      *
@@ -40962,7 +41729,7 @@ declare module "sap/m/Input" {
      * the needed info is already in the clipboard. If the user's input needs to match specific predefined values,
      * the application should validate the input against the set of values and provide feedback to the user
      * or use other mechanism for selection, where freestyle input is not allowed by design (Select, SelectDialog,
-     * etc).
+     * etc). **Note:** Please note that there is no direct replacement for this property.
      *
      * Default value is `false`.
      *
@@ -41478,10 +42245,11 @@ declare module "sap/m/Input" {
     /**
      * Sets a new value for property {@link #getMaxSuggestionWidth maxSuggestionWidth}.
      *
-     * If set, the value of this parameter will control the horizontal size of the suggestion list to display
-     * more data. This allows suggestion lists to be wider than the input field if there is enough space available.
-     * By default, the suggestion list is always as wide as the input field. **Note:** The value will be ignored
-     * if the actual width of the input field is larger than the specified parameter value.
+     * If set, this parameter will control the horizontal size of the suggestion list to display more data.
+     * By default, the suggestion list has a minimum width equal to the input field's width and a maximum width
+     * of 640px. This property allows the suggestion list to contract or expand based on available space, potentially
+     * exceeding 640px. **Note:** If the actual width of the input field exceeds the specified parameter value,
+     * the value will be ignored.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -41808,7 +42576,7 @@ declare module "sap/m/Input" {
      * the needed info is already in the clipboard. If the user's input needs to match specific predefined values,
      * the application should validate the input against the set of values and provide feedback to the user
      * or use other mechanism for selection, where freestyle input is not allowed by design (Select, SelectDialog,
-     * etc).
+     * etc). **Note:** Please note that there is no direct replacement for this property.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -41995,7 +42763,7 @@ declare module "sap/m/Input" {
      * the needed info is already in the clipboard. If the user's input needs to match specific predefined values,
      * the application should validate the input against the set of values and provide feedback to the user
      * or use other mechanism for selection, where freestyle input is not allowed by design (Select, SelectDialog,
-     * etc).
+     * etc). **Note:** Please note that there is no direct replacement for this property.
      *
      * @since 1.21.0
      * @deprecated (since 1.119) - The property valueHelpOnly should not be used anymore
@@ -42008,10 +42776,11 @@ declare module "sap/m/Input" {
     filterSuggests?: boolean | PropertyBindingInfo | `{${string}}`;
 
     /**
-     * If set, the value of this parameter will control the horizontal size of the suggestion list to display
-     * more data. This allows suggestion lists to be wider than the input field if there is enough space available.
-     * By default, the suggestion list is always as wide as the input field. **Note:** The value will be ignored
-     * if the actual width of the input field is larger than the specified parameter value.
+     * If set, this parameter will control the horizontal size of the suggestion list to display more data.
+     * By default, the suggestion list has a minimum width equal to the input field's width and a maximum width
+     * of 640px. This property allows the suggestion list to contract or expand based on available space, potentially
+     * exceeding 640px. **Note:** If the actual width of the input field exceeds the specified parameter value,
+     * the value will be ignored.
      *
      * @since 1.21.1
      */
@@ -52225,7 +52994,6 @@ declare module "sap/m/MenuButton" {
      * Gets current value of property {@link #getWidth width}.
      *
      * Defines the width of the `MenuButton`.
-     * **Note:**As per visual design this width can be maximum of 12rem (192px).
      *
      *
      * @returns Value of property `width`
@@ -52492,7 +53260,6 @@ declare module "sap/m/MenuButton" {
      * Sets a new value for property {@link #getWidth width}.
      *
      * Defines the width of the `MenuButton`.
-     * **Note:**As per visual design this width can be maximum of 12rem (192px).
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -52527,7 +53294,6 @@ declare module "sap/m/MenuButton" {
 
     /**
      * Defines the width of the `MenuButton`.
-     * **Note:**As per visual design this width can be maximum of 12rem (192px).
      */
     width?: CSSSize | PropertyBindingInfo | `{${string}}`;
 
@@ -82830,7 +83596,7 @@ declare module "sap/m/PDFViewer" {
      * desktop devices, which overrides any configuration that has been provided by the application for the
      * property displayType. This means that the PDFViewer appears as a toolbar with a download button.
      *
-     * Default value is `false`.
+     * Default value is `true`.
      *
      *
      * @returns Value of property `isTrustedSource`
@@ -83067,7 +83833,7 @@ declare module "sap/m/PDFViewer" {
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
-     * Default value is `false`.
+     * Default value is `true`.
      *
      *
      * @returns Reference to `this` in order to allow method chaining
@@ -88383,6 +89149,10 @@ declare module "sap/m/plugins/CellSelector" {
      * @returns Value of property `rangeLimit`
      */
     getRangeLimit(): int;
+    /**
+     * Remove the current selection block.
+     */
+    removeSelection(): void;
     /**
      * Sets a new value for property {@link #getEnabled enabled}.
      *
@@ -105160,10 +105930,8 @@ declare module "sap/m/SelectDialog" {
      * Is called after renderer is finished to show the busy state
      *
      * @ui5-protected Do not call from applications (only from related classes in the framework)
-     *
-     * @returns `this` pointer for chaining
      */
-    onAfterRendering(): this;
+    onAfterRendering(): void;
     /**
      * Opens the internal dialog with a searchfield and a list.
      *
@@ -132153,6 +132921,17 @@ declare module "sap/m/table/columnmenu/QuickActionItem" {
        */
       sLabel?: string
     ): this;
+    /**
+     * Calls _updateContent method on QuickActionItem parent object. Can be {@link sap.m.table.columnmenu.QuickGroup#_updateContent }
+     * or {@link sap.m.table.columnmenu.QuickTotal#_updateContent}. This is needed to trigger a re-rendering
+     * of the `ToggleButton` enhanced by a call of its `setText` method.
+     *
+     * @since 1.122
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
+     *
+     * @returns this
+     */
+    updateContent(): QuickActionItem;
   }
 
   export interface $QuickActionItemSettings extends $EntrySettings {
@@ -135445,10 +136224,8 @@ declare module "sap/m/TableSelectDialog" {
      * Shows the busy state and is called after the renderer is finished.
      *
      * @ui5-protected Do not call from applications (only from related classes in the framework)
-     *
-     * @returns this pointer for chaining
      */
-    onAfterRendering(): this;
+    onAfterRendering(): void;
     /**
      * Opens the internal dialog with a searchfield and a table.
      *
@@ -137442,6 +138219,186 @@ declare module "sap/m/Tile" {
   export interface Tile$PressEventParameters {}
 
   export type Tile$PressEvent = Event<Tile$PressEventParameters, Tile>;
+}
+
+declare module "sap/m/TileAttribute" {
+  import { default as Control, $ControlSettings } from "sap/ui/core/Control";
+
+  import {
+    AggregationBindingInfo,
+    PropertyBindingInfo,
+  } from "sap/ui/base/ManagedObject";
+
+  import ContentConfig from "sap/m/ContentConfig";
+
+  import ElementMetadata from "sap/ui/core/ElementMetadata";
+
+  /**
+   * Holds detail of an attribute used in the ActionTile.
+   *
+   * @since 1.122
+   * @experimental (since 1.122)
+   */
+  export default class TileAttribute extends Control {
+    /**
+     * Constructor for a new TileAttribute.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor();
+
+    /**
+     * Creates a new subclass of class sap.m.TileAttribute with name `sClassName` and enriches it with the information
+     * contained in `oClassInfo`.
+     *
+     * `oClassInfo` might contain the same kind of information as described in {@link sap.ui.core.Control.extend}.
+     *
+     *
+     * @returns Created class / constructor function
+     */
+    static extend<T extends Record<string, unknown>>(
+      /**
+       * Name of the class being created
+       */
+      sClassName: string,
+      /**
+       * Object literal with information about the class
+       */
+      oClassInfo?: sap.ClassInfo<T, TileAttribute>,
+      /**
+       * Constructor function for the metadata object; if not given, it defaults to the metadata implementation
+       * used by this class
+       */
+      FNMetaImpl?: Function
+    ): Function;
+    /**
+     * Returns a metadata object for class sap.m.TileAttribute.
+     *
+     *
+     * @returns Metadata object describing this class
+     */
+    static getMetadata(): ElementMetadata;
+    /**
+     * Binds aggregation {@link #getContentConfig contentConfig} to model data.
+     *
+     * See {@link sap.ui.base.ManagedObject#bindAggregation ManagedObject.bindAggregation} for a detailed description
+     * of the possible properties of `oBindingInfo`.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    bindContentConfig(
+      /**
+       * The binding information
+       */
+      oBindingInfo: AggregationBindingInfo
+    ): this;
+    /**
+     * Destroys the contentConfig in the aggregation {@link #getContentConfig contentConfig}.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    destroyContentConfig(): this;
+    /**
+     * Gets content of aggregation {@link #getContentConfig contentConfig}.
+     *
+     * LinkTileContent is being added to the GenericTile, it is advised to use in TwoByOne frameType
+     */
+    getContentConfig(): ContentConfig;
+    /**
+     * Gets current value of property {@link #getKey key}.
+     *
+     * key of the attribute that identifies its position, if the attribute is rendered as a group.
+     *
+     * Default value is `0`.
+     *
+     *
+     * @returns Value of property `key`
+     */
+    getKey(): int;
+    /**
+     * Gets current value of property {@link #getLabel label}.
+     *
+     * Label of the attribute. If set to null, the label is not displayed.
+     *
+     *
+     * @returns Value of property `label`
+     */
+    getLabel(): string;
+    /**
+     * Sets the aggregated {@link #getContentConfig contentConfig}.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setContentConfig(
+      /**
+       * The contentConfig to set
+       */
+      oContentConfig: ContentConfig
+    ): this;
+    /**
+     * Sets a new value for property {@link #getKey key}.
+     *
+     * key of the attribute that identifies its position, if the attribute is rendered as a group.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `0`.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setKey(
+      /**
+       * New value for property `key`
+       */
+      iKey?: int
+    ): this;
+    /**
+     * Sets a new value for property {@link #getLabel label}.
+     *
+     * Label of the attribute. If set to null, the label is not displayed.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setLabel(
+      /**
+       * New value for property `label`
+       */
+      sLabel?: string
+    ): this;
+    /**
+     * Unbinds aggregation {@link #getContentConfig contentConfig} from model data.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    unbindContentConfig(): this;
+  }
+
+  export interface $TileAttributeSettings extends $ControlSettings {
+    /**
+     * key of the attribute that identifies its position, if the attribute is rendered as a group.
+     */
+    key?: int | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * Label of the attribute. If set to null, the label is not displayed.
+     */
+    label?: string | PropertyBindingInfo;
+
+    /**
+     * LinkTileContent is being added to the GenericTile, it is advised to use in TwoByOne frameType
+     */
+    contentConfig?: ContentConfig;
+  }
 }
 
 declare module "sap/m/TileContainer" {
@@ -157459,7 +158416,8 @@ declare module "sap/m/VariantItem" {
     /**
      * Gets current value of property {@link #getContexts contexts}.
      *
-     * Contains the contexts information of the item. **Note**: This property must not be bound.
+     * Contains the contexts information of the item.
+     *  **Note**: This property must not be bound.
      *  **Note**: This property is used exclusively for SAPUI5 flexibility. Do not use it otherwise.
      *
      * Default value is `{}`.
@@ -157537,6 +158495,11 @@ declare module "sap/m/VariantItem" {
      *
      * Indicates if the item is visible.
      *
+     *
+     * **Note:** This property should not be used by applications, if the variant management control is either
+     * {@link sap.ui.comp.smartvariants.SmartVariantManagement `SmartVariantManagement`} or {@link sap.ui.fl.variants.VariantManagement `VariantManagement`}.
+     *
+     *
      * Default value is `true`.
      *
      *
@@ -157580,7 +158543,8 @@ declare module "sap/m/VariantItem" {
     /**
      * Sets a new value for property {@link #getContexts contexts}.
      *
-     * Contains the contexts information of the item. **Note**: This property must not be bound.
+     * Contains the contexts information of the item.
+     *  **Note**: This property must not be bound.
      *  **Note**: This property is used exclusively for SAPUI5 flexibility. Do not use it otherwise.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
@@ -157707,6 +158671,11 @@ declare module "sap/m/VariantItem" {
      *
      * Indicates if the item is visible.
      *
+     *
+     * **Note:** This property should not be used by applications, if the variant management control is either
+     * {@link sap.ui.comp.smartvariants.SmartVariantManagement `SmartVariantManagement`} or {@link sap.ui.fl.variants.VariantManagement `VariantManagement`}.
+     *
+     *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
      * Default value is `true`.
@@ -157755,6 +158724,10 @@ declare module "sap/m/VariantItem" {
 
     /**
      * Indicates if the item is visible.
+     *
+     *
+     * **Note:** This property should not be used by applications, if the variant management control is either
+     * {@link sap.ui.comp.smartvariants.SmartVariantManagement `SmartVariantManagement`} or {@link sap.ui.fl.variants.VariantManagement `VariantManagement`}.
      */
     visible?: boolean | PropertyBindingInfo | `{${string}}`;
 
@@ -157769,7 +158742,8 @@ declare module "sap/m/VariantItem" {
     author?: string | PropertyBindingInfo;
 
     /**
-     * Contains the contexts information of the item. **Note**: This property must not be bound.
+     * Contains the contexts information of the item.
+     *  **Note**: This property must not be bound.
      *  **Note**: This property is used exclusively for SAPUI5 flexibility. Do not use it otherwise.
      */
     contexts?: object | PropertyBindingInfo | `{${string}}`;
@@ -157781,7 +158755,12 @@ declare module "sap/m/VariantManagement" {
 
   import { IShrinkable, TitleLevel, CSSSize } from "sap/ui/core/library";
 
-  import { IOverflowToolbarContent } from "sap/m/library";
+  import {
+    IOverflowToolbarContent,
+    VariantManagementRename,
+    VariantManagementExe,
+    VariantManagementFav,
+  } from "sap/m/library";
 
   import VariantItem from "sap/m/VariantItem";
 
@@ -158451,8 +159430,8 @@ declare module "sap/m/VariantManagement" {
     /**
      * Gets current value of property {@link #getSupportContexts supportContexts}.
      *
-     * Indicates that contexts functionality is supported. **Note:** This property is used internally for SAPUI5
-     * Adaptation scenario.
+     * Indicates that contexts functionality is supported.
+     *  **Note:** This property is used internally by the SAPUI5 flexibility layer.
      *
      * Default value is `false`.
      *
@@ -158777,8 +159756,8 @@ declare module "sap/m/VariantManagement" {
     /**
      * Sets a new value for property {@link #getSupportContexts supportContexts}.
      *
-     * Indicates that contexts functionality is supported. **Note:** This property is used internally for SAPUI5
-     * Adaptation scenario.
+     * Indicates that contexts functionality is supported.
+     *  **Note:** This property is used internally by the SAPUI5 flexibility layer.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -158890,8 +159869,8 @@ declare module "sap/m/VariantManagement" {
     supportPublic?: boolean | PropertyBindingInfo | `{${string}}`;
 
     /**
-     * Indicates that contexts functionality is supported. **Note:** This property is used internally for SAPUI5
-     * Adaptation scenario.
+     * Indicates that contexts functionality is supported.
+     *  **Note:** This property is used internally by the SAPUI5 flexibility layer.
      */
     supportContexts?: boolean | PropertyBindingInfo | `{${string}}`;
 
@@ -159006,10 +159985,9 @@ declare module "sap/m/VariantManagement" {
 
   export interface VariantManagement$ManageEventParameters {
     /**
-     * List of changed variants. Each entry contains a `key` (the variant key) and a `name` (the new title of
-     * the variant).
+     * List of changed variants.
      */
-    renamed?: object[];
+    renamed?: VariantManagementRename[];
 
     /**
      * List of deleted variant keys
@@ -159017,16 +159995,14 @@ declare module "sap/m/VariantManagement" {
     deleted?: string[];
 
     /**
-     * List of variant keys and the associated Execute on Selection indicator. Each entry contains a `key` (the
-     * variant key) and an `exe` flag describing the intention.
+     * List of variant keys and the associated Execute on Selection indicator.
      */
-    exe?: object[];
+    exe?: VariantManagementExe[];
 
     /**
-     * List of variant keys and the associated favorite indicator. Each entry contains a `key` (the variant
-     * key) and a `visible` flag describing the intention.
+     * List of variant keys and the associated favorite indicator.
      */
-    fav?: object[];
+    fav?: VariantManagementFav[];
 
     /**
      * The default variant key
@@ -159035,8 +160011,8 @@ declare module "sap/m/VariantManagement" {
 
     /**
      * List of variant keys and the associated contexts array. Each entry contains a `key` (the variant key)
-     * and a `contexts` array describing the contexts. **Note:** It is only used internally by the SAPUI5 flexibility
-     * layer.
+     * and a `contexts` array describing the contexts.
+     *  **Note:** This property is used internally by the SAPUI5 flexibility layer.
      */
     contexts?: object[];
   }
@@ -159085,12 +160061,14 @@ declare module "sap/m/VariantManagement" {
     public?: boolean;
 
     /**
-     * Array describing the contexts. **Note:** It is only used internally by the SAPUI5 flexibility layer.
+     * Array describing the contexts.
+     *  **Note:** This property is used internally by the SAPUI5 flexibility layer.
      */
     contexts?: object[];
 
     /**
-     * Indicates the check box state for 'Create Tile'. **Note:** This event parameter is used only internally.
+     * Indicates the check box state for 'Create Tile'.
+     *  **Note:** This event parameter is used only internally.
      */
     tile?: boolean;
   }
@@ -162653,6 +163631,10 @@ declare namespace sap {
 
     "sap/m/ActionSheet": undefined;
 
+    "sap/m/ActionTile": undefined;
+
+    "sap/m/ActionTileContent": undefined;
+
     "sap/m/App": undefined;
 
     "sap/m/Avatar": undefined;
@@ -162702,6 +163684,8 @@ declare namespace sap {
     "sap/m/ComboBoxBase": undefined;
 
     "sap/m/ComboBoxTextField": undefined;
+
+    "sap/m/ContentConfig": undefined;
 
     "sap/m/CustomListItem": undefined;
 
@@ -163210,6 +164194,8 @@ declare namespace sap {
     "sap/m/TextArea": undefined;
 
     "sap/m/Tile": undefined;
+
+    "sap/m/TileAttribute": undefined;
 
     "sap/m/TileContainer": undefined;
 

@@ -421,6 +421,8 @@ declare namespace Office {
         Project,
         /**
          * The Office application is Microsoft Access.
+         * 
+         * @deprecated Microsoft Access is no longer supported.
          */
         Access
     }
@@ -1792,6 +1794,8 @@ declare namespace Office {
         filterType?: Office.FilterType | string
         /**
          * Only for table bindings in content add-ins for Access. Specifies the pre-defined string "thisRow" to get data in the currently selected row.
+         * 
+         * @deprecated Microsoft Access is no longer supported.
          */
         rows?: string
         /**
@@ -1820,10 +1824,14 @@ declare namespace Office {
         coercionType?: Office.CoercionType | string
         /**
          * Only for table bindings in content add-ins for Access. Array of strings. Specifies the column names.
+         * 
+         * @deprecated Microsoft Access is no longer supported.
          */
         columns?: string[]
         /**
          * Only for table bindings in content add-ins for Access. Specifies the pre-defined string "thisRow" to get data in the currently selected row.
+         * 
+         * @deprecated Microsoft Access is no longer supported.
          */
         rows?: string
         /**
@@ -1918,6 +1926,8 @@ declare namespace Office {
          * The headers provided in the TableData object specify the labels used in the field selection UI.
          *
          * **Note**: This parameter is used only in add-ins for Access. It is ignored if provided when calling the method in an add-in for Excel.
+         * 
+         * @deprecated Microsoft Access is no longer supported.
          */
         sampleData?: Office.TableData
         /**

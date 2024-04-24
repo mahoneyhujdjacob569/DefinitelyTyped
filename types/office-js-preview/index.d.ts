@@ -226,20 +226,7 @@ declare namespace Office {
      *
      * @remarks
      *
-     * **Support details**
-     *
-     * For more information about Office application and server requirements, see
-     * {@link https://learn.microsoft.com/office/dev/add-ins/concepts/requirements-for-running-office-add-ins | Requirements for running Office Add-ins}.
-     *
-     * *Supported applications, by platform*
-     *  <table>
-     *   <tr><th>                             </th><th> Office on Windows </th><th> Office in web browser </th><th> Office on iPad </th><th> Outlook on mobile devices </th><th> Office on Mac </th></tr>
-     *   <tr><td><strong> Excel      </strong></td><td> Supported         </td><td> Supported             </td><td> Supported      </td><td>                           </td><td> Supported     </td></tr>
-     *   <tr><td><strong> Outlook    </strong></td><td> Supported         </td><td> Supported             </td><td>                </td><td> Supported                 </td><td> Supported     </td></tr>
-     *   <tr><td><strong> PowerPoint </strong></td><td> Supported         </td><td> Supported             </td><td> Supported      </td><td>                           </td><td> Supported     </td></tr>
-     *   <tr><td><strong> Project    </strong></td><td> Supported         </td><td>                       </td><td>                </td><td>                           </td><td> Supported     </td></tr>
-     *   <tr><td><strong> Word       </strong></td><td> Supported         </td><td> Supported             </td><td> Supported      </td><td>                           </td><td> Supported     </td></tr>
-     *  </table>
+     * **Applications**: Excel, Outlook, PowerPoint, Project, Word
      */
     var context: Context;
     /**
@@ -281,12 +268,12 @@ declare namespace Office {
      *
      * *Supported applications, by platform*
      *  <table>
-     *   <tr><th>                             </th><th> Office on Windows </th><th> Office in web browser </th><th> Office on iPad </th><th> Outlook on mobile devices </th><th> Office on Mac </th></tr>
-     *   <tr><td><strong> Excel      </strong></td><td> Supported         </td><td> Supported             </td><td> Supported      </td><td>                           </td><td> Supported     </td></tr>
-     *   <tr><td><strong> Outlook    </strong></td><td> Supported         </td><td> Supported             </td><td>                </td><td> Supported                 </td><td> Supported     </td></tr>
-     *   <tr><td><strong> PowerPoint </strong></td><td> Supported         </td><td> Supported             </td><td> Supported      </td><td>                           </td><td> Supported     </td></tr>
-     *   <tr><td><strong> Project    </strong></td><td> Supported         </td><td>                       </td><td>                </td><td>                           </td><td> Supported     </td></tr>
-     *   <tr><td><strong> Word       </strong></td><td> Supported         </td><td> Supported             </td><td> Supported      </td><td>                           </td><td> Supported     </td></tr>
+     *   <tr><th>                             </th><th> Office on the web </th><th> Office on Windows </th><th> Office on Mac </th><th> Office on iPad </th><th> Outlook on mobile devices </th></tr>
+     *   <tr><td><strong> Excel      </strong></td><td> Supported         </td><td> Supported         </td><td> Supported     </td><td> Supported      </td><td> Not applicable            </td></tr>
+     *   <tr><td><strong> Outlook    </strong></td><td> Supported         </td><td> Supported         </td><td> Supported     </td><td> Supported      </td><td> Supported                 </td></tr>
+     *   <tr><td><strong> PowerPoint </strong></td><td> Supported         </td><td> Supported         </td><td> Supported     </td><td> Supported      </td><td> Not applicable            </td></tr>
+     *   <tr><td><strong> Project    </strong></td><td> Not supported     </td><td> Supported         </td><td> Supported     </td><td> Not supported  </td><td> Not applicable            </td></tr>
+     *   <tr><td><strong> Word       </strong></td><td> Supported         </td><td> Supported         </td><td> Supported     </td><td> Supported      </td><td> Not applicable            </td></tr>
      *  </table>
      *
      * @param reason Indicates how the app was initialized.
@@ -324,9 +311,9 @@ declare namespace Office {
      *
      * *Supported applications, by platform*
      *  <table>
-     *   <tr><th>                         </th><th> Office on Windows </th><th> Office in web browser </th><th> Office on iPad </th></tr>
-     *   <tr><td><strong> Excel  </strong></td><td> Supported         </td><td> Supported             </td><td> Supported      </td></tr>
-     *   <tr><td><strong> Word   </strong></td><td> Supported         </td><td>                       </td><td> Supported      </td></tr>
+     *   <tr><th>                         </th><th> Office on the web </th><th> Office on Windows </th><th> Office on iPad </th></tr>
+     *   <tr><td><strong> Excel  </strong></td><td> Supported         </td><td> Supported         </td><td> Supported      </td></tr>
+     *   <tr><td><strong> Word   </strong></td><td> Not supported     </td><td> Supported         </td><td> Supported      </td></tr>
      *  </table>
      */
     function select(expression: string, callback?: (result: AsyncResult<any>) => void): Binding;
@@ -342,12 +329,12 @@ declare namespace Office {
      *
      * *Supported applications, by platform*
      *  <table>
-     *   <tr><th>                             </th><th> Office on Windows </th><th> Office in web browser </th><th> Office on iPad </th><th> Outlook on mobile devices </th><th> Office on Mac </th></tr>
-     *   <tr><td><strong> Excel      </strong></td><td> Supported         </td><td> Supported             </td><td> Supported      </td><td>                           </td><td>               </td></tr>
-     *   <tr><td><strong> Outlook    </strong></td><td> Supported         </td><td> Supported             </td><td>                </td><td> Supported                 </td><td> Supported     </td></tr>
-     *   <tr><td><strong> PowerPoint </strong></td><td> Supported         </td><td> Supported             </td><td> Supported      </td><td>                           </td><td>               </td></tr>
-     *   <tr><td><strong> Project    </strong></td><td> Supported         </td><td>                       </td><td>                </td><td>                           </td><td>               </td></tr>
-     *   <tr><td><strong> Word       </strong></td><td> Supported         </td><td> Supported             </td><td> Supported      </td><td>                           </td><td>               </td></tr>
+     *   <tr><th>                             </th><th> Office on the web </th><th> Office on Windows </th><th> Office on Mac </th><th> Office on iPad </th><th> Outlook on mobile devices </th></tr>
+     *   <tr><td><strong> Excel      </strong></td><td> Supported         </td><td> Supported         </td><td> Not supported </td><td> Supported      </td><td> Not applicable            </td></tr>
+     *   <tr><td><strong> Outlook    </strong></td><td> Supported         </td><td> Supported         </td><td> Supported     </td><td> Supported      </td><td> Supported                 </td></tr>
+     *   <tr><td><strong> PowerPoint </strong></td><td> Supported         </td><td> Supported         </td><td> Not supported </td><td> Supported      </td><td> Not applicable            </td></tr>
+     *   <tr><td><strong> Project    </strong></td><td> Not supported     </td><td> Supported         </td><td> Not supported </td><td> Not supported  </td><td> Not applicable            </td></tr>
+     *   <tr><td><strong> Word       </strong></td><td> Supported         </td><td> Supported         </td><td> Not supported </td><td> Supported      </td><td> Not applicable            </td></tr>
      *  </table>
      *
      * @param useShortNamespace True to use the shortcut alias; otherwise false to disable it. The default is true.
@@ -3404,9 +3391,20 @@ declare namespace Office {
          *
          * *Supported errors*
          * <table>
-         *   <tr><th><code>AsyncResult.error.name</code> </th><th><code>AsyncResult.error.message</code>                                                            </th><th>Description of diagnostics object returned                                                                                                     </th></tr>
-         *   <tr><td><strong>HTTPRequestFailure</strong> </td><td>The request has failed. Please look at the diagnostics object for the HTTP error code.            </td><td>The HTTP error code in a JSON object e.g., <code>{"HTTPCode":"401"}</code>                                                                     </td></tr>
-         *   <tr><td><strong>InternalServerError</strong></td><td>The Exchange server returned an error. Please look at the diagnostics object for more information.</td><td>The error message from the Exchange server in a JSON object e.g., <code>{"ErrorText": "The mailbox database is temporarily unavailable"}</code></td></tr>
+         *   <tr>
+         *     <th><code>AsyncResult.error.name</code> </th><th><code>AsyncResult.error.message</code></th>
+         *     <th>Description of diagnostics object returned</th>
+         *   </tr>
+         *   <tr>
+         *     <td><strong>HTTPRequestFailure</strong></td>
+         *     <td>The request has failed. Please look at the diagnostics object for the HTTP error code.</td>
+         *     <td>The HTTP error code in a JSON object e.g., <code>{"HTTPCode":"401"}</code>.</td>
+         *   </tr>
+         *   <tr>
+         *     <td><strong>InternalServerError</strong></td>
+         *     <td>The Exchange server returned an error. Please look at the diagnostics object for more information.</td>
+         *     <td>The error message from the Exchange server in a JSON object e.g., <code>{"ErrorText": "The mailbox database is temporarily unavailable"}</code>.</td>
+         *   </tr>
          * </table>
          */
         diagnostics: any;
@@ -3892,31 +3890,31 @@ declare namespace Office {
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.value</code></td>
-         *     <td>Always returns <code>undefined</code> because there is no object or data to retrieve</td>
+         *     <td>Always returns <code>undefined</code> because there's no object or data to retrieve.</td>
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.status</code></td>
-         *     <td>Determine the success or failure of the operation</td>
+         *     <td>Determine the success or failure of the operation.</td>
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.error</code></td>
-         *     <td>Access an Error object that provides error information if the operation failed</td>
+         *     <td>Access an Error object that provides error information if the operation failed.</td>
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.asyncContext</code></td>
-         *     <td>Define an item of any type that is returned in the AsyncResult object without being altered</td>
+         *     <td>Define an item of any type that's returned in the AsyncResult object without being altered.</td>
          *   </tr>
          * </table>
          *
          * @param data The data to be set in the current selection. Possible data types by Office application:
          *
-         *        string: Excel on the web and Windows, and Word on the web and Windows only
+         *        string: Excel on the web and on Windows, and Word on the web and on Windows only
          *
          *        array of arrays: Excel and Word only
          *
          *        {@link Office.TableData}: Excel and Word only
          *
-         *        HTML: Word on the web and Windows only
+         *        HTML: Word on the web and on Windows only
          *
          *        Office Open XML: Word only
          *
@@ -4039,31 +4037,31 @@ declare namespace Office {
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.value</code></td>
-         *     <td>Always returns <code>undefined</code> because there is no object or data to retrieve</td>
+         *     <td>Always returns <code>undefined</code> because there's no object or data to retrieve.</td>
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.status</code></td>
-         *     <td>Determine the success or failure of the operation</td>
+         *     <td>Determine the success or failure of the operation.</td>
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.error</code></td>
-         *     <td>Access an Error object that provides error information if the operation failed</td>
+         *     <td>Access an Error object that provides error information if the operation failed.</td>
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.asyncContext</code></td>
-         *     <td>Define an item of any type that is returned in the AsyncResult object without being altered</td>
+         *     <td>Define an item of any type that's returned in the AsyncResult object without being altered.</td>
          *   </tr>
          * </table>
          *
          * @param data The data to be set in the current selection. Possible data types by Office application:
          *
-         *        string: Excel on the web and Windows, and Word on the web and Windows only
+         *        string: Excel on the web and on Windows, and Word on the web and on Windows only
          *
          *        array of arrays: Excel and Word only
          *
          *        `TableData`: Excel and Word only
          *
-         *        HTML: Word on the web and Windows only
+         *        HTML: Word on the web and on Windows only
          *
          *        Office Open XML: Word only
          *
@@ -4421,11 +4419,24 @@ declare namespace Office {
     }
     /**
      * Represents the runtime environment of the add-in and provides access to key objects of the API.
-     * The current context exists as a property of Office. It is accessed using `Office.context`.
+     * The current context exists as a property of Office. It's accessed using `Office.context`.
      *
      * @remarks
      *
-     * **Applications**: Excel, Outlook, PowerPoint, Project, Word
+     * **Support details**
+     *
+     * For more information about Office application and server requirements, see
+     * {@link https://learn.microsoft.com/office/dev/add-ins/concepts/requirements-for-running-office-add-ins | Requirements for running Office Add-ins}.
+     *
+     * *Supported applications, by platform*
+     *  <table>
+     *   <tr><th>                             </th><th> Office on the web </th><th> Office on Windows </th><th> Office on Mac </th><th> Office on iPad </th><th> Outlook on mobile devices </th></tr>
+     *   <tr><td><strong> Excel      </strong></td><td> Supported         </td><td> Supported         </td><td> Supported     </td><td> Supported      </td><td> Not applicable            </td></tr>
+     *   <tr><td><strong> Outlook    </strong></td><td> Supported         </td><td> Supported         </td><td> Supported     </td><td> Supported      </td><td> Supported                 </td></tr>
+     *   <tr><td><strong> PowerPoint </strong></td><td> Supported         </td><td> Supported         </td><td> Supported     </td><td> Supported      </td><td> Not applicable            </td></tr>
+     *   <tr><td><strong> Project    </strong></td><td> Not supported     </td><td> Supported         </td><td> Supported     </td><td> Not supported  </td><td> Not applicable            </td></tr>
+     *   <tr><td><strong> Word       </strong></td><td> Supported         </td><td> Supported         </td><td> Supported     </td><td> Supported      </td><td> Not applicable            </td></tr>
+     *  </table>
      */
     interface Context {
         /**
@@ -4463,12 +4474,12 @@ declare namespace Office {
          *
          * *Supported applications, by platform*
          *  <table>
-         *   <tr><th>                             </th><th> Office on Windows </th><th> Office in web browser </th><th> Office on iPad </th><th> Outlook on mobile devices </th><th> Office on Mac </th></tr>
-         *   <tr><td><strong> Excel      </strong></td><td> Supported         </td><td> Supported             </td><td> Supported      </td><td>                           </td><td>               </td></tr>
-         *   <tr><td><strong> Outlook    </strong></td><td> Supported         </td><td> Supported             </td><td>                </td><td> Supported                 </td><td> Supported     </td></tr>
-         *   <tr><td><strong> PowerPoint </strong></td><td> Supported         </td><td> Supported             </td><td> Supported      </td><td>                           </td><td>               </td></tr>
-         *   <tr><td><strong> Project    </strong></td><td> Supported         </td><td>                       </td><td>                </td><td>                           </td><td>               </td></tr>
-         *   <tr><td><strong> Word       </strong></td><td> Supported         </td><td> Supported             </td><td> Supported      </td><td>                           </td><td>               </td></tr>
+         *   <tr><th>                             </th><th> Office on the web </th><th> Office on Windows </th><th> Office on Mac </th><th> Office on iPad </th><th> Outlook on mobile devices </th></tr>
+         *   <tr><td><strong> Excel      </strong></td><td> Supported         </td><td> Supported         </td><td> Not supported </td><td> Supported      </td><td> Not applicable            </td></tr>
+         *   <tr><td><strong> Outlook    </strong></td><td> Supported         </td><td> Supported         </td><td> Supported     </td><td> Supported      </td><td> Supported                 </td></tr>
+         *   <tr><td><strong> PowerPoint </strong></td><td> Supported         </td><td> Supported         </td><td> Not supported </td><td> Supported      </td><td> Not applicable            </td></tr>
+         *   <tr><td><strong> Project    </strong></td><td> Not supported     </td><td> Supported         </td><td> Not supported </td><td> Not supported  </td><td> Not applicable            </td></tr>
+         *   <tr><td><strong> Word       </strong></td><td> Supported         </td><td> Supported         </td><td> Not supported </td><td> Supported      </td><td> Not applicable            </td></tr>
          *  </table>
          */
         contentLanguage: string;
@@ -4501,12 +4512,12 @@ declare namespace Office {
          *
          * *Supported applications, by platform*
          *  <table>
-         *   <tr><th>                             </th><th> Office on Windows </th><th> Office in web browser </th><th> Office on iPad </th><th> Outlook on mobile devices </th><th> Office on Mac </th></tr>
-         *   <tr><td><strong> Excel      </strong></td><td> Supported         </td><td> Supported             </td><td> Supported      </td><td>                           </td><td> Supported     </td></tr>
-         *   <tr><td><strong> Outlook    </strong></td><td> Supported         </td><td> Supported             </td><td>                </td><td> Supported                 </td><td> Supported     </td></tr>
-         *   <tr><td><strong> PowerPoint </strong></td><td> Supported         </td><td> Supported             </td><td> Supported      </td><td>                           </td><td> Supported     </td></tr>
-         *   <tr><td><strong> Project    </strong></td><td> Supported         </td><td>                       </td><td>                </td><td>                           </td><td> Supported     </td></tr>
-         *   <tr><td><strong> Word       </strong></td><td> Supported         </td><td>                       </td><td> Supported      </td><td>                           </td><td> Supported     </td></tr>
+         *   <tr><th>                             </th><th> Office on the web </th><th> Office on Windows </th><th> Office on Mac </th><th> Office on iPad </th><th> Outlook on mobile devices </th></tr>
+         *   <tr><td><strong> Excel      </strong></td><td> Supported         </td><td> Supported         </td><td> Supported     </td><td> Supported      </td><td> Not applicable            </td></tr>
+         *   <tr><td><strong> Outlook    </strong></td><td> Supported         </td><td> Supported         </td><td> Supported     </td><td> Supported      </td><td> Supported                 </td></tr>
+         *   <tr><td><strong> PowerPoint </strong></td><td> Supported         </td><td> Supported         </td><td> Supported     </td><td> Supported      </td><td> Not applicable            </td></tr>
+         *   <tr><td><strong> Project    </strong></td><td> Not supported     </td><td> Supported         </td><td> Supported     </td><td> Not supported  </td><td> Not applicable            </td></tr>
+         *   <tr><td><strong> Word       </strong></td><td> Not supported     </td><td> Supported         </td><td> Supported     </td><td> Supported      </td><td> Not applicable            </td></tr>
          *  </table>
          */
         displayLanguage: string;
@@ -5441,10 +5452,10 @@ declare namespace Office {
          *
          * *Supported FileTypes, by platform*
          *  <table>
-         *   <tr><th>                             </th><th> Office on Windows                                          </th><th> Office on the web                                          </th><th> Office on iPad                          </th><th> Office on Mac                                              </th></tr>
-         *   <tr><td><strong> Excel      </strong></td><td><code>Compressed</code>, <code>Pdf</code>, <code>Text</code></td><td><code>Compressed</code>, <code>Pdf</code>                   </td><td>                                         </td><td><code>Compressed</code>, <code>Pdf</code>, <code>Text</code></td></tr>
-         *   <tr><td><strong> PowerPoint </strong></td><td><code>Compressed</code>, <code>Pdf</code>                   </td><td><code>Compressed</code>, <code>Pdf</code>                   </td><td><code>Compressed</code>, <code>Pdf</code></td><td><code>Compressed</code>, <code>Pdf</code>                   </td></tr>
-         *   <tr><td><strong> Word       </strong></td><td><code>Compressed</code>, <code>Pdf</code>, <code>Text</code></td><td><code>Compressed</code>, <code>Pdf</code>, <code>Text</code></td><td><code>Compressed</code>, <code>Pdf</code></td><td><code>Compressed</code>, <code>Pdf</code>, <code>Text</code></td></tr>
+         *   <tr><th>                             </th><th> Office on the web                                          </th><th> Office on Windows                                          </th><th> Office on Mac                                              </th><th> Office on iPad                          </th></tr>
+         *   <tr><td><strong> Excel      </strong></td><td><code>Compressed</code>, <code>Pdf</code>                   </td><td><code>Compressed</code>, <code>Pdf</code>, <code>Text</code></td><td><code>Compressed</code>, <code>Pdf</code>, <code>Text</code></td><td> Not supported                           </td></tr>
+         *   <tr><td><strong> PowerPoint </strong></td><td><code>Compressed</code>, <code>Pdf</code>                   </td><td><code>Compressed</code>, <code>Pdf</code>                   </td><td><code>Compressed</code>, <code>Pdf</code>                   </td><td><code>Compressed</code>, <code>Pdf</code></td></tr>
+         *   <tr><td><strong> Word       </strong></td><td><code>Compressed</code>, <code>Pdf</code>, <code>Text</code></td><td><code>Compressed</code>, <code>Pdf</code>, <code>Text</code></td><td><code>Compressed</code>, <code>Pdf</code>, <code>Text</code></td><td><code>Compressed</code>, <code>Pdf</code></td></tr>
          *  </table>
          *
          * @param fileType The format in which the file will be returned
@@ -5468,7 +5479,7 @@ declare namespace Office {
          * - {@link https://learn.microsoft.com/javascript/api/requirement-sets/common/office-add-in-requirement-sets#textfile | TextFile} (when using `Office.FileType.Text`)
          *
          * For add-ins running in Office applications other than Office on iPad, the `getFileAsync` method supports getting files in slices of up
-         * to 4194304 bytes (4 MB). For add-ins running in Office on iPad apps, the `getFileAsync` method supports getting files in slices of up to
+         * to 4194304 bytes (4 MB). For add-ins running in Office apps on iPad, the `getFileAsync` method supports getting files in slices of up to
          * 65536 (64 KB).
          *
          * The `fileType` parameter can be specified by using the {@link Office.FileType} enumeration or text values. But the possible values vary with
@@ -5476,10 +5487,10 @@ declare namespace Office {
          *
          * *Supported FileTypes, by platform*
          *  <table>
-         *   <tr><th>                             </th><th> Office on Windows                                          </th><th> Office on the web                                          </th><th> Office on iPad                          </th><th> Office on Mac                                              </th></tr>
-         *   <tr><td><strong> Excel      </strong></td><td><code>Compressed</code>, <code>Pdf</code>, <code>Text</code></td><td><code>Compressed</code>, <code>Pdf</code>                   </td><td>                                         </td><td><code>Compressed</code>, <code>Pdf</code>, <code>Text</code></td></tr>
-         *   <tr><td><strong> PowerPoint </strong></td><td><code>Compressed</code>, <code>Pdf</code>                   </td><td><code>Compressed</code>, <code>Pdf</code>                   </td><td><code>Compressed</code>, <code>Pdf</code></td><td><code>Compressed</code>, <code>Pdf</code>                   </td></tr>
-         *   <tr><td><strong> Word       </strong></td><td><code>Compressed</code>, <code>Pdf</code>, <code>Text</code></td><td><code>Compressed</code>, <code>Pdf</code>, <code>Text</code></td><td><code>Compressed</code>, <code>Pdf</code></td><td><code>Compressed</code>, <code>Pdf</code>, <code>Text</code></td></tr>
+         *   <tr><th>                             </th><th> Office on the web                                          </th><th> Office on Windows                                          </th><th> Office on Mac                                              </th><th> Office on iPad                          </th></tr>
+         *   <tr><td><strong> Excel      </strong></td><td><code>Compressed</code>, <code>Pdf</code>                   </td><td><code>Compressed</code>, <code>Pdf</code>, <code>Text</code></td><td><code>Compressed</code>, <code>Pdf</code>, <code>Text</code></td><td> Not supported                           </td></tr>
+         *   <tr><td><strong> PowerPoint </strong></td><td><code>Compressed</code>, <code>Pdf</code>                   </td><td><code>Compressed</code>, <code>Pdf</code>                   </td><td><code>Compressed</code>, <code>Pdf</code>                   </td><td><code>Compressed</code>, <code>Pdf</code></td></tr>
+         *   <tr><td><strong> Word       </strong></td><td><code>Compressed</code>, <code>Pdf</code>, <code>Text</code></td><td><code>Compressed</code>, <code>Pdf</code>, <code>Text</code></td><td><code>Compressed</code>, <code>Pdf</code>, <code>Text</code></td><td><code>Compressed</code>, <code>Pdf</code></td></tr>
          *  </table>
          *
          * @param fileType The format in which the file will be returned
@@ -5543,19 +5554,19 @@ declare namespace Office {
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.value</code></td>
-         *     <td>Always returns <code>undefined</code> because there is no object or data to retrieve</td>
+         *     <td>Always returns <code>undefined</code> because there's no object or data to retrieve.</td>
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.status</code></td>
-         *     <td>Determine the success or failure of the operation</td>
+         *     <td>Determine the success or failure of the operation.</td>
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.error</code></td>
-         *     <td>Access an Error object that provides error information if the operation failed</td>
+         *     <td>Access an Error object that provides error information if the operation failed.</td>
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.asyncContext</code></td>
-         *     <td>Define an item of any type that is returned in the AsyncResult object without being altered</td>
+         *     <td>Define an item of any type that's returned in the AsyncResult object without being altered.</td>
          *   </tr>
          * </table>
          *
@@ -5568,31 +5579,31 @@ declare namespace Office {
          *   </tr>
          *   <tr>
          *     <td><code>Office.CoercionType.Html</code></td>
-         *     <td>- Word</td>
+         *     <td><ul><li>Word</li></ul></td>
          *   </tr>
          *   <tr>
          *     <td><code>Office.CoercionType.Matrix</code> (array of arrays)</td>
-         *     <td>- Excel<br>- Word</td>
+         *     <td><ul><li>Excel</li><li>Word</li></ul></td>
          *   </tr>
          *   <tr>
          *     <td><code>Office.CoercionType.Ooxml</code> (Office Open XML)</td>
-         *     <td>- Word</td>
+         *     <td><ul><li>Word</li></ul></td>
          *   </tr>
          *   <tr>
          *     <td><code>Office.CoercionType.SlideRange</code></td>
-         *     <td>- PowerPoint</td>
+         *     <td><ul><li>PowerPoint</li></ul></td>
          *   </tr>
          *   <tr>
          *     <td><code>Office.CoercionType.Table</code> (TableData object)</td>
-         *     <td>- Excel<br>- Word</td>
+         *     <td><ul><li>Excel</li><li>Word</li></ul></td>
          *   </tr>
          *   <tr>
          *     <td><code>Office.CoercionType.Text</code> (string)</td>
-         *     <td>- Excel<br>- PowerPoint<br>- Project<br>- Word</td>
+         *     <td><ul><li>Excel</li><li>PowerPoint</li><li>Project</li><li>Word</li></ul></td>
          *   </tr>
          *   <tr>
          *     <td><code>Office.CoercionType.XmlSvg</code></td>
-         *     <td>- Excel on Windows and on Mac</td>
+         *     <td><ul><li>Excel on Windows and on Mac</li></ul></td>
          *   </tr>
          * </table>
          *
@@ -5635,19 +5646,19 @@ declare namespace Office {
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.value</code></td>
-         *     <td>Always returns <code>undefined</code> because there is no object or data to retrieve</td>
+         *     <td>Always returns <code>undefined</code> because there's no object or data to retrieve.</td>
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.status</code></td>
-         *     <td>Determine the success or failure of the operation</td>
+         *     <td>Determine the success or failure of the operation.</td>
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.error</code></td>
-         *     <td>Access an Error object that provides error information if the operation failed</td>
+         *     <td>Access an Error object that provides error information if the operation failed.</td>
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.asyncContext</code></td>
-         *     <td>Define an item of any type that is returned in the AsyncResult object without being altered</td>
+         *     <td>Define an item of any type that's returned in the AsyncResult object without being altered.</td>
          *   </tr>
          * </table>
          *
@@ -5660,31 +5671,31 @@ declare namespace Office {
          *   </tr>
          *   <tr>
          *     <td><code>Office.CoercionType.Html</code></td>
-         *     <td>- Word</td>
+         *     <td><ul><li>Word</li></ul></td>
          *   </tr>
          *   <tr>
          *     <td><code>Office.CoercionType.Matrix</code> (array of arrays)</td>
-         *     <td>- Excel<br>- Word</td>
+         *     <td><ul><li>Excel</li><li>Word</li></ul></td>
          *   </tr>
          *   <tr>
          *     <td><code>Office.CoercionType.Ooxml</code> (Office Open XML)</td>
-         *     <td>- Word</td>
+         *     <td><ul><li>Word</li></ul></td>
          *   </tr>
          *   <tr>
          *     <td><code>Office.CoercionType.SlideRange</code></td>
-         *     <td>- PowerPoint</td>
+         *     <td><ul><li>PowerPoint</li></ul></td>
          *   </tr>
          *   <tr>
          *     <td><code>Office.CoercionType.Table</code> (TableData object)</td>
-         *     <td>- Excel<br>- Word</td>
+         *     <td><ul><li>Excel</li><li>Word</li></ul></td>
          *   </tr>
          *   <tr>
          *     <td><code>Office.CoercionType.Text</code> (string)</td>
-         *     <td>- Excel<br>- PowerPoint<br>- Project<br>- Word</td>
+         *     <td><ul><li>Excel</li><li>PowerPoint</li><li>Project</li><li>Word</li></ul></td>
          *   </tr>
          *   <tr>
          *     <td><code>Office.CoercionType.XmlSvg</code></td>
-         *     <td>- Excel on Windows and on Mac</td>
+         *     <td><ul><li>Excel on Windows and on Mac</li></ul></td>
          *   </tr>
          * </table>
          *
@@ -5800,8 +5811,13 @@ declare namespace Office {
          *
          * <table>
          *   <tr>
+         *     <th>Application</th>
+         *     <th>Condition</th>
+         *     <th>Behavior</th>
+         *   </tr>
+         *   <tr>
          *     <td>Word</td>
-         *     <td>If there is no selection and the insertion point is at a valid location, the specified <code>data</code> is inserted at the insertion point</td>
+         *     <td>If there's no selection and the insertion point is at a valid location, the specified <code>data</code> is inserted at the insertion point</td>
          *     <td>If <code>data</code> is a string, the specified text is inserted.</td>
          *   </tr>
          *   <tr>
@@ -5822,18 +5838,18 @@ declare namespace Office {
          *   <tr>
          *     <td></td>
          *     <td></td>
-         *     <td>If <code>data</code> is a base64 encoded image stream, the specified image is inserted.</td>
+         *     <td>If <code>data</code> is a Base64-encoded image stream, the specified image is inserted.</td>
          *   </tr>
          *   <tr>
          *     <td></td>
-         *     <td>If there is a selection</td>
+         *     <td>If there's a selection</td>
          *     <td>It will be replaced with the specified <code>data</code> following the same rules as above.</td>
          *   </tr>
          *   <tr>
          *     <td></td>
          *     <td>Insert images</td>
          *     <td>Inserted images are placed inline. The imageLeft and imageTop parameters are ignored. The image aspect ratio is always locked. If only one of the imageWidth and imageHeight parameter is given, the other value will be automatically scaled to keep the original aspect ratio.</td>
-         * </tr>
+         *   </tr>
          *
          *   <tr>
          *     <td>Excel</td>
@@ -5853,7 +5869,7 @@ declare namespace Office {
          *   <tr>
          *     <td></td>
          *     <td>If multiple cells are selected</td>
-         *     <td>If the shape does not match the shape of <code>data</code>, an error is returned.</td>
+         *     <td>If the shape doesn't match the shape of <code>data</code>, an error is returned.</td>
          *   </tr>
          *   <tr>
          *     <td></td>
@@ -5900,35 +5916,35 @@ declare namespace Office {
          *   </tr>
          *   <tr>
          *     <td><code>Office.CoercionType.Html</code></td>
-         *     <td>- Word</td>
+         *     <td><ul><li>Word</li></ul></td>
          *   </tr>
          *   <tr>
          *     <td><code>Office.CoercionType.Matrix</code> (array of arrays)</td>
-         *     <td>- Excel<br>- Word</td>
+         *     <td><ul><li>Excel</li><li>Word</li></ul></td>
          *   </tr>
          *   <tr>
          *     <td><code>Office.CoercionType.Ooxml</code> (Office Open XML)</td>
-         *     <td>- Word</td>
+         *     <td><ul><li>Word</li></ul></td>
          *   </tr>
          *   <tr>
          *     <td><code>Office.CoercionType.SlideRange</code></td>
-         *     <td>- PowerPoint on the web and on Windows</td>
+         *     <td><ul><li>PowerPoint on the web and on Windows</li></ul></td>
          *   </tr>
          *   <tr>
          *     <td><code>Office.CoercionType.Table</code> (TableData object)</td>
-         *     <td>- Excel<br>- Word</td>
+         *     <td><ul><li>Excel</li><li>Word</li></ul></td>
          *   </tr>
          *   <tr>
          *     <td><code>Office.CoercionType.Text</code> (string)</td>
-         *     <td>- Excel<br>- PowerPoint<br>- Project<br>- Word</td>
+         *     <td><ul><li>Excel</li><li>PowerPoint</li><li>Project</li><li>Word</li></ul></td>
          *   </tr>
          *   <tr>
          *     <td><code>Office.CoercionType.XmlSvg</code></td>
-         *     <td>- Excel on Windows and on Mac<br>- PowerPoint on Windows, on Mac, and on the web<br>- Word on Windows and on Mac</td>
+         *     <td><ul><li>Excel on Windows and on Mac</li><li>PowerPoint on the web, on Windows, and on Mac</li><li>Word on Windows and on Mac</li></ul></td>
          *   </tr>
          * </table>
          *
-         * @param data The data to be set. Either a string or  {@link Office.CoercionType} value, 2d array or TableData object.
+         * @param data The data to be set. Either a string or  {@link Office.CoercionType} value, 2D array or TableData object.
          *
          * If the value passed for `data` is:
          *
@@ -5989,8 +6005,13 @@ declare namespace Office {
          *
          * <table>
          *   <tr>
+         *     <th>Application</th>
+         *     <th>Condition</th>
+         *     <th>Behavior</th>
+         *   </tr>
+         *   <tr>
          *     <td>Word</td>
-         *     <td>If there is no selection and the insertion point is at a valid location, the specified `data` is inserted at the insertion point</td>
+         *     <td>If there's no selection and the insertion point is at a valid location, the specified `data` is inserted at the insertion point</td>
          *     <td>If <code>data</code> is a string, the specified text is inserted.</td>
          *   </tr>
          *   <tr>
@@ -6011,11 +6032,11 @@ declare namespace Office {
          *   <tr>
          *     <td></td>
          *     <td></td>
-         *     <td>If <code>data</code> is a base64 encoded image stream, the specified image is inserted.</td></tr></td>
+         *     <td>If <code>data</code> is a Base64-encoded image stream, the specified image is inserted.</td>
          *   </tr>
          *   <tr>
          *     <td></td>
-         *     <td>If there is a selection</td>
+         *     <td>If there's a selection</td>
          *     <td>It will be replaced with the specified <code>data</code> following the same rules as above.</td>
          *   </tr>
          *   <tr>
@@ -6042,7 +6063,7 @@ declare namespace Office {
          *   <tr>
          *     <td></td>
          *     <td>If multiple cells are selected</td>
-         *     <td>If the shape does not match the shape of <code>data</code>, an error is returned.</td>
+         *     <td>If the shape doesn't match the shape of <code>data</code>, an error is returned.</td>
          *   </tr>
          *   <tr>
          *     <td></td>
@@ -6089,35 +6110,35 @@ declare namespace Office {
          *   </tr>
          *   <tr>
          *     <td><code>Office.CoercionType.Html</code></td>
-         *     <td>- Word</td>
+         *     <td><ul><li>Word</li></ul></td>
          *   </tr>
          *   <tr>
          *     <td><code>Office.CoercionType.Matrix</code> (array of arrays)</td>
-         *     <td>- Excel<br>- Word</td>
+         *     <td><ul><li>Excel</li><li>Word</li></ul></td>
          *   </tr>
          *   <tr>
          *     <td><code>Office.CoercionType.Ooxml</code> (Office Open XML)</td>
-         *     <td>- Word</td>
+         *     <td><ul><li>Word</li></ul></td>
          *   </tr>
          *   <tr>
          *     <td><code>Office.CoercionType.SlideRange</code></td>
-         *     <td>- PowerPoint on the web and on Windows</td>
+         *     <td><ul><li>PowerPoint on the web and on Windows</li></ul></td>
          *   </tr>
          *   <tr>
          *     <td><code>Office.CoercionType.Table</code> (TableData object)</td>
-         *     <td>- Excel<br>- Word</td>
+         *     <td><ul><li>Excel</li><li>Word</li></ul></td>
          *   </tr>
          *   <tr>
          *     <td><code>Office.CoercionType.Text</code> (string)</td>
-         *     <td>- Excel<br>- PowerPoint<br>- Project<br>- Word</td>
+         *     <td><ul><li>Excel</li><li>PowerPoint</li><li>Project</li><li>Word</li></ul></td>
          *   </tr>
          *   <tr>
          *     <td><code>Office.CoercionType.XmlSvg</code></td>
-         *     <td>- Excel on Windows and on Mac<br>- PowerPoint on Windows, on Mac, and on the web<br>- Word on Windows and on Mac</td>
+         *     <td><ul><li>Excel on Windows and on Mac</li><li>PowerPoint on the web, on Windows, and on Mac</li><li>Word on Windows and on Mac</li></ul></td>
          *   </tr>
          * </table>
          *
-         * @param data The data to be set. Either a string or  {@link Office.CoercionType} value, 2d array or TableData object.
+         * @param data The data to be set. Either a string or  {@link Office.CoercionType} value, 2D array or TableData object.
          *
          * If the value passed for `data` is:
          *
@@ -6149,7 +6170,7 @@ declare namespace Office {
          */
         setSelectedDataAsync(data: string | TableData | any[][], callback?: (result: AsyncResult<void>) => void): void;
         /**
-         * Project documents only. Get Project field (Ex. ProjectWebAccessURL).
+         * Project documents only. Get Project field (e.g., ProjectWebAccessURL).
          * @param fieldId Project level fields.
          * @param options Provides an option for preserving context data of any type, unchanged, for use in a callback.
          * @param callback Optional. A function that is invoked when the callback returns, whose only parameter is of type {@link Office.AsyncResult}.
@@ -6157,7 +6178,7 @@ declare namespace Office {
          */
         getProjectFieldAsync(fieldId: number, options?: Office.AsyncContextOptions, callback?: (result: AsyncResult<any>) => void): void;
         /**
-         * Project documents only. Get Project field (Ex. ProjectWebAccessURL).
+         * Project documents only. Get Project field (e.g., ProjectWebAccessURL).
          * @param fieldId Project level fields.
          * @param callback Optional. A function that is invoked when the callback returns, whose only parameter is of type {@link Office.AsyncResult}.
          *                  The `value` property of the result contains the `fieldValue` property, which represents the value of the specified field.
@@ -6165,8 +6186,8 @@ declare namespace Office {
          */
         getProjectFieldAsync(fieldId: number, callback?: (result: AsyncResult<any>) => void): void;
         /**
-         * Project documents only. Get resource field for provided resource Id. (Ex.ResourceName)
-         * @param resourceId Either a string or value of the Resource Id.
+         * Project documents only. Get resource field for provided resource ID. (e.g., ResourceName)
+         * @param resourceId Either a string or value of the Resource ID.
          * @param fieldId Resource Fields.
          * @param options Provides an option for preserving context data of any type, unchanged, for use in a callback.
          * @param callback Optional. A function that is invoked when the callback returns, whose only parameter is of type {@link Office.AsyncResult}.
@@ -6175,8 +6196,8 @@ declare namespace Office {
          */
         getResourceFieldAsync(resourceId: string, fieldId: number, options?: Office.AsyncContextOptions, callback?: (result: AsyncResult<string>) => void): void;
         /**
-         * Project documents only. Get resource field for provided resource Id. (Ex.ResourceName)
-         * @param resourceId Either a string or value of the Resource Id.
+         * Project documents only. Get resource field for provided resource ID. (e.g., ResourceName)
+         * @param resourceId Either a string or value of the Resource ID.
          * @param fieldId Resource Fields.
          * @param callback Optional. A function that is invoked when the callback returns, whose only parameter is of type {@link Office.AsyncResult}.
          *                  The `value` property of the result is the GUID of the resource as a string.
@@ -6184,7 +6205,7 @@ declare namespace Office {
          */
         getResourceFieldAsync(resourceId: string, fieldId: number, callback?: (result: AsyncResult<string>) => void): void;
         /**
-         * Project documents only. Get the current selected Resource's Id.
+         * Project documents only. Get the current selected Resource's ID.
          * @param options Provides an option for preserving context data of any type, unchanged, for use in a callback.
          * @param callback Optional. A function that is invoked when the callback returns, whose only parameter is of type {@link Office.AsyncResult}.
          *                  The `value` property of the result is the GUID of the resource as a string.
@@ -6192,14 +6213,14 @@ declare namespace Office {
          */
         getSelectedResourceAsync(options?: Office.AsyncContextOptions, callback?: (result: AsyncResult<string>) => void): void;
         /**
-         * Project documents only. Get the current selected Resource's Id.
+         * Project documents only. Get the current selected Resource's ID.
          * @param callback Optional. A function that is invoked when the callback returns, whose only parameter is of type {@link Office.AsyncResult}.
          *                  The `value` property of the result is the GUID of the resource as a string.
          *
          */
         getSelectedResourceAsync(callback?: (result: AsyncResult<string>) => void): void;
         /**
-         * Project documents only. Get the current selected Task's Id.
+         * Project documents only. Get the current selected Task's ID.
          * @param options Provides an option for preserving context data of any type, unchanged, for use in a callback.
          * @param callback Optional. A function that is invoked when the callback returns, whose only parameter is of type {@link Office.AsyncResult}.
          *                  The `value` property of the result is the GUID of the resource as a string.
@@ -6214,7 +6235,7 @@ declare namespace Office {
          */
         getSelectedTaskAsync(callback?: (result: AsyncResult<string>) => void): void;
         /**
-         * Project documents only. Get the current selected View Type (Ex. Gantt) and View Name.
+         * Project documents only. Get the current selected View Type (e.g., Gantt) and View Name.
          * @param options Provides an option for preserving context data of any type, unchanged, for use in a callback.
          * @param callback Optional. A function that is invoked when the callback returns, whose only parameter is of type {@link Office.AsyncResult}.
          *                  The `value` property of the result contains the following properties:
@@ -6224,7 +6245,7 @@ declare namespace Office {
          */
         getSelectedViewAsync(options?: Office.AsyncContextOptions, callback?: (result: AsyncResult<any>) => void): void;
         /**
-         * Project documents only. Get the current selected View Type (Ex. Gantt) and View Name.
+         * Project documents only. Get the current selected View Type (e.g., Gantt) and View Name.
          * @param callback Optional. A function that is invoked when the callback returns, whose only parameter is of type {@link Office.AsyncResult}.
          *                  The `value` property of the result contains the following properties:
          *                  `viewName` - The name of the view, as a ProjectViewTypes constant.
@@ -6233,8 +6254,8 @@ declare namespace Office {
          */
         getSelectedViewAsync(callback?: (result: AsyncResult<any>) => void): void;
         /**
-         * Project documents only. Get the Task Name, WSS Task Id, and ResourceNames for given taskId.
-         * @param taskId Either a string or value of the Task Id.
+         * Project documents only. Get the Task Name, WSS Task ID, and ResourceNames for given taskId.
+         * @param taskId Either a string or value of the Task ID.
          * @param options Provides an option for preserving context data of any type, unchanged, for use in a callback.
          * @param callback Optional. A function that is invoked when the callback returns, whose only parameter is of type {@link Office.AsyncResult}.
          *                  The `value` property of the result contains the following properties:
@@ -6245,8 +6266,8 @@ declare namespace Office {
          */
         getTaskAsync(taskId: string, options?: Office.AsyncContextOptions, callback?: (result: AsyncResult<any>) => void): void;
         /**
-         * Project documents only. Get the Task Name, WSS Task Id, and ResourceNames for given taskId.
-         * @param taskId Either a string or value of the Task Id.
+         * Project documents only. Get the Task Name, WSS Task ID, and ResourceNames for given taskId.
+         * @param taskId Either a string or value of the Task ID.
          * @param callback Optional. A function that is invoked when the callback returns, whose only parameter is of type {@link Office.AsyncResult}.
          *                  The `value` property of the result contains the following properties:
          *                  `taskName` - The name of the task.
@@ -6256,8 +6277,8 @@ declare namespace Office {
          */
         getTaskAsync(taskId: string, callback?: (result: AsyncResult<any>) => void): void;
         /**
-         * Project documents only. Get task field for provided task Id. (Ex. StartDate).
-         * @param taskId Either a string or value of the Task Id.
+         * Project documents only. Get task field for provided task ID. (e.g., StartDate).
+         * @param taskId Either a string or value of the Task ID.
          * @param fieldId Task Fields.
          * @param options Provides an option for preserving context data of any type, unchanged, for use in a callback.
          * @param callback Optional. A function that is invoked when the callback returns, whose only parameter is of type {@link Office.AsyncResult}.
@@ -6266,8 +6287,8 @@ declare namespace Office {
          */
         getTaskFieldAsync(taskId: string, fieldId: number, options?: Office.AsyncContextOptions, callback?: (result: AsyncResult<any>) => void): void;
         /**
-         * Project documents only. Get task field for provided task Id. (Ex. StartDate).
-         * @param taskId Either a string or value of the Task Id.
+         * Project documents only. Get task field for provided task ID. (e.g., StartDate).
+         * @param taskId Either a string or value of the Task ID.
          * @param fieldId Task Fields.
          * @param callback Optional. A function that is invoked when the callback returns, whose only parameter is of type {@link Office.AsyncResult}.
          *                  The `value` property of the result contains the `fieldValue` property, which represents the value of the specified field.
@@ -6285,7 +6306,7 @@ declare namespace Office {
          */
         getWSSUrlAsync(options?: Office.AsyncContextOptions, callback?: (result: AsyncResult<any>) => void): void;
         /**
-         * Project documents only. Get the WSS Url and list name for the Tasks List, the MPP is synced too.
+         * Project documents only. Get the WSS URL and list name for the Tasks List, the MPP is synced too.
          * @param callback Optional. A function that is invoked when the callback returns, whose only parameter is of type {@link Office.AsyncResult}.
          *                  The `value` property of the result contains the following properties:
          *                  `listName` - the name of the synchronized SharePoint task list.
@@ -6296,7 +6317,7 @@ declare namespace Office {
         /**
          * Project documents only. Get the maximum index of the collection of resources in the current project.
          *
-         * **Important**: This API works only in Project 2016 on Windows desktop.
+         * **Important**: This API works only in Project on Windows desktop.
          *
          * @param options Provides an option for preserving context data of any type, unchanged, for use in a callback.
          * @param callback Optional. A function that is invoked when the callback returns, whose only parameter is of type {@link Office.AsyncResult}.
@@ -6307,7 +6328,7 @@ declare namespace Office {
         /**
          * Project documents only. Get the maximum index of the collection of resources in the current project.
          *
-         * **Important**: This API works only in Project 2016 on Windows desktop.
+         * **Important**: This API works only in Project on Windows desktop.
          *
          * @param callback Optional. A function that is invoked when the callback returns, whose only parameter is of type {@link Office.AsyncResult}.
          *                  The `value` property of the result is the highest index number in the current project's resource collection.
@@ -6317,7 +6338,7 @@ declare namespace Office {
         /**
          * Project documents only. Get the maximum index of the collection of tasks in the current project.
          *
-         * **Important**: This API works only in Project 2016 on Windows desktop.
+         * **Important**: This API works only in Project on Windows desktop.
          *
          * @param options Provides an option for preserving context data of any type, unchanged, for use in a callback.
          * @param callback Optional. A function that is invoked when the callback returns, whose only parameter is of type {@link Office.AsyncResult}.
@@ -6328,7 +6349,7 @@ declare namespace Office {
         /**
          * Project documents only. Get the maximum index of the collection of tasks in the current project.
          *
-         * **Important**: This API works only in Project 2016 on Windows desktop.
+         * **Important**: This API works only in Project on Windows desktop.
          *
          * @param callback Optional. A function that is invoked when the callback returns, whose only parameter is of type {@link Office.AsyncResult}.
          *                  The `value` property of the result is the highest index number in the current project's task collection.
@@ -6338,7 +6359,7 @@ declare namespace Office {
         /**
          * Project documents only. Get the GUID of the resource that has the specified index in the resource collection.
          *
-         * **Important**: This API works only in Project 2016 on Windows desktop.
+         * **Important**: This API works only in Project on Windows desktop.
          *
          * @param resourceIndex The index of the resource in the collection of resources for the project.
          * @param options Provides an option for preserving context data of any type, unchanged, for use in a callback.
@@ -6350,7 +6371,7 @@ declare namespace Office {
         /**
          * Project documents only. Get the GUID of the resource that has the specified index in the resource collection.
          *
-         * **Important**: This API works only in Project 2016 on Windows desktop.
+         * **Important**: This API works only in Project on Windows desktop.
          *
          * @param resourceIndex The index of the resource in the collection of resources for the project.
          * @param callback Optional. A function that is invoked when the callback returns, whose only parameter is of type {@link Office.AsyncResult}.
@@ -6361,7 +6382,7 @@ declare namespace Office {
         /**
          * Project documents only. Get the GUID of the task that has the specified index in the task collection.
          *
-         * **Important**: This API works only in Project 2016 on Windows desktop.
+         * **Important**: This API works only in Project on Windows desktop.
          *
          * @param taskIndex The index of the task in the collection of tasks for the project.
          * @param options Provides an option for preserving context data of any type, unchanged, for use in a callback.
@@ -6373,7 +6394,7 @@ declare namespace Office {
         /**
          * Project documents only. Get the GUID of the task that has the specified index in the task collection.
          *
-         * **Important**: This API works only in Project 2016 on Windows desktop.
+         * **Important**: This API works only in Project on Windows desktop.
          *
          * @param taskIndex The index of the task in the collection of tasks for the project.
          * @param callback Optional. A function that is invoked when the callback returns, whose only parameter is of type {@link Office.AsyncResult}.
@@ -6382,11 +6403,11 @@ declare namespace Office {
          */
         getTaskByIndexAsync(taskIndex: number, callback?: (result: AsyncResult<string>) => void): void;
         /**
-         * Project documents only. Set resource field for specified resource Id.
+         * Project documents only. Set resource field for specified resource ID.
          *
-         * **Important**: This API works only in Project 2016 on Windows desktop.
+         * **Important**: This API works only in Project on Windows desktop.
          *
-         * @param resourceId Either a string or value of the Resource Id.
+         * @param resourceId Either a string or value of the Resource ID.
          * @param fieldId Resource Fields.
          * @param fieldValue Value of the target field.
          * @param options Provides an option for preserving context data of any type, unchanged, for use in a callback.
@@ -6395,11 +6416,11 @@ declare namespace Office {
          */
         setResourceFieldAsync(resourceId: string, fieldId: number, fieldValue: string | number | boolean | object, options?: Office.AsyncContextOptions, callback?: (result: AsyncResult<void>) => void): void;
         /**
-         * Project documents only. Set resource field for specified resource Id.
+         * Project documents only. Set resource field for specified resource ID.
          *
-         * **Important**: This API works only in Project 2016 on Windows desktop.
+         * **Important**: This API works only in Project on Windows desktop.
          *
-         * @param resourceId Either a string or value of the Resource Id.
+         * @param resourceId Either a string or value of the Resource ID.
          * @param fieldId Resource Fields.
          * @param fieldValue Value of the target field.
          * @param callback Optional. A function that is invoked when the callback returns, whose only parameter is of type {@link Office.AsyncResult}.
@@ -6407,11 +6428,11 @@ declare namespace Office {
          */
         setResourceFieldAsync(resourceId: string, fieldId: number, fieldValue: string | number | boolean | object, callback?: (result: AsyncResult<void>) => void): void;
         /**
-         * Project documents only. Set task field for specified task Id.
+         * Project documents only. Set task field for specified task ID.
          *
-         * **Important**: This API works only in Project 2016 on Windows desktop.
+         * **Important**: This API works only in Project on Windows desktop.
          *
-         * @param taskId Either a string or value of the Task Id.
+         * @param taskId Either a string or value of the task ID.
          * @param fieldId Task Fields.
          * @param fieldValue Value of the target field.
          * @param options Provides an option for preserving context data of any type, unchanged, for use in a callback.
@@ -6420,11 +6441,11 @@ declare namespace Office {
          */
         setTaskFieldAsync(taskId: string, fieldId: number, fieldValue: string | number | boolean | object, options?: Office.AsyncContextOptions, callback?: (result: AsyncResult<void>) => void): void;
         /**
-         * Project documents only. Set task field for specified task Id.
+         * Project documents only. Set task field for specified task ID.
          *
-         * **Important**: This API works only in Project 2016 on Windows desktop.
+         * **Important**: This API works only in Project on Windows desktop.
          *
-         * @param taskId Either a string or value of the Task Id.
+         * @param taskId Either a string or value of the Task ID.
          * @param fieldId Task Fields.
          * @param fieldValue Value of the target field.
          * @param callback Optional. A function that is invoked when the callback returns, whose only parameter is of type {@link Office.AsyncResult}.
@@ -6504,19 +6525,19 @@ declare namespace Office {
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.value</code></td>
-         *     <td>Always returns <code>undefined</code> because there is no object or data to retrieve</td>
+         *     <td>Always returns <code>undefined</code> because there's no object or data to retrieve.</td>
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.status</code></td>
-         *     <td>Determine the success or failure of the operation</td>
+         *     <td>Determine the success or failure of the operation.</td>
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.error</code></td>
-         *     <td>Access an Error object that provides error information if the operation failed</td>
+         *     <td>Access an Error object that provides error information if the operation failed.</td>
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.asyncContext</code></td>
-         *     <td>Define an item of any type that is returned in the AsyncResult object without being altered</td>
+         *     <td>Define an item of any type that's returned in the AsyncResult object without being altered.</td>
          *   </tr>
          * </table>
          *
@@ -6540,19 +6561,19 @@ declare namespace Office {
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.value</code></td>
-         *     <td>Access the Slice object</td>
+         *     <td>Access the Slice object.</td>
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.status</code></td>
-         *     <td>Determine the success or failure of the operation</td>
+         *     <td>Determine the success or failure of the operation.</td>
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.error</code></td>
-         *     <td>Access an Error object that provides error information if the operation failed</td>
+         *     <td>Access an Error object that provides error information if the operation failed.</td>
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.asyncContext</code></td>
-         *     <td>Define an item of any type that is returned in the AsyncResult object without being altered</td>
+         *     <td>Define an item of any type that's returned in the AsyncResult object without being altered.</td>
          *   </tr>
          * </table>
          *
@@ -6782,32 +6803,32 @@ declare namespace Office {
      * <table>
      *  <tr>
      *    <th></th>
-     *    <th>Office on Windows</th>
      *    <th>Office on the web</th>
+     *    <th>Office on Windows</th>
      *    <th>Office on Mac</th>
      *    <th>Office on iOS</th>
      *    <th>Office on Android</th>
      *  </tr>
      *  <tr>
      *    <td><strong>Excel</strong></td>
-     *    <td>Supported</td>
      *    <td>Not available</td>
+     *    <td>Supported</td>
      *    <td>Supported</td>
      *    <td>Supported</td>
      *    <td>Not available</td>
      *  </tr>
      *  <tr>
      *    <td><strong>Outlook</strong></td>
-     *    <td>Preview</td>
      *    <td>Not available</td>
+     *    <td>Preview</td>
      *    <td>Not available</td>
      *    <td>Not available</td>
      *    <td>Not available</td>
      *  </tr>
      *  <tr>
      *    <td><strong>PowerPoint</strong></td>
-     *    <td>Supported</td>
      *    <td>Not available</td>
+     *    <td>Supported</td>
      *    <td>Supported</td>
      *    <td>Supported</td>
      *    <td>Not available</td>
@@ -7108,19 +7129,19 @@ declare namespace Office {
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.value</code></td>
-         *     <td>Always returns <code>undefined</code> because there is no data or object to retrieve when adding an event handler</td>
+         *     <td>Always returns <code>undefined</code> because there's no data or object to retrieve when adding an event handler.</td>
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.status</code></td>
-         *     <td>Determine the success or failure of the operation</td>
+         *     <td>Determine the success or failure of the operation.</td>
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.error</code></td>
-         *     <td>Access an Error object that provides error information if the operation failed</td>
+         *     <td>Access an Error object that provides error information if the operation failed.</td>
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.asyncContext</code></td>
-         *     <td>Define an item of any type that is returned in the AsyncResult object without being altered</td>
+         *     <td>Define an item of any type that's returned in the AsyncResult object without being altered.</td>
          *   </tr>
          * </table>
          */
@@ -7149,19 +7170,19 @@ declare namespace Office {
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.value</code></td>
-         *     <td>Always returns <code>undefined</code> because there is no data or object to retrieve when adding an event handler</td>
+         *     <td>Always returns <code>undefined</code> because there's no data or object to retrieve when adding an event handler.</td>
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.status</code></td>
-         *     <td>Determine the success or failure of the operation</td>
+         *     <td>Determine the success or failure of the operation.</td>
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.error</code></td>
-         *     <td>Access an Error object that provides error information if the operation failed</td>
+         *     <td>Access an Error object that provides error information if the operation failed.</td>
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.asyncContext</code></td>
-         *     <td>Define an item of any type that is returned in the AsyncResult object without being altered</td>
+         *     <td>Define an item of any type that's returned in the AsyncResult object without being altered.</td>
          *   </tr>
          * </table>
          */
@@ -7200,19 +7221,19 @@ declare namespace Office {
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.value</code></td>
-         *     <td>Access a Settings object with the refreshed values</td>
+         *     <td>Access a Settings object with the refreshed values.</td>
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.status</code></td>
-         *     <td>Determine the success or failure of the operation</td>
+         *     <td>Determine the success or failure of the operation.</td>
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.error</code></td>
-         *     <td>Access an Error object that provides error information if the operation failed</td>
+         *     <td>Access an Error object that provides error information if the operation failed.</td>
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.asyncContext</code></td>
-         *     <td>Define an item of any type that is returned in the AsyncResult object without being altered</td>
+         *     <td>Define an item of any type that's returned in the AsyncResult object without being altered.</td>
          *   </tr>
          * </table>
          *
@@ -7259,19 +7280,19 @@ declare namespace Office {
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.value</code></td>
-         *     <td>Always returns <code>undefined</code> because there is no data or object to retrieve when setting formats</td>
+         *     <td>Always returns <code>undefined</code> because there's no data or object to retrieve when setting formats.</td>
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.status</code></td>
-         *     <td>Determine the success or failure of the operation</td>
+         *     <td>Determine the success or failure of the operation.</td>
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.error</code></td>
-         *     <td>Access an Error object that provides error information if the operation failed</td>
+         *     <td>Access an Error object that provides error information if the operation failed.</td>
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.asyncContext</code></td>
-         *     <td>Define an item of any type that is returned in the AsyncResult object without being altered</td>
+         *     <td>Define an item of any type that's returned in the AsyncResult object without being altered.</td>
          *   </tr>
          * </table>
          *
@@ -7303,19 +7324,19 @@ declare namespace Office {
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.value</code></td>
-         *     <td>Always returns <code>undefined</code> because there is no data or object to retrieve when setting formats</td>
+         *     <td>Always returns <code>undefined</code> because there's no data or object to retrieve when setting formats.</td>
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.status</code></td>
-         *     <td>Determine the success or failure of the operation</td>
+         *     <td>Determine the success or failure of the operation.</td>
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.error</code></td>
-         *     <td>Access an Error object that provides error information if the operation failed</td>
+         *     <td>Access an Error object that provides error information if the operation failed.</td>
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.asyncContext</code></td>
-         *     <td>Define an item of any type that is returned in the AsyncResult object without being altered</td>
+         *     <td>Define an item of any type that's returned in the AsyncResult object without being altered.</td>
          *   </tr>
          * </table>
          *
@@ -7346,19 +7367,19 @@ declare namespace Office {
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.value</code></td>
-         *     <td>Always returns <code>undefined</code> because there is no object or data to retrieve</td>
+         *     <td>Always returns <code>undefined</code> because there's no object or data to retrieve.</td>
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.status</code></td>
-         *     <td>Determine the success or failure of the operation</td>
+         *     <td>Determine the success or failure of the operation.</td>
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.error</code></td>
-         *     <td>Access an Error object that provides error information if the operation failed</td>
+         *     <td>Access an Error object that provides error information if the operation failed.</td>
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.asyncContext</code></td>
-         *     <td>Define an item of any type that is returned in the AsyncResult object without being altered</td>
+         *     <td>Define an item of any type that's returned in the AsyncResult object without being altered.</td>
          *   </tr>
          * </table>
          *
@@ -7389,19 +7410,19 @@ declare namespace Office {
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.value</code></td>
-         *     <td>Always returns <code>undefined</code> because there is no object or data to retrieve</td>
+         *     <td>Always returns <code>undefined</code> because there's no object or data to retrieve.</td>
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.status</code></td>
-         *     <td>Determine the success or failure of the operation</td>
+         *     <td>Determine the success or failure of the operation.</td>
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.error</code></td>
-         *     <td>Access an Error object that provides error information if the operation failed</td>
+         *     <td>Access an Error object that provides error information if the operation failed.</td>
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.asyncContext</code></td>
-         *     <td>Define an item of any type that is returned in the AsyncResult object without being altered</td>
+         *     <td>Define an item of any type that's returned in the AsyncResult object without being altered.</td>
          *   </tr>
          * </table>
          *
@@ -7543,12 +7564,12 @@ declare namespace Office {
          *
          * @remarks
          *
-         * When you insert an empty table by selecting a single row in Excel 2013 and Excel on the web (using Table on the Insert tab), both Office
+         * When you insert an empty table by selecting a single row in Excel on desktop and Excel on the web (using Table on the Insert tab), both Office
          * applications create a single row of headers followed by a single blank row. However, if your add-in's script creates a binding for this
          * newly inserted table (for example, by using the {@link Office.Bindings}.addFromSelectionAsync method), and then checks the value of the
-         * rowCount property, the value returned will differ depending whether the spreadsheet is open in Excel 2013 or Excel on the web.
+         * rowCount property, the value returned will differ depending whether the spreadsheet is open in Excel on desktop or Excel on the web.
          *
-         * - In Excel on the desktop, rowCount will return 0 (the blank row following the headers is not counted).
+         * - In Excel on the desktop (i.e., Windows and Mac), rowCount will return 0 (the blank row following the headers isn't counted).
          *
          * - In Excel on the web, rowCount will return 1 (the blank row following the headers is counted).
          *
@@ -7718,15 +7739,15 @@ declare namespace Office {
          *   </tr>
          *   <tr>
          *     <td><code>{row: n}</code></td>
-         *     <td>Specifies the range that is the zero-based nth row of data in the table.</td>
+         *     <td>Specifies the range that's the zero-based nth row of data in the table.</td>
          *   </tr>
          *   <tr>
          *     <td><code>{column: n}</code></td>
-         *     <td>Specifies the range that is the zero-based nth column of data in the table.</td>
+         *     <td>Specifies the range that's the zero-based nth column of data in the table.</td>
          *   </tr>
          *   <tr>
          *     <td><code>{row: i, column: j}</code></td>
-         *     <td>Specifies the single cell that is the ith row and jth column of the table.</td>
+         *     <td>Specifies the single cell that's the ith row and jth column of the table.</td>
          *   </tr>
          *   <tr>
          *     <td><code>Office.Table.All</code></td>
@@ -7772,15 +7793,15 @@ declare namespace Office {
          *   </tr>
          *   <tr>
          *     <td><code>{row: n}</code></td>
-         *     <td>Specifies the range that is the zero-based nth row of data in the table.</td>
+         *     <td>Specifies the range that's the zero-based nth row of data in the table.</td>
          *   </tr>
          *   <tr>
          *     <td><code>{column: n}</code></td>
-         *     <td>Specifies the range that is the zero-based nth column of data in the table.</td>
+         *     <td>Specifies the range that's the zero-based nth column of data in the table.</td>
          *   </tr>
          *   <tr>
          *     <td><code>{row: i, column: j}</code></td>
-         *     <td>Specifies the single cell that is the ith row and jth column of the table.</td>
+         *     <td>Specifies the single cell that's the ith row and jth column of the table.</td>
          *   </tr>
          *   <tr>
          *     <td><code>Office.Table.All</code></td>
@@ -7829,15 +7850,15 @@ declare namespace Office {
          *   </tr>
          *   <tr>
          *     <td><code>{row: n}</code></td>
-         *     <td>Specifies the range that is the zero-based nth row of data in the table.</td>
+         *     <td>Specifies the range that's the zero-based nth row of data in the table.</td>
          *   </tr>
          *   <tr>
          *     <td><code>{column: n}</code></td>
-         *     <td>Specifies the range that is the zero-based nth column of data in the table.</td>
+         *     <td>Specifies the range that's the zero-based nth column of data in the table.</td>
          *   </tr>
          *   <tr>
          *     <td><code>{row: i, column: j}</code></td>
-         *     <td>Specifies the single cell that is the ith row and jth column of the table.</td>
+         *     <td>Specifies the single cell that's the ith row and jth column of the table.</td>
          *   </tr>
          *   <tr>
          *     <td><code>Office.Table.All</code></td>
@@ -7928,15 +7949,15 @@ declare namespace Office {
          *   </tr>
          *   <tr>
          *     <td><code>{row: n}</code></td>
-         *     <td>Specifies the range that is the zero-based nth row of data in the table.</td>
+         *     <td>Specifies the range that's the zero-based nth row of data in the table.</td>
          *   </tr>
          *   <tr>
          *     <td><code>{column: n}</code></td>
-         *     <td>Specifies the range that is the zero-based nth column of data in the table.</td>
+         *     <td>Specifies the range that's the zero-based nth column of data in the table.</td>
          *   </tr>
          *   <tr>
          *     <td><code>{row: i, column: j}</code></td>
-         *     <td>Specifies the single cell that is the ith row and jth column of the table.</td>
+         *     <td>Specifies the single cell that's the ith row and jth column of the table.</td>
          *   </tr>
          *   <tr>
          *     <td><code>Office.Table.All</code></td>
@@ -8018,19 +8039,19 @@ declare namespace Office {
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.value</code></td>
-         *     <td>Always returns <code>undefined</code> because there is no data or object to retrieve when setting formats</td>
+         *     <td>Always returns <code>undefined</code> because there's no data or object to retrieve when setting formats.</td>
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.status</code></td>
-         *     <td>Determine the success or failure of the operation</td>
+         *     <td>Determine the success or failure of the operation.</td>
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.error</code></td>
-         *     <td>Access an Error object that provides error information if the operation failed</td>
+         *     <td>Access an Error object that provides error information if the operation failed.</td>
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.asyncContext</code></td>
-         *     <td>Define an item of any type that is returned in the AsyncResult object without being altered</td>
+         *     <td>Define an item of any type that's returned in the AsyncResult object without being altered.</td>
          *   </tr>
          * </table>
          *
@@ -8056,19 +8077,19 @@ declare namespace Office {
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.value</code></td>
-         *     <td>Always returns <code>undefined</code> because there is no data or object to retrieve when setting formats</td>
+         *     <td>Always returns <code>undefined</code> because there's no data or object to retrieve when setting formats.</td>
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.status</code></td>
-         *     <td>Determine the success or failure of the operation</td>
+         *     <td>Determine the success or failure of the operation.</td>
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.error</code></td>
-         *     <td>Access an Error object that provides error information if the operation failed</td>
+         *     <td>Access an Error object that provides error information if the operation failed.</td>
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.asyncContext</code></td>
-         *     <td>Define an item of any type that is returned in the AsyncResult object without being altered</td>
+         *     <td>Define an item of any type that's returned in the AsyncResult object without being altered.</td>
          *   </tr>
          * </table>
          *
@@ -8215,7 +8236,7 @@ declare namespace Office {
          *   </tr>
          *   <tr>
          *     <td>12004</td>
-         *     <td>The domain of the URL passed to displayDialogAsync is not trusted. The domain must be either the same domain as the host page (including protocol and port number), or it must be registered in the <code>AppDomains</code> section of the add-in manifest.</td>
+         *     <td>The domain of the URL passed to displayDialogAsync isn't trusted. The domain must be either the same domain as the host page (including protocol and port number), or it must be registered in the <code>AppDomains</code> section of the add-in manifest.</td>
          *   </tr>
          *   <tr>
          *     <td>12005</td>
@@ -8241,23 +8262,23 @@ declare namespace Office {
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.value</code></td>
-         *     <td>Access the Dialog object</td>
+         *     <td>Access the Dialog object.</td>
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.status</code></td>
-         *     <td>Determine the success or failure of the operation</td>
+         *     <td>Determine the success or failure of the operation.</td>
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.error</code></td>
-         *     <td>Access an Error object that provides error information if the operation failed</td>
+         *     <td>Access an Error object that provides error information if the operation failed.</td>
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.asyncContext</code></td>
-         *     <td>Access your user-defined object or value, if you passed one as the asyncContext parameter</td>
+         *     <td>Access your user-defined object or value, if you passed one as the asyncContext parameter.</td>
          *   </tr>
          * </table>
          *
-         * @param startAddress - Accepts the initial full HTTPS URL that opens in the dialog. Relative URLs must not be used.
+         * @param startAddress - Accepts the initial full HTTPS URL that opens in the dialog. Relative URLs mustn't be used.
          * @param options - Optional. Accepts an {@link Office.DialogOptions} object to define dialog display.
          * @param callback - Optional. Accepts a callback function to handle the dialog creation attempt. If successful, the AsyncResult.value is a Dialog object.
          */
@@ -8316,7 +8337,7 @@ declare namespace Office {
          *   </tr>
          *   <tr>
          *     <td>12004</td>
-         *     <td>The domain of the URL passed to displayDialogAsync is not trusted. The domain must be either the same domain as the host page (including protocol and port number), or it must be registered in the <code>AppDomains</code> section of the add-in manifest.</td>
+         *     <td>The domain of the URL passed to displayDialogAsync isn't trusted. The domain must be either the same domain as the host page (including protocol and port number), or it must be registered in the <code>AppDomains</code> section of the add-in manifest.</td>
          *   </tr>
          *   <tr>
          *     <td>12005</td>
@@ -8342,23 +8363,23 @@ declare namespace Office {
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.value</code></td>
-         *     <td>Access the Dialog object</td>
+         *     <td>Access the Dialog object.</td>
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.status</code></td>
-         *     <td>Determine the success or failure of the operation</td>
+         *     <td>Determine the success or failure of the operation.</td>
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.error</code></td>
-         *     <td>Access an Error object that provides error information if the operation failed</td>
+         *     <td>Access an Error object that provides error information if the operation failed.</td>
          *   </tr>
          *   <tr>
          *     <td><code>AsyncResult.asyncContext</code></td>
-         *     <td>Access your user-defined object or value, if you passed one as the asyncContext parameter</td>
+         *     <td>Access your user-defined object or value, if you passed one as the asyncContext parameter.</td>
          *   </tr>
          * </table>
          *
-         * @param startAddress - Accepts the initial full HTTPS URL that opens in the dialog. Relative URLs must not be used.
+         * @param startAddress - Accepts the initial full HTTPS URL that opens in the dialog. Relative URLs mustn't be used.
          * @param callback - Optional. Accepts a callback function to handle the dialog creation attempt. If successful, the AsyncResult.value is a Dialog object.
          */
         displayDialogAsync(startAddress: string, callback?: (result: AsyncResult<Dialog>) => void): void;
@@ -8618,7 +8639,7 @@ declare namespace Office {
          * **{@link https://learn.microsoft.com/office/dev/add-ins/outlook/outlook-add-ins-overview#extension-points | Applicable Outlook mode}**: Compose or Read
          *
          * **Important**: The actual color depends on how the Outlook client renders it.
-         * In this case, the colors noted on each preset apply to Outlook on Windows, on the web,
+         * In this case, the colors noted on each preset apply to Outlook on the web, on Windows,
          * and on Mac (starting in Version 16.78).
          *
          * Earlier versions of Outlook on Mac had a bug that displayed incorrect preset colors.
@@ -9165,7 +9186,7 @@ declare namespace Office {
             /**
              * Specifies the recipient is an SMTP email address that isn't on the Exchange server. It also refers to a recipient added from a personal Outlook address book.
              * 
-             * **Important**: In Outlook on Windows (starting with Version 2210 (Build 15813.20002)), on Mac, and on the web, Global Address Book (GAL) recipients saved to a personal address book return
+             * **Important**: In Outlook on the web, on Windows (starting with Version 2210 (Build 15813.20002)), and on Mac, Global Address Book (GAL) recipients saved to a personal address book return
              * the `ExternalUser` value, even if their SMTP email address appears on the Exchange server. Recipients return a `User` value only if they're directly
              * added or resolved against the GAL.
              */
@@ -10096,7 +10117,7 @@ declare namespace Office {
          *
          * **{@link https://learn.microsoft.com/office/dev/add-ins/outlook/outlook-add-ins-overview#extension-points | Applicable Outlook mode}**: Appointment Organizer
          *
-         * **Important**: Outlook on Mac, Outlook on the web, and the new Outlook on Windows (preview) only support Normal and Private sensitivity levels.
+         * **Important**: Outlook on the web, Outlook on Mac, and the new Outlook on Windows (preview) only support Normal and Private sensitivity levels.
          *
          * @beta
          */
@@ -10122,7 +10143,7 @@ declare namespace Office {
         /**
          * Gets the ID of the series that an instance belongs to.
          *
-         * In Outlook on the web and desktop clients, the `seriesId` property returns the Exchange Web Services (EWS) ID of the parent (series) item
+         * In Outlook on the web and on desktop clients, the `seriesId` property returns the Exchange Web Services (EWS) ID of the parent (series) item
          * that this item belongs to. However, on iOS and Android, the seriesId returns the REST ID of the parent item.
          *
          * **Note**: The identifier returned by the `seriesId` property is the same as the Exchange Web Services item identifier.
@@ -10519,7 +10540,7 @@ declare namespace Office {
          *
          * The `getAttachmentContentAsync` method gets the attachment with the specified identifier from the item. As a best practice, you should get
          * the attachment's identifier from a `getAttachmentsAsync` call, then in the same session, use that identifier to retrieve the attachment.
-         * In Outlook on the web and mobile devices, the attachment identifier is valid only within the same session.
+         * In Outlook on the web and on mobile devices, the attachment identifier is valid only within the same session.
          * A session is over when the user closes the app, or if the user starts composing an inline form then subsequently pops out the form to
          * continue in a separate window.
          *
@@ -10550,7 +10571,7 @@ declare namespace Office {
          *
          * The `getAttachmentContentAsync` method gets the attachment with the specified identifier from the item. As a best practice, you should get
          * the attachment's identifier from a `getAttachmentsAsync` call, then in the same session, use that identifier to retrieve the attachment.
-         * In Outlook on the web and mobile devices, the attachment identifier is valid only within the same session.
+         * In Outlook on the web and on mobile devices, the attachment identifier is valid only within the same session.
          * A session is over when the user closes the app, or if the user starts composing an inline form then subsequently pops out the form to
          * continue in a separate window.
          *
@@ -10755,7 +10776,7 @@ declare namespace Office {
          *
          * **{@link https://learn.microsoft.com/office/dev/add-ins/outlook/outlook-add-ins-overview#extension-points | Applicable Outlook mode}**: Appointment Organizer
          *
-         * *Note**: This method is not supported in Outlook on iOS or Android.
+         * **Note**: This method isn't supported in Outlook on iOS or on Android.
          *
          * @param options - An object literal that contains one or more of the following properties:-
          *        `asyncContext`: Developers can provide any object they wish to access in the callback function.
@@ -10776,7 +10797,7 @@ declare namespace Office {
          *
          * **{@link https://learn.microsoft.com/office/dev/add-ins/outlook/outlook-add-ins-overview#extension-points | Applicable Outlook mode}**: Appointment Organizer
          *
-         * **Note**: This method is not supported in Outlook on iOS or Android. 
+         * **Note**: This method isn't supported in Outlook on iOS or on Android.
          *
          * @param callback - When the method completes, the function passed in the `callback` parameter is called with a single parameter, `asyncResult`, which is an
          *                 `Office.AsyncResult` object. The `asyncResult.value` property provides the properties of the shared item.
@@ -10788,7 +10809,7 @@ declare namespace Office {
          * For Windows and Mac rich clients, the API call should return `true` if the default signature for new messages, replies, or forwards is set
          * to a template for the sending Outlook account.
          * For Outlook on the web, the API call should return `true` if the signature is enabled for compose types `newMail`, `reply`, or `forward`.
-         * If the settings are set to "(none)" in Mac or Windows rich clients or disabled in Outlook on the Web, the API call should return `false`.
+         * If the settings are set to "(none)" in Mac or Windows rich clients or disabled in Outlook on the web, the API call should return `false`.
          *
          * @remarks
          * [Api set: Mailbox 1.10]
@@ -10809,7 +10830,7 @@ declare namespace Office {
          * For Windows and Mac rich clients, the API call should return `true` if the default signature for new messages, replies, or forwards is set
          * to a template for the sending Outlook account.
          * For Outlook on the web, the API call should return `true` if the signature is enabled for compose types `newMail`, `reply`, or `forward`.
-         * If the settings are set to "(none)" in Mac or Windows rich clients or disabled in Outlook on the Web, the API call should return `false`.
+         * If the settings are set to "(none)" in Mac or Windows rich clients or disabled in Outlook on the web, the API call should return `false`.
          *
          * @remarks
          * [Api set: Mailbox 1.10]
@@ -10853,7 +10874,7 @@ declare namespace Office {
          *
          * The `removeAttachmentAsync` method removes the attachment with the specified identifier from the item.
          * As a best practice, you should use the attachment identifier to remove an attachment only if the same mail app has added that attachment
-         * in the same session. In Outlook on the web and mobile devices, the attachment identifier is valid only within the same session.
+         * in the same session. In Outlook on the web and on mobile devices, the attachment identifier is valid only within the same session.
          * A session is over when the user closes the app, or if the user starts composing an inline form then subsequently pops out the form to
          * continue in a separate window.
          *
@@ -10882,7 +10903,7 @@ declare namespace Office {
          *
          * The `removeAttachmentAsync` method removes the attachment with the specified identifier from the item.
          * As a best practice, you should use the attachment identifier to remove an attachment only if the same mail app has added that attachment
-         * in the same session. In Outlook on the web and mobile devices, the attachment identifier is valid only within the same session.
+         * in the same session. In Outlook on the web and on mobile devices, the attachment identifier is valid only within the same session.
          * A session is over when the user closes the app, or if the user starts composing an inline form then subsequently pops out the form to
          * continue in a separate window.
          *
@@ -11040,7 +11061,7 @@ declare namespace Office {
          *             If more than 1,000,000 characters are passed in, an `ArgumentOutOfRange` exception is thrown.
          * @param options - An object literal that contains one or more of the following properties:-
          *        `asyncContext`: Developers can provide any object they wish to access in the callback function.
-         *        `coercionType`: If text, the current style is applied in Outlook on the web and Windows.
+         *        `coercionType`: If text, the current style is applied in Outlook on the web and on Windows.
          *                      If the field is an HTML editor, only the text data is inserted, even if the data is HTML.
          *                      If html and the field supports HTML (the subject doesn't), the current style is applied in Outlook on the web and the
          *                      default style is applied in Outlook on desktop clients.
@@ -11147,11 +11168,11 @@ declare namespace Office {
         * The `optionalAttendees` property returns an array that contains an {@link Office.EmailAddressDetails | EmailAddressDetails} object for
         * each optional attendee to the meeting. Collection size limits:
         *
+        * - Web browser, new Mac UI, Android: No limit
+        *
         * - Windows: 500 members
         *
         * - Classic Mac UI: 100 members
-        *
-        * - New Mac UI, web browser, Android: No limit
         *
         * *Compose mode*
         *
@@ -11184,11 +11205,11 @@ declare namespace Office {
         * The `requiredAttendees` property returns an array that contains an {@link Office.EmailAddressDetails | EmailAddressDetails} object for
         * each required attendee to the meeting. Collection size limits:
         *
+        * - Web browser, new Mac UI, Android: No limit
+        *
         * - Windows: 500 members
         *
         * - Classic Mac UI: 100 members
-        *
-        * - New Mac UI, web browser, Android: No limit
         *
         * *Compose mode*
         *
@@ -11531,7 +11552,7 @@ declare namespace Office {
         /**
          * Gets the ID of the series that an instance belongs to.
          *
-         * In Outlook on the web and desktop clients, the `seriesId` returns the Exchange Web Services (EWS) ID of the parent (series) item
+         * In Outlook on the web and on desktop clients, the `seriesId` returns the Exchange Web Services (EWS) ID of the parent (series) item
          * that this item belongs to. However, on iOS and Android, the seriesId returns the REST ID of the parent item.
          *
          * **Note**: The identifier returned by the `seriesId` property is the same as the Exchange Web Services item identifier.
@@ -11574,7 +11595,7 @@ declare namespace Office {
          *
          * **{@link https://learn.microsoft.com/office/dev/add-ins/outlook/outlook-add-ins-overview#extension-points | Applicable Outlook mode}**:  Appointment Attendee
          *
-         * **Important**: Outlook on Mac, Outlook on the web, and the new Outlook on Windows (preview) only support Normal and Private sensitivity levels.
+         * **Important**: Outlook on the web, Outlook on Mac, and the new Outlook on Windows (preview) only support Normal and Private sensitivity levels.
          *
          * @beta
          */
@@ -11660,7 +11681,7 @@ declare namespace Office {
          * When attachments are specified in the `formData.attachments` parameter, Outlook attempts to download all attachments and attach them to the
          * reply form. If any attachments fail to be added, an error is shown in the form UI. If this isn't possible, then no error message is thrown.
          *
-         * **Note**: This method is not supported in Outlook on iOS or Android.
+         * **Note**: This method isn't supported in Outlook on iOS or on Android.
          *
          * @remarks
          * [Api set: Mailbox 1.9]
@@ -11688,7 +11709,7 @@ declare namespace Office {
          * When attachments are specified in the `formData.attachments` parameter, Outlook attempts to download all attachments and attach them to the
          * reply form. If any attachments fail to be added, an error is shown in the form UI. If this isn't possible, then no error message is thrown.
          *
-         * **Note**: This method is not supported in Outlook on iOS or Android.
+         * **Note**: This method isn't supported in Outlook on iOS or on Android.
          *
          * @remarks
          * [Api set: Mailbox 1.9]
@@ -11739,7 +11760,7 @@ declare namespace Office {
          * When attachments are specified in the `formData.attachments` parameter, Outlook attempts to download all attachments and attach them to the
          * reply form. If any attachments fail to be added, an error is shown in the form UI. If this isn't possible, then no error message is thrown.
          *
-         * **Note**: This method is not supported in Outlook on iOS or Android.
+         * **Note**: This method isn't supported in Outlook on iOS or on Android.
          *
          * @remarks
          * [Api set: Mailbox 1.9]
@@ -11766,7 +11787,7 @@ declare namespace Office {
          * When attachments are specified in the `formData.attachments` parameter, Outlook attempts to download all attachments and attach them to the
          * reply form. If any attachments fail to be added, an error is shown in the form UI. If this isn't possible, then no error message is thrown.
          *
-         * **Note**: This method is not supported in Outlook on iOS or Android.
+         * **Note**: This method isn't supported in Outlook on iOS or on Android.
          *
          * @remarks
          * [Api set: Mailbox 1.9]
@@ -11786,7 +11807,7 @@ declare namespace Office {
          *
          * The `getAttachmentContentAsync` method gets the attachment with the specified identifier from the item. As a best practice, you should get
          * the attachment's identifier from an {@link Office.AppointmentRead.attachments | item.attachments} call, then in the same session, use that identifier
-         * to retrieve the attachment. In Outlook on the web and mobile devices, the attachment identifier is valid only within the same session.
+         * to retrieve the attachment. In Outlook on the web and on mobile devices, the attachment identifier is valid only within the same session.
          * A session is over when the user closes the app, or if the user starts composing an inline form then subsequently pops out the form to
          * continue in a separate window.
          *
@@ -11817,7 +11838,7 @@ declare namespace Office {
          *
          * The `getAttachmentContentAsync` method gets the attachment with the specified identifier from the item. As a best practice, you should get
          * the attachment's identifier from an {@link Office.AppointmentRead.attachments | item.attachments} call, then in the same session, use that identifier
-         * to retrieve the attachment. In Outlook on the web and mobile devices, the attachment identifier is valid only within the same session.
+         * to retrieve the attachment. In Outlook on the web and on mobile devices, the attachment identifier is valid only within the same session.
          * A session is over when the user closes the app, or if the user starts composing an inline form then subsequently pops out the form to
          * continue in a separate window.
          *
@@ -11901,7 +11922,7 @@ declare namespace Office {
          *   <tr>
          *     <th>Value of entityType</th>
          *     <th>Type of objects in returned array</th>
-         *     <th>Required Permission Level</th>
+         *     <th>Required permission level</th>
          *   </tr>
          *   <tr>
          *     <td>Address</td>
@@ -12161,7 +12182,7 @@ declare namespace Office {
          *
          * **{@link https://learn.microsoft.com/office/dev/add-ins/outlook/outlook-add-ins-overview#extension-points | Applicable Outlook mode}**: Appointment Attendee
          *
-         * **Note**: This method is not supported in Outlook on iOS or Android.
+         * **Note**: This method isn't supported in Outlook on iOS or on Android.
          *
          * @param options - An object literal that contains one or more of the following properties:-
          *        `asyncContext`: Developers can provide any object they wish to access in the callback function.
@@ -12182,7 +12203,7 @@ declare namespace Office {
          *
          * **{@link https://learn.microsoft.com/office/dev/add-ins/outlook/outlook-add-ins-overview#extension-points | Applicable Outlook mode}**: Appointment Attendee
          *
-         * **Note**: This method is not supported in Outlook on iOS or Android.
+         * **Note**: This method isn't supported in Outlook on iOS or on Android.
          *
          * @param callback - When the method completes, the function passed in the `callback` parameter is called with a single parameter, `asyncResult`, which is an
          *                 `Office.AsyncResult` object. The `asyncResult.value` property provides the properties of the shared item.
@@ -12343,7 +12364,7 @@ declare namespace Office {
          * Gets the name of the attachment.
          *
          * **Important**: For message or appointment items that were attached by drag-and-drop or "Attach Item",
-         * `name` includes a file extension in Outlook on Mac, but excludes the extension on the web or Windows.
+         * `name` includes a file extension in Outlook on Mac, but excludes the extension on the web or on Windows.
          */
         name: string;
         /**
@@ -12395,7 +12416,7 @@ declare namespace Office {
          * Gets the name of the attachment.
          *
          * **Important**: For message or appointment items that were attached by drag-and-drop or "Attach Item",
-         * `name` includes a file extension in Outlook on Mac, but excludes the extension on the web or Windows.
+         * `name` includes a file extension in Outlook on Mac, but excludes the extension on the web or on Windows.
          */
         name: string;
         /**
@@ -12627,7 +12648,7 @@ declare namespace Office {
          *
          * **Important**:
          *
-         * - After the content is prepended, the position of the cursor depends on which client the add-in is running. In Outlook on Windows and on the web, the cursor
+         * - After the content is prepended, the position of the cursor depends on which client the add-in is running. In Outlook on the web and on Windows, the cursor
          * position remains the same in the pre-existing content of the body. For example, if the cursor was positioned at the beginning of the body prior to the
          * `prependAsync` call, it will appear between the prepended content and the pre-existing content of the body after the call. In Outlook on Mac, the cursor
          * position isn't preserved. The cursor disappears after the `prependAsync` call and only reappears when the user selects something in the body of the mail item.
@@ -12669,7 +12690,7 @@ declare namespace Office {
          *
          * **Important**:
          *
-         * - After the content is prepended, the position of the cursor depends on which client the add-in is running. In Outlook on Windows and on the web, the cursor
+         * - After the content is prepended, the position of the cursor depends on which client the add-in is running. In Outlook on the web and on Windows, the cursor
          * position remains the same in the pre-existing content of the body. For example, if the cursor was positioned at the beginning of the body prior to the
          * `prependAsync` call, it will appear between the prepended content and the pre-existing content of the body after the call. In Outlook on Mac, the cursor
          * position isn't preserved. The cursor disappears after the `prependAsync` call and only reappears when the user selects something in the body of the mail item.
@@ -14578,7 +14599,7 @@ declare namespace Office {
          * **Note**: The "Outlook" value is returned for Outlook on desktop clients (i.e., Windows and Mac).
          *
          *  - `hostVersion` (string): A string that represents the version of either the Office application or the Exchange Server (e.g., "15.0.468.0").
-         * If the mail add-in is running in Outlook on desktop or mobile clients, the `hostVersion` property returns the version of the
+         * If the mail add-in is running in Outlook on desktop or on mobile clients, the `hostVersion` property returns the version of the
          * application, Outlook. In Outlook on the web, the property returns the version of the Exchange Server.
          *
          *  - `OWAView` (`MailboxEnums.OWAView` or string): An enum (or string literal) that represents the current view of Outlook on the web.
@@ -14742,7 +14763,7 @@ declare namespace Office {
         /**
          * Gets a dictionary containing time information in local client time.
          *
-         * The dates and times used by a mail app for Outlook on the web or desktop clients can use different time zones.
+         * The dates and times used by a mail app for Outlook on the web or on desktop clients can use different time zones.
          * Outlook uses the client computer time zone; Outlook on the web uses the time zone set on the Exchange Admin Center (EAC).
          * You should handle date and time values so that the values you display on the user interface are always consistent with the time zone that
          * the user expects.
@@ -14846,7 +14867,7 @@ declare namespace Office {
          * If the specified item identifier does not identify an existing appointment, a blank pane opens on the client computer or device, and
          * no error message is returned.
          *
-         * **Note**: This method is not supported in Outlook on iOS or Android.
+         * **Note**: This method isn't supported in Outlook on iOS or on Android.
          *
          * @remarks
          * [Api set: Mailbox 1.9]
@@ -14877,7 +14898,7 @@ declare namespace Office {
          * If the specified item identifier does not identify an existing appointment, a blank pane opens on the client computer or device, and
          * no error message is returned.
          *
-         * **Note**: This method is not supported in Outlook on iOS or Android.
+         * **Note**: This method isn't supported in Outlook on iOS or on Android.
          *
          * @remarks
          * [Api set: Mailbox 1.9]
@@ -14929,11 +14950,11 @@ declare namespace Office {
          * If the specified item identifier does not identify an existing message, no message will be displayed on the client computer, and
          * no error message is returned.
          *
-         * Do not use the `displayMessageForm` or `displayMessageFormAsync` method with an itemId that represents an appointment.
+         * Don't use the `displayMessageForm` or `displayMessageFormAsync` method with an itemId that represents an appointment.
          * Use the `displayAppointmentForm` or `displayAppointmentFormAsync` method to display an existing appointment,
          * and `displayNewAppointmentForm` or `displayNewAppointmentFormAsync` to display a form to create a new appointment.
          *
-         * **Note**: This method is not supported in Outlook on iOS or Android.
+         * **Note**: This method isn't supported in Outlook on iOS or on Android.
          *
          * @remarks
          * [Api set: Mailbox 1.9]
@@ -14959,11 +14980,11 @@ declare namespace Office {
          * If the specified item identifier does not identify an existing message, no message will be displayed on the client computer, and
          * no error message is returned.
          *
-         * Do not use the `displayMessageForm` or `displayMessageFormAsync` method with an itemId that represents an appointment.
+         * Don't use the `displayMessageForm` or `displayMessageFormAsync` method with an itemId that represents an appointment.
          * Use the `displayAppointmentForm` or `displayAppointmentFormAsync` method to display an existing appointment,
          * and `displayNewAppointmentForm` or `displayNewAppointmentFormAsync` to display a form to create a new appointment.
          *
-         * **Note**: This method is not supported in Outlook on iOS or Android.
+         * **Note**: This method isn't supported in Outlook on iOS or on Android.
          *
          * @remarks
          * [Api set: Mailbox 1.9]
@@ -15022,7 +15043,7 @@ declare namespace Office {
          *
          * If any of the parameters exceed the specified size limits, or if an unknown parameter name is specified, an exception is thrown.
          *
-         * **Note**: This method is not supported in Outlook on iOS or Android.
+         * **Note**: This method isn't supported in Outlook on iOS or on Android.
          *
          * @remarks
          * [Api set: Mailbox 1.9]
@@ -15054,7 +15075,7 @@ declare namespace Office {
          *
          * If any of the parameters exceed the specified size limits, or if an unknown parameter name is specified, an exception is thrown.
          *
-         * **Note**: This method is not supported in Outlook on iOS or Android.
+         * **Note**: This method isn't supported in Outlook on iOS or on Android.
          *
          * @remarks
          * [Api set: Mailbox 1.9]
@@ -15245,7 +15266,7 @@ declare namespace Office {
          * - EWS operations aren't supported in add-ins running in Outlook on iOS and on Android. A REST token is always returned in Outlook
          * mobile clients even if `options.isRest` is set to `false`.
          *
-         *- Calling the `getCallbackTokenAsync` method in read mode requires a minimum permission level of **read item**.
+         * - Calling the `getCallbackTokenAsync` method in read mode requires a minimum permission level of **read item**.
          *
          * - Calling the `getCallbackTokenAsync` method in compose mode requires you to have saved the item.
          * The `saveAsync` method requires a minimum permission level of **read/write item**.
@@ -15339,7 +15360,7 @@ declare namespace Office {
          * - Calling the `getCallbackTokenAsync` method in compose mode requires you to have saved the item.
          * The `saveAsync` method requires a minimum permission level of **read/write item**.
          *
-         * - This method isn't supported in Outlook on Android or on iOS. EWS operations aren't supported in add-ins running on Outlook mobile clients.
+         * - This method isn't supported in Outlook on Android or on iOS. EWS operations aren't supported in add-ins running in Outlook on mobile clients.
          * For more information on supported APIs in Outlook mobile, see
          * {@link https://learn.microsoft.com/office/dev/add-ins/outlook/outlook-mobile-apis | Outlook JavaScript APIs supported in Outlook on mobile devices}.
          *
@@ -15961,7 +15982,7 @@ declare namespace Office {
         /**
          * Gets the ID of the series that an instance belongs to.
          *
-         * In Outlook on the web and desktop clients, the `seriesId` returns the Exchange Web Services (EWS) ID of the parent (series) item
+         * In Outlook on the web and on desktop clients, the `seriesId` returns the Exchange Web Services (EWS) ID of the parent (series) item
          * that this item belongs to. However, on iOS and Android, the seriesId returns the REST ID of the parent item.
          *
          * **Note**: The identifier returned by the `seriesId` property is the same as the Exchange Web Services item identifier.
@@ -16388,12 +16409,12 @@ declare namespace Office {
          *
          * The behavior of this method depends on which client the add-in is running.
          *
-         * - In Outlook on Windows and on Mac, the signature under the **New messages** and **Replies/forwards** sections
-         * of the sending account is set to **(none)**.
-         *
          * - In Outlook on the web, the signature option for new mails, replies, and forwards is disabled.
          * A signature that's selected is also disabled by the method.
          * 
+         * - In Outlook on Windows and on Mac, the signature under the **New messages** and **Replies/forwards** sections
+         * of the sending account is set to **(none)**.
+         *
          * - In Outlook on Android and on iOS, the signature saved on the mobile device is cleared.
          *
          * @remarks
@@ -16418,12 +16439,12 @@ declare namespace Office {
          *
          * The behavior of this method depends on which client the add-in is running.
          *
-         * - In Outlook on Windows and on Mac, the signature under the **New messages** and **Replies/forwards** sections
-         * of the sending account is set to **(none)**.
-         *
          * - In Outlook on the web, the signature option for new mails, replies, and forwards is disabled.
          * A signature that's selected is also disabled by the method.
          * 
+         * - In Outlook on Windows and on Mac, the signature under the **New messages** and **Replies/forwards** sections
+         * of the sending account is set to **(none)**.
+         *
          * - In Outlook on Android and on iOS, the signature saved on the mobile device is cleared.
          *
          * @remarks
@@ -16446,7 +16467,7 @@ declare namespace Office {
          *
          * The `getAttachmentContentAsync` method gets the attachment with the specified identifier from the item. As a best practice, you should get
          * the attachment's identifier from a `getAttachmentsAsync` call, then in the same session, use that identifier to retrieve the attachment.
-         * In Outlook on the web and mobile devices, the attachment identifier is valid only within the same session.
+         * In Outlook on the web and on mobile devices, the attachment identifier is valid only within the same session.
          * A session is over when the user closes the app, or if the user starts composing an inline form then subsequently pops out the form to
          * continue in a separate window.
          *
@@ -16477,7 +16498,7 @@ declare namespace Office {
          *
          * The `getAttachmentContentAsync` method gets the attachment with the specified identifier from the item. As a best practice, you should get
          * the attachment's identifier from a `getAttachmentsAsync` call, then in the same session, use that identifier to retrieve the attachment.
-         * In Outlook on the web and mobile devices, the attachment identifier is valid only within the same session.
+         * In Outlook on the web and on mobile devices, the attachment identifier is valid only within the same session.
          * A session is over when the user closes the app, or if the user starts composing an inline form then subsequently pops out the form to
          * continue in a separate window.
          *
@@ -16888,9 +16909,9 @@ declare namespace Office {
          *
          * **{@link https://learn.microsoft.com/office/dev/add-ins/outlook/outlook-add-ins-overview#extension-points | Applicable Outlook mode}**: Message Compose
          *
-         * **Note**: This method is not supported in Outlook on iOS or Android.
+         * **Note**: This method isn't supported in Outlook on iOS or on Android.
          *
-         * **Important**: In Message Compose mode, this API is not supported in Outlook on the web or on Windows unless the following conditions are met.
+         * **Important**: In Message Compose mode, this API isn't supported in Outlook on the web or on Windows unless the following conditions are met.
          *
          * a. **Delegate access/Shared folders**
          *
@@ -16930,9 +16951,9 @@ declare namespace Office {
          *
          * **{@link https://learn.microsoft.com/office/dev/add-ins/outlook/outlook-add-ins-overview#extension-points | Applicable Outlook mode}**: Message Compose
          *
-         * **Note**: This method is not supported in Outlook on iOS or Android. 
+         * **Note**: This method isn't supported in Outlook on iOS or on Android. 
          *
-         * **Important**: In Message Compose mode, this API is not supported in Outlook on the web or on Windows unless the following conditions are met.
+         * **Important**: In Message Compose mode, this API isn't supported in Outlook on the web or on Windows unless the following conditions are met.
          *
          * a. **Delegate access/Shared folders**
          *
@@ -16963,7 +16984,7 @@ declare namespace Office {
          * For Windows and Mac rich clients, the API call should return `true` if the default signature for new messages, replies, or forwards is set
          * to a template for the sending Outlook account.
          * For Outlook on the web, the API call should return `true` if the signature is enabled for compose types `newMail`, `reply`, or `forward`.
-         * If the settings are set to "(none)" in Mac or Windows rich clients or disabled in Outlook on the Web, the API call should return `false`.
+         * If the settings are set to "(none)" in Mac or Windows rich clients or disabled in Outlook on the web, the API call should return `false`.
          *
          * @remarks
          * [Api set: Mailbox 1.10]
@@ -16984,7 +17005,7 @@ declare namespace Office {
          * For Windows and Mac rich clients, the API call should return `true` if the default signature for new messages, replies, or forwards is set
          * to a template for the sending Outlook account.
          * For Outlook on the web, the API call should return `true` if the signature is enabled for compose types `newMail`, `reply`, or `forward`.
-         * If the settings are set to "(none)" in Mac or Windows rich clients or disabled in Outlook on the Web, the API call should return `false`.
+         * If the settings are set to "(none)" in Mac or Windows rich clients or disabled in Outlook on the web, the API call should return `false`.
          *
          * @remarks
          * [Api set: Mailbox 1.10]
@@ -17028,7 +17049,7 @@ declare namespace Office {
          *
          * The `removeAttachmentAsync` method removes the attachment with the specified identifier from the item.
          * As a best practice, you should use the attachment identifier to remove an attachment only if the same mail app has added that attachment
-         * in the same session. In Outlook on the web and mobile devices, the attachment identifier is valid only within the same session.
+         * in the same session. In Outlook on the web and on mobile devices, the attachment identifier is valid only within the same session.
          * A session is over when the user closes the app, or if the user starts composing an inline form then subsequently pops out the form to
          * continue in a separate window.
          *
@@ -17057,7 +17078,7 @@ declare namespace Office {
          *
          * The `removeAttachmentAsync` method removes the attachment with the specified identifier from the item.
          * As a best practice, you should use the attachment identifier to remove an attachment only if the same mail app has added that attachment
-         * in the same session. In Outlook on the web and mobile devices, the attachment identifier is valid only within the same session.
+         * in the same session. In Outlook on the web and on mobile devices, the attachment identifier is valid only within the same session.
          * A session is over when the user closes the app, or if the user starts composing an inline form then subsequently pops out the form to
          * continue in a separate window.
          *
@@ -17211,7 +17232,7 @@ declare namespace Office {
          *             If more than 1,000,000 characters are passed in, an `ArgumentOutOfRange` exception is thrown.
          * @param options - An object literal that contains one or more of the following properties:-
          *        `asyncContext`: Developers can provide any object they wish to access in the callback function.
-         *        `coercionType`: If text, the current style is applied in Outlook on the web and desktop clients.
+         *        `coercionType`: If text, the current style is applied in Outlook on the web and on desktop clients.
          *        If the field is an HTML editor, only the text data is inserted, even if the data is HTML.
          *        If html and the field supports HTML (the subject doesn't), the current style is applied in Outlook on the web and the default style is
          *        applied in Outlook on desktop clients. If the field is a text field, an `InvalidDataFormat` error is returned.
@@ -17561,7 +17582,7 @@ declare namespace Office {
         /**
          * Gets the ID of the series that an instance belongs to.
          *
-         * In Outlook on the web and desktop clients, the `seriesId` returns the Exchange Web Services (EWS) ID of the parent (series) item
+         * In Outlook on the web and on desktop clients, the `seriesId` returns the Exchange Web Services (EWS) ID of the parent (series) item
          * that this item belongs to. However, on iOS and Android, the `seriesId` returns the REST ID of the parent item.
          *
          * **Note**: The identifier returned by the `seriesId` property is the same as the Exchange Web Services item identifier.
@@ -17569,8 +17590,8 @@ declare namespace Office {
          * Before making REST API calls using this value, it should be converted using `Office.context.mailbox.convertToRestId`.
          * For more details, see {@link https://learn.microsoft.com/office/dev/add-ins/outlook/use-rest-api | Use the Outlook REST APIs from an Outlook add-in}.
          *
-         * The `seriesId` property returns `null` for items that do not have parent items such as single appointments, series items, or meeting requests
-         * and returns `undefined` for any other items that are not meeting requests.
+         * The `seriesId` property returns `null` for items that don't have parent items such as single appointments, series items, or meeting requests
+         * and returns `undefined` for any other items that aren't meeting requests.
          *
          * @remarks
          * [Api set: Mailbox 1.7]
@@ -17725,7 +17746,7 @@ declare namespace Office {
          * When attachments are specified in the `formData.attachments` parameter, Outlook attempts to download all attachments and attach them to the
          * reply form. If any attachments fail to be added, an error is shown in the form UI. If this isn't possible, then no error message is thrown.
          *
-         * **Note**: This method is not supported in Outlook on iOS or Android.
+         * **Note**: This method isn't supported in Outlook on iOS or on Android.
          *
          * @remarks
          * [Api set: Mailbox 1.9]
@@ -17753,7 +17774,7 @@ declare namespace Office {
          * When attachments are specified in the `formData.attachments` parameter, Outlook attempts to download all attachments and attach them to the
          * reply form. If any attachments fail to be added, an error is shown in the form UI. If this isn't possible, then no error message is thrown.
          *
-         * **Note**: This method is not supported in Outlook on iOS or Android.
+         * **Note**: This method isn't supported in Outlook on iOS or on Android.
          *
          * @remarks
          * [Api set: Mailbox 1.9]
@@ -17804,7 +17825,7 @@ declare namespace Office {
          * When attachments are specified in the `formData.attachments` parameter, Outlook attempts to download all attachments and attach them to the
          * reply form. If any attachments fail to be added, an error is shown in the form UI. If this isn't possible, then no error message is thrown.
          *
-         * **Note**: This method is not supported in Outlook on iOS or Android.
+         * **Note**: This method isn't supported in Outlook on iOS or on Android.
          *
          * @remarks
          * [Api set: Mailbox 1.9]
@@ -17831,7 +17852,7 @@ declare namespace Office {
          * When attachments are specified in the `formData.attachments` parameter, Outlook attempts to download all attachments and attach them to the
          * reply form. If any attachments fail to be added, an error is shown in the form UI. If this isn't possible, then no error message is thrown.
          *
-         * **Note**: This method is not supported in Outlook on iOS or Android.
+         * **Note**: This method isn't supported in Outlook on iOS or on Android.
          *
          * @remarks
          * [Api set: Mailbox 1.9]
@@ -17929,7 +17950,7 @@ declare namespace Office {
          *
          * The `getAttachmentContentAsync` method gets the attachment with the specified identifier from the item. As a best practice, you should get
          * the attachment's identifier from an {@link Office.MessageRead.attachments | item.attachments} call, then in the same session, use that identifier
-         * to retrieve the attachment. In Outlook on the web and mobile devices, the attachment identifier is valid only within the same session.
+         * to retrieve the attachment. In Outlook on the web and on mobile devices, the attachment identifier is valid only within the same session.
          * A session is over when the user closes the app, or if the user starts composing an inline form then subsequently pops out the form to
          * continue in a separate window.
          *
@@ -17960,7 +17981,7 @@ declare namespace Office {
          *
          * The `getAttachmentContentAsync` method gets the attachment with the specified identifier from the item. As a best practice, you should get
          * the attachment's identifier from an {@link Office.MessageRead.attachments | item.attachments} call, then in the same session, use that identifier
-         * to retrieve the attachment. In Outlook on the web and mobile devices, the attachment identifier is valid only within the same session.
+         * to retrieve the attachment. In Outlook on the web and on mobile devices, the attachment identifier is valid only within the same session.
          * A session is over when the user closes the app, or if the user starts composing an inline form then subsequently pops out the form to
          * continue in a separate window.
          *
@@ -18045,7 +18066,7 @@ declare namespace Office {
          *   <tr>
          *     <th>Value of entityType</th>
          *     <th>Type of objects in returned array</th>
-         *     <th>Required Permission Level</th>
+         *     <th>Required permission level</th>
          *   </tr>
          *   <tr>
          *     <td>Address</td>
@@ -18231,7 +18252,7 @@ declare namespace Office {
          * 
          * **Note**: This method is used with the {@link https://learn.microsoft.com/office/dev/add-ins/outlook/activation-rules | activation rules feature for Outlook add-ins}, which isn't supported by the {@link https://learn.microsoft.com/office/dev/add-ins/develop/json-manifest-overview | Teams manifest for Office Add-ins (preview)}.
          *
-         * **Note**: This method is not supported in Outlook on iOS or Android.
+         * **Note**: This method isn't supported in Outlook on iOS or on Android.
          *
          * @remarks
          * [Api set: Mailbox 1.6]
@@ -18309,7 +18330,7 @@ declare namespace Office {
          *
          * **{@link https://learn.microsoft.com/office/dev/add-ins/outlook/outlook-add-ins-overview#extension-points | Applicable Outlook mode}**: Message Read
          *
-         * **Note**: This method is not supported in Outlook on iOS or Android.
+         * **Note**: This method isn't supported in Outlook on iOS or on Android.
          *
          * @param options - An object literal that contains one or more of the following properties:-
          *        `asyncContext`: Developers can provide any object they wish to access in the callback function.
@@ -18330,7 +18351,7 @@ declare namespace Office {
          *
          * **{@link https://learn.microsoft.com/office/dev/add-ins/outlook/outlook-add-ins-overview#extension-points | Applicable Outlook mode}**: Message Read
          *
-         * **Note**: This method is not supported in Outlook on iOS or Android.
+         * **Note**: This method isn't supported in Outlook on iOS or on Android.
          *
          * @param callback - When the method completes, the function passed in the `callback` parameter is called with a single parameter, `asyncResult`, which is an
          *                 `Office.AsyncResult` object. The `asyncResult.value` property provides the properties of the shared item.
@@ -18919,10 +18940,10 @@ declare namespace Office {
          *
          * **{@link https://learn.microsoft.com/office/dev/add-ins/outlook/outlook-add-ins-overview#extension-points | Applicable Outlook mode}**: Compose
          *
-         * **Important**: With the `addAsync` method, you can add a maximum of 100 recipients to a mail item in Outlook on Windows, on Mac (classic UI),
-         * on the web, on Android, and on iOS. However, take note of the following:
+         * **Important**: With the `addAsync` method, you can add a maximum of 100 recipients to a mail item in Outlook on the web, on Windows,
+         * on Mac (classic UI), on Android, and on iOS. However, take note of the following:
          *
-         * - In Outlook on Windows, on Mac (classic UI), and on the web, you can have a maximum of 500 recipients in a target field.
+         * - In Outlook on the web, on Windows, and on Mac (classic UI), you can have a maximum of 500 recipients in a target field.
          * If you need to add more than 100 recipients to a mail item, you can call `addAsync` repeatedly, but be mindful of the recipient limit of the field.
          *
          * - In Outlook on Android and on iOS, the `addAsync` method isn't supported in Message Compose mode. Only the Appointment Organizer mode is
@@ -18953,10 +18974,10 @@ declare namespace Office {
          *
          * **{@link https://learn.microsoft.com/office/dev/add-ins/outlook/outlook-add-ins-overview#extension-points | Applicable Outlook mode}**: Compose
          *
-         * **Important**: With the `addAsync` method, you can add a maximum of 100 recipients to a mail item in Outlook on Windows, on Mac (classic UI),
-         * on the web, on Android, and on iOS. However, take note of the following:
+         * **Important**: With the `addAsync` method, you can add a maximum of 100 recipients to a mail item in Outlook on the web, on Windows,
+         * on Mac (classic UI), on Android, and on iOS. However, take note of the following:
          *
-         * - In Outlook on Windows, on Mac (classic UI), and on the web, you can have a maximum of 500 recipients in a target field.
+         * - In Outlook on the web, on Windows, and on Mac (classic UI), you can have a maximum of 500 recipients in a target field.
          * If you need to add more than 100 recipients to a mail item, you can call `addAsync` repeatedly, but be mindful of the recipient limit of the field.
          *
          * - In Outlook on Android and on iOS, the `addAsync` method isn't supported in Message Compose mode. Only the Appointment Organizer mode is
@@ -19075,10 +19096,10 @@ declare namespace Office {
          *
          * **{@link https://learn.microsoft.com/office/dev/add-ins/outlook/outlook-add-ins-overview#extension-points | Applicable Outlook mode}**: Compose
          *
-         * **Important**: With the `setAsync` method, you can set a maximum of 100 recipients in Outlook on Windows, on Mac (classic UI),
-         * on the web, on Android, and on iOS. However, take note of the following:
+         * **Important**: With the `setAsync` method, you can set a maximum of 100 recipients in Outlook on the web, on Windows,
+         * on Mac (classic UI), on Android, and on iOS. However, take note of the following:
          *
-         * - In Outlook on Windows, on Mac (classic UI), and on the web, you can have a maximum of 500 recipients in a target field.
+         * - In Outlook on the web, on Windows, and on Mac (classic UI), you can have a maximum of 500 recipients in a target field.
          * If you need to set more than 100 recipients, you can call `setAsync` repeatedly, but be mindful of the recipient limit of the field.
          *
          * - In Outlook on Android and on iOS, the `setAsync` method isn't supported in the Message Compose mode. Only the Appointment Organizer mode is
@@ -19112,10 +19133,10 @@ declare namespace Office {
          *
          * **{@link https://learn.microsoft.com/office/dev/add-ins/outlook/outlook-add-ins-overview#extension-points | Applicable Outlook mode}**: Compose
          *
-         * **Important**: With the `setAsync` method, you can set a maximum of 100 recipients in Outlook on Windows, on Mac (classic UI),
-         * on the web, on Android, and on iOS. However, take note of the following:
+         * **Important**: With the `setAsync` method, you can set a maximum of 100 recipients in Outlook on the web, on Windows,
+         * on Mac (classic UI), on Android, and on iOS. However, take note of the following:
          *
-         * - In Outlook on Windows, on Mac (classic UI), and on the web, you can have a maximum of 500 recipients in a target field.
+         * - In Outlook on the web, on Windows, and on Mac (classic UI), you can have a maximum of 500 recipients in a target field.
          * If you need to set more than 100 recipients, you can call `setAsync` repeatedly, but be mindful of the recipient limit of the field.
          *
          * - In Outlook on Android and on iOS, the `setAsync` method isn't supported in the Message Compose mode. Only the Appointment Organizer mode is
@@ -19549,7 +19570,7 @@ declare namespace Office {
      * your add-in has persisted changes.
      * The persisted changes will not be available until the task pane (or item in the case of UI-less add-ins) is closed and reopened.
      *
-     * - When set and saved through Outlook on Windows or Mac, these settings are reflected in Outlook on the web only after a browser refresh.
+     * - When set and saved through Outlook on Windows or on Mac, these settings are reflected in Outlook on the web only after a browser refresh.
      *
      * **{@link https://learn.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: **restricted**
      *
@@ -19706,7 +19727,7 @@ declare namespace Office {
          *
          * **{@link https://learn.microsoft.com/office/dev/add-ins/outlook/outlook-add-ins-overview#extension-points | Applicable Outlook mode}**: Compose
          *
-         * **Important**: Outlook on Mac, Outlook on the web, and the new Outlook on Windows (preview) only support Normal and Private sensitivity levels.
+         * **Important**: Outlook on the web, Outlook on Mac, and the new Outlook on Windows (preview) only support Normal and Private sensitivity levels.
          * If you call `getAsync` on an appointment that has a Confidential or Personal sensitivity level from these clients, the Normal sensitivity level
          * is returned in the `asyncResult.value` property.
          *
@@ -19728,7 +19749,7 @@ declare namespace Office {
          *
          * **{@link https://learn.microsoft.com/office/dev/add-ins/outlook/outlook-add-ins-overview#extension-points | Applicable Outlook mode}**: Compose
          *
-         * **Important**: Outlook on Mac, Outlook on the web, and the new Outlook on Windows (preview) only support Normal and Private sensitivity levels.
+         * **Important**: Outlook on the web, Outlook on Mac, and the new Outlook on Windows (preview) only support Normal and Private sensitivity levels.
          * If you call `getAsync` on an appointment that has a Confidential or Personal sensitivity level from these clients, the Normal sensitivity level
          * is returned in the `asyncResult.value` property.
          *
@@ -19748,7 +19769,7 @@ declare namespace Office {
          *
          * **{@link https://learn.microsoft.com/office/dev/add-ins/outlook/outlook-add-ins-overview#extension-points | Applicable Outlook mode}**: Compose
          *
-         * **Important**: Outlook on Mac, Outlook on the web, and the new Outlook on Windows (preview) only support Normal and Private sensitivity levels.
+         * **Important**: Outlook on the web, Outlook on Mac, and the new Outlook on Windows (preview) only support Normal and Private sensitivity levels.
          *
          * **Errors**:
          *
@@ -19773,7 +19794,7 @@ declare namespace Office {
          *
          * **{@link https://learn.microsoft.com/office/dev/add-ins/outlook/outlook-add-ins-overview#extension-points | Applicable Outlook mode}**: Compose
          *
-         * **Important**: Outlook on Mac, Outlook on the web, and the new Outlook on Windows (preview) only support Normal and Private sensitivity levels.
+         * **Important**: Outlook on the web, Outlook on Mac, and the new Outlook on Windows (preview) only support Normal and Private sensitivity levels.
          *
          * **Errors**:
          *
@@ -20657,7 +20678,7 @@ declare namespace Office {
          *
          * **Important**:
          *
-         * - You can only use this property in a spam-reporting add-in in Outlook on Windows (starting in Version 2308 (Build 16724.10000)), on Mac, on the web,
+         * - You can only use this property in a spam-reporting add-in in Outlook on the web, on Windows (starting in Version 2308 (Build 16724.10000)), on Mac,
          * and in new Outlook on Windows (preview). If you're using an earlier build in Outlook on Windows that supports the integrated spam-reporting feature, use the
          * `postProcessingAction` property instead.
          *
@@ -20978,7 +20999,7 @@ declare namespace Office {
         /**
          * Gets the account type of the user associated with the mailbox.
          *
-         * **Note**: This member is currently only supported in Outlook 2016 or later on Mac, build 16.9.1212 and greater.
+         * **Note**: This member is currently only supported in Outlook on Mac, Build 16.9.1212 and greater.
          *
          * @remarks
          * [Api set: Mailbox 1.6]

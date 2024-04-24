@@ -5592,7 +5592,7 @@ declare namespace Office {
          *   </tr>
          *   <tr>
          *     <td><code>Office.CoercionType.XmlSvg</code></td>
-         *     <td>- Excel on Windows and on Mac<br>- PowerPoint on Windows, on Mac, and on the web</td>
+         *     <td>- Excel on Windows and on Mac</td>
          *   </tr>
          * </table>
          *
@@ -5684,7 +5684,7 @@ declare namespace Office {
          *   </tr>
          *   <tr>
          *     <td><code>Office.CoercionType.XmlSvg</code></td>
-         *     <td>- Excel on Windows and on Mac<br>- PowerPoint on Windows, on Mac, and on the web</td>
+         *     <td>- Excel on Windows and on Mac</td>
          *   </tr>
          * </table>
          *

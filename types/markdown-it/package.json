@@ -16,8 +16,8 @@
         }
     },
     "dependencies": {
-        "@types/linkify-it": "*",
-        "@types/mdurl": "*"
+        "@types/linkify-it": "^5",
+        "@types/mdurl": "^2"
     },
     "devDependencies": {
         "@types/markdown-it": "workspace:."

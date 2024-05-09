@@ -1,4 +1,4 @@
-// For Library Version: 1.122.0
+// For Library Version: 1.123.0
 
 declare module "sap/f/library" {
   export interface IShellBar {
@@ -3244,11 +3244,12 @@ declare module "sap/m/library" {
    */
   export enum TimePickerMaskMode {
     /**
-     * `MaskInput` is disabled for the `sap.m.TimePicker`.
+     * The mask is disabled for the `sap.m.TimePicker`.
      */
     Off = "Off",
     /**
-     * `MaskInput` is enabled for the `sap.m.TimePicker`.
+     * The mask is automatically enabled for all valid fixed-length time patterns, and it is disabled when the
+     * time format does not have a fixed length.
      */
     On = "On",
   }
@@ -4105,7 +4106,9 @@ declare module "sap/m/ActionListItem" {
       sText?: string
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the ActionListItem constructor.
+   */
   export interface $ActionListItemSettings extends $ListItemBaseSettings {
     /**
      * Defines the text that appears in the control.
@@ -4229,7 +4232,11 @@ declare module "sap/m/ActionSelect" {
       vButton: int | ID | Button
     ): string | null;
   }
-
+  /**
+   * Describes the settings that can be provided to the ActionSelect constructor.
+   *
+   * @deprecated (since 1.111)
+   */
   export interface $ActionSelectSettings extends $SelectSettings {
     /**
      * Buttons to be added to the ActionSelect content.
@@ -5063,7 +5070,9 @@ declare module "sap/m/ActionSheet" {
       sTitle?: string
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the ActionSheet constructor.
+   */
   export interface $ActionSheetSettings extends $ControlSettings {
     /**
      * The ActionSheet behaves as an sap.m.Popover in iPad and this property is the information about on which
@@ -5141,6 +5150,9 @@ declare module "sap/m/ActionSheet" {
     cancelButtonPress?: (oEvent: Event) => void;
   }
 
+  /**
+   * Parameters of the ActionSheet#afterClose event.
+   */
   export interface ActionSheet$AfterCloseEventParameters {
     /**
      * This indicates the trigger of closing the control. If dialog is closed by either selection or closeButton
@@ -5150,18 +5162,30 @@ declare module "sap/m/ActionSheet" {
     origin?: Button;
   }
 
+  /**
+   * Event object of the ActionSheet#afterClose event.
+   */
   export type ActionSheet$AfterCloseEvent = Event<
     ActionSheet$AfterCloseEventParameters,
     ActionSheet
   >;
 
+  /**
+   * Parameters of the ActionSheet#afterOpen event.
+   */
   export interface ActionSheet$AfterOpenEventParameters {}
 
+  /**
+   * Event object of the ActionSheet#afterOpen event.
+   */
   export type ActionSheet$AfterOpenEvent = Event<
     ActionSheet$AfterOpenEventParameters,
     ActionSheet
   >;
 
+  /**
+   * Parameters of the ActionSheet#beforeClose event.
+   */
   export interface ActionSheet$BeforeCloseEventParameters {
     /**
      * This indicates the trigger of closing the dialog. If dialog is closed by either leftButton or rightButton,
@@ -5171,27 +5195,52 @@ declare module "sap/m/ActionSheet" {
     origin?: Button;
   }
 
+  /**
+   * Event object of the ActionSheet#beforeClose event.
+   */
   export type ActionSheet$BeforeCloseEvent = Event<
     ActionSheet$BeforeCloseEventParameters,
     ActionSheet
   >;
 
+  /**
+   * Parameters of the ActionSheet#beforeOpen event.
+   */
   export interface ActionSheet$BeforeOpenEventParameters {}
 
+  /**
+   * Event object of the ActionSheet#beforeOpen event.
+   */
   export type ActionSheet$BeforeOpenEvent = Event<
     ActionSheet$BeforeOpenEventParameters,
     ActionSheet
   >;
 
+  /**
+   * Parameters of the ActionSheet#cancelButtonPress event.
+   */
   export interface ActionSheet$CancelButtonPressEventParameters {}
 
+  /**
+   * Event object of the ActionSheet#cancelButtonPress event.
+   */
   export type ActionSheet$CancelButtonPressEvent = Event<
     ActionSheet$CancelButtonPressEventParameters,
     ActionSheet
   >;
 
+  /**
+   * Parameters of the ActionSheet#cancelButtonTap event.
+   *
+   * @deprecated (since 1.20.0) - This event is deprecated, use the cancelButtonPress event instead.
+   */
   export interface ActionSheet$CancelButtonTapEventParameters {}
 
+  /**
+   * Event object of the ActionSheet#cancelButtonTap event.
+   *
+   * @deprecated (since 1.20.0) - This event is deprecated, use the cancelButtonPress event instead.
+   */
   export type ActionSheet$CancelButtonTapEvent = Event<
     ActionSheet$CancelButtonTapEventParameters,
     ActionSheet
@@ -5283,7 +5332,11 @@ declare module "sap/m/ActionTile" {
      */
     static getMetadata(): ElementMetadata;
   }
-
+  /**
+   * Describes the settings that can be provided to the ActionTile constructor.
+   *
+   * @experimental (since 1.122)
+   */
   export interface $ActionTileSettings extends $GenericTileSettings {}
 }
 
@@ -5295,11 +5348,11 @@ declare module "sap/m/ActionTileContent" {
 
   import TileAttribute from "sap/m/TileAttribute";
 
+  import Link from "sap/m/Link";
+
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
   import { AggregationBindingInfo } from "sap/ui/base/ManagedObject";
-
-  import Link from "sap/m/Link";
 
   import Event from "sap/ui/base/Event";
 
@@ -5439,6 +5492,13 @@ declare module "sap/m/ActionTileContent" {
      */
     destroyAttributes(): this;
     /**
+     * Destroys the headerLink in the aggregation {@link #getHeaderLink headerLink}.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    destroyHeaderLink(): this;
+    /**
      * Detaches event handler `fnFunction` from the {@link #event:linkPress linkPress} event of this `sap.m.ActionTileContent`.
      *
      * The passed function and listener object must match the ones used for event registration.
@@ -5478,6 +5538,12 @@ declare module "sap/m/ActionTileContent" {
      * Holds detail of an attribute used in the ActionTile.
      */
     getAttributes(): TileAttribute[];
+    /**
+     * Gets content of aggregation {@link #getHeaderLink headerLink}.
+     *
+     * Adds header link for the tile content.
+     */
+    getHeaderLink(): Link;
     /**
      * Checks for the provided `sap.m.TileAttribute` in the aggregation {@link #getAttributes attributes}. and
      * returns its index if found or -1 otherwise.
@@ -5530,9 +5596,30 @@ declare module "sap/m/ActionTileContent" {
        */
       vAttribute: int | string | TileAttribute
     ): TileAttribute | null;
+    /**
+     * Sets the aggregated {@link #getHeaderLink headerLink}.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setHeaderLink(
+      /**
+       * The headerLink to set
+       */
+      oHeaderLink: Link
+    ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the ActionTileContent constructor.
+   *
+   * @experimental (since 1.122)
+   */
   export interface $ActionTileContentSettings extends $TileContentSettings {
+    /**
+     * Adds header link for the tile content.
+     */
+    headerLink?: Link;
+
     /**
      * Holds detail of an attribute used in the ActionTile.
      */
@@ -5548,6 +5635,9 @@ declare module "sap/m/ActionTileContent" {
     linkPress?: (oEvent: ActionTileContent$LinkPressEvent) => void;
   }
 
+  /**
+   * Parameters of the ActionTileContent#linkPress event.
+   */
   export interface ActionTileContent$LinkPressEventParameters {
     /**
      * Indicates whether the CTRL key was pressed when the link was selected.
@@ -5572,6 +5662,9 @@ declare module "sap/m/ActionTileContent" {
     link?: Link;
   }
 
+  /**
+   * Event object of the ActionTileContent#linkPress event.
+   */
   export type ActionTileContent$LinkPressEvent = Event<
     ActionTileContent$LinkPressEventParameters,
     ActionTileContent
@@ -6058,7 +6151,9 @@ declare module "sap/m/App" {
       bMobileWebAppCapable?: boolean
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the App constructor.
+   */
   export interface $AppSettings extends $NavContainerSettings {
     /**
      * The icon to be displayed on the home screen of iOS devices after the user does "add to home screen".
@@ -6161,6 +6256,11 @@ declare module "sap/m/App" {
     orientationChange?: (oEvent: App$OrientationChangeEvent) => void;
   }
 
+  /**
+   * Parameters of the App#orientationChange event.
+   *
+   * @deprecated (since 1.20.0) - use {@link sap.ui.Device.orientation.attachHandler} instead.
+   */
   export interface App$OrientationChangeEventParameters {
     /**
      * Whether the device is in landscape orientation.
@@ -6168,6 +6268,11 @@ declare module "sap/m/App" {
     landscape?: boolean;
   }
 
+  /**
+   * Event object of the App#orientationChange event.
+   *
+   * @deprecated (since 1.20.0) - use {@link sap.ui.Device.orientation.attachHandler} instead.
+   */
   export type App$OrientationChangeEvent = Event<
     App$OrientationChangeEventParameters,
     App
@@ -7041,7 +7146,9 @@ declare module "sap/m/Avatar" {
      */
     unbindDetailBox(): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the Avatar constructor.
+   */
   export interface $AvatarSettings extends $ControlSettings {
     /**
      * Determines the path to the desired image or icon.
@@ -7215,8 +7322,14 @@ declare module "sap/m/Avatar" {
     press?: (oEvent: Event) => void;
   }
 
+  /**
+   * Parameters of the Avatar#press event.
+   */
   export interface Avatar$PressEventParameters {}
 
+  /**
+   * Event object of the Avatar#press event.
+   */
   export type Avatar$PressEvent = Event<Avatar$PressEventParameters, Avatar>;
 }
 
@@ -7521,7 +7634,9 @@ declare module "sap/m/BadgeCustomData" {
       bVisible?: boolean
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the BadgeCustomData constructor.
+   */
   export interface $BadgeCustomDataSettings extends $CustomDataSettings {
     visible?: boolean | PropertyBindingInfo | `{${string}}`;
 
@@ -8145,7 +8260,9 @@ declare module "sap/m/Bar" {
       bTranslucent?: boolean
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the Bar constructor.
+   */
   export interface $BarSettings extends $ControlSettings {
     /**
      * If this flag is set to true, contentMiddle will be rendered as a HBox and layoutData can be used to allocate
@@ -8526,6 +8643,14 @@ declare module "sap/m/Breadcrumbs" {
       oLink: Link
     ): this;
     /**
+     * Destroys the currentLocation in the aggregation {@link #getCurrentLocation currentLocation}.
+     *
+     * @since 1.123
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    destroyCurrentLocation(): this;
+    /**
      * Destroys all the links in the aggregation {@link #getLinks links}.
      *
      * @since 1.34
@@ -8540,11 +8665,20 @@ declare module "sap/m/Breadcrumbs" {
      */
     getAriaLabelledBy(): ID[];
     /**
+     * Gets content of aggregation {@link #getCurrentLocation currentLocation}.
+     *
+     * Link determing the current/last element in the Breadcrumbs path.
+     *
+     * @since 1.123
+     */
+    getCurrentLocation(): Link;
+    /**
      * Gets current value of property {@link #getCurrentLocationText currentLocationText}.
      *
      * Determines the text of current/last element in the Breadcrumbs path.
      *
      * @since 1.34
+     * @deprecated (since 1.123) - Use the **currentLocation** aggregation instead.
      *
      * @returns Value of property `currentLocationText`
      */
@@ -8651,6 +8785,19 @@ declare module "sap/m/Breadcrumbs" {
       vLink: int | string | Link
     ): Link | null;
     /**
+     * Sets the aggregated {@link #getCurrentLocation currentLocation}.
+     *
+     * @since 1.123
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setCurrentLocation(
+      /**
+       * The currentLocation to set
+       */
+      oCurrentLocation: Link
+    ): this;
+    /**
      * Sets a new value for property {@link #getCurrentLocationText currentLocationText}.
      *
      * Determines the text of current/last element in the Breadcrumbs path.
@@ -8658,6 +8805,7 @@ declare module "sap/m/Breadcrumbs" {
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
      * @since 1.34
+     * @deprecated (since 1.123) - Use the **currentLocation** aggregation instead.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -8680,12 +8828,15 @@ declare module "sap/m/Breadcrumbs" {
         | keyof typeof BreadcrumbsSeparatorStyle
     ): Breadcrumbs;
   }
-
+  /**
+   * Describes the settings that can be provided to the Breadcrumbs constructor.
+   */
   export interface $BreadcrumbsSettings extends $ControlSettings {
     /**
      * Determines the text of current/last element in the Breadcrumbs path.
      *
      * @since 1.34
+     * @deprecated (since 1.123) - Use the **currentLocation** aggregation instead.
      */
     currentLocationText?: string | PropertyBindingInfo;
 
@@ -8698,6 +8849,13 @@ declare module "sap/m/Breadcrumbs" {
       | (BreadcrumbsSeparatorStyle | keyof typeof BreadcrumbsSeparatorStyle)
       | PropertyBindingInfo
       | `{${string}}`;
+
+    /**
+     * Link determing the current/last element in the Breadcrumbs path.
+     *
+     * @since 1.123
+     */
+    currentLocation?: Link;
 
     /**
      * A list of all the active link elements in the Breadcrumbs control. **Note:** Enabling the property `wrapping`
@@ -9228,7 +9386,9 @@ declare module "sap/m/BusyDialog" {
       sTooltip: string
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the BusyDialog constructor.
+   */
   export interface $BusyDialogSettings extends $ControlSettings {
     /**
      * Optional text displayed inside the dialog.
@@ -9306,6 +9466,9 @@ declare module "sap/m/BusyDialog" {
     close?: (oEvent: BusyDialog$CloseEvent) => void;
   }
 
+  /**
+   * Parameters of the BusyDialog#close event.
+   */
   export interface BusyDialog$CloseEventParameters {
     /**
      * Indicates if the close events are triggered by a user, pressing a cancel button or because the operation
@@ -9314,6 +9477,9 @@ declare module "sap/m/BusyDialog" {
     cancelPressed?: boolean;
   }
 
+  /**
+   * Event object of the BusyDialog#close event.
+   */
   export type BusyDialog$CloseEvent = Event<
     BusyDialog$CloseEventParameters,
     BusyDialog
@@ -9495,7 +9661,7 @@ declare module "sap/m/BusyIndicator" {
      *
      * Default value is `"auto"`.
      *
-     * @deprecated (since 1.32.1)
+     * @deprecated (since 1.32.1) - the concept has been discarded.
      *
      * @returns Value of property `design`
      */
@@ -9662,7 +9828,7 @@ declare module "sap/m/BusyIndicator" {
      *
      * Default value is `"auto"`.
      *
-     * @deprecated (since 1.32.1)
+     * @deprecated (since 1.32.1) - the concept has been discarded.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -9730,7 +9896,9 @@ declare module "sap/m/BusyIndicator" {
       sTextDirection?: TextDirection | keyof typeof TextDirection
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the BusyIndicator constructor.
+   */
   export interface $BusyIndicatorSettings extends $ControlSettings {
     /**
      * Defines text to be displayed below the busy indicator. It can be used to inform the user of the current
@@ -9787,7 +9955,7 @@ declare module "sap/m/BusyIndicator" {
      * Setting this property will not have any effect on the appearance of the BusyIndicator in versions greater
      * than or equal to 1.32.1
      *
-     * @deprecated (since 1.32.1)
+     * @deprecated (since 1.32.1) - the concept has been discarded.
      */
     design?: string | PropertyBindingInfo;
 
@@ -10557,7 +10725,9 @@ declare module "sap/m/Button" {
       sWidth?: CSSSize
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the Button constructor.
+   */
   export interface $ButtonSettings extends $ControlSettings {
     /**
      * Determines the text of the `Button`.
@@ -10679,12 +10849,28 @@ declare module "sap/m/Button" {
     press?: (oEvent: Event) => void;
   }
 
+  /**
+   * Parameters of the Button#press event.
+   */
   export interface Button$PressEventParameters {}
 
+  /**
+   * Event object of the Button#press event.
+   */
   export type Button$PressEvent = Event<Button$PressEventParameters, Button>;
 
+  /**
+   * Parameters of the Button#tap event.
+   *
+   * @deprecated (since 1.20) - replaced by `press` event
+   */
   export interface Button$TapEventParameters {}
 
+  /**
+   * Event object of the Button#tap event.
+   *
+   * @deprecated (since 1.20) - replaced by `press` event
+   */
   export type Button$TapEvent = Event<Button$TapEventParameters, Button>;
 }
 
@@ -11595,7 +11781,9 @@ declare module "sap/m/Carousel" {
       sWidth?: CSSSize
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the Carousel constructor.
+   */
   export interface $CarouselSettings extends $ControlSettings {
     /**
      * The height of the carousel. Note that when a percentage value is used, the height of the surrounding
@@ -11727,6 +11915,9 @@ declare module "sap/m/Carousel" {
     beforePageChanged?: (oEvent: Carousel$BeforePageChangedEvent) => void;
   }
 
+  /**
+   * Parameters of the Carousel#beforePageChanged event.
+   */
   export interface Carousel$BeforePageChangedEventParameters {
     /**
      * Indexes of all active pages after the page change.
@@ -11734,11 +11925,19 @@ declare module "sap/m/Carousel" {
     activePages?: any[];
   }
 
+  /**
+   * Event object of the Carousel#beforePageChanged event.
+   */
   export type Carousel$BeforePageChangedEvent = Event<
     Carousel$BeforePageChangedEventParameters,
     Carousel
   >;
 
+  /**
+   * Parameters of the Carousel#loadPage event.
+   *
+   * @deprecated (since 1.18.7) - Since 1.18.7 pages are no longer loaded or unloaded
+   */
   export interface Carousel$LoadPageEventParameters {
     /**
      * Id of the page which will be loaded
@@ -11746,11 +11945,19 @@ declare module "sap/m/Carousel" {
     pageId?: string;
   }
 
+  /**
+   * Event object of the Carousel#loadPage event.
+   *
+   * @deprecated (since 1.18.7) - Since 1.18.7 pages are no longer loaded or unloaded
+   */
   export type Carousel$LoadPageEvent = Event<
     Carousel$LoadPageEventParameters,
     Carousel
   >;
 
+  /**
+   * Parameters of the Carousel#pageChanged event.
+   */
   export interface Carousel$PageChangedEventParameters {
     /**
      * ID of the page which was active before the page change.
@@ -11768,11 +11975,19 @@ declare module "sap/m/Carousel" {
     activePages?: any[];
   }
 
+  /**
+   * Event object of the Carousel#pageChanged event.
+   */
   export type Carousel$PageChangedEvent = Event<
     Carousel$PageChangedEventParameters,
     Carousel
   >;
 
+  /**
+   * Parameters of the Carousel#unloadPage event.
+   *
+   * @deprecated (since 1.18.7) - Since 1.18.7 pages are no longer loaded or unloaded
+   */
   export interface Carousel$UnloadPageEventParameters {
     /**
      * Id of the page which will be unloaded
@@ -11780,6 +11995,11 @@ declare module "sap/m/Carousel" {
     pageId?: string;
   }
 
+  /**
+   * Event object of the Carousel#unloadPage event.
+   *
+   * @deprecated (since 1.18.7) - Since 1.18.7 pages are no longer loaded or unloaded
+   */
   export type Carousel$UnloadPageEvent = Event<
     Carousel$UnloadPageEventParameters,
     Carousel
@@ -11938,7 +12158,9 @@ declare module "sap/m/CarouselLayout" {
       iVisiblePagesCount?: int
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the CarouselLayout constructor.
+   */
   export interface $CarouselLayoutSettings extends $ManagedObjectSettings {
     /**
      * Defines how many pages are displayed in the visible area of the `Carousel` control. Value should be a
@@ -12793,7 +13015,9 @@ declare module "sap/m/CheckBox" {
       bWrapping?: boolean
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the CheckBox constructor.
+   */
   export interface $CheckBoxSettings extends $ControlSettings {
     /**
      * Determines whether the `CheckBox` is selected (checked).
@@ -12946,6 +13170,9 @@ declare module "sap/m/CheckBox" {
     select?: (oEvent: CheckBox$SelectEvent) => void;
   }
 
+  /**
+   * Parameters of the CheckBox#select event.
+   */
   export interface CheckBox$SelectEventParameters {
     /**
      * Checks whether the CheckBox is marked or not .
@@ -12953,6 +13180,9 @@ declare module "sap/m/CheckBox" {
     selected?: boolean;
   }
 
+  /**
+   * Event object of the CheckBox#select event.
+   */
   export type CheckBox$SelectEvent = Event<
     CheckBox$SelectEventParameters,
     CheckBox
@@ -13307,7 +13537,9 @@ declare module "sap/m/ColorPalette" {
       sSelectedColor?: CSSColor
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the ColorPalette constructor.
+   */
   export interface $ColorPaletteSettings extends $ControlSettings {
     /**
      * Defines the List of colors displayed in the palette. Minimum is 2 colors, maximum is 15 colors.
@@ -13336,6 +13568,9 @@ declare module "sap/m/ColorPalette" {
     liveChange?: (oEvent: ColorPalette$LiveChangeEvent) => void;
   }
 
+  /**
+   * Parameters of the ColorPalette#colorSelect event.
+   */
   export interface ColorPalette$ColorSelectEventParameters {
     /**
      * The color that is returned when user chooses the "Default color" button.
@@ -13348,11 +13583,17 @@ declare module "sap/m/ColorPalette" {
     defaultAction?: boolean;
   }
 
+  /**
+   * Event object of the ColorPalette#colorSelect event.
+   */
   export type ColorPalette$ColorSelectEvent = Event<
     ColorPalette$ColorSelectEventParameters,
     ColorPalette
   >;
 
+  /**
+   * Parameters of the ColorPalette#liveChange event.
+   */
   export interface ColorPalette$LiveChangeEventParameters {
     /**
      * Parameter containing the RED value (0-255).
@@ -13400,6 +13641,9 @@ declare module "sap/m/ColorPalette" {
     alpha?: string;
   }
 
+  /**
+   * Event object of the ColorPalette#liveChange event.
+   */
   export type ColorPalette$LiveChangeEvent = Event<
     ColorPalette$LiveChangeEventParameters,
     ColorPalette
@@ -13896,7 +14140,9 @@ declare module "sap/m/ColorPalettePopover" {
       bShowRecentColorsSection?: boolean
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the ColorPalettePopover constructor.
+   */
   export interface $ColorPalettePopoverSettings extends $ControlSettings {
     /**
      * The color, which the app developer will receive when end-user chooses the "Default color" button. See
@@ -13958,6 +14204,9 @@ declare module "sap/m/ColorPalettePopover" {
     liveChange?: (oEvent: ColorPalettePopover$LiveChangeEvent) => void;
   }
 
+  /**
+   * Parameters of the ColorPalettePopover#colorSelect event.
+   */
   export interface ColorPalettePopover$ColorSelectEventParameters {
     /**
      * The selected color value.
@@ -13970,11 +14219,17 @@ declare module "sap/m/ColorPalettePopover" {
     defaultAction?: boolean;
   }
 
+  /**
+   * Event object of the ColorPalettePopover#colorSelect event.
+   */
   export type ColorPalettePopover$ColorSelectEvent = Event<
     ColorPalettePopover$ColorSelectEventParameters,
     ColorPalettePopover
   >;
 
+  /**
+   * Parameters of the ColorPalettePopover#liveChange event.
+   */
   export interface ColorPalettePopover$LiveChangeEventParameters {
     /**
      * Parameter containing the RED value (0-255).
@@ -14022,6 +14277,9 @@ declare module "sap/m/ColorPalettePopover" {
     alpha?: string;
   }
 
+  /**
+   * Event object of the ColorPalettePopover#liveChange event.
+   */
   export type ColorPalettePopover$LiveChangeEvent = Event<
     ColorPalettePopover$LiveChangeEventParameters,
     ColorPalettePopover
@@ -14802,7 +15060,9 @@ declare module "sap/m/Column" {
       sWidth?: CSSSize
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the Column constructor.
+   */
   export interface $ColumnSettings extends $ElementSettings {
     /**
      * Defines the width of the column. If you leave it empty then this column covers the remaining space. **Note:**
@@ -15240,7 +15500,9 @@ declare module "sap/m/ColumnListItem" {
      */
     unbindCells(): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the ColumnListItem constructor.
+   */
   export interface $ColumnListItemSettings extends $ListItemBaseSettings {
     /**
      * Sets the vertical alignment of all the cells within the table row (including selection and navigation).
@@ -15843,7 +16105,9 @@ declare module "sap/m/ComboBox" {
      */
     syncPickerContent(): Dialog | Popover;
   }
-
+  /**
+   * Describes the settings that can be provided to the ComboBox constructor.
+   */
   export interface $ComboBoxSettings extends $ComboBoxBaseSettings {
     /**
      * Key of the selected item.
@@ -15888,6 +16152,9 @@ declare module "sap/m/ComboBox" {
     selectionChange?: (oEvent: ComboBox$SelectionChangeEvent) => void;
   }
 
+  /**
+   * Parameters of the ComboBox#change event.
+   */
   export interface ComboBox$ChangeEventParameters
     extends InputBase$ChangeEventParameters {
     /**
@@ -15896,11 +16163,17 @@ declare module "sap/m/ComboBox" {
     itemPressed?: boolean;
   }
 
+  /**
+   * Event object of the ComboBox#change event.
+   */
   export type ComboBox$ChangeEvent = Event<
     ComboBox$ChangeEventParameters,
     ComboBox
   >;
 
+  /**
+   * Parameters of the ComboBox#selectionChange event.
+   */
   export interface ComboBox$SelectionChangeEventParameters {
     /**
      * The selected item.
@@ -15908,6 +16181,9 @@ declare module "sap/m/ComboBox" {
     selectedItem?: Item;
   }
 
+  /**
+   * Event object of the ComboBox#selectionChange event.
+   */
   export type ComboBox$SelectionChangeEvent = Event<
     ComboBox$SelectionChangeEventParameters,
     ComboBox
@@ -16275,7 +16551,8 @@ declare module "sap/m/ComboBoxBase" {
      *
      * Default value is `false`.
      *
-     * @deprecated (since 1.110)
+     * @deprecated (since 1.110) - Please check the `showItems` functionality if you need to open the picker
+     * programmatically.
      *
      * @returns Value of property `open`
      */
@@ -16524,7 +16801,8 @@ declare module "sap/m/ComboBoxBase" {
      *
      * Default value is `false`.
      *
-     * @deprecated (since 1.110)
+     * @deprecated (since 1.110) - Please check the `showItems` functionality if you need to open the picker
+     * programmatically.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -16658,7 +16936,9 @@ declare module "sap/m/ComboBoxBase" {
      */
     unbindItems(): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the ComboBoxBase constructor.
+   */
   export interface $ComboBoxBaseSettings extends $ComboBoxTextFieldSettings {
     /**
      * Indicates whether the text values of the `additionalText` property of a {@link sap.ui.core.ListItem }
@@ -16671,7 +16951,8 @@ declare module "sap/m/ComboBoxBase" {
     /**
      * Indicates whether the picker is opened.
      *
-     * @deprecated (since 1.110)
+     * @deprecated (since 1.110) - Please check the `showItems` functionality if you need to open the picker
+     * programmatically.
      */
     open?: boolean | PropertyBindingInfo | `{${string}}`;
 
@@ -16706,8 +16987,14 @@ declare module "sap/m/ComboBoxBase" {
     loadItems?: (oEvent: Event) => void;
   }
 
+  /**
+   * Parameters of the ComboBoxBase#loadItems event.
+   */
   export interface ComboBoxBase$LoadItemsEventParameters {}
 
+  /**
+   * Event object of the ComboBoxBase#loadItems event.
+   */
   export type ComboBoxBase$LoadItemsEvent = Event<
     ComboBoxBase$LoadItemsEventParameters,
     ComboBoxBase
@@ -16880,7 +17167,9 @@ declare module "sap/m/ComboBoxTextField" {
       bState?: boolean
     ): void;
   }
-
+  /**
+   * Describes the settings that can be provided to the ComboBoxTextField constructor.
+   */
   export interface $ComboBoxTextFieldSettings extends $InputBaseSettings {
     /**
      * Sets the maximum width of the text field.
@@ -17109,7 +17398,11 @@ declare module "sap/m/ContentConfig" {
       sType?: ContentConfigType | keyof typeof ContentConfigType
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the ContentConfig constructor.
+   *
+   * @experimental (since 1.122)
+   */
   export interface $ContentConfigSettings extends $ElementSettings {
     /**
      * The type of the ContentConfig.
@@ -17362,7 +17655,9 @@ declare module "sap/m/CustomListItem" {
      */
     unbindContent(): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the CustomListItem constructor.
+   */
   export interface $CustomListItemSettings extends $ListItemBaseSettings {
     /**
      * Defines the custom accessibility announcement.
@@ -17484,7 +17779,11 @@ declare module "sap/m/CustomTile" {
       oContent: Control
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the CustomTile constructor.
+   *
+   * @deprecated (since 1.50) - use {@link sap.m.GenericTile} instead
+   */
   export interface $CustomTileSettings extends $TileSettings {
     /**
      * Defines the content of the CustomTile.
@@ -17676,7 +17975,9 @@ declare module "sap/m/CustomTreeItem" {
      */
     unbindContent(): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the CustomTreeItem constructor.
+   */
   export interface $CustomTreeItemSettings extends $TreeItemBaseSettings {
     /**
      * The content of this tree item.
@@ -18654,7 +18955,9 @@ declare module "sap/m/DatePicker" {
       sWidth: string
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the DatePicker constructor.
+   */
   export interface $DatePickerSettings extends $DateTimeFieldSettings {
     /**
      * Displays date in this given type in input field. Default value is taken from locale settings. Accepted
@@ -18788,20 +19091,35 @@ declare module "sap/m/DatePicker" {
     afterValueHelpClose?: (oEvent: Event) => void;
   }
 
+  /**
+   * Parameters of the DatePicker#afterValueHelpClose event.
+   */
   export interface DatePicker$AfterValueHelpCloseEventParameters {}
 
+  /**
+   * Event object of the DatePicker#afterValueHelpClose event.
+   */
   export type DatePicker$AfterValueHelpCloseEvent = Event<
     DatePicker$AfterValueHelpCloseEventParameters,
     DatePicker
   >;
 
+  /**
+   * Parameters of the DatePicker#afterValueHelpOpen event.
+   */
   export interface DatePicker$AfterValueHelpOpenEventParameters {}
 
+  /**
+   * Event object of the DatePicker#afterValueHelpOpen event.
+   */
   export type DatePicker$AfterValueHelpOpenEvent = Event<
     DatePicker$AfterValueHelpOpenEventParameters,
     DatePicker
   >;
 
+  /**
+   * Parameters of the DatePicker#change event.
+   */
   export interface DatePicker$ChangeEventParameters
     extends InputBase$ChangeEventParameters {
     /**
@@ -18810,11 +19128,17 @@ declare module "sap/m/DatePicker" {
     valid?: boolean;
   }
 
+  /**
+   * Event object of the DatePicker#change event.
+   */
   export type DatePicker$ChangeEvent = Event<
     DatePicker$ChangeEventParameters,
     DatePicker
   >;
 
+  /**
+   * Parameters of the DatePicker#navigate event.
+   */
   export interface DatePicker$NavigateEventParameters {
     /**
      * Date range containing the start and end date displayed in the `Calendar` popup.
@@ -18827,6 +19151,9 @@ declare module "sap/m/DatePicker" {
     afterPopupOpened?: boolean;
   }
 
+  /**
+   * Event object of the DatePicker#navigate event.
+   */
   export type DatePicker$NavigateEvent = Event<
     DatePicker$NavigateEventParameters,
     DatePicker
@@ -19267,7 +19594,9 @@ declare module "sap/m/DateRangeSelection" {
       sValueFormat: string
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the DateRangeSelection constructor.
+   */
   export interface $DateRangeSelectionSettings extends $DatePickerSettings {
     /**
      * Delimiter between start and end date. Default value is "-". If no delimiter is given, the one defined
@@ -19297,6 +19626,9 @@ declare module "sap/m/DateRangeSelection" {
     to?: object | PropertyBindingInfo | `{${string}}`;
   }
 
+  /**
+   * Parameters of the DateRangeSelection#change event.
+   */
   export interface DateRangeSelection$ChangeEventParameters
     extends DatePicker$ChangeEventParameters {
     /**
@@ -19310,6 +19642,9 @@ declare module "sap/m/DateRangeSelection" {
     to?: object;
   }
 
+  /**
+   * Event object of the DateRangeSelection#change event.
+   */
   export type DateRangeSelection$ChangeEvent = Event<
     DateRangeSelection$ChangeEventParameters,
     DateRangeSelection
@@ -19621,7 +19956,9 @@ declare module "sap/m/DateTimeField" {
       sValueFormat?: string
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the DateTimeField constructor.
+   */
   export interface $DateTimeFieldSettings extends $InputBaseSettings {
     /**
      * Determines the format, displayed in the input field.
@@ -19667,6 +20004,9 @@ declare module "sap/m/DateTimeField" {
     liveChange?: (oEvent: DateTimeField$LiveChangeEvent) => void;
   }
 
+  /**
+   * Parameters of the DateTimeField#liveChange event.
+   */
   export interface DateTimeField$LiveChangeEventParameters {
     /**
      * The current value of the input, after a live change event.
@@ -19679,6 +20019,9 @@ declare module "sap/m/DateTimeField" {
     previousValue?: string;
   }
 
+  /**
+   * Event object of the DateTimeField#liveChange event.
+   */
   export type DateTimeField$LiveChangeEvent = Event<
     DateTimeField$LiveChangeEventParameters,
     DateTimeField
@@ -20368,7 +20711,11 @@ declare module "sap/m/DateTimeInput" {
      */
     unbindValue(): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the DateTimeInput constructor.
+   *
+   * @deprecated (since 1.32.8) - replaced by {@link sap.m.DatePicker}, {@link sap.m.TimePicker} or {@link sap.m.DateTimePicker}
+   */
   export interface $DateTimeInputSettings extends $ControlSettings {
     /**
      * Defines the value of the control.
@@ -20492,6 +20839,9 @@ declare module "sap/m/DateTimeInput" {
     change?: (oEvent: DateTimeInput$ChangeEvent) => void;
   }
 
+  /**
+   * Parameters of the DateTimeInput#change event.
+   */
   export interface DateTimeInput$ChangeEventParameters {
     /**
      * The string value of the control in given valueFormat (or locale format).
@@ -20509,6 +20859,9 @@ declare module "sap/m/DateTimeInput" {
     valid?: boolean;
   }
 
+  /**
+   * Event object of the DateTimeInput#change event.
+   */
   export type DateTimeInput$ChangeEvent = Event<
     DateTimeInput$ChangeEventParameters,
     DateTimeInput
@@ -20913,7 +21266,9 @@ declare module "sap/m/DateTimePicker" {
       sTimezone: string
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the DateTimePicker constructor.
+   */
   export interface $DateTimePickerSettings extends $DatePickerSettings {
     /**
      * Sets the minutes step. If the step is less than 1, it will be automatically converted back to 1. The
@@ -22465,7 +22820,9 @@ declare module "sap/m/Dialog" {
       bVerticalScrolling?: boolean
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the Dialog constructor.
+   */
   export interface $DialogSettings extends $ControlSettings {
     /**
      * Icon displayed in the Dialog header. This `icon` is invisible on the iOS platform and it is density-aware.
@@ -22753,6 +23110,9 @@ declare module "sap/m/Dialog" {
     afterClose?: (oEvent: Dialog$AfterCloseEvent) => void;
   }
 
+  /**
+   * Parameters of the Dialog#afterClose event.
+   */
   export interface Dialog$AfterCloseEventParameters {
     /**
      * This indicates the trigger of closing the Dialog. If the Dialog is closed by either the `beginButton`
@@ -22762,18 +23122,30 @@ declare module "sap/m/Dialog" {
     origin?: Button;
   }
 
+  /**
+   * Event object of the Dialog#afterClose event.
+   */
   export type Dialog$AfterCloseEvent = Event<
     Dialog$AfterCloseEventParameters,
     Dialog
   >;
 
+  /**
+   * Parameters of the Dialog#afterOpen event.
+   */
   export interface Dialog$AfterOpenEventParameters {}
 
+  /**
+   * Event object of the Dialog#afterOpen event.
+   */
   export type Dialog$AfterOpenEvent = Event<
     Dialog$AfterOpenEventParameters,
     Dialog
   >;
 
+  /**
+   * Parameters of the Dialog#beforeClose event.
+   */
   export interface Dialog$BeforeCloseEventParameters {
     /**
      * This indicates the trigger of closing the Dialog. If the Dialog is closed by either the `beginButton`
@@ -22783,13 +23155,22 @@ declare module "sap/m/Dialog" {
     origin?: Button;
   }
 
+  /**
+   * Event object of the Dialog#beforeClose event.
+   */
   export type Dialog$BeforeCloseEvent = Event<
     Dialog$BeforeCloseEventParameters,
     Dialog
   >;
 
+  /**
+   * Parameters of the Dialog#beforeOpen event.
+   */
   export interface Dialog$BeforeOpenEventParameters {}
 
+  /**
+   * Event object of the Dialog#beforeOpen event.
+   */
   export type Dialog$BeforeOpenEvent = Event<
     Dialog$BeforeOpenEventParameters,
     Dialog
@@ -22962,7 +23343,9 @@ declare module "sap/m/DisplayListItem" {
       sValueTextDirection?: TextDirection | keyof typeof TextDirection
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the DisplayListItem constructor.
+   */
   export interface $DisplayListItemSettings extends $ListItemBaseSettings {
     /**
      * Defines the label of the list item.
@@ -23135,7 +23518,9 @@ declare module "sap/m/DraftIndicator" {
      */
     showDraftSaving(): void;
   }
-
+  /**
+   * Describes the settings that can be provided to the DraftIndicator constructor.
+   */
   export interface $DraftIndicatorSettings extends $ControlSettings {
     /**
      * State of the indicator. Could be "Saving", "Saved" and "Clear".
@@ -23644,7 +24029,9 @@ declare module "sap/m/DynamicDateOption" {
       oControl: DynamicDateRange
     ): boolean;
   }
-
+  /**
+   * Describes the settings that can be provided to the DynamicDateOption constructor.
+   */
   export interface $DynamicDateOptionSettings extends $ElementSettings {
     /**
      * A key which identifies the option. The option produces DynamicDateRange values with operator same as
@@ -24618,7 +25005,9 @@ declare module "sap/m/DynamicDateRange" {
       oValue: DynamicDateRangeValue
     ): /* was: sap.ui.core.date.UniversalDate */ any[];
   }
-
+  /**
+   * Describes the settings that can be provided to the DynamicDateRange constructor.
+   */
   export interface $DynamicDateRangeSettings extends $ControlSettings {
     /**
      * Defines the control value. The object has two properties 'operator' - a string, the key of a DynamicDateOption
@@ -24785,6 +25174,9 @@ declare module "sap/m/DynamicDateRange" {
     change?: (oEvent: DynamicDateRange$ChangeEvent) => void;
   }
 
+  /**
+   * Parameters of the DynamicDateRange#change event.
+   */
   export interface DynamicDateRange$ChangeEventParameters {
     /**
      * The current value of the control.
@@ -24797,6 +25189,9 @@ declare module "sap/m/DynamicDateRange" {
     valid?: boolean;
   }
 
+  /**
+   * Event object of the DynamicDateRange#change event.
+   */
   export type DynamicDateRange$ChangeEvent = Event<
     DynamicDateRange$ChangeEventParameters,
     DynamicDateRange
@@ -25082,7 +25477,9 @@ declare module "sap/m/DynamicDateValueHelpUIType" {
       sType: string
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the DynamicDateValueHelpUIType constructor.
+   */
   export interface $DynamicDateValueHelpUITypeSettings
     extends $ElementSettings {
     /**
@@ -25498,7 +25895,9 @@ declare module "sap/m/ExpandableText" {
      */
     unbindText(): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the ExpandableText constructor.
+   */
   export interface $ExpandableTextSettings extends $ControlSettings {
     /**
      * Determines the text to be displayed.
@@ -26135,7 +26534,9 @@ declare module "sap/m/FacetFilter" {
       sType?: FacetFilterType | keyof typeof FacetFilterType
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the FacetFilter constructor.
+   */
   export interface $FacetFilterSettings extends $ControlSettings {
     /**
      * If set to `true` and the FacetFilter type is `Simple`, then the Add Facet icon will be displayed and
@@ -26202,15 +26603,27 @@ declare module "sap/m/FacetFilter" {
     confirm?: (oEvent: Event) => void;
   }
 
+  /**
+   * Parameters of the FacetFilter#confirm event.
+   */
   export interface FacetFilter$ConfirmEventParameters {}
 
+  /**
+   * Event object of the FacetFilter#confirm event.
+   */
   export type FacetFilter$ConfirmEvent = Event<
     FacetFilter$ConfirmEventParameters,
     FacetFilter
   >;
 
+  /**
+   * Parameters of the FacetFilter#reset event.
+   */
   export interface FacetFilter$ResetEventParameters {}
 
+  /**
+   * Event object of the FacetFilter#reset event.
+   */
   export type FacetFilter$ResetEvent = Event<
     FacetFilter$ResetEventParameters,
     FacetFilter
@@ -26358,7 +26771,9 @@ declare module "sap/m/FacetFilterItem" {
       sText?: string
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the FacetFilterItem constructor.
+   */
   export interface $FacetFilterItemSettings extends $ListItemBaseSettings {
     /**
      * Can be used as input for subsequent actions.
@@ -27114,7 +27529,9 @@ declare module "sap/m/FacetFilterList" {
       bWordWrap?: boolean
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the FacetFilterList constructor.
+   */
   export interface $FacetFilterListSettings extends $ListSettings {
     /**
      * Defines the title of the facet. The facet title is displayed on the facet button when the FacetFilter
@@ -27217,6 +27634,9 @@ declare module "sap/m/FacetFilterList" {
     search?: (oEvent: FacetFilterList$SearchEvent) => void;
   }
 
+  /**
+   * Parameters of the FacetFilterList#listClose event.
+   */
   export interface FacetFilterList$ListCloseEventParameters {
     /**
      * Array of selected items. Items returned are only copies and therefore can only be used to read properties,
@@ -27239,18 +27659,30 @@ declare module "sap/m/FacetFilterList" {
     selectedKeys?: object;
   }
 
+  /**
+   * Event object of the FacetFilterList#listClose event.
+   */
   export type FacetFilterList$ListCloseEvent = Event<
     FacetFilterList$ListCloseEventParameters,
     FacetFilterList
   >;
 
+  /**
+   * Parameters of the FacetFilterList#listOpen event.
+   */
   export interface FacetFilterList$ListOpenEventParameters {}
 
+  /**
+   * Event object of the FacetFilterList#listOpen event.
+   */
   export type FacetFilterList$ListOpenEvent = Event<
     FacetFilterList$ListOpenEventParameters,
     FacetFilterList
   >;
 
+  /**
+   * Parameters of the FacetFilterList#search event.
+   */
   export interface FacetFilterList$SearchEventParameters {
     /**
      * Value received as user input in the `sap.m.SearchField`, and taken as a JavaScript string object.
@@ -27258,6 +27690,9 @@ declare module "sap/m/FacetFilterList" {
     term?: string;
   }
 
+  /**
+   * Event object of the FacetFilterList#search event.
+   */
   export type FacetFilterList$SearchEvent = Event<
     FacetFilterList$SearchEventParameters,
     FacetFilterList
@@ -27584,7 +28019,9 @@ declare module "sap/m/FeedContent" {
       sValueColor?: ValueColor | keyof typeof ValueColor
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the FeedContent constructor.
+   */
   export interface $FeedContentSettings extends $ControlSettings {
     /**
      * Updates the size of the chart. If not set then the default size is applied based on the device tile.
@@ -27628,8 +28065,14 @@ declare module "sap/m/FeedContent" {
     press?: (oEvent: Event) => void;
   }
 
+  /**
+   * Parameters of the FeedContent#press event.
+   */
   export interface FeedContent$PressEventParameters {}
 
+  /**
+   * Event object of the FeedContent#press event.
+   */
   export type FeedContent$PressEvent = Event<
     FeedContent$PressEventParameters,
     FeedContent
@@ -28310,7 +28753,9 @@ declare module "sap/m/FeedInput" {
       sValue?: string
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the FeedInput constructor.
+   */
   export interface $FeedInputSettings extends $ControlSettings {
     /**
      * Set this flag to "false" to disable both text input and post button.
@@ -28439,6 +28884,9 @@ declare module "sap/m/FeedInput" {
     post?: (oEvent: FeedInput$PostEvent) => void;
   }
 
+  /**
+   * Parameters of the FeedInput#post event.
+   */
   export interface FeedInput$PostEventParameters {
     /**
      * The value of the feed input before reseting it.
@@ -28446,6 +28894,9 @@ declare module "sap/m/FeedInput" {
     value?: string;
   }
 
+  /**
+   * Event object of the FeedInput#post event.
+   */
   export type FeedInput$PostEvent = Event<
     FeedInput$PostEventParameters,
     FeedInput
@@ -29338,7 +29789,9 @@ declare module "sap/m/FeedListItem" {
       type: ListType | keyof typeof ListType
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the FeedListItem constructor.
+   */
   export interface $FeedListItemSettings extends $ListItemBaseSettings {
     /**
      * Icon to be displayed as graphical element within the FeedListItem. This can be an image or an icon from
@@ -29494,6 +29947,9 @@ declare module "sap/m/FeedListItem" {
     iconPress?: (oEvent: FeedListItem$IconPressEvent) => void;
   }
 
+  /**
+   * Parameters of the FeedListItem#iconPress event.
+   */
   export interface FeedListItem$IconPressEventParameters {
     /**
      * Dom reference of the feed item's icon to be used for positioning.
@@ -29507,11 +29963,17 @@ declare module "sap/m/FeedListItem" {
     getDomRef?: Function;
   }
 
+  /**
+   * Event object of the FeedListItem#iconPress event.
+   */
   export type FeedListItem$IconPressEvent = Event<
     FeedListItem$IconPressEventParameters,
     FeedListItem
   >;
 
+  /**
+   * Parameters of the FeedListItem#senderPress event.
+   */
   export interface FeedListItem$SenderPressEventParameters {
     /**
      * Dom reference of the feed item's sender string to be used for positioning.
@@ -29525,6 +29987,9 @@ declare module "sap/m/FeedListItem" {
     getDomRef?: Function;
   }
 
+  /**
+   * Event object of the FeedListItem#senderPress event.
+   */
   export type FeedListItem$SenderPressEvent = Event<
     FeedListItem$SenderPressEventParameters,
     FeedListItem
@@ -29832,7 +30297,9 @@ declare module "sap/m/FeedListItemAction" {
       bVisible?: boolean
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the FeedListItemAction constructor.
+   */
   export interface $FeedListItemActionSettings extends $ElementSettings {
     /**
      * The icon of the action.
@@ -29866,8 +30333,14 @@ declare module "sap/m/FeedListItemAction" {
     press?: (oEvent: Event) => void;
   }
 
+  /**
+   * Parameters of the FeedListItemAction#press event.
+   */
   export interface FeedListItemAction$PressEventParameters {}
 
+  /**
+   * Event object of the FeedListItemAction#press event.
+   */
   export type FeedListItemAction$PressEvent = Event<
     FeedListItemAction$PressEventParameters,
     FeedListItemAction
@@ -30395,7 +30868,9 @@ declare module "sap/m/FlexBox" {
       sWrap?: FlexWrap | keyof typeof FlexWrap
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the FlexBox constructor.
+   */
   export interface $FlexBoxSettings extends $ControlSettings {
     /**
      * The height of the `sap.m.FlexBox`. Note that when a percentage is given, for the height to work as expected,
@@ -30855,7 +31330,9 @@ declare module "sap/m/FlexItemData" {
       sValue: string
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the FlexItemData constructor.
+   */
   export interface $FlexItemDataSettings extends $LayoutDataSettings {
     /**
      * Determines cross-axis alignment of individual element.
@@ -31351,7 +31828,9 @@ declare module "sap/m/FormattedText" {
       sWidth?: CSSSize
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the FormattedText constructor.
+   */
   export interface $FormattedTextSettings extends $ControlSettings {
     /**
      * Text in HTML format. The following tags are supported:
@@ -31826,7 +32305,9 @@ declare module "sap/m/GenericTag" {
       sValueState?: GenericTagValueState | keyof typeof GenericTagValueState
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the GenericTag constructor.
+   */
   export interface $GenericTagSettings extends $ControlSettings {
     /**
      * Defines the text rendered by the control. It's a value-descriptive text rendered on one line.
@@ -31879,8 +32360,14 @@ declare module "sap/m/GenericTag" {
     press?: (oEvent: Event) => void;
   }
 
+  /**
+   * Parameters of the GenericTag#press event.
+   */
   export interface GenericTag$PressEventParameters {}
 
+  /**
+   * Event object of the GenericTag#press event.
+   */
   export type GenericTag$PressEvent = Event<
     GenericTag$PressEventParameters,
     GenericTag
@@ -33320,7 +33807,9 @@ declare module "sap/m/GenericTile" {
      */
     unbindTileContent(): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the GenericTile constructor.
+   */
   export interface $GenericTileSettings extends $ControlSettings {
     /**
      * The mode of the GenericTile.
@@ -33600,6 +34089,9 @@ declare module "sap/m/GenericTile" {
     press?: (oEvent: GenericTile$PressEvent) => void;
   }
 
+  /**
+   * Parameters of the GenericTile#press event.
+   */
   export interface GenericTile$PressEventParameters {
     /**
      * The current scope the GenericTile was in when the event occurred.
@@ -33620,6 +34112,9 @@ declare module "sap/m/GenericTile" {
     domRef?: any;
   }
 
+  /**
+   * Event object of the GenericTile#press event.
+   */
   export type GenericTile$PressEvent = Event<
     GenericTile$PressEventParameters,
     GenericTile
@@ -33753,7 +34248,7 @@ declare module "sap/m/GroupHeaderListItem" {
      * Default value is `false`.
      *
      * @since 1.13.2
-     * @deprecated (since 1.40.10)
+     * @deprecated (since 1.40.10) - the concept has been discarded.
      *
      * @returns Value of property `upperCase`
      */
@@ -33821,7 +34316,7 @@ declare module "sap/m/GroupHeaderListItem" {
      * Default value is `false`.
      *
      * @since 1.13.2
-     * @deprecated (since 1.40.10)
+     * @deprecated (since 1.40.10) - the concept has been discarded.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -33832,7 +34327,9 @@ declare module "sap/m/GroupHeaderListItem" {
       bUpperCase?: boolean
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the GroupHeaderListItem constructor.
+   */
   export interface $GroupHeaderListItemSettings extends $ListItemBaseSettings {
     /**
      * Defines the title of the group header.
@@ -33849,7 +34346,7 @@ declare module "sap/m/GroupHeaderListItem" {
      * Allows to uppercase the group title.
      *
      * @since 1.13.2
-     * @deprecated (since 1.40.10)
+     * @deprecated (since 1.40.10) - the concept has been discarded.
      */
     upperCase?: boolean | PropertyBindingInfo | `{${string}}`;
 
@@ -34107,7 +34604,11 @@ declare module "sap/m/GrowingList" {
       sTriggerText?: string
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the GrowingList constructor.
+   *
+   * @deprecated (since 1.16) - Instead use "List" or "Table" control with setting "growing" property to "true"
+   */
   export interface $GrowingListSettings extends $ListSettings {
     /**
      * Number of items requested from the server. To activate this you should set growing property to "true"
@@ -34218,7 +34719,9 @@ declare module "sap/m/HBox" {
      */
     static getMetadata(): ElementMetadata;
   }
-
+  /**
+   * Describes the settings that can be provided to the HBox constructor.
+   */
   export interface $HBoxSettings extends $FlexBoxSettings {}
 }
 
@@ -34807,7 +35310,9 @@ declare module "sap/m/HeaderContainer" {
       sWidth: CSSSize
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the HeaderContainer constructor.
+   */
   export interface $HeaderContainerSettings extends $ControlSettings {
     /**
      * Number of pixels to scroll when the user chooses Next or Previous buttons. Relevant only for desktop.
@@ -34896,8 +35401,14 @@ declare module "sap/m/HeaderContainer" {
     scroll?: (oEvent: Event) => void;
   }
 
+  /**
+   * Parameters of the HeaderContainer#scroll event.
+   */
   export interface HeaderContainer$ScrollEventParameters {}
 
+  /**
+   * Event object of the HeaderContainer#scroll event.
+   */
   export type HeaderContainer$ScrollEvent = Event<
     HeaderContainer$ScrollEventParameters,
     HeaderContainer
@@ -35399,7 +35910,8 @@ declare module "sap/m/IconTabBar" {
      * Default value is `false`.
      *
      * @since 1.42
-     * @deprecated (since 1.77)
+     * @deprecated (since 1.77) - the concept has been discarded. All tab filters that don't fit in the header,
+     * will be displayed in overflow menu.
      *
      * @returns Value of property `showOverflowSelectList`
      */
@@ -35748,7 +36260,8 @@ declare module "sap/m/IconTabBar" {
      * Default value is `false`.
      *
      * @since 1.42
-     * @deprecated (since 1.77)
+     * @deprecated (since 1.77) - the concept has been discarded. All tab filters that don't fit in the header,
+     * will be displayed in overflow menu.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -35846,7 +36359,9 @@ declare module "sap/m/IconTabBar" {
       bUpperCase?: boolean
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the IconTabBar constructor.
+   */
   export interface $IconTabBarSettings extends $ControlSettings {
     /**
      * Defines whether the current selection should be visualized.
@@ -35932,7 +36447,8 @@ declare module "sap/m/IconTabBar" {
      * specific tab filter easier.
      *
      * @since 1.42
-     * @deprecated (since 1.77)
+     * @deprecated (since 1.77) - the concept has been discarded. All tab filters that don't fit in the header,
+     * will be displayed in overflow menu.
      */
     showOverflowSelectList?: boolean | PropertyBindingInfo | `{${string}}`;
 
@@ -36031,6 +36547,9 @@ declare module "sap/m/IconTabBar" {
     expand?: (oEvent: IconTabBar$ExpandEvent) => void;
   }
 
+  /**
+   * Parameters of the IconTabBar#expand event.
+   */
   export interface IconTabBar$ExpandEventParameters {
     /**
      * If the tab will expand, this is true.
@@ -36043,11 +36562,17 @@ declare module "sap/m/IconTabBar" {
     collapse?: boolean;
   }
 
+  /**
+   * Event object of the IconTabBar#expand event.
+   */
   export type IconTabBar$ExpandEvent = Event<
     IconTabBar$ExpandEventParameters,
     IconTabBar
   >;
 
+  /**
+   * Parameters of the IconTabBar#select event.
+   */
   export interface IconTabBar$SelectEventParameters {
     /**
      * The selected item
@@ -36075,6 +36600,9 @@ declare module "sap/m/IconTabBar" {
     selectedKey?: string;
   }
 
+  /**
+   * Event object of the IconTabBar#select event.
+   */
   export type IconTabBar$SelectEvent = Event<
     IconTabBar$SelectEventParameters,
     IconTabBar
@@ -36656,7 +37184,9 @@ declare module "sap/m/IconTabFilter" {
       bVisible?: boolean
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the IconTabFilter constructor.
+   */
   export interface $IconTabFilterSettings extends $ItemSettings {
     /**
      * Represents the "count" text, which is displayed in the tab filter.
@@ -37034,7 +37564,8 @@ declare module "sap/m/IconTabHeader" {
      *
      * Default value is `false`.
      *
-     * @deprecated (since 1.75)
+     * @deprecated (since 1.75) - the concept has been discarded. All tab filters that don't fit in the header,
+     * will be displayed in overflow menu.
      *
      * @returns Value of property `showOverflowSelectList`
      */
@@ -37278,7 +37809,8 @@ declare module "sap/m/IconTabHeader" {
      *
      * Default value is `false`.
      *
-     * @deprecated (since 1.75)
+     * @deprecated (since 1.75) - the concept has been discarded. All tab filters that don't fit in the header,
+     * will be displayed in overflow menu.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -37373,7 +37905,9 @@ declare module "sap/m/IconTabHeader" {
       bVisible?: boolean
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the IconTabHeader constructor.
+   */
   export interface $IconTabHeaderSettings extends $ControlSettings {
     /**
      * Defines whether the current selection is visualized.
@@ -37415,7 +37949,8 @@ declare module "sap/m/IconTabHeader" {
      * The overflow select list represents a list, where all tab filters are displayed, so the user can select
      * specific tab filter easier.
      *
-     * @deprecated (since 1.75)
+     * @deprecated (since 1.75) - the concept has been discarded. All tab filters that don't fit in the header,
+     * will be displayed in overflow menu.
      */
     showOverflowSelectList?: boolean | PropertyBindingInfo | `{${string}}`;
 
@@ -37500,6 +38035,9 @@ declare module "sap/m/IconTabHeader" {
     select?: (oEvent: IconTabHeader$SelectEvent) => void;
   }
 
+  /**
+   * Parameters of the IconTabHeader#select event.
+   */
   export interface IconTabHeader$SelectEventParameters {
     /**
      * The selected item
@@ -37517,6 +38055,9 @@ declare module "sap/m/IconTabHeader" {
     previousKey?: string;
   }
 
+  /**
+   * Event object of the IconTabHeader#select event.
+   */
   export type IconTabHeader$SelectEvent = Event<
     IconTabHeader$SelectEventParameters,
     IconTabHeader
@@ -37735,7 +38276,9 @@ declare module "sap/m/IconTabSeparator" {
       bVisible?: boolean
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the IconTabSeparator constructor.
+   */
   export interface $IconTabSeparatorSettings extends $ElementSettings {
     /**
      * The icon to display for this separator. If no icon is given, a separator line is used instead.
@@ -38320,7 +38863,9 @@ declare module "sap/m/IllustratedMessage" {
       sTitle?: string
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the IllustratedMessage constructor.
+   */
   export interface $IllustratedMessageSettings extends $ControlSettings {
     /**
      * Defines the description displayed below the title.
@@ -38934,7 +39479,9 @@ declare module "sap/m/Illustration" {
       sType?: string
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the Illustration constructor.
+   */
   export interface $IllustrationSettings extends $ControlSettings {
     /**
      * Defines which illustration set should be used when building the Symbol ID.
@@ -39383,9 +39930,9 @@ declare module "sap/m/Image" {
      * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
      * otherwise it will be bound to this `sap.m.Image` itself.
      *
-     * Event is fired when the user clicks on the control. (This event is deprecated, use the press event instead)
+     * Event is fired when the user clicks on the control.
      *
-     * @deprecated (since 1.107.0)
+     * @deprecated (since 1.107.0) - Use the {@link #event:press press} event instead.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -39410,9 +39957,9 @@ declare module "sap/m/Image" {
      * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
      * otherwise it will be bound to this `sap.m.Image` itself.
      *
-     * Event is fired when the user clicks on the control. (This event is deprecated, use the press event instead)
+     * Event is fired when the user clicks on the control.
      *
-     * @deprecated (since 1.107.0)
+     * @deprecated (since 1.107.0) - Use the {@link #event:press press} event instead.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -39509,7 +40056,7 @@ declare module "sap/m/Image" {
      *
      * The passed function and listener object must match the ones used for event registration.
      *
-     * @deprecated (since 1.107.0)
+     * @deprecated (since 1.107.0) - Use the {@link #event:press press} event instead.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -39567,7 +40114,7 @@ declare module "sap/m/Image" {
     /**
      * Fires event {@link #event:tap tap} to attached listeners.
      *
-     * @deprecated (since 1.107.0)
+     * @deprecated (since 1.107.0) - Use the {@link #event:press press} event instead.
      * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * @returns Reference to `this` in order to allow method chaining
@@ -40190,7 +40737,9 @@ declare module "sap/m/Image" {
      */
     unbindDetailBox(): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the Image constructor.
+   */
   export interface $ImageSettings extends $ControlSettings {
     /**
      * Relative or absolute path to URL where the image file is stored.
@@ -40357,9 +40906,9 @@ declare module "sap/m/Image" {
     ariaDetails?: Array<Control | string>;
 
     /**
-     * Event is fired when the user clicks on the control. (This event is deprecated, use the press event instead)
+     * Event is fired when the user clicks on the control.
      *
-     * @deprecated (since 1.107.0)
+     * @deprecated (since 1.107.0) - Use the {@link #event:press press} event instead.
      */
     tap?: (oEvent: Event) => void;
 
@@ -40384,20 +40933,48 @@ declare module "sap/m/Image" {
     error?: (oEvent: Event) => void;
   }
 
+  /**
+   * Parameters of the Image#error event.
+   */
   export interface Image$ErrorEventParameters {}
 
+  /**
+   * Event object of the Image#error event.
+   */
   export type Image$ErrorEvent = Event<Image$ErrorEventParameters, Image>;
 
+  /**
+   * Parameters of the Image#load event.
+   */
   export interface Image$LoadEventParameters {}
 
+  /**
+   * Event object of the Image#load event.
+   */
   export type Image$LoadEvent = Event<Image$LoadEventParameters, Image>;
 
+  /**
+   * Parameters of the Image#press event.
+   */
   export interface Image$PressEventParameters {}
 
+  /**
+   * Event object of the Image#press event.
+   */
   export type Image$PressEvent = Event<Image$PressEventParameters, Image>;
 
+  /**
+   * Parameters of the Image#tap event.
+   *
+   * @deprecated (since 1.107.0) - Use the {@link #event:press press} event instead.
+   */
   export interface Image$TapEventParameters {}
 
+  /**
+   * Event object of the Image#tap event.
+   *
+   * @deprecated (since 1.107.0) - Use the {@link #event:press press} event instead.
+   */
   export type Image$TapEvent = Event<Image$TapEventParameters, Image>;
 }
 
@@ -40611,7 +41188,9 @@ declare module "sap/m/ImageContent" {
       sSrc?: URI
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the ImageContent constructor.
+   */
   export interface $ImageContentSettings extends $ControlSettings {
     /**
      * The image to be displayed as a graphical element within the imageContent. This can be an image or an
@@ -40630,8 +41209,14 @@ declare module "sap/m/ImageContent" {
     press?: (oEvent: Event) => void;
   }
 
+  /**
+   * Parameters of the ImageContent#press event.
+   */
   export interface ImageContent$PressEventParameters {}
 
+  /**
+   * Event object of the ImageContent#press event.
+   */
   export type ImageContent$PressEvent = Event<
     ImageContent$PressEventParameters,
     ImageContent
@@ -41871,14 +42456,6 @@ declare module "sap/m/Input" {
      */
     invalidate(): void;
     /**
-     * Indicates whether the control should use `sap.m.Dialog` or not.
-     *
-     * @ui5-protected Do not call from applications (only from related classes in the framework)
-     *
-     * @returns Boolean.
-     */
-    isMobileDevice(): boolean;
-    /**
      * Gets the supported openers for the valueHelpOnly. In the context of the Input, all targets are valid.
      *
      * @deprecated (since 1.119) - the property valueHelpOnly should not be used anymore
@@ -42693,7 +43270,9 @@ declare module "sap/m/Input" {
      */
     updateSuggestionItems(): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the Input constructor.
+   */
   export interface $InputSettings extends $InputBaseSettings {
     /**
      * HTML type of the internal `input` tag (e.g. Text, Number, Email, Phone). The particular effect of this
@@ -43014,6 +43593,9 @@ declare module "sap/m/Input" {
     submit?: (oEvent: Input$SubmitEvent) => void;
   }
 
+  /**
+   * Parameters of the Input#liveChange event.
+   */
   export interface Input$LiveChangeEventParameters {
     /**
      * The current value of the input, after a live change event.
@@ -43033,11 +43615,17 @@ declare module "sap/m/Input" {
     previousValue?: string;
   }
 
+  /**
+   * Event object of the Input#liveChange event.
+   */
   export type Input$LiveChangeEvent = Event<
     Input$LiveChangeEventParameters,
     Input
   >;
 
+  /**
+   * Parameters of the Input#submit event.
+   */
   export interface Input$SubmitEventParameters {
     /**
      * The new value of the input.
@@ -43045,8 +43633,14 @@ declare module "sap/m/Input" {
     value?: string;
   }
 
+  /**
+   * Event object of the Input#submit event.
+   */
   export type Input$SubmitEvent = Event<Input$SubmitEventParameters, Input>;
 
+  /**
+   * Parameters of the Input#suggest event.
+   */
   export interface Input$SuggestEventParameters {
     /**
      * The current value which has been typed in the input.
@@ -43061,8 +43655,14 @@ declare module "sap/m/Input" {
     suggestionColumns?: ListBase;
   }
 
+  /**
+   * Event object of the Input#suggest event.
+   */
   export type Input$SuggestEvent = Event<Input$SuggestEventParameters, Input>;
 
+  /**
+   * Parameters of the Input#suggestionItemSelected event.
+   */
   export interface Input$SuggestionItemSelectedEventParameters {
     /**
      * This is the item selected in the suggestion popup for one and two-value suggestions. For tabular suggestions,
@@ -43080,11 +43680,17 @@ declare module "sap/m/Input" {
     selectedRow?: ColumnListItem;
   }
 
+  /**
+   * Event object of the Input#suggestionItemSelected event.
+   */
   export type Input$SuggestionItemSelectedEvent = Event<
     Input$SuggestionItemSelectedEventParameters,
     Input
   >;
 
+  /**
+   * Parameters of the Input#valueHelpRequest event.
+   */
   export interface Input$ValueHelpRequestEventParameters {
     /**
      * The event parameter is set to true, when the button at the end of the suggestion table is clicked, otherwise
@@ -43094,6 +43700,9 @@ declare module "sap/m/Input" {
     fromSuggestions?: boolean;
   }
 
+  /**
+   * Event object of the Input#valueHelpRequest event.
+   */
   export type Input$ValueHelpRequestEvent = Event<
     Input$ValueHelpRequestEventParameters,
     Input
@@ -43638,6 +44247,14 @@ declare module "sap/m/InputBase" {
      */
     isComposingCharacter(): boolean;
     /**
+     * Indicates whether the control should use `sap.m.Dialog` or not.
+     *
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
+     *
+     * @returns Boolean.
+     */
+    isMobileDevice(): boolean;
+    /**
      * Handles the change event.
      *
      * @ui5-protected Do not call from applications (only from related classes in the framework)
@@ -44030,7 +44647,9 @@ declare module "sap/m/InputBase" {
       sValue: string
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the InputBase constructor.
+   */
   export interface $InputBaseSettings extends $ControlSettings {
     /**
      * Defines the value of the control.
@@ -44150,6 +44769,9 @@ declare module "sap/m/InputBase" {
     change?: (oEvent: InputBase$ChangeEvent) => void;
   }
 
+  /**
+   * Parameters of the InputBase#change event.
+   */
   export interface InputBase$ChangeEventParameters {
     /**
      * The new `value` of the `control`.
@@ -44157,6 +44779,9 @@ declare module "sap/m/InputBase" {
     value?: string;
   }
 
+  /**
+   * Event object of the InputBase#change event.
+   */
   export type InputBase$ChangeEvent = Event<
     InputBase$ChangeEventParameters,
     InputBase
@@ -44287,7 +44912,8 @@ declare module "sap/m/InputBaseRenderer" {
      * Adds custom placeholder classes, if native placeholder is not used. To be overwritten by subclasses.
      * Note that this method should not be used anymore as native placeholder is used on all browsers
      *
-     * @deprecated (since 1.58.0)
+     * @deprecated (since 1.58.0) - This method should not be used anymore as native placeholder is used on
+     * all browsers.
      * @ui5-protected Do not call from applications (only from related classes in the framework)
      */
     addPlaceholderClasses(
@@ -44303,7 +44929,8 @@ declare module "sap/m/InputBaseRenderer" {
     /**
      * This method is reserved for derived classes to add extra styles for the placeholder, if rendered as label.
      *
-     * @deprecated (since 1.58.0)
+     * @deprecated (since 1.58.0) - This method should not be used anymore as native placeholder is used on
+     * all browsers.
      * @ui5-protected Do not call from applications (only from related classes in the framework)
      */
     addPlaceholderStyles(
@@ -44883,7 +45510,9 @@ declare module "sap/m/InputListItem" {
      */
     unbindContent(): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the InputListItem constructor.
+   */
   export interface $InputListItemSettings extends $ListItemBaseSettings {
     /**
      * Label of the list item
@@ -45836,7 +46465,9 @@ declare module "sap/m/Label" {
       sWrappingType?: WrappingType | keyof typeof WrappingType
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the Label constructor.
+   */
   export interface $LabelSettings extends $ControlSettings {
     /**
      * Sets the design of a Label to either Standard or Bold.
@@ -46204,7 +46835,9 @@ declare module "sap/m/LightBox" {
      */
     unbindImageContent(): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the LightBox constructor.
+   */
   export interface $LightBoxSettings extends $ControlSettings {
     /**
      * Aggregation which holds data about the image and its description. Although multiple LightBoxItems may
@@ -46389,7 +47022,9 @@ declare module "sap/m/LightBoxItem" {
       title: string
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the LightBoxItem constructor.
+   */
   export interface $LightBoxItemSettings extends $ElementSettings {
     /**
      * Source for the image. This property is mandatory. If not set the popup will not open.
@@ -47207,7 +47842,9 @@ declare module "sap/m/Link" {
       bWrapping?: boolean
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the Link constructor.
+   */
   export interface $LinkSettings extends $ControlSettings {
     /**
      * Defines the displayed link text.
@@ -47364,6 +48001,9 @@ declare module "sap/m/Link" {
     press?: (oEvent: Link$PressEvent) => void;
   }
 
+  /**
+   * Parameters of the Link#press event.
+   */
   export interface Link$PressEventParameters {
     /**
      * Indicates whether the CTRL key was pressed when the link was selected.
@@ -47378,6 +48018,9 @@ declare module "sap/m/Link" {
     metaKey?: boolean;
   }
 
+  /**
+   * Event object of the Link#press event.
+   */
   export type Link$PressEvent = Event<Link$PressEventParameters, Link>;
 }
 
@@ -47649,7 +48292,9 @@ declare module "sap/m/LinkTileContent" {
       sLinkText?: string
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the LinkTileContent constructor.
+   */
   export interface $LinkTileContentSettings extends $ElementSettings {
     /**
      * This property can be set by following options:
@@ -47684,6 +48329,9 @@ declare module "sap/m/LinkTileContent" {
     linkPress?: (oEvent: LinkTileContent$LinkPressEvent) => void;
   }
 
+  /**
+   * Parameters of the LinkTileContent#linkPress event.
+   */
   export interface LinkTileContent$LinkPressEventParameters {
     /**
      * Indicates whether the CTRL key was pressed when the link was selected.
@@ -47698,6 +48346,9 @@ declare module "sap/m/LinkTileContent" {
     metaKey?: boolean;
   }
 
+  /**
+   * Event object of the LinkTileContent#linkPress event.
+   */
   export type LinkTileContent$LinkPressEvent = Event<
     LinkTileContent$LinkPressEventParameters,
     LinkTileContent
@@ -47822,7 +48473,9 @@ declare module "sap/m/List" {
       sBackgroundDesign?: BackgroundDesign | keyof typeof BackgroundDesign
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the List constructor.
+   */
   export interface $ListSettings extends $ListBaseSettings {
     /**
      * Sets the background style of the list. Depending on the theme, you can change the state of the background
@@ -50082,7 +50735,9 @@ declare module "sap/m/ListBase" {
      */
     unbindItems(): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the ListBase constructor.
+   */
   export interface $ListBaseSettings extends $ControlSettings {
     /**
      * Defines the indentation of the container. Setting it to `true` indents the list.
@@ -50448,6 +51103,9 @@ declare module "sap/m/ListBase" {
     ) => void;
   }
 
+  /**
+   * Parameters of the ListBase#beforeOpenContextMenu event.
+   */
   export interface ListBase$BeforeOpenContextMenuEventParameters {
     /**
      * Item in which the context menu was opened.
@@ -50455,11 +51113,17 @@ declare module "sap/m/ListBase" {
     listItem?: ListItemBase;
   }
 
+  /**
+   * Event object of the ListBase#beforeOpenContextMenu event.
+   */
   export type ListBase$BeforeOpenContextMenuEvent = Event<
     ListBase$BeforeOpenContextMenuEventParameters,
     ListBase
   >;
 
+  /**
+   * Parameters of the ListBase#delete event.
+   */
   export interface ListBase$DeleteEventParameters {
     /**
      * The item which fired the delete event.
@@ -50467,11 +51131,19 @@ declare module "sap/m/ListBase" {
     listItem?: ListItemBase;
   }
 
+  /**
+   * Event object of the ListBase#delete event.
+   */
   export type ListBase$DeleteEvent = Event<
     ListBase$DeleteEventParameters,
     ListBase
   >;
 
+  /**
+   * Parameters of the ListBase#growingFinished event.
+   *
+   * @deprecated (since 1.16.3) - Instead, use "updateFinished" event.
+   */
   export interface ListBase$GrowingFinishedEventParameters {
     /**
      * Actual number of items.
@@ -50484,11 +51156,21 @@ declare module "sap/m/ListBase" {
     total?: int;
   }
 
+  /**
+   * Event object of the ListBase#growingFinished event.
+   *
+   * @deprecated (since 1.16.3) - Instead, use "updateFinished" event.
+   */
   export type ListBase$GrowingFinishedEvent = Event<
     ListBase$GrowingFinishedEventParameters,
     ListBase
   >;
 
+  /**
+   * Parameters of the ListBase#growingStarted event.
+   *
+   * @deprecated (since 1.16.3) - Instead, use `updateStarted` event with listening `changeReason`.
+   */
   export interface ListBase$GrowingStartedEventParameters {
     /**
      * Actual number of items.
@@ -50501,11 +51183,19 @@ declare module "sap/m/ListBase" {
     total?: int;
   }
 
+  /**
+   * Event object of the ListBase#growingStarted event.
+   *
+   * @deprecated (since 1.16.3) - Instead, use `updateStarted` event with listening `changeReason`.
+   */
   export type ListBase$GrowingStartedEvent = Event<
     ListBase$GrowingStartedEventParameters,
     ListBase
   >;
 
+  /**
+   * Parameters of the ListBase#itemPress event.
+   */
   export interface ListBase$ItemPressEventParameters {
     /**
      * The item which fired the pressed event.
@@ -50518,11 +51208,19 @@ declare module "sap/m/ListBase" {
     srcControl?: Control;
   }
 
+  /**
+   * Event object of the ListBase#itemPress event.
+   */
   export type ListBase$ItemPressEvent = Event<
     ListBase$ItemPressEventParameters,
     ListBase
   >;
 
+  /**
+   * Parameters of the ListBase#select event.
+   *
+   * @deprecated (since 1.16) - Use the `selectionChange` event instead.
+   */
   export interface ListBase$SelectEventParameters {
     /**
      * The item which fired the select event.
@@ -50530,11 +51228,19 @@ declare module "sap/m/ListBase" {
     listItem?: ListItemBase;
   }
 
+  /**
+   * Event object of the ListBase#select event.
+   *
+   * @deprecated (since 1.16) - Use the `selectionChange` event instead.
+   */
   export type ListBase$SelectEvent = Event<
     ListBase$SelectEventParameters,
     ListBase
   >;
 
+  /**
+   * Parameters of the ListBase#selectionChange event.
+   */
   export interface ListBase$SelectionChangeEventParameters {
     /**
      * The item whose selection has changed. In `MultiSelect` mode, only the up-most selected item is returned.
@@ -50558,11 +51264,17 @@ declare module "sap/m/ListBase" {
     selectAll?: boolean;
   }
 
+  /**
+   * Event object of the ListBase#selectionChange event.
+   */
   export type ListBase$SelectionChangeEvent = Event<
     ListBase$SelectionChangeEventParameters,
     ListBase
   >;
 
+  /**
+   * Parameters of the ListBase#swipe event.
+   */
   export interface ListBase$SwipeEventParameters {
     /**
      * The item which fired the swipe.
@@ -50587,11 +51299,17 @@ declare module "sap/m/ListBase" {
     swipeDirection?: SwipeDirection | keyof typeof SwipeDirection;
   }
 
+  /**
+   * Event object of the ListBase#swipe event.
+   */
   export type ListBase$SwipeEvent = Event<
     ListBase$SwipeEventParameters,
     ListBase
   >;
 
+  /**
+   * Parameters of the ListBase#updateFinished event.
+   */
   export interface ListBase$UpdateFinishedEventParameters {
     /**
      * The reason of the update, e.g. Binding, Filter, Sort, Growing, Change, Refresh, Context.
@@ -50609,11 +51327,17 @@ declare module "sap/m/ListBase" {
     total?: int;
   }
 
+  /**
+   * Event object of the ListBase#updateFinished event.
+   */
   export type ListBase$UpdateFinishedEvent = Event<
     ListBase$UpdateFinishedEventParameters,
     ListBase
   >;
 
+  /**
+   * Parameters of the ListBase#updateStarted event.
+   */
   export interface ListBase$UpdateStartedEventParameters {
     /**
      * The reason of the update, e.g. Binding, Filter, Sort, Growing, Change, Refresh, Context.
@@ -50631,6 +51355,9 @@ declare module "sap/m/ListBase" {
     total?: int;
   }
 
+  /**
+   * Event object of the ListBase#updateStarted event.
+   */
   export type ListBase$UpdateStartedEvent = Event<
     ListBase$UpdateStartedEventParameters,
     ListBase
@@ -51378,7 +52105,9 @@ declare module "sap/m/ListItemBase" {
       bVisible?: boolean
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the ListItemBase constructor.
+   */
   export interface $ListItemBaseSettings extends $ControlSettings {
     /**
      * Defines the visual indication and behavior of the list items, e.g. `Active`, `Navigation`, `Detail`.
@@ -51479,29 +52208,61 @@ declare module "sap/m/ListItemBase" {
     detailPress?: (oEvent: Event) => void;
   }
 
+  /**
+   * Parameters of the ListItemBase#detailPress event.
+   */
   export interface ListItemBase$DetailPressEventParameters {}
 
+  /**
+   * Event object of the ListItemBase#detailPress event.
+   */
   export type ListItemBase$DetailPressEvent = Event<
     ListItemBase$DetailPressEventParameters,
     ListItemBase
   >;
 
+  /**
+   * Parameters of the ListItemBase#detailTap event.
+   *
+   * @deprecated (since 1.20.0) - Instead, use `detailPress` event.
+   */
   export interface ListItemBase$DetailTapEventParameters {}
 
+  /**
+   * Event object of the ListItemBase#detailTap event.
+   *
+   * @deprecated (since 1.20.0) - Instead, use `detailPress` event.
+   */
   export type ListItemBase$DetailTapEvent = Event<
     ListItemBase$DetailTapEventParameters,
     ListItemBase
   >;
 
+  /**
+   * Parameters of the ListItemBase#press event.
+   */
   export interface ListItemBase$PressEventParameters {}
 
+  /**
+   * Event object of the ListItemBase#press event.
+   */
   export type ListItemBase$PressEvent = Event<
     ListItemBase$PressEventParameters,
     ListItemBase
   >;
 
+  /**
+   * Parameters of the ListItemBase#tap event.
+   *
+   * @deprecated (since 1.20.0) - Instead, use `press` event.
+   */
   export interface ListItemBase$TapEventParameters {}
 
+  /**
+   * Event object of the ListItemBase#tap event.
+   *
+   * @deprecated (since 1.20.0) - Instead, use `press` event.
+   */
   export type ListItemBase$TapEvent = Event<
     ListItemBase$TapEventParameters,
     ListItemBase
@@ -51872,7 +52633,9 @@ declare module "sap/m/MaskInput" {
       bShowClearIcon?: boolean
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the MaskInput constructor.
+   */
   export interface $MaskInputSettings extends $InputBaseSettings {
     /**
      * Defines a placeholder symbol. Shown at the position where there is no user input yet.
@@ -51919,6 +52682,9 @@ declare module "sap/m/MaskInput" {
     liveChange?: (oEvent: MaskInput$LiveChangeEvent) => void;
   }
 
+  /**
+   * Parameters of the MaskInput#liveChange event.
+   */
   export interface MaskInput$LiveChangeEventParameters {
     /**
      * The current value of the input, after a live change event.
@@ -51931,6 +52697,9 @@ declare module "sap/m/MaskInput" {
     previousValue?: string;
   }
 
+  /**
+   * Event object of the MaskInput#liveChange event.
+   */
   export type MaskInput$LiveChangeEvent = Event<
     MaskInput$LiveChangeEventParameters,
     MaskInput
@@ -52072,7 +52841,9 @@ declare module "sap/m/MaskInputRule" {
       sRegex?: string
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the MaskInputRule constructor.
+   */
   export interface $MaskInputRuleSettings extends $ElementSettings {
     /**
      * Defines the symbol used in the mask format which will accept a certain range of characters.
@@ -52510,7 +53281,9 @@ declare module "sap/m/Menu" {
      */
     unbindItems(): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the Menu constructor.
+   */
   export interface $MenuSettings extends $ControlSettings {
     /**
      * Defines the `Menu` title.
@@ -52533,10 +53306,19 @@ declare module "sap/m/Menu" {
     closed?: (oEvent: Event) => void;
   }
 
+  /**
+   * Parameters of the Menu#closed event.
+   */
   export interface Menu$ClosedEventParameters {}
 
+  /**
+   * Event object of the Menu#closed event.
+   */
   export type Menu$ClosedEvent = Event<Menu$ClosedEventParameters, Menu>;
 
+  /**
+   * Parameters of the Menu#itemSelected event.
+   */
   export interface Menu$ItemSelectedEventParameters {
     /**
      * The `MenuItem` which was selected.
@@ -52544,6 +53326,9 @@ declare module "sap/m/Menu" {
     item?: MenuItem;
   }
 
+  /**
+   * Event object of the Menu#itemSelected event.
+   */
   export type Menu$ItemSelectedEvent = Event<
     Menu$ItemSelectedEventParameters,
     Menu
@@ -53273,7 +54058,9 @@ declare module "sap/m/MenuButton" {
       sWidth?: CSSSize
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the MenuButton constructor.
+   */
   export interface $MenuButtonSettings extends $ControlSettings {
     /**
      * Defines the text of the `MenuButton`.
@@ -53392,15 +54179,27 @@ declare module "sap/m/MenuButton" {
     beforeMenuOpen?: (oEvent: Event) => void;
   }
 
+  /**
+   * Parameters of the MenuButton#beforeMenuOpen event.
+   */
   export interface MenuButton$BeforeMenuOpenEventParameters {}
 
+  /**
+   * Event object of the MenuButton#beforeMenuOpen event.
+   */
   export type MenuButton$BeforeMenuOpenEvent = Event<
     MenuButton$BeforeMenuOpenEventParameters,
     MenuButton
   >;
 
+  /**
+   * Parameters of the MenuButton#defaultAction event.
+   */
   export interface MenuButton$DefaultActionEventParameters {}
 
+  /**
+   * Event object of the MenuButton#defaultAction event.
+   */
   export type MenuButton$DefaultActionEvent = Event<
     MenuButton$DefaultActionEventParameters,
     MenuButton
@@ -53777,6 +54576,20 @@ declare module "sap/m/MenuItem" {
      */
     getItems(): MenuItem[];
     /**
+     * Gets current value of property {@link #getShortcutText shortcutText}.
+     *
+     * Defines the shortcut text that should be displayed on the menu item on non-mobile devices. **Note:**
+     * The text is only displayed and set as а value of the `aria-keyshortcuts` attribute. There is no built-in
+     * functionality that selects the item when the corresponding shortcut is pressed. This should be implemented
+     * by the application developer.
+     *
+     * Default value is `empty string`.
+     *
+     *
+     * @returns Value of property `shortcutText`
+     */
+    getShortcutText(): string;
+    /**
      * Gets current value of property {@link #getStartsSection startsSection}.
      *
      * Defines whether a visual separator should be rendered before the item. **Note:** If an item is invisible
@@ -53869,6 +54682,27 @@ declare module "sap/m/MenuItem" {
       sIcon?: string
     ): this;
     /**
+     * Sets a new value for property {@link #getShortcutText shortcutText}.
+     *
+     * Defines the shortcut text that should be displayed on the menu item on non-mobile devices. **Note:**
+     * The text is only displayed and set as а value of the `aria-keyshortcuts` attribute. There is no built-in
+     * functionality that selects the item when the corresponding shortcut is pressed. This should be implemented
+     * by the application developer.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `empty string`.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setShortcutText(
+      /**
+       * New value for property `shortcutText`
+       */
+      sShortcutText?: string
+    ): this;
+    /**
      * Sets a new value for property {@link #getStartsSection startsSection}.
      *
      * Defines whether a visual separator should be rendered before the item. **Note:** If an item is invisible
@@ -53914,7 +54748,9 @@ declare module "sap/m/MenuItem" {
      */
     unbindItems(): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the MenuItem constructor.
+   */
   export interface $MenuItemSettings extends $ItemSettings {
     /**
      * Defines the icon, which belongs to the item. This can be a URI to an image or an icon font URI.
@@ -53926,6 +54762,14 @@ declare module "sap/m/MenuItem" {
      * instead of the real item.
      */
     visible?: boolean | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * Defines the shortcut text that should be displayed on the menu item on non-mobile devices. **Note:**
+     * The text is only displayed and set as а value of the `aria-keyshortcuts` attribute. There is no built-in
+     * functionality that selects the item when the corresponding shortcut is pressed. This should be implemented
+     * by the application developer.
+     */
+    shortcutText?: string | PropertyBindingInfo;
 
     /**
      * Defines whether a visual separator should be rendered before the item. **Note:** If an item is invisible
@@ -53954,6 +54798,9 @@ declare module "sap/m/MenuItem" {
     aggregationChanged?: (oEvent: MenuItem$AggregationChangedEvent) => void;
   }
 
+  /**
+   * Parameters of the MenuItem#aggregationChanged event.
+   */
   export interface MenuItem$AggregationChangedEventParameters {
     /**
      * The aggregation name of the changed aggregation.
@@ -53971,18 +54818,30 @@ declare module "sap/m/MenuItem" {
     methodParams?: object;
   }
 
+  /**
+   * Event object of the MenuItem#aggregationChanged event.
+   */
   export type MenuItem$AggregationChangedEvent = Event<
     MenuItem$AggregationChangedEventParameters,
     MenuItem
   >;
 
+  /**
+   * Parameters of the MenuItem#press event.
+   */
   export interface MenuItem$PressEventParameters {}
 
+  /**
+   * Event object of the MenuItem#press event.
+   */
   export type MenuItem$PressEvent = Event<
     MenuItem$PressEventParameters,
     MenuItem
   >;
 
+  /**
+   * Parameters of the MenuItem#propertyChanged event.
+   */
   export interface MenuItem$PropertyChangedEventParameters {
     /**
      * The property name to be changed.
@@ -53995,6 +54854,9 @@ declare module "sap/m/MenuItem" {
     propertyValue?: any;
   }
 
+  /**
+   * Event object of the MenuItem#propertyChanged event.
+   */
   export type MenuItem$PropertyChangedEvent = Event<
     MenuItem$PropertyChangedEventParameters,
     MenuItem
@@ -55334,7 +56196,9 @@ declare module "sap/m/MessageItem" {
       sType: MessageType
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the MessageItem constructor.
+   */
   export interface $MessageItemSettings extends $ItemSettings {
     /**
      * Specifies the type of the message
@@ -56088,7 +56952,11 @@ declare module "sap/m/MessagePage" {
       sTitleLevel?: TitleLevel | keyof typeof TitleLevel
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the MessagePage constructor.
+   *
+   * @deprecated (since 1.112) - Use the {@link sap.m.IllustratedMessage} instead.
+   */
   export interface $MessagePageSettings extends $ControlSettings {
     /**
      * Determines the main text displayed on the MessagePage.
@@ -56200,8 +57068,14 @@ declare module "sap/m/MessagePage" {
     navButtonPress?: (oEvent: Event) => void;
   }
 
+  /**
+   * Parameters of the MessagePage#navButtonPress event.
+   */
   export interface MessagePage$NavButtonPressEventParameters {}
 
+  /**
+   * Event object of the MessagePage#navButtonPress event.
+   */
   export type MessagePage$NavButtonPressEvent = Event<
     MessagePage$NavButtonPressEventParameters,
     MessagePage
@@ -57366,7 +58240,9 @@ declare module "sap/m/MessagePopover" {
       oControl: Control
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the MessagePopover constructor.
+   */
   export interface $MessagePopoverSettings extends $ControlSettings {
     /**
      * Callback function for resolving a promise after description has been asynchronously loaded inside this
@@ -57466,6 +58342,9 @@ declare module "sap/m/MessagePopover" {
     activeTitlePress?: (oEvent: MessagePopover$ActiveTitlePressEvent) => void;
   }
 
+  /**
+   * Parameters of the MessagePopover#activeTitlePress event.
+   */
   export interface MessagePopover$ActiveTitlePressEventParameters {
     /**
      * Refers to the message item that contains the activeTitle.
@@ -57473,11 +58352,17 @@ declare module "sap/m/MessagePopover" {
     item?: MessageItem;
   }
 
+  /**
+   * Event object of the MessagePopover#activeTitlePress event.
+   */
   export type MessagePopover$ActiveTitlePressEvent = Event<
     MessagePopover$ActiveTitlePressEventParameters,
     MessagePopover
   >;
 
+  /**
+   * Parameters of the MessagePopover#afterClose event.
+   */
   export interface MessagePopover$AfterCloseEventParameters {
     /**
      * Refers to the control that opens the popover.
@@ -57485,11 +58370,17 @@ declare module "sap/m/MessagePopover" {
     openBy?: Control;
   }
 
+  /**
+   * Event object of the MessagePopover#afterClose event.
+   */
   export type MessagePopover$AfterCloseEvent = Event<
     MessagePopover$AfterCloseEventParameters,
     MessagePopover
   >;
 
+  /**
+   * Parameters of the MessagePopover#afterOpen event.
+   */
   export interface MessagePopover$AfterOpenEventParameters {
     /**
      * Refers to the control that opens the popover.
@@ -57497,11 +58388,17 @@ declare module "sap/m/MessagePopover" {
     openBy?: Control;
   }
 
+  /**
+   * Event object of the MessagePopover#afterOpen event.
+   */
   export type MessagePopover$AfterOpenEvent = Event<
     MessagePopover$AfterOpenEventParameters,
     MessagePopover
   >;
 
+  /**
+   * Parameters of the MessagePopover#beforeClose event.
+   */
   export interface MessagePopover$BeforeCloseEventParameters {
     /**
      * Refers to the control that opens the popover. See {@link sap.ui.core.MessageType} enum values for types.
@@ -57509,11 +58406,17 @@ declare module "sap/m/MessagePopover" {
     openBy?: Control;
   }
 
+  /**
+   * Event object of the MessagePopover#beforeClose event.
+   */
   export type MessagePopover$BeforeCloseEvent = Event<
     MessagePopover$BeforeCloseEventParameters,
     MessagePopover
   >;
 
+  /**
+   * Parameters of the MessagePopover#beforeOpen event.
+   */
   export interface MessagePopover$BeforeOpenEventParameters {
     /**
      * Refers to the control that opens the popover.
@@ -57521,11 +58424,17 @@ declare module "sap/m/MessagePopover" {
     openBy?: Control;
   }
 
+  /**
+   * Event object of the MessagePopover#beforeOpen event.
+   */
   export type MessagePopover$BeforeOpenEvent = Event<
     MessagePopover$BeforeOpenEventParameters,
     MessagePopover
   >;
 
+  /**
+   * Parameters of the MessagePopover#itemSelect event.
+   */
   export interface MessagePopover$ItemSelectEventParameters {
     /**
      * Refers to the `MessagePopover` item that is being presented.
@@ -57538,11 +58447,17 @@ declare module "sap/m/MessagePopover" {
     messageTypeFilter?: MessageType;
   }
 
+  /**
+   * Event object of the MessagePopover#itemSelect event.
+   */
   export type MessagePopover$ItemSelectEvent = Event<
     MessagePopover$ItemSelectEventParameters,
     MessagePopover
   >;
 
+  /**
+   * Parameters of the MessagePopover#listSelect event.
+   */
   export interface MessagePopover$ListSelectEventParameters {
     /**
      * This parameter refers to the type of messages being shown.
@@ -57550,20 +58465,35 @@ declare module "sap/m/MessagePopover" {
     messageTypeFilter?: MessageType;
   }
 
+  /**
+   * Event object of the MessagePopover#listSelect event.
+   */
   export type MessagePopover$ListSelectEvent = Event<
     MessagePopover$ListSelectEventParameters,
     MessagePopover
   >;
 
+  /**
+   * Parameters of the MessagePopover#longtextLoaded event.
+   */
   export interface MessagePopover$LongtextLoadedEventParameters {}
 
+  /**
+   * Event object of the MessagePopover#longtextLoaded event.
+   */
   export type MessagePopover$LongtextLoadedEvent = Event<
     MessagePopover$LongtextLoadedEventParameters,
     MessagePopover
   >;
 
+  /**
+   * Parameters of the MessagePopover#urlValidated event.
+   */
   export interface MessagePopover$UrlValidatedEventParameters {}
 
+  /**
+   * Event object of the MessagePopover#urlValidated event.
+   */
   export type MessagePopover$UrlValidatedEvent = Event<
     MessagePopover$UrlValidatedEventParameters,
     MessagePopover
@@ -57640,7 +58570,11 @@ declare module "sap/m/MessagePopoverItem" {
      */
     static getMetadata(): ElementMetadata;
   }
-
+  /**
+   * Describes the settings that can be provided to the MessagePopoverItem constructor.
+   *
+   * @deprecated (since 1.46) - use MessageItem instead
+   */
   export interface $MessagePopoverItemSettings extends $MessageItemSettings {}
 }
 
@@ -58055,7 +58989,9 @@ declare module "sap/m/MessageStrip" {
       sType?: MessageType
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the MessageStrip constructor.
+   */
   export interface $MessageStripSettings extends $ControlSettings {
     /**
      * Determines the text of the message.
@@ -58112,8 +59048,14 @@ declare module "sap/m/MessageStrip" {
     close?: (oEvent: Event) => void;
   }
 
+  /**
+   * Parameters of the MessageStrip#close event.
+   */
   export interface MessageStrip$CloseEventParameters {}
 
+  /**
+   * Event object of the MessageStrip#close event.
+   */
   export type MessageStrip$CloseEvent = Event<
     MessageStrip$CloseEventParameters,
     MessageStrip
@@ -59088,7 +60030,9 @@ declare module "sap/m/MessageView" {
       bShowDetailsPageHeader?: boolean
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the MessageView constructor.
+   */
   export interface $MessageViewSettings extends $ControlSettings {
     /**
      * Callback function for resolving a promise after description has been asynchronously loaded inside this
@@ -59162,6 +60106,9 @@ declare module "sap/m/MessageView" {
     activeTitlePress?: (oEvent: MessageView$ActiveTitlePressEvent) => void;
   }
 
+  /**
+   * Parameters of the MessageView#activeTitlePress event.
+   */
   export interface MessageView$ActiveTitlePressEventParameters {
     /**
      * Refers to the message item that contains the activeTitle.
@@ -59169,11 +60116,19 @@ declare module "sap/m/MessageView" {
     item?: MessageItem;
   }
 
+  /**
+   * Event object of the MessageView#activeTitlePress event.
+   */
   export type MessageView$ActiveTitlePressEvent = Event<
     MessageView$ActiveTitlePressEventParameters,
     MessageView
   >;
 
+  /**
+   * Parameters of the MessageView#afterOpen event.
+   *
+   * @deprecated (since 1.72) - Use the appropriate event from the wrapper control, instead.
+   */
   export interface MessageView$AfterOpenEventParameters {
     /**
      * This refers to the control which opens the popover.
@@ -59181,11 +60136,19 @@ declare module "sap/m/MessageView" {
     openBy?: Control;
   }
 
+  /**
+   * Event object of the MessageView#afterOpen event.
+   *
+   * @deprecated (since 1.72) - Use the appropriate event from the wrapper control, instead.
+   */
   export type MessageView$AfterOpenEvent = Event<
     MessageView$AfterOpenEventParameters,
     MessageView
   >;
 
+  /**
+   * Parameters of the MessageView#itemSelect event.
+   */
   export interface MessageView$ItemSelectEventParameters {
     /**
      * Refers to the message item that is being presented.
@@ -59198,11 +60161,17 @@ declare module "sap/m/MessageView" {
     messageTypeFilter?: MessageType;
   }
 
+  /**
+   * Event object of the MessageView#itemSelect event.
+   */
   export type MessageView$ItemSelectEvent = Event<
     MessageView$ItemSelectEventParameters,
     MessageView
   >;
 
+  /**
+   * Parameters of the MessageView#listSelect event.
+   */
   export interface MessageView$ListSelectEventParameters {
     /**
      * This parameter refers to the type of messages being shown.
@@ -59210,20 +60179,35 @@ declare module "sap/m/MessageView" {
     messageTypeFilter?: MessageType;
   }
 
+  /**
+   * Event object of the MessageView#listSelect event.
+   */
   export type MessageView$ListSelectEvent = Event<
     MessageView$ListSelectEventParameters,
     MessageView
   >;
 
+  /**
+   * Parameters of the MessageView#longtextLoaded event.
+   */
   export interface MessageView$LongtextLoadedEventParameters {}
 
+  /**
+   * Event object of the MessageView#longtextLoaded event.
+   */
   export type MessageView$LongtextLoadedEvent = Event<
     MessageView$LongtextLoadedEventParameters,
     MessageView
   >;
 
+  /**
+   * Parameters of the MessageView#urlValidated event.
+   */
   export interface MessageView$UrlValidatedEventParameters {}
 
+  /**
+   * Event object of the MessageView#urlValidated event.
+   */
   export type MessageView$UrlValidatedEvent = Event<
     MessageView$UrlValidatedEventParameters,
     MessageView
@@ -59749,7 +60733,9 @@ declare module "sap/m/MultiComboBox" {
       bForceListSync?: boolean
     ): Dialog | Popover;
   }
-
+  /**
+   * Describes the settings that can be provided to the MultiComboBox constructor.
+   */
   export interface $MultiComboBoxSettings extends $ComboBoxBaseSettings {
     /**
      * Keys of the selected items. If the key has no corresponding item, no changes will apply. If duplicate
@@ -59779,6 +60765,9 @@ declare module "sap/m/MultiComboBox" {
     selectionFinish?: (oEvent: MultiComboBox$SelectionFinishEvent) => void;
   }
 
+  /**
+   * Parameters of the MultiComboBox#selectionChange event.
+   */
   export interface MultiComboBox$SelectionChangeEventParameters {
     /**
      * Item which selection is changed
@@ -59801,11 +60790,17 @@ declare module "sap/m/MultiComboBox" {
     selectAll?: boolean;
   }
 
+  /**
+   * Event object of the MultiComboBox#selectionChange event.
+   */
   export type MultiComboBox$SelectionChangeEvent = Event<
     MultiComboBox$SelectionChangeEventParameters,
     MultiComboBox
   >;
 
+  /**
+   * Parameters of the MultiComboBox#selectionFinish event.
+   */
   export interface MultiComboBox$SelectionFinishEventParameters {
     /**
      * The selected items which are selected after list box has been closed.
@@ -59813,6 +60808,9 @@ declare module "sap/m/MultiComboBox" {
     selectedItems?: Item[];
   }
 
+  /**
+   * Event object of the MultiComboBox#selectionFinish event.
+   */
   export type MultiComboBox$SelectionFinishEvent = Event<
     MultiComboBox$SelectionFinishEventParameters,
     MultiComboBox
@@ -60523,7 +61521,9 @@ declare module "sap/m/MultiInput" {
       sNewValue: string
     ): void;
   }
-
+  /**
+   * Describes the settings that can be provided to the MultiInput constructor.
+   */
   export interface $MultiInputSettings extends $InputSettings {
     /**
      * If set to true, the MultiInput will be displayed in multi-line display mode. In multi-line display mode,
@@ -60571,6 +61571,11 @@ declare module "sap/m/MultiInput" {
     tokenUpdate?: (oEvent: MultiInput$TokenUpdateEvent) => void;
   }
 
+  /**
+   * Parameters of the MultiInput#tokenChange event.
+   *
+   * @deprecated (since 1.46) - Please use the new event tokenUpdate.
+   */
   export interface MultiInput$TokenChangeEventParameters {
     /**
      * Type of tokenChange event. There are four TokenChange types: "added", "removed", "removedAll", "tokensChanged".
@@ -60601,11 +61606,19 @@ declare module "sap/m/MultiInput" {
     removedTokens?: Token[];
   }
 
+  /**
+   * Event object of the MultiInput#tokenChange event.
+   *
+   * @deprecated (since 1.46) - Please use the new event tokenUpdate.
+   */
   export type MultiInput$TokenChangeEvent = Event<
     MultiInput$TokenChangeEventParameters,
     MultiInput
   >;
 
+  /**
+   * Parameters of the MultiInput#tokenUpdate event.
+   */
   export interface MultiInput$TokenUpdateEventParameters {
     /**
      * Type of tokenChange event. There are two TokenUpdate types: "added", "removed" Use sap.m.Tokenizer.TokenUpdateType.Added
@@ -60624,6 +61637,9 @@ declare module "sap/m/MultiInput" {
     removedTokens?: Token[];
   }
 
+  /**
+   * Event object of the MultiInput#tokenUpdate event.
+   */
   export type MultiInput$TokenUpdateEvent = Event<
     MultiInput$TokenUpdateEventParameters,
     MultiInput
@@ -61632,6 +62648,9 @@ declare module "sap/m/NavContainer" {
     __implements__sap_m_NavContainerChild: boolean;
   }
 
+  /**
+   * Describes the settings that can be provided to the NavContainer constructor.
+   */
   export interface $NavContainerSettings extends $ControlSettings {
     /**
      * Determines whether the initial focus is set automatically on first rendering and after navigating to
@@ -61727,6 +62746,9 @@ declare module "sap/m/NavContainer" {
     navigationFinished?: (oEvent: NavContainer$NavigationFinishedEvent) => void;
   }
 
+  /**
+   * Parameters of the NavContainer#afterNavigate event.
+   */
   export interface NavContainer$AfterNavigateEventParameters {
     /**
      * The page which had been shown before navigation.
@@ -61780,11 +62802,17 @@ declare module "sap/m/NavContainer" {
     direction?: string;
   }
 
+  /**
+   * Event object of the NavContainer#afterNavigate event.
+   */
   export type NavContainer$AfterNavigateEvent = Event<
     NavContainer$AfterNavigateEventParameters,
     NavContainer
   >;
 
+  /**
+   * Parameters of the NavContainer#navigate event.
+   */
   export interface NavContainer$NavigateEventParameters {
     /**
      * The page which was shown before the current navigation.
@@ -61838,11 +62866,17 @@ declare module "sap/m/NavContainer" {
     direction?: string;
   }
 
+  /**
+   * Event object of the NavContainer#navigate event.
+   */
   export type NavContainer$NavigateEvent = Event<
     NavContainer$NavigateEventParameters,
     NavContainer
   >;
 
+  /**
+   * Parameters of the NavContainer#navigationFinished event.
+   */
   export interface NavContainer$NavigationFinishedEventParameters {
     /**
      * The page which had been shown before navigation.
@@ -61896,6 +62930,9 @@ declare module "sap/m/NavContainer" {
     direction?: string;
   }
 
+  /**
+   * Event object of the NavContainer#navigationFinished event.
+   */
   export type NavContainer$NavigationFinishedEvent = Event<
     NavContainer$NavigationFinishedEventParameters,
     NavContainer
@@ -62143,7 +63180,9 @@ declare module "sap/m/NewsContent" {
       sSubheader?: string
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the NewsContent constructor.
+   */
   export interface $NewsContentSettings extends $ControlSettings {
     /**
      * Updates the size of the chart. If not set then the default size is applied based on the device tile.
@@ -62169,8 +63208,14 @@ declare module "sap/m/NewsContent" {
     press?: (oEvent: Event) => void;
   }
 
+  /**
+   * Parameters of the NewsContent#press event.
+   */
   export interface NewsContent$PressEventParameters {}
 
+  /**
+   * Event object of the NewsContent#press event.
+   */
   export type NewsContent$PressEvent = Event<
     NewsContent$PressEventParameters,
     NewsContent
@@ -62257,7 +63302,9 @@ declare module "sap/m/NotificationList" {
      */
     static getMetadata(): ElementMetadata;
   }
-
+  /**
+   * Describes the settings that can be provided to the NotificationList constructor.
+   */
   export interface $NotificationListSettings extends $ListBaseSettings {}
 }
 
@@ -62475,6 +63522,7 @@ declare module "sap/m/NotificationListBase" {
      *
      * Default value is `empty string`.
      *
+     * @deprecated (since 1.123) - This property is available directly on {@link sap.m.NotificationListItem}.
      *
      * @returns Value of property `authorName`
      */
@@ -62484,6 +63532,7 @@ declare module "sap/m/NotificationListBase" {
      *
      * Determines the URL of the notification author picture.
      *
+     * @deprecated (since 1.123) - This property is available directly on {@link sap.m.NotificationListItem}.
      *
      * @returns Value of property `authorPicture`
      */
@@ -62501,6 +63550,7 @@ declare module "sap/m/NotificationListBase" {
      *
      * Default value is `empty string`.
      *
+     * @deprecated (since 1.123) - this property is available directly on {@link sap.m.NotificationListItem}.
      *
      * @returns Value of property `datetime`
      */
@@ -62612,6 +63662,7 @@ declare module "sap/m/NotificationListBase" {
      *
      * Default value is `empty string`.
      *
+     * @deprecated (since 1.123) - This property is available directly on {@link sap.m.NotificationListItem}.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -62628,6 +63679,7 @@ declare module "sap/m/NotificationListBase" {
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
+     * @deprecated (since 1.123) - This property is available directly on {@link sap.m.NotificationListItem}.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -62646,6 +63698,7 @@ declare module "sap/m/NotificationListBase" {
      *
      * Default value is `empty string`.
      *
+     * @deprecated (since 1.123) - this property is available directly on {@link sap.m.NotificationListItem}.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -62730,7 +63783,9 @@ declare module "sap/m/NotificationListBase" {
       sTitle?: string
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the NotificationListBase constructor.
+   */
   export interface $NotificationListBaseSettings extends $ListItemBaseSettings {
     /**
      * Determines the priority of the Notification.
@@ -62747,6 +63802,8 @@ declare module "sap/m/NotificationListBase" {
 
     /**
      * The time stamp of the Notification.
+     *
+     * @deprecated (since 1.123) - this property is available directly on {@link sap.m.NotificationListItem}.
      */
     datetime?: string | PropertyBindingInfo;
 
@@ -62764,11 +63821,15 @@ declare module "sap/m/NotificationListBase" {
 
     /**
      * Determines the notification author name.
+     *
+     * @deprecated (since 1.123) - This property is available directly on {@link sap.m.NotificationListItem}.
      */
     authorName?: string | PropertyBindingInfo;
 
     /**
      * Determines the URL of the notification author picture.
+     *
+     * @deprecated (since 1.123) - This property is available directly on {@link sap.m.NotificationListItem}.
      */
     authorPicture?: URI | PropertyBindingInfo | `{${string}}`;
 
@@ -62784,8 +63845,14 @@ declare module "sap/m/NotificationListBase" {
     close?: (oEvent: Event) => void;
   }
 
+  /**
+   * Parameters of the NotificationListBase#close event.
+   */
   export interface NotificationListBase$CloseEventParameters {}
 
+  /**
+   * Event object of the NotificationListBase#close event.
+   */
   export type NotificationListBase$CloseEvent = Event<
     NotificationListBase$CloseEventParameters,
     NotificationListBase
@@ -62992,7 +64059,7 @@ declare module "sap/m/NotificationListGroup" {
      *
      * Default value is `empty string`.
      *
-     * @deprecated (since 1.73)
+     * @deprecated (since 1.73) - the concept has been discarded.
      *
      * @returns Value of property `authorName`
      */
@@ -63002,7 +64069,7 @@ declare module "sap/m/NotificationListGroup" {
      *
      * Determines the URL of the notification group's author picture.
      *
-     * @deprecated (since 1.73)
+     * @deprecated (since 1.73) - the concept has been discarded.
      *
      * @returns Value of property `authorPicture`
      */
@@ -63037,7 +64104,7 @@ declare module "sap/m/NotificationListGroup" {
      *
      * Default value is `empty string`.
      *
-     * @deprecated (since 1.73)
+     * @deprecated (since 1.73) - the concept has been discarded.
      *
      * @returns Value of property `datetime`
      */
@@ -63145,7 +64212,7 @@ declare module "sap/m/NotificationListGroup" {
      *
      * Default value is `empty string`.
      *
-     * @deprecated (since 1.73)
+     * @deprecated (since 1.73) - the concept has been discarded.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -63162,7 +64229,7 @@ declare module "sap/m/NotificationListGroup" {
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
-     * @deprecated (since 1.73)
+     * @deprecated (since 1.73) - the concept has been discarded.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -63218,7 +64285,7 @@ declare module "sap/m/NotificationListGroup" {
      *
      * Default value is `empty string`.
      *
-     * @deprecated (since 1.73)
+     * @deprecated (since 1.73) - the concept has been discarded.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -63286,7 +64353,9 @@ declare module "sap/m/NotificationListGroup" {
       bShowItemsCounter?: boolean
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the NotificationListGroup constructor.
+   */
   export interface $NotificationListGroupSettings
     extends $NotificationListBaseSettings {
     /**
@@ -63324,21 +64393,21 @@ declare module "sap/m/NotificationListGroup" {
     /**
      * Determines the notification group's author name.
      *
-     * @deprecated (since 1.73)
+     * @deprecated (since 1.73) - the concept has been discarded.
      */
     authorName?: string | PropertyBindingInfo;
 
     /**
      * Determines the URL of the notification group's author picture.
      *
-     * @deprecated (since 1.73)
+     * @deprecated (since 1.73) - the concept has been discarded.
      */
     authorPicture?: URI | PropertyBindingInfo | `{${string}}`;
 
     /**
      * Determines the due date of the NotificationListGroup.
      *
-     * @deprecated (since 1.73)
+     * @deprecated (since 1.73) - the concept has been discarded.
      */
     datetime?: string | PropertyBindingInfo;
 
@@ -63359,6 +64428,9 @@ declare module "sap/m/NotificationListGroup" {
     onCollapse?: (oEvent: NotificationListGroup$OnCollapseEvent) => void;
   }
 
+  /**
+   * Parameters of the NotificationListGroup#onCollapse event.
+   */
   export interface NotificationListGroup$OnCollapseEventParameters {
     /**
      * Indicates exact collapse direction
@@ -63366,6 +64438,9 @@ declare module "sap/m/NotificationListGroup" {
     collapsed?: boolean;
   }
 
+  /**
+   * Event object of the NotificationListGroup#onCollapse event.
+   */
   export type NotificationListGroup$OnCollapseEvent = Event<
     NotificationListGroup$OnCollapseEventParameters,
     NotificationListGroup
@@ -63379,6 +64454,8 @@ declare module "sap/m/NotificationListItem" {
   } from "sap/m/NotificationListBase";
 
   import AvatarColor from "sap/m/AvatarColor";
+
+  import { URI } from "sap/ui/core/library";
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
@@ -63491,6 +64568,37 @@ declare module "sap/m/NotificationListItem" {
      */
     getAuthorInitials(): string;
     /**
+     * Gets current value of property {@link #getAuthorName authorName}.
+     *
+     * Determines the notification author name.
+     *
+     * Default value is `empty string`.
+     *
+     *
+     * @returns Value of property `authorName`
+     */
+    getAuthorName(): string;
+    /**
+     * Gets current value of property {@link #getAuthorPicture authorPicture}.
+     *
+     * Determines the URL of the notification author picture.
+     *
+     *
+     * @returns Value of property `authorPicture`
+     */
+    getAuthorPicture(): URI;
+    /**
+     * Gets current value of property {@link #getDatetime datetime}.
+     *
+     * The time stamp of the notification.
+     *
+     * Default value is `empty string`.
+     *
+     *
+     * @returns Value of property `datetime`
+     */
+    getDatetime(): string;
+    /**
      * Gets current value of property {@link #getDescription description}.
      *
      * Determines the description of the NotificationListItem.
@@ -63569,6 +64677,58 @@ declare module "sap/m/NotificationListItem" {
       sAuthorInitials?: string
     ): this;
     /**
+     * Sets a new value for property {@link #getAuthorName authorName}.
+     *
+     * Determines the notification author name.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `empty string`.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setAuthorName(
+      /**
+       * New value for property `authorName`
+       */
+      sAuthorName?: string
+    ): this;
+    /**
+     * Sets a new value for property {@link #getAuthorPicture authorPicture}.
+     *
+     * Determines the URL of the notification author picture.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setAuthorPicture(
+      /**
+       * New value for property `authorPicture`
+       */
+      sAuthorPicture: URI
+    ): this;
+    /**
+     * Sets a new value for property {@link #getDatetime datetime}.
+     *
+     * The time stamp of the notification.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `empty string`.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setDatetime(
+      /**
+       * New value for property `datetime`
+       */
+      sDatetime?: string
+    ): this;
+    /**
      * Sets a new value for property {@link #getDescription description}.
      *
      * Determines the description of the NotificationListItem.
@@ -63636,7 +64796,9 @@ declare module "sap/m/NotificationListItem" {
       bTruncate?: boolean
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the NotificationListItem constructor.
+   */
   export interface $NotificationListItemSettings
     extends $NotificationListBaseSettings {
     /**
@@ -63670,6 +64832,21 @@ declare module "sap/m/NotificationListItem" {
       | (AvatarColor | keyof typeof AvatarColor)
       | PropertyBindingInfo
       | `{${string}}`;
+
+    /**
+     * Determines the notification author name.
+     */
+    authorName?: string | PropertyBindingInfo;
+
+    /**
+     * Determines the URL of the notification author picture.
+     */
+    authorPicture?: URI | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * The time stamp of the notification.
+     */
+    datetime?: string | PropertyBindingInfo;
 
     /**
      * The sap.m.MessageStrip control that holds the information about any error that may occur when pressing
@@ -64281,7 +65458,9 @@ declare module "sap/m/NumericContent" {
       bWithMargin?: boolean
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the NumericContent constructor.
+   */
   export interface $NumericContentSettings extends $ControlSettings {
     /**
      * If set to true, the change of the value will be animated.
@@ -64388,8 +65567,14 @@ declare module "sap/m/NumericContent" {
     press?: (oEvent: Event) => void;
   }
 
+  /**
+   * Parameters of the NumericContent#press event.
+   */
   export interface NumericContent$PressEventParameters {}
 
+  /**
+   * Event object of the NumericContent#press event.
+   */
   export type NumericContent$PressEvent = Event<
     NumericContent$PressEventParameters,
     NumericContent
@@ -64770,7 +65955,9 @@ declare module "sap/m/ObjectAttribute" {
       sTitle?: string
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the ObjectAttribute constructor.
+   */
   export interface $ObjectAttributeSettings extends $ControlSettings {
     /**
      * Defines the ObjectAttribute title.
@@ -64834,6 +66021,9 @@ declare module "sap/m/ObjectAttribute" {
     press?: (oEvent: ObjectAttribute$PressEvent) => void;
   }
 
+  /**
+   * Parameters of the ObjectAttribute#press event.
+   */
   export interface ObjectAttribute$PressEventParameters {
     /**
      * DOM reference of the ObjectAttribute's text to be used for positioning.
@@ -64841,6 +66031,9 @@ declare module "sap/m/ObjectAttribute" {
     domRef?: string;
   }
 
+  /**
+   * Event object of the ObjectAttribute#press event.
+   */
   export type ObjectAttribute$PressEvent = Event<
     ObjectAttribute$PressEventParameters,
     ObjectAttribute
@@ -66696,7 +67889,9 @@ declare module "sap/m/ObjectHeader" {
       sTitleTextDirection?: TextDirection | keyof typeof TextDirection
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the ObjectHeader constructor.
+   */
   export interface $ObjectHeaderSettings extends $ControlSettings {
     /**
      * Determines the title of the `ObjectHeader`.
@@ -67077,6 +68272,9 @@ declare module "sap/m/ObjectHeader" {
     titleSelectorPress?: (oEvent: ObjectHeader$TitleSelectorPressEvent) => void;
   }
 
+  /**
+   * Parameters of the ObjectHeader#iconPress event.
+   */
   export interface ObjectHeader$IconPressEventParameters {
     /**
      * Dom reference of the object header' icon to be used for positioning.
@@ -67084,11 +68282,17 @@ declare module "sap/m/ObjectHeader" {
     domRef?: object;
   }
 
+  /**
+   * Event object of the ObjectHeader#iconPress event.
+   */
   export type ObjectHeader$IconPressEvent = Event<
     ObjectHeader$IconPressEventParameters,
     ObjectHeader
   >;
 
+  /**
+   * Parameters of the ObjectHeader#introPress event.
+   */
   export interface ObjectHeader$IntroPressEventParameters {
     /**
      * Dom reference of the object header' intro to be used for positioning.
@@ -67096,11 +68300,17 @@ declare module "sap/m/ObjectHeader" {
     domRef?: object;
   }
 
+  /**
+   * Event object of the ObjectHeader#introPress event.
+   */
   export type ObjectHeader$IntroPressEvent = Event<
     ObjectHeader$IntroPressEventParameters,
     ObjectHeader
   >;
 
+  /**
+   * Parameters of the ObjectHeader#titlePress event.
+   */
   export interface ObjectHeader$TitlePressEventParameters {
     /**
      * Dom reference of the object header' title to be used for positioning.
@@ -67108,11 +68318,17 @@ declare module "sap/m/ObjectHeader" {
     domRef?: object;
   }
 
+  /**
+   * Event object of the ObjectHeader#titlePress event.
+   */
   export type ObjectHeader$TitlePressEvent = Event<
     ObjectHeader$TitlePressEventParameters,
     ObjectHeader
   >;
 
+  /**
+   * Parameters of the ObjectHeader#titleSelectorPress event.
+   */
   export interface ObjectHeader$TitleSelectorPressEventParameters {
     /**
      * Dom reference of the object header' titleArrow to be used for positioning.
@@ -67120,6 +68336,9 @@ declare module "sap/m/ObjectHeader" {
     domRef?: object;
   }
 
+  /**
+   * Event object of the ObjectHeader#titleSelectorPress event.
+   */
   export type ObjectHeader$TitleSelectorPressEvent = Event<
     ObjectHeader$TitleSelectorPressEventParameters,
     ObjectHeader
@@ -67584,7 +68803,9 @@ declare module "sap/m/ObjectIdentifier" {
       bVisible?: boolean
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the ObjectIdentifier constructor.
+   */
   export interface $ObjectIdentifierSettings extends $ControlSettings {
     /**
      * Defines the object title.
@@ -67663,6 +68884,9 @@ declare module "sap/m/ObjectIdentifier" {
     titlePress?: (oEvent: ObjectIdentifier$TitlePressEvent) => void;
   }
 
+  /**
+   * Parameters of the ObjectIdentifier#titlePress event.
+   */
   export interface ObjectIdentifier$TitlePressEventParameters {
     /**
      * DOM reference of the object identifier's title.
@@ -67670,6 +68894,9 @@ declare module "sap/m/ObjectIdentifier" {
     domRef?: object;
   }
 
+  /**
+   * Event object of the ObjectIdentifier#titlePress event.
+   */
   export type ObjectIdentifier$TitlePressEvent = Event<
     ObjectIdentifier$TitlePressEventParameters,
     ObjectIdentifier
@@ -68414,7 +69641,9 @@ declare module "sap/m/ObjectListItem" {
       sTitleTextDirection?: TextDirection | keyof typeof TextDirection
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the ObjectListItem constructor.
+   */
   export interface $ObjectListItemSettings extends $ListItemBaseSettings {
     /**
      * Defines the ObjectListItem title.
@@ -68923,7 +70152,9 @@ declare module "sap/m/ObjectMarker" {
       sVisibility: ObjectMarkerVisibility | keyof typeof ObjectMarkerVisibility
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the ObjectMarker constructor.
+   */
   export interface $ObjectMarkerSettings extends $ControlSettings {
     /**
      * Sets one of the predefined types.
@@ -68974,6 +70205,9 @@ declare module "sap/m/ObjectMarker" {
     press?: (oEvent: ObjectMarker$PressEvent) => void;
   }
 
+  /**
+   * Parameters of the ObjectMarker#press event.
+   */
   export interface ObjectMarker$PressEventParameters {
     /**
      * Type of the `ObjectMarker`.
@@ -68981,6 +70215,9 @@ declare module "sap/m/ObjectMarker" {
     type?: ObjectMarkerType | keyof typeof ObjectMarkerType;
   }
 
+  /**
+   * Event object of the ObjectMarker#press event.
+   */
   export type ObjectMarker$PressEvent = Event<
     ObjectMarker$PressEventParameters,
     ObjectMarker
@@ -69550,7 +70787,9 @@ declare module "sap/m/ObjectNumber" {
       sUnit?: string
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the ObjectNumber constructor.
+   */
   export interface $ObjectNumberSettings extends $ControlSettings {
     /**
      * Defines the number field.
@@ -69646,8 +70885,14 @@ declare module "sap/m/ObjectNumber" {
     press?: (oEvent: Event) => void;
   }
 
+  /**
+   * Parameters of the ObjectNumber#press event.
+   */
   export interface ObjectNumber$PressEventParameters {}
 
+  /**
+   * Event object of the ObjectNumber#press event.
+   */
   export type ObjectNumber$PressEvent = Event<
     ObjectNumber$PressEventParameters,
     ObjectNumber
@@ -70207,7 +71452,9 @@ declare module "sap/m/ObjectStatus" {
       sTitle?: string
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the ObjectStatus constructor.
+   */
   export interface $ObjectStatusSettings extends $ControlSettings {
     /**
      * Defines the ObjectStatus title.
@@ -70303,8 +71550,14 @@ declare module "sap/m/ObjectStatus" {
     press?: (oEvent: Event) => void;
   }
 
+  /**
+   * Parameters of the ObjectStatus#press event.
+   */
   export interface ObjectStatus$PressEventParameters {}
 
+  /**
+   * Event object of the ObjectStatus#press event.
+   */
   export type ObjectStatus$PressEvent = Event<
     ObjectStatus$PressEventParameters,
     ObjectStatus
@@ -70516,7 +71769,9 @@ declare module "sap/m/OverflowToolbar" {
      */
     setAsyncMode(bValue: boolean): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the OverflowToolbar constructor.
+   */
   export interface $OverflowToolbarSettings extends $ToolbarSettings {
     /**
      * Defines whether the `OverflowToolbar` works in async mode.
@@ -70613,7 +71868,9 @@ declare module "sap/m/OverflowToolbarButton" {
      */
     static getMetadata(): ElementMetadata;
   }
-
+  /**
+   * Describes the settings that can be provided to the OverflowToolbarButton constructor.
+   */
   export interface $OverflowToolbarButtonSettings extends $ButtonSettings {}
 }
 
@@ -70731,7 +71988,7 @@ declare module "sap/m/OverflowToolbarLayoutData" {
      *
      * Default value is `true`.
      *
-     * @deprecated (since 1.32)
+     * @deprecated (since 1.32.Use) - {@link sap.m.OverflowToolbarPriority} instead.
      *
      * @returns Value of property `moveToOverflow`
      */
@@ -70758,7 +72015,7 @@ declare module "sap/m/OverflowToolbarLayoutData" {
      *
      * Default value is `false`.
      *
-     * @deprecated (since 1.32)
+     * @deprecated (since 1.32) - Use {@link sap.m.OverflowToolbarPriority} instead.
      *
      * @returns Value of property `stayInOverflow`
      */
@@ -70813,7 +72070,7 @@ declare module "sap/m/OverflowToolbarLayoutData" {
      *
      * Default value is `true`.
      *
-     * @deprecated (since 1.32)
+     * @deprecated (since 1.32.Use) - {@link sap.m.OverflowToolbarPriority} instead.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -70852,7 +72109,7 @@ declare module "sap/m/OverflowToolbarLayoutData" {
      *
      * Default value is `false`.
      *
-     * @deprecated (since 1.32)
+     * @deprecated (since 1.32) - Use {@link sap.m.OverflowToolbarPriority} instead.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -70863,20 +72120,22 @@ declare module "sap/m/OverflowToolbarLayoutData" {
       bStayInOverflow?: boolean
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the OverflowToolbarLayoutData constructor.
+   */
   export interface $OverflowToolbarLayoutDataSettings
     extends $ToolbarLayoutDataSettings {
     /**
      * The OverflowToolbar item can or cannot move to the overflow area
      *
-     * @deprecated (since 1.32)
+     * @deprecated (since 1.32.Use) - {@link sap.m.OverflowToolbarPriority} instead.
      */
     moveToOverflow?: boolean | PropertyBindingInfo | `{${string}}`;
 
     /**
      * The OverflowToolbar item can or cannot stay in the overflow area
      *
-     * @deprecated (since 1.32)
+     * @deprecated (since 1.32) - Use {@link sap.m.OverflowToolbarPriority} instead.
      */
     stayInOverflow?: boolean | PropertyBindingInfo | `{${string}}`;
 
@@ -70980,7 +72239,9 @@ declare module "sap/m/OverflowToolbarMenuButton" {
      */
     static getMetadata(): ElementMetadata;
   }
-
+  /**
+   * Describes the settings that can be provided to the OverflowToolbarMenuButton constructor.
+   */
   export interface $OverflowToolbarMenuButtonSettings
     extends $MenuButtonSettings {}
 }
@@ -71058,7 +72319,9 @@ declare module "sap/m/OverflowToolbarToggleButton" {
      */
     static getMetadata(): ElementMetadata;
   }
-
+  /**
+   * Describes the settings that can be provided to the OverflowToolbarToggleButton constructor.
+   */
   export interface $OverflowToolbarToggleButtonSettings
     extends $ToggleButtonSettings {}
 }
@@ -71358,6 +72621,9 @@ declare module "sap/m/p13n/BasePanel" {
     visible: boolean;
   };
 
+  /**
+   * Describes the settings that can be provided to the BasePanel constructor.
+   */
   export interface $BasePanelSettings extends $ControlSettings {
     /**
      * A short text describing the panel. **Note:** This text will only be displayed if the panel is being used
@@ -71381,6 +72647,9 @@ declare module "sap/m/p13n/BasePanel" {
     change?: (oEvent: BasePanel$ChangeEvent) => void;
   }
 
+  /**
+   * Parameters of the BasePanel#change event.
+   */
   export interface BasePanel$ChangeEventParameters {
     /**
      * The reason why the panel state has changed, for example, items have been added, removed, or moved.
@@ -71393,6 +72662,9 @@ declare module "sap/m/p13n/BasePanel" {
     item?: Item;
   }
 
+  /**
+   * Event object of the BasePanel#change event.
+   */
   export type BasePanel$ChangeEvent = Event<
     BasePanel$ChangeEventParameters,
     BasePanel
@@ -71656,6 +72928,8 @@ declare module "sap/m/p13n/FilterController" {
 
   import Metadata from "sap/ui/base/Metadata";
 
+  import FilterOperator from "sap/ui/model/FilterOperator";
+
   /**
    * The `FilterController` entity serves as a base class to create personalization implementations that are
    * specific to filtering.
@@ -71733,7 +73007,7 @@ declare module "sap/m/p13n/FilterController" {
     /**
      * The operator of the condition
      */
-    operator: string;
+    operator: FilterOperator | keyof typeof FilterOperator;
     /**
      * The values of the condition
      */
@@ -71959,7 +73233,9 @@ declare module "sap/m/p13n/GroupPanel" {
       sTitle?: string
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the GroupPanel constructor.
+   */
   export interface $GroupPanelSettings extends $QueryPanelSettings {
     /**
      * A short text describing the panel. **Note:** This text will only be displayed if the panel is being used
@@ -72056,7 +73332,7 @@ declare module "sap/m/p13n/MetadataHelper" {
        * The property key identifying a property entry
        */
       sKey: string
-    ): object;
+    ): MetadataObject | undefined;
   }
   /**
    * Personalization `MetadataObject` type.
@@ -72518,7 +73794,9 @@ declare module "sap/m/p13n/Popup" {
       sWarningText: string
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the Popup constructor.
+   */
   export interface $PopupSettings extends $ControlSettings {
     /**
      * Text describing the personalization popup.
@@ -72569,6 +73847,9 @@ declare module "sap/m/p13n/Popup" {
     close?: (oEvent: Popup$CloseEvent) => void;
   }
 
+  /**
+   * Parameters of the Popup#close event.
+   */
   export interface Popup$CloseEventParameters {
     /**
      * The corresponding reason for closing the dialog (Ok & Cancel).
@@ -72576,6 +73857,9 @@ declare module "sap/m/p13n/Popup" {
     reason?: string;
   }
 
+  /**
+   * Event object of the Popup#close event.
+   */
   export type Popup$CloseEvent = Event<Popup$CloseEventParameters, Popup>;
 }
 
@@ -72700,7 +73984,9 @@ declare module "sap/m/p13n/QueryPanel" {
       iQueryLimit?: int
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the QueryPanel constructor.
+   */
   export interface $QueryPanelSettings extends $BasePanelSettings {
     /**
      * The limit for the number of queries that can be created by the user. By default, no query limit is provided.
@@ -72713,6 +73999,8 @@ declare module "sap/m/p13n/SelectionController" {
   import BaseObject from "sap/ui/base/Object";
 
   import Control from "sap/ui/core/Control";
+
+  import UI5Element from "sap/ui/core/Element";
 
   import MetadataHelper from "sap/m/p13n/MetadataHelper";
 
@@ -72740,7 +74028,7 @@ declare module "sap/m/p13n/SelectionController" {
          * will provide the according item of the `targetAggregation` to return the according key associated to
          * this item.
          */
-        getKeyForItem?: Function;
+        getKeyForItem?: (p1: UI5Element) => string;
         /**
          * The name of the aggregation that is now managed by this controller
          */
@@ -73116,7 +74404,9 @@ declare module "sap/m/p13n/SelectionPanel" {
       sTitle?: string
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the SelectionPanel constructor.
+   */
   export interface $SelectionPanelSettings extends $BasePanelSettings {
     /**
      * A short text describing the panel. **Note:** This text will only be displayed if the panel is being used
@@ -73391,7 +74681,9 @@ declare module "sap/m/p13n/SortPanel" {
       sTitle?: string
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the SortPanel constructor.
+   */
   export interface $SortPanelSettings extends $QueryPanelSettings {
     /**
      * A short text describing the panel. **Note:** This text will only be displayed if the panel is being used
@@ -73613,7 +74905,11 @@ declare module "sap/m/P13nColumnsItem" {
       sWidth: string
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the P13nColumnsItem constructor.
+   *
+   * @deprecated (since 1.120)
+   */
   export interface $P13nColumnsItemSettings extends $ItemSettings {
     /**
      * This property contains the unique table column key
@@ -74188,7 +75484,11 @@ declare module "sap/m/P13nColumnsPanel" {
      */
     unbindColumnsItems(): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the P13nColumnsPanel constructor.
+   *
+   * @deprecated (since 1.98) - Use the {@link sap.m.p13n.SelectionPanel} instead.
+   */
   export interface $P13nColumnsPanelSettings extends $P13nPanelSettings {
     /**
      * Specifies a threshold of visible items. If the end user makes a lot of columns visible, this might cause
@@ -74249,6 +75549,11 @@ declare module "sap/m/P13nColumnsPanel" {
     setData?: (oEvent: Event) => void;
   }
 
+  /**
+   * Parameters of the P13nColumnsPanel#addColumnsItem event.
+   *
+   * @deprecated (since 1.50) - replaced by extended event {@link sap.m.P13nColumnsPanel#event:changeColumnsItems}
+   */
   export interface P13nColumnsPanel$AddColumnsItemEventParameters {
     /**
      * `columnsItem` that needs to be added in the model.
@@ -74256,11 +75561,19 @@ declare module "sap/m/P13nColumnsPanel" {
     newItem?: P13nColumnsItem;
   }
 
+  /**
+   * Event object of the P13nColumnsPanel#addColumnsItem event.
+   *
+   * @deprecated (since 1.50) - replaced by extended event {@link sap.m.P13nColumnsPanel#event:changeColumnsItems}
+   */
   export type P13nColumnsPanel$AddColumnsItemEvent = Event<
     P13nColumnsPanel$AddColumnsItemEventParameters,
     P13nColumnsPanel
   >;
 
+  /**
+   * Parameters of the P13nColumnsPanel#changeColumnsItems event.
+   */
   export interface P13nColumnsPanel$ChangeColumnsItemsEventParameters {
     /**
      * Contains `columnsItems` that needs to be created in the model. Deprecated as of version 1.50, replaced
@@ -74281,13 +75594,26 @@ declare module "sap/m/P13nColumnsPanel" {
     items?: object[];
   }
 
+  /**
+   * Event object of the P13nColumnsPanel#changeColumnsItems event.
+   */
   export type P13nColumnsPanel$ChangeColumnsItemsEvent = Event<
     P13nColumnsPanel$ChangeColumnsItemsEventParameters,
     P13nColumnsPanel
   >;
 
+  /**
+   * Parameters of the P13nColumnsPanel#setData event.
+   *
+   * @deprecated (since 1.50) - the event `setData` is obsolete.
+   */
   export interface P13nColumnsPanel$SetDataEventParameters {}
 
+  /**
+   * Event object of the P13nColumnsPanel#setData event.
+   *
+   * @deprecated (since 1.50) - the event `setData` is obsolete.
+   */
   export type P13nColumnsPanel$SetDataEvent = Event<
     P13nColumnsPanel$SetDataEventParameters,
     P13nColumnsPanel
@@ -74917,7 +76243,11 @@ declare module "sap/m/P13nConditionPanel" {
       oValidationExecutor?: object
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the P13nConditionPanel constructor.
+   *
+   * @experimental (since 1.26) - !!! THIS CONTROL IS ONLY FOR INTERNAL USE !!!
+   */
   export interface $P13nConditionPanelSettings extends $ControlSettings {
     /**
      * defines the max number of conditions on the ConditionPanel
@@ -74991,8 +76321,14 @@ declare module "sap/m/P13nConditionPanel" {
     dataChange?: (oEvent: Event) => void;
   }
 
+  /**
+   * Parameters of the P13nConditionPanel#dataChange event.
+   */
   export interface P13nConditionPanel$DataChangeEventParameters {}
 
+  /**
+   * Event object of the P13nConditionPanel#dataChange event.
+   */
   export type P13nConditionPanel$DataChangeEvent = Event<
     P13nConditionPanel$DataChangeEventParameters,
     P13nConditionPanel
@@ -75553,7 +76889,11 @@ declare module "sap/m/P13nDialog" {
      */
     unbindPanels(): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the P13nDialog constructor.
+   *
+   * @deprecated (since 1.98) - Use the {@link sap.m.p13n.Popup} instead.
+   */
   export interface $P13nDialogSettings extends $DialogSettings {
     /**
      * This property determines which panel is initially shown when dialog is opened. If not defined then the
@@ -75605,22 +76945,40 @@ declare module "sap/m/P13nDialog" {
     reset?: (oEvent: Event) => void;
   }
 
+  /**
+   * Parameters of the P13nDialog#cancel event.
+   */
   export interface P13nDialog$CancelEventParameters {}
 
+  /**
+   * Event object of the P13nDialog#cancel event.
+   */
   export type P13nDialog$CancelEvent = Event<
     P13nDialog$CancelEventParameters,
     P13nDialog
   >;
 
+  /**
+   * Parameters of the P13nDialog#ok event.
+   */
   export interface P13nDialog$OkEventParameters {}
 
+  /**
+   * Event object of the P13nDialog#ok event.
+   */
   export type P13nDialog$OkEvent = Event<
     P13nDialog$OkEventParameters,
     P13nDialog
   >;
 
+  /**
+   * Parameters of the P13nDialog#reset event.
+   */
   export interface P13nDialog$ResetEventParameters {}
 
+  /**
+   * Event object of the P13nDialog#reset event.
+   */
   export type P13nDialog$ResetEvent = Event<
     P13nDialog$ResetEventParameters,
     P13nDialog
@@ -75812,7 +77170,11 @@ declare module "sap/m/P13nDimMeasureItem" {
       bVisible: boolean
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the P13nDimMeasureItem constructor.
+   *
+   * @deprecated (since 1.120)
+   */
   export interface $P13nDimMeasureItemSettings extends $ItemSettings {
     /**
      * Specifies the unique chart column key. In this context a column refers to dimensions or measures of a
@@ -76302,7 +77664,11 @@ declare module "sap/m/P13nDimMeasurePanel" {
      */
     unbindDimMeasureItems(): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the P13nDimMeasurePanel constructor.
+   *
+   * @deprecated (since 1.120)
+   */
   export interface $P13nDimMeasurePanelSettings extends $P13nPanelSettings {
     /**
      * Specifies a chart type key.
@@ -76343,15 +77709,27 @@ declare module "sap/m/P13nDimMeasurePanel" {
     changeChartType?: (oEvent: Event) => void;
   }
 
+  /**
+   * Parameters of the P13nDimMeasurePanel#changeChartType event.
+   */
   export interface P13nDimMeasurePanel$ChangeChartTypeEventParameters {}
 
+  /**
+   * Event object of the P13nDimMeasurePanel#changeChartType event.
+   */
   export type P13nDimMeasurePanel$ChangeChartTypeEvent = Event<
     P13nDimMeasurePanel$ChangeChartTypeEventParameters,
     P13nDimMeasurePanel
   >;
 
+  /**
+   * Parameters of the P13nDimMeasurePanel#changeDimMeasureItems event.
+   */
   export interface P13nDimMeasurePanel$ChangeDimMeasureItemsEventParameters {}
 
+  /**
+   * Event object of the P13nDimMeasurePanel#changeDimMeasureItems event.
+   */
   export type P13nDimMeasurePanel$ChangeDimMeasureItemsEvent = Event<
     P13nDimMeasurePanel$ChangeDimMeasureItemsEventParameters,
     P13nDimMeasurePanel
@@ -76563,7 +77941,9 @@ declare module "sap/m/P13nFilterItem" {
       sValue2?: string
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the P13nFilterItem constructor.
+   */
   export interface $P13nFilterItemSettings extends $ItemSettings {
     /**
      * sap.m.P13nConditionOperation
@@ -77385,6 +78765,9 @@ declare module "sap/m/P13nFilterPanel" {
     value2: string;
   };
 
+  /**
+   * Describes the settings that can be provided to the P13nFilterPanel constructor.
+   */
   export interface $P13nFilterPanelSettings extends $P13nPanelSettings {
     /**
      * Defines the maximum number of include filters.
@@ -77452,13 +78835,24 @@ declare module "sap/m/P13nFilterPanel" {
     ) => void;
   }
 
+  /**
+   * Parameters of the P13nFilterPanel#addFilterItem event.
+   */
   export interface P13nFilterPanel$AddFilterItemEventParameters {}
 
+  /**
+   * Event object of the P13nFilterPanel#addFilterItem event.
+   */
   export type P13nFilterPanel$AddFilterItemEvent = Event<
     P13nFilterPanel$AddFilterItemEventParameters,
     P13nFilterPanel
   >;
 
+  /**
+   * Parameters of the P13nFilterPanel#filterItemChanged event.
+   *
+   * @experimental (since 1.56)
+   */
   export interface P13nFilterPanel$FilterItemChangedEventParameters {
     /**
      * reason for the changeFilterItem event. Value can be added, updated or removed.
@@ -77482,20 +78876,37 @@ declare module "sap/m/P13nFilterPanel" {
     itemData?: object;
   }
 
+  /**
+   * Event object of the P13nFilterPanel#filterItemChanged event.
+   *
+   * @experimental (since 1.56)
+   */
   export type P13nFilterPanel$FilterItemChangedEvent = Event<
     P13nFilterPanel$FilterItemChangedEventParameters,
     P13nFilterPanel
   >;
 
+  /**
+   * Parameters of the P13nFilterPanel#removeFilterItem event.
+   */
   export interface P13nFilterPanel$RemoveFilterItemEventParameters {}
 
+  /**
+   * Event object of the P13nFilterPanel#removeFilterItem event.
+   */
   export type P13nFilterPanel$RemoveFilterItemEvent = Event<
     P13nFilterPanel$RemoveFilterItemEventParameters,
     P13nFilterPanel
   >;
 
+  /**
+   * Parameters of the P13nFilterPanel#updateFilterItem event.
+   */
   export interface P13nFilterPanel$UpdateFilterItemEventParameters {}
 
+  /**
+   * Event object of the P13nFilterPanel#updateFilterItem event.
+   */
   export type P13nFilterPanel$UpdateFilterItemEvent = Event<
     P13nFilterPanel$UpdateFilterItemEventParameters,
     P13nFilterPanel
@@ -77658,7 +79069,11 @@ declare module "sap/m/P13nGroupItem" {
       bShowIfGrouped?: boolean
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the P13nGroupItem constructor.
+   *
+   * @deprecated (since 1.120)
+   */
   export interface $P13nGroupItemSettings extends $ItemSettings {
     /**
      * sap.m.P13nConditionOperation
@@ -78216,7 +79631,11 @@ declare module "sap/m/P13nGroupPanel" {
      */
     validateConditions(): boolean;
   }
-
+  /**
+   * Describes the settings that can be provided to the P13nGroupPanel constructor.
+   *
+   * @deprecated (since 1.98) - Use the {@link sap.m.p13n.GroupPanel} instead.
+   */
   export interface $P13nGroupPanelSettings extends $P13nPanelSettings {
     /**
      * Defines the maximum number of groups.
@@ -78260,22 +79679,40 @@ declare module "sap/m/P13nGroupPanel" {
     updateGroupItem?: (oEvent: Event) => void;
   }
 
+  /**
+   * Parameters of the P13nGroupPanel#addGroupItem event.
+   */
   export interface P13nGroupPanel$AddGroupItemEventParameters {}
 
+  /**
+   * Event object of the P13nGroupPanel#addGroupItem event.
+   */
   export type P13nGroupPanel$AddGroupItemEvent = Event<
     P13nGroupPanel$AddGroupItemEventParameters,
     P13nGroupPanel
   >;
 
+  /**
+   * Parameters of the P13nGroupPanel#removeGroupItem event.
+   */
   export interface P13nGroupPanel$RemoveGroupItemEventParameters {}
 
+  /**
+   * Event object of the P13nGroupPanel#removeGroupItem event.
+   */
   export type P13nGroupPanel$RemoveGroupItemEvent = Event<
     P13nGroupPanel$RemoveGroupItemEventParameters,
     P13nGroupPanel
   >;
 
+  /**
+   * Parameters of the P13nGroupPanel#updateGroupItem event.
+   */
   export interface P13nGroupPanel$UpdateGroupItemEventParameters {}
 
+  /**
+   * Event object of the P13nGroupPanel#updateGroupItem event.
+   */
   export type P13nGroupPanel$UpdateGroupItemEvent = Event<
     P13nGroupPanel$UpdateGroupItemEventParameters,
     P13nGroupPanel
@@ -78899,7 +80336,9 @@ declare module "sap/m/P13nItem" {
       sWidth?: string
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the P13nItem constructor.
+   */
   export interface $P13nItemSettings extends $ElementSettings {
     /**
      * Can be used as input for subsequent actions.
@@ -79524,7 +80963,9 @@ declare module "sap/m/P13nPanel" {
      */
     unbindItems(): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the P13nPanel constructor.
+   */
   export interface $P13nPanelSettings extends $ControlSettings {
     /**
      * Title text appears in the panel.
@@ -79577,8 +81018,14 @@ declare module "sap/m/P13nPanel" {
     beforeNavigationTo?: (oEvent: Event) => void;
   }
 
+  /**
+   * Parameters of the P13nPanel#beforeNavigationTo event.
+   */
   export interface P13nPanel$BeforeNavigationToEventParameters {}
 
+  /**
+   * Event object of the P13nPanel#beforeNavigationTo event.
+   */
   export type P13nPanel$BeforeNavigationToEvent = Event<
     P13nPanel$BeforeNavigationToEventParameters,
     P13nPanel
@@ -79596,7 +81043,7 @@ declare module "sap/m/P13nSortItem" {
    * Type for `sortItems` aggregation in P13nSortPanel control.
    *
    * @since 1.26.0
-   * @deprecated - sind 1.120
+   * @deprecated (since 1.120)
    */
   export default class P13nSortItem extends Item {
     /**
@@ -79712,7 +81159,11 @@ declare module "sap/m/P13nSortItem" {
       sOperation?: string
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the P13nSortItem constructor.
+   *
+   * @deprecated (since 1.120)
+   */
   export interface $P13nSortItemSettings extends $ItemSettings {
     /**
      * sap.m.P13nConditionOperation
@@ -80239,7 +81690,11 @@ declare module "sap/m/P13nSortPanel" {
      */
     validateConditions(): boolean;
   }
-
+  /**
+   * Describes the settings that can be provided to the P13nSortPanel constructor.
+   *
+   * @deprecated (since 1.98) - Use the {@link sap.m.p13n.SortPanel} instead.
+   */
   export interface $P13nSortPanelSettings extends $P13nPanelSettings {
     /**
      * defines if the mediaQuery or a ContainerResize will be used for layout update. When the ConditionPanel
@@ -80278,22 +81733,40 @@ declare module "sap/m/P13nSortPanel" {
     updateSortItem?: (oEvent: Event) => void;
   }
 
+  /**
+   * Parameters of the P13nSortPanel#addSortItem event.
+   */
   export interface P13nSortPanel$AddSortItemEventParameters {}
 
+  /**
+   * Event object of the P13nSortPanel#addSortItem event.
+   */
   export type P13nSortPanel$AddSortItemEvent = Event<
     P13nSortPanel$AddSortItemEventParameters,
     P13nSortPanel
   >;
 
+  /**
+   * Parameters of the P13nSortPanel#removeSortItem event.
+   */
   export interface P13nSortPanel$RemoveSortItemEventParameters {}
 
+  /**
+   * Event object of the P13nSortPanel#removeSortItem event.
+   */
   export type P13nSortPanel$RemoveSortItemEvent = Event<
     P13nSortPanel$RemoveSortItemEventParameters,
     P13nSortPanel
   >;
 
+  /**
+   * Parameters of the P13nSortPanel#updateSortItem event.
+   */
   export interface P13nSortPanel$UpdateSortItemEventParameters {}
 
+  /**
+   * Event object of the P13nSortPanel#updateSortItem event.
+   */
   export type P13nSortPanel$UpdateSortItemEvent = Event<
     P13nSortPanel$UpdateSortItemEventParameters,
     P13nSortPanel
@@ -81369,7 +82842,9 @@ declare module "sap/m/Page" {
       sTitleLevel?: TitleLevel | keyof typeof TitleLevel
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the Page constructor.
+   */
   export interface $PageSettings extends $ControlSettings {
     /**
      * The title text appearing in the page header bar.
@@ -81555,15 +83030,31 @@ declare module "sap/m/Page" {
     navButtonPress?: (oEvent: Event) => void;
   }
 
+  /**
+   * Parameters of the Page#navButtonPress event.
+   */
   export interface Page$NavButtonPressEventParameters {}
 
+  /**
+   * Event object of the Page#navButtonPress event.
+   */
   export type Page$NavButtonPressEvent = Event<
     Page$NavButtonPressEventParameters,
     Page
   >;
 
+  /**
+   * Parameters of the Page#navButtonTap event.
+   *
+   * @deprecated (since 1.12.2) - the navButtonPress event is replacing this event
+   */
   export interface Page$NavButtonTapEventParameters {}
 
+  /**
+   * Event object of the Page#navButtonTap event.
+   *
+   * @deprecated (since 1.12.2) - the navButtonPress event is replacing this event
+   */
   export type Page$NavButtonTapEvent = Event<
     Page$NavButtonTapEventParameters,
     Page
@@ -81980,7 +83471,9 @@ declare module "sap/m/PageAccessibleLandmarkInfo" {
         | keyof typeof AccessibleLandmarkRole
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the PageAccessibleLandmarkInfo constructor.
+   */
   export interface $PageAccessibleLandmarkInfoSettings
     extends $ElementSettings {
     /**
@@ -82358,7 +83851,9 @@ declare module "sap/m/PagingButton" {
       sPreviousButtonTooltip?: string
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the PagingButton constructor.
+   */
   export interface $PagingButtonSettings extends $ControlSettings {
     /**
      * Determines the total count of items/entities that the control navigates through. The minimum number of
@@ -82392,6 +83887,9 @@ declare module "sap/m/PagingButton" {
     positionChange?: (oEvent: PagingButton$PositionChangeEvent) => void;
   }
 
+  /**
+   * Parameters of the PagingButton#positionChange event.
+   */
   export interface PagingButton$PositionChangeEventParameters {
     /**
      * The number of the new position.
@@ -82404,6 +83902,9 @@ declare module "sap/m/PagingButton" {
     oldPosition?: int;
   }
 
+  /**
+   * Event object of the PagingButton#positionChange event.
+   */
   export type PagingButton$PositionChangeEvent = Event<
     PagingButton$PositionChangeEventParameters,
     PagingButton
@@ -83037,7 +84538,9 @@ declare module "sap/m/Panel" {
       sWidth?: CSSSize
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the Panel constructor.
+   */
   export interface $PanelSettings extends $ControlSettings {
     /**
      * This property is used to set the header text of the Panel. The "headerText" is visible in both expanded
@@ -83143,6 +84646,9 @@ declare module "sap/m/Panel" {
     expand?: (oEvent: Panel$ExpandEvent) => void;
   }
 
+  /**
+   * Parameters of the Panel#expand event.
+   */
   export interface Panel$ExpandEventParameters {
     /**
      * If the panel will expand, this is true. If the panel will collapse, this is false.
@@ -83155,6 +84661,9 @@ declare module "sap/m/Panel" {
     triggeredByInteraction?: boolean;
   }
 
+  /**
+   * Event object of the Panel#expand event.
+   */
   export type Panel$ExpandEvent = Event<Panel$ExpandEventParameters, Panel>;
 }
 
@@ -83590,11 +85099,12 @@ declare module "sap/m/PDFViewer" {
      *
      * Parameter to determine if the given PDF is from a trusted source. If the source is valid this property
      * can be set to true. If isTrustedSource is set to true, the PDFViewer opens with the displayType set to
-     * "Embedded" on desktop devices, which means that the PDF content is directly shown within the PDFViewer.
+     * "Embedded" on desktop devices. This means that the PDF content is directly shown within the PDFViewer.
      * Set this property to true only when the PDF is generated by the application or the PDF is scanned for
      * viruses. If isTrustedSource is set to false, the PDFViewer opens with the displayType set to "Link" on
-     * desktop devices, which overrides any configuration that has been provided by the application for the
-     * property displayType. This means that the PDFViewer appears as a toolbar with a download button.
+     * desktop devices. This means that any configuration that has been provided by the application for the
+     * property displayType is overridden. In this case, the user would need to download the PDF to view its
+     * content.
      *
      * Default value is `true`.
      *
@@ -83825,11 +85335,12 @@ declare module "sap/m/PDFViewer" {
      *
      * Parameter to determine if the given PDF is from a trusted source. If the source is valid this property
      * can be set to true. If isTrustedSource is set to true, the PDFViewer opens with the displayType set to
-     * "Embedded" on desktop devices, which means that the PDF content is directly shown within the PDFViewer.
+     * "Embedded" on desktop devices. This means that the PDF content is directly shown within the PDFViewer.
      * Set this property to true only when the PDF is generated by the application or the PDF is scanned for
      * viruses. If isTrustedSource is set to false, the PDFViewer opens with the displayType set to "Link" on
-     * desktop devices, which overrides any configuration that has been provided by the application for the
-     * property displayType. This means that the PDFViewer appears as a toolbar with a download button.
+     * desktop devices. This means that any configuration that has been provided by the application for the
+     * property displayType is overridden. In this case, the user would need to download the PDF to view its
+     * content.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -83935,7 +85446,9 @@ declare module "sap/m/PDFViewer" {
       sWidth?: CSSSize
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the PDFViewer constructor.
+   */
   export interface $PDFViewerSettings extends $ControlSettings {
     /**
      * Defines the height of the PDF viewer control, respective to the height of the parent container. Can be
@@ -84007,11 +85520,12 @@ declare module "sap/m/PDFViewer" {
     /**
      * Parameter to determine if the given PDF is from a trusted source. If the source is valid this property
      * can be set to true. If isTrustedSource is set to true, the PDFViewer opens with the displayType set to
-     * "Embedded" on desktop devices, which means that the PDF content is directly shown within the PDFViewer.
+     * "Embedded" on desktop devices. This means that the PDF content is directly shown within the PDFViewer.
      * Set this property to true only when the PDF is generated by the application or the PDF is scanned for
      * viruses. If isTrustedSource is set to false, the PDFViewer opens with the displayType set to "Link" on
-     * desktop devices, which overrides any configuration that has been provided by the application for the
-     * property displayType. This means that the PDFViewer appears as a toolbar with a download button.
+     * desktop devices. This means that any configuration that has been provided by the application for the
+     * property displayType is overridden. In this case, the user would need to download the PDF to view its
+     * content.
      */
     isTrustedSource?: boolean | PropertyBindingInfo | `{${string}}`;
 
@@ -84047,6 +85561,9 @@ declare module "sap/m/PDFViewer" {
     sourceValidationFailed?: (oEvent: Event) => void;
   }
 
+  /**
+   * Parameters of the PDFViewer#error event.
+   */
   export interface PDFViewer$ErrorEventParameters {
     /**
      * The iframe element.
@@ -84054,20 +85571,35 @@ declare module "sap/m/PDFViewer" {
     target?: any;
   }
 
+  /**
+   * Event object of the PDFViewer#error event.
+   */
   export type PDFViewer$ErrorEvent = Event<
     PDFViewer$ErrorEventParameters,
     PDFViewer
   >;
 
+  /**
+   * Parameters of the PDFViewer#loaded event.
+   */
   export interface PDFViewer$LoadedEventParameters {}
 
+  /**
+   * Event object of the PDFViewer#loaded event.
+   */
   export type PDFViewer$LoadedEvent = Event<
     PDFViewer$LoadedEventParameters,
     PDFViewer
   >;
 
+  /**
+   * Parameters of the PDFViewer#sourceValidationFailed event.
+   */
   export interface PDFViewer$SourceValidationFailedEventParameters {}
 
+  /**
+   * Event object of the PDFViewer#sourceValidationFailed event.
+   */
   export type PDFViewer$SourceValidationFailedEvent = Event<
     PDFViewer$SourceValidationFailedEventParameters,
     PDFViewer
@@ -84399,7 +85931,7 @@ declare module "sap/m/PlanningCalendar" {
      * Fires when a row header is clicked.
      *
      * @since 1.46.0
-     * @deprecated (since 1.119)
+     * @deprecated (since 1.119) - replaced by `rowHeaderPress` event
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -84428,7 +85960,7 @@ declare module "sap/m/PlanningCalendar" {
      * Fires when a row header is clicked.
      *
      * @since 1.46.0
-     * @deprecated (since 1.119)
+     * @deprecated (since 1.119) - replaced by `rowHeaderPress` event
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -84717,7 +86249,7 @@ declare module "sap/m/PlanningCalendar" {
      * The passed function and listener object must match the ones used for event registration.
      *
      * @since 1.46.0
-     * @deprecated (since 1.119)
+     * @deprecated (since 1.119) - replaced by `rowHeaderPress` event
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -84837,7 +86369,7 @@ declare module "sap/m/PlanningCalendar" {
      * Fires event {@link #event:rowHeaderClick rowHeaderClick} to attached listeners.
      *
      * @since 1.46.0
-     * @deprecated (since 1.119)
+     * @deprecated (since 1.119) - replaced by `rowHeaderPress` event
      * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * @returns Reference to `this` in order to allow method chaining
@@ -86131,6 +87663,9 @@ declare module "sap/m/PlanningCalendar" {
     appointment2: CalendarAppointment
   ) => int;
 
+  /**
+   * Describes the settings that can be provided to the PlanningCalendar constructor.
+   */
   export interface $PlanningCalendarSettings extends $ControlSettings {
     /**
      * Determines the start date of the row, as a UI5Date or JavaScript Date object. The current date is used
@@ -86515,7 +88050,7 @@ declare module "sap/m/PlanningCalendar" {
      * Fires when a row header is clicked.
      *
      * @since 1.46.0
-     * @deprecated (since 1.119)
+     * @deprecated (since 1.119) - replaced by `rowHeaderPress` event
      */
     rowHeaderClick?: (oEvent: PlanningCalendar$RowHeaderClickEvent) => void;
 
@@ -86527,6 +88062,9 @@ declare module "sap/m/PlanningCalendar" {
     rowHeaderPress?: (oEvent: PlanningCalendar$RowHeaderPressEvent) => void;
   }
 
+  /**
+   * Parameters of the PlanningCalendar#appointmentSelect event.
+   */
   export interface PlanningCalendar$AppointmentSelectEventParameters {
     /**
      * The selected appointment.
@@ -86550,11 +88088,17 @@ declare module "sap/m/PlanningCalendar" {
     domRefId?: string;
   }
 
+  /**
+   * Event object of the PlanningCalendar#appointmentSelect event.
+   */
   export type PlanningCalendar$AppointmentSelectEvent = Event<
     PlanningCalendar$AppointmentSelectEventParameters,
     PlanningCalendar
   >;
 
+  /**
+   * Parameters of the PlanningCalendar#intervalSelect event.
+   */
   export interface PlanningCalendar$IntervalSelectEventParameters {
     /**
      * Start date of the selected interval, as a UI5Date or JavaScript Date object.
@@ -86577,11 +88121,19 @@ declare module "sap/m/PlanningCalendar" {
     row?: PlanningCalendarRow;
   }
 
+  /**
+   * Event object of the PlanningCalendar#intervalSelect event.
+   */
   export type PlanningCalendar$IntervalSelectEvent = Event<
     PlanningCalendar$IntervalSelectEventParameters,
     PlanningCalendar
   >;
 
+  /**
+   * Parameters of the PlanningCalendar#rowHeaderClick event.
+   *
+   * @deprecated (since 1.119) - replaced by `rowHeaderPress` event
+   */
   export interface PlanningCalendar$RowHeaderClickEventParameters {
     /**
      * The ID of the `PlanningCalendarRowHeader` of the selected appointment.
@@ -86597,11 +88149,19 @@ declare module "sap/m/PlanningCalendar" {
     row?: PlanningCalendarRow;
   }
 
+  /**
+   * Event object of the PlanningCalendar#rowHeaderClick event.
+   *
+   * @deprecated (since 1.119) - replaced by `rowHeaderPress` event
+   */
   export type PlanningCalendar$RowHeaderClickEvent = Event<
     PlanningCalendar$RowHeaderClickEventParameters,
     PlanningCalendar
   >;
 
+  /**
+   * Parameters of the PlanningCalendar#rowHeaderPress event.
+   */
   export interface PlanningCalendar$RowHeaderPressEventParameters {
     /**
      * The ID of the `PlanningCalendarRowHeader` of the selected appointment.
@@ -86617,11 +88177,17 @@ declare module "sap/m/PlanningCalendar" {
     row?: PlanningCalendarRow;
   }
 
+  /**
+   * Event object of the PlanningCalendar#rowHeaderPress event.
+   */
   export type PlanningCalendar$RowHeaderPressEvent = Event<
     PlanningCalendar$RowHeaderPressEventParameters,
     PlanningCalendar
   >;
 
+  /**
+   * Parameters of the PlanningCalendar#rowSelectionChange event.
+   */
   export interface PlanningCalendar$RowSelectionChangeEventParameters {
     /**
      * Array of rows whose selection has changed.
@@ -86629,20 +88195,35 @@ declare module "sap/m/PlanningCalendar" {
     rows?: PlanningCalendarRow[];
   }
 
+  /**
+   * Event object of the PlanningCalendar#rowSelectionChange event.
+   */
   export type PlanningCalendar$RowSelectionChangeEvent = Event<
     PlanningCalendar$RowSelectionChangeEventParameters,
     PlanningCalendar
   >;
 
+  /**
+   * Parameters of the PlanningCalendar#startDateChange event.
+   */
   export interface PlanningCalendar$StartDateChangeEventParameters {}
 
+  /**
+   * Event object of the PlanningCalendar#startDateChange event.
+   */
   export type PlanningCalendar$StartDateChangeEvent = Event<
     PlanningCalendar$StartDateChangeEventParameters,
     PlanningCalendar
   >;
 
+  /**
+   * Parameters of the PlanningCalendar#viewChange event.
+   */
   export interface PlanningCalendar$ViewChangeEventParameters {}
 
+  /**
+   * Event object of the PlanningCalendar#viewChange event.
+   */
   export type PlanningCalendar$ViewChangeEvent = Event<
     PlanningCalendar$ViewChangeEventParameters,
     PlanningCalendar
@@ -86864,7 +88445,9 @@ declare module "sap/m/PlanningCalendarLegend" {
       sItemsHeader: string
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the PlanningCalendarLegend constructor.
+   */
   export interface $PlanningCalendarLegendSettings
     extends $CalendarLegendSettings {
     /**
@@ -87432,8 +89015,7 @@ declare module "sap/m/PlanningCalendarRow" {
      *
      * Determines whether the appointments can be created by dragging on empty cells.
      *
-     * See {@link #property:enableAppointmentsResize enableAppointmentsResize} for the specific points for events
-     * snapping
+     * See `enableAppointmentsResize` property documentation for the specific points for events snapping.
      *
      * **Notes:** In "One month" view, the appointments cannot be created on small screen (as there they are
      * displayed as a list below the dates).
@@ -87484,6 +89066,34 @@ declare module "sap/m/PlanningCalendarRow" {
      * **Note:** In "One month" view, the appointments are not draggable on small screen (as there they are
      * displayed as a list below the dates). Group appointments are also not draggable.
      *
+     * **Note:** Additional application-level code will be needed to provide a keyboard alternative to drag
+     * and drop mouse interactions. One possible option is by handling {@link sap.m.PlanningCalendar#event:appointmentSelect appointmentSelect }
+     * event of the `sap.m.PlanningCalendar`, as shown in the following simplified example:
+     *
+     *
+     * ```javascript
+     *
+     * 	new sap.m.PlanningCalendar({
+     * 		...
+     * 		rows: [
+     * 			new sap.m.PlanningCalendarRow({
+     * 				...
+     * 				enableAppointmentsDragAndDrop: true,
+     *         		...
+     * 			}),
+     * 			...
+     * 		],
+     * 		...
+     * 		appointmentSelect: function(event) {
+     * 			// Open edit {@link sap.m.Dialog Dialog} to modify the appointment properties
+     * 			new sap.m.Dialog({ ... }).openBy(event.getParameter("appointment"));
+     * 		}
+     * 	});
+     * ```
+     *
+     *
+     * For a complete example, you can check out the following Demokit sample: {@link https://ui5.sap.com/#/entity/sap.m.PlanningCalendar/sample/sap.m.sample.PlanningCalendarModifyAppointments Planning Calendar - with appointments modification}
+     *
      * Default value is `false`.
      *
      * @since 1.54
@@ -87514,6 +89124,10 @@ declare module "sap/m/PlanningCalendarRow" {
      *
      * **Notes:** In "One month" view, the appointments are not resizable on small screen (as there they are
      * displayed as a list below the dates). Group appointments are also not resizable
+     *
+     * **Note:** Additional application-level code will be needed to provide a keyboard alternative to appointments
+     * resizing interactions with mouse. It can be done in a similar way as described in the `enableAppointmentsDragAndDrop`
+     * property documentation.
      *
      * Default value is `false`.
      *
@@ -87879,8 +89493,7 @@ declare module "sap/m/PlanningCalendarRow" {
      *
      * Determines whether the appointments can be created by dragging on empty cells.
      *
-     * See {@link #property:enableAppointmentsResize enableAppointmentsResize} for the specific points for events
-     * snapping
+     * See `enableAppointmentsResize` property documentation for the specific points for events snapping.
      *
      * **Notes:** In "One month" view, the appointments cannot be created on small screen (as there they are
      * displayed as a list below the dates).
@@ -87938,6 +89551,34 @@ declare module "sap/m/PlanningCalendarRow" {
      * **Note:** In "One month" view, the appointments are not draggable on small screen (as there they are
      * displayed as a list below the dates). Group appointments are also not draggable.
      *
+     * **Note:** Additional application-level code will be needed to provide a keyboard alternative to drag
+     * and drop mouse interactions. One possible option is by handling {@link sap.m.PlanningCalendar#event:appointmentSelect appointmentSelect }
+     * event of the `sap.m.PlanningCalendar`, as shown in the following simplified example:
+     *
+     *
+     * ```javascript
+     *
+     * 	new sap.m.PlanningCalendar({
+     * 		...
+     * 		rows: [
+     * 			new sap.m.PlanningCalendarRow({
+     * 				...
+     * 				enableAppointmentsDragAndDrop: true,
+     *         		...
+     * 			}),
+     * 			...
+     * 		],
+     * 		...
+     * 		appointmentSelect: function(event) {
+     * 			// Open edit {@link sap.m.Dialog Dialog} to modify the appointment properties
+     * 			new sap.m.Dialog({ ... }).openBy(event.getParameter("appointment"));
+     * 		}
+     * 	});
+     * ```
+     *
+     *
+     * For a complete example, you can check out the following Demokit sample: {@link https://ui5.sap.com/#/entity/sap.m.PlanningCalendar/sample/sap.m.sample.PlanningCalendarModifyAppointments Planning Calendar - with appointments modification}
+     *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
      * Default value is `false`.
@@ -87975,6 +89616,10 @@ declare module "sap/m/PlanningCalendarRow" {
      *
      * **Notes:** In "One month" view, the appointments are not resizable on small screen (as there they are
      * displayed as a list below the dates). Group appointments are also not resizable
+     *
+     * **Note:** Additional application-level code will be needed to provide a keyboard alternative to appointments
+     * resizing interactions with mouse. It can be done in a similar way as described in the `enableAppointmentsDragAndDrop`
+     * property documentation.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -88150,7 +89795,9 @@ declare module "sap/m/PlanningCalendarRow" {
       sTitle: string
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the PlanningCalendarRow constructor.
+   */
   export interface $PlanningCalendarRowSettings extends $ElementSettings {
     /**
      * Defines the title of the header (for example, the name of the person).
@@ -88236,6 +89883,34 @@ declare module "sap/m/PlanningCalendarRow" {
      * **Note:** In "One month" view, the appointments are not draggable on small screen (as there they are
      * displayed as a list below the dates). Group appointments are also not draggable.
      *
+     * **Note:** Additional application-level code will be needed to provide a keyboard alternative to drag
+     * and drop mouse interactions. One possible option is by handling {@link sap.m.PlanningCalendar#event:appointmentSelect appointmentSelect }
+     * event of the `sap.m.PlanningCalendar`, as shown in the following simplified example:
+     *
+     *
+     * ```javascript
+     *
+     * 	new sap.m.PlanningCalendar({
+     * 		...
+     * 		rows: [
+     * 			new sap.m.PlanningCalendarRow({
+     * 				...
+     * 				enableAppointmentsDragAndDrop: true,
+     *         		...
+     * 			}),
+     * 			...
+     * 		],
+     * 		...
+     * 		appointmentSelect: function(event) {
+     * 			// Open edit {@link sap.m.Dialog Dialog} to modify the appointment properties
+     * 			new sap.m.Dialog({ ... }).openBy(event.getParameter("appointment"));
+     * 		}
+     * 	});
+     * ```
+     *
+     *
+     * For a complete example, you can check out the following Demokit sample: {@link https://ui5.sap.com/#/entity/sap.m.PlanningCalendar/sample/sap.m.sample.PlanningCalendarModifyAppointments Planning Calendar - with appointments modification}
+     *
      * @since 1.54
      */
     enableAppointmentsDragAndDrop?:
@@ -88265,6 +89940,10 @@ declare module "sap/m/PlanningCalendarRow" {
      * **Notes:** In "One month" view, the appointments are not resizable on small screen (as there they are
      * displayed as a list below the dates). Group appointments are also not resizable
      *
+     * **Note:** Additional application-level code will be needed to provide a keyboard alternative to appointments
+     * resizing interactions with mouse. It can be done in a similar way as described in the `enableAppointmentsDragAndDrop`
+     * property documentation.
+     *
      * @since 1.56
      */
     enableAppointmentsResize?: boolean | PropertyBindingInfo | `{${string}}`;
@@ -88272,8 +89951,7 @@ declare module "sap/m/PlanningCalendarRow" {
     /**
      * Determines whether the appointments can be created by dragging on empty cells.
      *
-     * See {@link #property:enableAppointmentsResize enableAppointmentsResize} for the specific points for events
-     * snapping
+     * See `enableAppointmentsResize` property documentation for the specific points for events snapping.
      *
      * **Notes:** In "One month" view, the appointments cannot be created on small screen (as there they are
      * displayed as a list below the dates).
@@ -88398,6 +90076,9 @@ declare module "sap/m/PlanningCalendarRow" {
     ) => void;
   }
 
+  /**
+   * Parameters of the PlanningCalendarRow#appointmentCreate event.
+   */
   export interface PlanningCalendarRow$AppointmentCreateEventParameters {
     /**
      * Start date of the created appointment, as a UI5Date or JavaScript Date object.
@@ -88415,11 +90096,17 @@ declare module "sap/m/PlanningCalendarRow" {
     calendarRow?: PlanningCalendarRow;
   }
 
+  /**
+   * Event object of the PlanningCalendarRow#appointmentCreate event.
+   */
   export type PlanningCalendarRow$AppointmentCreateEvent = Event<
     PlanningCalendarRow$AppointmentCreateEventParameters,
     PlanningCalendarRow
   >;
 
+  /**
+   * Parameters of the PlanningCalendarRow#appointmentDragEnter event.
+   */
   export interface PlanningCalendarRow$AppointmentDragEnterEventParameters {
     /**
      * The dropped appointment.
@@ -88442,11 +90129,17 @@ declare module "sap/m/PlanningCalendarRow" {
     calendarRow?: PlanningCalendarRow;
   }
 
+  /**
+   * Event object of the PlanningCalendarRow#appointmentDragEnter event.
+   */
   export type PlanningCalendarRow$AppointmentDragEnterEvent = Event<
     PlanningCalendarRow$AppointmentDragEnterEventParameters,
     PlanningCalendarRow
   >;
 
+  /**
+   * Parameters of the PlanningCalendarRow#appointmentDrop event.
+   */
   export interface PlanningCalendarRow$AppointmentDropEventParameters {
     /**
      * The dropped appointment.
@@ -88474,11 +90167,17 @@ declare module "sap/m/PlanningCalendarRow" {
     copy?: boolean;
   }
 
+  /**
+   * Event object of the PlanningCalendarRow#appointmentDrop event.
+   */
   export type PlanningCalendarRow$AppointmentDropEvent = Event<
     PlanningCalendarRow$AppointmentDropEventParameters,
     PlanningCalendarRow
   >;
 
+  /**
+   * Parameters of the PlanningCalendarRow#appointmentResize event.
+   */
   export interface PlanningCalendarRow$AppointmentResizeEventParameters {
     /**
      * The resized appointment.
@@ -88496,6 +90195,9 @@ declare module "sap/m/PlanningCalendarRow" {
     endDate?: object;
   }
 
+  /**
+   * Event object of the PlanningCalendarRow#appointmentResize event.
+   */
   export type PlanningCalendarRow$AppointmentResizeEvent = Event<
     PlanningCalendarRow$AppointmentResizeEventParameters,
     PlanningCalendarRow
@@ -88929,7 +90631,9 @@ declare module "sap/m/PlanningCalendarView" {
       bShowSubIntervals?: boolean
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the PlanningCalendarView constructor.
+   */
   export interface $PlanningCalendarViewSettings extends $ElementSettings {
     /**
      * Defines the key of the view. This must be set to identify the used view in the {@link sap.m.PlanningCalendar}.
@@ -89216,6 +90920,11 @@ declare module "sap/m/plugins/CellSelector" {
     columns: UI5Element[];
   };
 
+  /**
+   * Describes the settings that can be provided to the CellSelector constructor.
+   *
+   * @experimental (since 1.119) - This class is experimental. The API might be changed in the future.
+   */
   export interface $CellSelectorSettings extends $ElementSettings {
     /**
      * For the {@link sap.ui.table.Table} control, defines the number of row contexts that needs to be retrived
@@ -89422,7 +91131,9 @@ declare module "sap/m/plugins/ColumnResizer" {
       oDomRef: HTMLElement
     ): void;
   }
-
+  /**
+   * Describes the settings that can be provided to the ColumnResizer constructor.
+   */
   export interface $ColumnResizerSettings extends $ElementSettings {
     /**
      * This event is fired when the column is resized.
@@ -89430,6 +91141,9 @@ declare module "sap/m/plugins/ColumnResizer" {
     columnResize?: (oEvent: ColumnResizer$ColumnResizeEvent) => void;
   }
 
+  /**
+   * Parameters of the ColumnResizer#columnResize event.
+   */
   export interface ColumnResizer$ColumnResizeEventParameters {
     /**
      * The column being resized.
@@ -89442,6 +91156,9 @@ declare module "sap/m/plugins/ColumnResizer" {
     width?: CSSSize;
   }
 
+  /**
+   * Event object of the ColumnResizer#columnResize event.
+   */
   export type ColumnResizer$ColumnResizeEvent = Event<
     ColumnResizer$ColumnResizeEventParameters,
     ColumnResizer
@@ -89559,7 +91276,9 @@ declare module "sap/m/plugins/ContextMenuSetting" {
       sScope?: plugins.ContextMenuScope | keyof typeof plugins.ContextMenuScope
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the ContextMenuSetting constructor.
+   */
   export interface $ContextMenuSettingSettings extends $ElementSettings {
     /**
      * Defines the scope of the context menu actions.
@@ -90093,6 +91812,9 @@ declare module "sap/m/plugins/CopyProvider" {
     | undefined
     | null;
 
+  /**
+   * Describes the settings that can be provided to the CopyProvider constructor.
+   */
   export interface $CopyProviderSettings extends $ElementSettings {
     /**
      * Defines a {@link sap.m.plugins.CopyProvider.extractDataHandler callback function} that gets called for
@@ -90166,6 +91888,9 @@ declare module "sap/m/plugins/CopyProvider" {
     copy?: (oEvent: CopyProvider$CopyEvent) => void;
   }
 
+  /**
+   * Parameters of the CopyProvider#copy event.
+   */
   export interface CopyProvider$CopyEventParameters {
     /**
      * Two-dimensional mutable array of selection data to be copied to the clipboard. The first dimension represents
@@ -90174,6 +91899,9 @@ declare module "sap/m/plugins/CopyProvider" {
     data?: any[][];
   }
 
+  /**
+   * Event object of the CopyProvider#copy event.
+   */
   export type CopyProvider$CopyEvent = Event<
     CopyProvider$CopyEventParameters,
     CopyProvider
@@ -90715,7 +92443,9 @@ declare module "sap/m/plugins/DataStateIndicator" {
       sType?: ValueState | keyof typeof ValueState
     ): void;
   }
-
+  /**
+   * Describes the settings that can be provided to the DataStateIndicator constructor.
+   */
   export interface $DataStateIndicatorSettings extends $ElementSettings {
     /**
      * Defines a predicate to test each message of the data state.
@@ -90766,6 +92496,9 @@ declare module "sap/m/plugins/DataStateIndicator" {
     close?: (oEvent: Event) => void;
   }
 
+  /**
+   * Parameters of the DataStateIndicator#applyFilter event.
+   */
   export interface DataStateIndicator$ApplyFilterEventParameters {
     /**
      * The filter object representing the entries with messages.
@@ -90773,25 +92506,43 @@ declare module "sap/m/plugins/DataStateIndicator" {
     filter?: Filter;
   }
 
+  /**
+   * Event object of the DataStateIndicator#applyFilter event.
+   */
   export type DataStateIndicator$ApplyFilterEvent = Event<
     DataStateIndicator$ApplyFilterEventParameters,
     DataStateIndicator
   >;
 
+  /**
+   * Parameters of the DataStateIndicator#clearFilter event.
+   */
   export interface DataStateIndicator$ClearFilterEventParameters {}
 
+  /**
+   * Event object of the DataStateIndicator#clearFilter event.
+   */
   export type DataStateIndicator$ClearFilterEvent = Event<
     DataStateIndicator$ClearFilterEventParameters,
     DataStateIndicator
   >;
 
+  /**
+   * Parameters of the DataStateIndicator#close event.
+   */
   export interface DataStateIndicator$CloseEventParameters {}
 
+  /**
+   * Event object of the DataStateIndicator#close event.
+   */
   export type DataStateIndicator$CloseEvent = Event<
     DataStateIndicator$CloseEventParameters,
     DataStateIndicator
   >;
 
+  /**
+   * Parameters of the DataStateIndicator#dataStateChange event.
+   */
   export interface DataStateIndicator$DataStateChangeEventParameters {
     /**
      * The data state object.
@@ -90805,6 +92556,9 @@ declare module "sap/m/plugins/DataStateIndicator" {
     filteredMessages?: object[];
   }
 
+  /**
+   * Event object of the DataStateIndicator#dataStateChange event.
+   */
   export type DataStateIndicator$DataStateChangeEvent = Event<
     DataStateIndicator$DataStateChangeEventParameters,
     DataStateIndicator
@@ -91011,7 +92765,9 @@ declare module "sap/m/plugins/PasteProvider" {
       oPasteFor: ID | Control
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the PasteProvider constructor.
+   */
   export interface $PasteProviderSettings extends $ElementSettings {
     /**
      * Defines the control which the paste is associated with.
@@ -91028,6 +92784,9 @@ declare module "sap/m/plugins/PasteProvider" {
     paste?: (oEvent: PasteProvider$PasteEvent) => void;
   }
 
+  /**
+   * Parameters of the PasteProvider#paste event.
+   */
   export interface PasteProvider$PasteEventParameters {
     /**
      * Two-dimentional array of strings with data from the clipboard. The first dimension represents the rows,
@@ -91041,6 +92800,9 @@ declare module "sap/m/plugins/PasteProvider" {
     text?: string;
   }
 
+  /**
+   * Event object of the PasteProvider#paste event.
+   */
   export type PasteProvider$PasteEvent = Event<
     PasteProvider$PasteEventParameters,
     PasteProvider
@@ -91701,7 +93463,7 @@ declare module "sap/m/Popover" {
      *
      * Default value is `true`.
      *
-     * @deprecated (since 1.15.0)
+     * @deprecated (since 1.15.0) - replaced by verticalScrolling and horizontalScrolling properties.
      *
      * @returns Value of property `enableScrolling`
      */
@@ -92129,7 +93891,7 @@ declare module "sap/m/Popover" {
      *
      * Default value is `true`.
      *
-     * @deprecated (since 1.15.0)
+     * @deprecated (since 1.15.0) - replaced by verticalScrolling and horizontalScrolling properties.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -92450,7 +94212,9 @@ declare module "sap/m/Popover" {
       bVerticalScrolling?: boolean
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the Popover constructor.
+   */
   export interface $PopoverSettings extends $ControlSettings {
     /**
      * This is the information about on which side will the popover be placed at. Possible values are sap.m.PlacementType.Left,
@@ -92536,7 +94300,7 @@ declare module "sap/m/Popover" {
      * This property is deprecated. Please use properties verticalScrolling and horizontalScrolling instead.
      * If you still use this property it will be mapped on the new properties verticalScrolling and horizontalScrolling.
      *
-     * @deprecated (since 1.15.0)
+     * @deprecated (since 1.15.0) - replaced by verticalScrolling and horizontalScrolling properties.
      */
     enableScrolling?: boolean | PropertyBindingInfo | `{${string}}`;
 
@@ -92692,6 +94456,9 @@ declare module "sap/m/Popover" {
     beforeClose?: (oEvent: Popover$BeforeCloseEvent) => void;
   }
 
+  /**
+   * Parameters of the Popover#afterClose event.
+   */
   export interface Popover$AfterCloseEventParameters {
     /**
      * This refers to the control which opens the popover.
@@ -92699,11 +94466,17 @@ declare module "sap/m/Popover" {
     openBy?: Control;
   }
 
+  /**
+   * Event object of the Popover#afterClose event.
+   */
   export type Popover$AfterCloseEvent = Event<
     Popover$AfterCloseEventParameters,
     Popover
   >;
 
+  /**
+   * Parameters of the Popover#afterOpen event.
+   */
   export interface Popover$AfterOpenEventParameters {
     /**
      * This refers to the control which opens the popover.
@@ -92711,11 +94484,17 @@ declare module "sap/m/Popover" {
     openBy?: Control;
   }
 
+  /**
+   * Event object of the Popover#afterOpen event.
+   */
   export type Popover$AfterOpenEvent = Event<
     Popover$AfterOpenEventParameters,
     Popover
   >;
 
+  /**
+   * Parameters of the Popover#beforeClose event.
+   */
   export interface Popover$BeforeCloseEventParameters {
     /**
      * This refers to the control which opens the popover.
@@ -92723,11 +94502,17 @@ declare module "sap/m/Popover" {
     openBy?: Control;
   }
 
+  /**
+   * Event object of the Popover#beforeClose event.
+   */
   export type Popover$BeforeCloseEvent = Event<
     Popover$BeforeCloseEventParameters,
     Popover
   >;
 
+  /**
+   * Parameters of the Popover#beforeOpen event.
+   */
   export interface Popover$BeforeOpenEventParameters {
     /**
      * This refers to the control which opens the popover.
@@ -92735,6 +94520,9 @@ declare module "sap/m/Popover" {
     openBy?: Control;
   }
 
+  /**
+   * Event object of the Popover#beforeOpen event.
+   */
   export type Popover$BeforeOpenEvent = Event<
     Popover$BeforeOpenEventParameters,
     Popover
@@ -93228,7 +95016,9 @@ declare module "sap/m/ProgressIndicator" {
       sWidth?: CSSSize
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the ProgressIndicator constructor.
+   */
   export interface $ProgressIndicatorSettings extends $ControlSettings {
     /**
      * Switches enabled state of the control. Disabled fields have different colors, and cannot be focused.
@@ -93607,7 +95397,9 @@ declare module "sap/m/PullToRefresh" {
       bShowIcon?: boolean
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the PullToRefresh constructor.
+   */
   export interface $PullToRefreshSettings extends $ControlSettings {
     /**
      * Optional description. May be used to inform a user, for example, when the list has been updated last
@@ -93641,8 +95433,14 @@ declare module "sap/m/PullToRefresh" {
     refresh?: (oEvent: Event) => void;
   }
 
+  /**
+   * Parameters of the PullToRefresh#refresh event.
+   */
   export interface PullToRefresh$RefreshEventParameters {}
 
+  /**
+   * Event object of the PullToRefresh#refresh event.
+   */
   export type PullToRefresh$RefreshEvent = Event<
     PullToRefresh$RefreshEventParameters,
     PullToRefresh
@@ -94130,7 +95928,9 @@ declare module "sap/m/QuickView" {
       sWidth: CSSSize
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the QuickView constructor.
+   */
   export interface $QuickViewSettings extends $QuickViewBaseSettings {
     /**
      * This property is reused from sap.m.Popover and only takes effect when running on desktop or tablet. Please
@@ -94167,6 +95967,9 @@ declare module "sap/m/QuickView" {
     beforeClose?: (oEvent: QuickView$BeforeCloseEvent) => void;
   }
 
+  /**
+   * Parameters of the QuickView#afterClose event.
+   */
   export interface QuickView$AfterCloseEventParameters {
     /**
      * This parameter refers to the control, which opens the QuickView.
@@ -94180,11 +95983,17 @@ declare module "sap/m/QuickView" {
     origin?: Button;
   }
 
+  /**
+   * Event object of the QuickView#afterClose event.
+   */
   export type QuickView$AfterCloseEvent = Event<
     QuickView$AfterCloseEventParameters,
     QuickView
   >;
 
+  /**
+   * Parameters of the QuickView#afterOpen event.
+   */
   export interface QuickView$AfterOpenEventParameters {
     /**
      * This parameter refers to the control, which opens the QuickView.
@@ -94192,11 +96001,17 @@ declare module "sap/m/QuickView" {
     openBy?: Control;
   }
 
+  /**
+   * Event object of the QuickView#afterOpen event.
+   */
   export type QuickView$AfterOpenEvent = Event<
     QuickView$AfterOpenEventParameters,
     QuickView
   >;
 
+  /**
+   * Parameters of the QuickView#beforeClose event.
+   */
   export interface QuickView$BeforeCloseEventParameters {
     /**
      * This parameter refers to the control, which opens the QuickView.
@@ -94210,11 +96025,17 @@ declare module "sap/m/QuickView" {
     origin?: Button;
   }
 
+  /**
+   * Event object of the QuickView#beforeClose event.
+   */
   export type QuickView$BeforeCloseEvent = Event<
     QuickView$BeforeCloseEventParameters,
     QuickView
   >;
 
+  /**
+   * Parameters of the QuickView#beforeOpen event.
+   */
   export interface QuickView$BeforeOpenEventParameters {
     /**
      * This parameter refers to the control, which opens the QuickView.
@@ -94222,6 +96043,9 @@ declare module "sap/m/QuickView" {
     openBy?: Control;
   }
 
+  /**
+   * Event object of the QuickView#beforeOpen event.
+   */
   export type QuickView$BeforeOpenEvent = Event<
     QuickView$BeforeOpenEventParameters,
     QuickView
@@ -94576,7 +96400,9 @@ declare module "sap/m/QuickViewBase" {
      */
     unbindPages(): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the QuickViewBase constructor.
+   */
   export interface $QuickViewBaseSettings extends $ControlSettings {
     /**
      * Displays a page header, object icon or image, object name with short description, and object information
@@ -94601,6 +96427,9 @@ declare module "sap/m/QuickViewBase" {
     afterNavigate?: (oEvent: QuickViewBase$AfterNavigateEvent) => void;
   }
 
+  /**
+   * Parameters of the QuickViewBase#afterNavigate event.
+   */
   export interface QuickViewBase$AfterNavigateEventParameters {
     /**
      * Determines the page, which has been displayed before navigation.
@@ -94664,11 +96493,17 @@ declare module "sap/m/QuickViewBase" {
     navOrigin?: Control;
   }
 
+  /**
+   * Event object of the QuickViewBase#afterNavigate event.
+   */
   export type QuickViewBase$AfterNavigateEvent = Event<
     QuickViewBase$AfterNavigateEventParameters,
     QuickViewBase
   >;
 
+  /**
+   * Parameters of the QuickViewBase#navigate event.
+   */
   export interface QuickViewBase$NavigateEventParameters {
     /**
      * The page which was displayed before the current navigation.
@@ -94727,6 +96562,9 @@ declare module "sap/m/QuickViewBase" {
     navOrigin?: Control;
   }
 
+  /**
+   * Event object of the QuickViewBase#navigate event.
+   */
   export type QuickViewBase$NavigateEvent = Event<
     QuickViewBase$NavigateEventParameters,
     QuickViewBase
@@ -94843,7 +96681,9 @@ declare module "sap/m/QuickViewCard" {
       bShowVerticalScrollBar?: boolean
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the QuickViewCard constructor.
+   */
   export interface $QuickViewCardSettings extends $QuickViewBaseSettings {
     /**
      * Determines whether the browser displays the vertical scroll bar or simply cuts the content of the QuickViewCard.
@@ -95090,7 +96930,9 @@ declare module "sap/m/QuickViewGroup" {
      */
     unbindElements(): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the QuickViewGroup constructor.
+   */
   export interface $QuickViewGroupSettings extends $ElementSettings {
     /**
      * Determines whether the group is visible on the screen.
@@ -95434,7 +97276,9 @@ declare module "sap/m/QuickViewGroupElement" {
       bVisible?: boolean
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the QuickViewGroupElement constructor.
+   */
   export interface $QuickViewGroupElementSettings extends $ElementSettings {
     /**
      * Determines whether the element should be visible on the screen.
@@ -95644,7 +97488,8 @@ declare module "sap/m/QuickViewPage" {
      * Specifies the application which provides target and param configuration for cross-application navigation
      * from the 'page header'.
      *
-     * @deprecated (since 1.111)
+     * @deprecated (since 1.111) - Attach listener to the avatar `press` event and perform navigation as appropriate
+     * in your environment instead.
      *
      * @returns Value of property `crossAppNavCallback`
      */
@@ -95813,7 +97658,8 @@ declare module "sap/m/QuickViewPage" {
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
-     * @deprecated (since 1.111)
+     * @deprecated (since 1.111) - Attach listener to the avatar `press` event and perform navigation as appropriate
+     * in your environment instead.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -95973,7 +97819,9 @@ declare module "sap/m/QuickViewPage" {
      */
     unbindGroups(): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the QuickViewPage constructor.
+   */
   export interface $QuickViewPageSettings extends $ControlSettings {
     /**
      * Page id
@@ -96000,7 +97848,8 @@ declare module "sap/m/QuickViewPage" {
      * Specifies the application which provides target and param configuration for cross-application navigation
      * from the 'page header'.
      *
-     * @deprecated (since 1.111) - Attach avatar `press` event instead.
+     * @deprecated (since 1.111) - Attach listener to the avatar `press` event and perform navigation as appropriate
+     * in your environment instead.
      */
     crossAppNavCallback?: object | PropertyBindingInfo | `{${string}}`;
 
@@ -96688,7 +98537,9 @@ declare module "sap/m/RadioButton" {
       sWidth?: CSSSize
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the RadioButton constructor.
+   */
   export interface $RadioButtonSettings extends $ControlSettings {
     /**
      * Specifies if the radio button is disabled.
@@ -96791,6 +98642,9 @@ declare module "sap/m/RadioButton" {
     select?: (oEvent: RadioButton$SelectEvent) => void;
   }
 
+  /**
+   * Parameters of the RadioButton#select event.
+   */
   export interface RadioButton$SelectEventParameters {
     /**
      * Checks whether the RadioButton is active or not.
@@ -96798,6 +98652,9 @@ declare module "sap/m/RadioButton" {
     selected?: boolean;
   }
 
+  /**
+   * Event object of the RadioButton#select event.
+   */
   export type RadioButton$SelectEvent = Event<
     RadioButton$SelectEventParameters,
     RadioButton
@@ -97395,7 +99252,9 @@ declare module "sap/m/RadioButtonGroup" {
      */
     updateButtons(): void;
   }
-
+  /**
+   * Describes the settings that can be provided to the RadioButtonGroup constructor.
+   */
   export interface $RadioButtonGroupSettings extends $ControlSettings {
     /**
      * Specifies the width of the RadioButtonGroup.
@@ -97472,6 +99331,9 @@ declare module "sap/m/RadioButtonGroup" {
     select?: (oEvent: RadioButtonGroup$SelectEvent) => void;
   }
 
+  /**
+   * Parameters of the RadioButtonGroup#select event.
+   */
   export interface RadioButtonGroup$SelectEventParameters {
     /**
      * Index of the selected RadioButton.
@@ -97479,6 +99341,9 @@ declare module "sap/m/RadioButtonGroup" {
     selectedIndex?: int;
   }
 
+  /**
+   * Event object of the RadioButtonGroup#select event.
+   */
   export type RadioButtonGroup$SelectEvent = Event<
     RadioButtonGroup$SelectEventParameters,
     RadioButtonGroup
@@ -97652,7 +99517,9 @@ declare module "sap/m/RangeSlider" {
      */
     updateAdvancedTooltipDom(): void;
   }
-
+  /**
+   * Describes the settings that can be provided to the RangeSlider constructor.
+   */
   export interface $RangeSliderSettings extends $SliderSettings {
     /**
      * Current second value of the slider. (Position of the second handle.)
@@ -98371,7 +100238,9 @@ declare module "sap/m/RatingIndicator" {
      */
     unbindValue(): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the RatingIndicator constructor.
+   */
   export interface $RatingIndicatorSettings extends $ControlSettings {
     /**
      * Value "true" is required to let the user rate with this control. It is recommended to set this parameter
@@ -98469,6 +100338,9 @@ declare module "sap/m/RatingIndicator" {
     liveChange?: (oEvent: RatingIndicator$LiveChangeEvent) => void;
   }
 
+  /**
+   * Parameters of the RatingIndicator#change event.
+   */
   export interface RatingIndicator$ChangeEventParameters {
     /**
      * The rated value
@@ -98476,11 +100348,17 @@ declare module "sap/m/RatingIndicator" {
     value?: int;
   }
 
+  /**
+   * Event object of the RatingIndicator#change event.
+   */
   export type RatingIndicator$ChangeEvent = Event<
     RatingIndicator$ChangeEventParameters,
     RatingIndicator
   >;
 
+  /**
+   * Parameters of the RatingIndicator#liveChange event.
+   */
   export interface RatingIndicator$LiveChangeEventParameters {
     /**
      * The current value of the rating after a live change event.
@@ -98488,6 +100366,9 @@ declare module "sap/m/RatingIndicator" {
     value?: float;
   }
 
+  /**
+   * Event object of the RatingIndicator#liveChange event.
+   */
   export type RatingIndicator$LiveChangeEvent = Event<
     RatingIndicator$LiveChangeEventParameters,
     RatingIndicator
@@ -99629,7 +101510,9 @@ declare module "sap/m/ResponsivePopover" {
       bVerticalScrolling?: boolean
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the ResponsivePopover constructor.
+   */
   export interface $ResponsivePopoverSettings extends $ControlSettings {
     /**
      * This property only takes effect on desktop or tablet. Please see the documentation sap.m.Popover#placement.
@@ -99794,6 +101677,9 @@ declare module "sap/m/ResponsivePopover" {
     afterClose?: (oEvent: ResponsivePopover$AfterCloseEvent) => void;
   }
 
+  /**
+   * Parameters of the ResponsivePopover#afterClose event.
+   */
   export interface ResponsivePopover$AfterCloseEventParameters {
     /**
      * This parameter contains the control which is passed as the parameter when calling openBy method. When
@@ -99808,11 +101694,17 @@ declare module "sap/m/ResponsivePopover" {
     origin?: Button;
   }
 
+  /**
+   * Event object of the ResponsivePopover#afterClose event.
+   */
   export type ResponsivePopover$AfterCloseEvent = Event<
     ResponsivePopover$AfterCloseEventParameters,
     ResponsivePopover
   >;
 
+  /**
+   * Parameters of the ResponsivePopover#afterOpen event.
+   */
   export interface ResponsivePopover$AfterOpenEventParameters {
     /**
      * This parameter contains the control which is passed as the parameter when calling openBy method. When
@@ -99821,11 +101713,17 @@ declare module "sap/m/ResponsivePopover" {
     openBy?: Control;
   }
 
+  /**
+   * Event object of the ResponsivePopover#afterOpen event.
+   */
   export type ResponsivePopover$AfterOpenEvent = Event<
     ResponsivePopover$AfterOpenEventParameters,
     ResponsivePopover
   >;
 
+  /**
+   * Parameters of the ResponsivePopover#beforeClose event.
+   */
   export interface ResponsivePopover$BeforeCloseEventParameters {
     /**
      * This parameter contains the control which is passed as the parameter when calling openBy method. When
@@ -99840,11 +101738,17 @@ declare module "sap/m/ResponsivePopover" {
     origin?: Button;
   }
 
+  /**
+   * Event object of the ResponsivePopover#beforeClose event.
+   */
   export type ResponsivePopover$BeforeCloseEvent = Event<
     ResponsivePopover$BeforeCloseEventParameters,
     ResponsivePopover
   >;
 
+  /**
+   * Parameters of the ResponsivePopover#beforeOpen event.
+   */
   export interface ResponsivePopover$BeforeOpenEventParameters {
     /**
      * This parameter contains the control which is passed as the parameter when calling openBy method. When
@@ -99853,6 +101757,9 @@ declare module "sap/m/ResponsivePopover" {
     openBy?: Control;
   }
 
+  /**
+   * Event object of the ResponsivePopover#beforeOpen event.
+   */
   export type ResponsivePopover$BeforeOpenEvent = Event<
     ResponsivePopover$BeforeOpenEventParameters,
     ResponsivePopover
@@ -99993,7 +101900,9 @@ declare module "sap/m/ResponsiveScale" {
       iTickmarksBetweenLabels?: int
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the ResponsiveScale constructor.
+   */
   export interface $ResponsiveScaleSettings extends $ElementSettings {
     /**
      * Put a label on every N-th tickmark.
@@ -101263,7 +103172,9 @@ declare module "sap/m/ScrollContainer" {
       sWidth?: CSSSize
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the ScrollContainer constructor.
+   */
   export interface $ScrollContainerSettings extends $ControlSettings {
     /**
      * The width of the ScrollContainer. If not set, it consumes the complete available width, behaving like
@@ -101884,7 +103795,7 @@ declare module "sap/m/SearchField" {
      * in the current local language (if supported) or in English. Tooltips are not displayed on touch devices.
      *
      * @since 1.16
-     * @deprecated (since 1.110.0)
+     * @deprecated (since 1.110.0) - the concept has been discarded.
      *
      * @returns Value of property `refreshButtonTooltip`
      */
@@ -102165,7 +104076,7 @@ declare module "sap/m/SearchField" {
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
      * @since 1.16
-     * @deprecated (since 1.110.0)
+     * @deprecated (since 1.110.0) - the concept has been discarded.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -102335,7 +104246,9 @@ declare module "sap/m/SearchField" {
      */
     unbindValue(): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the SearchField constructor.
+   */
   export interface $SearchFieldSettings extends $ControlSettings {
     /**
      * Input Value.
@@ -102391,7 +104304,7 @@ declare module "sap/m/SearchField" {
      * in the current local language (if supported) or in English. Tooltips are not displayed on touch devices.
      *
      * @since 1.16
-     * @deprecated (since 1.110.0)
+     * @deprecated (since 1.110.0) - the concept has been discarded.
      */
     refreshButtonTooltip?: string | PropertyBindingInfo;
 
@@ -102480,6 +104393,9 @@ declare module "sap/m/SearchField" {
     suggest?: (oEvent: SearchField$SuggestEvent) => void;
   }
 
+  /**
+   * Parameters of the SearchField#change event.
+   */
   export interface SearchField$ChangeEventParameters {
     /**
      * The new value of the control.
@@ -102487,11 +104403,17 @@ declare module "sap/m/SearchField" {
     value?: string;
   }
 
+  /**
+   * Event object of the SearchField#change event.
+   */
   export type SearchField$ChangeEvent = Event<
     SearchField$ChangeEventParameters,
     SearchField
   >;
 
+  /**
+   * Parameters of the SearchField#liveChange event.
+   */
   export interface SearchField$LiveChangeEventParameters {
     /**
      * Current search string.
@@ -102499,11 +104421,17 @@ declare module "sap/m/SearchField" {
     newValue?: string;
   }
 
+  /**
+   * Event object of the SearchField#liveChange event.
+   */
   export type SearchField$LiveChangeEvent = Event<
     SearchField$LiveChangeEventParameters,
     SearchField
   >;
 
+  /**
+   * Parameters of the SearchField#search event.
+   */
   export interface SearchField$SearchEventParameters {
     /**
      * The search query string.
@@ -102537,11 +104465,17 @@ declare module "sap/m/SearchField" {
     escPressed?: boolean;
   }
 
+  /**
+   * Event object of the SearchField#search event.
+   */
   export type SearchField$SearchEvent = Event<
     SearchField$SearchEventParameters,
     SearchField
   >;
 
+  /**
+   * Parameters of the SearchField#suggest event.
+   */
   export interface SearchField$SuggestEventParameters {
     /**
      * Current search string of the search field.
@@ -102549,6 +104483,9 @@ declare module "sap/m/SearchField" {
     suggestValue?: string;
   }
 
+  /**
+   * Event object of the SearchField#suggest event.
+   */
   export type SearchField$SuggestEvent = Event<
     SearchField$SuggestEventParameters,
     SearchField
@@ -103287,7 +105224,9 @@ declare module "sap/m/SegmentedButton" {
      */
     unbindSelectedKey(): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the SegmentedButton constructor.
+   */
   export interface $SegmentedButtonSettings extends $ControlSettings {
     /**
      * Defines the width of the SegmentedButton control. If not set, it uses the minimum required width to make
@@ -103376,6 +105315,11 @@ declare module "sap/m/SegmentedButton" {
     selectionChange?: (oEvent: SegmentedButton$SelectionChangeEvent) => void;
   }
 
+  /**
+   * Parameters of the SegmentedButton#select event.
+   *
+   * @deprecated (since 1.52) - replaced by `selectionChange` event
+   */
   export interface SegmentedButton$SelectEventParameters {
     /**
      * Reference to the button, that has been selected.
@@ -103394,11 +105338,19 @@ declare module "sap/m/SegmentedButton" {
     key?: string;
   }
 
+  /**
+   * Event object of the SegmentedButton#select event.
+   *
+   * @deprecated (since 1.52) - replaced by `selectionChange` event
+   */
   export type SegmentedButton$SelectEvent = Event<
     SegmentedButton$SelectEventParameters,
     SegmentedButton
   >;
 
+  /**
+   * Parameters of the SegmentedButton#selectionChange event.
+   */
   export interface SegmentedButton$SelectionChangeEventParameters {
     /**
      * Reference to the item, that has been selected.
@@ -103406,6 +105358,9 @@ declare module "sap/m/SegmentedButton" {
     item?: SegmentedButtonItem;
   }
 
+  /**
+   * Event object of the SegmentedButton#selectionChange event.
+   */
   export type SegmentedButton$SelectionChangeEvent = Event<
     SegmentedButton$SelectionChangeEventParameters,
     SegmentedButton
@@ -103663,7 +105618,9 @@ declare module "sap/m/SegmentedButtonItem" {
       sWidth?: CSSSize
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the SegmentedButtonItem constructor.
+   */
   export interface $SegmentedButtonItemSettings extends $ItemSettings {
     /**
      * The icon, which belongs to the button. This can be a URI to an image or an icon font URI.
@@ -103687,8 +105644,14 @@ declare module "sap/m/SegmentedButtonItem" {
     press?: (oEvent: Event) => void;
   }
 
+  /**
+   * Parameters of the SegmentedButtonItem#press event.
+   */
   export interface SegmentedButtonItem$PressEventParameters {}
 
+  /**
+   * Event object of the SegmentedButtonItem#press event.
+   */
   export type SegmentedButtonItem$PressEvent = Event<
     SegmentedButtonItem$PressEventParameters,
     SegmentedButtonItem
@@ -104949,7 +106912,9 @@ declare module "sap/m/Select" {
      */
     unbindItems(): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the Select constructor.
+   */
   export interface $SelectSettings extends $ControlSettings {
     /**
      * The name to be used in the HTML code (for example, for HTML forms that send data to the server via submit).
@@ -105181,6 +107146,9 @@ declare module "sap/m/Select" {
     liveChange?: (oEvent: Select$LiveChangeEvent) => void;
   }
 
+  /**
+   * Parameters of the Select#change event.
+   */
   export interface Select$ChangeEventParameters {
     /**
      * The selected item.
@@ -105193,8 +107161,14 @@ declare module "sap/m/Select" {
     previousSelectedItem?: Item;
   }
 
+  /**
+   * Event object of the Select#change event.
+   */
   export type Select$ChangeEvent = Event<Select$ChangeEventParameters, Select>;
 
+  /**
+   * Parameters of the Select#liveChange event.
+   */
   export interface Select$LiveChangeEventParameters {
     /**
      * The selected item.
@@ -105202,6 +107176,9 @@ declare module "sap/m/Select" {
     selectedItem?: Item;
   }
 
+  /**
+   * Event object of the Select#liveChange event.
+   */
   export type Select$LiveChangeEvent = Event<
     Select$LiveChangeEventParameters,
     Select
@@ -106230,7 +108207,9 @@ declare module "sap/m/SelectDialog" {
       bAdd?: boolean
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the SelectDialog constructor.
+   */
   export interface $SelectDialogSettings extends $SelectDialogBaseSettings {
     /**
      * Determines the title text that appears in the dialog header
@@ -106380,13 +108359,22 @@ declare module "sap/m/SelectDialog" {
     cancel?: (oEvent: Event) => void;
   }
 
+  /**
+   * Parameters of the SelectDialog#cancel event.
+   */
   export interface SelectDialog$CancelEventParameters {}
 
+  /**
+   * Event object of the SelectDialog#cancel event.
+   */
   export type SelectDialog$CancelEvent = Event<
     SelectDialog$CancelEventParameters,
     SelectDialog
   >;
 
+  /**
+   * Parameters of the SelectDialog#confirm event.
+   */
   export interface SelectDialog$ConfirmEventParameters {
     /**
      * Returns the selected list item. When no item is selected, "null" is returned. When multi-selection is
@@ -106412,11 +108400,17 @@ declare module "sap/m/SelectDialog" {
     selectedContexts?: object[];
   }
 
+  /**
+   * Event object of the SelectDialog#confirm event.
+   */
   export type SelectDialog$ConfirmEvent = Event<
     SelectDialog$ConfirmEventParameters,
     SelectDialog
   >;
 
+  /**
+   * Parameters of the SelectDialog#liveChange event.
+   */
   export interface SelectDialog$LiveChangeEventParameters {
     /**
      * The value to search for, which can change at any keypress
@@ -106430,11 +108424,17 @@ declare module "sap/m/SelectDialog" {
     itemsBinding?: any;
   }
 
+  /**
+   * Event object of the SelectDialog#liveChange event.
+   */
   export type SelectDialog$LiveChangeEvent = Event<
     SelectDialog$LiveChangeEventParameters,
     SelectDialog
   >;
 
+  /**
+   * Parameters of the SelectDialog#search event.
+   */
   export interface SelectDialog$SearchEventParameters {
     /**
      * The value entered in the search
@@ -106453,6 +108453,9 @@ declare module "sap/m/SelectDialog" {
     clearButtonPressed?: boolean;
   }
 
+  /**
+   * Event object of the SelectDialog#search event.
+   */
   export type SelectDialog$SearchEvent = Event<
     SelectDialog$SearchEventParameters,
     SelectDialog
@@ -106840,7 +108843,9 @@ declare module "sap/m/SelectDialogBase" {
         | keyof typeof SelectDialogInitialFocus
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the SelectDialogBase constructor.
+   */
   export interface $SelectDialogBaseSettings extends $ControlSettings {
     /**
      * Specifies the control that will receive the initial focus.
@@ -106879,6 +108884,9 @@ declare module "sap/m/SelectDialogBase" {
     selectionChange?: (oEvent: SelectDialogBase$SelectionChangeEvent) => void;
   }
 
+  /**
+   * Parameters of the SelectDialogBase#selectionChange event.
+   */
   export interface SelectDialogBase$SelectionChangeEventParameters {
     /**
      * The item whose selection has changed. In `MultiSelect` mode, only the up-most selected item is returned.
@@ -106902,11 +108910,17 @@ declare module "sap/m/SelectDialogBase" {
     selectAll?: boolean;
   }
 
+  /**
+   * Event object of the SelectDialogBase#selectionChange event.
+   */
   export type SelectDialogBase$SelectionChangeEvent = Event<
     SelectDialogBase$SelectionChangeEventParameters,
     SelectDialogBase
   >;
 
+  /**
+   * Parameters of the SelectDialogBase#updateFinished event.
+   */
   export interface SelectDialogBase$UpdateFinishedEventParameters {
     /**
      * The reason of the update, e.g. Binding, Filter, Sort, Growing, Change, Refresh, Context.
@@ -106924,11 +108938,17 @@ declare module "sap/m/SelectDialogBase" {
     total?: int;
   }
 
+  /**
+   * Event object of the SelectDialogBase#updateFinished event.
+   */
   export type SelectDialogBase$UpdateFinishedEvent = Event<
     SelectDialogBase$UpdateFinishedEventParameters,
     SelectDialogBase
   >;
 
+  /**
+   * Parameters of the SelectDialogBase#updateStarted event.
+   */
   export interface SelectDialogBase$UpdateStartedEventParameters {
     /**
      * The reason of the update, e.g. Binding, Filter, Sort, Growing, Change, Refresh, Context.
@@ -106946,6 +108966,9 @@ declare module "sap/m/SelectDialogBase" {
     total?: int;
   }
 
+  /**
+   * Event object of the SelectDialogBase#updateStarted event.
+   */
   export type SelectDialogBase$UpdateStartedEvent = Event<
     SelectDialogBase$UpdateStartedEventParameters,
     SelectDialogBase
@@ -108413,7 +110436,9 @@ declare module "sap/m/ViewSettingsDialog" {
      */
     unbindSortItems(): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the ViewSettingsDialog constructor.
+   */
   export interface $ViewSettingsDialogSettings extends $ControlSettings {
     /**
      * Defines the title of the dialog. If not set and there is only one active tab, the dialog uses the default
@@ -108567,13 +110592,22 @@ declare module "sap/m/ViewSettingsDialog" {
     ) => void;
   }
 
+  /**
+   * Parameters of the ViewSettingsDialog#cancel event.
+   */
   export interface ViewSettingsDialog$CancelEventParameters {}
 
+  /**
+   * Event object of the ViewSettingsDialog#cancel event.
+   */
   export type ViewSettingsDialog$CancelEvent = Event<
     ViewSettingsDialog$CancelEventParameters,
     ViewSettingsDialog
   >;
 
+  /**
+   * Parameters of the ViewSettingsDialog#confirm event.
+   */
   export interface ViewSettingsDialog$ConfirmEventParameters {
     /**
      * The selected sort item.
@@ -108626,11 +110660,17 @@ declare module "sap/m/ViewSettingsDialog" {
     filterString?: string;
   }
 
+  /**
+   * Event object of the ViewSettingsDialog#confirm event.
+   */
   export type ViewSettingsDialog$ConfirmEvent = Event<
     ViewSettingsDialog$ConfirmEventParameters,
     ViewSettingsDialog
   >;
 
+  /**
+   * Parameters of the ViewSettingsDialog#filterDetailPageOpened event.
+   */
   export interface ViewSettingsDialog$FilterDetailPageOpenedEventParameters {
     /**
      * The filter item for which the details are opened.
@@ -108638,20 +110678,35 @@ declare module "sap/m/ViewSettingsDialog" {
     parentFilterItem?: ViewSettingsFilterItem;
   }
 
+  /**
+   * Event object of the ViewSettingsDialog#filterDetailPageOpened event.
+   */
   export type ViewSettingsDialog$FilterDetailPageOpenedEvent = Event<
     ViewSettingsDialog$FilterDetailPageOpenedEventParameters,
     ViewSettingsDialog
   >;
 
+  /**
+   * Parameters of the ViewSettingsDialog#reset event.
+   */
   export interface ViewSettingsDialog$ResetEventParameters {}
 
+  /**
+   * Event object of the ViewSettingsDialog#reset event.
+   */
   export type ViewSettingsDialog$ResetEvent = Event<
     ViewSettingsDialog$ResetEventParameters,
     ViewSettingsDialog
   >;
 
+  /**
+   * Parameters of the ViewSettingsDialog#resetFilters event.
+   */
   export interface ViewSettingsDialog$ResetFiltersEventParameters {}
 
+  /**
+   * Event object of the ViewSettingsDialog#resetFilters event.
+   */
   export type ViewSettingsDialog$ResetFiltersEvent = Event<
     ViewSettingsDialog$ResetFiltersEventParameters,
     ViewSettingsDialog
@@ -109427,7 +111482,11 @@ declare module "sap/m/SelectionDetails" {
      */
     unbindItems(): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the SelectionDetails constructor.
+   *
+   * @ui5-protected DO NOT USE IN APPLICATIONS (only for related classes in the framework)
+   */
   export interface $SelectionDetailsSettings extends $ControlSettings {
     /**
      * Contains {@link sap.m.SelectionDetailsItem items} that are displayed on the first page.
@@ -109471,6 +111530,11 @@ declare module "sap/m/SelectionDetails" {
     actionPress?: (oEvent: SelectionDetails$ActionPressEvent) => void;
   }
 
+  /**
+   * Parameters of the SelectionDetails#actionPress event.
+   *
+   * @ui5-protected DO NOT USE IN APPLICATIONS (only for related classes in the framework)
+   */
   export interface SelectionDetails$ActionPressEventParameters {
     /**
      * The action that has to be processed once the action has been pressed
@@ -109492,25 +111556,55 @@ declare module "sap/m/SelectionDetails" {
       | keyof typeof SelectionDetailsActionLevel;
   }
 
+  /**
+   * Event object of the SelectionDetails#actionPress event.
+   *
+   * @ui5-protected DO NOT USE IN APPLICATIONS (only for related classes in the framework)
+   */
   export type SelectionDetails$ActionPressEvent = Event<
     SelectionDetails$ActionPressEventParameters,
     SelectionDetails
   >;
 
+  /**
+   * Parameters of the SelectionDetails#beforeClose event.
+   *
+   * @ui5-protected DO NOT USE IN APPLICATIONS (only for related classes in the framework)
+   */
   export interface SelectionDetails$BeforeCloseEventParameters {}
 
+  /**
+   * Event object of the SelectionDetails#beforeClose event.
+   *
+   * @ui5-protected DO NOT USE IN APPLICATIONS (only for related classes in the framework)
+   */
   export type SelectionDetails$BeforeCloseEvent = Event<
     SelectionDetails$BeforeCloseEventParameters,
     SelectionDetails
   >;
 
+  /**
+   * Parameters of the SelectionDetails#beforeOpen event.
+   *
+   * @ui5-protected DO NOT USE IN APPLICATIONS (only for related classes in the framework)
+   */
   export interface SelectionDetails$BeforeOpenEventParameters {}
 
+  /**
+   * Event object of the SelectionDetails#beforeOpen event.
+   *
+   * @ui5-protected DO NOT USE IN APPLICATIONS (only for related classes in the framework)
+   */
   export type SelectionDetails$BeforeOpenEvent = Event<
     SelectionDetails$BeforeOpenEventParameters,
     SelectionDetails
   >;
 
+  /**
+   * Parameters of the SelectionDetails#navigate event.
+   *
+   * @ui5-protected DO NOT USE IN APPLICATIONS (only for related classes in the framework)
+   */
   export interface SelectionDetails$NavigateEventParameters {
     /**
      * The item on which the action has been pressed. Can be null in case a navigation was done without item
@@ -109531,6 +111625,11 @@ declare module "sap/m/SelectionDetails" {
     content?: Control;
   }
 
+  /**
+   * Event object of the SelectionDetails#navigate event.
+   *
+   * @ui5-protected DO NOT USE IN APPLICATIONS (only for related classes in the framework)
+   */
   export type SelectionDetails$NavigateEvent = Event<
     SelectionDetails$NavigateEventParameters,
     SelectionDetails
@@ -110290,7 +112389,11 @@ declare module "sap/m/SelectionDetailsItem" {
      */
     unbindLines(): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the SelectionDetailsItem constructor.
+   *
+   * @ui5-protected DO NOT USE IN APPLICATIONS (only for related classes in the framework)
+   */
   export interface $SelectionDetailsItemSettings extends $ElementSettings {
     /**
      * Determines whether or not the item is active and a navigation event is triggered on press.
@@ -110543,7 +112646,11 @@ declare module "sap/m/SelectionDetailsItemLine" {
       oValue: any
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the SelectionDetailsItemLine constructor.
+   *
+   * @ui5-protected DO NOT USE IN APPLICATIONS (only for related classes in the framework)
+   */
   export interface $SelectionDetailsItemLineSettings extends $ElementSettings {
     /**
      * The label that is shown as the first part of the line. It may contain the name of the currently selected
@@ -111305,7 +113412,9 @@ declare module "sap/m/SelectList" {
      */
     unbindItems(): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the SelectList constructor.
+   */
   export interface $SelectListSettings extends $ControlSettings {
     /**
      * Indicates whether the user can change the selection.
@@ -111398,6 +113507,9 @@ declare module "sap/m/SelectList" {
     itemPress?: (oEvent: SelectList$ItemPressEvent) => void;
   }
 
+  /**
+   * Parameters of the SelectList#itemPress event.
+   */
   export interface SelectList$ItemPressEventParameters {
     /**
      * The pressed item.
@@ -111405,11 +113517,17 @@ declare module "sap/m/SelectList" {
     item?: Item;
   }
 
+  /**
+   * Event object of the SelectList#itemPress event.
+   */
   export type SelectList$ItemPressEvent = Event<
     SelectList$ItemPressEventParameters,
     SelectList
   >;
 
+  /**
+   * Parameters of the SelectList#selectionChange event.
+   */
   export interface SelectList$SelectionChangeEventParameters {
     /**
      * The selected item.
@@ -111417,6 +113535,9 @@ declare module "sap/m/SelectList" {
     selectedItem?: Item;
   }
 
+  /**
+   * Event object of the SelectList#selectionChange event.
+   */
   export type SelectList$SelectionChangeEvent = Event<
     SelectList$SelectionChangeEventParameters,
     SelectList
@@ -111511,7 +113632,9 @@ declare module "sap/m/semantic/AddAction" {
      */
     static getMetadata(): ElementMetadata;
   }
-
+  /**
+   * Describes the settings that can be provided to the AddAction constructor.
+   */
   export interface $AddActionSettings extends $SemanticButtonSettings {}
 }
 
@@ -111601,7 +113724,9 @@ declare module "sap/m/semantic/CancelAction" {
      */
     static getMetadata(): ElementMetadata;
   }
-
+  /**
+   * Describes the settings that can be provided to the CancelAction constructor.
+   */
   export interface $CancelActionSettings extends $SemanticButtonSettings {}
 }
 
@@ -111691,7 +113816,9 @@ declare module "sap/m/semantic/DeleteAction" {
      */
     static getMetadata(): ElementMetadata;
   }
-
+  /**
+   * Describes the settings that can be provided to the DeleteAction constructor.
+   */
   export interface $DeleteActionSettings extends $SemanticButtonSettings {}
 }
 
@@ -112361,7 +114488,9 @@ declare module "sap/m/semantic/DetailPage" {
       oShareInJamAction: ShareInJamAction
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the DetailPage constructor.
+   */
   export interface $DetailPageSettings extends $ShareMenuPageSettings {
     /**
      * Add action
@@ -112556,7 +114685,9 @@ declare module "sap/m/semantic/DiscussInJamAction" {
      */
     static getMetadata(): ElementMetadata;
   }
-
+  /**
+   * Describes the settings that can be provided to the DiscussInJamAction constructor.
+   */
   export interface $DiscussInJamActionSettings
     extends $SemanticButtonSettings {}
 }
@@ -112647,7 +114778,9 @@ declare module "sap/m/semantic/EditAction" {
      */
     static getMetadata(): ElementMetadata;
   }
-
+  /**
+   * Describes the settings that can be provided to the EditAction constructor.
+   */
   export interface $EditActionSettings extends $SemanticButtonSettings {}
 }
 
@@ -112737,7 +114870,9 @@ declare module "sap/m/semantic/FavoriteAction" {
      */
     static getMetadata(): ElementMetadata;
   }
-
+  /**
+   * Describes the settings that can be provided to the FavoriteAction constructor.
+   */
   export interface $FavoriteActionSettings
     extends $SemanticToggleButtonSettings {}
 }
@@ -112841,7 +114976,9 @@ declare module "sap/m/semantic/FilterAction" {
      */
     static getMetadata(): ElementMetadata;
   }
-
+  /**
+   * Describes the settings that can be provided to the FilterAction constructor.
+   */
   export interface $FilterActionSettings extends $SemanticButtonSettings {}
 }
 
@@ -112943,7 +115080,9 @@ declare module "sap/m/semantic/FilterSelect" {
      */
     static getMetadata(): ElementMetadata;
   }
-
+  /**
+   * Describes the settings that can be provided to the FilterSelect constructor.
+   */
   export interface $FilterSelectSettings extends $SemanticSelectSettings {}
 }
 
@@ -113033,7 +115172,9 @@ declare module "sap/m/semantic/FlagAction" {
      */
     static getMetadata(): ElementMetadata;
   }
-
+  /**
+   * Describes the settings that can be provided to the FlagAction constructor.
+   */
   export interface $FlagActionSettings extends $SemanticToggleButtonSettings {}
 }
 
@@ -113123,7 +115264,9 @@ declare module "sap/m/semantic/ForwardAction" {
      */
     static getMetadata(): ElementMetadata;
   }
-
+  /**
+   * Describes the settings that can be provided to the ForwardAction constructor.
+   */
   export interface $ForwardActionSettings extends $SemanticButtonSettings {}
 }
 
@@ -113793,7 +115936,9 @@ declare module "sap/m/semantic/FullscreenPage" {
       oShareInJamAction: ShareInJamAction
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the FullscreenPage constructor.
+   */
   export interface $FullscreenPageSettings extends $ShareMenuPageSettings {
     /**
      * Add action
@@ -114001,7 +116146,9 @@ declare module "sap/m/semantic/GroupAction" {
      */
     static getMetadata(): ElementMetadata;
   }
-
+  /**
+   * Describes the settings that can be provided to the GroupAction constructor.
+   */
   export interface $GroupActionSettings extends $SemanticButtonSettings {}
 }
 
@@ -114103,7 +116250,9 @@ declare module "sap/m/semantic/GroupSelect" {
      */
     static getMetadata(): ElementMetadata;
   }
-
+  /**
+   * Describes the settings that can be provided to the GroupSelect constructor.
+   */
   export interface $GroupSelectSettings extends $SemanticSelectSettings {}
 }
 
@@ -114214,7 +116363,9 @@ declare module "sap/m/semantic/MainAction" {
       sText?: string
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the MainAction constructor.
+   */
   export interface $MainActionSettings extends $SemanticButtonSettings {
     /**
      * Button text
@@ -114696,7 +116847,9 @@ declare module "sap/m/semantic/MasterPage" {
       oSort: semantic.ISort
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the MasterPage constructor.
+   */
   export interface $MasterPageSettings extends $SemanticPageSettings {
     /**
      * Add action
@@ -114856,7 +117009,9 @@ declare module "sap/m/semantic/MessagesIndicator" {
      */
     static getMetadata(): ElementMetadata;
   }
-
+  /**
+   * Describes the settings that can be provided to the MessagesIndicator constructor.
+   */
   export interface $MessagesIndicatorSettings extends $SemanticButtonSettings {}
 }
 
@@ -114946,7 +117101,9 @@ declare module "sap/m/semantic/MultiSelectAction" {
      */
     static getMetadata(): ElementMetadata;
   }
-
+  /**
+   * Describes the settings that can be provided to the MultiSelectAction constructor.
+   */
   export interface $MultiSelectActionSettings
     extends $SemanticToggleButtonSettings {}
 }
@@ -115058,7 +117215,9 @@ declare module "sap/m/semantic/NegativeAction" {
       sText?: string
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the NegativeAction constructor.
+   */
   export interface $NegativeActionSettings extends $SemanticButtonSettings {
     /**
      * Button text
@@ -115153,7 +117312,9 @@ declare module "sap/m/semantic/OpenInAction" {
      */
     static getMetadata(): ElementMetadata;
   }
-
+  /**
+   * Describes the settings that can be provided to the OpenInAction constructor.
+   */
   export interface $OpenInActionSettings extends $SemanticButtonSettings {}
 }
 
@@ -115264,7 +117425,9 @@ declare module "sap/m/semantic/PositiveAction" {
       sText?: string
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the PositiveAction constructor.
+   */
   export interface $PositiveActionSettings extends $SemanticButtonSettings {
     /**
      * Button text
@@ -115359,7 +117522,9 @@ declare module "sap/m/semantic/PrintAction" {
      */
     static getMetadata(): ElementMetadata;
   }
-
+  /**
+   * Describes the settings that can be provided to the PrintAction constructor.
+   */
   export interface $PrintActionSettings extends $SemanticButtonSettings {}
 }
 
@@ -115449,7 +117614,9 @@ declare module "sap/m/semantic/SaveAction" {
      */
     static getMetadata(): ElementMetadata;
   }
-
+  /**
+   * Describes the settings that can be provided to the SaveAction constructor.
+   */
   export interface $SaveActionSettings extends $SemanticButtonSettings {}
 }
 
@@ -115642,7 +117809,9 @@ declare module "sap/m/semantic/SemanticButton" {
       bEnabled?: boolean
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the SemanticButton constructor.
+   */
   export interface $SemanticButtonSettings extends $SemanticControlSettings {
     /**
      * See {@link sap.m.Button#enabled}
@@ -115655,8 +117824,14 @@ declare module "sap/m/semantic/SemanticButton" {
     press?: (oEvent: Event) => void;
   }
 
+  /**
+   * Parameters of the SemanticButton#press event.
+   */
   export interface SemanticButton$PressEventParameters {}
 
+  /**
+   * Event object of the SemanticButton#press event.
+   */
   export type SemanticButton$PressEvent = Event<
     SemanticButton$PressEventParameters,
     SemanticButton
@@ -115777,7 +117952,9 @@ declare module "sap/m/semantic/SemanticControl" {
       bVisible?: boolean
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the SemanticControl constructor.
+   */
   export interface $SemanticControlSettings extends $ElementSettings {
     /**
      * See {@link sap.ui.core.Control#visible}
@@ -116550,7 +118727,9 @@ declare module "sap/m/semantic/SemanticPage" {
       sTitleLevel?: TitleLevel | keyof typeof TitleLevel
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the SemanticPage constructor.
+   */
   export interface $SemanticPageSettings extends $ControlSettings {
     /**
      * See {@link sap.m.Page#title}
@@ -116657,8 +118836,14 @@ declare module "sap/m/semantic/SemanticPage" {
     navButtonPress?: (oEvent: Event) => void;
   }
 
+  /**
+   * Parameters of the SemanticPage#navButtonPress event.
+   */
   export interface SemanticPage$NavButtonPressEventParameters {}
 
+  /**
+   * Event object of the SemanticPage#navButtonPress event.
+   */
   export type SemanticPage$NavButtonPressEvent = Event<
     SemanticPage$NavButtonPressEventParameters,
     SemanticPage
@@ -117006,7 +119191,9 @@ declare module "sap/m/semantic/SemanticSelect" {
      */
     unbindItems(): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the SemanticSelect constructor.
+   */
   export interface $SemanticSelectSettings extends $SemanticControlSettings {
     /**
      * See {@link sap.m.Select#getEnabled}
@@ -117034,6 +119221,9 @@ declare module "sap/m/semantic/SemanticSelect" {
     change?: (oEvent: SemanticSelect$ChangeEvent) => void;
   }
 
+  /**
+   * Parameters of the SemanticSelect#change event.
+   */
   export interface SemanticSelect$ChangeEventParameters {
     /**
      * The selected item.
@@ -117041,6 +119231,9 @@ declare module "sap/m/semantic/SemanticSelect" {
     selectedItem?: Item;
   }
 
+  /**
+   * Event object of the SemanticSelect#change event.
+   */
   export type SemanticSelect$ChangeEvent = Event<
     SemanticSelect$ChangeEventParameters,
     SemanticSelect
@@ -117155,7 +119348,9 @@ declare module "sap/m/semantic/SemanticToggleButton" {
       bPressed?: boolean
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the SemanticToggleButton constructor.
+   */
   export interface $SemanticToggleButtonSettings
     extends $SemanticButtonSettings {
     /**
@@ -117251,7 +119446,9 @@ declare module "sap/m/semantic/SendEmailAction" {
      */
     static getMetadata(): ElementMetadata;
   }
-
+  /**
+   * Describes the settings that can be provided to the SendEmailAction constructor.
+   */
   export interface $SendEmailActionSettings extends $SemanticButtonSettings {}
 }
 
@@ -117341,7 +119538,9 @@ declare module "sap/m/semantic/SendMessageAction" {
      */
     static getMetadata(): ElementMetadata;
   }
-
+  /**
+   * Describes the settings that can be provided to the SendMessageAction constructor.
+   */
   export interface $SendMessageActionSettings extends $SemanticButtonSettings {}
 }
 
@@ -117431,7 +119630,9 @@ declare module "sap/m/semantic/ShareInJamAction" {
      */
     static getMetadata(): ElementMetadata;
   }
-
+  /**
+   * Describes the settings that can be provided to the ShareInJamAction constructor.
+   */
   export interface $ShareInJamActionSettings extends $SemanticButtonSettings {}
 }
 
@@ -117593,7 +119794,9 @@ declare module "sap/m/semantic/ShareMenuPage" {
       vCustomShareMenuContent: int | string | Button
     ): Button | null;
   }
-
+  /**
+   * Describes the settings that can be provided to the ShareMenuPage constructor.
+   */
   export interface $ShareMenuPageSettings extends $SemanticPageSettings {
     /**
      * Custom share menu buttons
@@ -117705,7 +119908,9 @@ declare module "sap/m/semantic/SortAction" {
      */
     static getMetadata(): ElementMetadata;
   }
-
+  /**
+   * Describes the settings that can be provided to the SortAction constructor.
+   */
   export interface $SortActionSettings extends $SemanticButtonSettings {}
 }
 
@@ -117807,7 +120012,9 @@ declare module "sap/m/semantic/SortSelect" {
      */
     static getMetadata(): ElementMetadata;
   }
-
+  /**
+   * Describes the settings that can be provided to the SortSelect constructor.
+   */
   export interface $SortSelectSettings extends $SemanticSelectSettings {}
 }
 
@@ -118339,7 +120546,9 @@ declare module "sap/m/Shell" {
       sTitleLevel?: TitleLevel | keyof typeof TitleLevel
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the Shell constructor.
+   */
   export interface $ShellSettings extends $ControlSettings {
     /**
      * Defines the application title, which may or may not be displayed outside the actual application, depending
@@ -118452,8 +120661,14 @@ declare module "sap/m/Shell" {
     logout?: (oEvent: Event) => void;
   }
 
+  /**
+   * Parameters of the Shell#logout event.
+   */
   export interface Shell$LogoutEventParameters {}
 
+  /**
+   * Event object of the Shell#logout event.
+   */
   export type Shell$LogoutEvent = Event<Shell$LogoutEventParameters, Shell>;
 }
 
@@ -119000,6 +121215,65 @@ declare module "sap/m/SinglePlanningCalendar" {
       oListener?: object
     ): this;
     /**
+     * Attaches event handler `fnFunction` to the {@link #event:selectedDatesChange selectedDatesChange} event
+     * of this `sap.m.SinglePlanningCalendar`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.SinglePlanningCalendar` itself.
+     *
+     * Fired when the selected dates change. The default behavior can be prevented using the `preventDefault`
+     * method.
+     *
+     * **Note:** If the event is prevented, the changes in the aggregation `selectedDates` will be canceled
+     * and it will revert to its previous state.
+     *
+     * @since 1.123
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachSelectedDatesChange(
+      /**
+       * An application-specific payload object that will be passed to the event handler along with the event
+       * object when firing the event
+       */
+      oData: object,
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: SinglePlanningCalendar$SelectedDatesChangeEvent) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.SinglePlanningCalendar` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:selectedDatesChange selectedDatesChange} event
+     * of this `sap.m.SinglePlanningCalendar`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.SinglePlanningCalendar` itself.
+     *
+     * Fired when the selected dates change. The default behavior can be prevented using the `preventDefault`
+     * method.
+     *
+     * **Note:** If the event is prevented, the changes in the aggregation `selectedDates` will be canceled
+     * and it will revert to its previous state.
+     *
+     * @since 1.123
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachSelectedDatesChange(
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: SinglePlanningCalendar$SelectedDatesChangeEvent) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.SinglePlanningCalendar` itself
+       */
+      oListener?: object
+    ): this;
+    /**
      * Attaches event handler `fnFunction` to the {@link #event:startDateChange startDateChange} event of this
      * `sap.m.SinglePlanningCalendar`.
      *
@@ -119092,6 +121366,61 @@ declare module "sap/m/SinglePlanningCalendar" {
        * The function to be called when the event occurs
        */
       fnFunction: (p1: Event) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.SinglePlanningCalendar` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:weekNumberPress weekNumberPress} event of this
+     * `sap.m.SinglePlanningCalendar`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.SinglePlanningCalendar` itself.
+     *
+     * Fired when the week number selection changes. If `dateSelectionMode` is `SinglePlanningCalendarSelectionMode.Multiselect`,
+     * clicking on the week number will select the corresponding week. If the week has already been selected,
+     * clicking the week number will deselect it.
+     *
+     * @since 1.123
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachWeekNumberPress(
+      /**
+       * An application-specific payload object that will be passed to the event handler along with the event
+       * object when firing the event
+       */
+      oData: object,
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: SinglePlanningCalendar$WeekNumberPressEvent) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.SinglePlanningCalendar` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:weekNumberPress weekNumberPress} event of this
+     * `sap.m.SinglePlanningCalendar`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.SinglePlanningCalendar` itself.
+     *
+     * Fired when the week number selection changes. If `dateSelectionMode` is `SinglePlanningCalendarSelectionMode.Multiselect`,
+     * clicking on the week number will select the corresponding week. If the week has already been selected,
+     * clicking the week number will deselect it.
+     *
+     * @since 1.123
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachWeekNumberPress(
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: SinglePlanningCalendar$WeekNumberPressEvent) => void,
       /**
        * Context object to call the event handler with. Defaults to this `sap.m.SinglePlanningCalendar` itself
        */
@@ -119270,6 +121599,26 @@ declare module "sap/m/SinglePlanningCalendar" {
       oListener?: object
     ): this;
     /**
+     * Detaches event handler `fnFunction` from the {@link #event:selectedDatesChange selectedDatesChange} event
+     * of this `sap.m.SinglePlanningCalendar`.
+     *
+     * The passed function and listener object must match the ones used for event registration.
+     *
+     * @since 1.123
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    detachSelectedDatesChange(
+      /**
+       * The function to be called, when the event occurs
+       */
+      fnFunction: (p1: SinglePlanningCalendar$SelectedDatesChangeEvent) => void,
+      /**
+       * Context object on which the given function had to be called
+       */
+      oListener?: object
+    ): this;
+    /**
      * Detaches event handler `fnFunction` from the {@link #event:startDateChange startDateChange} event of
      * this `sap.m.SinglePlanningCalendar`.
      *
@@ -119302,6 +121651,26 @@ declare module "sap/m/SinglePlanningCalendar" {
        * The function to be called, when the event occurs
        */
       fnFunction: (p1: Event) => void,
+      /**
+       * Context object on which the given function had to be called
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Detaches event handler `fnFunction` from the {@link #event:weekNumberPress weekNumberPress} event of
+     * this `sap.m.SinglePlanningCalendar`.
+     *
+     * The passed function and listener object must match the ones used for event registration.
+     *
+     * @since 1.123
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    detachWeekNumberPress(
+      /**
+       * The function to be called, when the event occurs
+       */
+      fnFunction: (p1: SinglePlanningCalendar$WeekNumberPressEvent) => void,
       /**
        * Context object on which the given function had to be called
        */
@@ -119403,6 +121772,23 @@ declare module "sap/m/SinglePlanningCalendar" {
       mParameters?: SinglePlanningCalendar$MoreLinkPressEventParameters
     ): this;
     /**
+     * Fires event {@link #event:selectedDatesChange selectedDatesChange} to attached listeners.
+     *
+     * Listeners may prevent the default action of this event by calling the `preventDefault` method on the
+     * event object. The return value of this method indicates whether the default action should be executed.
+     *
+     * @since 1.123
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
+     *
+     * @returns Whether or not to prevent the default action
+     */
+    fireSelectedDatesChange(
+      /**
+       * Parameters to pass along with the event
+       */
+      mParameters?: SinglePlanningCalendar$SelectedDatesChangeEventParameters
+    ): boolean;
+    /**
      * Fires event {@link #event:startDateChange startDateChange} to attached listeners.
      *
      * @ui5-protected Do not call from applications (only from related classes in the framework)
@@ -119428,6 +121814,20 @@ declare module "sap/m/SinglePlanningCalendar" {
        * Parameters to pass along with the event
        */
       mParameters?: object
+    ): this;
+    /**
+     * Fires event {@link #event:weekNumberPress weekNumberPress} to attached listeners.
+     *
+     * @since 1.123
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    fireWeekNumberPress(
+      /**
+       * Parameters to pass along with the event
+       */
+      mParameters?: SinglePlanningCalendar$WeekNumberPressEventParameters
     ): this;
     /**
      * Gets content of aggregation {@link #getActions actions}.
@@ -119476,8 +121876,7 @@ declare module "sap/m/SinglePlanningCalendar" {
      *
      * Determines whether the appointments can be created by dragging on empty cells.
      *
-     * See {@link #property:enableAppointmentsResize enableAppointmentsResize} for the specific points for events
-     * snapping
+     * See `enableAppointmentsResize` property documentation for the specific points for events snapping.
      *
      * Default value is `false`.
      *
@@ -119493,6 +121892,27 @@ declare module "sap/m/SinglePlanningCalendar" {
      *
      * The drag and drop interaction is visualized by a placeholder highlighting the area where the appointment
      * can be dropped by the user.
+     *
+     * **Note:** Additional application-level code will be needed to provide a keyboard alternative to drag
+     * and drop mouse interactions. One possible option is by handling {@link sap.m.SinglePlanningCalendar#event:appointmentSelect appointmentSelect }
+     * event of the `sap.m.SinglePlanningCalendar`, as shown in the following simplified example:
+     *
+     *
+     * ```javascript
+     *
+     * 	new sap.m.SinglePlanningCalendar({
+     * 		...
+     * 		enableAppointmentsDragAndDrop: true,
+     * 		...
+     * 		appointmentSelect: function(event) {
+     * 			// Open edit {@link sap.m.Dialog Dialog} to modify the appointment properties
+     * 			new sap.m.Dialog({ ... }).openBy(event.getParameter("appointment"));
+     * 		}
+     * 	});
+     * ```
+     *
+     *
+     * For a complete example, you can check out the following Demokit sample: {@link https://ui5.sap.com/#/entity/sap.m.SinglePlanningCalendar/sample/sap.m.sample.SinglePlanningCalendarCreateApp Single Planning Calendar - Create and Modify Appointments}
      *
      * Default value is `false`.
      *
@@ -119510,6 +121930,10 @@ declare module "sap/m/SinglePlanningCalendar" {
      *
      * The appointment snaps on every interval of 30 minutes. After the resize is finished, the {@link #event:appointmentResize appointmentResize }
      * event is fired, containing the new start and end UI5Date or JavaScript Date objects.
+     *
+     * **Note:** Additional application-level code will be needed to provide a keyboard alternative to appointments
+     * resizing interactions with mouse. It can be done in a similar way as described in the `enableAppointmentsDragAndDrop`
+     * property documentation.
      *
      * Default value is `false`.
      *
@@ -120021,8 +122445,7 @@ declare module "sap/m/SinglePlanningCalendar" {
      *
      * Determines whether the appointments can be created by dragging on empty cells.
      *
-     * See {@link #property:enableAppointmentsResize enableAppointmentsResize} for the specific points for events
-     * snapping
+     * See `enableAppointmentsResize` property documentation for the specific points for events snapping.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -120045,6 +122468,27 @@ declare module "sap/m/SinglePlanningCalendar" {
      *
      * The drag and drop interaction is visualized by a placeholder highlighting the area where the appointment
      * can be dropped by the user.
+     *
+     * **Note:** Additional application-level code will be needed to provide a keyboard alternative to drag
+     * and drop mouse interactions. One possible option is by handling {@link sap.m.SinglePlanningCalendar#event:appointmentSelect appointmentSelect }
+     * event of the `sap.m.SinglePlanningCalendar`, as shown in the following simplified example:
+     *
+     *
+     * ```javascript
+     *
+     * 	new sap.m.SinglePlanningCalendar({
+     * 		...
+     * 		enableAppointmentsDragAndDrop: true,
+     * 		...
+     * 		appointmentSelect: function(event) {
+     * 			// Open edit {@link sap.m.Dialog Dialog} to modify the appointment properties
+     * 			new sap.m.Dialog({ ... }).openBy(event.getParameter("appointment"));
+     * 		}
+     * 	});
+     * ```
+     *
+     *
+     * For a complete example, you can check out the following Demokit sample: {@link https://ui5.sap.com/#/entity/sap.m.SinglePlanningCalendar/sample/sap.m.sample.SinglePlanningCalendarCreateApp Single Planning Calendar - Create and Modify Appointments}
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -120069,6 +122513,10 @@ declare module "sap/m/SinglePlanningCalendar" {
      *
      * The appointment snaps on every interval of 30 minutes. After the resize is finished, the {@link #event:appointmentResize appointmentResize }
      * event is fired, containing the new start and end UI5Date or JavaScript Date objects.
+     *
+     * **Note:** Additional application-level code will be needed to provide a keyboard alternative to appointments
+     * resizing interactions with mouse. It can be done in a similar way as described in the `enableAppointmentsDragAndDrop`
+     * property documentation.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -120271,7 +122719,9 @@ declare module "sap/m/SinglePlanningCalendar" {
       sTitle?: string
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the SinglePlanningCalendar constructor.
+   */
   export interface $SinglePlanningCalendarSettings extends $ControlSettings {
     /**
      * Determines the title of the `SinglePlanningCalendar`.
@@ -120333,6 +122783,27 @@ declare module "sap/m/SinglePlanningCalendar" {
      * The drag and drop interaction is visualized by a placeholder highlighting the area where the appointment
      * can be dropped by the user.
      *
+     * **Note:** Additional application-level code will be needed to provide a keyboard alternative to drag
+     * and drop mouse interactions. One possible option is by handling {@link sap.m.SinglePlanningCalendar#event:appointmentSelect appointmentSelect }
+     * event of the `sap.m.SinglePlanningCalendar`, as shown in the following simplified example:
+     *
+     *
+     * ```javascript
+     *
+     * 	new sap.m.SinglePlanningCalendar({
+     * 		...
+     * 		enableAppointmentsDragAndDrop: true,
+     * 		...
+     * 		appointmentSelect: function(event) {
+     * 			// Open edit {@link sap.m.Dialog Dialog} to modify the appointment properties
+     * 			new sap.m.Dialog({ ... }).openBy(event.getParameter("appointment"));
+     * 		}
+     * 	});
+     * ```
+     *
+     *
+     * For a complete example, you can check out the following Demokit sample: {@link https://ui5.sap.com/#/entity/sap.m.SinglePlanningCalendar/sample/sap.m.sample.SinglePlanningCalendarCreateApp Single Planning Calendar - Create and Modify Appointments}
+     *
      * @since 1.64
      */
     enableAppointmentsDragAndDrop?:
@@ -120348,6 +122819,10 @@ declare module "sap/m/SinglePlanningCalendar" {
      * The appointment snaps on every interval of 30 minutes. After the resize is finished, the {@link #event:appointmentResize appointmentResize }
      * event is fired, containing the new start and end UI5Date or JavaScript Date objects.
      *
+     * **Note:** Additional application-level code will be needed to provide a keyboard alternative to appointments
+     * resizing interactions with mouse. It can be done in a similar way as described in the `enableAppointmentsDragAndDrop`
+     * property documentation.
+     *
      * @since 1.65
      */
     enableAppointmentsResize?: boolean | PropertyBindingInfo | `{${string}}`;
@@ -120355,8 +122830,7 @@ declare module "sap/m/SinglePlanningCalendar" {
     /**
      * Determines whether the appointments can be created by dragging on empty cells.
      *
-     * See {@link #property:enableAppointmentsResize enableAppointmentsResize} for the specific points for events
-     * snapping
+     * See `enableAppointmentsResize` property documentation for the specific points for events snapping.
      *
      * @since 1.65
      */
@@ -120565,8 +123039,35 @@ declare module "sap/m/SinglePlanningCalendar" {
      * @since 1.71.0
      */
     viewChange?: (oEvent: Event) => void;
+
+    /**
+     * Fired when the week number selection changes. If `dateSelectionMode` is `SinglePlanningCalendarSelectionMode.Multiselect`,
+     * clicking on the week number will select the corresponding week. If the week has already been selected,
+     * clicking the week number will deselect it.
+     *
+     * @since 1.123
+     */
+    weekNumberPress?: (
+      oEvent: SinglePlanningCalendar$WeekNumberPressEvent
+    ) => void;
+
+    /**
+     * Fired when the selected dates change. The default behavior can be prevented using the `preventDefault`
+     * method.
+     *
+     * **Note:** If the event is prevented, the changes in the aggregation `selectedDates` will be canceled
+     * and it will revert to its previous state.
+     *
+     * @since 1.123
+     */
+    selectedDatesChange?: (
+      oEvent: SinglePlanningCalendar$SelectedDatesChangeEvent
+    ) => void;
   }
 
+  /**
+   * Parameters of the SinglePlanningCalendar#appointmentCreate event.
+   */
   export interface SinglePlanningCalendar$AppointmentCreateEventParameters {
     /**
      * Start date of the created appointment, as a UI5Date or JavaScript Date object.
@@ -120579,11 +123080,17 @@ declare module "sap/m/SinglePlanningCalendar" {
     endDate?: object;
   }
 
+  /**
+   * Event object of the SinglePlanningCalendar#appointmentCreate event.
+   */
   export type SinglePlanningCalendar$AppointmentCreateEvent = Event<
     SinglePlanningCalendar$AppointmentCreateEventParameters,
     SinglePlanningCalendar
   >;
 
+  /**
+   * Parameters of the SinglePlanningCalendar#appointmentDrop event.
+   */
   export interface SinglePlanningCalendar$AppointmentDropEventParameters {
     /**
      * The dropped appointment.
@@ -120606,11 +123113,17 @@ declare module "sap/m/SinglePlanningCalendar" {
     copy?: boolean;
   }
 
+  /**
+   * Event object of the SinglePlanningCalendar#appointmentDrop event.
+   */
   export type SinglePlanningCalendar$AppointmentDropEvent = Event<
     SinglePlanningCalendar$AppointmentDropEventParameters,
     SinglePlanningCalendar
   >;
 
+  /**
+   * Parameters of the SinglePlanningCalendar#appointmentResize event.
+   */
   export interface SinglePlanningCalendar$AppointmentResizeEventParameters {
     /**
      * The resized appointment.
@@ -120628,11 +123141,17 @@ declare module "sap/m/SinglePlanningCalendar" {
     endDate?: object;
   }
 
+  /**
+   * Event object of the SinglePlanningCalendar#appointmentResize event.
+   */
   export type SinglePlanningCalendar$AppointmentResizeEvent = Event<
     SinglePlanningCalendar$AppointmentResizeEventParameters,
     SinglePlanningCalendar
   >;
 
+  /**
+   * Parameters of the SinglePlanningCalendar#appointmentSelect event.
+   */
   export interface SinglePlanningCalendar$AppointmentSelectEventParameters {
     /**
      * The appointment on which the event was triggered.
@@ -120645,11 +123164,17 @@ declare module "sap/m/SinglePlanningCalendar" {
     appointments?: CalendarAppointment[];
   }
 
+  /**
+   * Event object of the SinglePlanningCalendar#appointmentSelect event.
+   */
   export type SinglePlanningCalendar$AppointmentSelectEvent = Event<
     SinglePlanningCalendar$AppointmentSelectEventParameters,
     SinglePlanningCalendar
   >;
 
+  /**
+   * Parameters of the SinglePlanningCalendar#cellPress event.
+   */
   export interface SinglePlanningCalendar$CellPressEventParameters {
     /**
      * The start date as a UI5Date or JavaScript Date object of the focused grid cell.
@@ -120662,11 +123187,17 @@ declare module "sap/m/SinglePlanningCalendar" {
     endDate?: object;
   }
 
+  /**
+   * Event object of the SinglePlanningCalendar#cellPress event.
+   */
   export type SinglePlanningCalendar$CellPressEvent = Event<
     SinglePlanningCalendar$CellPressEventParameters,
     SinglePlanningCalendar
   >;
 
+  /**
+   * Parameters of the SinglePlanningCalendar#headerDateSelect event.
+   */
   export interface SinglePlanningCalendar$HeaderDateSelectEventParameters {
     /**
      * Date of the selected header, as a UI5Date or JavaScript Date object. It is considered as a local date.
@@ -120674,11 +123205,17 @@ declare module "sap/m/SinglePlanningCalendar" {
     date?: object;
   }
 
+  /**
+   * Event object of the SinglePlanningCalendar#headerDateSelect event.
+   */
   export type SinglePlanningCalendar$HeaderDateSelectEvent = Event<
     SinglePlanningCalendar$HeaderDateSelectEventParameters,
     SinglePlanningCalendar
   >;
 
+  /**
+   * Parameters of the SinglePlanningCalendar#moreLinkPress event.
+   */
   export interface SinglePlanningCalendar$MoreLinkPressEventParameters {
     /**
      * The date as a UI5Date or JavaScript Date object of the cell with the pressed more link.
@@ -120686,11 +123223,35 @@ declare module "sap/m/SinglePlanningCalendar" {
     date?: object;
   }
 
+  /**
+   * Event object of the SinglePlanningCalendar#moreLinkPress event.
+   */
   export type SinglePlanningCalendar$MoreLinkPressEvent = Event<
     SinglePlanningCalendar$MoreLinkPressEventParameters,
     SinglePlanningCalendar
   >;
 
+  /**
+   * Parameters of the SinglePlanningCalendar#selectedDatesChange event.
+   */
+  export interface SinglePlanningCalendar$SelectedDatesChangeEventParameters {
+    /**
+     * The array of all selected days.
+     */
+    selectedDates?: DateRange[];
+  }
+
+  /**
+   * Event object of the SinglePlanningCalendar#selectedDatesChange event.
+   */
+  export type SinglePlanningCalendar$SelectedDatesChangeEvent = Event<
+    SinglePlanningCalendar$SelectedDatesChangeEventParameters,
+    SinglePlanningCalendar
+  >;
+
+  /**
+   * Parameters of the SinglePlanningCalendar#startDateChange event.
+   */
   export interface SinglePlanningCalendar$StartDateChangeEventParameters {
     /**
      * The new start date, as a UI5Date or JavaScript Date object. It is considered as a local date.
@@ -120698,15 +123259,42 @@ declare module "sap/m/SinglePlanningCalendar" {
     date?: object;
   }
 
+  /**
+   * Event object of the SinglePlanningCalendar#startDateChange event.
+   */
   export type SinglePlanningCalendar$StartDateChangeEvent = Event<
     SinglePlanningCalendar$StartDateChangeEventParameters,
     SinglePlanningCalendar
   >;
 
+  /**
+   * Parameters of the SinglePlanningCalendar#viewChange event.
+   */
   export interface SinglePlanningCalendar$ViewChangeEventParameters {}
 
+  /**
+   * Event object of the SinglePlanningCalendar#viewChange event.
+   */
   export type SinglePlanningCalendar$ViewChangeEvent = Event<
     SinglePlanningCalendar$ViewChangeEventParameters,
+    SinglePlanningCalendar
+  >;
+
+  /**
+   * Parameters of the SinglePlanningCalendar#weekNumberPress event.
+   */
+  export interface SinglePlanningCalendar$WeekNumberPressEventParameters {
+    /**
+     * Тhe number of the pressed calendar week.
+     */
+    weekNumber?: int;
+  }
+
+  /**
+   * Event object of the SinglePlanningCalendar#weekNumberPress event.
+   */
+  export type SinglePlanningCalendar$WeekNumberPressEvent = Event<
+    SinglePlanningCalendar$WeekNumberPressEventParameters,
     SinglePlanningCalendar
   >;
 }
@@ -120795,7 +123383,9 @@ declare module "sap/m/SinglePlanningCalendarDayView" {
      */
     static getMetadata(): ElementMetadata;
   }
-
+  /**
+   * Describes the settings that can be provided to the SinglePlanningCalendarDayView constructor.
+   */
   export interface $SinglePlanningCalendarDayViewSettings
     extends $SinglePlanningCalendarViewSettings {}
 }
@@ -120884,7 +123474,9 @@ declare module "sap/m/SinglePlanningCalendarMonthView" {
      */
     static getMetadata(): ElementMetadata;
   }
-
+  /**
+   * Describes the settings that can be provided to the SinglePlanningCalendarMonthView constructor.
+   */
   export interface $SinglePlanningCalendarMonthViewSettings
     extends $SinglePlanningCalendarViewSettings {}
 }
@@ -121109,7 +123701,9 @@ declare module "sap/m/SinglePlanningCalendarView" {
       sTitle: string
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the SinglePlanningCalendarView constructor.
+   */
   export interface $SinglePlanningCalendarViewSettings
     extends $ElementSettings {
     /**
@@ -121230,7 +123824,9 @@ declare module "sap/m/SinglePlanningCalendarWeekView" {
      */
     static getMetadata(): ElementMetadata;
   }
-
+  /**
+   * Describes the settings that can be provided to the SinglePlanningCalendarWeekView constructor.
+   */
   export interface $SinglePlanningCalendarWeekViewSettings
     extends $SinglePlanningCalendarViewSettings {}
 }
@@ -121319,7 +123915,9 @@ declare module "sap/m/SinglePlanningCalendarWorkWeekView" {
      */
     static getMetadata(): ElementMetadata;
   }
-
+  /**
+   * Describes the settings that can be provided to the SinglePlanningCalendarWorkWeekView constructor.
+   */
   export interface $SinglePlanningCalendarWorkWeekViewSettings
     extends $SinglePlanningCalendarViewSettings {}
 }
@@ -122281,7 +124879,9 @@ declare module "sap/m/Slider" {
       sNewValue: string
     ): void;
   }
-
+  /**
+   * Describes the settings that can be provided to the Slider constructor.
+   */
   export interface $SliderSettings extends $ControlSettings {
     /**
      * Defines the width of the control.
@@ -122402,6 +125002,9 @@ declare module "sap/m/Slider" {
     liveChange?: (oEvent: Slider$LiveChangeEvent) => void;
   }
 
+  /**
+   * Parameters of the Slider#change event.
+   */
   export interface Slider$ChangeEventParameters {
     /**
      * The current value of the slider after a change.
@@ -122409,8 +125012,14 @@ declare module "sap/m/Slider" {
     value?: float;
   }
 
+  /**
+   * Event object of the Slider#change event.
+   */
   export type Slider$ChangeEvent = Event<Slider$ChangeEventParameters, Slider>;
 
+  /**
+   * Parameters of the Slider#liveChange event.
+   */
   export interface Slider$LiveChangeEventParameters {
     /**
      * The current value of the slider after a live change.
@@ -122418,6 +125027,9 @@ declare module "sap/m/Slider" {
     value?: float;
   }
 
+  /**
+   * Event object of the Slider#liveChange event.
+   */
   export type Slider$LiveChangeEvent = Event<
     Slider$LiveChangeEventParameters,
     Slider
@@ -122523,7 +125135,9 @@ declare module "sap/m/SliderTooltipBase" {
       fValue?: float
     ): void;
   }
-
+  /**
+   * Describes the settings that can be provided to the SliderTooltipBase constructor.
+   */
   export interface $SliderTooltipBaseSettings extends $ControlSettings {}
 }
 
@@ -122975,7 +125589,9 @@ declare module "sap/m/SlideTile" {
      */
     unbindTiles(): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the SlideTile constructor.
+   */
   export interface $SlideTileSettings extends $ControlSettings {
     /**
      * The time of the slide display in milliseconds.
@@ -123040,6 +125656,9 @@ declare module "sap/m/SlideTile" {
     press?: (oEvent: SlideTile$PressEvent) => void;
   }
 
+  /**
+   * Parameters of the SlideTile#press event.
+   */
   export interface SlideTile$PressEventParameters {
     /**
      * The current scope the SlideTile was in when the event occurred.
@@ -123058,6 +125677,9 @@ declare module "sap/m/SlideTile" {
     domRef?: any;
   }
 
+  /**
+   * Event object of the SlideTile#press event.
+   */
   export type SlideTile$PressEvent = Event<
     SlideTile$PressEventParameters,
     SlideTile
@@ -123304,7 +125926,9 @@ declare module "sap/m/SplitApp" {
       oHomeIcon?: any
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the SplitApp constructor.
+   */
   export interface $SplitAppSettings extends $SplitContainerSettings {
     /**
      * Represents the icon to be displayed on the home screen of iOS devices after the user does "add to home
@@ -123338,6 +125962,11 @@ declare module "sap/m/SplitApp" {
     orientationChange?: (oEvent: SplitApp$OrientationChangeEvent) => void;
   }
 
+  /**
+   * Parameters of the SplitApp#orientationChange event.
+   *
+   * @deprecated (since 1.87) - use {@link sap.ui.Device.orientation.attachHandler} instead.
+   */
   export interface SplitApp$OrientationChangeEventParameters {
     /**
      * Returns true if the device is in landscape mode.
@@ -123345,6 +125974,11 @@ declare module "sap/m/SplitApp" {
     landscape?: boolean;
   }
 
+  /**
+   * Event object of the SplitApp#orientationChange event.
+   *
+   * @deprecated (since 1.87) - use {@link sap.ui.Device.orientation.attachHandler} instead.
+   */
   export type SplitApp$OrientationChangeEvent = Event<
     SplitApp$OrientationChangeEventParameters,
     SplitApp
@@ -125175,7 +127809,9 @@ declare module "sap/m/SplitContainer" {
       transitionParameters?: object
     ): void;
   }
-
+  /**
+   * Describes the settings that can be provided to the SplitContainer constructor.
+   */
   export interface $SplitContainerSettings extends $ControlSettings {
     /**
      * Determines the type of the transition/animation to apply when to() is called without defining the transition
@@ -125341,6 +127977,9 @@ declare module "sap/m/SplitContainer" {
     ) => void;
   }
 
+  /**
+   * Parameters of the SplitContainer#afterDetailNavigate event.
+   */
   export interface SplitContainer$AfterDetailNavigateEventParameters {
     /**
      * The page, which had been displayed before navigation.
@@ -125394,18 +128033,30 @@ declare module "sap/m/SplitContainer" {
     direction?: string;
   }
 
+  /**
+   * Event object of the SplitContainer#afterDetailNavigate event.
+   */
   export type SplitContainer$AfterDetailNavigateEvent = Event<
     SplitContainer$AfterDetailNavigateEventParameters,
     SplitContainer
   >;
 
+  /**
+   * Parameters of the SplitContainer#afterMasterClose event.
+   */
   export interface SplitContainer$AfterMasterCloseEventParameters {}
 
+  /**
+   * Event object of the SplitContainer#afterMasterClose event.
+   */
   export type SplitContainer$AfterMasterCloseEvent = Event<
     SplitContainer$AfterMasterCloseEventParameters,
     SplitContainer
   >;
 
+  /**
+   * Parameters of the SplitContainer#afterMasterNavigate event.
+   */
   export interface SplitContainer$AfterMasterNavigateEventParameters {
     /**
      * The page, which had been displayed before navigation.
@@ -125459,32 +128110,56 @@ declare module "sap/m/SplitContainer" {
     direction?: string;
   }
 
+  /**
+   * Event object of the SplitContainer#afterMasterNavigate event.
+   */
   export type SplitContainer$AfterMasterNavigateEvent = Event<
     SplitContainer$AfterMasterNavigateEventParameters,
     SplitContainer
   >;
 
+  /**
+   * Parameters of the SplitContainer#afterMasterOpen event.
+   */
   export interface SplitContainer$AfterMasterOpenEventParameters {}
 
+  /**
+   * Event object of the SplitContainer#afterMasterOpen event.
+   */
   export type SplitContainer$AfterMasterOpenEvent = Event<
     SplitContainer$AfterMasterOpenEventParameters,
     SplitContainer
   >;
 
+  /**
+   * Parameters of the SplitContainer#beforeMasterClose event.
+   */
   export interface SplitContainer$BeforeMasterCloseEventParameters {}
 
+  /**
+   * Event object of the SplitContainer#beforeMasterClose event.
+   */
   export type SplitContainer$BeforeMasterCloseEvent = Event<
     SplitContainer$BeforeMasterCloseEventParameters,
     SplitContainer
   >;
 
+  /**
+   * Parameters of the SplitContainer#beforeMasterOpen event.
+   */
   export interface SplitContainer$BeforeMasterOpenEventParameters {}
 
+  /**
+   * Event object of the SplitContainer#beforeMasterOpen event.
+   */
   export type SplitContainer$BeforeMasterOpenEvent = Event<
     SplitContainer$BeforeMasterOpenEventParameters,
     SplitContainer
   >;
 
+  /**
+   * Parameters of the SplitContainer#detailNavigate event.
+   */
   export interface SplitContainer$DetailNavigateEventParameters {
     /**
      * The page, which was displayed before the current navigation.
@@ -125538,18 +128213,30 @@ declare module "sap/m/SplitContainer" {
     direction?: string;
   }
 
+  /**
+   * Event object of the SplitContainer#detailNavigate event.
+   */
   export type SplitContainer$DetailNavigateEvent = Event<
     SplitContainer$DetailNavigateEventParameters,
     SplitContainer
   >;
 
+  /**
+   * Parameters of the SplitContainer#masterButton event.
+   */
   export interface SplitContainer$MasterButtonEventParameters {}
 
+  /**
+   * Event object of the SplitContainer#masterButton event.
+   */
   export type SplitContainer$MasterButtonEvent = Event<
     SplitContainer$MasterButtonEventParameters,
     SplitContainer
   >;
 
+  /**
+   * Parameters of the SplitContainer#masterNavigate event.
+   */
   export interface SplitContainer$MasterNavigateEventParameters {
     /**
      * The page, which was displayed before the current navigation.
@@ -125603,6 +128290,9 @@ declare module "sap/m/SplitContainer" {
     direction?: string;
   }
 
+  /**
+   * Event object of the SplitContainer#masterNavigate event.
+   */
   export type SplitContainer$MasterNavigateEvent = Event<
     SplitContainer$MasterNavigateEventParameters,
     SplitContainer
@@ -126180,7 +128870,9 @@ declare module "sap/m/StandardListItem" {
       bWrapping?: boolean
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the StandardListItem constructor.
+   */
   export interface $StandardListItemSettings extends $ListItemBaseSettings {
     /**
      * Defines the title of the list item.
@@ -126673,7 +129365,11 @@ declare module "sap/m/StandardTile" {
       sType?: StandardTileType | keyof typeof StandardTileType
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the StandardTile constructor.
+   *
+   * @deprecated (since 1.50) - replaced by {@link sap.m.GenericTile}
+   */
   export interface $StandardTileSettings extends $TileSettings {
     /**
      * Defines the title of the StandardTile.
@@ -126871,7 +129567,9 @@ declare module "sap/m/StandardTreeItem" {
       sTitle?: string
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the StandardTreeItem constructor.
+   */
   export interface $StandardTreeItemSettings extends $TreeItemBaseSettings {
     /**
      * Defines the title of the item.
@@ -127737,7 +130435,9 @@ declare module "sap/m/StepInput" {
       sWidth: CSSSize
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the StepInput constructor.
+   */
   export interface $StepInputSettings extends $ControlSettings {
     /**
      * Sets the minimum possible value of the defined range.
@@ -127910,6 +130610,9 @@ declare module "sap/m/StepInput" {
     change?: (oEvent: StepInput$ChangeEvent) => void;
   }
 
+  /**
+   * Parameters of the StepInput#change event.
+   */
   export interface StepInput$ChangeEventParameters {
     /**
      * The new `value` of the `control`.
@@ -127917,6 +130620,9 @@ declare module "sap/m/StepInput" {
     value?: string;
   }
 
+  /**
+   * Event object of the StepInput#change event.
+   */
   export type StepInput$ChangeEvent = Event<
     StepInput$ChangeEventParameters,
     StepInput
@@ -128097,7 +130803,9 @@ declare module "sap/m/SuggestionItem" {
       sIcon?: string
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the SuggestionItem constructor.
+   */
   export interface $SuggestionItemSettings extends $ItemSettings {
     /**
      * The icon belonging to this list item instance. This can be a URI to an image or an icon font URI.
@@ -128510,7 +131218,9 @@ declare module "sap/m/Switch" {
       sType?: SwitchType | keyof typeof SwitchType
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the Switch constructor.
+   */
   export interface $SwitchSettings extends $ControlSettings {
     /**
      * A boolean value indicating whether the switch is on or off.
@@ -128565,6 +131275,9 @@ declare module "sap/m/Switch" {
     change?: (oEvent: Switch$ChangeEvent) => void;
   }
 
+  /**
+   * Parameters of the Switch#change event.
+   */
   export interface Switch$ChangeEventParameters {
     /**
      * The new state of the switch.
@@ -128572,6 +131285,9 @@ declare module "sap/m/Switch" {
     state?: boolean;
   }
 
+  /**
+   * Event object of the Switch#change event.
+   */
   export type Switch$ChangeEvent = Event<Switch$ChangeEventParameters, Switch>;
 }
 
@@ -129133,7 +131849,9 @@ declare module "sap/m/TabContainer" {
      */
     unbindItems(): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the TabContainer constructor.
+   */
   export interface $TabContainerSettings extends $ControlSettings {
     /**
      * Defines whether an Add New Tab button is displayed in the `TabStrip`.
@@ -129180,13 +131898,22 @@ declare module "sap/m/TabContainer" {
     addNewButtonPress?: (oEvent: Event) => void;
   }
 
+  /**
+   * Parameters of the TabContainer#addNewButtonPress event.
+   */
   export interface TabContainer$AddNewButtonPressEventParameters {}
 
+  /**
+   * Event object of the TabContainer#addNewButtonPress event.
+   */
   export type TabContainer$AddNewButtonPressEvent = Event<
     TabContainer$AddNewButtonPressEventParameters,
     TabContainer
   >;
 
+  /**
+   * Parameters of the TabContainer#itemClose event.
+   */
   export interface TabContainer$ItemCloseEventParameters {
     /**
      * The item to be closed.
@@ -129194,11 +131921,17 @@ declare module "sap/m/TabContainer" {
     item?: TabContainerItem;
   }
 
+  /**
+   * Event object of the TabContainer#itemClose event.
+   */
   export type TabContainer$ItemCloseEvent = Event<
     TabContainer$ItemCloseEventParameters,
     TabContainer
   >;
 
+  /**
+   * Parameters of the TabContainer#itemSelect event.
+   */
   export interface TabContainer$ItemSelectEventParameters {
     /**
      * The selected item.
@@ -129206,6 +131939,9 @@ declare module "sap/m/TabContainer" {
     item?: TabContainerItem;
   }
 
+  /**
+   * Event object of the TabContainer#itemSelect event.
+   */
   export type TabContainer$ItemSelectEvent = Event<
     TabContainer$ItemSelectEventParameters,
     TabContainer
@@ -129641,7 +132377,9 @@ declare module "sap/m/TabContainerItem" {
       bSuppressInvalidation: boolean
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the TabContainerItem constructor.
+   */
   export interface $TabContainerItemSettings extends $ElementSettings {
     /**
      * Determines the text to be displayed for the item.
@@ -129694,6 +132432,9 @@ declare module "sap/m/TabContainerItem" {
     ) => void;
   }
 
+  /**
+   * Parameters of the TabContainerItem#itemPropertyChanged event.
+   */
   export interface TabContainerItem$ItemPropertyChangedEventParameters {
     /**
      * The item changed.
@@ -129711,6 +132452,9 @@ declare module "sap/m/TabContainerItem" {
     propertyValue?: any;
   }
 
+  /**
+   * Event object of the TabContainerItem#itemPropertyChanged event.
+   */
   export type TabContainerItem$ItemPropertyChangedEvent = Event<
     TabContainerItem$ItemPropertyChangedEventParameters,
     TabContainerItem
@@ -130588,7 +133332,9 @@ declare module "sap/m/Table" {
       bShowOverlay?: boolean
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the Table constructor.
+   */
   export interface $TableSettings extends $ListBaseSettings {
     /**
      * Sets the background style of the table. Depending on the theme, you can change the state of the background
@@ -130749,6 +133495,9 @@ declare module "sap/m/Table" {
     popinChanged?: (oEvent: Table$PopinChangedEvent) => void;
   }
 
+  /**
+   * Parameters of the Table#beforeOpenContextMenu event.
+   */
   export interface Table$BeforeOpenContextMenuEventParameters
     extends ListBase$BeforeOpenContextMenuEventParameters {
     /**
@@ -130758,11 +133507,17 @@ declare module "sap/m/Table" {
     column?: Column;
   }
 
+  /**
+   * Event object of the Table#beforeOpenContextMenu event.
+   */
   export type Table$BeforeOpenContextMenuEvent = Event<
     Table$BeforeOpenContextMenuEventParameters,
     Table
   >;
 
+  /**
+   * Parameters of the Table#paste event.
+   */
   export interface Table$PasteEventParameters {
     /**
      * 2D array of strings with data from the clipboard. The first dimension represents the rows, and the second
@@ -130771,8 +133526,14 @@ declare module "sap/m/Table" {
     data?: string[][];
   }
 
+  /**
+   * Event object of the Table#paste event.
+   */
   export type Table$PasteEvent = Event<Table$PasteEventParameters, Table>;
 
+  /**
+   * Parameters of the Table#popinChanged event.
+   */
   export interface Table$PopinChangedEventParameters {
     /**
      * Returns true if there are visible columns in the pop-in area
@@ -130790,6 +133551,9 @@ declare module "sap/m/Table" {
     hiddenInPopin?: Column[];
   }
 
+  /**
+   * Event object of the Table#popinChanged event.
+   */
   export type Table$PopinChangedEvent = Event<
     Table$PopinChangedEventParameters,
     Table
@@ -131013,7 +133777,9 @@ declare module "sap/m/table/columnmenu/ActionItem" {
       sLabel: string
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the ActionItem constructor.
+   */
   export interface $ActionItemSettings extends $ItemBaseSettings {
     /**
      * Defines the label that is used for the action item.
@@ -131032,8 +133798,14 @@ declare module "sap/m/table/columnmenu/ActionItem" {
     press?: (oEvent: Event) => void;
   }
 
+  /**
+   * Parameters of the ActionItem#press event.
+   */
   export interface ActionItem$PressEventParameters {}
 
+  /**
+   * Event object of the ActionItem#press event.
+   */
   export type ActionItem$PressEvent = Event<
     ActionItem$PressEventParameters,
     ActionItem
@@ -131159,7 +133931,9 @@ declare module "sap/m/table/columnmenu/Entry" {
       bVisible?: boolean
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the Entry constructor.
+   */
   export interface $EntrySettings extends $ElementSettings {
     /**
      * Determines whether the entry is visible.
@@ -131685,7 +134459,9 @@ declare module "sap/m/table/columnmenu/Item" {
       bShowResetButton?: boolean
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the Item constructor.
+   */
   export interface $ItemSettings extends $ItemBaseSettings {
     /**
      * Defines the label that is used for the item.
@@ -131738,16 +134514,34 @@ declare module "sap/m/table/columnmenu/Item" {
     cancel?: (oEvent: Event) => void;
   }
 
+  /**
+   * Parameters of the Item#cancel event.
+   */
   export interface Item$CancelEventParameters {}
 
+  /**
+   * Event object of the Item#cancel event.
+   */
   export type Item$CancelEvent = Event<Item$CancelEventParameters, Item>;
 
+  /**
+   * Parameters of the Item#confirm event.
+   */
   export interface Item$ConfirmEventParameters {}
 
+  /**
+   * Event object of the Item#confirm event.
+   */
   export type Item$ConfirmEvent = Event<Item$ConfirmEventParameters, Item>;
 
+  /**
+   * Parameters of the Item#reset event.
+   */
   export interface Item$ResetEventParameters {}
 
+  /**
+   * Event object of the Item#reset event.
+   */
   export type Item$ResetEvent = Event<Item$ResetEventParameters, Item>;
 }
 
@@ -131930,7 +134724,9 @@ declare module "sap/m/table/columnmenu/ItemBase" {
       oEvent: jQuery.Event
     ): void;
   }
-
+  /**
+   * Describes the settings that can be provided to the ItemBase constructor.
+   */
   export interface $ItemBaseSettings extends $EntrySettings {}
 }
 
@@ -132371,7 +135167,9 @@ declare module "sap/m/table/columnmenu/Menu" {
       vQuickAction: int | string | QuickActionBase
     ): QuickActionBase | null;
   }
-
+  /**
+   * Describes the settings that can be provided to the Menu constructor.
+   */
   export interface $MenuSettings extends $ControlSettings {
     /**
      * Defines the quick actions of the column menu.
@@ -132400,13 +135198,22 @@ declare module "sap/m/table/columnmenu/Menu" {
     afterClose?: (oEvent: Event) => void;
   }
 
+  /**
+   * Parameters of the Menu#afterClose event.
+   */
   export interface Menu$AfterCloseEventParameters {}
 
+  /**
+   * Event object of the Menu#afterClose event.
+   */
   export type Menu$AfterCloseEvent = Event<
     Menu$AfterCloseEventParameters,
     Menu
   >;
 
+  /**
+   * Parameters of the Menu#beforeOpen event.
+   */
   export interface Menu$BeforeOpenEventParameters {
     /**
      * The element for which the menu is opened. If it is an `HTMLElement`, the closest control is passed for
@@ -132415,6 +135222,9 @@ declare module "sap/m/table/columnmenu/Menu" {
     openBy?: UI5Element;
   }
 
+  /**
+   * Event object of the Menu#beforeOpen event.
+   */
   export type Menu$BeforeOpenEvent = Event<
     Menu$BeforeOpenEventParameters,
     Menu
@@ -132658,7 +135468,9 @@ declare module "sap/m/table/columnmenu/QuickAction" {
       sLabel?: string
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the QuickAction constructor.
+   */
   export interface $QuickActionSettings extends $QuickActionBaseSettings {
     /**
      * Defines the text for the label.
@@ -132784,7 +135596,9 @@ declare module "sap/m/table/columnmenu/QuickActionBase" {
      */
     getEffectiveQuickActions(): QuickActionBase[];
   }
-
+  /**
+   * Describes the settings that can be provided to the QuickActionBase constructor.
+   */
   export interface $QuickActionBaseSettings extends $EntrySettings {}
 }
 
@@ -132933,7 +135747,9 @@ declare module "sap/m/table/columnmenu/QuickActionItem" {
      */
     updateContent(): QuickActionItem;
   }
-
+  /**
+   * Describes the settings that can be provided to the QuickActionItem constructor.
+   */
   export interface $QuickActionItemSettings extends $EntrySettings {
     /**
      * The property name
@@ -133186,7 +136002,9 @@ declare module "sap/m/table/columnmenu/QuickGroup" {
       vItem: int | string | QuickGroupItem
     ): QuickGroupItem | null;
   }
-
+  /**
+   * Describes the settings that can be provided to the QuickGroup constructor.
+   */
   export interface $QuickGroupSettings extends $QuickActionBaseSettings {
     /**
      * The groupable properties and the initial state.
@@ -133203,6 +136021,9 @@ declare module "sap/m/table/columnmenu/QuickGroup" {
     change?: (oEvent: QuickGroup$ChangeEvent) => void;
   }
 
+  /**
+   * Parameters of the QuickGroup#change event.
+   */
   export interface QuickGroup$ChangeEventParameters {
     /**
      * The key of the property to be grouped.
@@ -133215,6 +136036,9 @@ declare module "sap/m/table/columnmenu/QuickGroup" {
     grouped?: boolean;
   }
 
+  /**
+   * Event object of the QuickGroup#change event.
+   */
   export type QuickGroup$ChangeEvent = Event<
     QuickGroup$ChangeEventParameters,
     QuickGroup
@@ -133330,7 +136154,9 @@ declare module "sap/m/table/columnmenu/QuickGroupItem" {
       bGrouped?: boolean
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the QuickGroupItem constructor.
+   */
   export interface $QuickGroupItemSettings extends $QuickActionItemSettings {
     /**
      * Specifies whether the respective column is grouped.
@@ -133580,7 +136406,9 @@ declare module "sap/m/table/columnmenu/QuickSort" {
       vItem: int | string | QuickSortItem
     ): QuickSortItem | null;
   }
-
+  /**
+   * Describes the settings that can be provided to the QuickSort constructor.
+   */
   export interface $QuickSortSettings extends $QuickActionBaseSettings {
     /**
      * The sortable properties and the initial state.
@@ -133597,6 +136425,9 @@ declare module "sap/m/table/columnmenu/QuickSort" {
     change?: (oEvent: QuickSort$ChangeEvent) => void;
   }
 
+  /**
+   * Parameters of the QuickSort#change event.
+   */
   export interface QuickSort$ChangeEventParameters {
     /**
      * The key of the property that is sorted.
@@ -133609,6 +136440,9 @@ declare module "sap/m/table/columnmenu/QuickSort" {
     sortOrder?: SortOrder | keyof typeof SortOrder;
   }
 
+  /**
+   * Event object of the QuickSort#change event.
+   */
   export type QuickSort$ChangeEvent = Event<
     QuickSort$ChangeEventParameters,
     QuickSort
@@ -133726,7 +136560,9 @@ declare module "sap/m/table/columnmenu/QuickSortItem" {
       sSortOrder?: SortOrder | keyof typeof SortOrder
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the QuickSortItem constructor.
+   */
   export interface $QuickSortItemSettings extends $QuickActionItemSettings {
     /**
      * Specifies the sort order that is applied for the respective column.
@@ -133977,7 +136813,9 @@ declare module "sap/m/table/columnmenu/QuickTotal" {
       vItem: int | string | QuickTotalItem
     ): QuickTotalItem | null;
   }
-
+  /**
+   * Describes the settings that can be provided to the QuickTotal constructor.
+   */
   export interface $QuickTotalSettings extends $QuickActionBaseSettings {
     /**
      * Defines the totalable properties and the initial state.
@@ -133994,6 +136832,9 @@ declare module "sap/m/table/columnmenu/QuickTotal" {
     change?: (oEvent: QuickTotal$ChangeEvent) => void;
   }
 
+  /**
+   * Parameters of the QuickTotal#change event.
+   */
   export interface QuickTotal$ChangeEventParameters {
     /**
      * The key of the property.
@@ -134006,6 +136847,9 @@ declare module "sap/m/table/columnmenu/QuickTotal" {
     totaled?: boolean;
   }
 
+  /**
+   * Event object of the QuickTotal#change event.
+   */
   export type QuickTotal$ChangeEvent = Event<
     QuickTotal$ChangeEventParameters,
     QuickTotal
@@ -134121,7 +136965,9 @@ declare module "sap/m/table/columnmenu/QuickTotalItem" {
       bTotaled?: boolean
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the QuickTotalItem constructor.
+   */
   export interface $QuickTotalItemSettings extends $QuickActionItemSettings {
     /**
      * Specifies whether a total for the respective column is shown.
@@ -134691,7 +137537,11 @@ declare module "sap/m/TablePersoController" {
       oTable: ID | Table
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the TablePersoController constructor.
+   *
+   * @deprecated (since 1.115) - Please use the {@link sap.m.p13n.Engine Engine} for personalization instead.
+   */
   export interface $TablePersoControllerSettings
     extends $ManagedObjectSettings {
     contentWidth?: CSSSize | PropertyBindingInfo | `{${string}}`;
@@ -134739,8 +137589,14 @@ declare module "sap/m/TablePersoController" {
     personalizationsDone?: (oEvent: Event) => void;
   }
 
+  /**
+   * Parameters of the TablePersoController#personalizationsDone event.
+   */
   export interface TablePersoController$PersonalizationsDoneEventParameters {}
 
+  /**
+   * Event object of the TablePersoController#personalizationsDone event.
+   */
   export type TablePersoController$PersonalizationsDoneEvent = Event<
     TablePersoController$PersonalizationsDoneEventParameters,
     TablePersoController
@@ -135229,7 +138085,11 @@ declare module "sap/m/TablePersoDialog" {
       bShowSelectAll: boolean
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the TablePersoDialog constructor.
+   *
+   * @deprecated (since 1.115) - Please use the {@link sap.m.p13n.Popup Popup} for personalization instead.
+   */
   export interface $TablePersoDialogSettings extends $ManagedObjectSettings {
     contentWidth?: CSSSize | PropertyBindingInfo | `{${string}}`;
 
@@ -135265,15 +138125,27 @@ declare module "sap/m/TablePersoDialog" {
     cancel?: (oEvent: Event) => void;
   }
 
+  /**
+   * Parameters of the TablePersoDialog#cancel event.
+   */
   export interface TablePersoDialog$CancelEventParameters {}
 
+  /**
+   * Event object of the TablePersoDialog#cancel event.
+   */
   export type TablePersoDialog$CancelEvent = Event<
     TablePersoDialog$CancelEventParameters,
     TablePersoDialog
   >;
 
+  /**
+   * Parameters of the TablePersoDialog#confirm event.
+   */
   export interface TablePersoDialog$ConfirmEventParameters {}
 
+  /**
+   * Event object of the TablePersoDialog#confirm event.
+   */
   export type TablePersoDialog$ConfirmEvent = Event<
     TablePersoDialog$ConfirmEventParameters,
     TablePersoDialog
@@ -135293,7 +138165,7 @@ declare module "sap/m/TablePersoProvider" {
   /**
    * Table Personalization Provider
    *
-   * @deprecated (since 1.115)
+   * @deprecated (since 1.115) - replaced by {@link sap.m.p13n.Engine}
    */
   export default abstract class TablePersoProvider extends ManagedObject {
     /**
@@ -135414,7 +138286,11 @@ declare module "sap/m/TablePersoProvider" {
      */
     setPersData(oBundle: object): void;
   }
-
+  /**
+   * Describes the settings that can be provided to the TablePersoProvider constructor.
+   *
+   * @deprecated (since 1.115) - replaced by {@link sap.m.p13n.Engine}
+   */
   export interface $TablePersoProviderSettings extends $ManagedObjectSettings {}
 }
 
@@ -136566,7 +139442,9 @@ declare module "sap/m/TableSelectDialog" {
      */
     unbindItems(): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the TableSelectDialog constructor.
+   */
   export interface $TableSelectDialogSettings
     extends $SelectDialogBaseSettings {
     /**
@@ -136724,13 +139602,22 @@ declare module "sap/m/TableSelectDialog" {
     cancel?: (oEvent: Event) => void;
   }
 
+  /**
+   * Parameters of the TableSelectDialog#cancel event.
+   */
   export interface TableSelectDialog$CancelEventParameters {}
 
+  /**
+   * Event object of the TableSelectDialog#cancel event.
+   */
   export type TableSelectDialog$CancelEvent = Event<
     TableSelectDialog$CancelEventParameters,
     TableSelectDialog
   >;
 
+  /**
+   * Parameters of the TableSelectDialog#confirm event.
+   */
   export interface TableSelectDialog$ConfirmEventParameters {
     /**
      * Returns the selected list item. When no item is selected, "null" is returned. When multi-selection is
@@ -136755,11 +139642,17 @@ declare module "sap/m/TableSelectDialog" {
     selectedContexts?: string;
   }
 
+  /**
+   * Event object of the TableSelectDialog#confirm event.
+   */
   export type TableSelectDialog$ConfirmEvent = Event<
     TableSelectDialog$ConfirmEventParameters,
     TableSelectDialog
   >;
 
+  /**
+   * Parameters of the TableSelectDialog#liveChange event.
+   */
   export interface TableSelectDialog$LiveChangeEventParameters {
     /**
      * Specifies the value entered in the search field.
@@ -136772,11 +139665,17 @@ declare module "sap/m/TableSelectDialog" {
     itemsBinding?: any;
   }
 
+  /**
+   * Event object of the TableSelectDialog#liveChange event.
+   */
   export type TableSelectDialog$LiveChangeEvent = Event<
     TableSelectDialog$LiveChangeEventParameters,
     TableSelectDialog
   >;
 
+  /**
+   * Parameters of the TableSelectDialog#search event.
+   */
   export interface TableSelectDialog$SearchEventParameters {
     /**
      * Specifies the value entered in the search field.
@@ -136795,6 +139694,9 @@ declare module "sap/m/TableSelectDialog" {
     clearButtonPressed?: boolean;
   }
 
+  /**
+   * Event object of the TableSelectDialog#search event.
+   */
   export type TableSelectDialog$SearchEvent = Event<
     TableSelectDialog$SearchEventParameters,
     TableSelectDialog
@@ -137082,7 +139984,7 @@ declare module "sap/m/Text" {
      * 	sap.m.Text#cacheLineHeight
      *
      * @since 1.22
-     * @deprecated (since 1.121)
+     * @deprecated (since 1.121) - Native line clamp is now available in all supported browsers.
      * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * @returns returns calculated line height
@@ -137382,7 +140284,9 @@ declare module "sap/m/Text" {
      */
     unbindText(): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the Text constructor.
+   */
   export interface $TextSettings extends $ControlSettings {
     /**
      * Determines the text to be displayed.
@@ -137925,7 +140829,9 @@ declare module "sap/m/TextArea" {
       sWrapping?: Wrapping | keyof typeof Wrapping
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the TextArea constructor.
+   */
   export interface $TextAreaSettings extends $InputBaseSettings {
     /**
      * Defines the number of visible text lines for the control. **Note:** The `height` property wins over the
@@ -137998,6 +140904,9 @@ declare module "sap/m/TextArea" {
     liveChange?: (oEvent: TextArea$LiveChangeEvent) => void;
   }
 
+  /**
+   * Parameters of the TextArea#liveChange event.
+   */
   export interface TextArea$LiveChangeEventParameters {
     /**
      * The new `value` of the control.
@@ -138005,6 +140914,9 @@ declare module "sap/m/TextArea" {
     value?: string;
   }
 
+  /**
+   * Event object of the TextArea#liveChange event.
+   */
   export type TextArea$LiveChangeEvent = Event<
     TextArea$LiveChangeEventParameters,
     TextArea
@@ -138202,7 +141114,11 @@ declare module "sap/m/Tile" {
       bRemovable?: boolean
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the Tile constructor.
+   *
+   * @deprecated (since 1.50) - replaced by {@link sap.m.GenericTile}
+   */
   export interface $TileSettings extends $ControlSettings {
     /**
      * Determines whether the tile is movable within the surrounding tile container. The remove event is fired
@@ -138216,8 +141132,14 @@ declare module "sap/m/Tile" {
     press?: (oEvent: Event) => void;
   }
 
+  /**
+   * Parameters of the Tile#press event.
+   */
   export interface Tile$PressEventParameters {}
 
+  /**
+   * Event object of the Tile#press event.
+   */
   export type Tile$PressEvent = Event<Tile$PressEventParameters, Tile>;
 }
 
@@ -138247,7 +141169,29 @@ declare module "sap/m/TileAttribute" {
      * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
      * of the syntax of the settings object.
      */
-    constructor();
+    constructor(
+      /**
+       * initial settings for the new control
+       */
+      mSettings?: $TileAttributeSettings
+    );
+    /**
+     * Constructor for a new TileAttribute.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor(
+      /**
+       * id for the new control, generated automatically if no id is given
+       */
+      sId?: string,
+      /**
+       * initial settings for the new control
+       */
+      mSettings?: $TileAttributeSettings
+    );
 
     /**
      * Creates a new subclass of class sap.m.TileAttribute with name `sClassName` and enriches it with the information
@@ -138382,7 +141326,11 @@ declare module "sap/m/TileAttribute" {
      */
     unbindContentConfig(): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the TileAttribute constructor.
+   *
+   * @experimental (since 1.122)
+   */
   export interface $TileAttributeSettings extends $ControlSettings {
     /**
      * key of the attribute that identifies its position, if the attribute is rendered as a group.
@@ -138962,7 +141910,11 @@ declare module "sap/m/TileContainer" {
       sWidth?: CSSSize
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the TileContainer constructor.
+   *
+   * @deprecated (since 1.50) - replaced by a container of your choice with {@link sap.m.GenericTile} instances
+   */
   export interface $TileContainerSettings extends $ControlSettings {
     /**
      * Defines the width of the TileContainer in px.
@@ -139005,13 +141957,22 @@ declare module "sap/m/TileContainer" {
     tileAdd?: (oEvent: Event) => void;
   }
 
+  /**
+   * Parameters of the TileContainer#tileAdd event.
+   */
   export interface TileContainer$TileAddEventParameters {}
 
+  /**
+   * Event object of the TileContainer#tileAdd event.
+   */
   export type TileContainer$TileAddEvent = Event<
     TileContainer$TileAddEventParameters,
     TileContainer
   >;
 
+  /**
+   * Parameters of the TileContainer#tileDelete event.
+   */
   export interface TileContainer$TileDeleteEventParameters {
     /**
      * The deleted Tile.
@@ -139019,11 +141980,17 @@ declare module "sap/m/TileContainer" {
     tile?: Tile;
   }
 
+  /**
+   * Event object of the TileContainer#tileDelete event.
+   */
   export type TileContainer$TileDeleteEvent = Event<
     TileContainer$TileDeleteEventParameters,
     TileContainer
   >;
 
+  /**
+   * Parameters of the TileContainer#tileMove event.
+   */
   export interface TileContainer$TileMoveEventParameters {
     /**
      * The Tile that has been moved.
@@ -139036,6 +142003,9 @@ declare module "sap/m/TileContainer" {
     newIndex?: int;
   }
 
+  /**
+   * Event object of the TileContainer#tileMove event.
+   */
   export type TileContainer$TileMoveEvent = Event<
     TileContainer$TileMoveEventParameters,
     TileContainer
@@ -139467,7 +142437,9 @@ declare module "sap/m/TileContent" {
      */
     unbindContent(): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the TileContent constructor.
+   */
   export interface $TileContentSettings extends $ControlSettings {
     /**
      * The footer text of the tile.
@@ -140125,12 +143097,15 @@ declare module "sap/m/TimePicker" {
     /**
      * Gets current value of property {@link #getMaskMode maskMode}.
      *
-     * Defines whether the mask is enabled. When disabled, there are no restrictions and validation for the
-     * user and no placeholders are displayed.
+     * Defines the state of the mask. The available mask modes are: `On` - The mask is automatically enabled
+     * for fixed-length time formats, and disabled when the time format does not have a fixed length. `Off`
+     * - The mask is disabled. In this mode, there are no restrictions or validations for the user input. `Enforce`
+     * - The mask will always be enforced, regardless of the length of the time format.
      *
-     * **Note:** A disabled mask does not reset any validation rules that are already set. You can update the
-     * `mask` property and add new `rules` while it is disabled. When `maskMode` is set to `On` again, the `rules`
-     * and the updated `mask` will be applied.
+     * **Note:** The mask functions correctly only with fixed-length time formats. The mask is always disabled
+     * when using a mobile device Using the `Enforce` value with time formats that do not have a fixed length
+     * may lead to unpredictable behavior. Changing the mask mode does not reset any pre-set validation rules.
+     * These rules will be applied according to the selected mask mode.
      *
      * Default value is `On`.
      *
@@ -140408,12 +143383,15 @@ declare module "sap/m/TimePicker" {
     /**
      * Sets a new value for property {@link #getMaskMode maskMode}.
      *
-     * Defines whether the mask is enabled. When disabled, there are no restrictions and validation for the
-     * user and no placeholders are displayed.
+     * Defines the state of the mask. The available mask modes are: `On` - The mask is automatically enabled
+     * for fixed-length time formats, and disabled when the time format does not have a fixed length. `Off`
+     * - The mask is disabled. In this mode, there are no restrictions or validations for the user input. `Enforce`
+     * - The mask will always be enforced, regardless of the length of the time format.
      *
-     * **Note:** A disabled mask does not reset any validation rules that are already set. You can update the
-     * `mask` property and add new `rules` while it is disabled. When `maskMode` is set to `On` again, the `rules`
-     * and the updated `mask` will be applied.
+     * **Note:** The mask functions correctly only with fixed-length time formats. The mask is always disabled
+     * when using a mobile device Using the `Enforce` value with time formats that do not have a fixed length
+     * may lead to unpredictable behavior. Changing the mask mode does not reset any pre-set validation rules.
+     * These rules will be applied according to the selected mask mode.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -140500,7 +143478,9 @@ declare module "sap/m/TimePicker" {
      */
     setSupport2400(bSupport2400: boolean): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the TimePicker constructor.
+   */
   export interface $TimePickerSettings extends $DateTimeFieldSettings {
     /**
      * Defines the locale used to parse string values representing time.
@@ -140552,12 +143532,15 @@ declare module "sap/m/TimePicker" {
     mask?: string | PropertyBindingInfo;
 
     /**
-     * Defines whether the mask is enabled. When disabled, there are no restrictions and validation for the
-     * user and no placeholders are displayed.
+     * Defines the state of the mask. The available mask modes are: `On` - The mask is automatically enabled
+     * for fixed-length time formats, and disabled when the time format does not have a fixed length. `Off`
+     * - The mask is disabled. In this mode, there are no restrictions or validations for the user input. `Enforce`
+     * - The mask will always be enforced, regardless of the length of the time format.
      *
-     * **Note:** A disabled mask does not reset any validation rules that are already set. You can update the
-     * `mask` property and add new `rules` while it is disabled. When `maskMode` is set to `On` again, the `rules`
-     * and the updated `mask` will be applied.
+     * **Note:** The mask functions correctly only with fixed-length time formats. The mask is always disabled
+     * when using a mobile device Using the `Enforce` value with time formats that do not have a fixed length
+     * may lead to unpredictable behavior. Changing the mask mode does not reset any pre-set validation rules.
+     * These rules will be applied according to the selected mask mode.
      *
      * @since 1.54
      */
@@ -140630,20 +143613,35 @@ declare module "sap/m/TimePicker" {
     liveChange?: (oEvent: TimePicker$LiveChangeEvent) => void;
   }
 
+  /**
+   * Parameters of the TimePicker#afterValueHelpClose event.
+   */
   export interface TimePicker$AfterValueHelpCloseEventParameters {}
 
+  /**
+   * Event object of the TimePicker#afterValueHelpClose event.
+   */
   export type TimePicker$AfterValueHelpCloseEvent = Event<
     TimePicker$AfterValueHelpCloseEventParameters,
     TimePicker
   >;
 
+  /**
+   * Parameters of the TimePicker#afterValueHelpOpen event.
+   */
   export interface TimePicker$AfterValueHelpOpenEventParameters {}
 
+  /**
+   * Event object of the TimePicker#afterValueHelpOpen event.
+   */
   export type TimePicker$AfterValueHelpOpenEvent = Event<
     TimePicker$AfterValueHelpOpenEventParameters,
     TimePicker
   >;
 
+  /**
+   * Parameters of the TimePicker#change event.
+   */
   export interface TimePicker$ChangeEventParameters
     extends InputBase$ChangeEventParameters {
     /**
@@ -140652,14 +143650,23 @@ declare module "sap/m/TimePicker" {
     valid?: boolean;
   }
 
+  /**
+   * Event object of the TimePicker#change event.
+   */
   export type TimePicker$ChangeEvent = Event<
     TimePicker$ChangeEventParameters,
     TimePicker
   >;
 
+  /**
+   * Parameters of the TimePicker#liveChange event.
+   */
   export interface TimePicker$LiveChangeEventParameters
     extends DateTimeField$LiveChangeEventParameters {}
 
+  /**
+   * Event object of the TimePicker#liveChange event.
+   */
   export type TimePicker$LiveChangeEvent = Event<
     TimePicker$LiveChangeEventParameters,
     TimePicker
@@ -140772,7 +143779,9 @@ declare module "sap/m/TimePickerClocks" {
      */
     showFirstClock(): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the TimePickerClocks constructor.
+   */
   export interface $TimePickerClocksSettings extends $ControlSettings {}
 }
 
@@ -140871,7 +143880,9 @@ declare module "sap/m/TimePickerInputs" {
       sValue: string
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the TimePickerInputs constructor.
+   */
   export interface $TimePickerInputsSettings extends $ControlSettings {}
 }
 
@@ -141299,7 +144310,9 @@ declare module "sap/m/TimePickerSliders" {
       sWidth: CSSSize
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the TimePickerSliders constructor.
+   */
   export interface $TimePickerSlidersSettings extends $ControlSettings {
     /**
      * Defines the locale used to parse string values representing time.
@@ -141372,6 +144385,9 @@ declare module "sap/m/TimePickerSliders" {
     change?: (oEvent: TimePickerSliders$ChangeEvent) => void;
   }
 
+  /**
+   * Parameters of the TimePickerSliders#change event.
+   */
   export interface TimePickerSliders$ChangeEventParameters {
     /**
      * The new `value` of the control.
@@ -141379,6 +144395,9 @@ declare module "sap/m/TimePickerSliders" {
     value?: string;
   }
 
+  /**
+   * Event object of the TimePickerSliders#change event.
+   */
   export type TimePickerSliders$ChangeEvent = Event<
     TimePickerSliders$ChangeEventParameters,
     TimePickerSliders
@@ -141845,7 +144864,9 @@ declare module "sap/m/Title" {
       sWrappingType?: WrappingType | keyof typeof WrappingType
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the Title constructor.
+   */
   export interface $TitleSettings extends $ControlSettings {
     /**
      * Defines the text that should be displayed as a title.
@@ -142162,7 +145183,9 @@ declare module "sap/m/ToggleButton" {
       bPressed?: boolean
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the ToggleButton constructor.
+   */
   export interface $ToggleButtonSettings extends $ButtonSettings {
     /**
      * The property is “true” when the control is toggled. The default state of this property is "false".
@@ -142175,6 +145198,9 @@ declare module "sap/m/ToggleButton" {
     press?: (oEvent: ToggleButton$PressEvent) => void;
   }
 
+  /**
+   * Parameters of the ToggleButton#press event.
+   */
   export interface ToggleButton$PressEventParameters
     extends Button$PressEventParameters {
     /**
@@ -142183,6 +145209,9 @@ declare module "sap/m/ToggleButton" {
     pressed?: boolean;
   }
 
+  /**
+   * Event object of the ToggleButton#press event.
+   */
   export type ToggleButton$PressEvent = Event<
     ToggleButton$PressEventParameters,
     ToggleButton
@@ -142807,7 +145836,9 @@ declare module "sap/m/Token" {
       sTextDirection?: TextDirection | keyof typeof TextDirection
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the Token constructor.
+   */
   export interface $TokenSettings extends $ControlSettings {
     /**
      * Indicates the current selection status of the token.
@@ -142871,20 +145902,44 @@ declare module "sap/m/Token" {
     deselect?: (oEvent: Event) => void;
   }
 
+  /**
+   * Parameters of the Token#delete event.
+   */
   export interface Token$DeleteEventParameters {}
 
+  /**
+   * Event object of the Token#delete event.
+   */
   export type Token$DeleteEvent = Event<Token$DeleteEventParameters, Token>;
 
+  /**
+   * Parameters of the Token#deselect event.
+   */
   export interface Token$DeselectEventParameters {}
 
+  /**
+   * Event object of the Token#deselect event.
+   */
   export type Token$DeselectEvent = Event<Token$DeselectEventParameters, Token>;
 
+  /**
+   * Parameters of the Token#press event.
+   */
   export interface Token$PressEventParameters {}
 
+  /**
+   * Event object of the Token#press event.
+   */
   export type Token$PressEvent = Event<Token$PressEventParameters, Token>;
 
+  /**
+   * Parameters of the Token#select event.
+   */
   export interface Token$SelectEventParameters {}
 
+  /**
+   * Event object of the Token#select event.
+   */
   export type Token$SelectEvent = Event<Token$SelectEventParameters, Token>;
 }
 
@@ -143678,7 +146733,9 @@ declare module "sap/m/Tokenizer" {
       sWidth?: CSSSize
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the Tokenizer constructor.
+   */
   export interface $TokenizerSettings extends $ControlSettings {
     /**
      * true if tokens shall be editable otherwise false
@@ -143742,6 +146799,11 @@ declare module "sap/m/Tokenizer" {
     tokenDelete?: (oEvent: Tokenizer$TokenDeleteEvent) => void;
   }
 
+  /**
+   * Parameters of the Tokenizer#tokenChange event.
+   *
+   * @deprecated (since 1.82) - replaced by `tokenDelete` event.
+   */
   export interface Tokenizer$TokenChangeEventParameters {
     /**
      * type of tokenChange event. There are four TokenChange types: "added", "removed", "removedAll", "tokensChanged".
@@ -143772,11 +146834,19 @@ declare module "sap/m/Tokenizer" {
     removedTokens?: Token[];
   }
 
+  /**
+   * Event object of the Tokenizer#tokenChange event.
+   *
+   * @deprecated (since 1.82) - replaced by `tokenDelete` event.
+   */
   export type Tokenizer$TokenChangeEvent = Event<
     Tokenizer$TokenChangeEventParameters,
     Tokenizer
   >;
 
+  /**
+   * Parameters of the Tokenizer#tokenDelete event.
+   */
   export interface Tokenizer$TokenDeleteEventParameters {
     /**
      * The array of tokens that are removed.
@@ -143789,11 +146859,19 @@ declare module "sap/m/Tokenizer" {
     keyCode?: number;
   }
 
+  /**
+   * Event object of the Tokenizer#tokenDelete event.
+   */
   export type Tokenizer$TokenDeleteEvent = Event<
     Tokenizer$TokenDeleteEventParameters,
     Tokenizer
   >;
 
+  /**
+   * Parameters of the Tokenizer#tokenUpdate event.
+   *
+   * @deprecated (since 1.82) - replaced by `tokenDelete` event.
+   */
   export interface Tokenizer$TokenUpdateEventParameters {
     /**
      * Type of tokenChange event. There are two TokenUpdate types: "added", "removed" Use sap.m.Tokenizer.TokenUpdateType.Added
@@ -143812,6 +146890,11 @@ declare module "sap/m/Tokenizer" {
     removedTokens?: Token[];
   }
 
+  /**
+   * Event object of the Tokenizer#tokenUpdate event.
+   *
+   * @deprecated (since 1.82) - replaced by `tokenDelete` event.
+   */
   export type Tokenizer$TokenUpdateEvent = Event<
     Tokenizer$TokenUpdateEventParameters,
     Tokenizer
@@ -144429,7 +147512,9 @@ declare module "sap/m/Toolbar" {
       sWidth?: CSSSize
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the Toolbar constructor.
+   */
   export interface $ToolbarSettings extends $ControlSettings {
     /**
      * Defines the width of the control. By default, Toolbar is a block element. If the width is not explicitly
@@ -144512,6 +147597,9 @@ declare module "sap/m/Toolbar" {
     press?: (oEvent: Toolbar$PressEvent) => void;
   }
 
+  /**
+   * Parameters of the Toolbar#press event.
+   */
   export interface Toolbar$PressEventParameters {
     /**
      * The toolbar item that was pressed
@@ -144519,6 +147607,9 @@ declare module "sap/m/Toolbar" {
     srcControl?: Control;
   }
 
+  /**
+   * Event object of the Toolbar#press event.
+   */
   export type Toolbar$PressEvent = Event<Toolbar$PressEventParameters, Toolbar>;
 }
 
@@ -144696,7 +147787,9 @@ declare module "sap/m/ToolbarLayoutData" {
       bShrinkable?: boolean
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the ToolbarLayoutData constructor.
+   */
   export interface $ToolbarLayoutDataSettings extends $LayoutDataSettings {
     /**
      * Determines whether the control, when in a toolbar, is shrinkable or not. For controls with fixed width
@@ -144818,7 +147911,9 @@ declare module "sap/m/ToolbarSeparator" {
      */
     getOverflowToolbarConfig(): OverflowToolbarConfig;
   }
-
+  /**
+   * Describes the settings that can be provided to the ToolbarSeparator constructor.
+   */
   export interface $ToolbarSeparatorSettings extends $ControlSettings {}
 }
 
@@ -144937,7 +148032,9 @@ declare module "sap/m/ToolbarSpacer" {
       sWidth?: CSSSize
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the ToolbarSpacer constructor.
+   */
   export interface $ToolbarSpacerSettings extends $ControlSettings {
     /**
      * Defines the width of the horizontal space. Note: Empty("") value makes the space flexible which means
@@ -145178,9 +148275,9 @@ declare module "sap/m/Tree" {
       mParameters?: Tree$ToggleOpenStateEventParameters
     ): this;
     /**
-     * The `growing` property is not supported for control `Tree`.
+     * The `growing` property is not supported by the `Tree` control.
      *
-     * @deprecated (since 1.46)
+     * @deprecated (since 1.46) - the `growing` property is not supported by the `Tree` control.
      *
      * @returns Returns `this` to allow method chaining
      */
@@ -145191,9 +148288,9 @@ declare module "sap/m/Tree" {
       bValue: boolean
     ): this;
     /**
-     * The `growingDirection` property is not supported for control `Tree`.
+     * The `growingDirection` property is not supported by the `Tree` control.
      *
-     * @deprecated (since 1.46)
+     * @deprecated (since 1.46) - the `growingDirection` property is not supported by the `Tree` control.
      *
      * @returns Returns `this` to allow method chaining
      */
@@ -145204,9 +148301,9 @@ declare module "sap/m/Tree" {
       sValue: ListGrowingDirection | keyof typeof ListGrowingDirection
     ): this;
     /**
-     * The `growingScrollToLoad` property is not supported for control `Tree`.
+     * The `growingScrollToLoad` property is not supported by the `Tree` control.
      *
-     * @deprecated (since 1.46)
+     * @deprecated (since 1.46) - the `growingScrollToLoad` property is not supported by the `Tree` control.
      *
      * @returns Returns `this` to allow method chaining
      */
@@ -145217,9 +148314,9 @@ declare module "sap/m/Tree" {
       bValue: boolean
     ): this;
     /**
-     * The `growingThreshold` property is not supported for control `Tree`.
+     * The `growingThreshold` property is not supported by the `Tree` control.
      *
-     * @deprecated (since 1.46)
+     * @deprecated (since 1.46) - the `growingThreshold` property is not supported by the `Tree` control.
      *
      * @returns Returns `this` to allow method chaining
      */
@@ -145230,9 +148327,9 @@ declare module "sap/m/Tree" {
       iValue: int
     ): this;
     /**
-     * The `growingTriggerText` property is not supported for control `Tree`.
+     * The `growingTriggerText` property is not supported by the `Tree` control.
      *
-     * @deprecated (since 1.46)
+     * @deprecated (since 1.46) - the `growingTriggerText` property is not supported by the `Tree` control.
      *
      * @returns Returns `this` to allow method chaining
      */
@@ -145243,7 +148340,9 @@ declare module "sap/m/Tree" {
       sValue: string
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the Tree constructor.
+   */
   export interface $TreeSettings extends $ListBaseSettings {
     /**
      * Fired when an item has been expanded or collapsed by user interaction.
@@ -145253,6 +148352,9 @@ declare module "sap/m/Tree" {
     toggleOpenState?: (oEvent: Tree$ToggleOpenStateEvent) => void;
   }
 
+  /**
+   * Parameters of the Tree#toggleOpenState event.
+   */
   export interface Tree$ToggleOpenStateEventParameters {
     /**
      * Index of the expanded/collapsed item
@@ -145270,6 +148372,9 @@ declare module "sap/m/Tree" {
     expanded?: boolean;
   }
 
+  /**
+   * Event object of the Tree#toggleOpenState event.
+   */
   export type Tree$ToggleOpenStateEvent = Event<
     Tree$ToggleOpenStateEventParameters,
     Tree
@@ -145401,7 +148506,9 @@ declare module "sap/m/TreeItemBase" {
      */
     isTopLevel(): boolean;
   }
-
+  /**
+   * Describes the settings that can be provided to the TreeItemBase constructor.
+   */
   export interface $TreeItemBaseSettings extends $ListItemBaseSettings {}
 }
 
@@ -145518,7 +148625,11 @@ declare module "sap/m/upload/ActionsPlaceholder" {
         | keyof typeof UploadSetwithTableActionPlaceHolder
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the ActionsPlaceholder constructor.
+   *
+   * @experimental (since 1.120)
+   */
   export interface $ActionsPlaceholderSettings extends $ControlSettings {
     /**
      * Defines the enum value that determines which control gets substituted.
@@ -145761,7 +148872,11 @@ declare module "sap/m/upload/Column" {
       bSortable?: boolean
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the Column constructor.
+   *
+   * @experimental (since 1.120)
+   */
   export interface $ColumnSettings extends $ColumnSettings1 {
     /**
      * Defines the text that is used for column inside personalization dialog.
@@ -146020,7 +149135,11 @@ declare module "sap/m/upload/FilePreviewDialog" {
       bShowCarouselArrows?: boolean
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the FilePreviewDialog constructor.
+   *
+   * @experimental (since 1.120)
+   */
   export interface $FilePreviewDialogSettings extends $ElementSettings {
     /**
      * Show or hide carousel's arrows.
@@ -146745,7 +149864,9 @@ declare module "sap/m/upload/Uploader" {
       aHeaderFields?: Item[]
     ): void;
   }
-
+  /**
+   * Describes the settings that can be provided to the Uploader constructor.
+   */
   export interface $UploaderSettings extends $ElementSettings {
     /**
      * URL where the next file is going to be uploaded to.
@@ -146796,6 +149917,9 @@ declare module "sap/m/upload/Uploader" {
     uploadAborted?: (oEvent: Uploader$UploadAbortedEvent) => void;
   }
 
+  /**
+   * Parameters of the Uploader#uploadAborted event.
+   */
   export interface Uploader$UploadAbortedEventParameters {
     /**
      * The item that is going to be deleted.
@@ -146803,11 +149927,17 @@ declare module "sap/m/upload/Uploader" {
     item?: UploadSetItem;
   }
 
+  /**
+   * Event object of the Uploader#uploadAborted event.
+   */
   export type Uploader$UploadAbortedEvent = Event<
     Uploader$UploadAbortedEventParameters,
     Uploader
   >;
 
+  /**
+   * Parameters of the Uploader#uploadCompleted event.
+   */
   export interface Uploader$UploadCompletedEventParameters {
     /**
      * The item that was uploaded.
@@ -146831,11 +149961,17 @@ declare module "sap/m/upload/Uploader" {
     responseXHR?: object;
   }
 
+  /**
+   * Event object of the Uploader#uploadCompleted event.
+   */
   export type Uploader$UploadCompletedEvent = Event<
     Uploader$UploadCompletedEventParameters,
     Uploader
   >;
 
+  /**
+   * Parameters of the Uploader#uploadProgressed event.
+   */
   export interface Uploader$UploadProgressedEventParameters {
     /**
      * The item that is being uploaded.
@@ -146855,11 +149991,17 @@ declare module "sap/m/upload/Uploader" {
     total?: int;
   }
 
+  /**
+   * Event object of the Uploader#uploadProgressed event.
+   */
   export type Uploader$UploadProgressedEvent = Event<
     Uploader$UploadProgressedEventParameters,
     Uploader
   >;
 
+  /**
+   * Parameters of the Uploader#uploadStarted event.
+   */
   export interface Uploader$UploadStartedEventParameters {
     /**
      * The item that is going to be uploaded.
@@ -146867,6 +150009,9 @@ declare module "sap/m/upload/Uploader" {
     item?: UploadSetItem;
   }
 
+  /**
+   * Event object of the Uploader#uploadStarted event.
+   */
   export type Uploader$UploadStartedEvent = Event<
     Uploader$UploadStartedEventParameters,
     Uploader
@@ -147360,7 +150505,11 @@ declare module "sap/m/upload/UploaderTableItem" {
       aHeaderFields?: Item[]
     ): void;
   }
-
+  /**
+   * Describes the settings that can be provided to the UploaderTableItem constructor.
+   *
+   * @experimental (since 1.120)
+   */
   export interface $UploaderTableItemSettings extends $ElementSettings {
     /**
      * URL where the next file is going to be uploaded to.
@@ -147404,6 +150553,9 @@ declare module "sap/m/upload/UploaderTableItem" {
     uploadCompleted?: (oEvent: UploaderTableItem$UploadCompletedEvent) => void;
   }
 
+  /**
+   * Parameters of the UploaderTableItem#uploadCompleted event.
+   */
   export interface UploaderTableItem$UploadCompletedEventParameters {
     /**
      * The item that was uploaded.
@@ -147427,11 +150579,17 @@ declare module "sap/m/upload/UploaderTableItem" {
     responseXHR?: object;
   }
 
+  /**
+   * Event object of the UploaderTableItem#uploadCompleted event.
+   */
   export type UploaderTableItem$UploadCompletedEvent = Event<
     UploaderTableItem$UploadCompletedEventParameters,
     UploaderTableItem
   >;
 
+  /**
+   * Parameters of the UploaderTableItem#uploadProgressed event.
+   */
   export interface UploaderTableItem$UploadProgressedEventParameters {
     /**
      * The item that is being uploaded.
@@ -147451,11 +150609,17 @@ declare module "sap/m/upload/UploaderTableItem" {
     total?: int;
   }
 
+  /**
+   * Event object of the UploaderTableItem#uploadProgressed event.
+   */
   export type UploaderTableItem$UploadProgressedEvent = Event<
     UploaderTableItem$UploadProgressedEventParameters,
     UploaderTableItem
   >;
 
+  /**
+   * Parameters of the UploaderTableItem#uploadStarted event.
+   */
   export interface UploaderTableItem$UploadStartedEventParameters {
     /**
      * The item that is going to be uploaded.
@@ -147463,6 +150627,9 @@ declare module "sap/m/upload/UploaderTableItem" {
     item?: UploadSetwithTableItem;
   }
 
+  /**
+   * Event object of the UploaderTableItem#uploadStarted event.
+   */
   export type UploaderTableItem$UploadStartedEvent = Event<
     UploaderTableItem$UploadStartedEventParameters,
     UploaderTableItem
@@ -150213,7 +153380,9 @@ declare module "sap/m/upload/UploadSet" {
       oItem: object
     ): void;
   }
-
+  /**
+   * Describes the settings that can be provided to the UploadSet constructor.
+   */
   export interface $UploadSetSettings extends $ControlSettings {
     /**
      * Allowed file types for files to be uploaded.
@@ -150539,6 +153708,9 @@ declare module "sap/m/upload/UploadSet" {
     itemDrop?: (oEvent: Event) => void;
   }
 
+  /**
+   * Parameters of the UploadSet#afterItemAdded event.
+   */
   export interface UploadSet$AfterItemAddedEventParameters {
     /**
      * The file that has just been added.
@@ -150546,11 +153718,17 @@ declare module "sap/m/upload/UploadSet" {
     item?: UploadSetItem;
   }
 
+  /**
+   * Event object of the UploadSet#afterItemAdded event.
+   */
   export type UploadSet$AfterItemAddedEvent = Event<
     UploadSet$AfterItemAddedEventParameters,
     UploadSet
   >;
 
+  /**
+   * Parameters of the UploadSet#afterItemEdited event.
+   */
   export interface UploadSet$AfterItemEditedEventParameters {
     /**
      * The item edited.
@@ -150558,11 +153736,17 @@ declare module "sap/m/upload/UploadSet" {
     item?: UploadSetItem;
   }
 
+  /**
+   * Event object of the UploadSet#afterItemEdited event.
+   */
   export type UploadSet$AfterItemEditedEvent = Event<
     UploadSet$AfterItemEditedEventParameters,
     UploadSet
   >;
 
+  /**
+   * Parameters of the UploadSet#afterItemRemoved event.
+   */
   export interface UploadSet$AfterItemRemovedEventParameters {
     /**
      * The item removed from the set of items to be uploaded.
@@ -150570,11 +153754,17 @@ declare module "sap/m/upload/UploadSet" {
     item?: UploadSetItem;
   }
 
+  /**
+   * Event object of the UploadSet#afterItemRemoved event.
+   */
   export type UploadSet$AfterItemRemovedEvent = Event<
     UploadSet$AfterItemRemovedEventParameters,
     UploadSet
   >;
 
+  /**
+   * Parameters of the UploadSet#beforeItemAdded event.
+   */
   export interface UploadSet$BeforeItemAddedEventParameters {
     /**
      * The file to be added to the set of items to be uploaded.
@@ -150582,11 +153772,17 @@ declare module "sap/m/upload/UploadSet" {
     item?: UploadSetItem;
   }
 
+  /**
+   * Event object of the UploadSet#beforeItemAdded event.
+   */
   export type UploadSet$BeforeItemAddedEvent = Event<
     UploadSet$BeforeItemAddedEventParameters,
     UploadSet
   >;
 
+  /**
+   * Parameters of the UploadSet#beforeItemEdited event.
+   */
   export interface UploadSet$BeforeItemEditedEventParameters {
     /**
      * The item to be edited.
@@ -150594,11 +153790,17 @@ declare module "sap/m/upload/UploadSet" {
     item?: UploadSetItem;
   }
 
+  /**
+   * Event object of the UploadSet#beforeItemEdited event.
+   */
   export type UploadSet$BeforeItemEditedEvent = Event<
     UploadSet$BeforeItemEditedEventParameters,
     UploadSet
   >;
 
+  /**
+   * Parameters of the UploadSet#beforeItemRemoved event.
+   */
   export interface UploadSet$BeforeItemRemovedEventParameters {
     /**
      * The item to be removed from the set of items to be uploaded.
@@ -150606,11 +153808,17 @@ declare module "sap/m/upload/UploadSet" {
     item?: UploadSetItem;
   }
 
+  /**
+   * Event object of the UploadSet#beforeItemRemoved event.
+   */
   export type UploadSet$BeforeItemRemovedEvent = Event<
     UploadSet$BeforeItemRemovedEventParameters,
     UploadSet
   >;
 
+  /**
+   * Parameters of the UploadSet#beforeUploadStarts event.
+   */
   export interface UploadSet$BeforeUploadStartsEventParameters {
     /**
      * The file whose upload is just about to start.
@@ -150618,11 +153826,17 @@ declare module "sap/m/upload/UploadSet" {
     item?: UploadSetItem;
   }
 
+  /**
+   * Event object of the UploadSet#beforeUploadStarts event.
+   */
   export type UploadSet$BeforeUploadStartsEvent = Event<
     UploadSet$BeforeUploadStartsEventParameters,
     UploadSet
   >;
 
+  /**
+   * Parameters of the UploadSet#beforeUploadTermination event.
+   */
   export interface UploadSet$BeforeUploadTerminationEventParameters {
     /**
      * The file whose upload is about to be terminated.
@@ -150630,11 +153844,17 @@ declare module "sap/m/upload/UploadSet" {
     item?: UploadSetItem;
   }
 
+  /**
+   * Event object of the UploadSet#beforeUploadTermination event.
+   */
   export type UploadSet$BeforeUploadTerminationEvent = Event<
     UploadSet$BeforeUploadTerminationEventParameters,
     UploadSet
   >;
 
+  /**
+   * Parameters of the UploadSet#fileNameLengthExceeded event.
+   */
   export interface UploadSet$FileNameLengthExceededEventParameters {
     /**
      * The file that fails to meet the file name length restriction specified in the `maxFileNameLength` property.
@@ -150642,11 +153862,17 @@ declare module "sap/m/upload/UploadSet" {
     item?: UploadSetItem;
   }
 
+  /**
+   * Event object of the UploadSet#fileNameLengthExceeded event.
+   */
   export type UploadSet$FileNameLengthExceededEvent = Event<
     UploadSet$FileNameLengthExceededEventParameters,
     UploadSet
   >;
 
+  /**
+   * Parameters of the UploadSet#fileRenamed event.
+   */
   export interface UploadSet$FileRenamedEventParameters {
     /**
      * The renamed UI element as an UploadSetItem.
@@ -150654,11 +153880,17 @@ declare module "sap/m/upload/UploadSet" {
     item?: UploadSetItem;
   }
 
+  /**
+   * Event object of the UploadSet#fileRenamed event.
+   */
   export type UploadSet$FileRenamedEvent = Event<
     UploadSet$FileRenamedEventParameters,
     UploadSet
   >;
 
+  /**
+   * Parameters of the UploadSet#fileSizeExceeded event.
+   */
   export interface UploadSet$FileSizeExceededEventParameters {
     /**
      * The file that fails to meet the file size restriction specified in the `maxFileSize` property.
@@ -150666,11 +153898,17 @@ declare module "sap/m/upload/UploadSet" {
     item?: UploadSetItem;
   }
 
+  /**
+   * Event object of the UploadSet#fileSizeExceeded event.
+   */
   export type UploadSet$FileSizeExceededEvent = Event<
     UploadSet$FileSizeExceededEventParameters,
     UploadSet
   >;
 
+  /**
+   * Parameters of the UploadSet#fileTypeMismatch event.
+   */
   export interface UploadSet$FileTypeMismatchEventParameters {
     /**
      * The file that fails to meet the file type restriction specified in the `fileType` property.
@@ -150678,25 +153916,43 @@ declare module "sap/m/upload/UploadSet" {
     item?: UploadSetItem;
   }
 
+  /**
+   * Event object of the UploadSet#fileTypeMismatch event.
+   */
   export type UploadSet$FileTypeMismatchEvent = Event<
     UploadSet$FileTypeMismatchEventParameters,
     UploadSet
   >;
 
+  /**
+   * Parameters of the UploadSet#itemDragStart event.
+   */
   export interface UploadSet$ItemDragStartEventParameters {}
 
+  /**
+   * Event object of the UploadSet#itemDragStart event.
+   */
   export type UploadSet$ItemDragStartEvent = Event<
     UploadSet$ItemDragStartEventParameters,
     UploadSet
   >;
 
+  /**
+   * Parameters of the UploadSet#itemDrop event.
+   */
   export interface UploadSet$ItemDropEventParameters {}
 
+  /**
+   * Event object of the UploadSet#itemDrop event.
+   */
   export type UploadSet$ItemDropEvent = Event<
     UploadSet$ItemDropEventParameters,
     UploadSet
   >;
 
+  /**
+   * Parameters of the UploadSet#mediaTypeMismatch event.
+   */
   export interface UploadSet$MediaTypeMismatchEventParameters {
     /**
      * The file that fails to meet the media type restriction specified in the `mediaTypes` property.
@@ -150704,11 +153960,17 @@ declare module "sap/m/upload/UploadSet" {
     item?: UploadSetItem;
   }
 
+  /**
+   * Event object of the UploadSet#mediaTypeMismatch event.
+   */
   export type UploadSet$MediaTypeMismatchEvent = Event<
     UploadSet$MediaTypeMismatchEventParameters,
     UploadSet
   >;
 
+  /**
+   * Parameters of the UploadSet#selectionChanged event.
+   */
   export interface UploadSet$SelectionChangedEventParameters {
     /**
      * Items whose selection status has just been changed.
@@ -150716,11 +153978,17 @@ declare module "sap/m/upload/UploadSet" {
     items?: UploadSetItem[];
   }
 
+  /**
+   * Event object of the UploadSet#selectionChanged event.
+   */
   export type UploadSet$SelectionChangedEvent = Event<
     UploadSet$SelectionChangedEventParameters,
     UploadSet
   >;
 
+  /**
+   * Parameters of the UploadSet#uploadCompleted event.
+   */
   export interface UploadSet$UploadCompletedEventParameters {
     /**
      * The file whose upload has just been completed.
@@ -150773,11 +154041,17 @@ declare module "sap/m/upload/UploadSet" {
     headers?: object;
   }
 
+  /**
+   * Event object of the UploadSet#uploadCompleted event.
+   */
   export type UploadSet$UploadCompletedEvent = Event<
     UploadSet$UploadCompletedEventParameters,
     UploadSet
   >;
 
+  /**
+   * Parameters of the UploadSet#uploadTerminated event.
+   */
   export interface UploadSet$UploadTerminatedEventParameters {
     /**
      * The file whose upload has just been terminated.
@@ -150785,6 +154059,9 @@ declare module "sap/m/upload/UploadSet" {
     item?: UploadSetItem;
   }
 
+  /**
+   * Event object of the UploadSet#uploadTerminated event.
+   */
   export type UploadSet$UploadTerminatedEvent = Event<
     UploadSet$UploadTerminatedEventParameters,
     UploadSet
@@ -151815,7 +155092,9 @@ declare module "sap/m/upload/UploadSetItem" {
       bVisibleRemove?: boolean
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the UploadSetItem constructor.
+   */
   export interface $UploadSetItemSettings extends $ElementSettings {
     /**
      * Enables or disables the remove button.
@@ -151937,6 +155216,9 @@ declare module "sap/m/upload/UploadSetItem" {
     removePressed?: (oEvent: UploadSetItem$RemovePressedEvent) => void;
   }
 
+  /**
+   * Parameters of the UploadSetItem#openPressed event.
+   */
   export interface UploadSetItem$OpenPressedEventParameters {
     /**
      * The item on which the open action has been invoked.
@@ -151944,11 +155226,17 @@ declare module "sap/m/upload/UploadSetItem" {
     item?: UploadSetItem;
   }
 
+  /**
+   * Event object of the UploadSetItem#openPressed event.
+   */
   export type UploadSetItem$OpenPressedEvent = Event<
     UploadSetItem$OpenPressedEventParameters,
     UploadSetItem
   >;
 
+  /**
+   * Parameters of the UploadSetItem#removePressed event.
+   */
   export interface UploadSetItem$RemovePressedEventParameters {
     /**
      * The item on which the open action has been invoked.
@@ -151956,6 +155244,9 @@ declare module "sap/m/upload/UploadSetItem" {
     item?: UploadSetItem;
   }
 
+  /**
+   * Event object of the UploadSetItem#removePressed event.
+   */
   export type UploadSetItem$RemovePressedEvent = Event<
     UploadSetItem$RemovePressedEventParameters,
     UploadSetItem
@@ -152043,7 +155334,9 @@ declare module "sap/m/upload/UploadSetToolbarPlaceholder" {
      */
     static getMetadata(): ElementMetadata;
   }
-
+  /**
+   * Describes the settings that can be provided to the UploadSetToolbarPlaceholder constructor.
+   */
   export interface $UploadSetToolbarPlaceholderSettings
     extends $ControlSettings {}
 }
@@ -153778,6 +157071,11 @@ declare module "sap/m/upload/UploadSetwithTable" {
     oItemInfo: ItemInfo
   ) => Promise<UploadSetwithTableItem>;
 
+  /**
+   * Describes the settings that can be provided to the UploadSetwithTable constructor.
+   *
+   * @experimental (since 1.120)
+   */
   export interface $UploadSetwithTableSettings extends $TableSettings {
     /**
      * File types that are allowed to be uploaded.
@@ -153991,6 +157289,9 @@ declare module "sap/m/upload/UploadSetwithTable" {
     itemDrop?: (oEvent: Event) => void;
   }
 
+  /**
+   * Parameters of the UploadSetwithTable#beforeInitiatingItemUpload event.
+   */
   export interface UploadSetwithTable$BeforeInitiatingItemUploadEventParameters {
     /**
      * Items in ready state for upload process
@@ -153998,11 +157299,17 @@ declare module "sap/m/upload/UploadSetwithTable" {
     item?: UploadSetwithTableItem;
   }
 
+  /**
+   * Event object of the UploadSetwithTable#beforeInitiatingItemUpload event.
+   */
   export type UploadSetwithTable$BeforeInitiatingItemUploadEvent = Event<
     UploadSetwithTable$BeforeInitiatingItemUploadEventParameters,
     UploadSetwithTable
   >;
 
+  /**
+   * Parameters of the UploadSetwithTable#beforeUploadStarts event.
+   */
   export interface UploadSetwithTable$BeforeUploadStartsEventParameters {
     /**
      * The file whose upload is just about to start.
@@ -154010,11 +157317,17 @@ declare module "sap/m/upload/UploadSetwithTable" {
     item?: UploadSetwithTableItem;
   }
 
+  /**
+   * Event object of the UploadSetwithTable#beforeUploadStarts event.
+   */
   export type UploadSetwithTable$BeforeUploadStartsEvent = Event<
     UploadSetwithTable$BeforeUploadStartsEventParameters,
     UploadSetwithTable
   >;
 
+  /**
+   * Parameters of the UploadSetwithTable#fileNameLengthExceeded event.
+   */
   export interface UploadSetwithTable$FileNameLengthExceededEventParameters {
     /**
      * The file that fails to meet the file name length restriction specified in the `maxFileNameLength` property.
@@ -154022,11 +157335,17 @@ declare module "sap/m/upload/UploadSetwithTable" {
     item?: UploadSetwithTableItem;
   }
 
+  /**
+   * Event object of the UploadSetwithTable#fileNameLengthExceeded event.
+   */
   export type UploadSetwithTable$FileNameLengthExceededEvent = Event<
     UploadSetwithTable$FileNameLengthExceededEventParameters,
     UploadSetwithTable
   >;
 
+  /**
+   * Parameters of the UploadSetwithTable#fileSizeExceeded event.
+   */
   export interface UploadSetwithTable$FileSizeExceededEventParameters {
     /**
      * The file that fails to meet the file size restriction specified in the `maxFileSize` property.
@@ -154034,11 +157353,17 @@ declare module "sap/m/upload/UploadSetwithTable" {
     item?: UploadSetwithTableItem;
   }
 
+  /**
+   * Event object of the UploadSetwithTable#fileSizeExceeded event.
+   */
   export type UploadSetwithTable$FileSizeExceededEvent = Event<
     UploadSetwithTable$FileSizeExceededEventParameters,
     UploadSetwithTable
   >;
 
+  /**
+   * Parameters of the UploadSetwithTable#fileTypeMismatch event.
+   */
   export interface UploadSetwithTable$FileTypeMismatchEventParameters {
     /**
      * The file that fails to meet the file type restriction specified in the `fileType` property.
@@ -154046,25 +157371,43 @@ declare module "sap/m/upload/UploadSetwithTable" {
     item?: UploadSetwithTableItem;
   }
 
+  /**
+   * Event object of the UploadSetwithTable#fileTypeMismatch event.
+   */
   export type UploadSetwithTable$FileTypeMismatchEvent = Event<
     UploadSetwithTable$FileTypeMismatchEventParameters,
     UploadSetwithTable
   >;
 
+  /**
+   * Parameters of the UploadSetwithTable#itemDragStart event.
+   */
   export interface UploadSetwithTable$ItemDragStartEventParameters {}
 
+  /**
+   * Event object of the UploadSetwithTable#itemDragStart event.
+   */
   export type UploadSetwithTable$ItemDragStartEvent = Event<
     UploadSetwithTable$ItemDragStartEventParameters,
     UploadSetwithTable
   >;
 
+  /**
+   * Parameters of the UploadSetwithTable#itemDrop event.
+   */
   export interface UploadSetwithTable$ItemDropEventParameters {}
 
+  /**
+   * Event object of the UploadSetwithTable#itemDrop event.
+   */
   export type UploadSetwithTable$ItemDropEvent = Event<
     UploadSetwithTable$ItemDropEventParameters,
     UploadSetwithTable
   >;
 
+  /**
+   * Parameters of the UploadSetwithTable#itemRenamed event.
+   */
   export interface UploadSetwithTable$ItemRenamedEventParameters {
     /**
      * The renamed UI element is of UploadSetwithTableItem type.
@@ -154072,11 +157415,17 @@ declare module "sap/m/upload/UploadSetwithTable" {
     item?: UploadSetwithTableItem;
   }
 
+  /**
+   * Event object of the UploadSetwithTable#itemRenamed event.
+   */
   export type UploadSetwithTable$ItemRenamedEvent = Event<
     UploadSetwithTable$ItemRenamedEventParameters,
     UploadSetwithTable
   >;
 
+  /**
+   * Parameters of the UploadSetwithTable#mediaTypeMismatch event.
+   */
   export interface UploadSetwithTable$MediaTypeMismatchEventParameters {
     /**
      * The file that fails to meet the media type restriction specified in the `mediaTypes` property.
@@ -154084,11 +157433,17 @@ declare module "sap/m/upload/UploadSetwithTable" {
     item?: UploadSetwithTableItem;
   }
 
+  /**
+   * Event object of the UploadSetwithTable#mediaTypeMismatch event.
+   */
   export type UploadSetwithTable$MediaTypeMismatchEvent = Event<
     UploadSetwithTable$MediaTypeMismatchEventParameters,
     UploadSetwithTable
   >;
 
+  /**
+   * Parameters of the UploadSetwithTable#uploadCompleted event.
+   */
   export interface UploadSetwithTable$UploadCompletedEventParameters {
     /**
      * The file whose upload has just been completed.
@@ -154150,6 +157505,9 @@ declare module "sap/m/upload/UploadSetwithTable" {
     headers?: object;
   }
 
+  /**
+   * Event object of the UploadSetwithTable#uploadCompleted event.
+   */
   export type UploadSetwithTable$UploadCompletedEvent = Event<
     UploadSetwithTable$UploadCompletedEventParameters,
     UploadSetwithTable
@@ -154546,7 +157904,11 @@ declare module "sap/m/upload/UploadSetwithTableItem" {
       sUrl?: string
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the UploadSetwithTableItem constructor.
+   *
+   * @experimental (since 1.120)
+   */
   export interface $UploadSetwithTableItemSettings
     extends $ColumnListItemSettings {
     /**
@@ -156420,7 +159782,11 @@ declare module "sap/m/UploadCollection" {
      */
     upload(): void;
   }
-
+  /**
+   * Describes the settings that can be provided to the UploadCollection constructor.
+   *
+   * @deprecated (since 1.88) - replaced by {@link sap.m.upload.UploadSet}
+   */
   export interface $UploadCollectionSettings extends $ControlSettings {
     /**
      * Defines the allowed file types for the upload. The chosen files will be checked against an array of file
@@ -156647,6 +160013,9 @@ declare module "sap/m/UploadCollection" {
     selectionChange?: (oEvent: UploadCollection$SelectionChangeEvent) => void;
   }
 
+  /**
+   * Parameters of the UploadCollection#beforeUploadStarts event.
+   */
   export interface UploadCollection$BeforeUploadStartsEventParameters {
     /**
      * Specifies the name of the file to be uploaded.
@@ -156667,11 +160036,17 @@ declare module "sap/m/UploadCollection" {
     getHeaderParameter?: Function;
   }
 
+  /**
+   * Event object of the UploadCollection#beforeUploadStarts event.
+   */
   export type UploadCollection$BeforeUploadStartsEvent = Event<
     UploadCollection$BeforeUploadStartsEventParameters,
     UploadCollection
   >;
 
+  /**
+   * Parameters of the UploadCollection#change event.
+   */
   export interface UploadCollection$ChangeEventParameters {
     /**
      * A unique Id of the attached document. This parameter is deprecated since 1.28.0. Use the `files` parameter
@@ -156687,11 +160062,17 @@ declare module "sap/m/UploadCollection" {
     files?: object[];
   }
 
+  /**
+   * Event object of the UploadCollection#change event.
+   */
   export type UploadCollection$ChangeEvent = Event<
     UploadCollection$ChangeEventParameters,
     UploadCollection
   >;
 
+  /**
+   * Parameters of the UploadCollection#fileDeleted event.
+   */
   export interface UploadCollection$FileDeletedEventParameters {
     /**
      * A unique Id of the attached document. This parameter is deprecated since 1.28.0. Use the `item` parameter
@@ -156705,11 +160086,17 @@ declare module "sap/m/UploadCollection" {
     item?: UploadCollectionItem;
   }
 
+  /**
+   * Event object of the UploadCollection#fileDeleted event.
+   */
   export type UploadCollection$FileDeletedEvent = Event<
     UploadCollection$FileDeletedEventParameters,
     UploadCollection
   >;
 
+  /**
+   * Parameters of the UploadCollection#filenameLengthExceed event.
+   */
   export interface UploadCollection$FilenameLengthExceedEventParameters {
     /**
      * A unique Id of the attached document. This parameter is deprecated since 1.28.0. Use the `files` parameter
@@ -156724,11 +160111,17 @@ declare module "sap/m/UploadCollection" {
     files?: object[];
   }
 
+  /**
+   * Event object of the UploadCollection#filenameLengthExceed event.
+   */
   export type UploadCollection$FilenameLengthExceedEvent = Event<
     UploadCollection$FilenameLengthExceedEventParameters,
     UploadCollection
   >;
 
+  /**
+   * Parameters of the UploadCollection#fileRenamed event.
+   */
   export interface UploadCollection$FileRenamedEventParameters {
     /**
      * A unique Id of the attached document. This parameter is deprecated since 1.28.0. Use the `item` parameter
@@ -156747,11 +160140,17 @@ declare module "sap/m/UploadCollection" {
     item?: UploadCollectionItem;
   }
 
+  /**
+   * Event object of the UploadCollection#fileRenamed event.
+   */
   export type UploadCollection$FileRenamedEvent = Event<
     UploadCollection$FileRenamedEventParameters,
     UploadCollection
   >;
 
+  /**
+   * Parameters of the UploadCollection#fileSizeExceed event.
+   */
   export interface UploadCollection$FileSizeExceedEventParameters {
     /**
      * A unique Id of the attached document. This parameter is deprecated since 1.28.0. Use the `files` parameter
@@ -156772,11 +160171,17 @@ declare module "sap/m/UploadCollection" {
     files?: object[];
   }
 
+  /**
+   * Event object of the UploadCollection#fileSizeExceed event.
+   */
   export type UploadCollection$FileSizeExceedEvent = Event<
     UploadCollection$FileSizeExceedEventParameters,
     UploadCollection
   >;
 
+  /**
+   * Parameters of the UploadCollection#selectionChange event.
+   */
   export interface UploadCollection$SelectionChangeEventParameters {
     /**
      * The item whose selection has changed. In `MultiSelect` mode, only the topmost selected item is returned.
@@ -156795,11 +160200,17 @@ declare module "sap/m/UploadCollection" {
     selected?: boolean;
   }
 
+  /**
+   * Event object of the UploadCollection#selectionChange event.
+   */
   export type UploadCollection$SelectionChangeEvent = Event<
     UploadCollection$SelectionChangeEventParameters,
     UploadCollection
   >;
 
+  /**
+   * Parameters of the UploadCollection#typeMissmatch event.
+   */
   export interface UploadCollection$TypeMissmatchEventParameters {
     /**
      * A unique Id of the attached document. This parameter is deprecated since 1.28.0. Use the `files` parameter
@@ -156824,11 +160235,17 @@ declare module "sap/m/UploadCollection" {
     files?: object[];
   }
 
+  /**
+   * Event object of the UploadCollection#typeMissmatch event.
+   */
   export type UploadCollection$TypeMissmatchEvent = Event<
     UploadCollection$TypeMissmatchEventParameters,
     UploadCollection
   >;
 
+  /**
+   * Parameters of the UploadCollection#uploadComplete event.
+   */
   export interface UploadCollection$UploadCompleteEventParameters {
     /**
      * Ready state XHR. This parameter is deprecated since 1.28.0. Use the `files` parameter instead.
@@ -156862,11 +160279,17 @@ declare module "sap/m/UploadCollection" {
     files?: object[];
   }
 
+  /**
+   * Event object of the UploadCollection#uploadComplete event.
+   */
   export type UploadCollection$UploadCompleteEvent = Event<
     UploadCollection$UploadCompleteEventParameters,
     UploadCollection
   >;
 
+  /**
+   * Parameters of the UploadCollection#uploadTerminated event.
+   */
   export interface UploadCollection$UploadTerminatedEventParameters {
     /**
      * Specifies the name of the file of which the upload is to be terminated.
@@ -156881,6 +160304,9 @@ declare module "sap/m/UploadCollection" {
     getHeaderParameter?: Function;
   }
 
+  /**
+   * Event object of the UploadCollection#uploadTerminated event.
+   */
   export type UploadCollection$UploadTerminatedEvent = Event<
     UploadCollection$UploadTerminatedEventParameters,
     UploadCollection
@@ -157913,7 +161339,11 @@ declare module "sap/m/UploadCollectionItem" {
      */
     unbindStatuses(): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the UploadCollectionItem constructor.
+   *
+   * @deprecated (since 1.88)
+   */
   export interface $UploadCollectionItemSettings extends $ElementSettings {
     /**
      * Specifies the name of the user who uploaded the file.
@@ -158068,15 +161498,27 @@ declare module "sap/m/UploadCollectionItem" {
     deletePress?: (oEvent: Event) => void;
   }
 
+  /**
+   * Parameters of the UploadCollectionItem#deletePress event.
+   */
   export interface UploadCollectionItem$DeletePressEventParameters {}
 
+  /**
+   * Event object of the UploadCollectionItem#deletePress event.
+   */
   export type UploadCollectionItem$DeletePressEvent = Event<
     UploadCollectionItem$DeletePressEventParameters,
     UploadCollectionItem
   >;
 
+  /**
+   * Parameters of the UploadCollectionItem#press event.
+   */
   export interface UploadCollectionItem$PressEventParameters {}
 
+  /**
+   * Event object of the UploadCollectionItem#press event.
+   */
   export type UploadCollectionItem$PressEvent = Event<
     UploadCollectionItem$PressEventParameters,
     UploadCollectionItem
@@ -158213,7 +161655,11 @@ declare module "sap/m/UploadCollectionParameter" {
       sValue?: string
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the UploadCollectionParameter constructor.
+   *
+   * @deprecated (since 1.88)
+   */
   export interface $UploadCollectionParameterSettings extends $ElementSettings {
     /**
      * Specifies the name of the parameter.
@@ -158313,7 +161759,11 @@ declare module "sap/m/UploadCollectionToolbarPlaceholder" {
      */
     static getMetadata(): ElementMetadata;
   }
-
+  /**
+   * Describes the settings that can be provided to the UploadCollectionToolbarPlaceholder constructor.
+   *
+   * @deprecated (since 1.88)
+   */
   export interface $UploadCollectionToolbarPlaceholderSettings
     extends $ControlSettings {}
 }
@@ -158690,7 +162140,9 @@ declare module "sap/m/VariantItem" {
       bVisible?: boolean
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the VariantItem constructor.
+   */
   export interface $VariantItemSettings extends $ItemSettings {
     /**
      * Contains the information is the item is public or private.
@@ -159846,7 +163298,9 @@ declare module "sap/m/VariantManagement" {
       sTitleStyle?: TitleLevel | keyof typeof TitleLevel
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the VariantManagement constructor.
+   */
   export interface $VariantManagementSettings extends $ControlSettings {
     /**
      * Indicates that default of variants is supported
@@ -159976,13 +163430,22 @@ declare module "sap/m/VariantManagement" {
     select?: (oEvent: VariantManagement$SelectEvent) => void;
   }
 
+  /**
+   * Parameters of the VariantManagement#cancel event.
+   */
   export interface VariantManagement$CancelEventParameters {}
 
+  /**
+   * Event object of the VariantManagement#cancel event.
+   */
   export type VariantManagement$CancelEvent = Event<
     VariantManagement$CancelEventParameters,
     VariantManagement
   >;
 
+  /**
+   * Parameters of the VariantManagement#manage event.
+   */
   export interface VariantManagement$ManageEventParameters {
     /**
      * List of changed variants.
@@ -160017,18 +163480,30 @@ declare module "sap/m/VariantManagement" {
     contexts?: object[];
   }
 
+  /**
+   * Event object of the VariantManagement#manage event.
+   */
   export type VariantManagement$ManageEvent = Event<
     VariantManagement$ManageEventParameters,
     VariantManagement
   >;
 
+  /**
+   * Parameters of the VariantManagement#manageCancel event.
+   */
   export interface VariantManagement$ManageCancelEventParameters {}
 
+  /**
+   * Event object of the VariantManagement#manageCancel event.
+   */
   export type VariantManagement$ManageCancelEvent = Event<
     VariantManagement$ManageCancelEventParameters,
     VariantManagement
   >;
 
+  /**
+   * Parameters of the VariantManagement#save event.
+   */
   export interface VariantManagement$SaveEventParameters {
     /**
      * Variant title
@@ -160073,11 +163548,17 @@ declare module "sap/m/VariantManagement" {
     tile?: boolean;
   }
 
+  /**
+   * Event object of the VariantManagement#save event.
+   */
   export type VariantManagement$SaveEvent = Event<
     VariantManagement$SaveEventParameters,
     VariantManagement
   >;
 
+  /**
+   * Parameters of the VariantManagement#select event.
+   */
   export interface VariantManagement$SelectEventParameters {
     /**
      * Variant key
@@ -160085,6 +163566,9 @@ declare module "sap/m/VariantManagement" {
     key?: string;
   }
 
+  /**
+   * Event object of the VariantManagement#select event.
+   */
   export type VariantManagement$SelectEvent = Event<
     VariantManagement$SelectEventParameters,
     VariantManagement
@@ -160209,7 +163693,9 @@ declare module "sap/m/VBox" {
       sDirection?: FlexDirection | keyof typeof FlexDirection
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the VBox constructor.
+   */
   export interface $VBoxSettings extends $FlexBoxSettings {
     /**
      * Determines the direction of the layout of child elements.
@@ -160378,7 +163864,9 @@ declare module "sap/m/ViewSettingsCustomItem" {
       iValue: int
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the ViewSettingsCustomItem constructor.
+   */
   export interface $ViewSettingsCustomItemSettings
     extends $ViewSettingsItemSettings {
     /**
@@ -160612,7 +164100,9 @@ declare module "sap/m/ViewSettingsCustomTab" {
       sTitle?: string
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the ViewSettingsCustomTab constructor.
+   */
   export interface $ViewSettingsCustomTabSettings extends $ItemSettings {
     /**
      * Custom tab button icon
@@ -160928,7 +164418,9 @@ declare module "sap/m/ViewSettingsFilterItem" {
      */
     unbindItems(): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the ViewSettingsFilterItem constructor.
+   */
   export interface $ViewSettingsFilterItemSettings
     extends $ViewSettingsItemSettings {
     /**
@@ -160952,8 +164444,14 @@ declare module "sap/m/ViewSettingsFilterItem" {
     filterDetailItemsAggregationChange?: (oEvent: Event) => void;
   }
 
+  /**
+   * Parameters of the ViewSettingsFilterItem#filterDetailItemsAggregationChange event.
+   */
   export interface ViewSettingsFilterItem$FilterDetailItemsAggregationChangeEventParameters {}
 
+  /**
+   * Event object of the ViewSettingsFilterItem#filterDetailItemsAggregationChange event.
+   */
   export type ViewSettingsFilterItem$FilterDetailItemsAggregationChangeEvent = Event<
     ViewSettingsFilterItem$FilterDetailItemsAggregationChangeEventParameters,
     ViewSettingsFilterItem
@@ -161184,7 +164682,9 @@ declare module "sap/m/ViewSettingsItem" {
       bWrapping?: boolean
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the ViewSettingsItem constructor.
+   */
   export interface $ViewSettingsItemSettings extends $ItemSettings {
     /**
      * Selected state of the item. If set to "true", the item will be displayed as selected in the view settings
@@ -161207,6 +164707,9 @@ declare module "sap/m/ViewSettingsItem" {
     ) => void;
   }
 
+  /**
+   * Parameters of the ViewSettingsItem#itemPropertyChanged event.
+   */
   export interface ViewSettingsItem$ItemPropertyChangedEventParameters {
     /**
      * Instance of the item that changed.
@@ -161224,6 +164727,9 @@ declare module "sap/m/ViewSettingsItem" {
     propertyValue?: any;
   }
 
+  /**
+   * Event object of the ViewSettingsItem#itemPropertyChanged event.
+   */
   export type ViewSettingsItem$ItemPropertyChangedEvent = Event<
     ViewSettingsItem$ItemPropertyChangedEventParameters,
     ViewSettingsItem
@@ -161736,7 +165242,9 @@ declare module "sap/m/WheelSlider" {
       sSelectedKey?: string
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the WheelSlider constructor.
+   */
   export interface $WheelSliderSettings extends $ControlSettings {
     /**
      * Defines the key of the currently selected value of the slider.
@@ -161779,20 +165287,35 @@ declare module "sap/m/WheelSlider" {
     selectedKeyChange?: (oEvent: WheelSlider$SelectedKeyChangeEvent) => void;
   }
 
+  /**
+   * Parameters of the WheelSlider#collapsed event.
+   */
   export interface WheelSlider$CollapsedEventParameters {}
 
+  /**
+   * Event object of the WheelSlider#collapsed event.
+   */
   export type WheelSlider$CollapsedEvent = Event<
     WheelSlider$CollapsedEventParameters,
     WheelSlider
   >;
 
+  /**
+   * Parameters of the WheelSlider#expanded event.
+   */
   export interface WheelSlider$ExpandedEventParameters {}
 
+  /**
+   * Event object of the WheelSlider#expanded event.
+   */
   export type WheelSlider$ExpandedEvent = Event<
     WheelSlider$ExpandedEventParameters,
     WheelSlider
   >;
 
+  /**
+   * Parameters of the WheelSlider#selectedKeyChange event.
+   */
   export interface WheelSlider$SelectedKeyChangeEventParameters {
     /**
      * The new selected key
@@ -161800,6 +165323,9 @@ declare module "sap/m/WheelSlider" {
     newKey?: string;
   }
 
+  /**
+   * Event object of the WheelSlider#selectedKeyChange event.
+   */
   export type WheelSlider$SelectedKeyChangeEvent = Event<
     WheelSlider$SelectedKeyChangeEventParameters,
     WheelSlider
@@ -162043,7 +165569,9 @@ declare module "sap/m/WheelSliderContainer" {
       sWidth: CSSSize
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the WheelSliderContainer constructor.
+   */
   export interface $WheelSliderContainerSettings extends $ControlSettings {
     /**
      * Defines the text of the picker label.
@@ -162825,7 +166353,9 @@ declare module "sap/m/Wizard" {
       oStep: WizardStep
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the Wizard constructor.
+   */
   export interface $WizardSettings extends $ControlSettings {
     /**
      * Determines the width of the Wizard.
@@ -162924,13 +166454,22 @@ declare module "sap/m/Wizard" {
     complete?: (oEvent: Event) => void;
   }
 
+  /**
+   * Parameters of the Wizard#complete event.
+   */
   export interface Wizard$CompleteEventParameters {}
 
+  /**
+   * Event object of the Wizard#complete event.
+   */
   export type Wizard$CompleteEvent = Event<
     Wizard$CompleteEventParameters,
     Wizard
   >;
 
+  /**
+   * Parameters of the Wizard#navigationChange event.
+   */
   export interface Wizard$NavigationChangeEventParameters {
     /**
      * The newly selected step.
@@ -162938,11 +166477,17 @@ declare module "sap/m/Wizard" {
     step?: WizardStep;
   }
 
+  /**
+   * Event object of the Wizard#navigationChange event.
+   */
   export type Wizard$NavigationChangeEvent = Event<
     Wizard$NavigationChangeEventParameters,
     Wizard
   >;
 
+  /**
+   * Parameters of the Wizard#stepActivate event.
+   */
   export interface Wizard$StepActivateEventParameters {
     /**
      * The index of the activated step as a parameter. One-based.
@@ -162950,6 +166495,9 @@ declare module "sap/m/Wizard" {
     index?: int;
   }
 
+  /**
+   * Event object of the Wizard#stepActivate event.
+   */
   export type Wizard$StepActivateEvent = Event<
     Wizard$StepActivateEventParameters,
     Wizard
@@ -163463,7 +167011,9 @@ declare module "sap/m/WizardStep" {
       bValidated?: boolean
     ): this;
   }
-
+  /**
+   * Describes the settings that can be provided to the WizardStep constructor.
+   */
   export interface $WizardStepSettings extends $ControlSettings {
     /**
      * Determines the title of the step. The title is visualized in the Wizard control.
@@ -163528,15 +167078,27 @@ declare module "sap/m/WizardStep" {
     activate?: (oEvent: Event) => void;
   }
 
+  /**
+   * Parameters of the WizardStep#activate event.
+   */
   export interface WizardStep$ActivateEventParameters {}
 
+  /**
+   * Event object of the WizardStep#activate event.
+   */
   export type WizardStep$ActivateEvent = Event<
     WizardStep$ActivateEventParameters,
     WizardStep
   >;
 
+  /**
+   * Parameters of the WizardStep#complete event.
+   */
   export interface WizardStep$CompleteEventParameters {}
 
+  /**
+   * Event object of the WizardStep#complete event.
+   */
   export type WizardStep$CompleteEvent = Event<
     WizardStep$CompleteEventParameters,
     WizardStep

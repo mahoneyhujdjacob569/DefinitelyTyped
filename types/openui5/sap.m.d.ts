@@ -1,4 +1,4 @@
-// For Library Version: 1.123.0
+// For Library Version: 1.124.0
 
 declare module "sap/f/library" {
   export interface IShellBar {
@@ -3219,6 +3219,83 @@ declare module "sap/m/library" {
     StartAndEnd = "StartAndEnd",
   }
   /**
+   * Colors to highlight certain UI elements.
+   *
+   * In contrast to the `ValueState`, the semantic meaning must be defined by the application.
+   *
+   * This enum is part of the 'sap/m/library' module export and must be accessed by the property 'TileInfoColor'.
+   * See:
+   * 	{@link fiori:/how-to-use-semantic-colors/ Semantic Colors}
+   *
+   * @since 1.124
+   */
+  export enum TileInfoColor {
+    /**
+     * SAP Brand Color
+     */
+    BrandColor = "BrandColor",
+    /**
+     * Critical Text Color
+     */
+    CriticalTextColor = "CriticalTextColor",
+    /**
+     * Indication Color 1
+     */
+    Indication1 = "Indication1",
+    /**
+     * Indication Color 10
+     */
+    Indication10 = "Indication10",
+    /**
+     * Indication Color 2
+     */
+    Indication2 = "Indication2",
+    /**
+     * Indication Color 3
+     */
+    Indication3 = "Indication3",
+    /**
+     * Indication Color 4
+     */
+    Indication4 = "Indication4",
+    /**
+     * Indication Color 5
+     */
+    Indication5 = "Indication5",
+    /**
+     * Indication Color 6
+     */
+    Indication6 = "Indication6",
+    /**
+     * Indication Color 7
+     */
+    Indication7 = "Indication7",
+    /**
+     * Indication Color 8
+     */
+    Indication8 = "Indication8",
+    /**
+     * Indication Color 9
+     */
+    Indication9 = "Indication9",
+    /**
+     * Information Background Color
+     */
+    InformationBackgroundColor = "InformationBackgroundColor",
+    /**
+     * Information Border Color
+     */
+    InformationBorderColor = "InformationBorderColor",
+    /**
+     * Warning Background Color
+     */
+    WarningBackground = "WarningBackground",
+    /**
+     * Warning Border Color
+     */
+    WarningBorderColor = "WarningBorderColor",
+  }
+  /**
    * Describes the behavior of tiles when displayed on a small-screened phone (374px wide and lower).
    *
    * This enum is part of the 'sap/m/library' module export and must be accessed by the property 'TileSizeBehavior'.
@@ -3365,6 +3442,8 @@ declare module "sap/m/library" {
     CloudFilePickerButtonPlaceholder = "CloudFilePickerButtonPlaceholder",
     /**
      * Placeholder for personalization settings button.
+     *
+     * @deprecated (since 1.124) - the concept has been discarded.
      */
     PersonalizationSettingsPlaceholder = "PersonalizationSettingsPlaceholder",
     /**
@@ -3373,6 +3452,8 @@ declare module "sap/m/library" {
     UploadButtonPlaceholder = "UploadButtonPlaceholder",
     /**
      * Placeholder for variant management.
+     *
+     * @deprecated (since 1.124) - the concept has been discarded.
      */
     VariantManagementPlaceholder = "VariantManagementPlaceholder",
   }
@@ -4131,7 +4212,8 @@ declare module "sap/m/ActionSelect" {
    * and additionally trigger some actions.
    *
    * @since 1.16
-   * @deprecated (since 1.111)
+   * @deprecated (since 1.111) - with no replacement. The control is no longer considered part of the Fiori
+   * concept.
    */
   export default class ActionSelect extends Select {
     /**
@@ -4235,7 +4317,8 @@ declare module "sap/m/ActionSelect" {
   /**
    * Describes the settings that can be provided to the ActionSelect constructor.
    *
-   * @deprecated (since 1.111)
+   * @deprecated (since 1.111) - with no replacement. The control is no longer considered part of the Fiori
+   * concept.
    */
   export interface $ActionSelectSettings extends $SelectSettings {
     /**
@@ -5255,6 +5338,10 @@ declare module "sap/m/ActionTile" {
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
+  import { Priority } from "sap/m/library";
+
+  import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
+
   /**
    * Used to create a customizable tile for your todos and situations within the new My Home in SAP S/4HANA
    * cloud
@@ -5269,9 +5356,6 @@ declare module "sap/m/ActionTile" {
      * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
      * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
      * of the syntax of the settings object.
-     *
-     * This class does not have its own settings, but all settings applicable to the base type {@link sap.m.GenericTile#constructor sap.m.GenericTile }
-     * can be used.
      */
     constructor(
       /**
@@ -5285,9 +5369,6 @@ declare module "sap/m/ActionTile" {
      * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
      * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
      * of the syntax of the settings object.
-     *
-     * This class does not have its own settings, but all settings applicable to the base type {@link sap.m.GenericTile#constructor sap.m.GenericTile }
-     * can be used.
      */
     constructor(
       /**
@@ -5331,13 +5412,164 @@ declare module "sap/m/ActionTile" {
      * @returns Metadata object describing this class
      */
     static getMetadata(): ElementMetadata;
+    /**
+     * Gets current value of property {@link #getEnableDynamicHeight enableDynamicHeight}.
+     *
+     * The height of the tile changes dynamically to accommodate the content inside it
+     *
+     * Default value is `false`.
+     *
+     * @experimental (since 1.124)
+     *
+     * @returns Value of property `enableDynamicHeight`
+     */
+    getEnableDynamicHeight(): boolean;
+    /**
+     * Gets current value of property {@link #getEnableIconFrame enableIconFrame}.
+     *
+     * Decides whether the headerImage should have a frame or not.
+     *
+     * Default value is `false`.
+     *
+     * @experimental (since 1.124)
+     *
+     * @returns Value of property `enableIconFrame`
+     */
+    getEnableIconFrame(): boolean;
+    /**
+     * Gets current value of property {@link #getPriority priority}.
+     *
+     * Adds a priority indicator for the Action Tile.
+     *
+     * Default value is `None`.
+     *
+     * @experimental (since 1.124)
+     *
+     * @returns Value of property `priority`
+     */
+    getPriority(): Priority | keyof typeof Priority;
+    /**
+     * Gets current value of property {@link #getPriorityText priorityText}.
+     *
+     * Sets the text inside the priority indicator for the Action Tile.
+     *
+     * @experimental (since 1.124)
+     *
+     * @returns Value of property `priorityText`
+     */
+    getPriorityText(): string;
+    /**
+     * Sets a new value for property {@link #getEnableDynamicHeight enableDynamicHeight}.
+     *
+     * The height of the tile changes dynamically to accommodate the content inside it
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `false`.
+     *
+     * @experimental (since 1.124)
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setEnableDynamicHeight(
+      /**
+       * New value for property `enableDynamicHeight`
+       */
+      bEnableDynamicHeight?: boolean
+    ): this;
+    /**
+     * Sets a new value for property {@link #getEnableIconFrame enableIconFrame}.
+     *
+     * Decides whether the headerImage should have a frame or not.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `false`.
+     *
+     * @experimental (since 1.124)
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setEnableIconFrame(
+      /**
+       * New value for property `enableIconFrame`
+       */
+      bEnableIconFrame?: boolean
+    ): this;
+    /**
+     * Sets a new value for property {@link #getPriority priority}.
+     *
+     * Adds a priority indicator for the Action Tile.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `None`.
+     *
+     * @experimental (since 1.124)
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setPriority(
+      /**
+       * New value for property `priority`
+       */
+      sPriority?: Priority | keyof typeof Priority
+    ): this;
+    /**
+     * Sets a new value for property {@link #getPriorityText priorityText}.
+     *
+     * Sets the text inside the priority indicator for the Action Tile.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * @experimental (since 1.124)
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setPriorityText(
+      /**
+       * New value for property `priorityText`
+       */
+      sPriorityText?: string
+    ): this;
   }
   /**
    * Describes the settings that can be provided to the ActionTile constructor.
    *
    * @experimental (since 1.122)
    */
-  export interface $ActionTileSettings extends $GenericTileSettings {}
+  export interface $ActionTileSettings extends $GenericTileSettings {
+    /**
+     * The height of the tile changes dynamically to accommodate the content inside it
+     *
+     * @experimental (since 1.124)
+     */
+    enableDynamicHeight?: boolean | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * Decides whether the headerImage should have a frame or not.
+     *
+     * @experimental (since 1.124)
+     */
+    enableIconFrame?: boolean | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * Adds a priority indicator for the Action Tile.
+     *
+     * @experimental (since 1.124)
+     */
+    priority?:
+      | (Priority | keyof typeof Priority)
+      | PropertyBindingInfo
+      | `{${string}}`;
+
+    /**
+     * Sets the text inside the priority indicator for the Action Tile.
+     *
+     * @experimental (since 1.124)
+     */
+    priorityText?: string | PropertyBindingInfo;
+  }
 }
 
 declare module "sap/m/ActionTileContent" {
@@ -8545,7 +8777,8 @@ declare module "sap/m/Breadcrumbs" {
       IBreadcrumbs,
       IOverflowToolbarContent,
       IShrinkable,
-      /* was: sap.m.IToolbarInteractiveControl */ Object {
+      /* was: sap.m.IToolbarInteractiveControl */ Object
+  {
     __implements__sap_m_IBreadcrumbs: boolean;
     __implements__sap_m_IOverflowToolbarContent: boolean;
     __implements__sap_ui_core_IShrinkable: boolean;
@@ -10015,7 +10248,8 @@ declare module "sap/m/Button" {
     implements
       IFormContent,
       IAccessKeySupport,
-      /* was: sap.m.IToolbarInteractiveControl */ Object {
+      /* was: sap.m.IToolbarInteractiveControl */ Object
+  {
     __implements__sap_ui_core_IFormContent: boolean;
     __implements__sap_ui_core_IAccessKeySupport: boolean;
     __implements__sap_m_IToolbarInteractiveControl: boolean;
@@ -12248,7 +12482,8 @@ declare module "sap/m/CheckBox" {
       IFormContent,
       ISemanticFormContent,
       IAccessKeySupport,
-      /* was: sap.m.IToolbarInteractiveControl */ Object {
+      /* was: sap.m.IToolbarInteractiveControl */ Object
+  {
     __implements__sap_ui_core_IFormContent: boolean;
     __implements__sap_ui_core_ISemanticFormContent: boolean;
     __implements__sap_ui_core_IAccessKeySupport: boolean;
@@ -15259,7 +15494,8 @@ declare module "sap/m/ColumnListItem" {
    */
   export default class ColumnListItem
     extends ListItemBase
-    implements ITableItem {
+    implements ITableItem
+  {
     __implements__sap_m_ITableItem: boolean;
     /**
      * Constructor for a new ColumnListItem.
@@ -15602,7 +15838,8 @@ declare module "sap/m/ComboBox" {
    */
   export default class ComboBox
     extends ComboBoxBase
-    implements /* was: sap.m.IToolbarInteractiveControl */ Object {
+    implements /* was: sap.m.IToolbarInteractiveControl */ Object
+  {
     __implements__sap_m_IToolbarInteractiveControl: boolean;
     /**
      * Constructor for a new ComboBox.
@@ -20060,7 +20297,8 @@ declare module "sap/m/DateTimeInput" {
    */
   export default class DateTimeInput
     extends Control
-    implements /* was: sap.m.IToolbarInteractiveControl */ Object {
+    implements /* was: sap.m.IToolbarInteractiveControl */ Object
+  {
     __implements__sap_m_IToolbarInteractiveControl: boolean;
     /**
      * Constructor for a new DateTimeInput.
@@ -31969,7 +32207,8 @@ declare module "sap/m/GenericTag" {
     extends Control
     implements
       IOverflowToolbarContent,
-      /* was: sap.m.IToolbarInteractiveControl */ Object {
+      /* was: sap.m.IToolbarInteractiveControl */ Object
+  {
     __implements__sap_m_IOverflowToolbarContent: boolean;
     __implements__sap_m_IToolbarInteractiveControl: boolean;
     /**
@@ -32390,6 +32629,8 @@ declare module "sap/m/GenericTile" {
 
   import { URI, CSSSize } from "sap/ui/core/library";
 
+  import TileInfo from "sap/m/TileInfo";
+
   import {
     FrameType,
     GenericTileMode,
@@ -32576,6 +32817,22 @@ declare module "sap/m/GenericTile" {
       oBindingInfo: AggregationBindingInfo
     ): this;
     /**
+     * Binds aggregation {@link #getBadge badge} to model data.
+     *
+     * See {@link sap.ui.base.ManagedObject#bindAggregation ManagedObject.bindAggregation} for a detailed description
+     * of the possible properties of `oBindingInfo`.
+     *
+     * @experimental (since 1.124)
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    bindBadge(
+      /**
+       * The binding information
+       */
+      oBindingInfo: AggregationBindingInfo
+    ): this;
+    /**
      * Binds aggregation {@link #getTileContent tileContent} to model data.
      *
      * See {@link sap.ui.base.ManagedObject#bindAggregation ManagedObject.bindAggregation} for a detailed description
@@ -32598,6 +32855,14 @@ declare module "sap/m/GenericTile" {
      * @returns Reference to `this` in order to allow method chaining
      */
     destroyActionButtons(): this;
+    /**
+     * Destroys the badge in the aggregation {@link #getBadge badge}.
+     *
+     * @experimental (since 1.124)
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    destroyBadge(): this;
     /**
      * Destroys the icon in the aggregation {@link #getIcon icon}.
      *
@@ -32734,6 +32999,14 @@ declare module "sap/m/GenericTile" {
      * @returns Value of property `backgroundImage`
      */
     getBackgroundImage(): URI;
+    /**
+     * Gets content of aggregation {@link #getBadge badge}.
+     *
+     * A badge that is attached to the GenericTile.
+     *
+     * @experimental (since 1.124)
+     */
+    getBadge(): TileInfo;
     /**
      * Provides an interface to the tile's layout information consistent in all modes and content densities.
      *
@@ -33329,6 +33602,19 @@ declare module "sap/m/GenericTile" {
       sBackgroundImage?: URI
     ): this;
     /**
+     * Sets the aggregated {@link #getBadge badge}.
+     *
+     * @experimental (since 1.124)
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setBadge(
+      /**
+       * The badge to set
+       */
+      oBadge: TileInfo
+    ): this;
+    /**
      * Sets a new value for property {@link #getDropAreaOffset dropAreaOffset}.
      *
      * Sets the offset for the Drop Area associated with a Generic Tile. The offset is applied uniformly to
@@ -33800,6 +34086,14 @@ declare module "sap/m/GenericTile" {
      */
     unbindActionButtons(): this;
     /**
+     * Unbinds aggregation {@link #getBadge badge} from model data.
+     *
+     * @experimental (since 1.124)
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    unbindBadge(): this;
+    /**
      * Unbinds aggregation {@link #getTileContent tileContent} from model data.
      *
      *
@@ -34084,6 +34378,13 @@ declare module "sap/m/GenericTile" {
     actionButtons?: Button[] | Button | AggregationBindingInfo | `{${string}}`;
 
     /**
+     * A badge that is attached to the GenericTile.
+     *
+     * @experimental (since 1.124)
+     */
+    badge?: TileInfo;
+
+    /**
      * The event is triggered when the user presses the tile.
      */
     press?: (oEvent: GenericTile$PressEvent) => void;
@@ -34144,7 +34445,8 @@ declare module "sap/m/GroupHeaderListItem" {
    */
   export default class GroupHeaderListItem
     extends ListItemBase
-    implements ITableItem {
+    implements ITableItem
+  {
     __implements__sap_m_ITableItem: boolean;
     /**
      * Constructor for a new GroupHeaderListItem.
@@ -34752,7 +35054,8 @@ declare module "sap/m/HeaderContainer" {
    */
   export default class HeaderContainer
     extends Control
-    implements ObjectHeaderContainer {
+    implements ObjectHeaderContainer
+  {
     __implements__sap_m_ObjectHeaderContainer: boolean;
     /**
      * Constructor for the new HeaderContainer control.
@@ -35043,6 +35346,19 @@ declare module "sap/m/HeaderContainer" {
      */
     getShowOverflowItem(): boolean;
     /**
+     * Gets current value of property {@link #getSnapToRow snapToRow}.
+     *
+     * The height of all the items is stretched to match the largest item in the row within the HeaderContainer.
+     *
+     * If set to `true`, the items are going to get stretched.
+     *
+     * Default value is `false`.
+     *
+     *
+     * @returns Value of property `snapToRow`
+     */
+    getSnapToRow(): boolean;
+    /**
      * Gets current value of property {@link #getWidth width}.
      *
      * The width of the whole HeaderContainer. If not specified, it is rendered as '100%' in horizontal orientation
@@ -35293,6 +35609,26 @@ declare module "sap/m/HeaderContainer" {
       bShowOverflowItem?: boolean
     ): this;
     /**
+     * Sets a new value for property {@link #getSnapToRow snapToRow}.
+     *
+     * The height of all the items is stretched to match the largest item in the row within the HeaderContainer.
+     *
+     * If set to `true`, the items are going to get stretched.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `false`.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setSnapToRow(
+      /**
+       * New value for property `snapToRow`
+       */
+      bSnapToRow?: boolean
+    ): this;
+    /**
      * Sets a new value for property {@link #getWidth width}.
      *
      * The width of the whole HeaderContainer. If not specified, it is rendered as '100%' in horizontal orientation
@@ -35378,6 +35714,13 @@ declare module "sap/m/HeaderContainer" {
      * @experimental (since 1.99)
      */
     gridLayout?: boolean | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * The height of all the items is stretched to match the largest item in the row within the HeaderContainer.
+     *
+     * If set to `true`, the items are going to get stretched.
+     */
+    snapToRow?: boolean | PropertyBindingInfo | `{${string}}`;
 
     /**
      * Content to add to HeaderContainer.
@@ -35485,7 +35828,8 @@ declare module "sap/m/IconTabBar" {
    */
   export default class IconTabBar
     extends Control
-    implements ObjectHeaderContainer, IDynamicPageStickyContent {
+    implements ObjectHeaderContainer, IDynamicPageStickyContent
+  {
     __implements__sap_m_ObjectHeaderContainer: boolean;
     __implements__sap_f_IDynamicPageStickyContent: boolean;
     /**
@@ -36637,7 +36981,8 @@ declare module "sap/m/IconTabFilter" {
    */
   export default class IconTabFilter
     extends Item
-    implements IconTab, PopupInterface, IBadge {
+    implements IconTab, PopupInterface, IBadge
+  {
     __implements__sap_m_IconTab: boolean;
     __implements__sap_ui_core_PopupInterface: boolean;
     __implements__sap_m_IBadge: boolean;
@@ -41317,7 +41662,8 @@ declare module "sap/m/Input" {
     extends InputBase
     implements
       IAccessKeySupport,
-      /* was: sap.m.IToolbarInteractiveControl */ Object {
+      /* was: sap.m.IToolbarInteractiveControl */ Object
+  {
     __implements__sap_ui_core_IAccessKeySupport: boolean;
     __implements__sap_m_IToolbarInteractiveControl: boolean;
     /**
@@ -43743,7 +44089,8 @@ declare module "sap/m/InputBase" {
    */
   export default class InputBase
     extends Control
-    implements IFormContent, ISemanticFormContent {
+    implements IFormContent, ISemanticFormContent
+  {
     __implements__sap_ui_core_IFormContent: boolean;
     __implements__sap_ui_core_ISemanticFormContent: boolean;
     /**
@@ -46010,7 +46357,8 @@ declare module "sap/m/Label" {
       IShrinkable,
       IAccessKeySupport,
       IOverflowToolbarContent,
-      /* was: sap.m.IToolbarInteractiveControl */ Object {
+      /* was: sap.m.IToolbarInteractiveControl */ Object
+  {
     __implements__sap_ui_core_Label: boolean;
     __implements__sap_ui_core_IShrinkable: boolean;
     __implements__sap_ui_core_IAccessKeySupport: boolean;
@@ -47106,7 +47454,8 @@ declare module "sap/m/Link" {
       ISemanticFormContent,
       ITitleContent,
       IAccessKeySupport,
-      /* was: sap.m.IToolbarInteractiveControl */ Object {
+      /* was: sap.m.IToolbarInteractiveControl */ Object
+  {
     __implements__sap_ui_core_IShrinkable: boolean;
     __implements__sap_ui_core_IFormContent: boolean;
     __implements__sap_ui_core_ISemanticFormContent: boolean;
@@ -53359,7 +53708,8 @@ declare module "sap/m/MenuButton" {
    */
   export default class MenuButton
     extends Control
-    implements /* was: sap.m.IToolbarInteractiveControl */ Object {
+    implements /* was: sap.m.IToolbarInteractiveControl */ Object
+  {
     __implements__sap_m_IToolbarInteractiveControl: boolean;
     /**
      * Constructor for a new MenuButton.
@@ -54866,6 +55216,8 @@ declare module "sap/m/MenuItem" {
 declare module "sap/m/MessageBox" {
   import { TextDirection, CSSSize } from "sap/ui/core/library";
 
+  import UI5Element from "sap/ui/core/Element";
+
   /**
    * Provides easier methods to create sap.m.Dialog with type sap.m.DialogType.Message, such as standard alerts,
    * confirmation dialogs, or arbitrary message dialogs.
@@ -54941,7 +55293,8 @@ declare module "sap/m/MessageBox" {
      *     actions: sap.m.MessageBox.Action.OK,                 // default
      *     emphasizedAction: sap.m.MessageBox.Action.OK,        // default
      *     initialFocus: null,                                  // default
-     *     textDirection: sap.ui.core.TextDirection.Inherit     // default
+     *     textDirection: sap.ui.core.TextDirection.Inherit,    // default
+     *     dependentOn: null                                    // default
      * });
      * ```
      *
@@ -55043,6 +55396,10 @@ declare module "sap/m/MessageBox" {
          * occurs.
          */
         closeOnNavigation?: boolean;
+        /**
+         * Added since version 1.124.0. Specifies an element to which the dialog will be added as a dependent.
+         */
+        dependentOn?: UI5Element;
       }
     ): void;
     /**
@@ -55061,7 +55418,8 @@ declare module "sap/m/MessageBox" {
      *                sap.m.MessageBox.Action.CANCEL ],         // default
      *     emphasizedAction: sap.m.MessageBox.Action.OK,        // default
      *     initialFocus: null,                                  // default
-     *     textDirection: sap.ui.core.TextDirection.Inherit     // default
+     *     textDirection: sap.ui.core.TextDirection.Inherit,    // default
+     *     dependentOn: null                                    // default
      * });
      * ```
      *
@@ -55164,6 +55522,10 @@ declare module "sap/m/MessageBox" {
          * occurs.
          */
         closeOnNavigation?: boolean;
+        /**
+         * Added since version 1.124.0. Specifies an element to which the dialog will be added as a dependent.
+         */
+        dependentOn?: UI5Element;
       }
     ): void;
     /**
@@ -55180,7 +55542,8 @@ declare module "sap/m/MessageBox" {
      *     actions: sap.m.MessageBox.Action.CLOSE,              // default
      *     emphasizedAction: null,                              // default
      *     initialFocus: null,                                  // default
-     *     textDirection: sap.ui.core.TextDirection.Inherit     // default
+     *     textDirection: sap.ui.core.TextDirection.Inherit,    // default
+     *     dependentOn: null                                    // default
      * });
      * ```
      *
@@ -55280,6 +55643,10 @@ declare module "sap/m/MessageBox" {
          * occurs.
          */
         closeOnNavigation?: boolean;
+        /**
+         * Added since version 1.124.0. Specifies an element to which the dialog will be added as a dependent.
+         */
+        dependentOn?: UI5Element;
       }
     ): void;
     /**
@@ -55296,7 +55663,8 @@ declare module "sap/m/MessageBox" {
      *     actions: sap.m.MessageBox.Action.OK,                 // default
      *     emphasizedAction: sap.m.MessageBox.Action.OK,        // default
      *     initialFocus: null,                                  // default
-     *     textDirection: sap.ui.core.TextDirection.Inherit     // default
+     *     textDirection: sap.ui.core.TextDirection.Inherit,    // default
+     *     dependentOn: null                                    // default
      * });
      * ```
      *
@@ -55394,6 +55762,10 @@ declare module "sap/m/MessageBox" {
          * occurs.
          */
         closeOnNavigation?: boolean;
+        /**
+         * Added since version 1.124.0. Specifies an element to which the dialog will be added as a dependent.
+         */
+        dependentOn?: UI5Element;
       }
     ): void;
     /**
@@ -55414,7 +55786,8 @@ declare module "sap/m/MessageBox" {
      *     onClose: null,                                       // default
      *     styleClass: "",                                      // default
      *     initialFocus: null,                                  // default
-     *     textDirection: sap.ui.core.TextDirection.Inherit     // default
+     *     textDirection: sap.ui.core.TextDirection.Inherit,    // default
+     *     dependentOn: null                                    // default
      * });
      * ```
      *
@@ -55521,6 +55894,10 @@ declare module "sap/m/MessageBox" {
          * occurs.
          */
         closeOnNavigation?: boolean;
+        /**
+         * Added since version 1.124.0. Specifies an element to which the dialog will be added as a dependent.
+         */
+        dependentOn?: UI5Element;
       }
     ): void;
     /**
@@ -55537,7 +55914,8 @@ declare module "sap/m/MessageBox" {
      *     actions: sap.m.MessageBox.Action.OK,                 // default
      *     emphasizedAction: sap.m.MessageBox.Action.OK,        // default
      *     initialFocus: null,                                  // default
-     *     textDirection: sap.ui.core.TextDirection.Inherit     // default
+     *     textDirection: sap.ui.core.TextDirection.Inherit,    // default
+     *     dependentOn: null                                    // default
      * });
      * ```
      *
@@ -55635,6 +56013,10 @@ declare module "sap/m/MessageBox" {
          * occurs.
          */
         closeOnNavigation?: boolean;
+        /**
+         * Added since version 1.124.0. Specifies an element to which the dialog will be added as a dependent.
+         */
+        dependentOn?: UI5Element;
       }
     ): void;
     /**
@@ -55651,7 +56033,8 @@ declare module "sap/m/MessageBox" {
      *     actions: sap.m.MessageBox.Action.OK,                 // default
      *     emphasizedAction: sap.m.MessageBox.Action.OK,        // default
      *     initialFocus: null,                                  // default
-     *     textDirection: sap.ui.core.TextDirection.Inherit     // default
+     *     textDirection: sap.ui.core.TextDirection.Inherit,    // default
+     *     dependentOn: null                                    // default
      * });
      * ```
      *
@@ -55749,6 +56132,10 @@ declare module "sap/m/MessageBox" {
          * occurs.
          */
         closeOnNavigation?: boolean;
+        /**
+         * Added since version 1.124.0. Specifies an element to which the dialog will be added as a dependent.
+         */
+        dependentOn?: UI5Element;
       }
     ): void;
   }
@@ -61101,7 +61488,7 @@ declare module "sap/m/MultiInput" {
      * Close multi-line MultiInput in multi-line mode
      *
      * @since 1.28
-     * @deprecated (since 1.58)
+     * @deprecated (since 1.58) - replaced by N-more/N-items labels.
      */
     closeMultiLine(): void;
     /**
@@ -61386,7 +61773,7 @@ declare module "sap/m/MultiInput" {
      * Expand multi-line MultiInput in multi-line mode
      *
      * @since 1.28
-     * @deprecated (since 1.58)
+     * @deprecated (since 1.58) - replaced by N-more/N-items labels.
      */
     openMultiLine(): void;
     /**
@@ -61668,7 +62055,8 @@ declare module "sap/m/NavContainer" {
    */
   export default class NavContainer
     extends Control
-    implements IPlaceholderSupport {
+    implements IPlaceholderSupport
+  {
     __implements__sap_ui_core_IPlaceholderSupport: boolean;
     /**
      * Constructor for a new `NavContainer`.
@@ -70928,7 +71316,8 @@ declare module "sap/m/ObjectStatus" {
    */
   export default class ObjectStatus
     extends Control
-    implements IFormContent, ISemanticFormContent {
+    implements IFormContent, ISemanticFormContent
+  {
     __implements__sap_ui_core_IFormContent: boolean;
     __implements__sap_ui_core_ISemanticFormContent: boolean;
     /**
@@ -71640,7 +72029,8 @@ declare module "sap/m/OverflowToolbar" {
    */
   export default class OverflowToolbar
     extends Toolbar
-    implements Toolbar1, IBar {
+    implements Toolbar1, IBar
+  {
     __implements__sap_ui_core_Toolbar: boolean;
     __implements__sap_m_IBar: boolean;
     /**
@@ -71809,7 +72199,8 @@ declare module "sap/m/OverflowToolbarButton" {
     implements
       IShellBar,
       IOverflowToolbarContent,
-      /* was: sap.m.IToolbarInteractiveControl */ Object {
+      /* was: sap.m.IToolbarInteractiveControl */ Object
+  {
     __implements__sap_f_IShellBar: boolean;
     __implements__sap_m_IOverflowToolbarContent: boolean;
     __implements__sap_m_IToolbarInteractiveControl: boolean;
@@ -72347,7 +72738,8 @@ declare module "sap/m/p13n/BasePanel" {
    */
   export default abstract class BasePanel
     extends Control
-    implements p13n.IContent {
+    implements p13n.IContent
+  {
     __implements__sap_m_p13n_IContent: boolean;
     /**
      * Constructor for a new `BasePanel`.
@@ -72709,7 +73101,8 @@ declare module "sap/m/p13n/Engine" {
    * @since 1.104
    */
   export default class Engine
-    /* was: sap.m.p13n.modules.AdaptationProvider */ extends Object {
+    extends /* was: sap.m.p13n.modules.AdaptationProvider */ Object
+  {
     /**
      * See:
      * 	{@link https://ui5.sap.com/#/topic/75c08fdebf784575947927e052712bab Personalization}
@@ -74704,7 +75097,7 @@ declare module "sap/m/P13nColumnsItem" {
    * Type for `columnsItems` aggregation in `P13nColumnsPanel` control.
    *
    * @since 1.26.0
-   * @deprecated (since 1.120)
+   * @deprecated (since 1.120) - replaced by the artifacts in {@link sap.m.p13n}.
    */
   export default class P13nColumnsItem extends Item {
     /**
@@ -74908,7 +75301,7 @@ declare module "sap/m/P13nColumnsItem" {
   /**
    * Describes the settings that can be provided to the P13nColumnsItem constructor.
    *
-   * @deprecated (since 1.120)
+   * @deprecated (since 1.120) - replaced by the artifacts in {@link sap.m.p13n}.
    */
   export interface $P13nColumnsItemSettings extends $ItemSettings {
     /**
@@ -75636,6 +76029,7 @@ declare module "sap/m/P13nConditionPanel" {
    * new Personalization dialog.
    *
    * @since 1.26.0
+   * @deprecated (since 1.124) - replaced by the artifacts in {@link sap.m.p13n}.
    * @experimental (since 1.26) - !!! THIS CONTROL IS ONLY FOR INTERNAL USE !!!
    */
   export default class P13nConditionPanel extends Control {
@@ -76246,6 +76640,7 @@ declare module "sap/m/P13nConditionPanel" {
   /**
    * Describes the settings that can be provided to the P13nConditionPanel constructor.
    *
+   * @deprecated (since 1.124) - replaced by the artifacts in {@link sap.m.p13n}.
    * @experimental (since 1.26) - !!! THIS CONTROL IS ONLY FOR INTERNAL USE !!!
    */
   export interface $P13nConditionPanelSettings extends $ControlSettings {
@@ -76996,7 +77391,7 @@ declare module "sap/m/P13nDimMeasureItem" {
    * Type for `columnsItems` aggregation in `P13nDimMeasurePanel` control.
    *
    * @since 1.34.0
-   * @deprecated (since 1.120)
+   * @deprecated (since 1.120) - replaced by the artifacts in {@link sap.m.p13n}.
    */
   export default class P13nDimMeasureItem extends Item {
     /**
@@ -77173,7 +77568,7 @@ declare module "sap/m/P13nDimMeasureItem" {
   /**
    * Describes the settings that can be provided to the P13nDimMeasureItem constructor.
    *
-   * @deprecated (since 1.120)
+   * @deprecated (since 1.120) - replaced by the artifacts in {@link sap.m.p13n}.
    */
   export interface $P13nDimMeasureItemSettings extends $ItemSettings {
     /**
@@ -77221,7 +77616,7 @@ declare module "sap/m/P13nDimMeasurePanel" {
    * the order and roles of dimensions and measures for table personalization.
    *
    * @since 1.34.0
-   * @deprecated (since 1.120)
+   * @deprecated (since 1.120) - replaced by the artifacts in {@link sap.m.p13n}.
    */
   export default class P13nDimMeasurePanel extends P13nPanel {
     /**
@@ -77667,7 +78062,7 @@ declare module "sap/m/P13nDimMeasurePanel" {
   /**
    * Describes the settings that can be provided to the P13nDimMeasurePanel constructor.
    *
-   * @deprecated (since 1.120)
+   * @deprecated (since 1.120) - replaced by the artifacts in {@link sap.m.p13n}.
    */
   export interface $P13nDimMeasurePanelSettings extends $P13nPanelSettings {
     /**
@@ -77747,6 +78142,7 @@ declare module "sap/m/P13nFilterItem" {
    * Type for `filterItems` aggregation in P13nFilterPanel control.
    *
    * @since 1.26.0
+   * @deprecated (since 1.124) - replaced by the artifacts in {@link sap.m.p13n}.
    */
   export default class P13nFilterItem extends Item {
     /**
@@ -77943,6 +78339,8 @@ declare module "sap/m/P13nFilterItem" {
   }
   /**
    * Describes the settings that can be provided to the P13nFilterItem constructor.
+   *
+   * @deprecated (since 1.124) - replaced by the artifacts in {@link sap.m.p13n}.
    */
   export interface $P13nFilterItemSettings extends $ItemSettings {
     /**
@@ -77994,6 +78392,7 @@ declare module "sap/m/P13nFilterPanel" {
    * The P13nFilterPanel control is used to define filter-specific settings for table personalization.
    *
    * @since 1.26.0
+   * @deprecated (since 1.124) - replaced by the artifacts in {@link sap.m.p13n}.
    */
   export default class P13nFilterPanel extends P13nPanel {
     /**
@@ -78746,7 +79145,9 @@ declare module "sap/m/P13nFilterPanel" {
      */
     validateConditions(): boolean;
   }
-
+  /**
+   * @deprecated (since 1.124) - replaced by the artifacts in {@link sap.m.p13n}.
+   */
   export type FilterConditionOperations = {
     exclude: undefined | boolean;
 
@@ -78767,6 +79168,8 @@ declare module "sap/m/P13nFilterPanel" {
 
   /**
    * Describes the settings that can be provided to the P13nFilterPanel constructor.
+   *
+   * @deprecated (since 1.124) - replaced by the artifacts in {@link sap.m.p13n}.
    */
   export interface $P13nFilterPanelSettings extends $P13nPanelSettings {
     /**
@@ -78924,7 +79327,7 @@ declare module "sap/m/P13nGroupItem" {
    * Type for `groupItems` aggregation in P13nGroupPanel control.
    *
    * @since 1.28.0
-   * @deprecated (since 1.120)
+   * @deprecated (since 1.120) - replaced by the artifacts in {@link sap.m.p13n}.
    */
   export default class P13nGroupItem extends Item {
     /**
@@ -79072,7 +79475,7 @@ declare module "sap/m/P13nGroupItem" {
   /**
    * Describes the settings that can be provided to the P13nGroupItem constructor.
    *
-   * @deprecated (since 1.120)
+   * @deprecated (since 1.120) - replaced by the artifacts in {@link sap.m.p13n}.
    */
   export interface $P13nGroupItemSettings extends $ItemSettings {
     /**
@@ -79730,6 +80133,7 @@ declare module "sap/m/P13nItem" {
    * Base type for `items` aggregation in `P13nPanel` control.
    *
    * @since 1.26.0
+   * @deprecated (since 1.124) - replaced by the artifacts in {@link sap.m.p13n}.
    */
   export default class P13nItem extends UI5Element {
     /**
@@ -80338,6 +80742,8 @@ declare module "sap/m/P13nItem" {
   }
   /**
    * Describes the settings that can be provided to the P13nItem constructor.
+   *
+   * @deprecated (since 1.124) - replaced by the artifacts in {@link sap.m.p13n}.
    */
   export interface $P13nItemSettings extends $ElementSettings {
     /**
@@ -80490,10 +80896,12 @@ declare module "sap/m/P13nPanel" {
    * An abstract base type for `panels` aggregation in `P13nDialog` control.
    *
    * @since 1.26.0
+   * @deprecated (since 1.124) - replaced by the artifacts in {@link sap.m.p13n}.
    */
   export default abstract class P13nPanel
     extends Control
-    implements p13n.IContent {
+    implements p13n.IContent
+  {
     __implements__sap_m_p13n_IContent: boolean;
     /**
      * Constructor for a new P13nPanel.
@@ -80965,6 +81373,8 @@ declare module "sap/m/P13nPanel" {
   }
   /**
    * Describes the settings that can be provided to the P13nPanel constructor.
+   *
+   * @deprecated (since 1.124) - replaced by the artifacts in {@link sap.m.p13n}.
    */
   export interface $P13nPanelSettings extends $ControlSettings {
     /**
@@ -81043,7 +81453,7 @@ declare module "sap/m/P13nSortItem" {
    * Type for `sortItems` aggregation in P13nSortPanel control.
    *
    * @since 1.26.0
-   * @deprecated (since 1.120)
+   * @deprecated (since 1.120) - replaced by the artifacts in {@link sap.m.p13n}.
    */
   export default class P13nSortItem extends Item {
     /**
@@ -81162,7 +81572,7 @@ declare module "sap/m/P13nSortItem" {
   /**
    * Describes the settings that can be provided to the P13nSortItem constructor.
    *
-   * @deprecated (since 1.120)
+   * @deprecated (since 1.120) - replaced by the artifacts in {@link sap.m.p13n}.
    */
   export interface $P13nSortItemSettings extends $ItemSettings {
     /**
@@ -85106,7 +85516,7 @@ declare module "sap/m/PDFViewer" {
      * property displayType is overridden. In this case, the user would need to download the PDF to view its
      * content.
      *
-     * Default value is `true`.
+     * Default value is `false`.
      *
      *
      * @returns Value of property `isTrustedSource`
@@ -85344,7 +85754,7 @@ declare module "sap/m/PDFViewer" {
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
-     * Default value is `true`.
+     * Default value is `false`.
      *
      *
      * @returns Reference to `this` in order to allow method chaining
@@ -90728,14 +91138,16 @@ declare module "sap/m/plugins/CellSelector" {
    * The `CellSelector` plugin enables cell selection inside the table when it is added as a dependent to
    * the control. It allows the user to individually select a cell block.
    *
-   * The `CellSelector` plugin currently does not offer touch support.
+   * Currently, the `CellSelector` plugin does not offer touch support.
    *
-   * The `CellSelector` plugin cannot be used if the following applies:
+   * The `CellSelector` plugin can be used with the {@link sap.ui.table.Table} and {@link sap.m.Table} unless
+   * the following applies:
    * 	 - Drag for rows is active
-   * 	 - The target control is not a {@link sap.ui.table.Table}
-   * 	 - If used in combination with {@link sap.ui.table.Table#cellClick} If used in combination with
-   *     the following selection behavior: `sap.ui.table.SelectionBehavior.RowOnly` and `sap.ui.table.SelectionBehavior.Row`
+   * 	 - If used in combination with {@link sap.ui.table.Table#cellClick} or {@link sap.m.Table#itemPress }
    *
+   * 	 - If the `sap.ui.table.SelectionBehavior.RowOnly` or `sap.ui.table.SelectionBehavior.Row` selection
+   *     behavior is used in the `sap.ui.table.Table`
+   * 	 - If the `sap.m.ListType.SingleSelectMaster` mode is used in the `sap.m.Table`
    *
    * When the `CellSelector` is used in combination with the {@link sap.ui.mdc.Table}, modifying the following
    * settings on the {@link sap.ui.mdc.Table} may lead to problems:
@@ -90744,7 +91156,6 @@ declare module "sap/m/plugins/CellSelector" {
    * 	 - changing {@link sap.ui.mdc.Table#getSelectionMode selectionMode} to something else than `Multi`
    *
    * @since 1.119
-   * @experimental (since 1.119) - This class is experimental. The API might be changed in the future.
    */
   export default class CellSelector extends UI5Element {
     /**
@@ -90836,7 +91247,7 @@ declare module "sap/m/plugins/CellSelector" {
     /**
      * Gets current value of property {@link #getRangeLimit rangeLimit}.
      *
-     * For the {@link sap.ui.table.Table} control, defines the number of row contexts that needs to be retrived
+     * Defines the number of row contexts for the {@link sap.ui.table.Table} control that need to be retrieved
      * from the binding when the range selection (e.g. enhancing the cell selection block to cover all rows
      * of a column) is triggered by the user. This helps to make the contexts already available for the user
      * actions after the cell selection (e.g. copy to clipboard). This property accepts positive integer values.
@@ -90853,6 +91264,34 @@ declare module "sap/m/plugins/CellSelector" {
      * @returns Value of property `rangeLimit`
      */
     getRangeLimit(): int;
+    /**
+     * Returns the selected cells separated into selected rows and columns.
+     *
+     * Example: If the cells from (0, 0) to (2, 4) are selected, this method will return the following object:
+     *
+     * ```javascript
+     *
+     * 	{
+     * 		rows: [Row0_Context, Row1_Context, Row2_Context],
+     * 		columns: [Column0, Column1, Column2, Column3, Column4]
+     * 	}
+     * ```
+     *
+     *
+     * **Note:** The content of the `rows` and `columns` depends on the owner control. The type of the column
+     * that is returned depends on the table type for which the plugin is used (for example, `sap.ui.table.Column`
+     * for `sap.ui.table.Table`).
+     *
+     * @since 1.124
+     *
+     * @returns An object containing the selected cells separated into rows and columns
+     */
+    getSelection(
+      /**
+       * Ignores group headers from selection
+       */
+      bIgnore: boolean
+    ): Selection;
     /**
      * Remove the current selection block.
      */
@@ -90878,7 +91317,7 @@ declare module "sap/m/plugins/CellSelector" {
     /**
      * Sets a new value for property {@link #getRangeLimit rangeLimit}.
      *
-     * For the {@link sap.ui.table.Table} control, defines the number of row contexts that needs to be retrived
+     * Defines the number of row contexts for the {@link sap.ui.table.Table} control that need to be retrieved
      * from the binding when the range selection (e.g. enhancing the cell selection block to cover all rows
      * of a column) is triggered by the user. This helps to make the contexts already available for the user
      * actions after the cell selection (e.g. copy to clipboard). This property accepts positive integer values.
@@ -90922,12 +91361,10 @@ declare module "sap/m/plugins/CellSelector" {
 
   /**
    * Describes the settings that can be provided to the CellSelector constructor.
-   *
-   * @experimental (since 1.119) - This class is experimental. The API might be changed in the future.
    */
   export interface $CellSelectorSettings extends $ElementSettings {
     /**
-     * For the {@link sap.ui.table.Table} control, defines the number of row contexts that needs to be retrived
+     * Defines the number of row contexts for the {@link sap.ui.table.Table} control that need to be retrieved
      * from the binding when the range selection (e.g. enhancing the cell selection block to cover all rows
      * of a column) is triggered by the user. This helps to make the contexts already available for the user
      * actions after the cell selection (e.g. copy to clipboard). This property accepts positive integer values.
@@ -92809,6 +93246,2204 @@ declare module "sap/m/plugins/PasteProvider" {
   >;
 }
 
+declare module "sap/m/plugins/UploadSetwithTable" {
+  import { default as UI5Element, $ElementSettings } from "sap/ui/core/Element";
+
+  import { ID, URI } from "sap/ui/core/library";
+
+  import ActionsPlaceholder from "sap/m/upload/ActionsPlaceholder";
+
+  import Item from "sap/ui/core/Item";
+
+  import Context from "sap/ui/model/Context";
+
+  import FileUploader from "sap/ui/unified/FileUploader";
+
+  import UploaderHttpRequestMethod from "sap/m/upload/UploaderHttpRequestMethod";
+
+  import ElementMetadata from "sap/ui/core/ElementMetadata";
+
+  import IllustratedMessage from "sap/m/IllustratedMessage";
+
+  import UploadItemConfiguration from "sap/m/upload/UploadItemConfiguration";
+
+  import UploaderTableItem from "sap/m/upload/UploaderTableItem";
+
+  import FilePreviewDialog from "sap/m/upload/FilePreviewDialog";
+
+  import UploadItem from "sap/m/upload/UploadItem";
+
+  import {
+    PropertyBindingInfo,
+    AggregationBindingInfo,
+  } from "sap/ui/base/ManagedObject";
+
+  import Event from "sap/ui/base/Event";
+
+  import Control from "sap/ui/core/Control";
+
+  /**
+   * The `UploadSetwithTable` plugin enables uploading within a table when it is added as a dependent to the
+   * table control.
+   *  This plugin provides an Upload button to upload files from the local file system. To do so, the user
+   * of the plugin must place {@link sap.m.upload.ActionsPlaceholder Actions Placeholder} control at the desired
+   * table area and then associate the actions of the plugin with the placeholder.
+   *  The plugin provides the ability to upload files from the local system as well as from cloud file picker
+   * and includes other notable features such as validation, file preview, download.
+   *
+   *
+   *  The following controls support this plugin:
+   * 	 - {@link sap.ui.mdc.Table MDC Table}
+   * 	 - {@link sap.m.Table Responsive Table}
+   * 	 - {@link sap.m.GridTable Grid Table}
+   *
+   * Consider the following before using the plugin:
+   * 	 - It gets activated when it is added as a dependent to the table control. It gets deactivated when
+   *     it is removed from the table control or when the table control is destroyed.
+   * 	 - It fires onActivated and onDeactivated events when it is activated and deactivated, respectively.
+   *
+   * 	 - Configuring the rowConfiguration aggregation (type {@link sap.m.upload.UploadItemConfiguration UploadItemConfiguration})
+   *     of this plugin is mandatory to use the features such as file preview, download etc.
+   * 	 - It works only with the table control when the table is bound to the model to perform the operations
+   *     such as rename, download etc.
+   *
+   * @since 1.124
+   * @experimental (since 1.124)
+   */
+  export default class UploadSetwithTable extends UI5Element {
+    /**
+     * Constructor for a new UploadSetwithTable plugin.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor(
+      /**
+       * Initial settings for the new `UploadSetwithTable`
+       */
+      mSettings?: $UploadSetwithTableSettings
+    );
+    /**
+     * Constructor for a new UploadSetwithTable plugin.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor(
+      /**
+       * ID for the new `UploadSetwithTable`, generated automatically if no id is given
+       */
+      sId?: string,
+      /**
+       * Initial settings for the new `UploadSetwithTable`
+       */
+      mSettings?: $UploadSetwithTableSettings
+    );
+
+    /**
+     * Creates a new subclass of class sap.m.plugins.UploadSetwithTable with name `sClassName` and enriches
+     * it with the information contained in `oClassInfo`.
+     *
+     * `oClassInfo` might contain the same kind of information as described in {@link sap.ui.core.Element.extend}.
+     *
+     *
+     * @returns Created class / constructor function
+     */
+    static extend<T extends Record<string, unknown>>(
+      /**
+       * Name of the class being created
+       */
+      sClassName: string,
+      /**
+       * Object literal with information about the class
+       */
+      oClassInfo?: sap.ClassInfo<T, UploadSetwithTable>,
+      /**
+       * Constructor function for the metadata object; if not given, it defaults to the metadata implementation
+       * used by this class
+       */
+      FNMetaImpl?: Function
+    ): Function;
+    /**
+     * Searches a plugin of the corresponding type in the aggregations of the given `Element` instance. The
+     * first plugin that is found is returned.
+     *
+     *
+     * @returns The found plugin instance or `undefined` if not found
+     */
+    static findOn(
+      /**
+       * The `Element` instance to check for
+       */
+      oElement: UI5Element
+    ): UI5Element | undefined;
+    /**
+     * API to determine the unit for file size in KB/MB/GB. API recommended for file size formatting purpose.
+     *
+     *
+     * @returns sFileSizeWithUnit file size in KB/MB/GB default unit is KB
+     */
+    static getFileSizeWithUnits(
+      /**
+       * fileSize to determine units
+       */
+      iFileSize: int
+    ): string;
+    /**
+     * Returns sap icon based on the passed mediaType and filename
+     *
+     *
+     * @returns sap icon.
+     */
+    static getIconForFileType(
+      /**
+       * The media type of the selected file
+       */
+      mediaType: string,
+      /**
+       * The name of the selected file
+       */
+      fileName: string
+    ): string;
+    /**
+     * Returns a metadata object for class sap.m.plugins.UploadSetwithTable.
+     *
+     *
+     * @returns Metadata object describing this class
+     */
+    static getMetadata(): ElementMetadata;
+    /**
+     * Adds some action into the association {@link #getActions actions}.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    addAction(
+      /**
+       * The actions to add; if empty, nothing is inserted
+       */
+      vAction: ID | ActionsPlaceholder
+    ): this;
+    /**
+     * Adds some headerField to the aggregation {@link #getHeaderFields headerFields}.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    addHeaderField(
+      /**
+       * The headerField to add; if empty, nothing is inserted
+       */
+      oHeaderField: Item
+    ): this;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:beforeInitiatingItemUpload beforeInitiatingItemUpload }
+     * event of this `sap.m.plugins.UploadSetwithTable`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.plugins.UploadSetwithTable` itself.
+     *
+     * This event is fired just before initiating the file upload process when a file is selected to be uploaded.
+     * Use this event to set additional info dynamically, specific for each item before upload process is initiated.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachBeforeInitiatingItemUpload(
+      /**
+       * An application-specific payload object that will be passed to the event handler along with the event
+       * object when firing the event
+       */
+      oData: object,
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (
+        p1: UploadSetwithTable$BeforeInitiatingItemUploadEvent
+      ) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.plugins.UploadSetwithTable` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:beforeInitiatingItemUpload beforeInitiatingItemUpload }
+     * event of this `sap.m.plugins.UploadSetwithTable`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.plugins.UploadSetwithTable` itself.
+     *
+     * This event is fired just before initiating the file upload process when a file is selected to be uploaded.
+     * Use this event to set additional info dynamically, specific for each item before upload process is initiated.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachBeforeInitiatingItemUpload(
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (
+        p1: UploadSetwithTable$BeforeInitiatingItemUploadEvent
+      ) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.plugins.UploadSetwithTable` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:beforeUploadStarts beforeUploadStarts} event
+     * of this `sap.m.plugins.UploadSetwithTable`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.plugins.UploadSetwithTable` itself.
+     *
+     * This event is fired right before the upload process begins.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachBeforeUploadStarts(
+      /**
+       * An application-specific payload object that will be passed to the event handler along with the event
+       * object when firing the event
+       */
+      oData: object,
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: UploadSetwithTable$BeforeUploadStartsEvent) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.plugins.UploadSetwithTable` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:beforeUploadStarts beforeUploadStarts} event
+     * of this `sap.m.plugins.UploadSetwithTable`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.plugins.UploadSetwithTable` itself.
+     *
+     * This event is fired right before the upload process begins.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachBeforeUploadStarts(
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: UploadSetwithTable$BeforeUploadStartsEvent) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.plugins.UploadSetwithTable` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:fileNameLengthExceeded fileNameLengthExceeded }
+     * event of this `sap.m.plugins.UploadSetwithTable`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.plugins.UploadSetwithTable` itself.
+     *
+     * This event is fired in either of the following cases:
+     * 	 - When a file that is selected to be uploaded fails to meet the file name length restriction specified
+     *     in the `maxFileNameLength` property.
+     * 	 - When the file name length restriction changes, and the file to be uploaded fails to meet the new
+     *     restriction.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachFileNameLengthExceeded(
+      /**
+       * An application-specific payload object that will be passed to the event handler along with the event
+       * object when firing the event
+       */
+      oData: object,
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: UploadSetwithTable$FileNameLengthExceededEvent) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.plugins.UploadSetwithTable` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:fileNameLengthExceeded fileNameLengthExceeded }
+     * event of this `sap.m.plugins.UploadSetwithTable`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.plugins.UploadSetwithTable` itself.
+     *
+     * This event is fired in either of the following cases:
+     * 	 - When a file that is selected to be uploaded fails to meet the file name length restriction specified
+     *     in the `maxFileNameLength` property.
+     * 	 - When the file name length restriction changes, and the file to be uploaded fails to meet the new
+     *     restriction.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachFileNameLengthExceeded(
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: UploadSetwithTable$FileNameLengthExceededEvent) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.plugins.UploadSetwithTable` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:fileSizeExceeded fileSizeExceeded} event of
+     * this `sap.m.plugins.UploadSetwithTable`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.plugins.UploadSetwithTable` itself.
+     *
+     * This event is fired in either of the following cases:
+     * 	 - When a file that is selected to be uploaded fails to meet the file size restriction specified in
+     *     the `maxFileSize` property.
+     * 	 - When the file size restriction changes, and the file to be uploaded fails to meet the new restriction.
+     *
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachFileSizeExceeded(
+      /**
+       * An application-specific payload object that will be passed to the event handler along with the event
+       * object when firing the event
+       */
+      oData: object,
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: UploadSetwithTable$FileSizeExceededEvent) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.plugins.UploadSetwithTable` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:fileSizeExceeded fileSizeExceeded} event of
+     * this `sap.m.plugins.UploadSetwithTable`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.plugins.UploadSetwithTable` itself.
+     *
+     * This event is fired in either of the following cases:
+     * 	 - When a file that is selected to be uploaded fails to meet the file size restriction specified in
+     *     the `maxFileSize` property.
+     * 	 - When the file size restriction changes, and the file to be uploaded fails to meet the new restriction.
+     *
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachFileSizeExceeded(
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: UploadSetwithTable$FileSizeExceededEvent) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.plugins.UploadSetwithTable` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:fileTypeMismatch fileTypeMismatch} event of
+     * this `sap.m.plugins.UploadSetwithTable`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.plugins.UploadSetwithTable` itself.
+     *
+     * This event is fired in either of the following cases:
+     * 	 - When a file that is selected to be uploaded fails to meet the file type restriction (`fileType` property).
+     *
+     * 	 - When the file type restriction changes, and the file to be uploaded fails to meet the new restriction.
+     *
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachFileTypeMismatch(
+      /**
+       * An application-specific payload object that will be passed to the event handler along with the event
+       * object when firing the event
+       */
+      oData: object,
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: UploadSetwithTable$FileTypeMismatchEvent) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.plugins.UploadSetwithTable` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:fileTypeMismatch fileTypeMismatch} event of
+     * this `sap.m.plugins.UploadSetwithTable`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.plugins.UploadSetwithTable` itself.
+     *
+     * This event is fired in either of the following cases:
+     * 	 - When a file that is selected to be uploaded fails to meet the file type restriction (`fileType` property).
+     *
+     * 	 - When the file type restriction changes, and the file to be uploaded fails to meet the new restriction.
+     *
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachFileTypeMismatch(
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: UploadSetwithTable$FileTypeMismatchEvent) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.plugins.UploadSetwithTable` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:itemRenamed itemRenamed} event of this `sap.m.plugins.UploadSetwithTable`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.plugins.UploadSetwithTable` itself.
+     *
+     * The event is triggered when the file name is changed.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachItemRenamed(
+      /**
+       * An application-specific payload object that will be passed to the event handler along with the event
+       * object when firing the event
+       */
+      oData: object,
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: UploadSetwithTable$ItemRenamedEvent) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.plugins.UploadSetwithTable` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:itemRenamed itemRenamed} event of this `sap.m.plugins.UploadSetwithTable`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.plugins.UploadSetwithTable` itself.
+     *
+     * The event is triggered when the file name is changed.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachItemRenamed(
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: UploadSetwithTable$ItemRenamedEvent) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.plugins.UploadSetwithTable` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:mediaTypeMismatch mediaTypeMismatch} event of
+     * this `sap.m.plugins.UploadSetwithTable`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.plugins.UploadSetwithTable` itself.
+     *
+     * This event is fired in either of the following cases:
+     * 	 - When a file that is selected to be uploaded fails to meet the media type restriction specified in
+     *     the `mediaTypes` property.
+     * 	 - When the media type restriction changes, and the file to be uploaded fails to meet the new restriction.
+     *
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachMediaTypeMismatch(
+      /**
+       * An application-specific payload object that will be passed to the event handler along with the event
+       * object when firing the event
+       */
+      oData: object,
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: UploadSetwithTable$MediaTypeMismatchEvent) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.plugins.UploadSetwithTable` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:mediaTypeMismatch mediaTypeMismatch} event of
+     * this `sap.m.plugins.UploadSetwithTable`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.plugins.UploadSetwithTable` itself.
+     *
+     * This event is fired in either of the following cases:
+     * 	 - When a file that is selected to be uploaded fails to meet the media type restriction specified in
+     *     the `mediaTypes` property.
+     * 	 - When the media type restriction changes, and the file to be uploaded fails to meet the new restriction.
+     *
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachMediaTypeMismatch(
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: UploadSetwithTable$MediaTypeMismatchEvent) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.plugins.UploadSetwithTable` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:onActivated onActivated} event of this `sap.m.plugins.UploadSetwithTable`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.plugins.UploadSetwithTable` itself.
+     *
+     * This event is fired when plugin is activated.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachOnActivated(
+      /**
+       * An application-specific payload object that will be passed to the event handler along with the event
+       * object when firing the event
+       */
+      oData: object,
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: UploadSetwithTable$OnActivatedEvent) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.plugins.UploadSetwithTable` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:onActivated onActivated} event of this `sap.m.plugins.UploadSetwithTable`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.plugins.UploadSetwithTable` itself.
+     *
+     * This event is fired when plugin is activated.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachOnActivated(
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: UploadSetwithTable$OnActivatedEvent) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.plugins.UploadSetwithTable` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:onDeactivated onDeactivated} event of this `sap.m.plugins.UploadSetwithTable`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.plugins.UploadSetwithTable` itself.
+     *
+     * This event is fired when plugin is deactivated.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachOnDeactivated(
+      /**
+       * An application-specific payload object that will be passed to the event handler along with the event
+       * object when firing the event
+       */
+      oData: object,
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: UploadSetwithTable$OnDeactivatedEvent) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.plugins.UploadSetwithTable` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:onDeactivated onDeactivated} event of this `sap.m.plugins.UploadSetwithTable`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.plugins.UploadSetwithTable` itself.
+     *
+     * This event is fired when plugin is deactivated.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachOnDeactivated(
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: UploadSetwithTable$OnDeactivatedEvent) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.plugins.UploadSetwithTable` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:uploadCompleted uploadCompleted} event of this
+     * `sap.m.plugins.UploadSetwithTable`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.plugins.UploadSetwithTable` itself.
+     *
+     * This event is fired right after the upload process is finished.
+     * Based on the backend response of the application, listeners can use the parameters to determine if the
+     * upload was successful or if it failed.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachUploadCompleted(
+      /**
+       * An application-specific payload object that will be passed to the event handler along with the event
+       * object when firing the event
+       */
+      oData: object,
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: UploadSetwithTable$UploadCompletedEvent) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.plugins.UploadSetwithTable` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:uploadCompleted uploadCompleted} event of this
+     * `sap.m.plugins.UploadSetwithTable`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.plugins.UploadSetwithTable` itself.
+     *
+     * This event is fired right after the upload process is finished.
+     * Based on the backend response of the application, listeners can use the parameters to determine if the
+     * upload was successful or if it failed.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachUploadCompleted(
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: UploadSetwithTable$UploadCompletedEvent) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.plugins.UploadSetwithTable` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Destroys all the headerFields in the aggregation {@link #getHeaderFields headerFields}.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    destroyHeaderFields(): this;
+    /**
+     * Destroys the noDataIllustration in the aggregation {@link #getNoDataIllustration noDataIllustration}.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    destroyNoDataIllustration(): this;
+    /**
+     * Destroys the rowConfiguration in the aggregation {@link #getRowConfiguration rowConfiguration}.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    destroyRowConfiguration(): this;
+    /**
+     * Destroys the uploader in the aggregation {@link #getUploader uploader}.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    destroyUploader(): this;
+    /**
+     * Detaches event handler `fnFunction` from the {@link #event:beforeInitiatingItemUpload beforeInitiatingItemUpload }
+     * event of this `sap.m.plugins.UploadSetwithTable`.
+     *
+     * The passed function and listener object must match the ones used for event registration.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    detachBeforeInitiatingItemUpload(
+      /**
+       * The function to be called, when the event occurs
+       */
+      fnFunction: (
+        p1: UploadSetwithTable$BeforeInitiatingItemUploadEvent
+      ) => void,
+      /**
+       * Context object on which the given function had to be called
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Detaches event handler `fnFunction` from the {@link #event:beforeUploadStarts beforeUploadStarts} event
+     * of this `sap.m.plugins.UploadSetwithTable`.
+     *
+     * The passed function and listener object must match the ones used for event registration.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    detachBeforeUploadStarts(
+      /**
+       * The function to be called, when the event occurs
+       */
+      fnFunction: (p1: UploadSetwithTable$BeforeUploadStartsEvent) => void,
+      /**
+       * Context object on which the given function had to be called
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Detaches event handler `fnFunction` from the {@link #event:fileNameLengthExceeded fileNameLengthExceeded }
+     * event of this `sap.m.plugins.UploadSetwithTable`.
+     *
+     * The passed function and listener object must match the ones used for event registration.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    detachFileNameLengthExceeded(
+      /**
+       * The function to be called, when the event occurs
+       */
+      fnFunction: (p1: UploadSetwithTable$FileNameLengthExceededEvent) => void,
+      /**
+       * Context object on which the given function had to be called
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Detaches event handler `fnFunction` from the {@link #event:fileSizeExceeded fileSizeExceeded} event of
+     * this `sap.m.plugins.UploadSetwithTable`.
+     *
+     * The passed function and listener object must match the ones used for event registration.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    detachFileSizeExceeded(
+      /**
+       * The function to be called, when the event occurs
+       */
+      fnFunction: (p1: UploadSetwithTable$FileSizeExceededEvent) => void,
+      /**
+       * Context object on which the given function had to be called
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Detaches event handler `fnFunction` from the {@link #event:fileTypeMismatch fileTypeMismatch} event of
+     * this `sap.m.plugins.UploadSetwithTable`.
+     *
+     * The passed function and listener object must match the ones used for event registration.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    detachFileTypeMismatch(
+      /**
+       * The function to be called, when the event occurs
+       */
+      fnFunction: (p1: UploadSetwithTable$FileTypeMismatchEvent) => void,
+      /**
+       * Context object on which the given function had to be called
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Detaches event handler `fnFunction` from the {@link #event:itemRenamed itemRenamed} event of this `sap.m.plugins.UploadSetwithTable`.
+     *
+     * The passed function and listener object must match the ones used for event registration.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    detachItemRenamed(
+      /**
+       * The function to be called, when the event occurs
+       */
+      fnFunction: (p1: UploadSetwithTable$ItemRenamedEvent) => void,
+      /**
+       * Context object on which the given function had to be called
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Detaches event handler `fnFunction` from the {@link #event:mediaTypeMismatch mediaTypeMismatch} event
+     * of this `sap.m.plugins.UploadSetwithTable`.
+     *
+     * The passed function and listener object must match the ones used for event registration.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    detachMediaTypeMismatch(
+      /**
+       * The function to be called, when the event occurs
+       */
+      fnFunction: (p1: UploadSetwithTable$MediaTypeMismatchEvent) => void,
+      /**
+       * Context object on which the given function had to be called
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Detaches event handler `fnFunction` from the {@link #event:onActivated onActivated} event of this `sap.m.plugins.UploadSetwithTable`.
+     *
+     * The passed function and listener object must match the ones used for event registration.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    detachOnActivated(
+      /**
+       * The function to be called, when the event occurs
+       */
+      fnFunction: (p1: UploadSetwithTable$OnActivatedEvent) => void,
+      /**
+       * Context object on which the given function had to be called
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Detaches event handler `fnFunction` from the {@link #event:onDeactivated onDeactivated} event of this
+     * `sap.m.plugins.UploadSetwithTable`.
+     *
+     * The passed function and listener object must match the ones used for event registration.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    detachOnDeactivated(
+      /**
+       * The function to be called, when the event occurs
+       */
+      fnFunction: (p1: UploadSetwithTable$OnDeactivatedEvent) => void,
+      /**
+       * Context object on which the given function had to be called
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Detaches event handler `fnFunction` from the {@link #event:uploadCompleted uploadCompleted} event of
+     * this `sap.m.plugins.UploadSetwithTable`.
+     *
+     * The passed function and listener object must match the ones used for event registration.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    detachUploadCompleted(
+      /**
+       * The function to be called, when the event occurs
+       */
+      fnFunction: (p1: UploadSetwithTable$UploadCompletedEvent) => void,
+      /**
+       * Context object on which the given function had to be called
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Downloads the file. Only possible when the context passed has a valid URL specified.
+     */
+    download(
+      /**
+       * Context of the item to be downloaded.
+       */
+      oBindingContext: Context,
+      /**
+       * Whether to ask for a location where to download the file or not.
+       */
+      bAskForLocation: boolean
+    ): void;
+    /**
+     * Invokes native files selection handler.
+     */
+    fileSelectionHandler(): void;
+    /**
+     * Fires event {@link #event:beforeInitiatingItemUpload beforeInitiatingItemUpload} to attached listeners.
+     *
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    fireBeforeInitiatingItemUpload(
+      /**
+       * Parameters to pass along with the event
+       */
+      mParameters?: UploadSetwithTable$BeforeInitiatingItemUploadEventParameters
+    ): this;
+    /**
+     * Fires event {@link #event:beforeUploadStarts beforeUploadStarts} to attached listeners.
+     *
+     * Listeners may prevent the default action of this event by calling the `preventDefault` method on the
+     * event object. The return value of this method indicates whether the default action should be executed.
+     *
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
+     *
+     * @returns Whether or not to prevent the default action
+     */
+    fireBeforeUploadStarts(
+      /**
+       * Parameters to pass along with the event
+       */
+      mParameters?: UploadSetwithTable$BeforeUploadStartsEventParameters
+    ): boolean;
+    /**
+     * Fires event {@link #event:fileNameLengthExceeded fileNameLengthExceeded} to attached listeners.
+     *
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    fireFileNameLengthExceeded(
+      /**
+       * Parameters to pass along with the event
+       */
+      mParameters?: UploadSetwithTable$FileNameLengthExceededEventParameters
+    ): this;
+    /**
+     * Fires event {@link #event:fileSizeExceeded fileSizeExceeded} to attached listeners.
+     *
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    fireFileSizeExceeded(
+      /**
+       * Parameters to pass along with the event
+       */
+      mParameters?: UploadSetwithTable$FileSizeExceededEventParameters
+    ): this;
+    /**
+     * Fires event {@link #event:fileTypeMismatch fileTypeMismatch} to attached listeners.
+     *
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    fireFileTypeMismatch(
+      /**
+       * Parameters to pass along with the event
+       */
+      mParameters?: UploadSetwithTable$FileTypeMismatchEventParameters
+    ): this;
+    /**
+     * Fires event {@link #event:itemRenamed itemRenamed} to attached listeners.
+     *
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    fireItemRenamed(
+      /**
+       * Parameters to pass along with the event
+       */
+      mParameters?: UploadSetwithTable$ItemRenamedEventParameters
+    ): this;
+    /**
+     * Fires event {@link #event:mediaTypeMismatch mediaTypeMismatch} to attached listeners.
+     *
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    fireMediaTypeMismatch(
+      /**
+       * Parameters to pass along with the event
+       */
+      mParameters?: UploadSetwithTable$MediaTypeMismatchEventParameters
+    ): this;
+    /**
+     * Fires event {@link #event:onActivated onActivated} to attached listeners.
+     *
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    fireOnActivated(
+      /**
+       * Parameters to pass along with the event
+       */
+      mParameters?: UploadSetwithTable$OnActivatedEventParameters
+    ): this;
+    /**
+     * Fires event {@link #event:onDeactivated onDeactivated} to attached listeners.
+     *
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    fireOnDeactivated(
+      /**
+       * Parameters to pass along with the event
+       */
+      mParameters?: UploadSetwithTable$OnDeactivatedEventParameters
+    ): this;
+    /**
+     * Fires event {@link #event:uploadCompleted uploadCompleted} to attached listeners.
+     *
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    fireUploadCompleted(
+      /**
+       * Parameters to pass along with the event
+       */
+      mParameters?: UploadSetwithTable$UploadCompletedEventParameters
+    ): this;
+    /**
+     * Returns array of IDs of the elements which are the current targets of the association {@link #getActions actions}.
+     */
+    getActions(): ID[];
+    /**
+     * Gets current value of property {@link #getCloudFilePickerButtonText cloudFilePickerButtonText}.
+     *
+     * The text of the CloudFile picker button. The default text is "Upload from cloud" (translated to the respective
+     * language).
+     *
+     * Default value is `empty string`.
+     *
+     * @experimental (since 1.120)
+     *
+     * @returns Value of property `cloudFilePickerButtonText`
+     */
+    getCloudFilePickerButtonText(): string;
+    /**
+     * Gets current value of property {@link #getCloudFilePickerEnabled cloudFilePickerEnabled}.
+     *
+     * Enables CloudFile picker feature to upload files from cloud.
+     *
+     * Default value is `false`.
+     *
+     * @experimental (since 1.120)
+     *
+     * @returns Value of property `cloudFilePickerEnabled`
+     */
+    getCloudFilePickerEnabled(): boolean;
+    /**
+     * Gets current value of property {@link #getCloudFilePickerServiceUrl cloudFilePickerServiceUrl}.
+     *
+     * Url of the FileShare OData V4 service supplied for CloudFile picker control.
+     *
+     * Default value is `empty string`.
+     *
+     * @experimental (since 1.120)
+     *
+     * @returns Value of property `cloudFilePickerServiceUrl`
+     */
+    getCloudFilePickerServiceUrl(): URI;
+    /**
+     * Returns an instance of the default `sap.ui.unified.FileUploader` icon/button, used for adding files from
+     * the open file dialog of the operating system. It can be customized, for example made invisible or assigned
+     * a different icon.
+     *
+     *
+     * @returns Instance of the default `sap.ui.unified.FileUploader`.
+     */
+    getDefaultFileUploader(): FileUploader;
+    /**
+     * Gets current value of property {@link #getDirectory directory}.
+     *
+     * Lets the user upload entire files from directories and sub directories.
+     *
+     * Default value is `false`.
+     *
+     *
+     * @returns Value of property `directory`
+     */
+    getDirectory(): boolean;
+    /**
+     * Gets current value of property {@link #getFileTypes fileTypes}.
+     *
+     * File types that are allowed to be uploaded.
+     * If this property is not set, any file can be uploaded.
+     *
+     *
+     * @returns Value of property `fileTypes`
+     */
+    getFileTypes(): string[];
+    /**
+     * Gets content of aggregation {@link #getHeaderFields headerFields}.
+     *
+     * Header fields to be included in the header section of an XHR request.
+     */
+    getHeaderFields(): Item[];
+    /**
+     * Gets current value of property {@link #getHttpRequestMethod httpRequestMethod}.
+     *
+     * HTTP request method chosen for file upload.
+     *
+     * Default value is `Post`.
+     *
+     *
+     * @returns Value of property `httpRequestMethod`
+     */
+    getHttpRequestMethod(): UploaderHttpRequestMethod;
+    /**
+     * Gets current value of property {@link #getItemValidationHandler itemValidationHandler}.
+     *
+     * Defines a {@link sap.m.plugins.UploadSetwithTable.itemValidationHandler callback function} that is invoked
+     * when each UploadItem is queued up for upload. This callback is invoked with {@link sap.m.plugins.UploadSetwithTable.ItemInfo parameters }
+     * and the callback is expected to return a promise to the plugin. Once the promise is resolved, the plugin
+     * initiates the upload process. Configure this property only when any additional configuration or validations
+     * are to be performed before the upload of each item. The upload process is triggered manually by resolving
+     * the promise returned to the plugin.
+     *
+     *
+     * @returns Value of property `itemValidationHandler`
+     */
+    getItemValidationHandler(): Function;
+    /**
+     * Gets current value of property {@link #getMaxFileNameLength maxFileNameLength}.
+     *
+     * Defined maximum length for a name of files that are to be uploaded.
+     * If set to `null` or `0`, any file can be uploaded regardless length of its name.
+     *
+     *
+     * @returns Value of property `maxFileNameLength`
+     */
+    getMaxFileNameLength(): int;
+    /**
+     * Gets current value of property {@link #getMaxFileSize maxFileSize}.
+     *
+     * Defined size limit in megabytes for files that are to be uploaded.
+     * If set to `null` or `0`, files of any size can be uploaded.
+     *
+     *
+     * @returns Value of property `maxFileSize`
+     */
+    getMaxFileSize(): float;
+    /**
+     * Gets current value of property {@link #getMediaTypes mediaTypes}.
+     *
+     * Media types of files that are allowed to be uploaded.
+     * If this property is not set, any file can be uploaded.
+     *
+     *
+     * @returns Value of property `mediaTypes`
+     */
+    getMediaTypes(): string[];
+    /**
+     * Gets current value of property {@link #getMultiple multiple}.
+     *
+     * Lets the user select multiple files from the same folder and then upload them.
+     *
+     * If multiple property is set to false, the plugin shows an error message if more than one file is chosen
+     * for drag & drop.
+     *
+     * Default value is `false`.
+     *
+     *
+     * @returns Value of property `multiple`
+     */
+    getMultiple(): boolean;
+    /**
+     * Gets content of aggregation {@link #getNoDataIllustration noDataIllustration}.
+     *
+     * An illustrated message is displayed when no data is loaded.
+     */
+    getNoDataIllustration(): IllustratedMessage;
+    /**
+     * ID of the element which is the current target of the association {@link #getPreviewDialog previewDialog},
+     * or `null`.
+     */
+    getPreviewDialog(): ID | null;
+    /**
+     * Gets content of aggregation {@link #getRowConfiguration rowConfiguration}.
+     *
+     * Row configuration information for each uploadItem in the model.
+     */
+    getRowConfiguration(): UploadItemConfiguration;
+    /**
+     * Gets current value of property {@link #getUploadButtonInvisible uploadButtonInvisible}.
+     *
+     * If set to true, the button used for uploading files becomes invisible.
+     *
+     * Default value is `false`.
+     *
+     *
+     * @returns Value of property `uploadButtonInvisible`
+     */
+    getUploadButtonInvisible(): boolean;
+    /**
+     * Gets current value of property {@link #getUploadEnabled uploadEnabled}.
+     *
+     * Defines whether the upload action is allowed.
+     *
+     * Default value is `true`.
+     *
+     *
+     * @returns Value of property `uploadEnabled`
+     */
+    getUploadEnabled(): boolean;
+    /**
+     * Gets content of aggregation {@link #getUploader uploader}.
+     *
+     * Defines the uploader to be used. If not specified, the default implementation is used.
+     */
+    getUploader(): UploaderTableItem;
+    /**
+     * Gets current value of property {@link #getUploadUrl uploadUrl}.
+     *
+     * Url where the uploaded files are stored.
+     *
+     *
+     * @returns Value of property `uploadUrl`
+     */
+    getUploadUrl(): string;
+    /**
+     * Checks for the provided `sap.ui.core.Item` in the aggregation {@link #getHeaderFields headerFields}.
+     * and returns its index if found or -1 otherwise.
+     *
+     *
+     * @returns The index of the provided control in the aggregation if found, or -1 otherwise
+     */
+    indexOfHeaderField(
+      /**
+       * The headerField whose index is looked for
+       */
+      oHeaderField: Item
+    ): int;
+    /**
+     * Inserts a headerField into the aggregation {@link #getHeaderFields headerFields}.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    insertHeaderField(
+      /**
+       * The headerField to insert; if empty, nothing is inserted
+       */
+      oHeaderField: Item,
+      /**
+       * The `0`-based index the headerField should be inserted at; for a negative value of `iIndex`, the headerField
+       * is inserted at position 0; for a value greater than the current size of the aggregation, the headerField
+       * is inserted at the last position
+       */
+      iIndex: int
+    ): this;
+    /**
+     * Previews file.
+     */
+    openFilePreview(
+      /**
+       * Context of the row containing the file to be previewed.
+       */
+      oBindingContext: Context
+    ): void;
+    /**
+     * Attaches all necessary handlers to the given uploader instance, so that the progress and status of the
+     * upload can be displayed and monitored. This is necessary in case when custom uploader is used.
+     */
+    registerUploaderEvents(
+      /**
+       * Instance of `sap.m.upload.UploaderTableItem` to which the default request handlers are attached.
+       */
+      oUploader: UploaderTableItem
+    ): void;
+    /**
+     * Removes an action from the association named {@link #getActions actions}.
+     *
+     *
+     * @returns The removed action or `null`
+     */
+    removeAction(
+      /**
+       * The action to be removed or its index or ID
+       */
+      vAction: int | ID | ActionsPlaceholder
+    ): ID | null;
+    /**
+     * Removes all the controls in the association named {@link #getActions actions}.
+     *
+     *
+     * @returns An array of the removed elements (might be empty)
+     */
+    removeAllActions(): ID[];
+    /**
+     * Removes all the controls from the aggregation {@link #getHeaderFields headerFields}.
+     *
+     * Additionally, it unregisters them from the hosting UIArea.
+     *
+     *
+     * @returns An array of the removed elements (might be empty)
+     */
+    removeAllHeaderFields(): Item[];
+    /**
+     * Removes a headerField from the aggregation {@link #getHeaderFields headerFields}.
+     *
+     *
+     * @returns The removed headerField or `null`
+     */
+    removeHeaderField(
+      /**
+       * The headerField to remove or its index or id
+       */
+      vHeaderField: int | string | Item
+    ): Item | null;
+    /**
+     * API to rename the document of an item.
+     */
+    renameItem(
+      /**
+       * Context of the item to be renamed.
+       */
+      oBindingContext: Context
+    ): void;
+    /**
+     * Sets a new value for property {@link #getCloudFilePickerButtonText cloudFilePickerButtonText}.
+     *
+     * The text of the CloudFile picker button. The default text is "Upload from cloud" (translated to the respective
+     * language).
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `empty string`.
+     *
+     * @experimental (since 1.120)
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setCloudFilePickerButtonText(
+      /**
+       * New value for property `cloudFilePickerButtonText`
+       */
+      sCloudFilePickerButtonText?: string
+    ): this;
+    /**
+     * Sets a new value for property {@link #getCloudFilePickerEnabled cloudFilePickerEnabled}.
+     *
+     * Enables CloudFile picker feature to upload files from cloud.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `false`.
+     *
+     * @experimental (since 1.120)
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setCloudFilePickerEnabled(
+      /**
+       * New value for property `cloudFilePickerEnabled`
+       */
+      bCloudFilePickerEnabled?: boolean
+    ): this;
+    /**
+     * Sets a new value for property {@link #getCloudFilePickerServiceUrl cloudFilePickerServiceUrl}.
+     *
+     * Url of the FileShare OData V4 service supplied for CloudFile picker control.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `empty string`.
+     *
+     * @experimental (since 1.120)
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setCloudFilePickerServiceUrl(
+      /**
+       * New value for property `cloudFilePickerServiceUrl`
+       */
+      sCloudFilePickerServiceUrl?: URI
+    ): this;
+    /**
+     * Sets a new value for property {@link #getDirectory directory}.
+     *
+     * Lets the user upload entire files from directories and sub directories.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `false`.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setDirectory(
+      /**
+       * New value for property `directory`
+       */
+      bDirectory?: boolean
+    ): this;
+    /**
+     * Sets a new value for property {@link #getFileTypes fileTypes}.
+     *
+     * File types that are allowed to be uploaded.
+     * If this property is not set, any file can be uploaded.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setFileTypes(
+      /**
+       * New value for property `fileTypes`
+       */
+      sFileTypes?: string[]
+    ): this;
+    /**
+     * Sets a new value for property {@link #getHttpRequestMethod httpRequestMethod}.
+     *
+     * HTTP request method chosen for file upload.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `Post`.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setHttpRequestMethod(
+      /**
+       * New value for property `httpRequestMethod`
+       */
+      sHttpRequestMethod?: UploaderHttpRequestMethod
+    ): this;
+    /**
+     * Sets a new value for property {@link #getItemValidationHandler itemValidationHandler}.
+     *
+     * Defines a {@link sap.m.plugins.UploadSetwithTable.itemValidationHandler callback function} that is invoked
+     * when each UploadItem is queued up for upload. This callback is invoked with {@link sap.m.plugins.UploadSetwithTable.ItemInfo parameters }
+     * and the callback is expected to return a promise to the plugin. Once the promise is resolved, the plugin
+     * initiates the upload process. Configure this property only when any additional configuration or validations
+     * are to be performed before the upload of each item. The upload process is triggered manually by resolving
+     * the promise returned to the plugin.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setItemValidationHandler(
+      /**
+       * New value for property `itemValidationHandler`
+       */
+      fnItemValidationHandler?: Function
+    ): this;
+    /**
+     * Sets a new value for property {@link #getMaxFileNameLength maxFileNameLength}.
+     *
+     * Defined maximum length for a name of files that are to be uploaded.
+     * If set to `null` or `0`, any file can be uploaded regardless length of its name.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setMaxFileNameLength(
+      /**
+       * New value for property `maxFileNameLength`
+       */
+      iMaxFileNameLength?: int
+    ): this;
+    /**
+     * Sets a new value for property {@link #getMaxFileSize maxFileSize}.
+     *
+     * Defined size limit in megabytes for files that are to be uploaded.
+     * If set to `null` or `0`, files of any size can be uploaded.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setMaxFileSize(
+      /**
+       * New value for property `maxFileSize`
+       */
+      fMaxFileSize?: float
+    ): this;
+    /**
+     * Sets a new value for property {@link #getMediaTypes mediaTypes}.
+     *
+     * Media types of files that are allowed to be uploaded.
+     * If this property is not set, any file can be uploaded.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setMediaTypes(
+      /**
+       * New value for property `mediaTypes`
+       */
+      sMediaTypes?: string[]
+    ): this;
+    /**
+     * Sets a new value for property {@link #getMultiple multiple}.
+     *
+     * Lets the user select multiple files from the same folder and then upload them.
+     *
+     * If multiple property is set to false, the plugin shows an error message if more than one file is chosen
+     * for drag & drop.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `false`.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setMultiple(
+      /**
+       * New value for property `multiple`
+       */
+      bMultiple?: boolean
+    ): this;
+    /**
+     * Sets the aggregated {@link #getNoDataIllustration noDataIllustration}.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setNoDataIllustration(
+      /**
+       * The noDataIllustration to set
+       */
+      oNoDataIllustration: IllustratedMessage
+    ): this;
+    /**
+     * Sets the associated {@link #getPreviewDialog previewDialog}.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setPreviewDialog(
+      /**
+       * ID of an element which becomes the new target of this previewDialog association; alternatively, an element
+       * instance may be given
+       */
+      oPreviewDialog: ID | FilePreviewDialog
+    ): this;
+    /**
+     * Sets the aggregated {@link #getRowConfiguration rowConfiguration}.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setRowConfiguration(
+      /**
+       * The rowConfiguration to set
+       */
+      oRowConfiguration: UploadItemConfiguration
+    ): this;
+    /**
+     * Sets a new value for property {@link #getUploadButtonInvisible uploadButtonInvisible}.
+     *
+     * If set to true, the button used for uploading files becomes invisible.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `false`.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setUploadButtonInvisible(
+      /**
+       * New value for property `uploadButtonInvisible`
+       */
+      bUploadButtonInvisible?: boolean
+    ): this;
+    /**
+     * Sets a new value for property {@link #getUploadEnabled uploadEnabled}.
+     *
+     * Defines whether the upload action is allowed.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `true`.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setUploadEnabled(
+      /**
+       * New value for property `uploadEnabled`
+       */
+      bUploadEnabled?: boolean
+    ): this;
+    /**
+     * Sets the aggregated {@link #getUploader uploader}.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setUploader(
+      /**
+       * The uploader to set
+       */
+      oUploader: UploaderTableItem
+    ): this;
+    /**
+     * Sets a new value for property {@link #getUploadUrl uploadUrl}.
+     *
+     * Url where the uploaded files are stored.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setUploadUrl(
+      /**
+       * New value for property `uploadUrl`
+       */
+      sUploadUrl?: string
+    ): this;
+    /**
+     * API to upload file using URL
+     *
+     *
+     * @returns oItem, UploadItem instance created with the file object.
+     */
+    uploadItemViaUrl(
+      /**
+       * file name to be set for the file that is to be uploaded.
+       */
+      sName: string,
+      /**
+       * Url for the file.
+       */
+      sUrl: string,
+      /**
+       * Promise when resolved, the control initiates the upload process.
+       */
+      oPromise: Promise<any>
+    ): UploadItem;
+    /**
+     * API to upload Item without file
+     *
+     *
+     * @returns oItem, UploadItem instance created with the file object.
+     */
+    uploadItemWithoutFile(
+      /**
+       * Promise when resolved, control initiates the upload process.
+       */
+      oPromise: Promise<any>
+    ): UploadItem;
+  }
+  /**
+   * Item info object sent as paramter to {@link sap.m.plugins.UploadSetwithTable.itemValidationHandler itemValidationHandler callback}
+   */
+  export type ItemInfo = {
+    /**
+     * Current item queued for upload.
+     */
+    oItem: UploadItem;
+    /**
+     * Total count of items queued for upload.
+     */
+    iTotalItemsForUpload: number;
+    /**
+     * Source on which the callback was invoked.
+     */
+    oSource: UploadSetwithTable;
+  };
+
+  /**
+   * Callback function to perform additional validations or configurations for the item queued up for upload
+   * and to finally trigger the upload.
+   */
+  export type itemValidationHandler = (
+    oItemInfo: ItemInfo
+  ) => Promise<UploadItem>;
+
+  /**
+   * Describes the settings that can be provided to the UploadSetwithTable constructor.
+   *
+   * @experimental (since 1.124)
+   */
+  export interface $UploadSetwithTableSettings extends $ElementSettings {
+    /**
+     * File types that are allowed to be uploaded.
+     * If this property is not set, any file can be uploaded.
+     */
+    fileTypes?: string[] | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * Defined maximum length for a name of files that are to be uploaded.
+     * If set to `null` or `0`, any file can be uploaded regardless length of its name.
+     */
+    maxFileNameLength?: int | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * Defined size limit in megabytes for files that are to be uploaded.
+     * If set to `null` or `0`, files of any size can be uploaded.
+     */
+    maxFileSize?: float | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * Media types of files that are allowed to be uploaded.
+     * If this property is not set, any file can be uploaded.
+     */
+    mediaTypes?: string[] | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * Url where the uploaded files are stored.
+     */
+    uploadUrl?: string | PropertyBindingInfo;
+
+    /**
+     * HTTP request method chosen for file upload.
+     */
+    httpRequestMethod?:
+      | UploaderHttpRequestMethod
+      | PropertyBindingInfo
+      | `{${string}}`;
+
+    /**
+     * Lets the user select multiple files from the same folder and then upload them.
+     *
+     * If multiple property is set to false, the plugin shows an error message if more than one file is chosen
+     * for drag & drop.
+     */
+    multiple?: boolean | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * If set to true, the button used for uploading files becomes invisible.
+     */
+    uploadButtonInvisible?: boolean | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * Defines whether the upload action is allowed.
+     */
+    uploadEnabled?: boolean | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * Defines a {@link sap.m.plugins.UploadSetwithTable.itemValidationHandler callback function} that is invoked
+     * when each UploadItem is queued up for upload. This callback is invoked with {@link sap.m.plugins.UploadSetwithTable.ItemInfo parameters }
+     * and the callback is expected to return a promise to the plugin. Once the promise is resolved, the plugin
+     * initiates the upload process. Configure this property only when any additional configuration or validations
+     * are to be performed before the upload of each item. The upload process is triggered manually by resolving
+     * the promise returned to the plugin.
+     */
+    itemValidationHandler?: Function | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * Lets the user upload entire files from directories and sub directories.
+     */
+    directory?: boolean | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * Enables CloudFile picker feature to upload files from cloud.
+     *
+     * @experimental (since 1.120)
+     */
+    cloudFilePickerEnabled?: boolean | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * Url of the FileShare OData V4 service supplied for CloudFile picker control.
+     *
+     * @experimental (since 1.120)
+     */
+    cloudFilePickerServiceUrl?: URI | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * The text of the CloudFile picker button. The default text is "Upload from cloud" (translated to the respective
+     * language).
+     *
+     * @experimental (since 1.120)
+     */
+    cloudFilePickerButtonText?: string | PropertyBindingInfo;
+
+    /**
+     * Defines the uploader to be used. If not specified, the default implementation is used.
+     */
+    uploader?: UploaderTableItem;
+
+    /**
+     * Header fields to be included in the header section of an XHR request.
+     */
+    headerFields?: Item[] | Item | AggregationBindingInfo | `{${string}}`;
+
+    /**
+     * Row configuration information for each uploadItem in the model.
+     */
+    rowConfiguration?: UploadItemConfiguration;
+
+    /**
+     * An illustrated message is displayed when no data is loaded.
+     */
+    noDataIllustration?: IllustratedMessage;
+
+    /**
+     * Dialog with a carousel to preview files uploaded.
+     * If it is not defined, the plugin creates and uses the instance of {@link sap.m.upload.FilePreviewDialog FilePreviewDialog}.
+     */
+    previewDialog?: FilePreviewDialog | string;
+
+    /**
+     * Actions provided by the plugin.
+     *  {@link sap.m.UploadSetwithTableActionPlaceHolder UploadSetwithTableActionPlaceHolder} enum is used to
+     * determine the action control to be rendered.
+     *  Action buttons are rendered instead of the placeholder.
+     *  For example, if the "placeholderFor" property is set to UploadButtonPlaceholder, the Upload button is
+     * rendered.
+     *  Note: The action buttons are rendered only when the association to the placeholder control is set.
+     */
+    actions?: Array<ActionsPlaceholder | string>;
+
+    /**
+     * The event is triggered when the file name is changed.
+     */
+    itemRenamed?: (oEvent: UploadSetwithTable$ItemRenamedEvent) => void;
+
+    /**
+     * This event is fired right before the upload process begins.
+     */
+    beforeUploadStarts?: (
+      oEvent: UploadSetwithTable$BeforeUploadStartsEvent
+    ) => void;
+
+    /**
+     * This event is fired right after the upload process is finished.
+     * Based on the backend response of the application, listeners can use the parameters to determine if the
+     * upload was successful or if it failed.
+     */
+    uploadCompleted?: (oEvent: UploadSetwithTable$UploadCompletedEvent) => void;
+
+    /**
+     * This event is fired in either of the following cases:
+     * 	 - When a file that is selected to be uploaded fails to meet the file type restriction (`fileType` property).
+     *
+     * 	 - When the file type restriction changes, and the file to be uploaded fails to meet the new restriction.
+     */
+    fileTypeMismatch?: (
+      oEvent: UploadSetwithTable$FileTypeMismatchEvent
+    ) => void;
+
+    /**
+     * This event is fired in either of the following cases:
+     * 	 - When a file that is selected to be uploaded fails to meet the file name length restriction specified
+     *     in the `maxFileNameLength` property.
+     * 	 - When the file name length restriction changes, and the file to be uploaded fails to meet the new
+     *     restriction.
+     */
+    fileNameLengthExceeded?: (
+      oEvent: UploadSetwithTable$FileNameLengthExceededEvent
+    ) => void;
+
+    /**
+     * This event is fired in either of the following cases:
+     * 	 - When a file that is selected to be uploaded fails to meet the file size restriction specified in
+     *     the `maxFileSize` property.
+     * 	 - When the file size restriction changes, and the file to be uploaded fails to meet the new restriction.
+     */
+    fileSizeExceeded?: (
+      oEvent: UploadSetwithTable$FileSizeExceededEvent
+    ) => void;
+
+    /**
+     * This event is fired in either of the following cases:
+     * 	 - When a file that is selected to be uploaded fails to meet the media type restriction specified in
+     *     the `mediaTypes` property.
+     * 	 - When the media type restriction changes, and the file to be uploaded fails to meet the new restriction.
+     */
+    mediaTypeMismatch?: (
+      oEvent: UploadSetwithTable$MediaTypeMismatchEvent
+    ) => void;
+
+    /**
+     * This event is fired just before initiating the file upload process when a file is selected to be uploaded.
+     * Use this event to set additional info dynamically, specific for each item before upload process is initiated.
+     */
+    beforeInitiatingItemUpload?: (
+      oEvent: UploadSetwithTable$BeforeInitiatingItemUploadEvent
+    ) => void;
+
+    /**
+     * This event is fired when plugin is activated.
+     */
+    onActivated?: (oEvent: UploadSetwithTable$OnActivatedEvent) => void;
+
+    /**
+     * This event is fired when plugin is deactivated.
+     */
+    onDeactivated?: (oEvent: UploadSetwithTable$OnDeactivatedEvent) => void;
+  }
+
+  /**
+   * Parameters of the UploadSetwithTable#beforeInitiatingItemUpload event.
+   */
+  export interface UploadSetwithTable$BeforeInitiatingItemUploadEventParameters {
+    /**
+     * Items in ready state for upload process
+     */
+    item?: UploadItem;
+  }
+
+  /**
+   * Event object of the UploadSetwithTable#beforeInitiatingItemUpload event.
+   */
+  export type UploadSetwithTable$BeforeInitiatingItemUploadEvent = Event<
+    UploadSetwithTable$BeforeInitiatingItemUploadEventParameters,
+    UploadSetwithTable
+  >;
+
+  /**
+   * Parameters of the UploadSetwithTable#beforeUploadStarts event.
+   */
+  export interface UploadSetwithTable$BeforeUploadStartsEventParameters {
+    /**
+     * The file whose upload is just about to start.
+     */
+    item?: UploadItem;
+  }
+
+  /**
+   * Event object of the UploadSetwithTable#beforeUploadStarts event.
+   */
+  export type UploadSetwithTable$BeforeUploadStartsEvent = Event<
+    UploadSetwithTable$BeforeUploadStartsEventParameters,
+    UploadSetwithTable
+  >;
+
+  /**
+   * Parameters of the UploadSetwithTable#fileNameLengthExceeded event.
+   */
+  export interface UploadSetwithTable$FileNameLengthExceededEventParameters {
+    /**
+     * The file that fails to meet the file name length restriction specified in the `maxFileNameLength` property.
+     */
+    item?: UploadItem;
+  }
+
+  /**
+   * Event object of the UploadSetwithTable#fileNameLengthExceeded event.
+   */
+  export type UploadSetwithTable$FileNameLengthExceededEvent = Event<
+    UploadSetwithTable$FileNameLengthExceededEventParameters,
+    UploadSetwithTable
+  >;
+
+  /**
+   * Parameters of the UploadSetwithTable#fileSizeExceeded event.
+   */
+  export interface UploadSetwithTable$FileSizeExceededEventParameters {
+    /**
+     * The file that fails to meet the file size restriction specified in the `maxFileSize` property.
+     */
+    item?: UploadItem;
+  }
+
+  /**
+   * Event object of the UploadSetwithTable#fileSizeExceeded event.
+   */
+  export type UploadSetwithTable$FileSizeExceededEvent = Event<
+    UploadSetwithTable$FileSizeExceededEventParameters,
+    UploadSetwithTable
+  >;
+
+  /**
+   * Parameters of the UploadSetwithTable#fileTypeMismatch event.
+   */
+  export interface UploadSetwithTable$FileTypeMismatchEventParameters {
+    /**
+     * The file that fails to meet the file type restriction specified in the `fileType` property.
+     */
+    item?: UploadItem;
+  }
+
+  /**
+   * Event object of the UploadSetwithTable#fileTypeMismatch event.
+   */
+  export type UploadSetwithTable$FileTypeMismatchEvent = Event<
+    UploadSetwithTable$FileTypeMismatchEventParameters,
+    UploadSetwithTable
+  >;
+
+  /**
+   * Parameters of the UploadSetwithTable#itemRenamed event.
+   */
+  export interface UploadSetwithTable$ItemRenamedEventParameters {
+    /**
+     * The renamed UI element is of UploadItem type.
+     */
+    item?: UploadItem;
+  }
+
+  /**
+   * Event object of the UploadSetwithTable#itemRenamed event.
+   */
+  export type UploadSetwithTable$ItemRenamedEvent = Event<
+    UploadSetwithTable$ItemRenamedEventParameters,
+    UploadSetwithTable
+  >;
+
+  /**
+   * Parameters of the UploadSetwithTable#mediaTypeMismatch event.
+   */
+  export interface UploadSetwithTable$MediaTypeMismatchEventParameters {
+    /**
+     * The file that fails to meet the media type restriction specified in the `mediaTypes` property.
+     */
+    item?: UploadItem;
+  }
+
+  /**
+   * Event object of the UploadSetwithTable#mediaTypeMismatch event.
+   */
+  export type UploadSetwithTable$MediaTypeMismatchEvent = Event<
+    UploadSetwithTable$MediaTypeMismatchEventParameters,
+    UploadSetwithTable
+  >;
+
+  /**
+   * Parameters of the UploadSetwithTable#onActivated event.
+   */
+  export interface UploadSetwithTable$OnActivatedEventParameters {
+    /**
+     * The activated plugin instance.
+     */
+    oPlugin?: UploadSetwithTable;
+  }
+
+  /**
+   * Event object of the UploadSetwithTable#onActivated event.
+   */
+  export type UploadSetwithTable$OnActivatedEvent = Event<
+    UploadSetwithTable$OnActivatedEventParameters,
+    UploadSetwithTable
+  >;
+
+  /**
+   * Parameters of the UploadSetwithTable#onDeactivated event.
+   */
+  export interface UploadSetwithTable$OnDeactivatedEventParameters {
+    /**
+     * Control to which the plugin was connected.
+     */
+    control?: Control;
+  }
+
+  /**
+   * Event object of the UploadSetwithTable#onDeactivated event.
+   */
+  export type UploadSetwithTable$OnDeactivatedEvent = Event<
+    UploadSetwithTable$OnDeactivatedEventParameters,
+    UploadSetwithTable
+  >;
+
+  /**
+   * Parameters of the UploadSetwithTable#uploadCompleted event.
+   */
+  export interface UploadSetwithTable$UploadCompletedEventParameters {
+    /**
+     * The file whose upload has just been completed.
+     */
+    item?: UploadItem;
+
+    /**
+     * Response message that comes from the server.
+     *
+     * On the server side this response has to be put within the "body" tags of the response document
+     * of the iFrame. It can consist of a return code and an optional message. This does not work in cross-domain
+     * scenarios.
+     */
+    response?: string;
+
+    /**
+     * ReadyState of the XHR request.
+     *
+     * Required for receiving a `readyState` is to set the property `sendXHR` to true. This property is not
+     * supported by Internet Explorer 9.
+     */
+    readyState?: string;
+
+    /**
+     * Status of the XHR request.
+     *
+     * Required for receiving a `status` is to set the property `sendXHR` to true. This property is not supported
+     * by Internet Explorer 9.
+     */
+    status?: string;
+
+    /**
+     * Http-Response which comes from the server.
+     *
+     * Required for receiving `responseXML` is to set the property `sendXHR` to true.
+     *
+     * This property is not supported by Internet Explorer 9.
+     */
+    responseXML?: string;
+
+    /**
+     * Http-Response which comes from the server.
+     *
+     * Required for receiving `responseText` is to set the property `sendXHR` to true.
+     *
+     * This property is not supported by Internet Explorer 9.
+     */
+    responseText?: string;
+
+    /**
+     * Http-Response-Headers which come from the server.
+     *
+     * Provided as a JSON-map, i.e. each header-field is reflected by a property in the `headers` object, with
+     * the property value reflecting the header-field's content.
+     *
+     * Required for receiving `headers` is to set the property `sendXHR` to true. This property is not supported
+     * by Internet Explorer 9.
+     */
+    headers?: object;
+  }
+
+  /**
+   * Event object of the UploadSetwithTable#uploadCompleted event.
+   */
+  export type UploadSetwithTable$UploadCompletedEvent = Event<
+    UploadSetwithTable$UploadCompletedEventParameters,
+    UploadSetwithTable
+  >;
+}
+
 declare module "sap/m/Popover" {
   import { default as Control, $ControlSettings } from "sap/ui/core/Control";
 
@@ -94553,7 +97188,8 @@ declare module "sap/m/ProgressIndicator" {
    */
   export default class ProgressIndicator
     extends Control
-    implements IFormContent {
+    implements IFormContent
+  {
     __implements__sap_ui_core_IFormContent: boolean;
     /**
      * Constructor for a new ProgressIndicator.
@@ -97949,9 +100585,8 @@ declare module "sap/m/RadioButton" {
    */
   export default class RadioButton
     extends Control
-    implements
-      IFormContent,
-      /* was: sap.m.IToolbarInteractiveControl */ Object {
+    implements IFormContent, /* was: sap.m.IToolbarInteractiveControl */ Object
+  {
     __implements__sap_ui_core_IFormContent: boolean;
     __implements__sap_m_IToolbarInteractiveControl: boolean;
     /**
@@ -98702,7 +101337,8 @@ declare module "sap/m/RadioButtonGroup" {
    */
   export default class RadioButtonGroup
     extends Control
-    implements IFormContent, ISemanticFormContent {
+    implements IFormContent, ISemanticFormContent
+  {
     __implements__sap_ui_core_IFormContent: boolean;
     __implements__sap_ui_core_ISemanticFormContent: boolean;
     /**
@@ -103262,7 +105898,8 @@ declare module "sap/m/SearchField" {
     implements
       IFormContent,
       IShellBar,
-      /* was: sap.m.IToolbarInteractiveControl */ Object {
+      /* was: sap.m.IToolbarInteractiveControl */ Object
+  {
     __implements__sap_ui_core_IFormContent: boolean;
     __implements__sap_f_IShellBar: boolean;
     __implements__sap_m_IToolbarInteractiveControl: boolean;
@@ -104533,7 +107170,8 @@ declare module "sap/m/SegmentedButton" {
     implements
       IFormContent,
       IOverflowToolbarContent,
-      /* was: sap.m.IToolbarInteractiveControl */ Object {
+      /* was: sap.m.IToolbarInteractiveControl */ Object
+  {
     __implements__sap_ui_core_IFormContent: boolean;
     __implements__sap_m_IOverflowToolbarContent: boolean;
     __implements__sap_m_IToolbarInteractiveControl: boolean;
@@ -105704,7 +108342,8 @@ declare module "sap/m/Select" {
       IOverflowToolbarContent,
       /* was: sap.m.IToolbarInteractiveControl */ Object,
       IShellBar,
-      /* was: sap.ui.core.ILabelable */ Object {
+      /* was: sap.ui.core.ILabelable */ Object
+  {
     __implements__sap_ui_core_IFormContent: boolean;
     __implements__sap_ui_core_ISemanticFormContent: boolean;
     __implements__sap_m_IOverflowToolbarContent: boolean;
@@ -114903,7 +117542,8 @@ declare module "sap/m/semantic/FilterAction" {
    */
   export default class FilterAction
     extends SemanticButton
-    implements semantic.IFilter {
+    implements semantic.IFilter
+  {
     __implements__sap_m_semantic_IFilter: boolean;
     /**
      * Constructor for a new FilterAction.
@@ -115007,7 +117647,8 @@ declare module "sap/m/semantic/FilterSelect" {
    */
   export default class FilterSelect
     extends SemanticSelect
-    implements semantic.IFilter {
+    implements semantic.IFilter
+  {
     __implements__sap_m_semantic_IFilter: boolean;
     /**
      * Constructor for a new FilterSelect.
@@ -116073,7 +118714,8 @@ declare module "sap/m/semantic/GroupAction" {
    */
   export default class GroupAction
     extends SemanticButton
-    implements semantic.IGroup {
+    implements semantic.IGroup
+  {
     __implements__sap_m_semantic_IGroup: boolean;
     /**
      * Constructor for a new GroupAction.
@@ -116177,7 +118819,8 @@ declare module "sap/m/semantic/GroupSelect" {
    */
   export default class GroupSelect
     extends SemanticSelect
-    implements semantic.IGroup {
+    implements semantic.IGroup
+  {
     __implements__sap_m_semantic_IGroup: boolean;
     /**
      * Constructor for a new GroupSelect.
@@ -119835,7 +122478,8 @@ declare module "sap/m/semantic/SortAction" {
    */
   export default class SortAction
     extends SemanticButton
-    implements semantic.ISort {
+    implements semantic.ISort
+  {
     __implements__sap_m_semantic_ISort: boolean;
     /**
      * Constructor for a new SortAction.
@@ -119939,7 +122583,8 @@ declare module "sap/m/semantic/SortSelect" {
    */
   export default class SortSelect
     extends SemanticSelect
-    implements semantic.ISort {
+    implements semantic.ISort
+  {
     __implements__sap_m_semantic_ISort: boolean;
     /**
      * Constructor for a new SortSelect.
@@ -123989,7 +126634,8 @@ declare module "sap/m/Slider" {
    */
   export default class Slider
     extends Control
-    implements IFormContent, ISemanticFormContent {
+    implements IFormContent, ISemanticFormContent
+  {
     __implements__sap_ui_core_IFormContent: boolean;
     __implements__sap_ui_core_ISemanticFormContent: boolean;
     /**
@@ -126025,7 +128671,8 @@ declare module "sap/m/SplitContainer" {
    */
   export default class SplitContainer
     extends Control
-    implements IPlaceholderSupport {
+    implements IPlaceholderSupport
+  {
     __implements__sap_ui_core_IPlaceholderSupport: boolean;
     /**
      * Constructor for a new SplitContainer.
@@ -130841,7 +133488,8 @@ declare module "sap/m/Switch" {
     implements
       IFormContent,
       IOverflowToolbarContent,
-      /* was: sap.m.IToolbarInteractiveControl */ Object {
+      /* was: sap.m.IToolbarInteractiveControl */ Object
+  {
     __implements__sap_ui_core_IFormContent: boolean;
     __implements__sap_m_IOverflowToolbarContent: boolean;
     __implements__sap_m_IToolbarInteractiveControl: boolean;
@@ -139738,7 +142386,8 @@ declare module "sap/m/Text" {
       IShrinkable,
       IFormContent,
       ISemanticFormContent,
-      /* was: sap.m.IToolbarInteractiveControl */ Object {
+      /* was: sap.m.IToolbarInteractiveControl */ Object
+  {
     __implements__sap_ui_core_IShrinkable: boolean;
     __implements__sap_ui_core_IFormContent: boolean;
     __implements__sap_ui_core_ISemanticFormContent: boolean;
@@ -142517,6 +145166,298 @@ declare module "sap/m/TileContent" {
   }
 }
 
+declare module "sap/m/TileInfo" {
+  import { default as UI5Element, $ElementSettings } from "sap/ui/core/Element";
+
+  import { TileInfoColor } from "sap/m/library";
+
+  import ElementMetadata from "sap/ui/core/ElementMetadata";
+
+  import { URI } from "sap/ui/core/library";
+
+  import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
+
+  /**
+   * This element is used within the GenericTile control that generates a combination of an icon and a text
+   * to create a TileInfo
+   *
+   * @since 1.124
+   */
+  export default class TileInfo extends UI5Element {
+    /**
+     * Constructor for a new TileInfo.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor(
+      /**
+       * Initial settings for the new control.
+       */
+      mSettings?: $TileInfoSettings
+    );
+    /**
+     * Constructor for a new TileInfo.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor(
+      /**
+       * ID for the new control, it is generated automatically if an ID is not provided.
+       */
+      sId?: string,
+      /**
+       * Initial settings for the new control.
+       */
+      mSettings?: $TileInfoSettings
+    );
+
+    /**
+     * Creates a new subclass of class sap.m.TileInfo with name `sClassName` and enriches it with the information
+     * contained in `oClassInfo`.
+     *
+     * `oClassInfo` might contain the same kind of information as described in {@link sap.ui.core.Element.extend}.
+     *
+     *
+     * @returns Created class / constructor function
+     */
+    static extend<T extends Record<string, unknown>>(
+      /**
+       * Name of the class being created
+       */
+      sClassName: string,
+      /**
+       * Object literal with information about the class
+       */
+      oClassInfo?: sap.ClassInfo<T, TileInfo>,
+      /**
+       * Constructor function for the metadata object; if not given, it defaults to the metadata implementation
+       * used by this class
+       */
+      FNMetaImpl?: Function
+    ): Function;
+    /**
+     * Returns a metadata object for class sap.m.TileInfo.
+     *
+     *
+     * @returns Metadata object describing this class
+     */
+    static getMetadata(): ElementMetadata;
+    /**
+     * Gets current value of property {@link #getBackgroundColor backgroundColor}.
+     *
+     * Defines the background color inside the TileInfo
+     *
+     * Default value is `WarningBackground`.
+     *
+     *
+     * @returns Value of property `backgroundColor`
+     */
+    getBackgroundColor(): TileInfoColor | keyof typeof TileInfoColor;
+    /**
+     * Gets current value of property {@link #getBorderColor borderColor}.
+     *
+     * Defines the border color of the TileInfo
+     *
+     * Default value is `WarningBorderColor`.
+     *
+     *
+     * @returns Value of property `borderColor`
+     */
+    getBorderColor(): TileInfoColor | keyof typeof TileInfoColor;
+    /**
+     * Gets current value of property {@link #getSrc src}.
+     *
+     * This property can be set by following options:
+     *
+     * **Option 1:**
+     *  The value has to be matched by following pattern `sap-icon://collection-name/icon-name` where `collection-name`
+     * and `icon-name` have to be replaced by the desired values. In case the default UI5 icons are used the
+     * `collection-name` can be omitted.
+     *  Example: `sap-icon://accept`
+     *
+     * **Option 2:** The value is determined by using {@link sap.ui.core.IconPool.getIconURI} with an Icon name
+     * parameter and an optional collection parameter which is required when using application extended Icons.
+     *  Example: `IconPool.getIconURI("accept")`
+     *
+     *
+     * @returns Value of property `src`
+     */
+    getSrc(): URI;
+    /**
+     * Gets current value of property {@link #getText text}.
+     *
+     * Defines the text inside the TileInfo.
+     *
+     * Default value is `empty string`.
+     *
+     *
+     * @returns Value of property `text`
+     */
+    getText(): string;
+    /**
+     * Gets current value of property {@link #getTextColor textColor}.
+     *
+     * Defines the text color inside the TileInfo
+     *
+     * Default value is `CriticalTextColor`.
+     *
+     *
+     * @returns Value of property `textColor`
+     */
+    getTextColor(): TileInfoColor | keyof typeof TileInfoColor;
+    /**
+     * Sets a new value for property {@link #getBackgroundColor backgroundColor}.
+     *
+     * Defines the background color inside the TileInfo
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `WarningBackground`.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setBackgroundColor(
+      /**
+       * New value for property `backgroundColor`
+       */
+      sBackgroundColor?: TileInfoColor | keyof typeof TileInfoColor
+    ): this;
+    /**
+     * Sets a new value for property {@link #getBorderColor borderColor}.
+     *
+     * Defines the border color of the TileInfo
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `WarningBorderColor`.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setBorderColor(
+      /**
+       * New value for property `borderColor`
+       */
+      sBorderColor?: TileInfoColor | keyof typeof TileInfoColor
+    ): this;
+    /**
+     * Sets a new value for property {@link #getSrc src}.
+     *
+     * This property can be set by following options:
+     *
+     * **Option 1:**
+     *  The value has to be matched by following pattern `sap-icon://collection-name/icon-name` where `collection-name`
+     * and `icon-name` have to be replaced by the desired values. In case the default UI5 icons are used the
+     * `collection-name` can be omitted.
+     *  Example: `sap-icon://accept`
+     *
+     * **Option 2:** The value is determined by using {@link sap.ui.core.IconPool.getIconURI} with an Icon name
+     * parameter and an optional collection parameter which is required when using application extended Icons.
+     *  Example: `IconPool.getIconURI("accept")`
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setSrc(
+      /**
+       * New value for property `src`
+       */
+      sSrc?: URI
+    ): this;
+    /**
+     * Sets a new value for property {@link #getText text}.
+     *
+     * Defines the text inside the TileInfo.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `empty string`.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setText(
+      /**
+       * New value for property `text`
+       */
+      sText?: string
+    ): this;
+    /**
+     * Sets a new value for property {@link #getTextColor textColor}.
+     *
+     * Defines the text color inside the TileInfo
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `CriticalTextColor`.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setTextColor(
+      /**
+       * New value for property `textColor`
+       */
+      sTextColor?: TileInfoColor | keyof typeof TileInfoColor
+    ): this;
+  }
+  /**
+   * Describes the settings that can be provided to the TileInfo constructor.
+   */
+  export interface $TileInfoSettings extends $ElementSettings {
+    /**
+     * This property can be set by following options:
+     *
+     * **Option 1:**
+     *  The value has to be matched by following pattern `sap-icon://collection-name/icon-name` where `collection-name`
+     * and `icon-name` have to be replaced by the desired values. In case the default UI5 icons are used the
+     * `collection-name` can be omitted.
+     *  Example: `sap-icon://accept`
+     *
+     * **Option 2:** The value is determined by using {@link sap.ui.core.IconPool.getIconURI} with an Icon name
+     * parameter and an optional collection parameter which is required when using application extended Icons.
+     *  Example: `IconPool.getIconURI("accept")`
+     */
+    src?: URI | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * Defines the text inside the TileInfo.
+     */
+    text?: string | PropertyBindingInfo;
+
+    /**
+     * Defines the text color inside the TileInfo
+     */
+    textColor?:
+      | (TileInfoColor | keyof typeof TileInfoColor)
+      | PropertyBindingInfo
+      | `{${string}}`;
+
+    /**
+     * Defines the background color inside the TileInfo
+     */
+    backgroundColor?:
+      | (TileInfoColor | keyof typeof TileInfoColor)
+      | PropertyBindingInfo
+      | `{${string}}`;
+
+    /**
+     * Defines the border color of the TileInfo
+     */
+    borderColor?:
+      | (TileInfoColor | keyof typeof TileInfoColor)
+      | PropertyBindingInfo
+      | `{${string}}`;
+  }
+}
+
 declare module "sap/m/TimePicker" {
   import {
     default as DateTimeField,
@@ -144456,7 +147397,8 @@ declare module "sap/m/Title" {
    */
   export default class Title
     extends Control
-    implements IShrinkable, /* was: sap.m.IToolbarInteractiveControl */ Object {
+    implements IShrinkable, /* was: sap.m.IToolbarInteractiveControl */ Object
+  {
     __implements__sap_ui_core_IShrinkable: boolean;
     __implements__sap_m_IToolbarInteractiveControl: boolean;
     /**
@@ -144998,7 +147940,8 @@ declare module "sap/m/ToggleButton" {
    */
   export default class ToggleButton
     extends Button
-    implements /* was: sap.m.IToolbarInteractiveControl */ Object {
+    implements /* was: sap.m.IToolbarInteractiveControl */ Object
+  {
     __implements__sap_m_IToolbarInteractiveControl: boolean;
     /**
      * Constructor for a new `ToggleButton`.
@@ -147831,7 +150774,8 @@ declare module "sap/m/ToolbarSeparator" {
    */
   export default class ToolbarSeparator
     extends Control
-    implements IOverflowToolbarContent {
+    implements IOverflowToolbarContent
+  {
     __implements__sap_m_IOverflowToolbarContent: boolean;
     /**
      * Constructor for a new `ToolbarSeparator`.
@@ -148921,7 +151865,8 @@ declare module "sap/m/upload/FilePreviewDialog" {
    * Overview:
    *
    * Dialog with a carousel to preview files uploaded using the UploadSetwithTable control. This Element should
-   * only be used within the {@link sap.m.upload.UploadSetwithTable UploadSetwithTable} control as an association.
+   * only be used within the {@link sap.m.upload.UploadSetwithTable UploadSetwithTable} control or {@link sap.m.plugins.UploadSetwithTable UploadSetwithTable }
+   * Plugin as an association.
    *
    * Supported File Types for Preview:
    *
@@ -149280,6 +152225,13 @@ declare module "sap/m/upload/p13n/mediator/BaseMediator" {
      * @returns returns the upload set table control
      */
     getControl(): UploadSetwithTable;
+    /**
+     * Gets the view for the particular control
+     *
+     *
+     * @returns returns the view object
+     */
+    getView(): object;
   }
 }
 
@@ -150042,6 +152994,8 @@ declare module "sap/m/upload/UploaderTableItem" {
 
   import UploadSetwithTableItem from "sap/m/upload/UploadSetwithTableItem";
 
+  import UploadItem from "sap/m/upload/UploadItem";
+
   import Item from "sap/ui/core/Item";
 
   import UploaderHttpRequestMethod from "sap/m/upload/UploaderHttpRequestMethod";
@@ -150332,7 +153286,7 @@ declare module "sap/m/upload/UploaderTableItem" {
       /**
        * Item representing the file to be downloaded.
        */
-      oItem: UploadSetwithTableItem,
+      oItem: UploadSetwithTableItem | UploadItem,
       /**
        * List of header fields to be added to the GET request.
        */
@@ -150498,7 +153452,7 @@ declare module "sap/m/upload/UploaderTableItem" {
       /**
        * Item representing the file to be uploaded.
        */
-      oItem: UploadSetwithTableItem,
+      oItem: UploadSetwithTableItem | UploadItem,
       /**
        * Collection of request header fields to be send along.
        */
@@ -150558,9 +153512,10 @@ declare module "sap/m/upload/UploaderTableItem" {
    */
   export interface UploaderTableItem$UploadCompletedEventParameters {
     /**
-     * The item that was uploaded.
+     * The item {@link sap.m.upload.UploadSetwithTableItem UploadSetwithTableItem} or {@link sap.m.upload.UploadItem UploadItem }
+     * that was uploaded.
      */
-    item?: UploadSetwithTableItem;
+    item?: any;
 
     /**
      * A JSON object containing the additional response parameters like response, responseXML, readyState, status
@@ -150592,9 +153547,10 @@ declare module "sap/m/upload/UploaderTableItem" {
    */
   export interface UploaderTableItem$UploadProgressedEventParameters {
     /**
-     * The item that is being uploaded.
+     * The item {@link sap.m.upload.UploadSetwithTableItem UploadSetwithTableItem} or {@link sap.m.upload.UploadItem UploadItem }
+     * that is being uploaded.
      */
-    item?: UploadSetwithTableItem;
+    item?: any;
 
     /**
      * The number of bytes transferred since the beginning of the operation. This doesn't include headers and
@@ -150622,9 +153578,10 @@ declare module "sap/m/upload/UploaderTableItem" {
    */
   export interface UploaderTableItem$UploadStartedEventParameters {
     /**
-     * The item that is going to be uploaded.
+     * The item {@link sap.m.upload.UploadSetwithTableItem UploadSetwithTableItem} or {@link sap.m.upload.UploadItem UploadItem }
+     * that is going to be uploaded.
      */
-    item?: UploadSetwithTableItem;
+    item?: any;
   }
 
   /**
@@ -150634,6 +153591,711 @@ declare module "sap/m/upload/UploaderTableItem" {
     UploaderTableItem$UploadStartedEventParameters,
     UploaderTableItem
   >;
+}
+
+declare module "sap/m/upload/UploadItem" {
+  import { default as UI5Element, $ElementSettings } from "sap/ui/core/Element";
+
+  import Item from "sap/ui/core/Item";
+
+  import ElementMetadata from "sap/ui/core/ElementMetadata";
+
+  import { UploadState } from "sap/m/library";
+
+  import {
+    PropertyBindingInfo,
+    AggregationBindingInfo,
+  } from "sap/ui/base/ManagedObject";
+
+  /**
+   * `sap.m.upload.UploadItem` represents one item to be uploaded using the {@link sap.m.plugins.UploadSetwithTable UploadSetwithTable}
+   *
+   * **Note:** This element should only be used within the {@link sap.m.plugins.UploadSetwithTable UploadSetwithTable }
+   * plugin.
+   *
+   * @since 1.124
+   * @experimental (since 1.124)
+   */
+  export default class UploadItem extends UI5Element {
+    /**
+     * Constructor for a new UploadItem.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor(
+      /**
+       * Initial settings for the new control.
+       */
+      mSettings?: $UploadItemSettings
+    );
+    /**
+     * Constructor for a new UploadItem.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor(
+      /**
+       * Id for the new control, it is generated automatically if no ID is provided.
+       */
+      sId?: string,
+      /**
+       * Initial settings for the new control.
+       */
+      mSettings?: $UploadItemSettings
+    );
+
+    /**
+     * Creates a new subclass of class sap.m.upload.UploadItem with name `sClassName` and enriches it with the
+     * information contained in `oClassInfo`.
+     *
+     * `oClassInfo` might contain the same kind of information as described in {@link sap.ui.core.Element.extend}.
+     *
+     *
+     * @returns Created class / constructor function
+     */
+    static extend<T extends Record<string, unknown>>(
+      /**
+       * Name of the class being created
+       */
+      sClassName: string,
+      /**
+       * Object literal with information about the class
+       */
+      oClassInfo?: sap.ClassInfo<T, UploadItem>,
+      /**
+       * Constructor function for the metadata object; if not given, it defaults to the metadata implementation
+       * used by this class
+       */
+      FNMetaImpl?: Function
+    ): Function;
+    /**
+     * Returns a metadata object for class sap.m.upload.UploadItem.
+     *
+     *
+     * @returns Metadata object describing this class
+     */
+    static getMetadata(): ElementMetadata;
+    /**
+     * Adds some headerField to the aggregation {@link #getHeaderFields headerFields}.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    addHeaderField(
+      /**
+       * The headerField to add; if empty, nothing is inserted
+       */
+      oHeaderField: Item
+    ): this;
+    /**
+     * Destroys all the headerFields in the aggregation {@link #getHeaderFields headerFields}.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    destroyHeaderFields(): this;
+    /**
+     * Downloads the item. Only possible when the item has a valid URL specified in the `url` property.
+     *
+     *
+     * @returns `true` if download is possible, `false` otherwise.
+     */
+    download(
+      /**
+       * Whether to ask for a location where to download the file or not.
+       */
+      bAskForLocation: boolean
+    ): boolean;
+    /**
+     * Returns the details of the file selected from the CloudFilePicker control.
+     *
+     *
+     * @returns oCloudFileInfo Specifies the details of the file selected from the cloudFilePicker control.
+     */
+    getCloudFileInfo(): /* was: sap.suite.ui.commons.CloudFileInfo */ any;
+    /**
+     * Gets current value of property {@link #getFileName fileName}.
+     *
+     * Specifies the name of the uploaded file.
+     *
+     *
+     * @returns Value of property `fileName`
+     */
+    getFileName(): string;
+    /**
+     * Returns file object.
+     *
+     *
+     * @returns File object.
+     */
+    getFileObject(): File | Blob;
+    /**
+     * Gets current value of property {@link #getFileSize fileSize}.
+     *
+     * Specifies file size of the item in bytes.
+     *
+     * Default value is `0`.
+     *
+     *
+     * @returns Value of property `fileSize`
+     */
+    getFileSize(): float;
+    /**
+     * Gets content of aggregation {@link #getHeaderFields headerFields}.
+     *
+     * Header fields to be included in the header section of an XMLHttpRequest (XHR) request
+     */
+    getHeaderFields(): Item[];
+    /**
+     * Gets current value of property {@link #getMediaType mediaType}.
+     *
+     * Specifies the MIME type of the file.
+     *
+     *
+     * @returns Value of property `mediaType`
+     */
+    getMediaType(): string;
+    /**
+     * Gets current value of property {@link #getPreviewable previewable}.
+     *
+     * Specifies whether the item can be previewed.
+     *
+     * Default value is `true`.
+     *
+     *
+     * @returns Value of property `previewable`
+     */
+    getPreviewable(): boolean;
+    /**
+     * Gets current value of property {@link #getUploadState uploadState}.
+     *
+     * State of the item relevant to its upload process.
+     *
+     *
+     * @returns Value of property `uploadState`
+     */
+    getUploadState(): UploadState | keyof typeof UploadState;
+    /**
+     * Gets current value of property {@link #getUploadUrl uploadUrl}.
+     *
+     * URL where the uploaded files are stored. If empty, uploadUrl from the uploader is considered.
+     *
+     *
+     * @returns Value of property `uploadUrl`
+     */
+    getUploadUrl(): string;
+    /**
+     * Gets current value of property {@link #getUrl url}.
+     *
+     * Specifies the URL where the file is located.
+     *
+     *
+     * @returns Value of property `url`
+     */
+    getUrl(): string;
+    /**
+     * Checks for the provided `sap.ui.core.Item` in the aggregation {@link #getHeaderFields headerFields}.
+     * and returns its index if found or -1 otherwise.
+     *
+     *
+     * @returns The index of the provided control in the aggregation if found, or -1 otherwise
+     */
+    indexOfHeaderField(
+      /**
+       * The headerField whose index is looked for
+       */
+      oHeaderField: Item
+    ): int;
+    /**
+     * Inserts a headerField into the aggregation {@link #getHeaderFields headerFields}.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    insertHeaderField(
+      /**
+       * The headerField to insert; if empty, nothing is inserted
+       */
+      oHeaderField: Item,
+      /**
+       * The `0`-based index the headerField should be inserted at; for a negative value of `iIndex`, the headerField
+       * is inserted at position 0; for a value greater than the current size of the aggregation, the headerField
+       * is inserted at the last position
+       */
+      iIndex: int
+    ): this;
+    /**
+     * Validates if the item is restricted, to check if it is restricted for the file type, media type, maximum
+     * file name length and maximum file size limit.
+     *
+     *
+     * @returns `true` if item is restricted, `false` otherwise.
+     */
+    isRestricted(): boolean;
+    /**
+     * Removes all the controls from the aggregation {@link #getHeaderFields headerFields}.
+     *
+     * Additionally, it unregisters them from the hosting UIArea.
+     *
+     *
+     * @returns An array of the removed elements (might be empty)
+     */
+    removeAllHeaderFields(): Item[];
+    /**
+     * Removes a headerField from the aggregation {@link #getHeaderFields headerFields}.
+     *
+     *
+     * @returns The removed headerField or `null`
+     */
+    removeHeaderField(
+      /**
+       * The headerField to remove or its index or id
+       */
+      vHeaderField: int | string | Item
+    ): Item | null;
+    /**
+     * Sets a new value for property {@link #getFileName fileName}.
+     *
+     * Specifies the name of the uploaded file.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setFileName(
+      /**
+       * New value for property `fileName`
+       */
+      sFileName?: string
+    ): this;
+    /**
+     * Sets a new value for property {@link #getFileSize fileSize}.
+     *
+     * Specifies file size of the item in bytes.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `0`.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setFileSize(
+      /**
+       * New value for property `fileSize`
+       */
+      fFileSize?: float
+    ): this;
+    /**
+     * Sets a new value for property {@link #getMediaType mediaType}.
+     *
+     * Specifies the MIME type of the file.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setMediaType(
+      /**
+       * New value for property `mediaType`
+       */
+      sMediaType?: string
+    ): this;
+    /**
+     * Sets a new value for property {@link #getPreviewable previewable}.
+     *
+     * Specifies whether the item can be previewed.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `true`.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setPreviewable(
+      /**
+       * New value for property `previewable`
+       */
+      bPreviewable?: boolean
+    ): this;
+    /**
+     * Sets a new value for property {@link #getUploadState uploadState}.
+     *
+     * State of the item relevant to its upload process.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setUploadState(
+      /**
+       * New value for property `uploadState`
+       */
+      sUploadState?: UploadState | keyof typeof UploadState
+    ): this;
+    /**
+     * Sets a new value for property {@link #getUploadUrl uploadUrl}.
+     *
+     * URL where the uploaded files are stored. If empty, uploadUrl from the uploader is considered.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setUploadUrl(
+      /**
+       * New value for property `uploadUrl`
+       */
+      sUploadUrl?: string
+    ): this;
+    /**
+     * Sets a new value for property {@link #getUrl url}.
+     *
+     * Specifies the URL where the file is located.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setUrl(
+      /**
+       * New value for property `url`
+       */
+      sUrl?: string
+    ): this;
+  }
+  /**
+   * Describes the settings that can be provided to the UploadItem constructor.
+   *
+   * @experimental (since 1.124)
+   */
+  export interface $UploadItemSettings extends $ElementSettings {
+    /**
+     * Specifies the name of the uploaded file.
+     */
+    fileName?: string | PropertyBindingInfo;
+
+    /**
+     * Specifies the MIME type of the file.
+     */
+    mediaType?: string | PropertyBindingInfo;
+
+    /**
+     * Specifies the URL where the file is located.
+     */
+    url?: string | PropertyBindingInfo;
+
+    /**
+     * URL where the uploaded files are stored. If empty, uploadUrl from the uploader is considered.
+     */
+    uploadUrl?: string | PropertyBindingInfo;
+
+    /**
+     * State of the item relevant to its upload process.
+     */
+    uploadState?:
+      | (UploadState | keyof typeof UploadState)
+      | PropertyBindingInfo
+      | `{${string}}`;
+
+    /**
+     * Specifies whether the item can be previewed.
+     */
+    previewable?: boolean | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * Specifies file size of the item in bytes.
+     */
+    fileSize?: float | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * Header fields to be included in the header section of an XMLHttpRequest (XHR) request
+     */
+    headerFields?: Item[] | Item | AggregationBindingInfo | `{${string}}`;
+  }
+}
+
+declare module "sap/m/upload/UploadItemConfiguration" {
+  import { default as UI5Element, $ElementSettings } from "sap/ui/core/Element";
+
+  import ElementMetadata from "sap/ui/core/ElementMetadata";
+
+  import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
+
+  /**
+   * `sap.m.UploadItemConfiguration` represents the configuration for the items in the {@link sap.m.plugins.UploadSetwithTable UploadSetwithTable }
+   * plugin.
+   * The configuration template represents the paths in the model to the file name, mediaType, url, uploadUrl,
+   * previewable, and file size properties in reference to the {@link sap.m.upload.UploadItem UploadItem}.
+   * This is essential for the plugin in understanding the structure of the model data bound to continue with
+   * operations.
+   * **Note:** Configuration is mandatory for the plugin to offer the features such as file preview, download,
+   * rename etc. The element must be used only within the {@link sap.m.plugins.UploadSetwithTable UploadSetwithTable }
+   * plugin.
+   *
+   * @since 1.124
+   * @experimental (since 1.124)
+   */
+  export default class UploadItemConfiguration extends UI5Element {
+    /**
+     * Constructor for a new UploadItemConfiguration.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor(
+      /**
+       * Initial settings for the new Element.
+       */
+      mSettings?: $UploadItemConfigurationSettings
+    );
+    /**
+     * Constructor for a new UploadItemConfiguration.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor(
+      /**
+       * Id for the new Element, it is generated automatically if no ID is provided.
+       */
+      sId?: string,
+      /**
+       * Initial settings for the new Element.
+       */
+      mSettings?: $UploadItemConfigurationSettings
+    );
+
+    /**
+     * Creates a new subclass of class sap.m.upload.UploadItemConfiguration with name `sClassName` and enriches
+     * it with the information contained in `oClassInfo`.
+     *
+     * `oClassInfo` might contain the same kind of information as described in {@link sap.ui.core.Element.extend}.
+     *
+     *
+     * @returns Created class / constructor function
+     */
+    static extend<T extends Record<string, unknown>>(
+      /**
+       * Name of the class being created
+       */
+      sClassName: string,
+      /**
+       * Object literal with information about the class
+       */
+      oClassInfo?: sap.ClassInfo<T, UploadItemConfiguration>,
+      /**
+       * Constructor function for the metadata object; if not given, it defaults to the metadata implementation
+       * used by this class
+       */
+      FNMetaImpl?: Function
+    ): Function;
+    /**
+     * Returns a metadata object for class sap.m.upload.UploadItemConfiguration.
+     *
+     *
+     * @returns Metadata object describing this class
+     */
+    static getMetadata(): ElementMetadata;
+    /**
+     * Gets current value of property {@link #getFileNamePath fileNamePath}.
+     *
+     * Specifies the path in the model to the file name
+     *
+     *
+     * @returns Value of property `fileNamePath`
+     */
+    getFileNamePath(): string;
+    /**
+     * Gets current value of property {@link #getFileSizePath fileSizePath}.
+     *
+     * Specifies path in the model to the file size.
+     *
+     *
+     * @returns Value of property `fileSizePath`
+     */
+    getFileSizePath(): string;
+    /**
+     * Gets current value of property {@link #getMediaTypePath mediaTypePath}.
+     *
+     * Specifies the path in the model to the file mediaType.
+     *
+     *
+     * @returns Value of property `mediaTypePath`
+     */
+    getMediaTypePath(): string;
+    /**
+     * Gets current value of property {@link #getPreviewablePath previewablePath}.
+     *
+     * Specifies the path in the model to determine if the file uploaded can be previewed.
+     *
+     *
+     * @returns Value of property `previewablePath`
+     */
+    getPreviewablePath(): string;
+    /**
+     * Gets current value of property {@link #getUploadUrlPath uploadUrlPath}.
+     *
+     * Specifies the path in the model for upload URL. Used to upload the file.
+     *
+     *
+     * @returns Value of property `uploadUrlPath`
+     */
+    getUploadUrlPath(): string;
+    /**
+     * Gets current value of property {@link #getUrlPath urlPath}.
+     *
+     * Specifies the path in the model to the file URL. It is used to download/access the file.
+     *
+     *
+     * @returns Value of property `urlPath`
+     */
+    getUrlPath(): string;
+    /**
+     * Sets a new value for property {@link #getFileNamePath fileNamePath}.
+     *
+     * Specifies the path in the model to the file name
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setFileNamePath(
+      /**
+       * New value for property `fileNamePath`
+       */
+      sFileNamePath?: string
+    ): this;
+    /**
+     * Sets a new value for property {@link #getFileSizePath fileSizePath}.
+     *
+     * Specifies path in the model to the file size.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setFileSizePath(
+      /**
+       * New value for property `fileSizePath`
+       */
+      sFileSizePath?: string
+    ): this;
+    /**
+     * Sets a new value for property {@link #getMediaTypePath mediaTypePath}.
+     *
+     * Specifies the path in the model to the file mediaType.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setMediaTypePath(
+      /**
+       * New value for property `mediaTypePath`
+       */
+      sMediaTypePath?: string
+    ): this;
+    /**
+     * Sets a new value for property {@link #getPreviewablePath previewablePath}.
+     *
+     * Specifies the path in the model to determine if the file uploaded can be previewed.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setPreviewablePath(
+      /**
+       * New value for property `previewablePath`
+       */
+      sPreviewablePath?: string
+    ): this;
+    /**
+     * Sets a new value for property {@link #getUploadUrlPath uploadUrlPath}.
+     *
+     * Specifies the path in the model for upload URL. Used to upload the file.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setUploadUrlPath(
+      /**
+       * New value for property `uploadUrlPath`
+       */
+      sUploadUrlPath?: string
+    ): this;
+    /**
+     * Sets a new value for property {@link #getUrlPath urlPath}.
+     *
+     * Specifies the path in the model to the file URL. It is used to download/access the file.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setUrlPath(
+      /**
+       * New value for property `urlPath`
+       */
+      sUrlPath?: string
+    ): this;
+  }
+  /**
+   * Describes the settings that can be provided to the UploadItemConfiguration constructor.
+   *
+   * @experimental (since 1.124)
+   */
+  export interface $UploadItemConfigurationSettings extends $ElementSettings {
+    /**
+     * Specifies the path in the model to the file name
+     */
+    fileNamePath?: string | PropertyBindingInfo;
+
+    /**
+     * Specifies the path in the model to the file mediaType.
+     */
+    mediaTypePath?: string | PropertyBindingInfo;
+
+    /**
+     * Specifies the path in the model to the file URL. It is used to download/access the file.
+     */
+    urlPath?: string | PropertyBindingInfo;
+
+    /**
+     * Specifies the path in the model for upload URL. Used to upload the file.
+     */
+    uploadUrlPath?: string | PropertyBindingInfo;
+
+    /**
+     * Specifies the path in the model to determine if the file uploaded can be previewed.
+     */
+    previewablePath?: string | PropertyBindingInfo;
+
+    /**
+     * Specifies path in the model to the file size.
+     */
+    fileSizePath?: string | PropertyBindingInfo;
+  }
 }
 
 declare module "sap/m/upload/UploadSet" {
@@ -155383,8 +159045,7 @@ declare module "sap/m/upload/UploadSetwithTable" {
    * personalization specific properties for column and is essential to setup personalization for the `sap.m.upload.UploadSetwithTable`
    * control.
    *
-   * @since 1.120
-   * @experimental (since 1.120)
+   * @deprecated (since 1.124) - replaced by {@link sap.m.plugins.UploadSetwithTable}
    */
   export default class UploadSetwithTable extends Table {
     /**
@@ -157047,6 +160708,8 @@ declare module "sap/m/upload/UploadSetwithTable" {
   }
   /**
    * Item info object sent as paramter to {@link sap.m.upload.UploadSetwithTable.itemValidationHandler itemValidationHandler callback}
+   *
+   * @deprecated (since 1.124)
    */
   export type ItemInfo = {
     /**
@@ -157066,6 +160729,8 @@ declare module "sap/m/upload/UploadSetwithTable" {
   /**
    * Callback function to perform additional validations or configurations for the item queued up for upload
    * and to finally trigger the upload.
+   *
+   * @deprecated (since 1.124)
    */
   export type itemValidationHandler = (
     oItemInfo: ItemInfo
@@ -157074,7 +160739,7 @@ declare module "sap/m/upload/UploadSetwithTable" {
   /**
    * Describes the settings that can be provided to the UploadSetwithTable constructor.
    *
-   * @experimental (since 1.120)
+   * @deprecated (since 1.124) - replaced by {@link sap.m.plugins.UploadSetwithTable}
    */
   export interface $UploadSetwithTableSettings extends $TableSettings {
     /**
@@ -157539,8 +161204,7 @@ declare module "sap/m/upload/UploadSetwithTableItem" {
    * **Note:** This control should only be used within the {@link sap.m.upload.UploadSetwithTable UploadSetwithTable }
    * control. The inherited counter property of sap.m.ListItemBase is not supported.
    *
-   * @since 1.120
-   * @experimental (since 1.120)
+   * @deprecated (since 1.124) - replaced by {@link sap.m.upload.UploadItem}
    */
   export default class UploadSetwithTableItem extends ColumnListItem {
     /**
@@ -157907,7 +161571,7 @@ declare module "sap/m/upload/UploadSetwithTableItem" {
   /**
    * Describes the settings that can be provided to the UploadSetwithTableItem constructor.
    *
-   * @experimental (since 1.120)
+   * @deprecated (since 1.124) - replaced by {@link sap.m.upload.UploadItem}
    */
   export interface $UploadSetwithTableItemSettings
     extends $ColumnListItemSettings {
@@ -162239,7 +165903,8 @@ declare module "sap/m/VariantManagement" {
     implements
       IShrinkable,
       IOverflowToolbarContent,
-      /* was: sap.m.IToolbarInteractiveControl */ Object {
+      /* was: sap.m.IToolbarInteractiveControl */ Object
+  {
     __implements__sap_ui_core_IShrinkable: boolean;
     __implements__sap_m_IOverflowToolbarContent: boolean;
     __implements__sap_m_IToolbarInteractiveControl: boolean;
@@ -164452,10 +168117,11 @@ declare module "sap/m/ViewSettingsFilterItem" {
   /**
    * Event object of the ViewSettingsFilterItem#filterDetailItemsAggregationChange event.
    */
-  export type ViewSettingsFilterItem$FilterDetailItemsAggregationChangeEvent = Event<
-    ViewSettingsFilterItem$FilterDetailItemsAggregationChangeEventParameters,
-    ViewSettingsFilterItem
-  >;
+  export type ViewSettingsFilterItem$FilterDetailItemsAggregationChangeEvent =
+    Event<
+      ViewSettingsFilterItem$FilterDetailItemsAggregationChangeEventParameters,
+      ViewSettingsFilterItem
+    >;
 }
 
 declare module "sap/m/ViewSettingsItem" {
@@ -165665,7 +169331,8 @@ declare module "sap/m/Wizard" {
    */
   export default class Wizard
     extends Control
-    implements IDynamicPageStickyContent {
+    implements IDynamicPageStickyContent
+  {
     __implements__sap_f_IDynamicPageStickyContent: boolean;
     /**
      * Constructor for a new Wizard.
@@ -167537,6 +171204,8 @@ declare namespace sap {
 
     "sap/m/plugins/PasteProvider": undefined;
 
+    "sap/m/plugins/UploadSetwithTable": undefined;
+
     "sap/m/Popover": undefined;
 
     "sap/m/ProgressIndicator": undefined;
@@ -167763,6 +171432,8 @@ declare namespace sap {
 
     "sap/m/TileContent": undefined;
 
+    "sap/m/TileInfo": undefined;
+
     "sap/m/TimePicker": undefined;
 
     "sap/m/TimePickerClocks": undefined;
@@ -167804,6 +171475,10 @@ declare namespace sap {
     "sap/m/upload/UploaderHttpRequestMethod": undefined;
 
     "sap/m/upload/UploaderTableItem": undefined;
+
+    "sap/m/upload/UploadItem": undefined;
+
+    "sap/m/upload/UploadItemConfiguration": undefined;
 
     "sap/m/upload/UploadSet": undefined;
 

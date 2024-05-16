@@ -5299,7 +5299,7 @@ declare namespace Office {
          * @param permissions An array of device capabilities to which an add-in is requesting access.
          *     In Outlook on the web, an add-in can request access to a user's camera, geolocation, and microphone.
          * @param options An object literal that contains the `asyncContext` property. Assign any object you wish to access in the callback function to the `asyncContext` property.
-         * @param callback When the method completes, the function passed in the `callback` parameter is called with a single parameter, `asyncResult`, which is an `Office.AsyncResult object.
+         * @param callback When the method completes, the function passed in the `callback` parameter is called with a single parameter, `asyncResult`, which is an `Office.AsyncResult` object.
          *     If the user grants permission to access the requested device capabilities, `true` is returned in the `asyncResult.value` property.
          */
         requestPermissionsAsync(permissions: Office.DevicePermissionType[], options: Office.AsyncContextOptions, callback: (asyncResult: Office.AsyncResult<boolean>) => void): void;
@@ -5337,7 +5337,7 @@ declare namespace Office {
          *
          * @param permissions An array of device capabilities to which an add-in is requesting access.
          *     In Outlook on the web, an add-in can request access to a user's camera, geolocation, and microphone.
-         * @param callback When the method completes, the function passed in the `callback` parameter is called with a single parameter, `asyncResult`, which is an `Office.AsyncResult object.
+         * @param callback When the method completes, the function passed in the `callback` parameter is called with a single parameter, `asyncResult`, which is an `Office.AsyncResult` object.
          *     If the user grants permission to access the requested device capabilities, `true` is returned in the `asyncResult.value` property.
          */
         requestPermissionsAsync(permissions: Office.DevicePermissionType[], callback: (asyncResult: Office.AsyncResult<boolean>) => void): void;

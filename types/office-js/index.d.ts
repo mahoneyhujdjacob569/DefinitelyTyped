@@ -242,6 +242,10 @@ declare namespace Office {
      */
     const auth: Auth;
     /**
+     * Represents the Device Permission interface.
+     */
+    const devicePermission: DevicePermission;
+    /**
      * Represents the ribbon associated with the Office application.
      */
     const ribbon: Ribbon;

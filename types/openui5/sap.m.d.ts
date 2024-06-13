@@ -1,4 +1,4 @@
-// For Library Version: 1.124.0
+// For Library Version: 1.125.0
 
 declare module "sap/f/library" {
   export interface IShellBar {
@@ -420,6 +420,29 @@ declare module "sap/m/library" {
      * Carousel arrows are placed on the sides of the page indicator of the Carousel.
      */
     PageIndicator = "PageIndicator",
+  }
+  /**
+   * Types for the placement of the page indicator of the Carousel control.
+   *
+   * This enum is part of the 'sap/m/library' module export and must be accessed by the property 'CarouselPageIndicatorPlacementType'.
+   */
+  export enum CarouselPageIndicatorPlacementType {
+    /**
+     * Page indicator will be placed at the bottom of the Carousel.
+     */
+    Bottom = "Bottom",
+    /**
+     * Page indicator will be placed over the Carousel content, bottom aligned.
+     */
+    OverContentBottom = "OverContentBottom",
+    /**
+     * Page indicator will be placed over the Carousel content, top aligned.
+     */
+    OverContentTop = "OverContentTop",
+    /**
+     * Page indicator will be placed at the top of the Carousel.
+     */
+    Top = "Top",
   }
   /**
    * Defines how pages will be scrolled, when clicking the arrow.
@@ -5478,24 +5501,14 @@ declare module "sap/m/ActionTile" {
       bEnableDynamicHeight?: boolean
     ): this;
     /**
-     * Sets a new value for property {@link #getEnableIconFrame enableIconFrame}.
-     *
-     * Decides whether the headerImage should have a frame or not.
-     *
-     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
-     *
-     * Default value is `false`.
-     *
-     * @experimental (since 1.124)
-     *
-     * @returns Reference to `this` in order to allow method chaining
+     * Sets the enableIconFrame property of the ActionTile.
      */
     setEnableIconFrame(
       /**
-       * New value for property `enableIconFrame`
+       * Determines whether the icon frame should be enabled or not.
        */
-      bEnableIconFrame?: boolean
-    ): this;
+      bValue: boolean
+    ): void;
     /**
      * Sets a new value for property {@link #getPriority priority}.
      *
@@ -11117,7 +11130,7 @@ declare module "sap/m/Carousel" {
     CarouselArrowsPlacement,
     BackgroundDesign,
     BorderDesign,
-    PlacementType,
+    CarouselPageIndicatorPlacementType,
   } from "sap/m/library";
 
   import CarouselLayout from "sap/m/CarouselLayout";
@@ -11142,7 +11155,7 @@ declare module "sap/m/Carousel" {
    * 	 - `showPageIndicator` - determines if the indicator is displayed.
    * 	 - If the pages are less than 9, the page indicator is represented with bullets.
    * 	 - If the pages are 9 or more, the page indicator is numeric.
-   * 	 - `pageIndicatorPlacement` - determines where the indicator is located. Default (`sap.m.PlacementType.Bottom`)
+   * 	 - `pageIndicatorPlacement` - determines where the indicator is located. Default (`sap.m.CarouselPageIndicatorPlacementType.Bottom`)
    *     - below the content.  Additionally, you can also change the location of the navigation arrows. By
    *     setting `arrowsPlacement` to `sap.m.CarouselArrowsPlacement.PageIndicator`, the arrows will be located
    *     at the bottom by the paging indicator. Note: When the content is of type `sap.m.Image` add "Image" text
@@ -11223,6 +11236,19 @@ declare module "sap/m/Carousel" {
      * @returns Metadata object describing this class
      */
     static getMetadata(): ElementMetadata;
+    /**
+     * Adds some ariaLabelledBy into the association {@link #getAriaLabelledBy ariaLabelledBy}.
+     *
+     * @since 1.125
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    addAriaLabelledBy(
+      /**
+       * The ariaLabelledBy to add; if empty, nothing is inserted
+       */
+      vAriaLabelledBy: ID | Control
+    ): this;
     /**
      * Adds some page to the aggregation {@link #getPages pages}.
      *
@@ -11585,6 +11611,12 @@ declare module "sap/m/Carousel" {
      */
     getActivePage(): ID | null;
     /**
+     * Returns array of IDs of the elements which are the current targets of the association {@link #getAriaLabelledBy ariaLabelledBy}.
+     *
+     * @since 1.125
+     */
+    getAriaLabelledBy(): ID[];
+    /**
      * Gets current value of property {@link #getArrowsPlacement arrowsPlacement}.
      *
      * Defines where the carousel's arrows are placed. Default is `sap.m.CarouselArrowsPlacement.Content` used
@@ -11674,16 +11706,25 @@ declare module "sap/m/Carousel" {
     /**
      * Gets current value of property {@link #getPageIndicatorPlacement pageIndicatorPlacement}.
      *
-     * Defines where the carousel's page indicator is displayed. Possible values are sap.m.PlacementType.Top,
-     * sap.m.PlacementType.Bottom. Other values are ignored and the default value will be applied. The default
-     * value is sap.m.PlacementType.Bottom.
+     * Defines where the carousel's page indicator is displayed. Possible values are sap.m.CarouselPageIndicatorPlacementType.Top,
+     * sap.m.CarouselPageIndicatorPlacementType.Bottom, CarouselPageIndicatorPlacementType.OverContentTop and
+     * CarouselPageIndicatorPlacementType.OverContentBottom.
+     *
+     * **Note:** when the page indicator is placed over the carousel's content (values "OverContentBottom" and
+     * "OverContentTop"), the properties `pageIndicatorBackgroundDesign` and `pageIndicatorBorderDesign` will
+     * not take effect.
+     *
+     * **Note:** We recommend using a page indicator placed over the carousel's content (values "OverContentBottom"
+     * and "OverContentTop") only if the content consists of images.
      *
      * Default value is `Bottom`.
      *
      *
      * @returns Value of property `pageIndicatorPlacement`
      */
-    getPageIndicatorPlacement(): PlacementType | keyof typeof PlacementType;
+    getPageIndicatorPlacement():
+      | CarouselPageIndicatorPlacementType
+      | keyof typeof CarouselPageIndicatorPlacementType;
     /**
      * Gets content of aggregation {@link #getPages pages}.
      *
@@ -11772,6 +11813,14 @@ declare module "sap/m/Carousel" {
      */
     previous(): this;
     /**
+     * Removes all the controls in the association named {@link #getAriaLabelledBy ariaLabelledBy}.
+     *
+     * @since 1.125
+     *
+     * @returns An array of the removed elements (might be empty)
+     */
+    removeAllAriaLabelledBy(): ID[];
+    /**
      * Removes all the controls from the aggregation {@link #getPages pages}.
      *
      * Additionally, it unregisters them from the hosting UIArea.
@@ -11780,6 +11829,19 @@ declare module "sap/m/Carousel" {
      * @returns An array of the removed elements (might be empty)
      */
     removeAllPages(): Control[];
+    /**
+     * Removes an ariaLabelledBy from the association named {@link #getAriaLabelledBy ariaLabelledBy}.
+     *
+     * @since 1.125
+     *
+     * @returns The removed ariaLabelledBy or `null`
+     */
+    removeAriaLabelledBy(
+      /**
+       * The ariaLabelledBy to be removed or its index or ID
+       */
+      vAriaLabelledBy: int | ID | Control
+    ): ID | null;
     /**
      * Removes a page from the aggregation {@link #getPages pages}.
      *
@@ -11940,9 +12002,16 @@ declare module "sap/m/Carousel" {
     /**
      * Sets a new value for property {@link #getPageIndicatorPlacement pageIndicatorPlacement}.
      *
-     * Defines where the carousel's page indicator is displayed. Possible values are sap.m.PlacementType.Top,
-     * sap.m.PlacementType.Bottom. Other values are ignored and the default value will be applied. The default
-     * value is sap.m.PlacementType.Bottom.
+     * Defines where the carousel's page indicator is displayed. Possible values are sap.m.CarouselPageIndicatorPlacementType.Top,
+     * sap.m.CarouselPageIndicatorPlacementType.Bottom, CarouselPageIndicatorPlacementType.OverContentTop and
+     * CarouselPageIndicatorPlacementType.OverContentBottom.
+     *
+     * **Note:** when the page indicator is placed over the carousel's content (values "OverContentBottom" and
+     * "OverContentTop"), the properties `pageIndicatorBackgroundDesign` and `pageIndicatorBorderDesign` will
+     * not take effect.
+     *
+     * **Note:** We recommend using a page indicator placed over the carousel's content (values "OverContentBottom"
+     * and "OverContentTop") only if the content consists of images.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -11955,7 +12024,9 @@ declare module "sap/m/Carousel" {
       /**
        * New value for property `pageIndicatorPlacement`
        */
-      sPageIndicatorPlacement?: PlacementType | keyof typeof PlacementType
+      sPageIndicatorPlacement?:
+        | CarouselPageIndicatorPlacementType
+        | keyof typeof CarouselPageIndicatorPlacementType
     ): this;
     /**
      * Sets a new value for property {@link #getShowBusyIndicator showBusyIndicator}.
@@ -12043,12 +12114,22 @@ declare module "sap/m/Carousel" {
     showPageIndicator?: boolean | PropertyBindingInfo | `{${string}}`;
 
     /**
-     * Defines where the carousel's page indicator is displayed. Possible values are sap.m.PlacementType.Top,
-     * sap.m.PlacementType.Bottom. Other values are ignored and the default value will be applied. The default
-     * value is sap.m.PlacementType.Bottom.
+     * Defines where the carousel's page indicator is displayed. Possible values are sap.m.CarouselPageIndicatorPlacementType.Top,
+     * sap.m.CarouselPageIndicatorPlacementType.Bottom, CarouselPageIndicatorPlacementType.OverContentTop and
+     * CarouselPageIndicatorPlacementType.OverContentBottom.
+     *
+     * **Note:** when the page indicator is placed over the carousel's content (values "OverContentBottom" and
+     * "OverContentTop"), the properties `pageIndicatorBackgroundDesign` and `pageIndicatorBorderDesign` will
+     * not take effect.
+     *
+     * **Note:** We recommend using a page indicator placed over the carousel's content (values "OverContentBottom"
+     * and "OverContentTop") only if the content consists of images.
      */
     pageIndicatorPlacement?:
-      | (PlacementType | keyof typeof PlacementType)
+      | (
+          | CarouselPageIndicatorPlacementType
+          | keyof typeof CarouselPageIndicatorPlacementType
+        )
       | PropertyBindingInfo
       | `{${string}}`;
 
@@ -12120,6 +12201,13 @@ declare module "sap/m/Carousel" {
      * the control id
      */
     activePage?: Control | string;
+
+    /**
+     * Association to controls / IDs which label this control (see WAI-ARIA attribute `aria-labelledby`).
+     *
+     * @since 1.125
+     */
+    ariaLabelledBy?: Array<Control | string>;
 
     /**
      * Carousel requires a new page to be loaded. This event may be used to fill the content of that page
@@ -38648,8 +38736,6 @@ declare module "sap/m/IconTabSeparator" {
 declare module "sap/m/IllustratedMessage" {
   import { default as Control, $ControlSettings } from "sap/ui/core/Control";
 
-  import Button from "sap/m/Button";
-
   import { ID, TitleLevel } from "sap/ui/core/library";
 
   import IllustratedMessageSize from "sap/m/IllustratedMessageSize";
@@ -38765,7 +38851,7 @@ declare module "sap/m/IllustratedMessage" {
       /**
        * The additionalContent to add; if empty, nothing is inserted
        */
-      oAdditionalContent: Button
+      oAdditionalContent: Control
     ): this;
     /**
      * Adds some illustrationAriaLabelledBy into the association {@link #getIllustrationAriaLabelledBy illustrationAriaLabelledBy}.
@@ -38819,7 +38905,7 @@ declare module "sap/m/IllustratedMessage" {
      *
      * @since 1.98
      */
-    getAdditionalContent(): Button[];
+    getAdditionalContent(): Control[];
     /**
      * Gets current value of property {@link #getAriaTitleLevel ariaTitleLevel}.
      *
@@ -38951,7 +39037,7 @@ declare module "sap/m/IllustratedMessage" {
      */
     getTitle(): string;
     /**
-     * Checks for the provided `sap.m.Button` in the aggregation {@link #getAdditionalContent additionalContent}.
+     * Checks for the provided `sap.ui.core.Control` in the aggregation {@link #getAdditionalContent additionalContent}.
      * and returns its index if found or -1 otherwise.
      *
      * @since 1.98
@@ -38962,7 +39048,7 @@ declare module "sap/m/IllustratedMessage" {
       /**
        * The additionalContent whose index is looked for
        */
-      oAdditionalContent: Button
+      oAdditionalContent: Control
     ): int;
     /**
      * Inserts a additionalContent into the aggregation {@link #getAdditionalContent additionalContent}.
@@ -38975,7 +39061,7 @@ declare module "sap/m/IllustratedMessage" {
       /**
        * The additionalContent to insert; if empty, nothing is inserted
        */
-      oAdditionalContent: Button,
+      oAdditionalContent: Control,
       /**
        * The `0`-based index the additionalContent should be inserted at; for a negative value of `iIndex`, the
        * additionalContent is inserted at position 0; for a value greater than the current size of the aggregation,
@@ -38994,8 +39080,8 @@ declare module "sap/m/IllustratedMessage" {
       /**
        * The additionalContent to remove or its index or id
        */
-      vAdditionalContent: int | string | Button
-    ): Button | null;
+      vAdditionalContent: int | string | Control
+    ): Control | null;
     /**
      * Removes all the controls from the aggregation {@link #getAdditionalContent additionalContent}.
      *
@@ -39005,7 +39091,7 @@ declare module "sap/m/IllustratedMessage" {
      *
      * @returns An array of the removed elements (might be empty)
      */
-    removeAllAdditionalContent(): Button[];
+    removeAllAdditionalContent(): Control[];
     /**
      * Removes all the controls in the association named {@link #getIllustrationAriaLabelledBy illustrationAriaLabelledBy}.
      *
@@ -39314,8 +39400,8 @@ declare module "sap/m/IllustratedMessage" {
      * @since 1.98
      */
     additionalContent?:
-      | Button[]
-      | Button
+      | Control[]
+      | Control
       | AggregationBindingInfo
       | `{${string}}`;
 
@@ -67339,7 +67425,7 @@ declare module "sap/m/ObjectHeader" {
      * Default value is `false`.
      *
      * @since 1.16.0
-     * @deprecated (since 1.42.0) - replaced by `markers` aggregationv. This property is valid only if you are
+     * @deprecated (since 1.42.0) - replaced by `markers` aggregation. This property is valid only if you are
      * using the already deprecated properties - `markFlagged` and `markFavorite`. If you are using `markers`,
      * the visibility of the markers depends on what is set in the aggregation itself.
      *
@@ -68387,7 +68473,7 @@ declare module "sap/m/ObjectHeader" {
      * If set to `true`, the `ObjectHeader` can be marked with icons such as favorite and flag.
      *
      * @since 1.16.0
-     * @deprecated (since 1.42.0) - replaced by `markers` aggregationv. This property is valid only if you are
+     * @deprecated (since 1.42.0) - replaced by `markers` aggregation. This property is valid only if you are
      * using the already deprecated properties - `markFlagged` and `markFavorite`. If you are using `markers`,
      * the visibility of the markers depends on what is set in the aggregation itself.
      */
@@ -86587,6 +86673,14 @@ declare module "sap/m/PlanningCalendar" {
       oListener?: object
     ): this;
     /**
+     * Destroys the noData in the aggregation {@link #getNoData noData}.
+     *
+     * @since 1.125.0
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    destroyNoData(): this;
+    /**
      * Destroys all the rows in the aggregation {@link #getRows rows}.
      *
      *
@@ -87013,33 +87107,19 @@ declare module "sap/m/PlanningCalendar" {
      */
     getLegend(): ID | null;
     /**
-     * Gets current value of property {@link #getMaxDate maxDate}.
+     * Gets current value of property `maxDate`.
      *
-     * Defines the maximum date that can be displayed and selected in the `PlanningCalendar`. This must be a
-     * UI5Date or JavaScript Date object.
      *
-     * **Note:** If the `maxDate` is set to be before the current `minDate`, the `minDate` is set to the first
-     * date of the month in which the `maxDate` belongs.
-     *
-     * @since 1.38.0
-     *
-     * @returns Value of property `maxDate`
+     * @returns The maxDate as a UI5Date or JavaScript Date object
      */
-    getMaxDate(): object;
+    getMaxDate(): Date | UI5Date;
     /**
-     * Gets current value of property {@link #getMinDate minDate}.
+     * Gets current value of property `minDate`.
      *
-     * Defines the minimum date that can be displayed and selected in the `PlanningCalendar`. This must be a
-     * UI5Date or JavaScript Date object.
      *
-     * **Note:** If the `minDate` is set to be after the current `maxDate`, the `maxDate` is set to the last
-     * date of the month in which the `minDate` belongs.
-     *
-     * @since 1.38.0
-     *
-     * @returns Value of property `minDate`
+     * @returns The minDate as a UI5Date or JavaScript Date object
      */
-    getMinDate(): object;
+    getMinDate(): Date | UI5Date;
     /**
      * Gets current value of property {@link #getMultipleAppointmentsSelection multipleAppointmentsSelection}.
      *
@@ -87055,10 +87135,22 @@ declare module "sap/m/PlanningCalendar" {
      */
     getMultipleAppointmentsSelection(): boolean;
     /**
+     * Gets content of aggregation {@link #getNoData noData}.
+     *
+     * Defines the custom visualization if there is no data available. **Note:** If both `noDataText` property
+     * and `noData` aggregation are provided, the `noData` aggregation takes priority. If the `noData` aggregation
+     * is undefined or set to null, the `noDataText` property is used instead.
+     *
+     * @since 1.125.0
+     */
+    getNoData(): Control | string;
+    /**
      * Gets current value of property {@link #getNoDataText noDataText}.
      *
      * Defines the text that is displayed when no {@link sap.m.PlanningCalendarRow PlanningCalendarRows} are
-     * assigned.
+     * assigned. **Note:** If both `noDataText` property and `noData` aggregation are provided, the `noData`
+     * aggregation takes priority. If the `noData` aggregation is undefined or set to null, the `noDataText`
+     * property is used instead.
      *
      *
      * @returns Value of property `noDataText`
@@ -87228,15 +87320,12 @@ declare module "sap/m/PlanningCalendar" {
      */
     getSpecialDates(): DateTypeRange[];
     /**
-     * Gets current value of property {@link #getStartDate startDate}.
-     *
-     * Determines the start date of the row, as a UI5Date or JavaScript Date object. The current date is used
-     * as default.
+     * Gets current value of property `startDate`.
      *
      *
-     * @returns Value of property `startDate`
+     * @returns The startDate as a UI5Date or JavaScript Date object
      */
-    getStartDate(): object;
+    getStartDate(): Date | UI5Date;
     /**
      * Gets current value of property {@link #getStickyHeader stickyHeader}.
      *
@@ -87841,10 +87930,25 @@ declare module "sap/m/PlanningCalendar" {
       bMultipleAppointmentsSelection?: boolean
     ): this;
     /**
+     * Sets the aggregated {@link #getNoData noData}.
+     *
+     * @since 1.125.0
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setNoData(
+      /**
+       * The noData to set
+       */
+      vNoData: Control | string
+    ): this;
+    /**
      * Sets a new value for property {@link #getNoDataText noDataText}.
      *
      * Defines the text that is displayed when no {@link sap.m.PlanningCalendarRow PlanningCalendarRows} are
-     * assigned.
+     * assigned. **Note:** If both `noDataText` property and `noData` aggregation are provided, the `noData`
+     * aggregation takes priority. If the `noData` aggregation is undefined or set to null, the `noDataText`
+     * property is used instead.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -88136,7 +88240,9 @@ declare module "sap/m/PlanningCalendar" {
 
     /**
      * Defines the text that is displayed when no {@link sap.m.PlanningCalendarRow PlanningCalendarRows} are
-     * assigned.
+     * assigned. **Note:** If both `noDataText` property and `noData` aggregation are provided, the `noData`
+     * aggregation takes priority. If the `noData` aggregation is undefined or set to null, the `noDataText`
+     * property is used instead.
      */
     noDataText?: string | PropertyBindingInfo;
 
@@ -88407,6 +88513,15 @@ declare module "sap/m/PlanningCalendar" {
       | Control
       | AggregationBindingInfo
       | `{${string}}`;
+
+    /**
+     * Defines the custom visualization if there is no data available. **Note:** If both `noDataText` property
+     * and `noData` aggregation are provided, the `noData` aggregation takes priority. If the `noData` aggregation
+     * is undefined or set to null, the `noDataText` property is used instead.
+     *
+     * @since 1.125.0
+     */
+    noData?: string | Control | PropertyBindingInfo;
 
     /**
      * Association to controls / IDs which label this control (see WAI-ARIA attribute aria-labelledby).
@@ -123341,14 +123456,16 @@ declare module "sap/m/SinglePlanningCalendar" {
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
-  import PlanningCalendarLegend from "sap/m/PlanningCalendarLegend";
-
   import UI5Date from "sap/ui/core/date/UI5Date";
+
+  import PlanningCalendarLegend from "sap/m/PlanningCalendarLegend";
 
   import {
     PropertyBindingInfo,
     AggregationBindingInfo,
   } from "sap/ui/base/ManagedObject";
+
+  import Link from "sap/m/Link";
 
   /**
    * Displays a calendar of a single entity (such as person, resource) for the selected time interval.
@@ -124711,15 +124828,12 @@ declare module "sap/m/SinglePlanningCalendar" {
      */
     getSpecialDates(): DateTypeRange[];
     /**
-     * Gets current value of property {@link #getStartDate startDate}.
-     *
-     * Determines the start date of the grid, as a UI5Date or JavaScript Date object. It is considered as a
-     * local date. The time part will be ignored. The current date is used as default.
+     * Gets current value of property `startDate`.
      *
      *
-     * @returns Value of property `startDate`
+     * @returns The startDate as a UI5Date or JavaScript Date object
      */
-    getStartDate(): object;
+    getStartDate(): Date | UI5Date;
     /**
      * Gets current value of property {@link #getStartHour startHour}.
      *
@@ -125866,6 +125980,11 @@ declare module "sap/m/SinglePlanningCalendar" {
      * The date as a UI5Date or JavaScript Date object of the cell with the pressed more link.
      */
     date?: object;
+
+    /**
+     * The link that has been triggered
+     */
+    sourceLink?: Link;
   }
 
   /**
@@ -126209,13 +126328,16 @@ declare module "sap/m/SinglePlanningCalendarView" {
     /**
      * Should calculate the startDate which will be displayed in the `sap.m.SinglePlanningCalendar` based on
      * a given date.
+     *
+     *
+     * @returns The startDate of the view
      */
     calculateStartDate(
       /**
-       * A date instance
+       * The given date
        */
       oDate: Date | UI5Date
-    ): void;
+    ): Date | UI5Date;
     /**
      * Gets current value of property {@link #getCalendarWeekNumbering calendarWeekNumbering}.
      *
@@ -126229,8 +126351,11 @@ declare module "sap/m/SinglePlanningCalendarView" {
     getCalendarWeekNumbering(): CalendarWeekNumbering;
     /**
      * Should return the number of columns to be displayed in the grid of the `sap.m.SinglePlanningCalendar`.
+     *
+     *
+     * @returns the number of columns to be displayed
      */
-    getEntityCount(): void;
+    getEntityCount(): int;
     /**
      * Gets current value of property {@link #getFirstDayOfWeek firstDayOfWeek}.
      *
@@ -126261,8 +126386,11 @@ declare module "sap/m/SinglePlanningCalendarView" {
      * after navigating forward/backward with the arrows. For example, by pressing the forward button inside
      * the work week view, the next startDate of a work week will be 7 entities (days) away from the current
      * one.
+     *
+     *
+     * @returns the number of entities to be skipped by scrolling
      */
-    getScrollEntityCount(): void;
+    getScrollEntityCount(): int;
     /**
      * Gets current value of property {@link #getTitle title}.
      *
@@ -153751,6 +153879,20 @@ declare module "sap/m/upload/UploadItem" {
      */
     getHeaderFields(): Item[];
     /**
+     * Gets current value of property {@link #getIsTrustedSource isTrustedSource}.
+     *
+     * This property is used in the {@link sap.m.upload.FilePreviewDialog FilePreviewDialog} to determine if
+     * the file is from a trusted source before displaying. This property must be set to true if the file is
+     * from a trusted source.
+     *
+     * Default value is `false`.
+     *
+     * @since 1.125
+     *
+     * @returns Value of property `isTrustedSource`
+     */
+    getIsTrustedSource(): boolean;
+    /**
      * Gets current value of property {@link #getMediaType mediaType}.
      *
      * Specifies the MIME type of the file.
@@ -153892,6 +154034,27 @@ declare module "sap/m/upload/UploadItem" {
       fFileSize?: float
     ): this;
     /**
+     * Sets a new value for property {@link #getIsTrustedSource isTrustedSource}.
+     *
+     * This property is used in the {@link sap.m.upload.FilePreviewDialog FilePreviewDialog} to determine if
+     * the file is from a trusted source before displaying. This property must be set to true if the file is
+     * from a trusted source.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `false`.
+     *
+     * @since 1.125
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setIsTrustedSource(
+      /**
+       * New value for property `isTrustedSource`
+       */
+      bIsTrustedSource?: boolean
+    ): this;
+    /**
      * Sets a new value for property {@link #getMediaType mediaType}.
      *
      * Specifies the MIME type of the file.
@@ -154019,6 +154182,15 @@ declare module "sap/m/upload/UploadItem" {
     fileSize?: float | PropertyBindingInfo | `{${string}}`;
 
     /**
+     * This property is used in the {@link sap.m.upload.FilePreviewDialog FilePreviewDialog} to determine if
+     * the file is from a trusted source before displaying. This property must be set to true if the file is
+     * from a trusted source.
+     *
+     * @since 1.125
+     */
+    isTrustedSource?: boolean | PropertyBindingInfo | `{${string}}`;
+
+    /**
      * Header fields to be included in the header section of an XMLHttpRequest (XHR) request
      */
     headerFields?: Item[] | Item | AggregationBindingInfo | `{${string}}`;
@@ -154128,6 +154300,19 @@ declare module "sap/m/upload/UploadItemConfiguration" {
      */
     getFileSizePath(): string;
     /**
+     * Gets current value of property {@link #getIsTrustedSourcePath isTrustedSourcePath}.
+     *
+     * Specifies the path in the model to confirm if the file is from a trusted source. This is used to determine
+     * if the file is uploaded from a trusted source. If the file is uploaded from a trusted source, the file
+     * can be previewed. Set this property to the path in the model that determines if the file is uploaded
+     * from a trusted source.
+     *
+     * @since 1.125
+     *
+     * @returns Value of property `isTrustedSourcePath`
+     */
+    getIsTrustedSourcePath(): string;
+    /**
      * Gets current value of property {@link #getMediaTypePath mediaTypePath}.
      *
      * Specifies the path in the model to the file mediaType.
@@ -154194,6 +154379,26 @@ declare module "sap/m/upload/UploadItemConfiguration" {
        * New value for property `fileSizePath`
        */
       sFileSizePath?: string
+    ): this;
+    /**
+     * Sets a new value for property {@link #getIsTrustedSourcePath isTrustedSourcePath}.
+     *
+     * Specifies the path in the model to confirm if the file is from a trusted source. This is used to determine
+     * if the file is uploaded from a trusted source. If the file is uploaded from a trusted source, the file
+     * can be previewed. Set this property to the path in the model that determines if the file is uploaded
+     * from a trusted source.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * @since 1.125
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setIsTrustedSourcePath(
+      /**
+       * New value for property `isTrustedSourcePath`
+       */
+      sIsTrustedSourcePath?: string
     ): this;
     /**
      * Sets a new value for property {@link #getMediaTypePath mediaTypePath}.
@@ -154295,6 +154500,16 @@ declare module "sap/m/upload/UploadItemConfiguration" {
      * Specifies path in the model to the file size.
      */
     fileSizePath?: string | PropertyBindingInfo;
+
+    /**
+     * Specifies the path in the model to confirm if the file is from a trusted source. This is used to determine
+     * if the file is uploaded from a trusted source. If the file is uploaded from a trusted source, the file
+     * can be previewed. Set this property to the path in the model that determines if the file is uploaded
+     * from a trusted source.
+     *
+     * @since 1.125
+     */
+    isTrustedSourcePath?: string | PropertyBindingInfo;
   }
 }
 
@@ -160709,7 +160924,7 @@ declare module "sap/m/upload/UploadSetwithTable" {
   /**
    * Item info object sent as paramter to {@link sap.m.upload.UploadSetwithTable.itemValidationHandler itemValidationHandler callback}
    *
-   * @deprecated (since 1.124)
+   * @deprecated (since 1.124) - replaced by {@link sap.m.plugins.UploadSetwithTable.ItemInfo}
    */
   export type ItemInfo = {
     /**
@@ -160730,7 +160945,7 @@ declare module "sap/m/upload/UploadSetwithTable" {
    * Callback function to perform additional validations or configurations for the item queued up for upload
    * and to finally trigger the upload.
    *
-   * @deprecated (since 1.124)
+   * @deprecated (since 1.124) - replaced by {@link sap.m.plugins.UploadSetwithTable.itemValidationHandler}
    */
   export type itemValidationHandler = (
     oItemInfo: ItemInfo
@@ -164003,7 +164218,7 @@ declare module "sap/m/UploadCollectionItem" {
    * Defines a structure of the element of the 'items' aggregation.
    *
    * @since 1.26.0
-   * @deprecated (since 1.88)
+   * @deprecated (since 1.88) - replaced by {@link sap.m.upload.UploadSetItem}.
    */
   export default class UploadCollectionItem extends UI5Element {
     /**
@@ -165006,7 +165221,7 @@ declare module "sap/m/UploadCollectionItem" {
   /**
    * Describes the settings that can be provided to the UploadCollectionItem constructor.
    *
-   * @deprecated (since 1.88)
+   * @deprecated (since 1.88) - replaced by {@link sap.m.upload.UploadSetItem}.
    */
   export interface $UploadCollectionItemSettings extends $ElementSettings {
     /**
@@ -165199,7 +165414,7 @@ declare module "sap/m/UploadCollectionParameter" {
   /**
    * Defines a structure of the element of the 'parameters' aggregation.
    *
-   * @deprecated (since 1.88)
+   * @deprecated (since 1.88) - the concept has been discarded.
    */
   export default class UploadCollectionParameter extends UI5Element {
     /**
@@ -165322,7 +165537,7 @@ declare module "sap/m/UploadCollectionParameter" {
   /**
    * Describes the settings that can be provided to the UploadCollectionParameter constructor.
    *
-   * @deprecated (since 1.88)
+   * @deprecated (since 1.88) - the concept has been discarded.
    */
   export interface $UploadCollectionParameterSettings extends $ElementSettings {
     /**
@@ -165351,7 +165566,7 @@ declare module "sap/m/UploadCollectionToolbarPlaceholder" {
    * the toolbar and will be placed by the application.
    *
    * @since 1.34.0
-   * @deprecated (since 1.88)
+   * @deprecated (since 1.88) - replaced by {@link sap.m.upload.UploadSetToolbarPlaceholder}.
    */
   export default class UploadCollectionToolbarPlaceholder extends Control {
     /**
@@ -165426,7 +165641,7 @@ declare module "sap/m/UploadCollectionToolbarPlaceholder" {
   /**
    * Describes the settings that can be provided to the UploadCollectionToolbarPlaceholder constructor.
    *
-   * @deprecated (since 1.88)
+   * @deprecated (since 1.88) - replaced by {@link sap.m.upload.UploadSetToolbarPlaceholder}.
    */
   export interface $UploadCollectionToolbarPlaceholderSettings
     extends $ControlSettings {}

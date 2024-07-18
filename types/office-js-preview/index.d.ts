@@ -17575,11 +17575,11 @@ declare namespace Office {
          * The `cc` property returns an array that contains an {@link Office.EmailAddressDetails | EmailAddressDetails} object for
          * each recipient listed on the **Cc** line of the message. The maximum number of recipients returned varies per Outlook client.
          *
-         * - Windows: 500 recipients
+         * - classic Windows: 500 recipients
          *
          * - Android, classic Mac UI, iOS: 100 recipients
          *
-         * - Web browser: 20 recipients
+         * - Web browser, new Outlook: 20 recipients (collapsed view), 500 recipients (expanded view)
          *
          * - New Mac UI: No limit
          *
@@ -17900,11 +17900,11 @@ declare namespace Office {
          * The `to` property returns an array that contains an {@link Office.EmailAddressDetails | EmailAddressDetails} object for
          * each recipient listed on the **To** line of the message. The maximum number of recipients returned varies per Outlook client.
          *
-         * - Windows: 500 recipients
+         * - classic Windows: 500 recipients
          *
          * - Android, classic Mac UI, iOS: 100 recipients
          *
-         * - Web browser: 20 recipients
+         * - Web browser, new Outlook: 20 recipients (collapsed view), 500 recipients (expanded view)
          *
          * - New Mac UI: No limit
          *

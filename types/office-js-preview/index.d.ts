@@ -3595,7 +3595,8 @@ declare namespace Office {
          */
         getAccessToken(options?: AuthOptions): Promise<string>;
         /**
-         * Get the necessary information about the current user. The add-in passes this to MSAL.js to get an access token for the current session.
+         * Gets information about the signed-in user. 
+         * The add-in can pass this information to the Microsoft authentication library (MSAL.js) to get an access token for the current session.
          *
          * @remarks
          *

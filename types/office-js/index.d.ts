@@ -85851,9 +85851,9 @@ declare namespace Word {
          */
         untrack(): Word.AnnotationCollection;
         /**
-        * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
-        * Whereas the original `Word.AnnotationCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.AnnotationCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
-        */
+         * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
+         * Whereas the original `Word.AnnotationCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.AnnotationCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
+         */
         toJSON(): Word.Interfaces.AnnotationCollectionData;
     }
     /**
@@ -86305,6 +86305,208 @@ declare namespace Word {
         toJSON(): Word.Interfaces.BodyData;
     }
     /**
+     * Represents the Border object for text, a paragraph, or a table.
+     *
+     * @remarks
+     * [Api set: WordApiDesktop 1.1]
+     */
+    class Border extends OfficeExtension.ClientObject {
+        /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
+        context: RequestContext;
+        /**
+         * Specifies the color for the border. Color is specified in ‘#RRGGBB’ format or by using the color name.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        color: string;
+        /**
+         * Gets the location of the border.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        readonly location: Word.BorderLocation | "Top" | "Left" | "Bottom" | "Right" | "InsideHorizontal" | "InsideVertical" | "Inside" | "Outside" | "All";
+        /**
+         * Specifies the border type for the border.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        type: Word.BorderType | "Mixed" | "None" | "Single" | "Double" | "Dotted" | "Dashed" | "DotDashed" | "Dot2Dashed" | "Triple" | "ThinThickSmall" | "ThickThinSmall" | "ThinThickThinSmall" | "ThinThickMed" | "ThickThinMed" | "ThinThickThinMed" | "ThinThickLarge" | "ThickThinLarge" | "ThinThickThinLarge" | "Wave" | "DoubleWave" | "DashedSmall" | "DashDotStroked" | "ThreeDEmboss" | "ThreeDEngrave";
+        /**
+         * Specifies whether the border is visible.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        visible: boolean;
+        /**
+         * Specifies the width for the border.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        width: Word.BorderWidth | "None" | "Pt025" | "Pt050" | "Pt075" | "Pt100" | "Pt150" | "Pt225" | "Pt300" | "Pt450" | "Pt600" | "Mixed";
+        /**
+         * Sets multiple properties of an object at the same time. You can pass either a plain object with the appropriate properties, or another API object of the same type.
+         * @param properties A JavaScript object with properties that are structured isomorphically to the properties of the object on which the method is called.
+         * @param options Provides an option to suppress errors if the properties object tries to set any read-only properties.
+         */
+        set(properties: Interfaces.BorderUpdateData, options?: OfficeExtension.UpdateOptions): void;
+        /** Sets multiple properties on the object at the same time, based on an existing loaded object. */
+        set(properties: Word.Border): void;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param options Provides options for which properties of the object to load.
+         */
+        load(options?: Word.Interfaces.BorderLoadOptions): Word.Border;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): Word.Border;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: {
+            select?: string;
+            expand?: string;
+        }): Word.Border;
+        /**
+         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for {@link https://learn.microsoft.com/javascript/api/office/officeextension.clientrequestcontext#office-officeextension-clientrequestcontext-trackedobjects-member | context.trackedObjects.add(thisObject)}. If you're using this object across `.sync` calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you need to add the object to the tracked object collection when the object was first created. If this object is part of a collection, you should also track the parent collection.
+         */
+        track(): Word.Border;
+        /**
+         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for {@link https://learn.microsoft.com/javascript/api/office/officeextension.clientrequestcontext#office-officeextension-clientrequestcontext-trackedobjects-member | context.trackedObjects.remove(thisObject)}. Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You'll need to call `context.sync()` before the memory release takes effect.
+         */
+        untrack(): Word.Border;
+        /**
+         * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
+         * Whereas the original `Word.Border` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.BorderData`) that contains shallow copies of any loaded child properties from the original object.
+         */
+        toJSON(): Word.Interfaces.BorderData;
+    }
+    /**
+     * Represents the collection of border styles.
+     *
+     * @remarks
+     * [Api set: WordApiDesktop 1.1]
+     */
+    class BorderCollection extends OfficeExtension.ClientObject {
+        /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
+        context: RequestContext;
+        /** Gets the loaded child items in this collection. */
+        readonly items: Word.Border[];
+        /**
+         * Specifies the 24-bit color of the inside borders. Color is specified in ‘#RRGGBB’ format or by using the color name.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        insideBorderColor: string;
+        /**
+         * Specifies the border type of the inside borders.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        insideBorderType: Word.BorderType | "Mixed" | "None" | "Single" | "Double" | "Dotted" | "Dashed" | "DotDashed" | "Dot2Dashed" | "Triple" | "ThinThickSmall" | "ThickThinSmall" | "ThinThickThinSmall" | "ThinThickMed" | "ThickThinMed" | "ThinThickThinMed" | "ThinThickLarge" | "ThickThinLarge" | "ThinThickThinLarge" | "Wave" | "DoubleWave" | "DashedSmall" | "DashDotStroked" | "ThreeDEmboss" | "ThreeDEngrave";
+        /**
+         * Specifies the width of the inside borders.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        insideBorderWidth: Word.BorderWidth | "None" | "Pt025" | "Pt050" | "Pt075" | "Pt100" | "Pt150" | "Pt225" | "Pt300" | "Pt450" | "Pt600" | "Mixed";
+        /**
+         * Specifies the 24-bit color of the outside borders. Color is specified in ‘#RRGGBB’ format or by using the color name.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        outsideBorderColor: string;
+        /**
+         * Specifies the border type of the outside borders.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        outsideBorderType: Word.BorderType | "Mixed" | "None" | "Single" | "Double" | "Dotted" | "Dashed" | "DotDashed" | "Dot2Dashed" | "Triple" | "ThinThickSmall" | "ThickThinSmall" | "ThinThickThinSmall" | "ThinThickMed" | "ThickThinMed" | "ThinThickThinMed" | "ThinThickLarge" | "ThickThinLarge" | "ThinThickThinLarge" | "Wave" | "DoubleWave" | "DashedSmall" | "DashDotStroked" | "ThreeDEmboss" | "ThreeDEngrave";
+        /**
+         * Specifies the width of the outside borders.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        outsideBorderWidth: Word.BorderWidth | "None" | "Pt025" | "Pt050" | "Pt075" | "Pt100" | "Pt150" | "Pt225" | "Pt300" | "Pt450" | "Pt600" | "Mixed";
+        /**
+         * Gets the border that has the specified location.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        getByLocation(borderLocation: Word.BorderLocation.top | Word.BorderLocation.left | Word.BorderLocation.bottom | Word.BorderLocation.right | Word.BorderLocation.insideHorizontal | Word.BorderLocation.insideVertical | "Top" | "Left" | "Bottom" | "Right" | "InsideHorizontal" | "InsideVertical"): Word.Border;
+        /**
+         * Gets the first border in this collection. Throws an `ItemNotFound` error if this collection is empty.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        getFirst(): Word.Border;
+        /**
+         * Gets the first border in this collection. If this collection is empty, then this method will return an object with its `isNullObject` property set to `true`. For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        getFirstOrNullObject(): Word.Border;
+        /**
+         * Gets a Border object by its index in the collection.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         *
+         * @param index A number that identifies the index location of a Border object.
+         */
+        getItem(index: number): Word.Border;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param options Provides options for which properties of the object to load.
+         */
+        load(options?: Word.Interfaces.BorderCollectionLoadOptions & Word.Interfaces.CollectionLoadOptions): Word.BorderCollection;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): Word.BorderCollection;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: OfficeExtension.LoadOption): Word.BorderCollection;
+        /**
+         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for {@link https://learn.microsoft.com/javascript/api/office/officeextension.clientrequestcontext#office-officeextension-clientrequestcontext-trackedobjects-member | context.trackedObjects.add(thisObject)}. If you're using this object across `.sync` calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you need to add the object to the tracked object collection when the object was first created. If this object is part of a collection, you should also track the parent collection.
+         */
+        track(): Word.BorderCollection;
+        /**
+         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for {@link https://learn.microsoft.com/javascript/api/office/officeextension.clientrequestcontext#office-officeextension-clientrequestcontext-trackedobjects-member | context.trackedObjects.remove(thisObject)}. Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You'll need to call `context.sync()` before the memory release takes effect.
+         */
+        untrack(): Word.BorderCollection;
+        /**
+         * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
+         * Whereas the original `Word.BorderCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.BorderCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
+         */
+        toJSON(): Word.Interfaces.BorderCollectionData;
+    }
+    /**
      * The data specific to content controls of type CheckBox.
      *
      * @remarks
@@ -86546,9 +86748,9 @@ declare namespace Word {
          */
         untrack(): Word.CommentCollection;
         /**
-        * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
-        * Whereas the original `Word.CommentCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.CommentCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
-        */
+         * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
+         * Whereas the original `Word.CommentCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.CommentCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
+         */
         toJSON(): Word.Interfaces.CommentCollectionData;
     }
     /**
@@ -86820,9 +87022,9 @@ declare namespace Word {
          */
         untrack(): Word.CommentReplyCollection;
         /**
-        * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
-        * Whereas the original `Word.CommentReplyCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.CommentReplyCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
-        */
+         * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
+         * Whereas the original `Word.CommentReplyCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.CommentReplyCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
+         */
         toJSON(): Word.Interfaces.CommentReplyCollectionData;
     }
     /**
@@ -87484,9 +87686,9 @@ declare namespace Word {
          */
         untrack(): Word.ContentControlCollection;
         /**
-        * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
-        * Whereas the original `Word.ContentControlCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.ContentControlCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
-        */
+         * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
+         * Whereas the original `Word.ContentControlCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.ContentControlCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
+         */
         toJSON(): Word.Interfaces.ContentControlCollectionData;
     }
     /**
@@ -87666,9 +87868,9 @@ declare namespace Word {
          */
         untrack(): Word.CustomPropertyCollection;
         /**
-        * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
-        * Whereas the original `Word.CustomPropertyCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.CustomPropertyCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
-        */
+         * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
+         * Whereas the original `Word.CustomPropertyCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.CustomPropertyCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
+         */
         toJSON(): Word.Interfaces.CustomPropertyCollectionData;
     }
     /**
@@ -88031,9 +88233,9 @@ declare namespace Word {
          */
         untrack(): Word.CustomXmlPartCollection;
         /**
-        * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
-        * Whereas the original `Word.CustomXmlPartCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.CustomXmlPartCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
-        */
+         * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
+         * Whereas the original `Word.CustomXmlPartCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.CustomXmlPartCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
+         */
         toJSON(): Word.Interfaces.CustomXmlPartCollectionData;
     }
     /**
@@ -88113,9 +88315,9 @@ declare namespace Word {
          */
         untrack(): Word.CustomXmlPartScopedCollection;
         /**
-        * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
-        * Whereas the original `Word.CustomXmlPartScopedCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.CustomXmlPartScopedCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
-        */
+         * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
+         * Whereas the original `Word.CustomXmlPartScopedCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.CustomXmlPartScopedCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
+         */
         toJSON(): Word.Interfaces.CustomXmlPartScopedCollectionData;
     }
     /**
@@ -88233,6 +88435,16 @@ declare namespace Word {
          * @param closeBehavior Optional. The close behavior must be 'Save' or 'SkipSave'. Default value is 'Save'.
          */
         close(closeBehavior?: "Save" | "SkipSave"): void;
+        /**
+         * Displays revision marks that indicate where the specified document differs from another document.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         *
+         * @param filePath Required. The path of the document with which the specified document is compared.
+         * @param documentCompareOptions Optional. The additional options that specifies the behavior of comparing document.
+         */
+        compare(filePath: string, documentCompareOptions?: Word.DocumentCompareOptions): void;
         /**
          * Deletes a bookmark, if it exists, from the document.
          *
@@ -88990,6 +89202,13 @@ declare namespace Word {
          */
         locked: boolean;
         /**
+         * Specifies whether the field codes are displayed for the specified field. `true` if the field codes are displayed, `false` otherwise.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        showCodes: boolean;
+        /**
          * Gets the field's type.
          *
          * @remarks
@@ -89152,9 +89371,9 @@ declare namespace Word {
          */
         untrack(): Word.FieldCollection;
         /**
-        * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
-        * Whereas the original `Word.FieldCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.FieldCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
-        */
+         * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
+         * Whereas the original `Word.FieldCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.FieldCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
+         */
         toJSON(): Word.Interfaces.FieldCollectionData;
     }
     /**
@@ -89372,6 +89591,13 @@ declare namespace Word {
          * [Api set: WordApi 1.1]
          */
         hyperlink: string;
+        /**
+         * Gets the format of the inline image.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        readonly imageFormat: Word.ImageFormat | "Unsupported" | "Undefined" | "Bmp" | "Jpeg" | "Gif" | "Tiff" | "Png" | "Icon" | "Exif" | "Wmf" | "Emf" | "Pict" | "Pdf" | "Svg";
         /**
          * Specifies a value that indicates whether the inline image retains its original proportions when you resize it.
          *
@@ -89615,9 +89841,9 @@ declare namespace Word {
          */
         untrack(): Word.InlinePictureCollection;
         /**
-        * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
-        * Whereas the original `Word.InlinePictureCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.InlinePictureCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
-        */
+         * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
+         * Whereas the original `Word.InlinePictureCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.InlinePictureCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
+         */
         toJSON(): Word.Interfaces.InlinePictureCollectionData;
     }
     /**
@@ -89658,6 +89884,15 @@ declare namespace Word {
          */
         readonly levelTypes: Word.ListLevelType[];
         /**
+         * Gets the font of the bullet, number, or picture at the specified level in the list.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         *
+         * @param level Required. The level in the list.
+         */
+        getLevelFont(level: number): Word.Font;
+        /**
          * Gets the paragraphs that occur at the specified level in the list.
          *
          * @remarks
@@ -89666,6 +89901,15 @@ declare namespace Word {
          * @param level Required. The level in the list.
          */
         getLevelParagraphs(level: number): Word.ParagraphCollection;
+        /**
+         * Gets the Base64-encoded string representation of the picture at the specified level in the list.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         *
+         * @param level Required. The level in the list.
+         */
+        getLevelPicture(level: number): OfficeExtension.ClientResult<string>;
         /**
          * Gets the bullet, number, or picture at the specified level as a string.
          *
@@ -89762,6 +90006,16 @@ declare namespace Word {
          * @param formatString Optional. The numbering string format defined as an array of strings and/or integers. Each integer is a level of number type that is higher than or equal to this level. For example, an array of ["(", level - 1, ".", level, ")"] can define the format of "(2.c)", where 2 is the parent's item number and c is this level's item number.
          */
         setLevelNumbering(level: number, listNumbering: "None" | "Arabic" | "UpperRoman" | "LowerRoman" | "UpperLetter" | "LowerLetter", formatString?: Array<string | number>): void;
+        /**
+         * Sets the picture at the specified level in the list.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         *
+         * @param level Required. The level in the list.
+         * @param base64EncodedImage Optional. The Base64-encoded image to be set. If not given, the default picture is set.
+         */
+        setLevelPicture(level: number, base64EncodedImage?: string): void;
         /**
          * Sets the starting number at the specified level in the list. Default value is 1.
          *
@@ -89886,9 +90140,9 @@ declare namespace Word {
          */
         untrack(): Word.ListCollection;
         /**
-        * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
-        * Whereas the original `Word.ListCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.ListCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
-        */
+         * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
+         * Whereas the original `Word.ListCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.ListCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
+         */
         toJSON(): Word.Interfaces.ListCollectionData;
     }
     /**
@@ -89990,6 +90244,258 @@ declare namespace Word {
          * Whereas the original `Word.ListItem` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.ListItemData`) that contains shallow copies of any loaded child properties from the original object.
          */
         toJSON(): Word.Interfaces.ListItemData;
+    }
+    /**
+     * Represents a list level.
+     *
+     * @remarks
+     * [Api set: WordApiDesktop 1.1]
+     */
+    class ListLevel extends OfficeExtension.ClientObject {
+        /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
+        context: RequestContext;
+        /**
+         * Gets a Font object that represents the character formatting of the specified object.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        readonly font: Word.Font;
+        /**
+         * Specifies the horizontal alignment of the list level. The value can be 'Left', 'Centered', or 'Right'.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        alignment: Word.Alignment | "Mixed" | "Unknown" | "Left" | "Centered" | "Right" | "Justified";
+        /**
+         * Specifies the name of the style that's linked to the specified list level object.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        linkedStyle: string;
+        /**
+         * Specifies the number format for the specified list level.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        numberFormat: string;
+        /**
+         * Specifies the position (in points) of the number or bullet for the specified list level object.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        numberPosition: number;
+        /**
+         * Specifies the number style for the list level object.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        numberStyle: Word.ListBuiltInNumberStyle | "None" | "Arabic" | "UpperRoman" | "LowerRoman" | "UpperLetter" | "LowerLetter" | "Ordinal" | "CardinalText" | "OrdinalText" | "Kanji" | "KanjiDigit" | "AiueoHalfWidth" | "IrohaHalfWidth" | "ArabicFullWidth" | "KanjiTraditional" | "KanjiTraditional2" | "NumberInCircle" | "Aiueo" | "Iroha" | "ArabicLZ" | "Bullet" | "Ganada" | "Chosung" | "GBNum1" | "GBNum2" | "GBNum3" | "GBNum4" | "Zodiac1" | "Zodiac2" | "Zodiac3" | "TradChinNum1" | "TradChinNum2" | "TradChinNum3" | "TradChinNum4" | "SimpChinNum1" | "SimpChinNum2" | "SimpChinNum3" | "SimpChinNum4" | "HanjaRead" | "HanjaReadDigit" | "Hangul" | "Hanja" | "Hebrew1" | "Arabic1" | "Hebrew2" | "Arabic2" | "HindiLetter1" | "HindiLetter2" | "HindiArabic" | "HindiCardinalText" | "ThaiLetter" | "ThaiArabic" | "ThaiCardinalText" | "VietCardinalText" | "LowercaseRussian" | "UppercaseRussian" | "LowercaseGreek" | "UppercaseGreek" | "ArabicLZ2" | "ArabicLZ3" | "ArabicLZ4" | "LowercaseTurkish" | "UppercaseTurkish" | "LowercaseBulgarian" | "UppercaseBulgarian" | "PictureBullet" | "Legal" | "LegalLZ";
+        /**
+         * Specifies the list level that must appear before the specified list level restarts numbering at 1.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        resetOnHigher: number;
+        /**
+         * Specifies the starting number for the specified list level object.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        startAt: number;
+        /**
+         * Specifies the tab position for the specified list level object.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        tabPosition: number;
+        /**
+         * Specifies the position (in points) for the second line of wrapping text for the specified list level object.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        textPosition: number;
+        /**
+         * Specifies the character inserted after the number for the specified list level.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        trailingCharacter: Word.TrailingCharacter | "TrailingTab" | "TrailingSpace" | "TrailingNone";
+        /**
+         * Sets multiple properties of an object at the same time. You can pass either a plain object with the appropriate properties, or another API object of the same type.
+         * @param properties A JavaScript object with properties that are structured isomorphically to the properties of the object on which the method is called.
+         * @param options Provides an option to suppress errors if the properties object tries to set any read-only properties.
+         */
+        set(properties: Interfaces.ListLevelUpdateData, options?: OfficeExtension.UpdateOptions): void;
+        /** Sets multiple properties on the object at the same time, based on an existing loaded object. */
+        set(properties: Word.ListLevel): void;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param options Provides options for which properties of the object to load.
+         */
+        load(options?: Word.Interfaces.ListLevelLoadOptions): Word.ListLevel;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): Word.ListLevel;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: {
+            select?: string;
+            expand?: string;
+        }): Word.ListLevel;
+        /**
+         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for {@link https://learn.microsoft.com/javascript/api/office/officeextension.clientrequestcontext#office-officeextension-clientrequestcontext-trackedobjects-member | context.trackedObjects.add(thisObject)}. If you're using this object across `.sync` calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you need to add the object to the tracked object collection when the object was first created. If this object is part of a collection, you should also track the parent collection.
+         */
+        track(): Word.ListLevel;
+        /**
+         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for {@link https://learn.microsoft.com/javascript/api/office/officeextension.clientrequestcontext#office-officeextension-clientrequestcontext-trackedobjects-member | context.trackedObjects.remove(thisObject)}. Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You'll need to call `context.sync()` before the memory release takes effect.
+         */
+        untrack(): Word.ListLevel;
+        /**
+         * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
+         * Whereas the original `Word.ListLevel` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.ListLevelData`) that contains shallow copies of any loaded child properties from the original object.
+         */
+        toJSON(): Word.Interfaces.ListLevelData;
+    }
+    /**
+     * Contains a collection of {@link Word.ListLevel} objects.
+     *
+     * @remarks
+     * [Api set: WordApiDesktop 1.1]
+     */
+    class ListLevelCollection extends OfficeExtension.ClientObject {
+        /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
+        context: RequestContext;
+        /** Gets the loaded child items in this collection. */
+        readonly items: Word.ListLevel[];
+        /**
+         * Gets the first list level in this collection. Throws an `ItemNotFound` error if this collection is empty.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        getFirst(): Word.ListLevel;
+        /**
+         * Gets the first list level in this collection. If this collection is empty, then this method will return an object with its `isNullObject` property set to `true`. For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        getFirstOrNullObject(): Word.ListLevel;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param options Provides options for which properties of the object to load.
+         */
+        load(options?: Word.Interfaces.ListLevelCollectionLoadOptions & Word.Interfaces.CollectionLoadOptions): Word.ListLevelCollection;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): Word.ListLevelCollection;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: OfficeExtension.LoadOption): Word.ListLevelCollection;
+        /**
+         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for {@link https://learn.microsoft.com/javascript/api/office/officeextension.clientrequestcontext#office-officeextension-clientrequestcontext-trackedobjects-member | context.trackedObjects.add(thisObject)}. If you're using this object across `.sync` calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you need to add the object to the tracked object collection when the object was first created. If this object is part of a collection, you should also track the parent collection.
+         */
+        track(): Word.ListLevelCollection;
+        /**
+         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for {@link https://learn.microsoft.com/javascript/api/office/officeextension.clientrequestcontext#office-officeextension-clientrequestcontext-trackedobjects-member | context.trackedObjects.remove(thisObject)}. Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You'll need to call `context.sync()` before the memory release takes effect.
+         */
+        untrack(): Word.ListLevelCollection;
+        /**
+         * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
+         * Whereas the original `Word.ListLevelCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.ListLevelCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
+         */
+        toJSON(): Word.Interfaces.ListLevelCollectionData;
+    }
+    /**
+     * Represents a ListTemplate.
+     *
+     * @remarks
+     * [Api set: WordApiDesktop 1.1]
+     */
+    class ListTemplate extends OfficeExtension.ClientObject {
+        /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
+        context: RequestContext;
+        /**
+         * Gets a ListLevels collection that represents all the levels for the specified ListTemplate.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        readonly listLevels: Word.ListLevelCollection;
+        /**
+         * Specifies whether the specified ListTemplate object is outline numbered.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        outlineNumbered: boolean;
+        /**
+         * Sets multiple properties of an object at the same time. You can pass either a plain object with the appropriate properties, or another API object of the same type.
+         * @param properties A JavaScript object with properties that are structured isomorphically to the properties of the object on which the method is called.
+         * @param options Provides an option to suppress errors if the properties object tries to set any read-only properties.
+         */
+        set(properties: Interfaces.ListTemplateUpdateData, options?: OfficeExtension.UpdateOptions): void;
+        /** Sets multiple properties on the object at the same time, based on an existing loaded object. */
+        set(properties: Word.ListTemplate): void;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param options Provides options for which properties of the object to load.
+         */
+        load(options?: Word.Interfaces.ListTemplateLoadOptions): Word.ListTemplate;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): Word.ListTemplate;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: {
+            select?: string;
+            expand?: string;
+        }): Word.ListTemplate;
+        /**
+         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for {@link https://learn.microsoft.com/javascript/api/office/officeextension.clientrequestcontext#office-officeextension-clientrequestcontext-trackedobjects-member | context.trackedObjects.add(thisObject)}. If you're using this object across `.sync` calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you need to add the object to the tracked object collection when the object was first created. If this object is part of a collection, you should also track the parent collection.
+         */
+        track(): Word.ListTemplate;
+        /**
+         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for {@link https://learn.microsoft.com/javascript/api/office/officeextension.clientrequestcontext#office-officeextension-clientrequestcontext-trackedobjects-member | context.trackedObjects.remove(thisObject)}. Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You'll need to call `context.sync()` before the memory release takes effect.
+         */
+        untrack(): Word.ListTemplate;
+        /**
+         * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
+         * Whereas the original `Word.ListTemplate` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.ListTemplateData`) that contains shallow copies of any loaded child properties from the original object.
+         */
+        toJSON(): Word.Interfaces.ListTemplateData;
     }
     /**
      * Represents a footnote or endnote.
@@ -90137,9 +90643,9 @@ declare namespace Word {
          */
         untrack(): Word.NoteItemCollection;
         /**
-        * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
-        * Whereas the original `Word.NoteItemCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.NoteItemCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
-        */
+         * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
+         * Whereas the original `Word.NoteItemCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.NoteItemCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
+         */
         toJSON(): Word.Interfaces.NoteItemCollectionData;
     }
     /**
@@ -90814,9 +91320,9 @@ declare namespace Word {
          */
         untrack(): Word.ParagraphCollection;
         /**
-        * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
-        * Whereas the original `Word.ParagraphCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.ParagraphCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
-        */
+         * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
+         * Whereas the original `Word.ParagraphCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.ParagraphCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
+         */
         toJSON(): Word.Interfaces.ParagraphCollectionData;
     }
     /**
@@ -91646,9 +92152,9 @@ declare namespace Word {
          */
         untrack(): Word.RangeCollection;
         /**
-        * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
-        * Whereas the original `Word.RangeCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.RangeCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
-        */
+         * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
+         * Whereas the original `Word.RangeCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.RangeCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
+         */
         toJSON(): Word.Interfaces.RangeCollectionData;
     }
     /**
@@ -91836,6 +92342,64 @@ declare namespace Word {
         includeTextMarkedAsDeleted?: boolean;
     }
     /**
+     * Specifies the options to be included in a compare document operation.
+     *
+     * @remarks
+     * [Api set: WordApiDesktop 1.1]
+     */
+    interface DocumentCompareOptions {
+        /**
+         * True adds the document to the list of recently used files on the File menu. The default value is True.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        addToRecentFiles?: boolean;
+        /**
+         * The reviewer name associated with the differences generated by the comparison.
+                    If unspecified, the value defaults to the author name of the revised document or the string "Comparison" if no author information is present.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        authorName?: string;
+        /**
+         * The target document for the comparison. Default value is 'CompareTargetCurrent'.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        compareTarget?: Word.CompareTarget | "CompareTargetCurrent" | "CompareTargetSelected" | "CompareTargetNew";
+        /**
+         * True (default) for the comparison to include detection of format changes.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        detectFormatChanges?: boolean;
+        /**
+         * True compares the documents without notifying a user of problems. The default value is False.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        ignoreAllComparisonWarnings?: boolean;
+        /**
+         * True removes date and time stamp information from tracked changes in the returned Document object. The default value is False.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        removeDateAndTime?: boolean;
+        /**
+         * True removes all user information from comments, revisions, and the properties dialog box in the returned Document object. The default value is False.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        removePersonalInformation?: boolean;
+    }
+    /**
      * Represents a section in a Word document.
      *
      * @remarks
@@ -91996,9 +92560,9 @@ declare namespace Word {
          */
         untrack(): Word.SectionCollection;
         /**
-        * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
-        * Whereas the original `Word.SectionCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.SectionCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
-        */
+         * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
+         * Whereas the original `Word.SectionCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.SectionCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
+         */
         toJSON(): Word.Interfaces.SectionCollectionData;
     }
     /**
@@ -92154,9 +92718,9 @@ declare namespace Word {
          */
         untrack(): Word.SettingCollection;
         /**
-        * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
-        * Whereas the original `Word.SettingCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.SettingCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
-        */
+         * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
+         * Whereas the original `Word.SettingCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.SettingCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
+         */
         toJSON(): Word.Interfaces.SettingCollectionData;
     }
     /**
@@ -92231,9 +92795,9 @@ declare namespace Word {
          */
         untrack(): Word.StyleCollection;
         /**
-        * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
-        * Whereas the original `Word.StyleCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.StyleCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
-        */
+         * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
+         * Whereas the original `Word.StyleCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.StyleCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
+         */
         toJSON(): Word.Interfaces.StyleCollectionData;
     }
     /**
@@ -92246,12 +92810,26 @@ declare namespace Word {
         /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
         context: RequestContext;
         /**
+         * Specifies a BorderCollection object that represents all the borders for the specified style.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        readonly borders: Word.BorderCollection;
+        /**
          * Gets a font object that represents the character formatting of the specified style.
          *
          * @remarks
          * [Api set: WordApi 1.5]
          */
         readonly font: Word.Font;
+        /**
+         * Gets a ListTemplate object that represents the list formatting for the specified Style object.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        readonly listTemplate: Word.ListTemplate;
         /**
          * Gets a ParagraphFormat object that represents the paragraph settings for the specified style.
          *
@@ -92420,6 +92998,20 @@ declare namespace Word {
          * [Api set: WordApi 1.6]
          */
         backgroundPatternColor: string;
+        /**
+         * Specifies the color for the foreground of the object. You can provide the value in the '#RRGGBB' format or the color name.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        foregroundPatternColor: string;
+        /**
+         * Specifies the shading texture of the object. To learn more about how to apply backgrounds like textures, see {@link https://support.microsoft.com/office/db481e61-7af6-4063-bbcd-b276054a5515 | Add, change, or delete the background color in Word}.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        texture: Word.ShadingTextureType | "DarkDiagonalDown" | "DarkDiagonalUp" | "DarkGrid" | "DarkHorizontal" | "DarkTrellis" | "DarkVertical" | "LightDiagonalDown" | "LightDiagonalUp" | "LightGrid" | "LightHorizontal" | "LightTrellis" | "LightVertical" | "None" | "Percent10" | "Percent12Pt5" | "Percent15" | "Percent20" | "Percent25" | "Percent30" | "Percent35" | "Percent37Pt5" | "Percent40" | "Percent45" | "Percent5" | "Percent50" | "Percent55" | "Percent60" | "Percent62Pt5" | "Percent65" | "Percent70" | "Percent75" | "Percent80" | "Percent85" | "Percent87Pt5" | "Percent90" | "Percent95" | "Solid";
         /**
          * Sets multiple properties of an object at the same time. You can pass either a plain object with the appropriate properties, or another API object of the same type.
          * @param properties A JavaScript object with properties that are structured isomorphically to the properties of the object on which the method is called.
@@ -93009,6 +93601,20 @@ declare namespace Word {
         /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
         context: RequestContext;
         /**
+         * Specifies the table's alignment against the page margin.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        alignment: Word.Alignment | "Mixed" | "Unknown" | "Left" | "Centered" | "Right" | "Justified";
+        /**
+         * Specifies whether lines in tables formatted with a specified style break across pages.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        allowBreakAcrossPage: boolean;
+        /**
          * Specifies the amount of space to add between the contents and the bottom borders of the cells.
          *
          * @remarks
@@ -93138,9 +93744,9 @@ declare namespace Word {
          */
         untrack(): Word.TableCollection;
         /**
-        * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
-        * Whereas the original `Word.TableCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.TableCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
-        */
+         * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
+         * Whereas the original `Word.TableCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.TableCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
+         */
         toJSON(): Word.Interfaces.TableCollectionData;
     }
     /**
@@ -93323,6 +93929,13 @@ declare namespace Word {
          */
         getNextOrNullObject(): Word.TableRow;
         /**
+         * Inserts a content control on the row.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        insertContentControl(): Word.ContentControl;
+        /**
          * Inserts rows using this row as a template. If values are specified, inserts the values into the new rows.
          *
          * @remarks
@@ -93483,9 +94096,9 @@ declare namespace Word {
          */
         untrack(): Word.TableRowCollection;
         /**
-        * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
-        * Whereas the original `Word.TableRowCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.TableRowCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
-        */
+         * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
+         * Whereas the original `Word.TableRowCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.TableRowCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
+         */
         toJSON(): Word.Interfaces.TableRowCollectionData;
     }
     /**
@@ -93785,9 +94398,9 @@ declare namespace Word {
          */
         untrack(): Word.TableCellCollection;
         /**
-        * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
-        * Whereas the original `Word.TableCellCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.TableCellCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
-        */
+         * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
+         * Whereas the original `Word.TableCellCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.TableCellCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
+         */
         toJSON(): Word.Interfaces.TableCellCollectionData;
     }
     /**
@@ -94036,9 +94649,9 @@ declare namespace Word {
          */
         untrack(): Word.TrackedChangeCollection;
         /**
-        * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
-        * Whereas the original `Word.TrackedChangeCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.TrackedChangeCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
-        */
+         * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that is passed to it.)
+         * Whereas the original `Word.TrackedChangeCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.TrackedChangeCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
+         */
         toJSON(): Word.Interfaces.TrackedChangeCollectionData;
     }
     /**
@@ -95023,6 +95636,82 @@ declare namespace Word {
     }
     /**
      * @remarks
+     * [Api set: WordApiDesktop 1.1]
+     */
+    enum ImageFormat {
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        unsupported = "Unsupported",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        undefined = "Undefined",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        bmp = "Bmp",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        jpeg = "Jpeg",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        gif = "Gif",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        tiff = "Tiff",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        png = "Png",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        icon = "Icon",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        exif = "Exif",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        wmf = "Wmf",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        emf = "Emf",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        pict = "Pict",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        pdf = "Pdf",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        svg = "Svg",
+    }
+    /**
+     * @remarks
      * [Api set: WordApi 1.3]
      */
     enum RangeLocation {
@@ -95229,6 +95918,80 @@ declare namespace Word {
          * [Api set: WordApi 1.3]
          */
         right = "Right",
+    }
+    /**
+     * Represents the width of a style's border.
+     *
+     * @remarks
+     * [Api set: WordApiDesktop 1.1]
+     */
+    enum BorderWidth {
+        /**
+         * None width.
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        none = "None",
+        /**
+         * 0.25 point.
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        pt025 = "Pt025",
+        /**
+         * 0.50 point.
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        pt050 = "Pt050",
+        /**
+         * 0.75 point.
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        pt075 = "Pt075",
+        /**
+         * 1.00 point. This is the default.
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        pt100 = "Pt100",
+        /**
+         * 1.50 points.
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        pt150 = "Pt150",
+        /**
+         * 2.25 points.
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        pt225 = "Pt225",
+        /**
+         * 3.00 points.
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        pt300 = "Pt300",
+        /**
+         * 4.50 points.
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        pt450 = "Pt450",
+        /**
+         * 6.00 points.
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        pt600 = "Pt600",
+        /**
+         * Mixed width.
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        mixed = "Mixed",
     }
     /**
      * @remarks
@@ -96990,6 +97753,634 @@ declare namespace Word {
          */
         cold = "Cold",
     }
+    /**
+     * Represents the character inserted after the list item mark.
+     *
+     * @remarks
+     * [Api set: WordApiDesktop 1.1]
+     */
+    enum TrailingCharacter {
+        /**
+         * A tab is inserted.
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        trailingTab = "TrailingTab",
+        /**
+         * A space is inserted. Default.
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        trailingSpace = "TrailingSpace",
+        /**
+         * No character is inserted.
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        trailingNone = "TrailingNone",
+    }
+    /**
+     * @remarks
+     * [Api set: WordApiDesktop 1.1]
+     */
+    enum ListBuiltInNumberStyle {
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        none = "None",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        arabic = "Arabic",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        upperRoman = "UpperRoman",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        lowerRoman = "LowerRoman",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        upperLetter = "UpperLetter",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        lowerLetter = "LowerLetter",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        ordinal = "Ordinal",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        cardinalText = "CardinalText",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        ordinalText = "OrdinalText",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        kanji = "Kanji",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        kanjiDigit = "KanjiDigit",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        aiueoHalfWidth = "AiueoHalfWidth",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        irohaHalfWidth = "IrohaHalfWidth",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        arabicFullWidth = "ArabicFullWidth",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        kanjiTraditional = "KanjiTraditional",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        kanjiTraditional2 = "KanjiTraditional2",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        numberInCircle = "NumberInCircle",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        aiueo = "Aiueo",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        iroha = "Iroha",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        arabicLZ = "ArabicLZ",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        bullet = "Bullet",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        ganada = "Ganada",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        chosung = "Chosung",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        gbnum1 = "GBNum1",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        gbnum2 = "GBNum2",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        gbnum3 = "GBNum3",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        gbnum4 = "GBNum4",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        zodiac1 = "Zodiac1",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        zodiac2 = "Zodiac2",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        zodiac3 = "Zodiac3",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        tradChinNum1 = "TradChinNum1",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        tradChinNum2 = "TradChinNum2",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        tradChinNum3 = "TradChinNum3",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        tradChinNum4 = "TradChinNum4",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        simpChinNum1 = "SimpChinNum1",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        simpChinNum2 = "SimpChinNum2",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        simpChinNum3 = "SimpChinNum3",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        simpChinNum4 = "SimpChinNum4",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        hanjaRead = "HanjaRead",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        hanjaReadDigit = "HanjaReadDigit",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        hangul = "Hangul",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        hanja = "Hanja",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        hebrew1 = "Hebrew1",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        arabic1 = "Arabic1",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        hebrew2 = "Hebrew2",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        arabic2 = "Arabic2",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        hindiLetter1 = "HindiLetter1",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        hindiLetter2 = "HindiLetter2",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        hindiArabic = "HindiArabic",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        hindiCardinalText = "HindiCardinalText",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        thaiLetter = "ThaiLetter",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        thaiArabic = "ThaiArabic",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        thaiCardinalText = "ThaiCardinalText",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        vietCardinalText = "VietCardinalText",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        lowercaseRussian = "LowercaseRussian",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        uppercaseRussian = "UppercaseRussian",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        lowercaseGreek = "LowercaseGreek",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        uppercaseGreek = "UppercaseGreek",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        arabicLZ2 = "ArabicLZ2",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        arabicLZ3 = "ArabicLZ3",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        arabicLZ4 = "ArabicLZ4",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        lowercaseTurkish = "LowercaseTurkish",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        uppercaseTurkish = "UppercaseTurkish",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        lowercaseBulgarian = "LowercaseBulgarian",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        uppercaseBulgarian = "UppercaseBulgarian",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        pictureBullet = "PictureBullet",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        legal = "Legal",
+        /**
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        legalLZ = "LegalLZ",
+    }
+    /**
+     * Represents the shading texture. To learn more about how to apply backgrounds like textures, see {@link https://support.microsoft.com/office/db481e61-7af6-4063-bbcd-b276054a5515 | Add, change, or delete the background color in Word}.
+     *
+     * @remarks
+     * [Api set: WordApiDesktop 1.1]
+     */
+    enum ShadingTextureType {
+        /**
+         * Represents dark diagonal-down texture.
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        darkDiagonalDown = "DarkDiagonalDown",
+        /**
+         * Represents dark diagonal-up texture.
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        darkDiagonalUp = "DarkDiagonalUp",
+        /**
+         * Represents dark horizontal-cross texture.
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        darkGrid = "DarkGrid",
+        /**
+         * Represents dark horizontal texture.
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        darkHorizontal = "DarkHorizontal",
+        /**
+         * Represents dark diagonal-cross texture.
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        darkTrellis = "DarkTrellis",
+        /**
+         * Represents dark vertical texture.
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        darkVertical = "DarkVertical",
+        /**
+         * Represents light diagonal-down texture.
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        lightDiagonalDown = "LightDiagonalDown",
+        /**
+         * Represents light diagonal-up texture.
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        lightDiagonalUp = "LightDiagonalUp",
+        /**
+         * Represents light horizontal-cross texture.
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        lightGrid = "LightGrid",
+        /**
+         * Represents light horizontal texture.
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        lightHorizontal = "LightHorizontal",
+        /**
+         * Represents light diagonal-cross texture.
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        lightTrellis = "LightTrellis",
+        /**
+         * Represents light vertical texture.
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        lightVertical = "LightVertical",
+        /**
+         * Represents that there's no texture.
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        none = "None",
+        /**
+         * Represents 10 percent texture.
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        percent10 = "Percent10",
+        /**
+         * Represents 12.5 percent texture.
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        percent12Pt5 = "Percent12Pt5",
+        /**
+         * Represents 15 percent texture.
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        percent15 = "Percent15",
+        /**
+         * Represents 20 percent texture.
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        percent20 = "Percent20",
+        /**
+         * Represents 25 percent texture.
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        percent25 = "Percent25",
+        /**
+         * Represents 30 percent texture.
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        percent30 = "Percent30",
+        /**
+         * Represents 35 percent texture.
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        percent35 = "Percent35",
+        /**
+         * Represents 37.5 percent texture.
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        percent37Pt5 = "Percent37Pt5",
+        /**
+         * Represents 40 percent texture.
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        percent40 = "Percent40",
+        /**
+         * Represents 45 percent texture.
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        percent45 = "Percent45",
+        /**
+         * Represents 5 percent texture.
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        percent5 = "Percent5",
+        /**
+         * Represents 50 percent texture.
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        percent50 = "Percent50",
+        /**
+         * Represents 55 percent texture.
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        percent55 = "Percent55",
+        /**
+         * Represents 60 percent texture.
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        percent60 = "Percent60",
+        /**
+         * Represents 62.5 percent texture.
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        percent62Pt5 = "Percent62Pt5",
+        /**
+         * Represents 65 percent texture.
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        percent65 = "Percent65",
+        /**
+         * Represents 70 percent texture.
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        percent70 = "Percent70",
+        /**
+         * Represents 75 percent texture.
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        percent75 = "Percent75",
+        /**
+         * Represents 80 percent texture.
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        percent80 = "Percent80",
+        /**
+         * Represents 85 percent texture.
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        percent85 = "Percent85",
+        /**
+         * Represents 87.5 percent texture.
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        percent87Pt5 = "Percent87Pt5",
+        /**
+         * Represents 90 percent texture.
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        percent90 = "Percent90",
+        /**
+         * Represents 95 percent texture.
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        percent95 = "Percent95",
+        /**
+         * Represents solid texture.
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        solid = "Solid",
+    }
+    /**
+     * Specifies the target document for displaying document comparison differences.
+     *
+     * @remarks
+     * [Api set: WordApiDesktop 1.1]
+     */
+    enum CompareTarget {
+        /**
+         * Places comparison differences in the current document.
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        compareTargetCurrent = "CompareTargetCurrent",
+        /**
+         * Places comparison differences in the target document.
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        compareTargetSelected = "CompareTargetSelected",
+        /**
+         * Places comparison differences in a new document.
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        compareTargetNew = "CompareTargetNew",
+    }
     enum ErrorCodes {
         accessDenied = "AccessDenied",
         generalException = "GeneralException",
@@ -97041,6 +98432,83 @@ declare namespace Word {
              * [Api set: WordApi 1.3]
              */
             styleBuiltIn?: Word.BuiltInStyleName | "Other" | "Normal" | "Heading1" | "Heading2" | "Heading3" | "Heading4" | "Heading5" | "Heading6" | "Heading7" | "Heading8" | "Heading9" | "Toc1" | "Toc2" | "Toc3" | "Toc4" | "Toc5" | "Toc6" | "Toc7" | "Toc8" | "Toc9" | "FootnoteText" | "Header" | "Footer" | "Caption" | "FootnoteReference" | "EndnoteReference" | "EndnoteText" | "Title" | "Subtitle" | "Hyperlink" | "Strong" | "Emphasis" | "NoSpacing" | "ListParagraph" | "Quote" | "IntenseQuote" | "SubtleEmphasis" | "IntenseEmphasis" | "SubtleReference" | "IntenseReference" | "BookTitle" | "Bibliography" | "TocHeading" | "TableGrid" | "PlainTable1" | "PlainTable2" | "PlainTable3" | "PlainTable4" | "PlainTable5" | "TableGridLight" | "GridTable1Light" | "GridTable1Light_Accent1" | "GridTable1Light_Accent2" | "GridTable1Light_Accent3" | "GridTable1Light_Accent4" | "GridTable1Light_Accent5" | "GridTable1Light_Accent6" | "GridTable2" | "GridTable2_Accent1" | "GridTable2_Accent2" | "GridTable2_Accent3" | "GridTable2_Accent4" | "GridTable2_Accent5" | "GridTable2_Accent6" | "GridTable3" | "GridTable3_Accent1" | "GridTable3_Accent2" | "GridTable3_Accent3" | "GridTable3_Accent4" | "GridTable3_Accent5" | "GridTable3_Accent6" | "GridTable4" | "GridTable4_Accent1" | "GridTable4_Accent2" | "GridTable4_Accent3" | "GridTable4_Accent4" | "GridTable4_Accent5" | "GridTable4_Accent6" | "GridTable5Dark" | "GridTable5Dark_Accent1" | "GridTable5Dark_Accent2" | "GridTable5Dark_Accent3" | "GridTable5Dark_Accent4" | "GridTable5Dark_Accent5" | "GridTable5Dark_Accent6" | "GridTable6Colorful" | "GridTable6Colorful_Accent1" | "GridTable6Colorful_Accent2" | "GridTable6Colorful_Accent3" | "GridTable6Colorful_Accent4" | "GridTable6Colorful_Accent5" | "GridTable6Colorful_Accent6" | "GridTable7Colorful" | "GridTable7Colorful_Accent1" | "GridTable7Colorful_Accent2" | "GridTable7Colorful_Accent3" | "GridTable7Colorful_Accent4" | "GridTable7Colorful_Accent5" | "GridTable7Colorful_Accent6" | "ListTable1Light" | "ListTable1Light_Accent1" | "ListTable1Light_Accent2" | "ListTable1Light_Accent3" | "ListTable1Light_Accent4" | "ListTable1Light_Accent5" | "ListTable1Light_Accent6" | "ListTable2" | "ListTable2_Accent1" | "ListTable2_Accent2" | "ListTable2_Accent3" | "ListTable2_Accent4" | "ListTable2_Accent5" | "ListTable2_Accent6" | "ListTable3" | "ListTable3_Accent1" | "ListTable3_Accent2" | "ListTable3_Accent3" | "ListTable3_Accent4" | "ListTable3_Accent5" | "ListTable3_Accent6" | "ListTable4" | "ListTable4_Accent1" | "ListTable4_Accent2" | "ListTable4_Accent3" | "ListTable4_Accent4" | "ListTable4_Accent5" | "ListTable4_Accent6" | "ListTable5Dark" | "ListTable5Dark_Accent1" | "ListTable5Dark_Accent2" | "ListTable5Dark_Accent3" | "ListTable5Dark_Accent4" | "ListTable5Dark_Accent5" | "ListTable5Dark_Accent6" | "ListTable6Colorful" | "ListTable6Colorful_Accent1" | "ListTable6Colorful_Accent2" | "ListTable6Colorful_Accent3" | "ListTable6Colorful_Accent4" | "ListTable6Colorful_Accent5" | "ListTable6Colorful_Accent6" | "ListTable7Colorful" | "ListTable7Colorful_Accent1" | "ListTable7Colorful_Accent2" | "ListTable7Colorful_Accent3" | "ListTable7Colorful_Accent4" | "ListTable7Colorful_Accent5" | "ListTable7Colorful_Accent6";
+        }
+        /** An interface for updating data on the `Border` object, for use in `border.set({ ... })`. */
+        interface BorderUpdateData {
+            /**
+             * Specifies the color for the border. Color is specified in ‘#RRGGBB’ format or by using the color name.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            color?: string;
+            /**
+             * Specifies the border type for the border.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            type?: Word.BorderType | "Mixed" | "None" | "Single" | "Double" | "Dotted" | "Dashed" | "DotDashed" | "Dot2Dashed" | "Triple" | "ThinThickSmall" | "ThickThinSmall" | "ThinThickThinSmall" | "ThinThickMed" | "ThickThinMed" | "ThinThickThinMed" | "ThinThickLarge" | "ThickThinLarge" | "ThinThickThinLarge" | "Wave" | "DoubleWave" | "DashedSmall" | "DashDotStroked" | "ThreeDEmboss" | "ThreeDEngrave";
+            /**
+             * Specifies whether the border is visible.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            visible?: boolean;
+            /**
+             * Specifies the width for the border.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            width?: Word.BorderWidth | "None" | "Pt025" | "Pt050" | "Pt075" | "Pt100" | "Pt150" | "Pt225" | "Pt300" | "Pt450" | "Pt600" | "Mixed";
+        }
+        /** An interface for updating data on the `BorderCollection` object, for use in `borderCollection.set({ ... })`. */
+        interface BorderCollectionUpdateData {
+            /**
+             * Specifies the 24-bit color of the inside borders. Color is specified in ‘#RRGGBB’ format or by using the color name.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            insideBorderColor?: string;
+            /**
+             * Specifies the border type of the inside borders.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            insideBorderType?: Word.BorderType | "Mixed" | "None" | "Single" | "Double" | "Dotted" | "Dashed" | "DotDashed" | "Dot2Dashed" | "Triple" | "ThinThickSmall" | "ThickThinSmall" | "ThinThickThinSmall" | "ThinThickMed" | "ThickThinMed" | "ThinThickThinMed" | "ThinThickLarge" | "ThickThinLarge" | "ThinThickThinLarge" | "Wave" | "DoubleWave" | "DashedSmall" | "DashDotStroked" | "ThreeDEmboss" | "ThreeDEngrave";
+            /**
+             * Specifies the width of the inside borders.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            insideBorderWidth?: Word.BorderWidth | "None" | "Pt025" | "Pt050" | "Pt075" | "Pt100" | "Pt150" | "Pt225" | "Pt300" | "Pt450" | "Pt600" | "Mixed";
+            /**
+             * Specifies the 24-bit color of the outside borders. Color is specified in ‘#RRGGBB’ format or by using the color name.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            outsideBorderColor?: string;
+            /**
+             * Specifies the border type of the outside borders.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            outsideBorderType?: Word.BorderType | "Mixed" | "None" | "Single" | "Double" | "Dotted" | "Dashed" | "DotDashed" | "Dot2Dashed" | "Triple" | "ThinThickSmall" | "ThickThinSmall" | "ThinThickThinSmall" | "ThinThickMed" | "ThickThinMed" | "ThinThickThinMed" | "ThinThickLarge" | "ThickThinLarge" | "ThinThickThinLarge" | "Wave" | "DoubleWave" | "DashedSmall" | "DashDotStroked" | "ThreeDEmboss" | "ThreeDEngrave";
+            /**
+             * Specifies the width of the outside borders.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            outsideBorderWidth?: Word.BorderWidth | "None" | "Pt025" | "Pt050" | "Pt075" | "Pt100" | "Pt150" | "Pt225" | "Pt300" | "Pt450" | "Pt600" | "Mixed";
+            items?: Word.Interfaces.BorderData[];
         }
         /** An interface for updating data on the `CheckboxContentControl` object, for use in `checkboxContentControl.set({ ... })`. */
         interface CheckboxContentControlUpdateData {
@@ -97400,6 +98868,13 @@ declare namespace Word {
              * [Api set: WordApi 1.5]
              */
             locked?: boolean;
+            /**
+             * Specifies whether the field codes are displayed for the specified field. `true` if the field codes are displayed, `false` otherwise.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            showCodes?: boolean;
         }
         /** An interface for updating data on the `FieldCollection` object, for use in `fieldCollection.set({ ... })`. */
         interface FieldCollectionUpdateData {
@@ -97547,6 +99022,100 @@ declare namespace Word {
              * [Api set: WordApi 1.3]
              */
             level?: number;
+        }
+        /** An interface for updating data on the `ListLevel` object, for use in `listLevel.set({ ... })`. */
+        interface ListLevelUpdateData {
+            /**
+             * Gets a Font object that represents the character formatting of the specified object.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            font?: Word.Interfaces.FontUpdateData;
+            /**
+             * Specifies the horizontal alignment of the list level. The value can be 'Left', 'Centered', or 'Right'.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            alignment?: Word.Alignment | "Mixed" | "Unknown" | "Left" | "Centered" | "Right" | "Justified";
+            /**
+             * Specifies the name of the style that's linked to the specified list level object.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            linkedStyle?: string;
+            /**
+             * Specifies the number format for the specified list level.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            numberFormat?: string;
+            /**
+             * Specifies the position (in points) of the number or bullet for the specified list level object.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            numberPosition?: number;
+            /**
+             * Specifies the number style for the list level object.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            numberStyle?: Word.ListBuiltInNumberStyle | "None" | "Arabic" | "UpperRoman" | "LowerRoman" | "UpperLetter" | "LowerLetter" | "Ordinal" | "CardinalText" | "OrdinalText" | "Kanji" | "KanjiDigit" | "AiueoHalfWidth" | "IrohaHalfWidth" | "ArabicFullWidth" | "KanjiTraditional" | "KanjiTraditional2" | "NumberInCircle" | "Aiueo" | "Iroha" | "ArabicLZ" | "Bullet" | "Ganada" | "Chosung" | "GBNum1" | "GBNum2" | "GBNum3" | "GBNum4" | "Zodiac1" | "Zodiac2" | "Zodiac3" | "TradChinNum1" | "TradChinNum2" | "TradChinNum3" | "TradChinNum4" | "SimpChinNum1" | "SimpChinNum2" | "SimpChinNum3" | "SimpChinNum4" | "HanjaRead" | "HanjaReadDigit" | "Hangul" | "Hanja" | "Hebrew1" | "Arabic1" | "Hebrew2" | "Arabic2" | "HindiLetter1" | "HindiLetter2" | "HindiArabic" | "HindiCardinalText" | "ThaiLetter" | "ThaiArabic" | "ThaiCardinalText" | "VietCardinalText" | "LowercaseRussian" | "UppercaseRussian" | "LowercaseGreek" | "UppercaseGreek" | "ArabicLZ2" | "ArabicLZ3" | "ArabicLZ4" | "LowercaseTurkish" | "UppercaseTurkish" | "LowercaseBulgarian" | "UppercaseBulgarian" | "PictureBullet" | "Legal" | "LegalLZ";
+            /**
+             * Specifies the list level that must appear before the specified list level restarts numbering at 1.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            resetOnHigher?: number;
+            /**
+             * Specifies the starting number for the specified list level object.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            startAt?: number;
+            /**
+             * Specifies the tab position for the specified list level object.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            tabPosition?: number;
+            /**
+             * Specifies the position (in points) for the second line of wrapping text for the specified list level object.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            textPosition?: number;
+            /**
+             * Specifies the character inserted after the number for the specified list level.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            trailingCharacter?: Word.TrailingCharacter | "TrailingTab" | "TrailingSpace" | "TrailingNone";
+        }
+        /** An interface for updating data on the `ListLevelCollection` object, for use in `listLevelCollection.set({ ... })`. */
+        interface ListLevelCollectionUpdateData {
+            items?: Word.Interfaces.ListLevelData[];
+        }
+        /** An interface for updating data on the `ListTemplate` object, for use in `listTemplate.set({ ... })`. */
+        interface ListTemplateUpdateData {
+            /**
+             * Specifies whether the specified ListTemplate object is outline numbered.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            outlineNumbered?: boolean;
         }
         /** An interface for updating data on the `NoteItem` object, for use in `noteItem.set({ ... })`. */
         interface NoteItemUpdateData {
@@ -97904,12 +99473,26 @@ declare namespace Word {
         /** An interface for updating data on the `Style` object, for use in `style.set({ ... })`. */
         interface StyleUpdateData {
             /**
+             * Specifies a BorderCollection object that represents all the borders for the specified style.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            borders?: Word.Interfaces.BorderCollectionUpdateData;
+            /**
              * Gets a font object that represents the character formatting of the specified style.
              *
              * @remarks
              * [Api set: WordApi 1.5]
              */
             font?: Word.Interfaces.FontUpdateData;
+            /**
+             * Gets a ListTemplate object that represents the list formatting for the specified Style object.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            listTemplate?: Word.Interfaces.ListTemplateUpdateData;
             /**
              * Gets a ParagraphFormat object that represents the paragraph settings for the specified style.
              *
@@ -97987,15 +99570,29 @@ declare namespace Word {
              * [Api set: WordApi 1.6]
              */
             backgroundPatternColor?: string;
+            /**
+             * Specifies the color for the foreground of the object. You can provide the value in the '#RRGGBB' format or the color name.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            foregroundPatternColor?: string;
+            /**
+             * Specifies the shading texture of the object. To learn more about how to apply backgrounds like textures, see {@link https://support.microsoft.com/office/db481e61-7af6-4063-bbcd-b276054a5515 | Add, change, or delete the background color in Word}.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            texture?: Word.ShadingTextureType | "DarkDiagonalDown" | "DarkDiagonalUp" | "DarkGrid" | "DarkHorizontal" | "DarkTrellis" | "DarkVertical" | "LightDiagonalDown" | "LightDiagonalUp" | "LightGrid" | "LightHorizontal" | "LightTrellis" | "LightVertical" | "None" | "Percent10" | "Percent12Pt5" | "Percent15" | "Percent20" | "Percent25" | "Percent30" | "Percent35" | "Percent37Pt5" | "Percent40" | "Percent45" | "Percent5" | "Percent50" | "Percent55" | "Percent60" | "Percent62Pt5" | "Percent65" | "Percent70" | "Percent75" | "Percent80" | "Percent85" | "Percent87Pt5" | "Percent90" | "Percent95" | "Solid";
         }
         /** An interface for updating data on the `Table` object, for use in `table.set({ ... })`. */
         interface TableUpdateData {
             /**
-            * Gets the font. Use this to get and set font name, size, color, and other properties.
-            *
-            * @remarks
-            * [Api set: WordApi 1.3]
-            */
+             * Gets the font. Use this to get and set font name, size, color, and other properties.
+             *
+             * @remarks
+             * [Api set: WordApi 1.3]
+             */
             font?: Word.Interfaces.FontUpdateData;
             /**
              * Specifies the alignment of the table against the page column. The value can be 'Left', 'Centered', or 'Right'.
@@ -98098,6 +99695,20 @@ declare namespace Word {
         }
         /** An interface for updating data on the `TableStyle` object, for use in `tableStyle.set({ ... })`. */
         interface TableStyleUpdateData {
+            /**
+             * Specifies the table's alignment against the page margin.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            alignment?: Word.Alignment | "Mixed" | "Unknown" | "Left" | "Centered" | "Right" | "Justified";
+            /**
+             * Specifies whether lines in tables formatted with a specified style break across pages.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            allowBreakAcrossPage?: boolean;
             /**
              * Specifies the amount of space to add between the contents and the bottom borders of the cells.
              *
@@ -98298,55 +99909,55 @@ declare namespace Word {
         /** An interface describing the data returned by calling `body.toJSON()`. */
         interface BodyData {
             /**
-            * Gets the collection of rich text content control objects in the body.
-            *
-            * @remarks
-            * [Api set: WordApi 1.1]
-            */
+             * Gets the collection of rich text content control objects in the body.
+             *
+             * @remarks
+             * [Api set: WordApi 1.1]
+             */
             contentControls?: Word.Interfaces.ContentControlData[];
             /**
-            * Gets the collection of field objects in the body.
-            *
-            * @remarks
-            * [Api set: WordApi 1.4]
-            */
+             * Gets the collection of field objects in the body.
+             *
+             * @remarks
+             * [Api set: WordApi 1.4]
+             */
             fields?: Word.Interfaces.FieldData[];
             /**
-            * Gets the text format of the body. Use this to get and set font name, size, color and other properties.
-            *
-            * @remarks
-            * [Api set: WordApi 1.1]
-            */
+             * Gets the text format of the body. Use this to get and set font name, size, color and other properties.
+             *
+             * @remarks
+             * [Api set: WordApi 1.1]
+             */
             font?: Word.Interfaces.FontData;
             /**
-            * Gets the collection of InlinePicture objects in the body. The collection doesn't include floating images.
-            *
-            * @remarks
-            * [Api set: WordApi 1.1]
-            */
+             * Gets the collection of InlinePicture objects in the body. The collection doesn't include floating images.
+             *
+             * @remarks
+             * [Api set: WordApi 1.1]
+             */
             inlinePictures?: Word.Interfaces.InlinePictureData[];
             /**
-            * Gets the collection of list objects in the body.
-            *
-            * @remarks
-            * [Api set: WordApi 1.3]
-            */
+             * Gets the collection of list objects in the body.
+             *
+             * @remarks
+             * [Api set: WordApi 1.3]
+             */
             lists?: Word.Interfaces.ListData[];
             /**
-            * Gets the collection of paragraph objects in the body.
-            *
-            * @remarks
-            * [Api set: WordApi 1.1]
-            *
-            * Important: Paragraphs in tables aren't returned for requirement sets 1.1 and 1.2. From requirement set 1.3, paragraphs in tables are also returned.
-            */
+             * Gets the collection of paragraph objects in the body.
+             *
+             * @remarks
+             * [Api set: WordApi 1.1]
+             *
+             * Important: Paragraphs in tables aren't returned for requirement sets 1.1 and 1.2. From requirement set 1.3, paragraphs in tables are also returned.
+             */
             paragraphs?: Word.Interfaces.ParagraphData[];
             /**
-            * Gets the collection of table objects in the body.
-            *
-            * @remarks
-            * [Api set: WordApi 1.3]
-            */
+             * Gets the collection of table objects in the body.
+             *
+             * @remarks
+             * [Api set: WordApi 1.3]
+             */
             tables?: Word.Interfaces.TableData[];
             /**
              * Specifies the style name for the body. Use this property for custom styles and localized style names. To use the built-in styles that are portable between locales, see the "styleBuiltIn" property.
@@ -98376,6 +99987,48 @@ declare namespace Word {
              * [Api set: WordApi 1.3]
              */
             type?: Word.BodyType | "Unknown" | "MainDoc" | "Section" | "Header" | "Footer" | "TableCell" | "Footnote" | "Endnote" | "NoteItem";
+        }
+        /** An interface describing the data returned by calling `border.toJSON()`. */
+        interface BorderData {
+            /**
+             * Specifies the color for the border. Color is specified in ‘#RRGGBB’ format or by using the color name.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            color?: string;
+            /**
+             * Gets the location of the border.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            location?: Word.BorderLocation | "Top" | "Left" | "Bottom" | "Right" | "InsideHorizontal" | "InsideVertical" | "Inside" | "Outside" | "All";
+            /**
+             * Specifies the border type for the border.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            type?: Word.BorderType | "Mixed" | "None" | "Single" | "Double" | "Dotted" | "Dashed" | "DotDashed" | "Dot2Dashed" | "Triple" | "ThinThickSmall" | "ThickThinSmall" | "ThinThickThinSmall" | "ThinThickMed" | "ThickThinMed" | "ThinThickThinMed" | "ThinThickLarge" | "ThickThinLarge" | "ThinThickThinLarge" | "Wave" | "DoubleWave" | "DashedSmall" | "DashDotStroked" | "ThreeDEmboss" | "ThreeDEngrave";
+            /**
+             * Specifies whether the border is visible.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            visible?: boolean;
+            /**
+             * Specifies the width for the border.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            width?: Word.BorderWidth | "None" | "Pt025" | "Pt050" | "Pt075" | "Pt100" | "Pt150" | "Pt225" | "Pt300" | "Pt450" | "Pt600" | "Mixed";
+        }
+        /** An interface describing the data returned by calling `borderCollection.toJSON()`. */
+        interface BorderCollectionData {
+            items?: Word.Interfaces.BorderData[];
         }
         /** An interface describing the data returned by calling `checkboxContentControl.toJSON()`. */
         interface CheckboxContentControlData {
@@ -99056,6 +100709,13 @@ declare namespace Word {
              */
             locked?: boolean;
             /**
+             * Specifies whether the field codes are displayed for the specified field. `true` if the field codes are displayed, `false` otherwise.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            showCodes?: boolean;
+            /**
              * Gets the field's type.
              *
              * @remarks
@@ -99178,6 +100838,13 @@ declare namespace Word {
              */
             hyperlink?: string;
             /**
+             * Gets the format of the inline image.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            imageFormat?: Word.ImageFormat | "Unsupported" | "Undefined" | "Bmp" | "Jpeg" | "Gif" | "Tiff" | "Png" | "Icon" | "Exif" | "Wmf" | "Emf" | "Pict" | "Pdf" | "Svg";
+            /**
              * Specifies a value that indicates whether the inline image retains its original proportions when you resize it.
              *
              * @remarks
@@ -99255,21 +100922,122 @@ declare namespace Word {
              */
             siblingIndex?: number;
         }
+        /** An interface describing the data returned by calling `listLevel.toJSON()`. */
+        interface ListLevelData {
+            /**
+             * Gets a Font object that represents the character formatting of the specified object.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            font?: Word.Interfaces.FontData;
+            /**
+             * Specifies the horizontal alignment of the list level. The value can be 'Left', 'Centered', or 'Right'.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            alignment?: Word.Alignment | "Mixed" | "Unknown" | "Left" | "Centered" | "Right" | "Justified";
+            /**
+             * Specifies the name of the style that's linked to the specified list level object.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            linkedStyle?: string;
+            /**
+             * Specifies the number format for the specified list level.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            numberFormat?: string;
+            /**
+             * Specifies the position (in points) of the number or bullet for the specified list level object.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            numberPosition?: number;
+            /**
+             * Specifies the number style for the list level object.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            numberStyle?: Word.ListBuiltInNumberStyle | "None" | "Arabic" | "UpperRoman" | "LowerRoman" | "UpperLetter" | "LowerLetter" | "Ordinal" | "CardinalText" | "OrdinalText" | "Kanji" | "KanjiDigit" | "AiueoHalfWidth" | "IrohaHalfWidth" | "ArabicFullWidth" | "KanjiTraditional" | "KanjiTraditional2" | "NumberInCircle" | "Aiueo" | "Iroha" | "ArabicLZ" | "Bullet" | "Ganada" | "Chosung" | "GBNum1" | "GBNum2" | "GBNum3" | "GBNum4" | "Zodiac1" | "Zodiac2" | "Zodiac3" | "TradChinNum1" | "TradChinNum2" | "TradChinNum3" | "TradChinNum4" | "SimpChinNum1" | "SimpChinNum2" | "SimpChinNum3" | "SimpChinNum4" | "HanjaRead" | "HanjaReadDigit" | "Hangul" | "Hanja" | "Hebrew1" | "Arabic1" | "Hebrew2" | "Arabic2" | "HindiLetter1" | "HindiLetter2" | "HindiArabic" | "HindiCardinalText" | "ThaiLetter" | "ThaiArabic" | "ThaiCardinalText" | "VietCardinalText" | "LowercaseRussian" | "UppercaseRussian" | "LowercaseGreek" | "UppercaseGreek" | "ArabicLZ2" | "ArabicLZ3" | "ArabicLZ4" | "LowercaseTurkish" | "UppercaseTurkish" | "LowercaseBulgarian" | "UppercaseBulgarian" | "PictureBullet" | "Legal" | "LegalLZ";
+            /**
+             * Specifies the list level that must appear before the specified list level restarts numbering at 1.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            resetOnHigher?: number;
+            /**
+             * Specifies the starting number for the specified list level object.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            startAt?: number;
+            /**
+             * Specifies the tab position for the specified list level object.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            tabPosition?: number;
+            /**
+             * Specifies the position (in points) for the second line of wrapping text for the specified list level object.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            textPosition?: number;
+            /**
+             * Specifies the character inserted after the number for the specified list level.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            trailingCharacter?: Word.TrailingCharacter | "TrailingTab" | "TrailingSpace" | "TrailingNone";
+        }
+        /** An interface describing the data returned by calling `listLevelCollection.toJSON()`. */
+        interface ListLevelCollectionData {
+            items?: Word.Interfaces.ListLevelData[];
+        }
+        /** An interface describing the data returned by calling `listTemplate.toJSON()`. */
+        interface ListTemplateData {
+            /**
+             * Gets a ListLevels collection that represents all the levels for the specified ListTemplate.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            listLevels?: Word.Interfaces.ListLevelData[];
+            /**
+             * Specifies whether the specified ListTemplate object is outline numbered.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            outlineNumbered?: boolean;
+        }
         /** An interface describing the data returned by calling `noteItem.toJSON()`. */
         interface NoteItemData {
             /**
-            * Represents the body object of the note item. It's the portion of the text within the footnote or endnote.
-            *
-            * @remarks
-            * [Api set: WordApi 1.5]
-            */
+             * Represents the body object of the note item. It's the portion of the text within the footnote or endnote.
+             *
+             * @remarks
+             * [Api set: WordApi 1.5]
+             */
             body?: Word.Interfaces.BodyData;
             /**
-            * Represents a footnote or endnote reference in the main document.
-            *
-            * @remarks
-            * [Api set: WordApi 1.5]
-            */
+             * Represents a footnote or endnote reference in the main document.
+             *
+             * @remarks
+             * [Api set: WordApi 1.5]
+             */
             reference?: Word.Interfaces.RangeData;
             /**
              * Represents the note item type: footnote or endnote.
@@ -99286,39 +101054,39 @@ declare namespace Word {
         /** An interface describing the data returned by calling `paragraph.toJSON()`. */
         interface ParagraphData {
             /**
-            * Gets the collection of fields in the paragraph.
-            *
-            * @remarks
-            * [Api set: WordApi 1.4]
-            */
+             * Gets the collection of fields in the paragraph.
+             *
+             * @remarks
+             * [Api set: WordApi 1.4]
+             */
             fields?: Word.Interfaces.FieldData[];
             /**
-            * Gets the text format of the paragraph. Use this to get and set font name, size, color, and other properties.
-            *
-            * @remarks
-            * [Api set: WordApi 1.1]
-            */
+             * Gets the text format of the paragraph. Use this to get and set font name, size, color, and other properties.
+             *
+             * @remarks
+             * [Api set: WordApi 1.1]
+             */
             font?: Word.Interfaces.FontData;
             /**
-            * Gets the collection of InlinePicture objects in the paragraph. The collection doesn't include floating images.
-            *
-            * @remarks
-            * [Api set: WordApi 1.1]
-            */
+             * Gets the collection of InlinePicture objects in the paragraph. The collection doesn't include floating images.
+             *
+             * @remarks
+             * [Api set: WordApi 1.1]
+             */
             inlinePictures?: Word.Interfaces.InlinePictureData[];
             /**
-            * Gets the ListItem for the paragraph. Throws an `ItemNotFound` error if the paragraph isn't part of a list.
-            *
-            * @remarks
-            * [Api set: WordApi 1.3]
-            */
+             * Gets the ListItem for the paragraph. Throws an `ItemNotFound` error if the paragraph isn't part of a list.
+             *
+             * @remarks
+             * [Api set: WordApi 1.3]
+             */
             listItem?: Word.Interfaces.ListItemData;
             /**
-            * Gets the ListItem for the paragraph. If the paragraph isn't part of a list, then this method will return an object with its `isNullObject` property set to `true`. For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
-            *
-            * @remarks
-            * [Api set: WordApi 1.3]
-            */
+             * Gets the ListItem for the paragraph. If the paragraph isn't part of a list, then this method will return an object with its `isNullObject` property set to `true`. For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+             *
+             * @remarks
+             * [Api set: WordApi 1.3]
+             */
             listItemOrNullObject?: Word.Interfaces.ListItemData;
             /**
              * Specifies the alignment for a paragraph. The value can be 'left', 'centered', 'right', or 'justified'.
@@ -99548,25 +101316,25 @@ declare namespace Word {
         /** An interface describing the data returned by calling `range.toJSON()`. */
         interface RangeData {
             /**
-            * Gets the collection of field objects in the range.
-            *
-            * @remarks
-            * [Api set: WordApi 1.4]
-            */
+             * Gets the collection of field objects in the range.
+             *
+             * @remarks
+             * [Api set: WordApi 1.4]
+             */
             fields?: Word.Interfaces.FieldData[];
             /**
-            * Gets the text format of the range. Use this to get and set font name, size, color, and other properties.
-            *
-            * @remarks
-            * [Api set: WordApi 1.1]
-            */
+             * Gets the text format of the range. Use this to get and set font name, size, color, and other properties.
+             *
+             * @remarks
+             * [Api set: WordApi 1.1]
+             */
             font?: Word.Interfaces.FontData;
             /**
-            * Gets the collection of inline picture objects in the range.
-            *
-            * @remarks
-            * [Api set: WordApi 1.2]
-            */
+             * Gets the collection of inline picture objects in the range.
+             *
+             * @remarks
+             * [Api set: WordApi 1.2]
+             */
             inlinePictures?: Word.Interfaces.InlinePictureData[];
             /**
              * Gets the first hyperlink in the range, or sets a hyperlink on the range. All hyperlinks in the range are deleted when you set a new hyperlink on the range. Use a '#' to separate the address part from the optional location part.
@@ -99663,11 +101431,11 @@ declare namespace Word {
         /** An interface describing the data returned by calling `section.toJSON()`. */
         interface SectionData {
             /**
-            * Gets the body object of the section. This doesn't include the header/footer and other section metadata.
-            *
-            * @remarks
-            * [Api set: WordApi 1.1]
-            */
+             * Gets the body object of the section. This doesn't include the header/footer and other section metadata.
+             *
+             * @remarks
+             * [Api set: WordApi 1.1]
+             */
             body?: Word.Interfaces.BodyData;
         }
         /** An interface describing the data returned by calling `sectionCollection.toJSON()`. */
@@ -99702,32 +101470,46 @@ declare namespace Word {
         /** An interface describing the data returned by calling `style.toJSON()`. */
         interface StyleData {
             /**
-            * Gets a font object that represents the character formatting of the specified style.
-            *
-            * @remarks
-            * [Api set: WordApi 1.5]
-            */
+             * Specifies a BorderCollection object that represents all the borders for the specified style.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            borders?: Word.Interfaces.BorderData[];
+            /**
+             * Gets a font object that represents the character formatting of the specified style.
+             *
+             * @remarks
+             * [Api set: WordApi 1.5]
+             */
             font?: Word.Interfaces.FontData;
             /**
-            * Gets a ParagraphFormat object that represents the paragraph settings for the specified style.
-            *
-            * @remarks
-            * [Api set: WordApi 1.5]
-            */
+             * Gets a ListTemplate object that represents the list formatting for the specified Style object.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            listTemplate?: Word.Interfaces.ListTemplateData;
+            /**
+             * Gets a ParagraphFormat object that represents the paragraph settings for the specified style.
+             *
+             * @remarks
+             * [Api set: WordApi 1.5]
+             */
             paragraphFormat?: Word.Interfaces.ParagraphFormatData;
             /**
-            * Gets a Shading object that represents the shading for the specified style. Not applicable to List style.
-            *
-            * @remarks
-            * [Api set: WordApi 1.6]
-            */
+             * Gets a Shading object that represents the shading for the specified style. Not applicable to List style.
+             *
+             * @remarks
+             * [Api set: WordApi 1.6]
+             */
             shading?: Word.Interfaces.ShadingData;
             /**
-            * Gets a TableStyle object representing Style properties that can be applied to a table.
-            *
-            * @remarks
-            * [Api set: WordApi 1.6]
-            */
+             * Gets a TableStyle object representing Style properties that can be applied to a table.
+             *
+             * @remarks
+             * [Api set: WordApi 1.6]
+             */
             tableStyle?: Word.Interfaces.TableStyleData;
             /**
              * Specifies the name of an existing style to use as the base formatting of another style.
@@ -99820,36 +101602,50 @@ declare namespace Word {
              * [Api set: WordApi 1.6]
              */
             backgroundPatternColor?: string;
+            /**
+             * Specifies the color for the foreground of the object. You can provide the value in the '#RRGGBB' format or the color name.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            foregroundPatternColor?: string;
+            /**
+             * Specifies the shading texture of the object. To learn more about how to apply backgrounds like textures, see {@link https://support.microsoft.com/office/db481e61-7af6-4063-bbcd-b276054a5515 | Add, change, or delete the background color in Word}.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            texture?: Word.ShadingTextureType | "DarkDiagonalDown" | "DarkDiagonalUp" | "DarkGrid" | "DarkHorizontal" | "DarkTrellis" | "DarkVertical" | "LightDiagonalDown" | "LightDiagonalUp" | "LightGrid" | "LightHorizontal" | "LightTrellis" | "LightVertical" | "None" | "Percent10" | "Percent12Pt5" | "Percent15" | "Percent20" | "Percent25" | "Percent30" | "Percent35" | "Percent37Pt5" | "Percent40" | "Percent45" | "Percent5" | "Percent50" | "Percent55" | "Percent60" | "Percent62Pt5" | "Percent65" | "Percent70" | "Percent75" | "Percent80" | "Percent85" | "Percent87Pt5" | "Percent90" | "Percent95" | "Solid";
         }
         /** An interface describing the data returned by calling `table.toJSON()`. */
         interface TableData {
             /**
-            * Gets the collection of field objects in the table.
-            *
-            * @remarks
-            * [Api set: WordApi 1.4]
-            */
+             * Gets the collection of field objects in the table.
+             *
+             * @remarks
+             * [Api set: WordApi 1.4]
+             */
             fields?: Word.Interfaces.FieldData[];
             /**
-            * Gets the font. Use this to get and set font name, size, color, and other properties.
-            *
-            * @remarks
-            * [Api set: WordApi 1.3]
-            */
+             * Gets the font. Use this to get and set font name, size, color, and other properties.
+             *
+             * @remarks
+             * [Api set: WordApi 1.3]
+             */
             font?: Word.Interfaces.FontData;
             /**
-            * Gets all of the table rows.
-            *
-            * @remarks
-            * [Api set: WordApi 1.3]
-            */
+             * Gets all of the table rows.
+             *
+             * @remarks
+             * [Api set: WordApi 1.3]
+             */
             rows?: Word.Interfaces.TableRowData[];
             /**
-            * Gets the child tables nested one level deeper.
-            *
-            * @remarks
-            * [Api set: WordApi 1.3]
-            */
+             * Gets the child tables nested one level deeper.
+             *
+             * @remarks
+             * [Api set: WordApi 1.3]
+             */
             tables?: Word.Interfaces.TableData[];
             /**
              * Specifies the alignment of the table against the page column. The value can be 'Left', 'Centered', or 'Right'.
@@ -99973,6 +101769,20 @@ declare namespace Word {
         }
         /** An interface describing the data returned by calling `tableStyle.toJSON()`. */
         interface TableStyleData {
+            /**
+             * Specifies the table's alignment against the page margin.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            alignment?: Word.Alignment | "Mixed" | "Unknown" | "Left" | "Centered" | "Right" | "Justified";
+            /**
+             * Specifies whether lines in tables formatted with a specified style break across pages.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            allowBreakAcrossPage?: boolean;
             /**
              * Specifies the amount of space to add between the contents and the bottom borders of the cells.
              *
@@ -100100,11 +101910,11 @@ declare namespace Word {
         /** An interface describing the data returned by calling `tableCell.toJSON()`. */
         interface TableCellData {
             /**
-            * Gets the body object of the cell.
-            *
-            * @remarks
-            * [Api set: WordApi 1.3]
-            */
+             * Gets the body object of the cell.
+             *
+             * @remarks
+             * [Api set: WordApi 1.3]
+             */
             body?: Word.Interfaces.BodyData;
             /**
              * Gets the index of the cell in its row.
@@ -100194,28 +102004,28 @@ declare namespace Word {
         /** An interface describing the data returned by calling `trackedChange.toJSON()`. */
         interface TrackedChangeData {
             /**
-             * Specifies the author of the tracked change.
+             * Gets the author of the tracked change.
              *
              * @remarks
              * [Api set: WordApi 1.6]
              */
             author?: string;
             /**
-             * Specifies the date of the tracked change.
+             * Gets the date of the tracked change.
              *
              * @remarks
              * [Api set: WordApi 1.6]
              */
             date?: Date;
             /**
-             * Specifies the text of the tracked change.
+             * Gets the text of the tracked change.
              *
              * @remarks
              * [Api set: WordApi 1.6]
              */
             text?: string;
             /**
-             * Specifies the type of the tracked change.
+             * Gets the type of the tracked change.
              *
              * @remarks
              * [Api set: WordApi 1.6]
@@ -100238,11 +102048,11 @@ declare namespace Word {
              */
             $all?: boolean;
             /**
-            * Gets the range of text that is annotated.
-            *
-            * @remarks
-            * [Api set: WordApi 1.7]
-            */
+             * Gets the range of text that is annotated.
+             *
+             * @remarks
+             * [Api set: WordApi 1.7]
+             */
             range?: Word.Interfaces.RangeLoadOptions;
             /**
              * Gets the critique that was passed when the annotation was inserted.
@@ -100406,6 +102216,100 @@ declare namespace Word {
              * [Api set: WordApi 1.3]
              */
             type?: boolean;
+        }
+        /**
+         * Represents the Border object for text, a paragraph, or a table.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        interface BorderLoadOptions {
+            /**
+              Specifying `$all` for the load options loads all the scalar properties (such as `Range.address`) but not the navigational properties (such as `Range.format.fill.color`).
+             */
+            $all?: boolean;
+            /**
+             * Specifies the color for the border. Color is specified in ‘#RRGGBB’ format or by using the color name.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            color?: boolean;
+            /**
+             * Gets the location of the border.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            location?: boolean;
+            /**
+             * Specifies the border type for the border.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            type?: boolean;
+            /**
+             * Specifies whether the border is visible.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            visible?: boolean;
+            /**
+             * Specifies the width for the border.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            width?: boolean;
+        }
+        /**
+         * Represents the collection of border styles.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        interface BorderCollectionLoadOptions {
+            /**
+              Specifying `$all` for the load options loads all the scalar properties (such as `Range.address`) but not the navigational properties (such as `Range.format.fill.color`).
+             */
+            $all?: boolean;
+            /**
+             * For EACH ITEM in the collection: Specifies the color for the border. Color is specified in ‘#RRGGBB’ format or by using the color name.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            color?: boolean;
+            /**
+             * For EACH ITEM in the collection: Gets the location of the border.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            location?: boolean;
+            /**
+             * For EACH ITEM in the collection: Specifies the border type for the border.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            type?: boolean;
+            /**
+             * For EACH ITEM in the collection: Specifies whether the border is visible.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            visible?: boolean;
+            /**
+             * For EACH ITEM in the collection: Specifies the width for the border.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            width?: boolean;
         }
         /**
          * The data specific to content controls of type CheckBox.
@@ -100619,18 +102523,18 @@ declare namespace Word {
              */
             $all?: boolean;
             /**
-            * Specifies the commentReply's content range.
-            *
-            * @remarks
-            * [Api set: WordApi 1.4]
-            */
+             * Specifies the commentReply's content range.
+             *
+             * @remarks
+             * [Api set: WordApi 1.4]
+             */
             contentRange?: Word.Interfaces.CommentContentRangeLoadOptions;
             /**
-            * Gets the parent comment of this reply.
-            *
-            * @remarks
-            * [Api set: WordApi 1.4]
-            */
+             * Gets the parent comment of this reply.
+             *
+             * @remarks
+             * [Api set: WordApi 1.4]
+             */
             parentComment?: Word.Interfaces.CommentLoadOptions;
             /**
              * Gets the email of the comment reply's author.
@@ -100680,18 +102584,18 @@ declare namespace Word {
              */
             $all?: boolean;
             /**
-            * For EACH ITEM in the collection: Specifies the commentReply's content range.
-            *
-            * @remarks
-            * [Api set: WordApi 1.4]
-            */
+             * For EACH ITEM in the collection: Specifies the commentReply's content range.
+             *
+             * @remarks
+             * [Api set: WordApi 1.4]
+             */
             contentRange?: Word.Interfaces.CommentContentRangeLoadOptions;
             /**
-            * For EACH ITEM in the collection: Gets the parent comment of this reply.
-            *
-            * @remarks
-            * [Api set: WordApi 1.4]
-            */
+             * For EACH ITEM in the collection: Gets the parent comment of this reply.
+             *
+             * @remarks
+             * [Api set: WordApi 1.4]
+             */
             parentComment?: Word.Interfaces.CommentLoadOptions;
             /**
              * For EACH ITEM in the collection: Gets the email of the comment reply's author.
@@ -101531,6 +103435,13 @@ declare namespace Word {
              */
             locked?: boolean;
             /**
+             * Specifies whether the field codes are displayed for the specified field. `true` if the field codes are displayed, `false` otherwise.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            showCodes?: boolean;
+            /**
              * Gets the field's type.
              *
              * @remarks
@@ -101641,6 +103552,13 @@ declare namespace Word {
              * [Api set: WordApi 1.5]
              */
             locked?: boolean;
+            /**
+             * For EACH ITEM in the collection: Specifies whether the field codes are displayed for the specified field. `true` if the field codes are displayed, `false` otherwise.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            showCodes?: boolean;
             /**
              * For EACH ITEM in the collection: Gets the field's type.
              *
@@ -101827,6 +103745,13 @@ declare namespace Word {
              */
             hyperlink?: boolean;
             /**
+             * Gets the format of the inline image.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            imageFormat?: boolean;
+            /**
              * Specifies a value that indicates whether the inline image retains its original proportions when you resize it.
              *
              * @remarks
@@ -101929,6 +103854,13 @@ declare namespace Word {
              * [Api set: WordApi 1.1]
              */
             hyperlink?: boolean;
+            /**
+             * For EACH ITEM in the collection: Gets the format of the inline image.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            imageFormat?: boolean;
             /**
              * For EACH ITEM in the collection: Specifies a value that indicates whether the inline image retains its original proportions when you resize it.
              *
@@ -102044,6 +103976,203 @@ declare namespace Word {
             siblingIndex?: boolean;
         }
         /**
+         * Represents a list level.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        interface ListLevelLoadOptions {
+            /**
+              Specifying `$all` for the load options loads all the scalar properties (such as `Range.address`) but not the navigational properties (such as `Range.format.fill.color`).
+             */
+            $all?: boolean;
+            /**
+             * Gets a Font object that represents the character formatting of the specified object.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            font?: Word.Interfaces.FontLoadOptions;
+            /**
+             * Specifies the horizontal alignment of the list level. The value can be 'Left', 'Centered', or 'Right'.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            alignment?: boolean;
+            /**
+             * Specifies the name of the style that's linked to the specified list level object.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            linkedStyle?: boolean;
+            /**
+             * Specifies the number format for the specified list level.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            numberFormat?: boolean;
+            /**
+             * Specifies the position (in points) of the number or bullet for the specified list level object.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            numberPosition?: boolean;
+            /**
+             * Specifies the number style for the list level object.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            numberStyle?: boolean;
+            /**
+             * Specifies the list level that must appear before the specified list level restarts numbering at 1.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            resetOnHigher?: boolean;
+            /**
+             * Specifies the starting number for the specified list level object.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            startAt?: boolean;
+            /**
+             * Specifies the tab position for the specified list level object.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            tabPosition?: boolean;
+            /**
+             * Specifies the position (in points) for the second line of wrapping text for the specified list level object.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            textPosition?: boolean;
+            /**
+             * Specifies the character inserted after the number for the specified list level.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            trailingCharacter?: boolean;
+        }
+        /**
+         * Contains a collection of {@link Word.ListLevel} objects.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        interface ListLevelCollectionLoadOptions {
+            /**
+              Specifying `$all` for the load options loads all the scalar properties (such as `Range.address`) but not the navigational properties (such as `Range.format.fill.color`).
+             */
+            $all?: boolean;
+            /**
+             * For EACH ITEM in the collection: Gets a Font object that represents the character formatting of the specified object.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            font?: Word.Interfaces.FontLoadOptions;
+            /**
+             * For EACH ITEM in the collection: Specifies the horizontal alignment of the list level. The value can be 'Left', 'Centered', or 'Right'.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            alignment?: boolean;
+            /**
+             * For EACH ITEM in the collection: Specifies the name of the style that's linked to the specified list level object.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            linkedStyle?: boolean;
+            /**
+             * For EACH ITEM in the collection: Specifies the number format for the specified list level.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            numberFormat?: boolean;
+            /**
+             * For EACH ITEM in the collection: Specifies the position (in points) of the number or bullet for the specified list level object.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            numberPosition?: boolean;
+            /**
+             * For EACH ITEM in the collection: Specifies the number style for the list level object.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            numberStyle?: boolean;
+            /**
+             * For EACH ITEM in the collection: Specifies the list level that must appear before the specified list level restarts numbering at 1.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            resetOnHigher?: boolean;
+            /**
+             * For EACH ITEM in the collection: Specifies the starting number for the specified list level object.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            startAt?: boolean;
+            /**
+             * For EACH ITEM in the collection: Specifies the tab position for the specified list level object.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            tabPosition?: boolean;
+            /**
+             * For EACH ITEM in the collection: Specifies the position (in points) for the second line of wrapping text for the specified list level object.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            textPosition?: boolean;
+            /**
+             * For EACH ITEM in the collection: Specifies the character inserted after the number for the specified list level.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            trailingCharacter?: boolean;
+        }
+        /**
+         * Represents a ListTemplate.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.1]
+         */
+        interface ListTemplateLoadOptions {
+            /**
+              Specifying `$all` for the load options loads all the scalar properties (such as `Range.address`) but not the navigational properties (such as `Range.format.fill.color`).
+             */
+            $all?: boolean;
+            /**
+             * Specifies whether the specified ListTemplate object is outline numbered.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            outlineNumbered?: boolean;
+        }
+        /**
          * Represents a footnote or endnote.
          *
          * @remarks
@@ -102088,18 +104217,18 @@ declare namespace Word {
              */
             $all?: boolean;
             /**
-            * For EACH ITEM in the collection: Represents the body object of the note item. It's the portion of the text within the footnote or endnote.
-            *
-            * @remarks
-            * [Api set: WordApi 1.5]
-            */
+             * For EACH ITEM in the collection: Represents the body object of the note item. It's the portion of the text within the footnote or endnote.
+             *
+             * @remarks
+             * [Api set: WordApi 1.5]
+             */
             body?: Word.Interfaces.BodyLoadOptions;
             /**
-            * For EACH ITEM in the collection: Represents a footnote or endnote reference in the main document.
-            *
-            * @remarks
-            * [Api set: WordApi 1.5]
-            */
+             * For EACH ITEM in the collection: Represents a footnote or endnote reference in the main document.
+             *
+             * @remarks
+             * [Api set: WordApi 1.5]
+             */
             reference?: Word.Interfaces.RangeLoadOptions;
             /**
              * For EACH ITEM in the collection: Represents the note item type: footnote or endnote.
@@ -102929,11 +105058,11 @@ declare namespace Word {
              */
             $all?: boolean;
             /**
-            * Gets the body object of the section. This doesn't include the header/footer and other section metadata.
-            *
-            * @remarks
-            * [Api set: WordApi 1.1]
-            */
+             * Gets the body object of the section. This doesn't include the header/footer and other section metadata.
+             *
+             * @remarks
+             * [Api set: WordApi 1.1]
+             */
             body?: Word.Interfaces.BodyLoadOptions;
         }
         /**
@@ -103019,12 +105148,26 @@ declare namespace Word {
              */
             $all?: boolean;
             /**
+             * For EACH ITEM in the collection: Specifies a BorderCollection object that represents all the borders for the specified style.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            borders?: Word.Interfaces.BorderCollectionLoadOptions;
+            /**
              * For EACH ITEM in the collection: Gets a font object that represents the character formatting of the specified style.
              *
              * @remarks
              * [Api set: WordApi 1.5]
              */
             font?: Word.Interfaces.FontLoadOptions;
+            /**
+             * For EACH ITEM in the collection: Gets a ListTemplate object that represents the list formatting for the specified Style object.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            listTemplate?: Word.Interfaces.ListTemplateLoadOptions;
             /**
              * For EACH ITEM in the collection: Gets a ParagraphFormat object that represents the paragraph settings for the specified style.
              *
@@ -103140,12 +105283,26 @@ declare namespace Word {
              */
             $all?: boolean;
             /**
+             * Specifies a BorderCollection object that represents all the borders for the specified style.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            borders?: Word.Interfaces.BorderCollectionLoadOptions;
+            /**
              * Gets a font object that represents the character formatting of the specified style.
              *
              * @remarks
              * [Api set: WordApi 1.5]
              */
             font?: Word.Interfaces.FontLoadOptions;
+            /**
+             * Gets a ListTemplate object that represents the list formatting for the specified Style object.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            listTemplate?: Word.Interfaces.ListTemplateLoadOptions;
             /**
              * Gets a ParagraphFormat object that represents the paragraph settings for the specified style.
              *
@@ -103267,6 +105424,20 @@ declare namespace Word {
              * [Api set: WordApi 1.6]
              */
             backgroundPatternColor?: boolean;
+            /**
+             * Specifies the color for the foreground of the object. You can provide the value in the '#RRGGBB' format or the color name.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            foregroundPatternColor?: boolean;
+            /**
+             * Specifies the shading texture of the object. To learn more about how to apply backgrounds like textures, see {@link https://support.microsoft.com/office/db481e61-7af6-4063-bbcd-b276054a5515 | Add, change, or delete the background color in Word}.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            texture?: boolean;
         }
         /**
          * Represents a table in a Word document.
@@ -103466,6 +105637,20 @@ declare namespace Word {
               Specifying `$all` for the load options loads all the scalar properties (such as `Range.address`) but not the navigational properties (such as `Range.format.fill.color`).
              */
             $all?: boolean;
+            /**
+             * Specifies the table's alignment against the page margin.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            alignment?: boolean;
+            /**
+             * Specifies whether lines in tables formatted with a specified style break across pages.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.1]
+             */
+            allowBreakAcrossPage?: boolean;
             /**
              * Specifies the amount of space to add between the contents and the bottom borders of the cells.
              *
@@ -104076,28 +106261,28 @@ declare namespace Word {
              */
             $all?: boolean;
             /**
-             * Specifies the author of the tracked change.
+             * Gets the author of the tracked change.
              *
              * @remarks
              * [Api set: WordApi 1.6]
              */
             author?: boolean;
             /**
-             * Specifies the date of the tracked change.
+             * Gets the date of the tracked change.
              *
              * @remarks
              * [Api set: WordApi 1.6]
              */
             date?: boolean;
             /**
-             * Specifies the text of the tracked change.
+             * Gets the text of the tracked change.
              *
              * @remarks
              * [Api set: WordApi 1.6]
              */
             text?: boolean;
             /**
-             * Specifies the type of the tracked change.
+             * Gets the type of the tracked change.
              *
              * @remarks
              * [Api set: WordApi 1.6]
@@ -104116,28 +106301,28 @@ declare namespace Word {
              */
             $all?: boolean;
             /**
-             * For EACH ITEM in the collection: Specifies the author of the tracked change.
+             * For EACH ITEM in the collection: Gets the author of the tracked change.
              *
              * @remarks
              * [Api set: WordApi 1.6]
              */
             author?: boolean;
             /**
-             * For EACH ITEM in the collection: Specifies the date of the tracked change.
+             * For EACH ITEM in the collection: Gets the date of the tracked change.
              *
              * @remarks
              * [Api set: WordApi 1.6]
              */
             date?: boolean;
             /**
-             * For EACH ITEM in the collection: Specifies the text of the tracked change.
+             * For EACH ITEM in the collection: Gets the text of the tracked change.
              *
              * @remarks
              * [Api set: WordApi 1.6]
              */
             text?: boolean;
             /**
-             * For EACH ITEM in the collection: Specifies the type of the tracked change.
+             * For EACH ITEM in the collection: Gets the type of the tracked change.
              *
              * @remarks
              * [Api set: WordApi 1.6]

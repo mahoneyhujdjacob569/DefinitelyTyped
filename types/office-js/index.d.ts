@@ -87194,8 +87194,6 @@ declare namespace Word {
         readonly id: number;
         /**
          * Specifies the placeholder text of the content control. Dimmed text will be displayed when the content control is empty.
-                    
-                    Note: The set operation for this property isn't supported in Word on the web.
          *
          * @remarks
          * [Api set: WordApi 1.1]
@@ -98670,8 +98668,6 @@ declare namespace Word {
             color?: string;
             /**
              * Specifies the placeholder text of the content control. Dimmed text will be displayed when the content control is empty.
-                        
-                        Note: The set operation for this property isn't supported in Word on the web.
              *
              * @remarks
              * [Api set: WordApi 1.1]
@@ -100318,8 +100314,6 @@ declare namespace Word {
             id?: number;
             /**
              * Specifies the placeholder text of the content control. Dimmed text will be displayed when the content control is empty.
-                        
-                        Note: The set operation for this property isn't supported in Word on the web.
              *
              * @remarks
              * [Api set: WordApi 1.1]
@@ -102754,8 +102748,6 @@ declare namespace Word {
             id?: boolean;
             /**
              * Specifies the placeholder text of the content control. Dimmed text will be displayed when the content control is empty.
-                        
-                        Note: The set operation for this property isn't supported in Word on the web.
              *
              * @remarks
              * [Api set: WordApi 1.1]
@@ -102929,8 +102921,6 @@ declare namespace Word {
             id?: boolean;
             /**
              * For EACH ITEM in the collection: Specifies the placeholder text of the content control. Dimmed text will be displayed when the content control is empty.
-                        
-                        Note: The set operation for this property isn't supported in Word on the web.
              *
              * @remarks
              * [Api set: WordApi 1.1]

@@ -122947,8 +122947,7 @@ declare namespace PowerPoint {
      * Represents a single hyperlink.
      *
      * @remarks
-     * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-     * @beta
+     * [Api set: PowerPointApi 1.6]
      */
     class Hyperlink extends OfficeExtension.ClientObject {
         /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
@@ -122957,16 +122956,14 @@ declare namespace PowerPoint {
          * Specifies the URL target of the hyperlink.
          *
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.6]
          */
         address: string;
         /**
          * Specifies the string displayed when hovering over the hyperlink.
          *
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.6]
          */
         screenTip: string;
         /**
@@ -123000,8 +122997,7 @@ declare namespace PowerPoint {
      * Represents a collection of hyperlinks.
      *
      * @remarks
-     * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-     * @beta
+     * [Api set: PowerPointApi 1.6]
      */
     class HyperlinkCollection extends OfficeExtension.ClientObject {
         /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
@@ -123012,8 +123008,7 @@ declare namespace PowerPoint {
          * Gets the number of hyperlinks in the collection.
          *
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.6]
          * @returns The number of hyperlinks in the collection.
          */
         getCount(): OfficeExtension.ClientResult<number>;
@@ -123021,8 +123016,7 @@ declare namespace PowerPoint {
          * Gets a hyperlink using its zero-based index in the collection. An error is thrown if the index is out of range.
          *
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.6]
          *
          * @param index The index of the hyperlink in the collection.
          * @returns The hyperlink at the given index. An error is thrown if index is out of range.
@@ -125003,8 +124997,7 @@ declare namespace PowerPoint {
          * Returns a collection of hyperlinks in the slide.
          *
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.6]
          */
         readonly hyperlinks: PowerPoint.HyperlinkCollection;
         /**
@@ -126779,16 +126772,14 @@ declare namespace PowerPoint {
              * Specifies the URL target of the hyperlink.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.6]
              */
             address?: string;
             /**
              * Specifies the string displayed when hovering over the hyperlink.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.6]
              */
             screenTip?: string;
         }
@@ -127212,16 +127203,14 @@ declare namespace PowerPoint {
              * Specifies the URL target of the hyperlink.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.6]
              */
             address?: string;
             /**
              * Specifies the string displayed when hovering over the hyperlink.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.6]
              */
             screenTip?: string;
         }
@@ -127831,8 +127820,7 @@ declare namespace PowerPoint {
          * Represents a single hyperlink.
          *
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.6]
          */
         interface HyperlinkLoadOptions {
             /**
@@ -127843,16 +127831,14 @@ declare namespace PowerPoint {
              * Specifies the URL target of the hyperlink.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.6]
              */
             address?: boolean;
             /**
              * Specifies the string displayed when hovering over the hyperlink.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.6]
              */
             screenTip?: boolean;
         }
@@ -127860,8 +127846,7 @@ declare namespace PowerPoint {
          * Represents a collection of hyperlinks.
          *
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.6]
          */
         interface HyperlinkCollectionLoadOptions {
             /**
@@ -127872,16 +127857,14 @@ declare namespace PowerPoint {
              * For EACH ITEM in the collection: Specifies the URL target of the hyperlink.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.6]
              */
             address?: boolean;
             /**
              * For EACH ITEM in the collection: Specifies the string displayed when hovering over the hyperlink.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.6]
              */
             screenTip?: boolean;
         }

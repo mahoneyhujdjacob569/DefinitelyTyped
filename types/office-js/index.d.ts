@@ -11778,6 +11778,8 @@ declare namespace Office {
          * **{@link https://learn.microsoft.com/office/dev/add-ins/outlook/understanding-outlook-add-in-permissions | Minimum permission level}**: **read item**
          *
          * **{@link https://learn.microsoft.com/office/dev/add-ins/outlook/outlook-add-ins-overview#extension-points | Applicable Outlook mode}**: Appointment Attendee
+         *
+         * **Important**: In Outlook on the web and on Windows (new and classic), the appointment organizer is included in the object returned by the `requiredAttendees` property.
          */
         requiredAttendees: EmailAddressDetails[];
         /**
@@ -19157,6 +19159,9 @@ declare namespace Office {
          * - Android, iOS: 100 recipients
          *
          * - Mac (new UI): No limit
+         *
+         * In classic Outlook on Windows, the appointment organizer is included in the object returned by the `getAsync` method when you create a new appointment or edit an
+         * existing one. In Outlook on the web and new Outlook on Windows, the organizer is only included in the returned object when you edit an existing appointment.
          *
          * The `getAsync` method only returns recipients resolved by the Outlook client. A resolved recipient has the following characteristics.
          *

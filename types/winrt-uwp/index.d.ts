@@ -70968,6 +70968,10 @@ declare namespace Windows {
                 visibleBounds: Windows.Foundation.Rect;
                 addEventListener(type: string, listener: Windows.Foundation.EventHandler<any>): void;
                 removeEventListener(type: string, listener: Windows.Foundation.EventHandler<any>): void;
+                /**
+                 * Tries to hide the current app view. This method is a programmatic equivalent to a user closing the app.
+                 */
+                tryConsolidateAsync(): Windows.Foundation.IPromiseWithIAsyncOperation<boolean>;
             }
             /** The bounds used by the framework to lay out the contents of a window (app view). */
             enum ApplicationViewBoundsMode {

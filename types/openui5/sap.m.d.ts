@@ -1,4 +1,4 @@
-// For Library Version: 1.131.0
+// For Library Version: 1.132.0
 
 declare module "sap/f/library" {
   export interface IShellBar {
@@ -229,6 +229,21 @@ declare module "sap/m/library" {
      * Informing interested parties that the badge has been updated.
      */
     Updated = "Updated",
+  }
+  /**
+   * Types of badge rendering style.
+   *
+   * This enum is part of the 'sap/m/library' module export and must be accessed by the property 'BadgeStyle'.
+   */
+  export enum BadgeStyle {
+    /**
+     * Attention style. This badge is rendered as a single dot meant to grab attention.
+     */
+    Attention = "Attention",
+    /**
+     * Default style. Use for badges which contain text or numbers.
+     */
+    Default = "Default",
   }
   /**
    * Types of the Bar design.
@@ -6718,6 +6733,8 @@ declare module "sap/m/Avatar" {
 
   import AvatarColor from "sap/m/AvatarColor";
 
+  import AvatarBadgeColor from "sap/m/AvatarBadgeColor";
+
   import LightBox from "sap/m/LightBox";
 
   import AvatarShape from "sap/m/AvatarShape";
@@ -7005,7 +7022,10 @@ declare module "sap/m/Avatar" {
      * The predefined icons are recommended for:
      * 	 - Suggesting a zooming action: `sap-icon://zoom-in`
      * 	 - Suggesting an image change: `sap-icon://camera`
-     * 	 - Suggesting an editing action: `sap-icon://edit`
+     * 	 - Suggesting an editing action: `sap-icon://edit`  **Notes:**
+     * 	 - Use `sap-icon://avatar-icon-none` to show the badge without an icon.
+     * 	 - When using avatar-icon-none, the badge remains visible and can display background color or tooltip.
+     *
      *
      * Default value is `empty string`.
      *
@@ -7014,6 +7034,19 @@ declare module "sap/m/Avatar" {
      * @returns Value of property `badgeIcon`
      */
     getBadgeIcon(): URI;
+    /**
+     * Gets current value of property {@link #getBadgeIconColor badgeIconColor}.
+     *
+     * Defines the color of the badge icon. This color is used to style the badge, indicating different statuses
+     * or categories. Acceptable values include predefined `sap.m.AvatarBadgeColor` options.
+     *
+     * Default value is `Accent6`.
+     *
+     * @since 1.132.0
+     *
+     * @returns Value of property `badgeIconColor`
+     */
+    getBadgeIconColor(): AvatarBadgeColor | keyof typeof AvatarBadgeColor;
     /**
      * Gets current value of property {@link #getBadgeTooltip badgeTooltip}.
      *
@@ -7290,7 +7323,10 @@ declare module "sap/m/Avatar" {
      * The predefined icons are recommended for:
      * 	 - Suggesting a zooming action: `sap-icon://zoom-in`
      * 	 - Suggesting an image change: `sap-icon://camera`
-     * 	 - Suggesting an editing action: `sap-icon://edit`
+     * 	 - Suggesting an editing action: `sap-icon://edit`  **Notes:**
+     * 	 - Use `sap-icon://avatar-icon-none` to show the badge without an icon.
+     * 	 - When using avatar-icon-none, the badge remains visible and can display background color or tooltip.
+     *
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -7305,6 +7341,26 @@ declare module "sap/m/Avatar" {
        * New value for property `badgeIcon`
        */
       sBadgeIcon?: URI
+    ): this;
+    /**
+     * Sets a new value for property {@link #getBadgeIconColor badgeIconColor}.
+     *
+     * Defines the color of the badge icon. This color is used to style the badge, indicating different statuses
+     * or categories. Acceptable values include predefined `sap.m.AvatarBadgeColor` options.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `Accent6`.
+     *
+     * @since 1.132.0
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setBadgeIconColor(
+      /**
+       * New value for property `badgeIconColor`
+       */
+      sBadgeIconColor?: AvatarBadgeColor | keyof typeof AvatarBadgeColor
     ): this;
     /**
      * Sets a new value for property {@link #getBadgeTooltip badgeTooltip}.
@@ -7651,7 +7707,10 @@ declare module "sap/m/Avatar" {
      * The predefined icons are recommended for:
      * 	 - Suggesting a zooming action: `sap-icon://zoom-in`
      * 	 - Suggesting an image change: `sap-icon://camera`
-     * 	 - Suggesting an editing action: `sap-icon://edit`
+     * 	 - Suggesting an editing action: `sap-icon://edit`  **Notes:**
+     * 	 - Use `sap-icon://avatar-icon-none` to show the badge without an icon.
+     * 	 - When using avatar-icon-none, the badge remains visible and can display background color or tooltip.
+     *
      *
      * @since 1.77
      */
@@ -7707,6 +7766,17 @@ declare module "sap/m/Avatar" {
       | `{${string}}`;
 
     /**
+     * Defines the color of the badge icon. This color is used to style the badge, indicating different statuses
+     * or categories. Acceptable values include predefined `sap.m.AvatarBadgeColor` options.
+     *
+     * @since 1.132.0
+     */
+    badgeIconColor?:
+      | (AvatarBadgeColor | keyof typeof AvatarBadgeColor)
+      | PropertyBindingInfo
+      | `{${string}}`;
+
+    /**
      * Determines whether the `Avatar` is enabled (default is set to `true`). A disabled `Button` has different
      * colors depending on the {@link sap.m.AvatarColor AvatarColor}.
      *
@@ -7756,6 +7826,61 @@ declare module "sap/m/Avatar" {
    * Event object of the Avatar#press event.
    */
   export type Avatar$PressEvent = Event<Avatar$PressEventParameters, Avatar>;
+}
+
+declare module "sap/m/AvatarBadgeColor" {
+  /**
+   * Possible badge color options for the {@link sap.m.Avatar} control.
+   *
+   * **Notes:**
+   * 	 - Keep in mind that the colors are theme-dependent and can differ based on the currently used theme.
+   *
+   *
+   * @since 1.132.0
+   */
+  enum AvatarBadgeColor {
+    /**
+     * Accent 1
+     */
+    Accent1 = "Accent1",
+    /**
+     * Accent 10
+     */
+    Accent10 = "Accent10",
+    /**
+     * Accent 2
+     */
+    Accent2 = "Accent2",
+    /**
+     * Accent 3
+     */
+    Accent3 = "Accent3",
+    /**
+     * Accent 4
+     */
+    Accent4 = "Accent4",
+    /**
+     * Accent 5
+     */
+    Accent5 = "Accent5",
+    /**
+     * Accent 6
+     */
+    Accent6 = "Accent6",
+    /**
+     * Accent 7
+     */
+    Accent7 = "Accent7",
+    /**
+     * Accent 8
+     */
+    Accent8 = "Accent8",
+    /**
+     * Accent 9
+     */
+    Accent9 = "Accent9",
+  }
+  export default AvatarBadgeColor;
 }
 
 declare module "sap/m/AvatarColor" {
@@ -8755,6 +8880,9 @@ declare module "sap/m/Bar" {
 
     /**
      * Association to controls / ids which label this control (see WAI-ARIA attribute aria-labelledby).
+     *
+     * **Note:**The aria-labelledby attribute will not be rendered when there are less than two interactive
+     * elements inside the Bar (for example, one Button).
      */
     ariaLabelledBy?: Array<Control | string>;
   }
@@ -10407,7 +10535,7 @@ declare module "sap/m/Button" {
 
   import Event from "sap/ui/base/Event";
 
-  import { ButtonAccessibleRole, ButtonType } from "sap/m/library";
+  import { ButtonAccessibleRole, BadgeStyle, ButtonType } from "sap/m/library";
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
@@ -10763,6 +10891,21 @@ declare module "sap/m/Button" {
      */
     getAriaLabelledBy(): ID[];
     /**
+     * Gets current value of property {@link #getBadgeStyle badgeStyle}.
+     *
+     * Determines the style in which the badge notification will be represented:
+     * 	 - `BadgeStyle.Default` Use for badges that contain numbers
+     * 	 - `BadgeStyle.Attention` This badge is rendered as a single dot designed to capture user attention
+     *
+     *
+     * Default value is `Default`.
+     *
+     * @since 1.132.0
+     *
+     * @returns Value of property `badgeStyle`
+     */
+    getBadgeStyle(): BadgeStyle | keyof typeof BadgeStyle;
+    /**
      * Gets current value of property {@link #getEnabled enabled}.
      *
      * Determines whether the `Button` is enabled (default is set to `true`). A disabled `Button` has different
@@ -10997,6 +11140,28 @@ declare module "sap/m/Button" {
        * minimum visible value of the badge (not less than minimum Badge value - 1)
        */
       iMin: number
+    ): this;
+    /**
+     * Sets a new value for property {@link #getBadgeStyle badgeStyle}.
+     *
+     * Determines the style in which the badge notification will be represented:
+     * 	 - `BadgeStyle.Default` Use for badges that contain numbers
+     * 	 - `BadgeStyle.Attention` This badge is rendered as a single dot designed to capture user attention
+     *
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `Default`.
+     *
+     * @since 1.132.0
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setBadgeStyle(
+      /**
+       * New value for property `badgeStyle`
+       */
+      sBadgeStyle?: BadgeStyle | keyof typeof BadgeStyle
     ): this;
     /**
      * Sets a new value for property {@link #getEnabled enabled}.
@@ -11247,6 +11412,19 @@ declare module "sap/m/Button" {
      */
     accessibleRole?:
       | (ButtonAccessibleRole | keyof typeof ButtonAccessibleRole)
+      | PropertyBindingInfo
+      | `{${string}}`;
+
+    /**
+     * Determines the style in which the badge notification will be represented:
+     * 	 - `BadgeStyle.Default` Use for badges that contain numbers
+     * 	 - `BadgeStyle.Attention` This badge is rendered as a single dot designed to capture user attention
+     *
+     *
+     * @since 1.132.0
+     */
+    badgeStyle?:
+      | (BadgeStyle | keyof typeof BadgeStyle)
       | PropertyBindingInfo
       | `{${string}}`;
 
@@ -25992,6 +26170,7 @@ declare module "sap/m/ExpandableText" {
 
   import {
     IFormContent,
+    ILabelable,
     AccessibilityInfo,
     TextAlign,
     TextDirection,
@@ -26026,8 +26205,12 @@ declare module "sap/m/ExpandableText" {
    *
    * @since 1.87
    */
-  export default class ExpandableText extends Control implements IFormContent {
+  export default class ExpandableText
+    extends Control
+    implements IFormContent, ILabelable
+  {
     __implements__sap_ui_core_IFormContent: boolean;
+    __implements__sap_ui_core_ILabelable: boolean;
     /**
      * Constructor for a new ExpandableText.
      *
@@ -26220,6 +26403,13 @@ declare module "sap/m/ExpandableText" {
      * @returns Value of property `wrappingType`
      */
     getWrappingType(): WrappingType | keyof typeof WrappingType;
+    /**
+     * Returns if the control can be bound to a label
+     *
+     *
+     * @returns `true` if the control can be bound to a label
+     */
+    hasLabelableHTMLElement(): boolean;
     /**
      * Sets a new value for property {@link #getEmptyIndicatorMode emptyIndicatorMode}.
      *
@@ -28750,7 +28940,7 @@ declare module "sap/m/FeedInput" {
      *
      * @returns Value of property `buttonTooltip`
      */
-    getButtonTooltip(): TooltipBase;
+    getButtonTooltip(): TooltipBase | string;
     /**
      * Gets current value of property {@link #getEnabled enabled}.
      *
@@ -28961,7 +29151,7 @@ declare module "sap/m/FeedInput" {
       /**
        * New value for property `buttonTooltip`
        */
-      sButtonTooltip?: TooltipBase
+      sButtonTooltip?: TooltipBase | string
     ): this;
     /**
      * Sets a new value for property {@link #getEnabled enabled}.
@@ -29349,7 +29539,7 @@ declare module "sap/m/FeedInput" {
      *
      * @since 1.28
      */
-    buttonTooltip?: TooltipBase | PropertyBindingInfo | `{${string}}`;
+    buttonTooltip?: TooltipBase | string | PropertyBindingInfo | `{${string}}`;
 
     /**
      * Text for Picture which will be read by screenreader. If a new ariaLabelForPicture is set, any previously
@@ -31061,7 +31251,7 @@ declare module "sap/m/FlexBox" {
      *
      * Determines whether the layout is rendered as a series of divs or as an unordered list (ul).
      *
-     *  We recommend to use `Bare` in most cases to avoid layout issues due to browser inconsistencies.
+     *  **Note:** We recommend to use `Bare` in most cases to avoid layout issues due to browser inconsistencies.
      *
      * Default value is `Div`.
      *
@@ -31393,7 +31583,7 @@ declare module "sap/m/FlexBox" {
     /**
      * Determines whether the layout is rendered as a series of divs or as an unordered list (ul).
      *
-     *  We recommend to use `Bare` in most cases to avoid layout issues due to browser inconsistencies.
+     *  **Note:** We recommend to use `Bare` in most cases to avoid layout issues due to browser inconsistencies.
      */
     renderType?:
       | (FlexRendertype | keyof typeof FlexRendertype)
@@ -31900,9 +32090,14 @@ declare module "sap/m/FormattedText" {
 
   import Link from "sap/m/Link";
 
-  import { LinkConversion } from "sap/m/library";
+  import {
+    AccessibilityInfo,
+    CSSSize,
+    TextAlign,
+    TextDirection,
+  } from "sap/ui/core/library";
 
-  import { CSSSize, TextAlign, TextDirection } from "sap/ui/core/library";
+  import { LinkConversion } from "sap/m/library";
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
@@ -31999,6 +32194,16 @@ declare module "sap/m/FormattedText" {
      * @returns Reference to `this` in order to allow method chaining
      */
     destroyControls(): this;
+    /**
+     * Returns the `sap.m.FormattedText` accessibility information.
+     * See:
+     * 	sap.ui.core.Control#getAccessibilityInfo
+     *
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
+     *
+     * @returns The `sap.m.FormattedText` accessibility information
+     */
+    getAccessibilityInfo(): AccessibilityInfo;
     /**
      * Gets content of aggregation {@link #getControls controls}.
      *
@@ -38821,7 +39026,7 @@ declare module "sap/m/IconTabSeparator" {
 declare module "sap/m/IllustratedMessage" {
   import { default as Control, $ControlSettings } from "sap/ui/core/Control";
 
-  import { ID, TitleLevel } from "sap/ui/core/library";
+  import { ID, TitleLevel, URI } from "sap/ui/core/library";
 
   import IllustratedMessageSize from "sap/m/IllustratedMessageSize";
 
@@ -39097,6 +39302,7 @@ declare module "sap/m/IllustratedMessage" {
      * is as follows:
      * 	 - First is the the illustration set - sapIllus
      * 	 - Second is the illustration type - UnableToLoad
+     * 	 - The `src` property takes precedence over this property.
      *
      * Default value is `IllustratedMessageType.NoSearchResults`.
      *
@@ -39105,6 +39311,25 @@ declare module "sap/m/IllustratedMessage" {
      * @returns Value of property `illustrationType`
      */
     getIllustrationType(): string;
+    /**
+     * Gets current value of property {@link #getSrc src}.
+     *
+     * Defines the illustration to be displayed as graphical element within the `IllustratedMessage`. It can
+     * be an illustration from the illustration set described in the URI.
+     *
+     * **Notes:**
+     * 	 - The `sap-illustration://name` syntax supports only the default illustration set. If you want to include
+     *     another illustration set in the URI `sap-illustration://tnt/name`, you have to register it in the {@link sap.m.IllustrationPool}.
+     *
+     * 	 - This property takes precedence over the `illustrationType` property.
+     *
+     * Default value is `empty string`.
+     *
+     * @since 1.132
+     *
+     * @returns Value of property `src`
+     */
+    getSrc(): URI;
     /**
      * Gets current value of property {@link #getTitle title}.
      *
@@ -39340,6 +39565,7 @@ declare module "sap/m/IllustratedMessage" {
      * is as follows:
      * 	 - First is the the illustration set - sapIllus
      * 	 - Second is the illustration type - UnableToLoad
+     * 	 - The `src` property takes precedence over this property.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -39354,6 +39580,32 @@ declare module "sap/m/IllustratedMessage" {
        * New value for property `illustrationType`
        */
       sIllustrationType?: string
+    ): this;
+    /**
+     * Sets a new value for property {@link #getSrc src}.
+     *
+     * Defines the illustration to be displayed as graphical element within the `IllustratedMessage`. It can
+     * be an illustration from the illustration set described in the URI.
+     *
+     * **Notes:**
+     * 	 - The `sap-illustration://name` syntax supports only the default illustration set. If you want to include
+     *     another illustration set in the URI `sap-illustration://tnt/name`, you have to register it in the {@link sap.m.IllustrationPool}.
+     *
+     * 	 - This property takes precedence over the `illustrationType` property.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `empty string`.
+     *
+     * @since 1.132
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setSrc(
+      /**
+       * New value for property `src`
+       */
+      sSrc?: URI
     ): this;
     /**
      * Sets a new value for property {@link #getTitle title}.
@@ -39449,10 +39701,25 @@ declare module "sap/m/IllustratedMessage" {
      * is as follows:
      * 	 - First is the the illustration set - sapIllus
      * 	 - Second is the illustration type - UnableToLoad
+     * 	 - The `src` property takes precedence over this property.
      *
      * @since 1.98
      */
     illustrationType?: string | PropertyBindingInfo;
+
+    /**
+     * Defines the illustration to be displayed as graphical element within the `IllustratedMessage`. It can
+     * be an illustration from the illustration set described in the URI.
+     *
+     * **Notes:**
+     * 	 - The `sap-illustration://name` syntax supports only the default illustration set. If you want to include
+     *     another illustration set in the URI `sap-illustration://tnt/name`, you have to register it in the {@link sap.m.IllustrationPool}.
+     *
+     * 	 - This property takes precedence over the `illustrationType` property.
+     *
+     * @since 1.132
+     */
+    src?: URI | PropertyBindingInfo | `{${string}}`;
 
     /**
      * Defines the title that is displayed below the illustration.
@@ -50570,7 +50837,8 @@ declare module "sap/m/ListBase" {
      * apply in this context as well. For more details, see the {@link sap.ui.model.odata.v4.Context#setSelected setSelected},
      * the {@link sap.ui.model.odata.v4.ODataModel#bindList bindList}, and the {@link sap.ui.model.odata.v4.ODataMetaModel#requestValueListInfo requestValueListInfo }
      * API documentation. Do not enable this feature when `$$SharedRequests` or `$$clearSelectionOnFilter` is
-     * active.
+     * active. **Note:** If this property is set to `false`, a possible binding context update of items (for
+     * example, filtering or sorting the list binding) would clear the selection of the items.
      *
      * Default value is `true`.
      *
@@ -51246,7 +51514,8 @@ declare module "sap/m/ListBase" {
      * apply in this context as well. For more details, see the {@link sap.ui.model.odata.v4.Context#setSelected setSelected},
      * the {@link sap.ui.model.odata.v4.ODataModel#bindList bindList}, and the {@link sap.ui.model.odata.v4.ODataMetaModel#requestValueListInfo requestValueListInfo }
      * API documentation. Do not enable this feature when `$$SharedRequests` or `$$clearSelectionOnFilter` is
-     * active.
+     * active. **Note:** If this property is set to `false`, a possible binding context update of items (for
+     * example, filtering or sorting the list binding) would clear the selection of the items.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -51622,7 +51891,8 @@ declare module "sap/m/ListBase" {
      * apply in this context as well. For more details, see the {@link sap.ui.model.odata.v4.Context#setSelected setSelected},
      * the {@link sap.ui.model.odata.v4.ODataModel#bindList bindList}, and the {@link sap.ui.model.odata.v4.ODataMetaModel#requestValueListInfo requestValueListInfo }
      * API documentation. Do not enable this feature when `$$SharedRequests` or `$$clearSelectionOnFilter` is
-     * active.
+     * active. **Note:** If this property is set to `false`, a possible binding context update of items (for
+     * example, filtering or sorting the list binding) would clear the selection of the items.
      *
      * @since 1.16.6
      */
@@ -55255,7 +55525,6 @@ declare module "sap/m/MenuItem" {
      * Adds some endContent to the aggregation {@link #getEndContent endContent}.
      *
      * @since 1.131
-     * @experimental
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -55441,7 +55710,6 @@ declare module "sap/m/MenuItem" {
      * Destroys all the endContent in the aggregation {@link #getEndContent endContent}.
      *
      * @since 1.131
-     * @experimental
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -55555,7 +55823,6 @@ declare module "sap/m/MenuItem" {
      * of custom elements, such as icons and buttons.
      *
      * @since 1.131
-     * @experimental
      */
     getEndContent(): Control[];
     /**
@@ -55628,7 +55895,6 @@ declare module "sap/m/MenuItem" {
      * returns its index if found or -1 otherwise.
      *
      * @since 1.131
-     * @experimental
      *
      * @returns The index of the provided control in the aggregation if found, or -1 otherwise
      */
@@ -55655,7 +55921,6 @@ declare module "sap/m/MenuItem" {
      * Inserts a endContent into the aggregation {@link #getEndContent endContent}.
      *
      * @since 1.131
-     * @experimental
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -55695,7 +55960,6 @@ declare module "sap/m/MenuItem" {
      * Additionally, it unregisters them from the hosting UIArea.
      *
      * @since 1.131
-     * @experimental
      *
      * @returns An array of the removed elements (might be empty)
      */
@@ -55713,7 +55977,6 @@ declare module "sap/m/MenuItem" {
      * Removes a endContent from the aggregation {@link #getEndContent endContent}.
      *
      * @since 1.131
-     * @experimental
      *
      * @returns The removed endContent or `null`
      */
@@ -55862,7 +56125,6 @@ declare module "sap/m/MenuItem" {
      * of custom elements, such as icons and buttons.
      *
      * @since 1.131
-     * @experimental
      */
     endContent?: Control[] | Control | AggregationBindingInfo | `{${string}}`;
 
@@ -87129,9 +87391,9 @@ declare module "sap/m/PlanningCalendar" {
 
   import CalendarType from "sap/ui/core/CalendarType";
 
-  import CalendarAppointment from "sap/ui/unified/CalendarAppointment";
-
   import CalendarLegend from "sap/ui/unified/CalendarLegend";
+
+  import CalendarAppointment from "sap/ui/unified/CalendarAppointment";
 
   import {
     PropertyBindingInfo,
@@ -88183,13 +88445,13 @@ declare module "sap/m/PlanningCalendar" {
      */
     getSecondaryCalendarType(): CalendarType;
     /**
-     * Holds the selected appointments. If no appointments are selected, an empty array is returned.
+     * Returns the IDs of the selected appointments. If no appointments are selected, an empty array is returned.
      *
      * @since 1.54
      *
-     * @returns Array of IDs of selected appointments
+     * @returns Array with the IDs of the selected appointments
      */
-    getSelectedAppointments(): CalendarAppointment[];
+    getSelectedAppointments(): string[];
     /**
      * Returns an array containing the selected rows. If no row is selected, an empty array is returned.
      *
@@ -113369,6 +113631,57 @@ declare module "sap/m/ViewSettingsDialog" {
       sStyleClass: string
     ): this;
     /**
+     * Attaches event handler `fnFunction` to the {@link #event:beforeClose beforeClose} event of this `sap.m.ViewSettingsDialog`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.ViewSettingsDialog` itself.
+     *
+     * Fired before the dialog is closed. This event can be prevented which effectively prevents the dialog
+     * from closing.
+     *
+     * @since 1.132
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachBeforeClose(
+      /**
+       * An application-specific payload object that will be passed to the event handler along with the event
+       * object when firing the event
+       */
+      oData: object,
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.ViewSettingsDialog` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:beforeClose beforeClose} event of this `sap.m.ViewSettingsDialog`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.ViewSettingsDialog` itself.
+     *
+     * Fired before the dialog is closed. This event can be prevented which effectively prevents the dialog
+     * from closing.
+     *
+     * @since 1.132
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachBeforeClose(
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.ViewSettingsDialog` itself
+       */
+      oListener?: object
+    ): this;
+    /**
      * Attaches event handler `fnFunction` to the {@link #event:cancel cancel} event of this `sap.m.ViewSettingsDialog`.
      *
      * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
@@ -113741,6 +114054,25 @@ declare module "sap/m/ViewSettingsDialog" {
      */
     destroySortItems(): this;
     /**
+     * Detaches event handler `fnFunction` from the {@link #event:beforeClose beforeClose} event of this `sap.m.ViewSettingsDialog`.
+     *
+     * The passed function and listener object must match the ones used for event registration.
+     *
+     * @since 1.132
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    detachBeforeClose(
+      /**
+       * The function to be called, when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object on which the given function had to be called
+       */
+      oListener?: object
+    ): this;
+    /**
      * Detaches event handler `fnFunction` from the {@link #event:cancel cancel} event of this `sap.m.ViewSettingsDialog`.
      *
      * The passed function and listener object must match the ones used for event registration.
@@ -113831,6 +114163,23 @@ declare module "sap/m/ViewSettingsDialog" {
        */
       oListener?: object
     ): this;
+    /**
+     * Fires event {@link #event:beforeClose beforeClose} to attached listeners.
+     *
+     * Listeners may prevent the default action of this event by calling the `preventDefault` method on the
+     * event object. The return value of this method indicates whether the default action should be executed.
+     *
+     * @since 1.132
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
+     *
+     * @returns Whether or not to prevent the default action
+     */
+    fireBeforeClose(
+      /**
+       * Parameters to pass along with the event
+       */
+      mParameters?: object
+    ): boolean;
     /**
      * Fires event {@link #event:cancel cancel} to attached listeners.
      *
@@ -114770,7 +115119,28 @@ declare module "sap/m/ViewSettingsDialog" {
     filterDetailPageOpened?: (
       oEvent: ViewSettingsDialog$FilterDetailPageOpenedEvent
     ) => void;
+
+    /**
+     * Fired before the dialog is closed. This event can be prevented which effectively prevents the dialog
+     * from closing.
+     *
+     * @since 1.132
+     */
+    beforeClose?: (oEvent: Event) => void;
   }
+
+  /**
+   * Parameters of the ViewSettingsDialog#beforeClose event.
+   */
+  export interface ViewSettingsDialog$BeforeCloseEventParameters {}
+
+  /**
+   * Event object of the ViewSettingsDialog#beforeClose event.
+   */
+  export type ViewSettingsDialog$BeforeCloseEvent = Event<
+    ViewSettingsDialog$BeforeCloseEventParameters,
+    ViewSettingsDialog
+  >;
 
   /**
    * Parameters of the ViewSettingsDialog#cancel event.
@@ -125931,9 +126301,6 @@ declare module "sap/m/SinglePlanningCalendar" {
      * The appointments to be displayed in the grid. Appointments outside the visible time frame are not rendered.
      * Appointments, longer than a day, will be displayed in all of the affected days. To display an all-day
      * appointment, the appointment must start at 00:00 and end on any day in the future in 00:00h.
-     *
-     * Note: The `customContent` functionality of the `CalendarAppointment` is not available in the `SinglePlanningCalendar`.
-     * If set, it will not make any effect.
      */
     getAppointments(): CalendarAppointment[];
     /**
@@ -127033,9 +127400,6 @@ declare module "sap/m/SinglePlanningCalendar" {
      * The appointments to be displayed in the grid. Appointments outside the visible time frame are not rendered.
      * Appointments, longer than a day, will be displayed in all of the affected days. To display an all-day
      * appointment, the appointment must start at 00:00 and end on any day in the future in 00:00h.
-     *
-     * Note: The `customContent` functionality of the `CalendarAppointment` is not available in the `SinglePlanningCalendar`.
-     * If set, it will not make any effect.
      */
     appointments?:
       | CalendarAppointment[]
@@ -128169,10 +128533,14 @@ declare module "sap/m/Slider" {
    */
   export default class Slider
     extends Control
-    implements IFormContent, ISemanticFormContent
+    implements
+      IFormContent,
+      ISemanticFormContent,
+      /* was: sap.m.IToolbarInteractiveControl */ Object
   {
     __implements__sap_ui_core_IFormContent: boolean;
     __implements__sap_ui_core_ISemanticFormContent: boolean;
+    __implements__sap_m_IToolbarInteractiveControl: boolean;
     /**
      * Constructor for a new `Slider`.
      *
@@ -136565,8 +136933,6 @@ declare module "sap/m/Table" {
 
   import Column from "sap/m/Column";
 
-  import Control from "sap/ui/core/Control";
-
   import { BackgroundDesign, PopinLayout } from "sap/m/library";
 
   import { Priority } from "sap/ui/core/library";
@@ -136900,22 +137266,6 @@ declare module "sap/m/Table" {
        */
       oListener?: object
     ): this;
-    /**
-     * This method is a hook for the RenderManager that gets called during the rendering of child Controls.
-     * It allows to add, remove and update existing accessibility attributes (ARIA) of those controls.
-     *
-     * @ui5-protected Do not call from applications (only from related classes in the framework)
-     */
-    enhanceAccessibilityState(
-      /**
-       * The Control that gets rendered by the RenderManager
-       */
-      oElement: Control,
-      /**
-       * The mapping of "aria-" prefixed attributes
-       */
-      mAriaProps: object
-    ): void;
     /**
      * Fires event {@link #event:beforeOpenContextMenu beforeOpenContextMenu} to attached listeners.
      *
@@ -143832,7 +144182,7 @@ declare module "sap/m/TableSelectDialog" {
      * visible upon opening the dialog, these contexts are not loaded. Therefore, these items will not be included
      * in the selectedContexts array unless they are displayed at least once.
      */
-    selectedContexts?: string[];
+    selectedContexts?: object[];
   }
 
   /**
@@ -169588,6 +169938,8 @@ declare namespace sap {
     "sap/m/App": undefined;
 
     "sap/m/Avatar": undefined;
+
+    "sap/m/AvatarBadgeColor": undefined;
 
     "sap/m/AvatarColor": undefined;
 

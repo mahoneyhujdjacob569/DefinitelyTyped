@@ -8671,7 +8671,7 @@ declare namespace Office {
          * 
          * **Requirement set**: {@link https://learn.microsoft.com/javascript/api/requirement-sets/common/open-browser-window-api-requirement-sets | OpenBrowserWindowApi 1.1}
          *  
-         * @param url The full URL to be opened including protocol (e.g., https), and port number, if any.
+         * @param url The full URL to be opened including protocol (http or https), and port number, if any. Other protocols like mailto aren't supported.
          */
         openBrowserWindow(url: string): void;
     }

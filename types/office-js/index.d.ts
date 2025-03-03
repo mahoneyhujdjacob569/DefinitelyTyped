@@ -86913,6 +86913,13 @@ declare namespace Word {
          */
         readonly parentSectionOrNullObject: Word.Section;
         /**
+         * Gets the collection of shape objects in the body, including both inline and floating shapes. Currently, only the following shapes are supported: text boxes, geometric shapes, groups, pictures, and canvases.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        readonly shapes: Word.ShapeCollection;
+        /**
          * Gets the collection of table objects in the body.
          *
          * @remarks
@@ -89382,6 +89389,13 @@ declare namespace Word {
         /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
         context: RequestContext;
         /**
+         * Gets the active window for the document.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        readonly activeWindow: Word.Window;
+        /**
          * Gets the body object of the main document. The body is the text that excludes headers, footers, footnotes, textboxes, etc.
          *
          * @remarks
@@ -89423,6 +89437,13 @@ declare namespace Word {
          * [Api set: WordApi 1.4]
          */
         readonly settings: Word.SettingCollection;
+        /**
+         * Gets the collection of `Word.Window` objects for the document.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        readonly windows: Word.WindowCollection;
         /**
          * Specifies the ChangeTracking mode.
          *
@@ -89497,6 +89518,16 @@ declare namespace Word {
          * @param documentCompareOptions Optional. The additional options that specifies the behavior of comparing document.
          */
         compare(filePath: string, documentCompareOptions?: Word.DocumentCompareOptions): void;
+        /**
+         * Displays revision marks that indicate where the specified document differs from another document.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         *
+         * @param base64File Required. The Base64-encoded content of the document with which the specified document is compared.
+         * @param documentCompareOptions Optional. The additional options that specify the behavior for comparing the documents. Note that the `compareTarget` option isn't allowed to be `CompareTargetSelected` in this API.
+         */
+        compareFromBase64(base64File: string, documentCompareOptions?: Word.DocumentCompareOptions): void;
         /**
          * Deletes a bookmark, if it exists, from the document.
          *
@@ -91852,6 +91883,371 @@ declare namespace Word {
         toJSON(): Word.Interfaces.NoteItemCollectionData;
     }
     /**
+     * Represents a page in the document. `Page` objects manage the page layout and content.
+     *
+     * @remarks
+     * [Api set: WordApiDesktop 1.2]
+     */
+    class Page extends OfficeExtension.ClientObject {
+        /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
+        context: RequestContext;
+        /**
+         * Gets the height, in points, of the paper defined in the Page Setup dialog box.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        readonly height: number;
+        /**
+         * Gets the index of the page. The page index is 1-based and independent of the user's custom page numbering.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        readonly index: number;
+        /**
+         * Gets the width, in points, of the paper defined in the Page Setup dialog box.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        readonly width: number;
+        /**
+         * Gets the next page in the pane. Throws an `ItemNotFound` error if this page is the last one.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        getNext(): Word.Page;
+        /**
+         * Gets the next page. If this page is the last one, then this method will return an object with its `isNullObject` property set to `true`. For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        getNextOrNullObject(): Word.Page;
+        /**
+         * Gets the whole page, or the starting or ending point of the page, as a range.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         *
+         * @param rangeLocation Optional. The range location must be 'Whole', 'Start', or 'End'.
+         */
+        getRange(rangeLocation?: Word.RangeLocation.whole | Word.RangeLocation.start | Word.RangeLocation.end | "Whole" | "Start" | "End"): Word.Range;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param options Provides options for which properties of the object to load.
+         */
+        load(options?: Word.Interfaces.PageLoadOptions): Word.Page;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): Word.Page;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: {
+            select?: string;
+            expand?: string;
+        }): Word.Page;
+        /**
+         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for {@link https://learn.microsoft.com/javascript/api/office/officeextension.clientrequestcontext#office-officeextension-clientrequestcontext-trackedobjects-member | context.trackedObjects.add(thisObject)}. If you're using this object across `.sync` calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you need to add the object to the tracked object collection when the object was first created. If this object is part of a collection, you should also track the parent collection.
+         */
+        track(): Word.Page;
+        /**
+         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for {@link https://learn.microsoft.com/javascript/api/office/officeextension.clientrequestcontext#office-officeextension-clientrequestcontext-trackedobjects-member | context.trackedObjects.remove(thisObject)}. Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You'll need to call `context.sync()` before the memory release takes effect.
+         */
+        untrack(): Word.Page;
+        /**
+         * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that's passed to it.)
+         * Whereas the original `Word.Page` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.PageData`) that contains shallow copies of any loaded child properties from the original object.
+         */
+        toJSON(): Word.Interfaces.PageData;
+    }
+    /**
+     * Represents the collection of page.
+     *
+     * @remarks
+     * [Api set: WordApiDesktop 1.2]
+     */
+    class PageCollection extends OfficeExtension.ClientObject {
+        /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
+        context: RequestContext;
+        /** Gets the loaded child items in this collection. */
+        readonly items: Word.Page[];
+        /**
+         * Gets the first page in this collection. Throws an `ItemNotFound` error if this collection is empty.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        getFirst(): Word.Page;
+        /**
+         * Gets the first page in this collection. If this collection is empty, then this method will return an object with its `isNullObject` property set to `true`. For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        getFirstOrNullObject(): Word.Page;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param options Provides options for which properties of the object to load.
+         */
+        load(options?: Word.Interfaces.PageCollectionLoadOptions & Word.Interfaces.CollectionLoadOptions): Word.PageCollection;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): Word.PageCollection;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: OfficeExtension.LoadOption): Word.PageCollection;
+        /**
+         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for {@link https://learn.microsoft.com/javascript/api/office/officeextension.clientrequestcontext#office-officeextension-clientrequestcontext-trackedobjects-member | context.trackedObjects.add(thisObject)}. If you're using this object across `.sync` calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you need to add the object to the tracked object collection when the object was first created. If this object is part of a collection, you should also track the parent collection.
+         */
+        track(): Word.PageCollection;
+        /**
+         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for {@link https://learn.microsoft.com/javascript/api/office/officeextension.clientrequestcontext#office-officeextension-clientrequestcontext-trackedobjects-member | context.trackedObjects.remove(thisObject)}. Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You'll need to call `context.sync()` before the memory release takes effect.
+         */
+        untrack(): Word.PageCollection;
+        /**
+         * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that's passed to it.)
+         * Whereas the original `Word.PageCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.PageCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
+         */
+        toJSON(): Word.Interfaces.PageCollectionData;
+    }
+    /**
+     * Represents a window pane. The `Pane` object is a member of the pane collection. The pane collection includes all the window panes for a single window.
+     *
+     * @remarks
+     * [Api set: WordApiDesktop 1.2]
+     */
+    class Pane extends OfficeExtension.ClientObject {
+        /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
+        context: RequestContext;
+        /**
+         * Gets the collection of pages in the pane.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        readonly pages: Word.PageCollection;
+        /**
+         * Gets the `PageCollection` shown in the viewport of the pane. If a page is partially visible in the pane, the whole page is returned.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        readonly pagesEnclosingViewport: Word.PageCollection;
+        /**
+         * Gets the next pane in the window. Throws an `ItemNotFound` error if this pane is the last one.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        getNext(): Word.Pane;
+        /**
+         * Gets the next pane. If this pane is the last one, then this method will return an object with its `isNullObject` property set to `true`. For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        getNextOrNullObject(): Word.Pane;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): Word.Pane;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: {
+            select?: string;
+            expand?: string;
+        }): Word.Pane;
+        /**
+         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for {@link https://learn.microsoft.com/javascript/api/office/officeextension.clientrequestcontext#office-officeextension-clientrequestcontext-trackedobjects-member | context.trackedObjects.add(thisObject)}. If you're using this object across `.sync` calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you need to add the object to the tracked object collection when the object was first created. If this object is part of a collection, you should also track the parent collection.
+         */
+        track(): Word.Pane;
+        /**
+         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for {@link https://learn.microsoft.com/javascript/api/office/officeextension.clientrequestcontext#office-officeextension-clientrequestcontext-trackedobjects-member | context.trackedObjects.remove(thisObject)}. Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You'll need to call `context.sync()` before the memory release takes effect.
+         */
+        untrack(): Word.Pane;
+        /**
+         * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that's passed to it.)
+         * Whereas the original `Word.Pane` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.PaneData`) that contains shallow copies of any loaded child properties from the original object.
+         */
+        toJSON(): Word.Interfaces.PaneData;
+    }
+    /**
+     * Represents the collection of pane.
+     *
+     * @remarks
+     * [Api set: WordApiDesktop 1.2]
+     */
+    class PaneCollection extends OfficeExtension.ClientObject {
+        /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
+        context: RequestContext;
+        /** Gets the loaded child items in this collection. */
+        readonly items: Word.Pane[];
+        /**
+         * Gets the first pane in this collection. Throws an `ItemNotFound` error if this collection is empty.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        getFirst(): Word.Pane;
+        /**
+         * Gets the first pane in this collection. If this collection is empty, then this method will return an object with its `isNullObject` property set to `true`. For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        getFirstOrNullObject(): Word.Pane;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): Word.PaneCollection;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: OfficeExtension.LoadOption): Word.PaneCollection;
+        /**
+         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for {@link https://learn.microsoft.com/javascript/api/office/officeextension.clientrequestcontext#office-officeextension-clientrequestcontext-trackedobjects-member | context.trackedObjects.add(thisObject)}. If you're using this object across `.sync` calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you need to add the object to the tracked object collection when the object was first created. If this object is part of a collection, you should also track the parent collection.
+         */
+        track(): Word.PaneCollection;
+        /**
+         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for {@link https://learn.microsoft.com/javascript/api/office/officeextension.clientrequestcontext#office-officeextension-clientrequestcontext-trackedobjects-member | context.trackedObjects.remove(thisObject)}. Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You'll need to call `context.sync()` before the memory release takes effect.
+         */
+        untrack(): Word.PaneCollection;
+        /**
+         * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that's passed to it.)
+         * Whereas the original `Word.PaneCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.PaneCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
+         */
+        toJSON(): Word.Interfaces.PaneCollectionData;
+    }
+    /**
+     * Represents the window that displays the document. A window can be split to contain multiple reading panes.
+     *
+     * @remarks
+     * [Api set: WordApiDesktop 1.2]
+     */
+    class Window extends OfficeExtension.ClientObject {
+        /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
+        context: RequestContext;
+        /**
+         * Gets the active pane in the window.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        readonly activePane: Word.Pane;
+        /**
+         * Gets the collection of panes in the window.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        readonly panes: Word.PaneCollection;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): Word.Window;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: {
+            select?: string;
+            expand?: string;
+        }): Word.Window;
+        /**
+         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for {@link https://learn.microsoft.com/javascript/api/office/officeextension.clientrequestcontext#office-officeextension-clientrequestcontext-trackedobjects-member | context.trackedObjects.add(thisObject)}. If you're using this object across `.sync` calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you need to add the object to the tracked object collection when the object was first created. If this object is part of a collection, you should also track the parent collection.
+         */
+        track(): Word.Window;
+        /**
+         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for {@link https://learn.microsoft.com/javascript/api/office/officeextension.clientrequestcontext#office-officeextension-clientrequestcontext-trackedobjects-member | context.trackedObjects.remove(thisObject)}. Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You'll need to call `context.sync()` before the memory release takes effect.
+         */
+        untrack(): Word.Window;
+        /**
+         * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that's passed to it.)
+         * Whereas the original `Word.Window` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.WindowData`) that contains shallow copies of any loaded child properties from the original object.
+         */
+        toJSON(): Word.Interfaces.WindowData;
+    }
+    /**
+     * Represents the collection of window objects.
+     *
+     * @remarks
+     * [Api set: WordApiDesktop 1.2]
+     */
+    class WindowCollection extends OfficeExtension.ClientObject {
+        /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
+        context: RequestContext;
+        /** Gets the loaded child items in this collection. */
+        readonly items: Word.Window[];
+        /**
+         * Gets the first window in this collection. Throws an `ItemNotFound` error if this collection is empty.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        getFirst(): Word.Window;
+        /**
+         * Gets the first window in this collection. If this collection is empty, then this method will return an object with its `isNullObject` property set to `true`. For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        getFirstOrNullObject(): Word.Window;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): Word.WindowCollection;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: OfficeExtension.LoadOption): Word.WindowCollection;
+        /**
+         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for {@link https://learn.microsoft.com/javascript/api/office/officeextension.clientrequestcontext#office-officeextension-clientrequestcontext-trackedobjects-member | context.trackedObjects.add(thisObject)}. If you're using this object across `.sync` calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you need to add the object to the tracked object collection when the object was first created. If this object is part of a collection, you should also track the parent collection.
+         */
+        track(): Word.WindowCollection;
+        /**
+         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for {@link https://learn.microsoft.com/javascript/api/office/officeextension.clientrequestcontext#office-officeextension-clientrequestcontext-trackedobjects-member | context.trackedObjects.remove(thisObject)}. Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You'll need to call `context.sync()` before the memory release takes effect.
+         */
+        untrack(): Word.WindowCollection;
+        /**
+         * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that's passed to it.)
+         * Whereas the original `Word.WindowCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.WindowCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
+         */
+        toJSON(): Word.Interfaces.WindowCollectionData;
+    }
+    /**
      * Represents a single paragraph in a selection, range, content control, or document body.
      *
      * @remarks
@@ -91979,6 +92375,13 @@ declare namespace Word {
          * [Api set: WordApi 1.3]
          */
         readonly parentTableOrNullObject: Word.Table;
+        /**
+         * Gets the collection of shape objects anchored in the paragraph, including both inline and floating shapes. Currently, only the following shapes are supported: text boxes, geometric shapes, groups, pictures and canvases.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        readonly shapes: Word.ShapeCollection;
         /**
          * Specifies the alignment for a paragraph. The value can be 'left', 'centered', 'right', or 'justified'.
          *
@@ -92288,6 +92691,15 @@ declare namespace Word {
          */
         insertBreak(breakType: Word.BreakType | "Page" | "Next" | "SectionNext" | "SectionContinuous" | "SectionEven" | "SectionOdd" | "Line", insertLocation: Word.InsertLocation.before | Word.InsertLocation.after | "Before" | "After"): void;
         /**
+         * Inserts a floating canvas in front of text with its anchor at the beginning of the paragraph.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         *
+         * @param insertShapeOptions Optional. The location and size of canvas. The default location and size is (0, 0, 300, 200).
+         */
+        insertCanvas(insertShapeOptions?: Word.InsertShapeOptions): Word.Shape;
+        /**
          * Wraps the Paragraph object with a content control.
          *
          * @remarks
@@ -92311,6 +92723,26 @@ declare namespace Word {
          * @param insertLocation Required. The value must be 'Replace', 'Start', or 'End'.
          */
         insertFileFromBase64(base64File: string, insertLocation: Word.InsertLocation.replace | Word.InsertLocation.start | Word.InsertLocation.end | "Replace" | "Start" | "End"): Word.Range;
+        /**
+         * Inserts a geometric shape in front of text with its anchor at the beginning of the paragraph.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         *
+         * @param geometricShapeType The geometric type of the shape to insert.
+         * @param insertShapeOptions Optional. The location and size of the geometric shape. The default location and size is (0, 0, 100, 100).
+         */
+        insertGeometricShape(geometricShapeType: Word.GeometricShapeType, insertShapeOptions?: Word.InsertShapeOptions): Word.Shape;
+        /**
+         * Inserts a geometric shape in front of text with its anchor at the beginning of the paragraph.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         *
+         * @param geometricShapeType The geometric type of the shape to insert.
+         * @param insertShapeOptions Optional. The location and size of the geometric shape. The default location and size is (0, 0, 100, 100).
+         */
+        insertGeometricShape(geometricShapeType: "LineInverse" | "Triangle" | "RightTriangle" | "Rectangle" | "Diamond" | "Parallelogram" | "Trapezoid" | "NonIsoscelesTrapezoid" | "Pentagon" | "Hexagon" | "Heptagon" | "Octagon" | "Decagon" | "Dodecagon" | "Star4" | "Star5" | "Star6" | "Star7" | "Star8" | "Star10" | "Star12" | "Star16" | "Star24" | "Star32" | "RoundRectangle" | "Round1Rectangle" | "Round2SameRectangle" | "Round2DiagonalRectangle" | "SnipRoundRectangle" | "Snip1Rectangle" | "Snip2SameRectangle" | "Snip2DiagonalRectangle" | "Plaque" | "Ellipse" | "Teardrop" | "HomePlate" | "Chevron" | "PieWedge" | "Pie" | "BlockArc" | "Donut" | "NoSmoking" | "RightArrow" | "LeftArrow" | "UpArrow" | "DownArrow" | "StripedRightArrow" | "NotchedRightArrow" | "BentUpArrow" | "LeftRightArrow" | "UpDownArrow" | "LeftUpArrow" | "LeftRightUpArrow" | "QuadArrow" | "LeftArrowCallout" | "RightArrowCallout" | "UpArrowCallout" | "DownArrowCallout" | "LeftRightArrowCallout" | "UpDownArrowCallout" | "QuadArrowCallout" | "BentArrow" | "UturnArrow" | "CircularArrow" | "LeftCircularArrow" | "LeftRightCircularArrow" | "CurvedRightArrow" | "CurvedLeftArrow" | "CurvedUpArrow" | "CurvedDownArrow" | "SwooshArrow" | "Cube" | "Can" | "LightningBolt" | "Heart" | "Sun" | "Moon" | "SmileyFace" | "IrregularSeal1" | "IrregularSeal2" | "FoldedCorner" | "Bevel" | "Frame" | "HalfFrame" | "Corner" | "DiagonalStripe" | "Chord" | "Arc" | "LeftBracket" | "RightBracket" | "LeftBrace" | "RightBrace" | "BracketPair" | "BracePair" | "Callout1" | "Callout2" | "Callout3" | "AccentCallout1" | "AccentCallout2" | "AccentCallout3" | "BorderCallout1" | "BorderCallout2" | "BorderCallout3" | "AccentBorderCallout1" | "AccentBorderCallout2" | "AccentBorderCallout3" | "WedgeRectCallout" | "WedgeRRectCallout" | "WedgeEllipseCallout" | "CloudCallout" | "Cloud" | "Ribbon" | "Ribbon2" | "EllipseRibbon" | "EllipseRibbon2" | "LeftRightRibbon" | "VerticalScroll" | "HorizontalScroll" | "Wave" | "DoubleWave" | "Plus" | "FlowChartProcess" | "FlowChartDecision" | "FlowChartInputOutput" | "FlowChartPredefinedProcess" | "FlowChartInternalStorage" | "FlowChartDocument" | "FlowChartMultidocument" | "FlowChartTerminator" | "FlowChartPreparation" | "FlowChartManualInput" | "FlowChartManualOperation" | "FlowChartConnector" | "FlowChartPunchedCard" | "FlowChartPunchedTape" | "FlowChartSummingJunction" | "FlowChartOr" | "FlowChartCollate" | "FlowChartSort" | "FlowChartExtract" | "FlowChartMerge" | "FlowChartOfflineStorage" | "FlowChartOnlineStorage" | "FlowChartMagneticTape" | "FlowChartMagneticDisk" | "FlowChartMagneticDrum" | "FlowChartDisplay" | "FlowChartDelay" | "FlowChartAlternateProcess" | "FlowChartOffpageConnector" | "ActionButtonBlank" | "ActionButtonHome" | "ActionButtonHelp" | "ActionButtonInformation" | "ActionButtonForwardNext" | "ActionButtonBackPrevious" | "ActionButtonEnd" | "ActionButtonBeginning" | "ActionButtonReturn" | "ActionButtonDocument" | "ActionButtonSound" | "ActionButtonMovie" | "Gear6" | "Gear9" | "Funnel" | "MathPlus" | "MathMinus" | "MathMultiply" | "MathDivide" | "MathEqual" | "MathNotEqual" | "CornerTabs" | "SquareTabs" | "PlaqueTabs" | "ChartX" | "ChartStar" | "ChartPlus", insertShapeOptions?: Word.InsertShapeOptions): Word.Shape;
         /**
          * Inserts HTML into the paragraph at the specified location.
          *
@@ -92352,6 +92784,16 @@ declare namespace Word {
          */
         insertParagraph(paragraphText: string, insertLocation: Word.InsertLocation.before | Word.InsertLocation.after | "Before" | "After"): Word.Paragraph;
         /**
+         * Inserts a floating picture in front of text with its anchor at the beginning of the paragraph.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         *
+         * @param base64EncodedImage Required. The Base64-encoded image to be inserted.
+         * @param insertShapeOptions Optional. The location and size of the picture. The default location is (0, 0) and the default size is the image's original size.
+         */
+        insertPictureFromBase64(base64EncodedImage: string, insertShapeOptions?: Word.InsertShapeOptions): Word.Shape;
+        /**
          * Inserts a table with the specified number of rows and columns.
          *
          * @remarks
@@ -92373,6 +92815,16 @@ declare namespace Word {
          * @param insertLocation Required. The value must be 'Replace', 'Start', or 'End'.
          */
         insertText(text: string, insertLocation: Word.InsertLocation.replace | Word.InsertLocation.start | Word.InsertLocation.end | "Replace" | "Start" | "End"): Word.Range;
+        /**
+         * Inserts a floating text box in front of text with its anchor at the beginning of the paragraph.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         *
+         * @param text Optional. The text to insert into the text box.
+         * @param insertShapeOptions Optional. The location and size of the text box. The default location and size is (0, 0, 100, 100).
+         */
+        insertTextBox(text?: string, insertShapeOptions?: Word.InsertShapeOptions): Word.Shape;
         /**
          * Performs a search with the specified SearchOptions on the scope of the paragraph object. The search results are a collection of range objects.
          *
@@ -92742,6 +93194,13 @@ declare namespace Word {
          */
         readonly lists: Word.ListCollection;
         /**
+         * Gets the collection of pages in the range.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        readonly pages: Word.PageCollection;
+        /**
          * Gets the collection of paragraph objects in the range.
          *
          * @remarks
@@ -92799,6 +93258,13 @@ declare namespace Word {
          * [Api set: WordApi 1.3]
          */
         readonly parentTableOrNullObject: Word.Table;
+        /**
+         * Gets the collection of shape objects anchored in the range, including both inline and floating shapes. Currently, only the following shapes are supported: text boxes, geometric shapes, groups, pictures and canvases.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        readonly shapes: Word.ShapeCollection;
         /**
          * Gets the collection of table objects in the range.
          *
@@ -93036,6 +93502,15 @@ declare namespace Word {
          */
         insertBreak(breakType: Word.BreakType | "Page" | "Next" | "SectionNext" | "SectionContinuous" | "SectionEven" | "SectionOdd" | "Line", insertLocation: Word.InsertLocation.before | Word.InsertLocation.after | "Before" | "After"): void;
         /**
+         * Inserts a floating canvas in front of text with its anchor at the beginning of the range.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         *
+         * @param insertShapeOptions Optional. The location and size of the canvas. The default location and size is (0, 0, 300, 200).
+         */
+        insertCanvas(insertShapeOptions?: Word.InsertShapeOptions): Word.Shape;
+        /**
          * Insert a comment on the range.
          *
          * @remarks
@@ -93140,6 +93615,26 @@ declare namespace Word {
          */
         insertFootnote(insertText?: string): Word.NoteItem;
         /**
+         * Inserts a geometric shape in front of text with its anchor at the beginning of the range.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         *
+         * @param geometricShapeType The geometric type of the shape to insert.
+         * @param insertShapeOptions Optional. The location and size of the geometric shape. The default location and size is (0, 0, 100, 100).
+         */
+        insertGeometricShape(geometricShapeType: Word.GeometricShapeType, insertShapeOptions?: Word.InsertShapeOptions): Word.Shape;
+        /**
+         * Inserts a geometric shape in front of text with its anchor at the beginning of the range.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         *
+         * @param geometricShapeType The geometric type of the shape to insert.
+         * @param insertShapeOptions Optional. The location and size of the geometric shape. The default location and size is (0, 0, 100, 100).
+         */
+        insertGeometricShape(geometricShapeType: "LineInverse" | "Triangle" | "RightTriangle" | "Rectangle" | "Diamond" | "Parallelogram" | "Trapezoid" | "NonIsoscelesTrapezoid" | "Pentagon" | "Hexagon" | "Heptagon" | "Octagon" | "Decagon" | "Dodecagon" | "Star4" | "Star5" | "Star6" | "Star7" | "Star8" | "Star10" | "Star12" | "Star16" | "Star24" | "Star32" | "RoundRectangle" | "Round1Rectangle" | "Round2SameRectangle" | "Round2DiagonalRectangle" | "SnipRoundRectangle" | "Snip1Rectangle" | "Snip2SameRectangle" | "Snip2DiagonalRectangle" | "Plaque" | "Ellipse" | "Teardrop" | "HomePlate" | "Chevron" | "PieWedge" | "Pie" | "BlockArc" | "Donut" | "NoSmoking" | "RightArrow" | "LeftArrow" | "UpArrow" | "DownArrow" | "StripedRightArrow" | "NotchedRightArrow" | "BentUpArrow" | "LeftRightArrow" | "UpDownArrow" | "LeftUpArrow" | "LeftRightUpArrow" | "QuadArrow" | "LeftArrowCallout" | "RightArrowCallout" | "UpArrowCallout" | "DownArrowCallout" | "LeftRightArrowCallout" | "UpDownArrowCallout" | "QuadArrowCallout" | "BentArrow" | "UturnArrow" | "CircularArrow" | "LeftCircularArrow" | "LeftRightCircularArrow" | "CurvedRightArrow" | "CurvedLeftArrow" | "CurvedUpArrow" | "CurvedDownArrow" | "SwooshArrow" | "Cube" | "Can" | "LightningBolt" | "Heart" | "Sun" | "Moon" | "SmileyFace" | "IrregularSeal1" | "IrregularSeal2" | "FoldedCorner" | "Bevel" | "Frame" | "HalfFrame" | "Corner" | "DiagonalStripe" | "Chord" | "Arc" | "LeftBracket" | "RightBracket" | "LeftBrace" | "RightBrace" | "BracketPair" | "BracePair" | "Callout1" | "Callout2" | "Callout3" | "AccentCallout1" | "AccentCallout2" | "AccentCallout3" | "BorderCallout1" | "BorderCallout2" | "BorderCallout3" | "AccentBorderCallout1" | "AccentBorderCallout2" | "AccentBorderCallout3" | "WedgeRectCallout" | "WedgeRRectCallout" | "WedgeEllipseCallout" | "CloudCallout" | "Cloud" | "Ribbon" | "Ribbon2" | "EllipseRibbon" | "EllipseRibbon2" | "LeftRightRibbon" | "VerticalScroll" | "HorizontalScroll" | "Wave" | "DoubleWave" | "Plus" | "FlowChartProcess" | "FlowChartDecision" | "FlowChartInputOutput" | "FlowChartPredefinedProcess" | "FlowChartInternalStorage" | "FlowChartDocument" | "FlowChartMultidocument" | "FlowChartTerminator" | "FlowChartPreparation" | "FlowChartManualInput" | "FlowChartManualOperation" | "FlowChartConnector" | "FlowChartPunchedCard" | "FlowChartPunchedTape" | "FlowChartSummingJunction" | "FlowChartOr" | "FlowChartCollate" | "FlowChartSort" | "FlowChartExtract" | "FlowChartMerge" | "FlowChartOfflineStorage" | "FlowChartOnlineStorage" | "FlowChartMagneticTape" | "FlowChartMagneticDisk" | "FlowChartMagneticDrum" | "FlowChartDisplay" | "FlowChartDelay" | "FlowChartAlternateProcess" | "FlowChartOffpageConnector" | "ActionButtonBlank" | "ActionButtonHome" | "ActionButtonHelp" | "ActionButtonInformation" | "ActionButtonForwardNext" | "ActionButtonBackPrevious" | "ActionButtonEnd" | "ActionButtonBeginning" | "ActionButtonReturn" | "ActionButtonDocument" | "ActionButtonSound" | "ActionButtonMovie" | "Gear6" | "Gear9" | "Funnel" | "MathPlus" | "MathMinus" | "MathMultiply" | "MathDivide" | "MathEqual" | "MathNotEqual" | "CornerTabs" | "SquareTabs" | "PlaqueTabs" | "ChartX" | "ChartStar" | "ChartPlus", insertShapeOptions?: Word.InsertShapeOptions): Word.Shape;
+        /**
          * Inserts HTML at the specified location.
          *
          * @remarks
@@ -93180,6 +93675,16 @@ declare namespace Word {
          */
         insertParagraph(paragraphText: string, insertLocation: Word.InsertLocation.before | Word.InsertLocation.after | "Before" | "After"): Word.Paragraph;
         /**
+         * Inserts a floating picture in front of text with its anchor at the beginning of the range.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         *
+         * @param base64EncodedImage Required. The Base64-encoded image to be inserted.
+         * @param insertShapeOptions Required. The location and size of the picture. The default location is (0, 0) and the default size is the image's original size.
+         */
+        insertPictureFromBase64(base64EncodedImage: string, insertShapeOptions?: Word.InsertShapeOptions): Word.Shape;
+        /**
          * Inserts a table with the specified number of rows and columns.
          *
          * @remarks
@@ -93201,6 +93706,16 @@ declare namespace Word {
          * @param insertLocation Required. The value must be 'Replace', 'Start', 'End', 'Before', or 'After'.
          */
         insertText(text: string, insertLocation: Word.InsertLocation | "Replace" | "Start" | "End" | "Before" | "After"): Word.Range;
+        /**
+         * Inserts a floating text box in front of text with its anchor at the beginning of the range.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         *
+         * @param text Optional. The text to insert into the text box.
+         * @param insertShapeOptions Optional. The location and size of the text box. The default location and size is (0, 0, 100, 100).
+         */
+        insertTextBox(text?: string, insertShapeOptions?: Word.InsertShapeOptions): Word.Shape;
         /**
          * Returns a new range as the intersection of this range with another range. This range isn't changed. Throws an `ItemNotFound` error if the two ranges aren't overlapped or adjacent.
          *
@@ -93365,6 +93880,42 @@ declare namespace Word {
          * Whereas the original `Word.RangeCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.RangeCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
          */
         toJSON(): Word.Interfaces.RangeCollectionData;
+    }
+    /**
+     * Specifies the options to determine location and size when inserting a shape.
+     *
+     * @remarks
+     * [Api set: WordApiDesktop 1.2]
+     */
+    interface InsertShapeOptions {
+        /**
+         * Represents the height of the shape being inserted.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        height?: number;
+        /**
+         * Represents the left position of the shape being inserted.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        left?: number;
+        /**
+         * Represents the top position of the shape being inserted.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        top?: number;
+        /**
+         * Represents the width of the shape being inserted.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        width?: number;
     }
     /**
      * Specifies the options to determine what to copy when inserting a file.
@@ -95862,6 +96413,929 @@ declare namespace Word {
          * Whereas the original `Word.TrackedChangeCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.TrackedChangeCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
          */
         toJSON(): Word.Interfaces.TrackedChangeCollectionData;
+    }
+    /**
+     * Represents a shape in the header, footer or document body. Currently, only the following shapes are supported: text boxes, geometric shapes, groups, pictures and canvases.
+     *
+     * @remarks
+     * [Api set: WordApiDesktop 1.2]
+     */
+    class Shape extends OfficeExtension.ClientObject {
+        /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
+        context: RequestContext;
+        /**
+         * Represents the body object of the shape. Only applies to text boxes and geometric shapes.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        readonly body: Word.Body;
+        /**
+         * Gets the canvas associated with the shape. An object with its `isNullObject` property set to `true` will be returned if the shape type isn't "Canvas". For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        readonly canvas: Word.Canvas;
+        /**
+         * Returns the fill formatting of the shape.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        readonly fill: Word.ShapeFill;
+        /**
+         * Gets the top-level parent canvas shape of this child shape. It will be null if it isn't a child shape of a canvas.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        readonly parentCanvas: Word.Shape;
+        /**
+         * Gets the top-level parent group shape of this child shape. It will be null if it isn't a child shape of a group.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        readonly parentGroup: Word.Shape;
+        /**
+         * Gets the shape group associated with the shape. An object with its `isNullObject` property set to `true` will be returned if the shape type isn't "GroupShape". For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        readonly shapeGroup: Word.ShapeGroup;
+        /**
+         * Gets the text frame object of the shape.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        readonly textFrame: Word.TextFrame;
+        /**
+         * Returns the text wrap formatting of the shape.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        readonly textWrap: Word.ShapeTextWrap;
+        /**
+         * Specifies whether a given shape can overlap other shapes.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        allowOverlap: boolean;
+        /**
+         * Specifies a string that represents the alternative text associated with the shape.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        altTextDescription: string;
+        /**
+         * The geometric shape type of the shape. It will be null if isn't a geometric shape.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        geometricShapeType: Word.GeometricShapeType | "LineInverse" | "Triangle" | "RightTriangle" | "Rectangle" | "Diamond" | "Parallelogram" | "Trapezoid" | "NonIsoscelesTrapezoid" | "Pentagon" | "Hexagon" | "Heptagon" | "Octagon" | "Decagon" | "Dodecagon" | "Star4" | "Star5" | "Star6" | "Star7" | "Star8" | "Star10" | "Star12" | "Star16" | "Star24" | "Star32" | "RoundRectangle" | "Round1Rectangle" | "Round2SameRectangle" | "Round2DiagonalRectangle" | "SnipRoundRectangle" | "Snip1Rectangle" | "Snip2SameRectangle" | "Snip2DiagonalRectangle" | "Plaque" | "Ellipse" | "Teardrop" | "HomePlate" | "Chevron" | "PieWedge" | "Pie" | "BlockArc" | "Donut" | "NoSmoking" | "RightArrow" | "LeftArrow" | "UpArrow" | "DownArrow" | "StripedRightArrow" | "NotchedRightArrow" | "BentUpArrow" | "LeftRightArrow" | "UpDownArrow" | "LeftUpArrow" | "LeftRightUpArrow" | "QuadArrow" | "LeftArrowCallout" | "RightArrowCallout" | "UpArrowCallout" | "DownArrowCallout" | "LeftRightArrowCallout" | "UpDownArrowCallout" | "QuadArrowCallout" | "BentArrow" | "UturnArrow" | "CircularArrow" | "LeftCircularArrow" | "LeftRightCircularArrow" | "CurvedRightArrow" | "CurvedLeftArrow" | "CurvedUpArrow" | "CurvedDownArrow" | "SwooshArrow" | "Cube" | "Can" | "LightningBolt" | "Heart" | "Sun" | "Moon" | "SmileyFace" | "IrregularSeal1" | "IrregularSeal2" | "FoldedCorner" | "Bevel" | "Frame" | "HalfFrame" | "Corner" | "DiagonalStripe" | "Chord" | "Arc" | "LeftBracket" | "RightBracket" | "LeftBrace" | "RightBrace" | "BracketPair" | "BracePair" | "Callout1" | "Callout2" | "Callout3" | "AccentCallout1" | "AccentCallout2" | "AccentCallout3" | "BorderCallout1" | "BorderCallout2" | "BorderCallout3" | "AccentBorderCallout1" | "AccentBorderCallout2" | "AccentBorderCallout3" | "WedgeRectCallout" | "WedgeRRectCallout" | "WedgeEllipseCallout" | "CloudCallout" | "Cloud" | "Ribbon" | "Ribbon2" | "EllipseRibbon" | "EllipseRibbon2" | "LeftRightRibbon" | "VerticalScroll" | "HorizontalScroll" | "Wave" | "DoubleWave" | "Plus" | "FlowChartProcess" | "FlowChartDecision" | "FlowChartInputOutput" | "FlowChartPredefinedProcess" | "FlowChartInternalStorage" | "FlowChartDocument" | "FlowChartMultidocument" | "FlowChartTerminator" | "FlowChartPreparation" | "FlowChartManualInput" | "FlowChartManualOperation" | "FlowChartConnector" | "FlowChartPunchedCard" | "FlowChartPunchedTape" | "FlowChartSummingJunction" | "FlowChartOr" | "FlowChartCollate" | "FlowChartSort" | "FlowChartExtract" | "FlowChartMerge" | "FlowChartOfflineStorage" | "FlowChartOnlineStorage" | "FlowChartMagneticTape" | "FlowChartMagneticDisk" | "FlowChartMagneticDrum" | "FlowChartDisplay" | "FlowChartDelay" | "FlowChartAlternateProcess" | "FlowChartOffpageConnector" | "ActionButtonBlank" | "ActionButtonHome" | "ActionButtonHelp" | "ActionButtonInformation" | "ActionButtonForwardNext" | "ActionButtonBackPrevious" | "ActionButtonEnd" | "ActionButtonBeginning" | "ActionButtonReturn" | "ActionButtonDocument" | "ActionButtonSound" | "ActionButtonMovie" | "Gear6" | "Gear9" | "Funnel" | "MathPlus" | "MathMinus" | "MathMultiply" | "MathDivide" | "MathEqual" | "MathNotEqual" | "CornerTabs" | "SquareTabs" | "PlaqueTabs" | "ChartX" | "ChartStar" | "ChartPlus";
+        /**
+         * The height, in points, of the shape.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        height: number;
+        /**
+         * The percentage of shape height to vertical relative size, see {@link Word.RelativeSize}. For an inline or child shape, it can't be set.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        heightRelative: number;
+        /**
+         * Gets an integer that represents the shape identifier.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        readonly id: number;
+        /**
+         * Check whether this shape is a child of a group shape or a canvas shape.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        readonly isChild: boolean;
+        /**
+         * The distance, in points, from the left side of the shape to the horizontal relative position, see {@link Word.RelativeHorizontalPosition}. For an inline shape, it will return 0 and can't be set. For a child shape in a canvas or group, it's relative to the top left corner.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        left: number;
+        /**
+         * The relative left position as a percentage from the left side of the shape to the horizontal relative position, see {@link Word.RelativeHorizontalPosition}. For an inline or child shape, it will return 0 and can't be set.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        leftRelative: number;
+        /**
+         * Specifies if the aspect ratio of this shape is locked.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        lockAspectRatio: boolean;
+        /**
+         * The name of the shape.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        name: string;
+        /**
+         * The relative horizontal position of the shape. For an inline shape, it can't be set. For details, see {@link Word.RelativeHorizontalPosition}.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        relativeHorizontalPosition: Word.RelativeHorizontalPosition | "Margin" | "Page" | "Column" | "Character" | "LeftMargin" | "RightMargin" | "InsideMargin" | "OutsideMargin";
+        /**
+         * The relative horizontal size of the shape. For an inline or child shape, it can't be set. For details, see {@link Word.RelativeHorizontalPosition}.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        relativeHorizontalSize: Word.RelativeSize | "Margin" | "Page" | "TopMargin" | "BottomMargin" | "InsideMargin" | "OutsideMargin";
+        /**
+         * The relative vertical position of the shape. For an inline shape, it can't be set. For details, See {@link Word.RelativeVerticalPosition}.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        relativeVerticalPosition: Word.RelativeVerticalPosition | "Margin" | "Page" | "Paragraph" | "Line" | "TopMargin" | "BottomMargin" | "InsideMargin" | "OutsideMargin";
+        /**
+         * The relative vertical size of the shape. For an inline or child shape, it can't be set. For details, see {@link Word.RelativeHorizontalPosition}.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        relativeVerticalSize: Word.RelativeSize | "Margin" | "Page" | "TopMargin" | "BottomMargin" | "InsideMargin" | "OutsideMargin";
+        /**
+         * Specifies the rotation, in degrees, of the shape. Not applicable to Canvas shape.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        rotation: number;
+        /**
+         * The distance, in points, from the top edge of the shape to the vertical relative position, See {@link Word.RelativeVerticalPosition}. For an inline shape, it will return 0 and can't be set. For a child shape in a canvas or group, it's relative to the top left corner.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        top: number;
+        /**
+         * The relative top position as a percentage from the top edge of the shape to the vertical relative position, see {@link Word.RelativeVerticalPosition}. For an inline or child shape, it will return 0 and can't be set.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        topRelative: number;
+        /**
+         * Gets the shape type. Currently, only the following shapes are supported: text boxes, geometric shapes, groups, pictures, and canvases.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        readonly type: Word.ShapeType | "Unsupported" | "TextBox" | "GeometricShape" | "Group" | "Picture" | "Canvas";
+        /**
+         * Specifies if the shape is visible. Not applicable to inline shapes.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        visible: boolean;
+        /**
+         * The width, in points, of the shape.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        width: number;
+        /**
+         * The percentage of shape width to horizontal relative size, see {@link Word.RelativeSize}. For an inline or child shape, it can't be set.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        widthRelative: number;
+        /**
+         * Sets multiple properties of an object at the same time. You can pass either a plain object with the appropriate properties, or another API object of the same type.
+         * @param properties A JavaScript object with properties that are structured isomorphically to the properties of the object on which the method is called.
+         * @param options Provides an option to suppress errors if the properties object tries to set any read-only properties.
+         */
+        set(properties: Interfaces.ShapeUpdateData, options?: OfficeExtension.UpdateOptions): void;
+        /** Sets multiple properties on the object at the same time, based on an existing loaded object. */
+        set(properties: Word.Shape): void;
+        /**
+         * Deletes the shape and its content.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        delete(): void;
+        /**
+         * Moves the shape horizontally by the number of points.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         *
+         * @param distance Required. Specifies how far the shape is to be moved horizontally, in points. Use a positive value to move the shape right. Use a negative value to move the shape left.
+         */
+        moveHorizontally(distance: number): void;
+        /**
+         * Moves the shape vertically by the number of points.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         *
+         * @param distance Required. Specifies how far the shape is to be moved vertically, in points. Use a positive value to move the shape up. Use a negative value to move the shape down.
+         */
+        moveVertically(distance: number): void;
+        /**
+         * Scales the height of the shape by a specified factor. For images, you can indicate whether you want to scale the shape relative to the original or the current size. Shapes other than pictures are always scaled relative to their current height.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         *
+         * @param scaleFactor Specifies the ratio between the height of the shape after you resize it and the current or original height.
+         * @param scaleType Specifies whether the shape is scaled relative to its original or current size. The original size scaling option only works for images.
+         * @param scaleFrom Optional. Specifies which part of the shape retains its position when the shape is scaled. If omitted, it represents that the shape's upper left corner retains its position.
+         */
+        scaleHeight(scaleFactor: number, scaleType: Word.ShapeScaleType, scaleFrom?: Word.ShapeScaleFrom): void;
+        /**
+         * Scales the height of the shape by a specified factor. For images, you can indicate whether you want to scale the shape relative to the original or the current size. Shapes other than pictures are always scaled relative to their current height.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         *
+         * @param scaleFactor Specifies the ratio between the height of the shape after you resize it and the current or original height.
+         * @param scaleType Specifies whether the shape is scaled relative to its original or current size. The original size scaling option only works for images.
+         * @param scaleFrom Optional. Specifies which part of the shape retains its position when the shape is scaled. If omitted, it represents that the shape's upper left corner retains its position.
+         */
+        scaleHeight(scaleFactor: number, scaleType: "CurrentSize" | "OriginalSize", scaleFrom?: "ScaleFromTopLeft" | "ScaleFromMiddle" | "ScaleFromBottomRight"): void;
+        /**
+         * Scales the width of the shape by a specified factor. For images, you can indicate whether you want to scale the shape relative to the original or the current size. Shapes other than pictures are always scaled relative to their current height.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         *
+         * @param scaleFactor Specifies the ratio between the width of the shape after you resize it and the current or original width.
+         * @param scaleType Specifies whether the shape is scaled relative to its original or current size. The original size scaling option only works for images.
+         * @param scaleFrom Optional. Specifies which part of the shape retains its position when the shape is scaled. If omitted, it represents that the shape's upper left corner retains its position.
+         */
+        scaleWidth(scaleFactor: number, scaleType: Word.ShapeScaleType, scaleFrom?: Word.ShapeScaleFrom): void;
+        /**
+         * Scales the width of the shape by a specified factor. For images, you can indicate whether you want to scale the shape relative to the original or the current size. Shapes other than pictures are always scaled relative to their current height.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         *
+         * @param scaleFactor Specifies the ratio between the width of the shape after you resize it and the current or original width.
+         * @param scaleType Specifies whether the shape is scaled relative to its original or current size. The original size scaling option only works for images.
+         * @param scaleFrom Optional. Specifies which part of the shape retains its position when the shape is scaled. If omitted, it represents that the shape's upper left corner retains its position.
+         */
+        scaleWidth(scaleFactor: number, scaleType: "CurrentSize" | "OriginalSize", scaleFrom?: "ScaleFromTopLeft" | "ScaleFromMiddle" | "ScaleFromBottomRight"): void;
+        /**
+         * Selects the shape.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         *
+         * @param selectMultipleShapes Optional. Whether to select multiple floating shapes. The default value is false.
+         */
+        select(selectMultipleShapes?: boolean): void;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param options Provides options for which properties of the object to load.
+         */
+        load(options?: Word.Interfaces.ShapeLoadOptions): Word.Shape;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): Word.Shape;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: {
+            select?: string;
+            expand?: string;
+        }): Word.Shape;
+        /**
+         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for {@link https://learn.microsoft.com/javascript/api/office/officeextension.clientrequestcontext#office-officeextension-clientrequestcontext-trackedobjects-member | context.trackedObjects.add(thisObject)}. If you're using this object across `.sync` calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you need to add the object to the tracked object collection when the object was first created. If this object is part of a collection, you should also track the parent collection.
+         */
+        track(): Word.Shape;
+        /**
+         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for {@link https://learn.microsoft.com/javascript/api/office/officeextension.clientrequestcontext#office-officeextension-clientrequestcontext-trackedobjects-member | context.trackedObjects.remove(thisObject)}. Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You'll need to call `context.sync()` before the memory release takes effect.
+         */
+        untrack(): Word.Shape;
+        /**
+         * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that's passed to it.)
+         * Whereas the original `Word.Shape` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.ShapeData`) that contains shallow copies of any loaded child properties from the original object.
+         */
+        toJSON(): Word.Interfaces.ShapeData;
+    }
+    /**
+     * Represents a shape group in the document. To get the corresponding Shape object, use ShapeGroup.shape.
+     *
+     * @remarks
+     * [Api set: WordApiDesktop 1.2]
+     */
+    class ShapeGroup extends OfficeExtension.ClientObject {
+        /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
+        context: RequestContext;
+        /**
+         * Gets the Shape object associated with the group.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        readonly shape: Word.Shape;
+        /**
+         * Gets the collection of Shape objects. Currently, only text boxes, geometric shapes, and pictures are supported.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        readonly shapes: Word.ShapeCollection;
+        /**
+         * Gets an integer that represents the shape group identifier.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        readonly id: number;
+        /**
+         * Sets multiple properties of an object at the same time. You can pass either a plain object with the appropriate properties, or another API object of the same type.
+         * @param properties A JavaScript object with properties that are structured isomorphically to the properties of the object on which the method is called.
+         * @param options Provides an option to suppress errors if the properties object tries to set any read-only properties.
+         */
+        set(properties: Interfaces.ShapeGroupUpdateData, options?: OfficeExtension.UpdateOptions): void;
+        /** Sets multiple properties on the object at the same time, based on an existing loaded object. */
+        set(properties: Word.ShapeGroup): void;
+        /**
+         * Ungroups any grouped shapes in the specified shape group.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        ungroup(): Word.ShapeCollection;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param options Provides options for which properties of the object to load.
+         */
+        load(options?: Word.Interfaces.ShapeGroupLoadOptions): Word.ShapeGroup;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): Word.ShapeGroup;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: {
+            select?: string;
+            expand?: string;
+        }): Word.ShapeGroup;
+        /**
+         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for {@link https://learn.microsoft.com/javascript/api/office/officeextension.clientrequestcontext#office-officeextension-clientrequestcontext-trackedobjects-member | context.trackedObjects.add(thisObject)}. If you're using this object across `.sync` calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you need to add the object to the tracked object collection when the object was first created. If this object is part of a collection, you should also track the parent collection.
+         */
+        track(): Word.ShapeGroup;
+        /**
+         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for {@link https://learn.microsoft.com/javascript/api/office/officeextension.clientrequestcontext#office-officeextension-clientrequestcontext-trackedobjects-member | context.trackedObjects.remove(thisObject)}. Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You'll need to call `context.sync()` before the memory release takes effect.
+         */
+        untrack(): Word.ShapeGroup;
+        /**
+        * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that's passed to it.)
+        * Whereas the original `Word.ShapeGroup` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.ShapeGroupData`) that contains shallow copies of any loaded child properties from the original object.
+        */
+        toJSON(): Word.Interfaces.ShapeGroupData;
+    }
+    /**
+     * Represents a canvas in the document. To get the corresponding Shape object, use Canvas.shape.
+     *
+     * @remarks
+     * [Api set: WordApiDesktop 1.2]
+     */
+    class Canvas extends OfficeExtension.ClientObject {
+        /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
+        context: RequestContext;
+        /**
+         * Gets the Shape object associated with the canvas.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        readonly shape: Word.Shape;
+        /**
+         * Gets the collection of Shape objects. Currently, only text boxes, pictures, and geometric shapes are supported.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        readonly shapes: Word.ShapeCollection;
+        /**
+         * Gets an integer that represents the canvas identifier.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        readonly id: number;
+        /**
+         * Sets multiple properties of an object at the same time. You can pass either a plain object with the appropriate properties, or another API object of the same type.
+         * @param properties A JavaScript object with properties that are structured isomorphically to the properties of the object on which the method is called.
+         * @param options Provides an option to suppress errors if the properties object tries to set any read-only properties.
+         */
+        set(properties: Interfaces.CanvasUpdateData, options?: OfficeExtension.UpdateOptions): void;
+        /** Sets multiple properties on the object at the same time, based on an existing loaded object. */
+        set(properties: Word.Canvas): void;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param options Provides options for which properties of the object to load.
+         */
+        load(options?: Word.Interfaces.CanvasLoadOptions): Word.Canvas;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): Word.Canvas;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: {
+            select?: string;
+            expand?: string;
+        }): Word.Canvas;
+        /**
+         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for {@link https://learn.microsoft.com/javascript/api/office/officeextension.clientrequestcontext#office-officeextension-clientrequestcontext-trackedobjects-member | context.trackedObjects.add(thisObject)}. If you're using this object across `.sync` calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you need to add the object to the tracked object collection when the object was first created. If this object is part of a collection, you should also track the parent collection.
+         */
+        track(): Word.Canvas;
+        /**
+         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for {@link https://learn.microsoft.com/javascript/api/office/officeextension.clientrequestcontext#office-officeextension-clientrequestcontext-trackedobjects-member | context.trackedObjects.remove(thisObject)}. Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You'll need to call `context.sync()` before the memory release takes effect.
+         */
+        untrack(): Word.Canvas;
+        /**
+         * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that's passed to it.)
+         * Whereas the original `Word.Canvas` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.CanvasData`) that contains shallow copies of any loaded child properties from the original object.
+         */
+        toJSON(): Word.Interfaces.CanvasData;
+    }
+    /**
+     * Contains a collection of {@link Word.Shape} objects. Currently, only the following shapes are supported: text boxes, geometric shapes, groups, pictures and canvases.
+     *
+     * @remarks
+     * [Api set: WordApiDesktop 1.2]
+     */
+    class ShapeCollection extends OfficeExtension.ClientObject {
+        /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
+        context: RequestContext;
+        /** Gets the loaded child items in this collection. */
+        readonly items: Word.Shape[];
+        /**
+         * Gets the shapes that have the specified geometric types. Only applied to geometric shapes.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         *
+         * @param types Required. An array of geometric shape subtypes.
+         */
+        getByGeometricTypes(types: Word.GeometricShapeType[]): Word.ShapeCollection;
+        /**
+         * Gets a shape by its identifier. Throws an `ItemNotFound` error if there isn't a shape with the identifier in this collection.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         *
+         * @param id Required. A shape identifier.
+         */
+        getById(id: number): Word.Shape;
+        /**
+         * Gets a shape by its identifier. If there isn't a shape with the identifier in this collection, then this method will return an object with its `isNullObject` property set to `true`. For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         *
+         * @param id Required. A shape identifier.
+         */
+        getByIdOrNullObject(id: number): Word.Shape;
+        /**
+         * Gets the shapes by the identifiers.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         *
+         * @param ids Required. An array of shape identifiers.
+         */
+        getByIds(ids: number[]): Word.ShapeCollection;
+        /**
+         * Gets the shapes that have the specified names.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         *
+         * @param names Required. An array of shape names.
+         */
+        getByNames(names: string[]): Word.ShapeCollection;
+        /**
+         * Gets the shapes that have the specified types.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         *
+         * @param types Required. An array of shape types.
+         */
+        getByTypes(types: Word.ShapeType[]): Word.ShapeCollection;
+        /**
+         * Gets the first shape in this collection. Throws an `ItemNotFound` error if this collection is empty.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        getFirst(): Word.Shape;
+        /**
+         * Gets the first shape in this collection. If this collection is empty, then this method will return an object with its `isNullObject` property set to `true`. For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        getFirstOrNullObject(): Word.Shape;
+        /**
+         * Groups floating shapes in this collection, inline shapes will be skipped. Returns a Shape object that represents the new group of shapes.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        group(): Word.Shape;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param options Provides options for which properties of the object to load.
+         */
+        load(options?: Word.Interfaces.ShapeCollectionLoadOptions & Word.Interfaces.CollectionLoadOptions): Word.ShapeCollection;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): Word.ShapeCollection;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: OfficeExtension.LoadOption): Word.ShapeCollection;
+        /**
+         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for {@link https://learn.microsoft.com/javascript/api/office/officeextension.clientrequestcontext#office-officeextension-clientrequestcontext-trackedobjects-member | context.trackedObjects.add(thisObject)}. If you're using this object across `.sync` calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you need to add the object to the tracked object collection when the object was first created. If this object is part of a collection, you should also track the parent collection.
+         */
+        track(): Word.ShapeCollection;
+        /**
+         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for {@link https://learn.microsoft.com/javascript/api/office/officeextension.clientrequestcontext#office-officeextension-clientrequestcontext-trackedobjects-member | context.trackedObjects.remove(thisObject)}. Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You'll need to call `context.sync()` before the memory release takes effect.
+         */
+        untrack(): Word.ShapeCollection;
+        /**
+         * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that's passed to it.)
+         * Whereas the original `Word.ShapeCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.ShapeCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
+         */
+        toJSON(): Word.Interfaces.ShapeCollectionData;
+    }
+    /**
+     * Represents the fill formatting of a shape object.
+     *
+     * @remarks
+     * [Api set: WordApiDesktop 1.2]
+     */
+    class ShapeFill extends OfficeExtension.ClientObject {
+        /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
+        context: RequestContext;
+        /**
+         * Specifies the shape fill background color. You can provide the value in the '#RRGGBB' format or the color name.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        backgroundColor: string;
+        /**
+         * Specifies the shape fill foreground color. You can provide the value in the '#RRGGBB' format or the color name.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        foregroundColor: string;
+        /**
+         * Specifies the transparency percentage of the fill as a value from 0.0 (opaque) through 1.0 (clear). Returns `null` if the shape type does not support transparency or the shape fill has inconsistent transparency, such as with a gradient fill type.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        transparency: number;
+        /**
+         * Returns the fill type of the shape. See `Word.ShapeFillType` for details.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        readonly type: Word.ShapeFillType | "NoFill" | "Solid" | "Gradient" | "Pattern" | "Picture" | "Texture" | "Mixed";
+        /**
+         * Sets multiple properties of an object at the same time. You can pass either a plain object with the appropriate properties, or another API object of the same type.
+         * @param properties A JavaScript object with properties that are structured isomorphically to the properties of the object on which the method is called.
+         * @param options Provides an option to suppress errors if the properties object tries to set any read-only properties.
+         */
+        set(properties: Interfaces.ShapeFillUpdateData, options?: OfficeExtension.UpdateOptions): void;
+        /** Sets multiple properties on the object at the same time, based on an existing loaded object. */
+        set(properties: Word.ShapeFill): void;
+        /**
+         * Clears the fill formatting of this shape and set it to `Word.ShapeFillType.NoFill`;
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        clear(): void;
+        /**
+         * Sets the fill formatting of the shape to a uniform color. This changes the fill type to `Word.ShapeFillType.Solid`.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         *
+         * @param color A string that represents the fill foreground color. You can provide the value in the '#RRGGBB' format or the color name.
+         */
+        setSolidColor(color: string): void;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param options Provides options for which properties of the object to load.
+         */
+        load(options?: Word.Interfaces.ShapeFillLoadOptions): Word.ShapeFill;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): Word.ShapeFill;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: {
+            select?: string;
+            expand?: string;
+        }): Word.ShapeFill;
+        /**
+         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for {@link https://learn.microsoft.com/javascript/api/office/officeextension.clientrequestcontext#office-officeextension-clientrequestcontext-trackedobjects-member | context.trackedObjects.add(thisObject)}. If you're using this object across `.sync` calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you need to add the object to the tracked object collection when the object was first created. If this object is part of a collection, you should also track the parent collection.
+         */
+        track(): Word.ShapeFill;
+        /**
+         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for {@link https://learn.microsoft.com/javascript/api/office/officeextension.clientrequestcontext#office-officeextension-clientrequestcontext-trackedobjects-member | context.trackedObjects.remove(thisObject)}. Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You'll need to call `context.sync()` before the memory release takes effect.
+         */
+        untrack(): Word.ShapeFill;
+        /**
+         * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that's passed to it.)
+         * Whereas the original `Word.ShapeFill` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.ShapeFillData`) that contains shallow copies of any loaded child properties from the original object.
+         */
+        toJSON(): Word.Interfaces.ShapeFillData;
+    }
+    /**
+     * Represents the text frame of a shape object.
+     *
+     * @remarks
+     * [Api set: WordApiDesktop 1.2]
+     */
+    class TextFrame extends OfficeExtension.ClientObject {
+        /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
+        context: RequestContext;
+        /**
+         * The automatic sizing settings for the text frame. A text frame can be set to automatically fit the text to the text frame, to automatically fit the text frame to the text, or not perform any automatic sizing.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        autoSizeSetting: Word.ShapeAutoSize | "None" | "TextToFitShape" | "ShapeToFitText" | "Mixed";
+        /**
+         * Represents the bottom margin, in points, of the text frame.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        bottomMargin: number;
+        /**
+         * Specifies if the text frame contains text.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        readonly hasText: boolean;
+        /**
+         * Represents the left margin, in points, of the text frame.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        leftMargin: number;
+        /**
+         * Returns True if text in the text frame shouldn't rotate when the shape is rotated.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        noTextRotation: boolean;
+        /**
+         * Represents the angle to which the text is oriented for the text frame. See `Word.ShapeTextOrientation` for details.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        orientation: Word.ShapeTextOrientation | "None" | "Horizontal" | "EastAsianVertical" | "Vertical270" | "Vertical" | "EastAsianHorizontalRotated" | "Mixed";
+        /**
+         * Represents the right margin, in points, of the text frame.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        rightMargin: number;
+        /**
+         * Represents the top margin, in points, of the text frame.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        topMargin: number;
+        /**
+         * Represents the vertical alignment of the text frame. See `Word.ShapeTextVerticalAlignment` for details.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        verticalAlignment: Word.ShapeTextVerticalAlignment | "Top" | "Middle" | "Bottom";
+        /**
+         * Determines whether lines break automatically to fit text inside the shape.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        wordWrap: boolean;
+        /**
+         * Sets multiple properties of an object at the same time. You can pass either a plain object with the appropriate properties, or another API object of the same type.
+         * @param properties A JavaScript object with properties that are structured isomorphically to the properties of the object on which the method is called.
+         * @param options Provides an option to suppress errors if the properties object tries to set any read-only properties.
+         */
+        set(properties: Interfaces.TextFrameUpdateData, options?: OfficeExtension.UpdateOptions): void;
+        /** Sets multiple properties on the object at the same time, based on an existing loaded object. */
+        set(properties: Word.TextFrame): void;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param options Provides options for which properties of the object to load.
+         */
+        load(options?: Word.Interfaces.TextFrameLoadOptions): Word.TextFrame;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): Word.TextFrame;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: {
+            select?: string;
+            expand?: string;
+        }): Word.TextFrame;
+        /**
+         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for {@link https://learn.microsoft.com/javascript/api/office/officeextension.clientrequestcontext#office-officeextension-clientrequestcontext-trackedobjects-member | context.trackedObjects.add(thisObject)}. If you're using this object across `.sync` calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you need to add the object to the tracked object collection when the object was first created. If this object is part of a collection, you should also track the parent collection.
+         */
+        track(): Word.TextFrame;
+        /**
+         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for {@link https://learn.microsoft.com/javascript/api/office/officeextension.clientrequestcontext#office-officeextension-clientrequestcontext-trackedobjects-member | context.trackedObjects.remove(thisObject)}. Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You'll need to call `context.sync()` before the memory release takes effect.
+         */
+        untrack(): Word.TextFrame;
+        /**
+         * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that's passed to it.)
+         * Whereas the original `Word.TextFrame` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.TextFrameData`) that contains shallow copies of any loaded child properties from the original object.
+         */
+        toJSON(): Word.Interfaces.TextFrameData;
+    }
+    /**
+     * Represents all the properties for wrapping text around a shape.
+     *
+     * @remarks
+     * [Api set: WordApiDesktop 1.2]
+     */
+    class ShapeTextWrap extends OfficeExtension.ClientObject {
+        /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
+        context: RequestContext;
+        /**
+         * Specifies the distance (in points) between the document text and the bottom edge of the text-free area surrounding the specified shape.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        bottomDistance: number;
+        /**
+         * Specifies the distance (in points) between the document text and the left edge of the text-free area surrounding the specified shape.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        leftDistance: number;
+        /**
+         * Specifies the distance (in points) between the document text and the right edge of the text-free area surrounding the specified shape.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        rightDistance: number;
+        /**
+         * Specifies whether the document text should wrap on both sides of the specified shape, on either the left or right side only, or on the side of the shape that's farthest from the page margin.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        side: Word.ShapeTextWrapSide | "None" | "Both" | "Left" | "Right" | "Largest";
+        /**
+         * Specifies the distance (in points) between the document text and the top edge of the text-free area surrounding the specified shape.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        topDistance: number;
+        /**
+         * Specifies the text wrap type around the shape. See `Word.ShapeTextWrapType` for details.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        type: Word.ShapeTextWrapType | "Inline" | "Square" | "Tight" | "Through" | "TopBottom" | "Behind" | "Front";
+        /**
+         * Sets multiple properties of an object at the same time. You can pass either a plain object with the appropriate properties, or another API object of the same type.
+         * @param properties A JavaScript object with properties that are structured isomorphically to the properties of the object on which the method is called.
+         * @param options Provides an option to suppress errors if the properties object tries to set any read-only properties.
+         */
+        set(properties: Interfaces.ShapeTextWrapUpdateData, options?: OfficeExtension.UpdateOptions): void;
+        /** Sets multiple properties on the object at the same time, based on an existing loaded object. */
+        set(properties: Word.ShapeTextWrap): void;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param options Provides options for which properties of the object to load.
+         */
+        load(options?: Word.Interfaces.ShapeTextWrapLoadOptions): Word.ShapeTextWrap;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): Word.ShapeTextWrap;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: {
+            select?: string;
+            expand?: string;
+        }): Word.ShapeTextWrap;
+        /**
+         * Track the object for automatic adjustment based on surrounding changes in the document. This call is a shorthand for {@link https://learn.microsoft.com/javascript/api/office/officeextension.clientrequestcontext#office-officeextension-clientrequestcontext-trackedobjects-member | context.trackedObjects.add(thisObject)}. If you're using this object across `.sync` calls and outside the sequential execution of a ".run" batch, and get an "InvalidObjectPath" error when setting a property or invoking a method on the object, you need to add the object to the tracked object collection when the object was first created. If this object is part of a collection, you should also track the parent collection.
+         */
+        track(): Word.ShapeTextWrap;
+        /**
+         * Release the memory associated with this object, if it has previously been tracked. This call is shorthand for {@link https://learn.microsoft.com/javascript/api/office/officeextension.clientrequestcontext#office-officeextension-clientrequestcontext-trackedobjects-member | context.trackedObjects.remove(thisObject)}. Having many tracked objects slows down the host application, so please remember to free any objects you add, once you're done using them. You'll need to call `context.sync()` before the memory release takes effect.
+         */
+        untrack(): Word.ShapeTextWrap;
+        /**
+         * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that's passed to it.)
+         * Whereas the original `Word.ShapeTextWrap` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `Word.Interfaces.ShapeTextWrapData`) that contains shallow copies of any loaded child properties from the original object.
+         */
+        toJSON(): Word.Interfaces.ShapeTextWrapData;
     }
     /**
      * ChangeTracking mode.
@@ -99629,6 +101103,1571 @@ declare namespace Word {
          */
         createNew = "CreateNew",
     }
+    /**
+     * Represents the shape type.
+     *
+     * @remarks
+     * [Api set: WordApiDesktop 1.2]
+     */
+    enum ShapeType {
+        /**
+         * Unsupported shape type.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        unsupported = "Unsupported",
+        /**
+         * Text box shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        textBox = "TextBox",
+        /**
+         * Geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        geometricShape = "GeometricShape",
+        /**
+         * Group shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        group = "Group",
+        /**
+         * Picture shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        picture = "Picture",
+        /**
+         * Canvas shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        canvas = "Canvas",
+    }
+    /**
+     * Represents what the horizontal position of a shape is relative to.
+                For more information about margins, see {@link https://support.microsoft.com/office/c95c1ea1-70b1-4dde-a1da-f5aa2042c829 | Change the margins in your Word document}.
+     *
+     * @remarks
+     * [Api set: WordApiDesktop 1.2]
+     */
+    enum RelativeHorizontalPosition {
+        /**
+         * Relative to margin.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        margin = "Margin",
+        /**
+         * Relative to page.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        page = "Page",
+        /**
+         * Relative to column.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        column = "Column",
+        /**
+         * Relative to character.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        character = "Character",
+        /**
+         * Relative to left margin.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        leftMargin = "LeftMargin",
+        /**
+         * Relative to right margin.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        rightMargin = "RightMargin",
+        /**
+         * Relative to inside margin.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        insideMargin = "InsideMargin",
+        /**
+         * Relative to outside margin.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        outsideMargin = "OutsideMargin",
+    }
+    /**
+     * Represents what the vertical position of a shape is relative to.
+                For more information about margins, see {@link https://support.microsoft.com/office/c95c1ea1-70b1-4dde-a1da-f5aa2042c829 | Change the margins in your Word document}.
+     *
+     * @remarks
+     * [Api set: WordApiDesktop 1.2]
+     */
+    enum RelativeVerticalPosition {
+        /**
+         * Relative to margin.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        margin = "Margin",
+        /**
+         * Relative to page.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        page = "Page",
+        /**
+         * Relative to paragraph.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        paragraph = "Paragraph",
+        /**
+         * Relative to line.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        line = "Line",
+        /**
+         * Relative to top margin.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        topMargin = "TopMargin",
+        /**
+         * Relative to bottom margin.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        bottomMargin = "BottomMargin",
+        /**
+         * Relative to inside margin.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        insideMargin = "InsideMargin",
+        /**
+         * Relative to outside margin.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        outsideMargin = "OutsideMargin",
+    }
+    /**
+     * Represents what the horizontal or vertical size of a shape is relative to.
+                For more information about margins, see {@link https://support.microsoft.com/office/c95c1ea1-70b1-4dde-a1da-f5aa2042c829 | Change the margins in your Word document}.
+     *
+     * @remarks
+     * [Api set: WordApiDesktop 1.2]
+     */
+    enum RelativeSize {
+        /**
+         * Relative to margin.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        margin = "Margin",
+        /**
+         * Relative to page.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        page = "Page",
+        /**
+         * Relative to top margin.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        topMargin = "TopMargin",
+        /**
+         * Relative to bottom margin.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        bottomMargin = "BottomMargin",
+        /**
+         * Relative to inside margin.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        insideMargin = "InsideMargin",
+        /**
+         * Relative to outside margin.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        outsideMargin = "OutsideMargin",
+    }
+    /**
+     * Specifies the shape type for a `GeometricShape` object.
+     *
+     * @remarks
+     * [Api set: WordApiDesktop 1.2]
+     */
+    enum GeometricShapeType {
+        /**
+         * Line inverse geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        lineInverse = "LineInverse",
+        /**
+         * Triangle geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        triangle = "Triangle",
+        /**
+         * Right triangle geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        rightTriangle = "RightTriangle",
+        /**
+         * Rectangle geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        rectangle = "Rectangle",
+        /**
+         * Diamond geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        diamond = "Diamond",
+        /**
+         * Parallelogram geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        parallelogram = "Parallelogram",
+        /**
+         * Trapezoid geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        trapezoid = "Trapezoid",
+        /**
+         * Non-isosceles trapezoid geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        nonIsoscelesTrapezoid = "NonIsoscelesTrapezoid",
+        /**
+         * Pentagon geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        pentagon = "Pentagon",
+        /**
+         * Hexagon geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        hexagon = "Hexagon",
+        /**
+         * Heptagon geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        heptagon = "Heptagon",
+        /**
+         * Octagon geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        octagon = "Octagon",
+        /**
+         * Decagon geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        decagon = "Decagon",
+        /**
+         * Dodecagon geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        dodecagon = "Dodecagon",
+        /**
+         * Star 4-point geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        star4 = "Star4",
+        /**
+         * Star 5-point geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        star5 = "Star5",
+        /**
+         * Star 6-point geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        star6 = "Star6",
+        /**
+         * Star 7-point geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        star7 = "Star7",
+        /**
+         * Star 8-point geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        star8 = "Star8",
+        /**
+         * Star 10-point geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        star10 = "Star10",
+        /**
+         * Star 12-point geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        star12 = "Star12",
+        /**
+         * Star 16-point geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        star16 = "Star16",
+        /**
+         * Star 24-point geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        star24 = "Star24",
+        /**
+         * Star 32-point geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        star32 = "Star32",
+        /**
+         * Round rectangle geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        roundRectangle = "RoundRectangle",
+        /**
+         * Round one rectangle geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        round1Rectangle = "Round1Rectangle",
+        /**
+         * Round two same rectangle geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        round2SameRectangle = "Round2SameRectangle",
+        /**
+         * Round two diagonal rectangle geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        round2DiagonalRectangle = "Round2DiagonalRectangle",
+        /**
+         * Snip round rectangle geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        snipRoundRectangle = "SnipRoundRectangle",
+        /**
+         * Snip one rectangle geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        snip1Rectangle = "Snip1Rectangle",
+        /**
+         * Snip two same rectangle geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        snip2SameRectangle = "Snip2SameRectangle",
+        /**
+         * Snip two diagonal rectangle geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        snip2DiagonalRectangle = "Snip2DiagonalRectangle",
+        /**
+         * Plaque geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        plaque = "Plaque",
+        /**
+         * Ellipse geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        ellipse = "Ellipse",
+        /**
+         * Teardrop geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        teardrop = "Teardrop",
+        /**
+         * Home plate geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        homePlate = "HomePlate",
+        /**
+         * Chevron geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        chevron = "Chevron",
+        /**
+         * Pie wedge geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        pieWedge = "PieWedge",
+        /**
+         * Pie geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        pie = "Pie",
+        /**
+         * Block arc geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        blockArc = "BlockArc",
+        /**
+         * Donut geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        donut = "Donut",
+        /**
+         * No smoking geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        noSmoking = "NoSmoking",
+        /**
+         * Right arrow geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        rightArrow = "RightArrow",
+        /**
+         * Left arrow geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        leftArrow = "LeftArrow",
+        /**
+         * Up arrow geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        upArrow = "UpArrow",
+        /**
+         * Down arrow geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        downArrow = "DownArrow",
+        /**
+         * Striped right arrow geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        stripedRightArrow = "StripedRightArrow",
+        /**
+         * Notched right arrow geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        notchedRightArrow = "NotchedRightArrow",
+        /**
+         * Bent up arrow geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        bentUpArrow = "BentUpArrow",
+        /**
+         * Left-right arrow geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        leftRightArrow = "LeftRightArrow",
+        /**
+         * Up-down arrow geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        upDownArrow = "UpDownArrow",
+        /**
+         * Left-up arrow geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        leftUpArrow = "LeftUpArrow",
+        /**
+         * Left-right-up arrow geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        leftRightUpArrow = "LeftRightUpArrow",
+        /**
+         * Quad arrow geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        quadArrow = "QuadArrow",
+        /**
+         * Left arrow callout geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        leftArrowCallout = "LeftArrowCallout",
+        /**
+         * Right arrow callout geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        rightArrowCallout = "RightArrowCallout",
+        /**
+         * Up arrow callout geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        upArrowCallout = "UpArrowCallout",
+        /**
+         * Down arrow callout geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        downArrowCallout = "DownArrowCallout",
+        /**
+         * Left-right arrow callout geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        leftRightArrowCallout = "LeftRightArrowCallout",
+        /**
+         * Up-down arrow callout geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        upDownArrowCallout = "UpDownArrowCallout",
+        /**
+         * Quad arrow callout geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        quadArrowCallout = "QuadArrowCallout",
+        /**
+         * Bent arrow geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        bentArrow = "BentArrow",
+        /**
+         * U-turn arrow geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        uturnArrow = "UturnArrow",
+        /**
+         * Circular arrow geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        circularArrow = "CircularArrow",
+        /**
+         * Left circular arrow geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        leftCircularArrow = "LeftCircularArrow",
+        /**
+         * Left-right circular arrow geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        leftRightCircularArrow = "LeftRightCircularArrow",
+        /**
+         * Curved right arrow geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        curvedRightArrow = "CurvedRightArrow",
+        /**
+         * Curved left arrow geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        curvedLeftArrow = "CurvedLeftArrow",
+        /**
+         * Curved up arrow geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        curvedUpArrow = "CurvedUpArrow",
+        /**
+         * Curved down arrow geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        curvedDownArrow = "CurvedDownArrow",
+        /**
+         * Swoosh arrow geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        swooshArrow = "SwooshArrow",
+        /**
+         * Cube geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        cube = "Cube",
+        /**
+         * Can geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        can = "Can",
+        /**
+         * Lightning bolt geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        lightningBolt = "LightningBolt",
+        /**
+         * Heart geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        heart = "Heart",
+        /**
+         * Sun geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        sun = "Sun",
+        /**
+         * Moon geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        moon = "Moon",
+        /**
+         * Smiley face geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        smileyFace = "SmileyFace",
+        /**
+         * Irregular seal 1 geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        irregularSeal1 = "IrregularSeal1",
+        /**
+         * Irregular seal 2 geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        irregularSeal2 = "IrregularSeal2",
+        /**
+         * Folded corner geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        foldedCorner = "FoldedCorner",
+        /**
+         * Bevel geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        bevel = "Bevel",
+        /**
+         * Frame geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        frame = "Frame",
+        /**
+         * Half frame geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        halfFrame = "HalfFrame",
+        /**
+         * Corner geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        corner = "Corner",
+        /**
+         * Diagonal stripe geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        diagonalStripe = "DiagonalStripe",
+        /**
+         * Chord geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        chord = "Chord",
+        /**
+         * Arc geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        arc = "Arc",
+        /**
+         * Left bracket geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        leftBracket = "LeftBracket",
+        /**
+         * Right bracket geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        rightBracket = "RightBracket",
+        /**
+         * Left brace geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        leftBrace = "LeftBrace",
+        /**
+         * Right brace geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        rightBrace = "RightBrace",
+        /**
+         * Bracket pair geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        bracketPair = "BracketPair",
+        /**
+         * Brace pair geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        bracePair = "BracePair",
+        /**
+         * Callout 1 geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        callout1 = "Callout1",
+        /**
+         * Callout 2 geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        callout2 = "Callout2",
+        /**
+         * Callout 3 geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        callout3 = "Callout3",
+        /**
+         * Accent callout 1 geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        accentCallout1 = "AccentCallout1",
+        /**
+         * Accent callout 2 geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        accentCallout2 = "AccentCallout2",
+        /**
+         * Accent callout 3 geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        accentCallout3 = "AccentCallout3",
+        /**
+         * Border callout 1 geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        borderCallout1 = "BorderCallout1",
+        /**
+         * Border callout 2 geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        borderCallout2 = "BorderCallout2",
+        /**
+         * Border callout 3 geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        borderCallout3 = "BorderCallout3",
+        /**
+         * Accent border callout 1 geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        accentBorderCallout1 = "AccentBorderCallout1",
+        /**
+         * Accent border callout 2 geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        accentBorderCallout2 = "AccentBorderCallout2",
+        /**
+         * Accent border callout 3 geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        accentBorderCallout3 = "AccentBorderCallout3",
+        /**
+         * Wedge rectangle callout geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        wedgeRectCallout = "WedgeRectCallout",
+        /**
+         * Wedge rounded rectangle callout geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        wedgeRRectCallout = "WedgeRRectCallout",
+        /**
+         * Wedge ellipse callout geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        wedgeEllipseCallout = "WedgeEllipseCallout",
+        /**
+         * Cloud callout geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        cloudCallout = "CloudCallout",
+        /**
+         * Cloud geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        cloud = "Cloud",
+        /**
+         * Ribbon geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        ribbon = "Ribbon",
+        /**
+         * Ribbon 2 geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        ribbon2 = "Ribbon2",
+        /**
+         * Ellipse ribbon geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        ellipseRibbon = "EllipseRibbon",
+        /**
+         * Ellipse ribbon 2 geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        ellipseRibbon2 = "EllipseRibbon2",
+        /**
+         * Left-right ribbon geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        leftRightRibbon = "LeftRightRibbon",
+        /**
+         * Vertical scroll geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        verticalScroll = "VerticalScroll",
+        /**
+         * Horizontal scroll geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        horizontalScroll = "HorizontalScroll",
+        /**
+         * Wave geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        wave = "Wave",
+        /**
+         * Double wave geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        doubleWave = "DoubleWave",
+        /**
+         * Plus geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        plus = "Plus",
+        /**
+         * Flow chart process geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        flowChartProcess = "FlowChartProcess",
+        /**
+         * Flow chart decision geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        flowChartDecision = "FlowChartDecision",
+        /**
+         * Flow chart input-output geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        flowChartInputOutput = "FlowChartInputOutput",
+        /**
+         * Flow chart predefined process geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        flowChartPredefinedProcess = "FlowChartPredefinedProcess",
+        /**
+         * Flow chart internal storage geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        flowChartInternalStorage = "FlowChartInternalStorage",
+        /**
+         * Flow chart document geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        flowChartDocument = "FlowChartDocument",
+        /**
+         * Flow chart multidocument geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        flowChartMultidocument = "FlowChartMultidocument",
+        /**
+         * Flow chart terminator geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        flowChartTerminator = "FlowChartTerminator",
+        /**
+         * Flow chart preparation geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        flowChartPreparation = "FlowChartPreparation",
+        /**
+         * Flow chart manual input geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        flowChartManualInput = "FlowChartManualInput",
+        /**
+         * Flow chart manual operation geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        flowChartManualOperation = "FlowChartManualOperation",
+        /**
+         * Flow chart connector geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        flowChartConnector = "FlowChartConnector",
+        /**
+         * Flow chart punched card geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        flowChartPunchedCard = "FlowChartPunchedCard",
+        /**
+         * Flow chart punched tape geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        flowChartPunchedTape = "FlowChartPunchedTape",
+        /**
+         * Flow chart summing junction geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        flowChartSummingJunction = "FlowChartSummingJunction",
+        /**
+         * Flow chart OR geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        flowChartOr = "FlowChartOr",
+        /**
+         * Flow chart collate geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        flowChartCollate = "FlowChartCollate",
+        /**
+         * Flow chart sort geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        flowChartSort = "FlowChartSort",
+        /**
+         * Flow chart extract geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        flowChartExtract = "FlowChartExtract",
+        /**
+         * Flow chart merge geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        flowChartMerge = "FlowChartMerge",
+        /**
+         * Flow chart offline storage geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        flowChartOfflineStorage = "FlowChartOfflineStorage",
+        /**
+         * Flow chart online storage geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        flowChartOnlineStorage = "FlowChartOnlineStorage",
+        /**
+         * Flow chart magnetic tape geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        flowChartMagneticTape = "FlowChartMagneticTape",
+        /**
+         * Flow chart magnetic disk geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        flowChartMagneticDisk = "FlowChartMagneticDisk",
+        /**
+         * Flow chart magnetic drum geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        flowChartMagneticDrum = "FlowChartMagneticDrum",
+        /**
+         * Flow chart display geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        flowChartDisplay = "FlowChartDisplay",
+        /**
+         * Flow chart delay geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        flowChartDelay = "FlowChartDelay",
+        /**
+         * Flow chart alternate process geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        flowChartAlternateProcess = "FlowChartAlternateProcess",
+        /**
+         * Flow chart off-page connector geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        flowChartOffpageConnector = "FlowChartOffpageConnector",
+        /**
+         * Action button blank geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        actionButtonBlank = "ActionButtonBlank",
+        /**
+         * Action button home geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        actionButtonHome = "ActionButtonHome",
+        /**
+         * Action button help geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        actionButtonHelp = "ActionButtonHelp",
+        /**
+         * Action button information geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        actionButtonInformation = "ActionButtonInformation",
+        /**
+         * Action button forward next geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        actionButtonForwardNext = "ActionButtonForwardNext",
+        /**
+         * Action button back previous geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        actionButtonBackPrevious = "ActionButtonBackPrevious",
+        /**
+         * Action button end geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        actionButtonEnd = "ActionButtonEnd",
+        /**
+         * Action button beginning geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        actionButtonBeginning = "ActionButtonBeginning",
+        /**
+         * Action button return geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        actionButtonReturn = "ActionButtonReturn",
+        /**
+         * Action button document geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        actionButtonDocument = "ActionButtonDocument",
+        /**
+         * Action button sound geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        actionButtonSound = "ActionButtonSound",
+        /**
+         * Action button movie geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        actionButtonMovie = "ActionButtonMovie",
+        /**
+         * Gear 6 geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        gear6 = "Gear6",
+        /**
+         * Gear 9 geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        gear9 = "Gear9",
+        /**
+         * Funnel geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        funnel = "Funnel",
+        /**
+         * Math plus geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        mathPlus = "MathPlus",
+        /**
+         * Math minus geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        mathMinus = "MathMinus",
+        /**
+         * Math multiply geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        mathMultiply = "MathMultiply",
+        /**
+         * Math divide geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        mathDivide = "MathDivide",
+        /**
+         * Math equal geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        mathEqual = "MathEqual",
+        /**
+         * Math not equal geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        mathNotEqual = "MathNotEqual",
+        /**
+         * Corner tabs geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        cornerTabs = "CornerTabs",
+        /**
+         * Square tabs geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        squareTabs = "SquareTabs",
+        /**
+         * Plaque tabs geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        plaqueTabs = "PlaqueTabs",
+        /**
+         * Chart X geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        chartX = "ChartX",
+        /**
+         * Chart star geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        chartStar = "ChartStar",
+        /**
+         * Chart plus geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        chartPlus = "ChartPlus",
+    }
+    /**
+     * Specifies a shape's fill type.
+     *
+     * @remarks
+     * [Api set: WordApiDesktop 1.2]
+     */
+    enum ShapeFillType {
+        /**
+         * No fill.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        noFill = "NoFill",
+        /**
+         * Solid fill.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        solid = "Solid",
+        /**
+         * Gradient fill.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        gradient = "Gradient",
+        /**
+         * Pattern fill.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        pattern = "Pattern",
+        /**
+         * Picture fill.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        picture = "Picture",
+        /**
+         * Texture fill.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        texture = "Texture",
+        /**
+         * Mixed fill.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        mixed = "Mixed",
+    }
+    /**
+     * Specifies the vertical alignment for the text frame in a shape.
+     *
+     * @remarks
+     * [Api set: WordApiDesktop 1.2]
+     */
+    enum ShapeTextVerticalAlignment {
+        /**
+         * Anchor the text at the top of the bounding rectangle.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        top = "Top",
+        /**
+         * Anchor the text at the middle of the bounding rectangle.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        middle = "Middle",
+        /**
+         * Anchor the text at the bottom of the bounding rectangle.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        bottom = "Bottom",
+    }
+    /**
+     * Specifies the orientation for the text frame in a shape.
+     *
+     * @remarks
+     * [Api set: WordApiDesktop 1.2]
+     */
+    enum ShapeTextOrientation {
+        /**
+         * No orientation, such as in a new geometric shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        none = "None",
+        /**
+         * Horizontal text.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        horizontal = "Horizontal",
+        /**
+         * A special version of vertical text, where some fonts are displayed as if rotated.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        eastAsianVertical = "EastAsianVertical",
+        /**
+         * Determines if all of the text is vertical orientation (each line is 270 degrees rotated clockwise).
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        vertical270 = "Vertical270",
+        /**
+         * Determines if all of the text is vertical orientation (each line is 90 degrees rotated clockwise).
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        vertical = "Vertical",
+        /**
+         * A special version of vertical text, where some fonts are displayed as if rotated.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        eastAsianHorizontalRotated = "EastAsianHorizontalRotated",
+        /**
+         * A combination of automatic orientation is used.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        mixed = "Mixed",
+    }
+    /**
+     * Determines the type of automatic sizing allowed.
+     *
+     * @remarks
+     * [Api set: WordApiDesktop 1.2]
+     */
+    enum ShapeAutoSize {
+        /**
+         * No autosizing.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        none = "None",
+        /**
+         * The text is adjusted to fit the shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        textToFitShape = "TextToFitShape",
+        /**
+         * The shape is adjusted to fit the text.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        shapeToFitText = "ShapeToFitText",
+        /**
+         * A combination of automatic sizing schemes are used.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        mixed = "Mixed",
+    }
+    /**
+     * Specifies how to wrap document text around a shape. For more details, see the "Text Wrapping" tab of {@link https://support.microsoft.com/office/a0f53857-b501-46c6-ba8b-68ba51e0e3cc | Layout options}.
+     *
+     * @remarks
+     * [Api set: WordApiDesktop 1.2]
+     */
+    enum ShapeTextWrapType {
+        /**
+         * Places the shape in line with text.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        inline = "Inline",
+        /**
+         * Wraps text squarely around the shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        square = "Square",
+        /**
+         * Wraps text close to the shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        tight = "Tight",
+        /**
+         * Wraps text around and through the shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        through = "Through",
+        /**
+         * Places text above and below the shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        topBottom = "TopBottom",
+        /**
+         * Places shape behind text.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        behind = "Behind",
+        /**
+         * Places shape in front of text.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        front = "Front",
+    }
+    /**
+     * Specifies whether the document text should wrap on both sides of the specified shape, on either the left or right side only, or on the side of the shape that's farther from the respective page margin.
+     *
+     * @remarks
+     * [Api set: WordApiDesktop 1.2]
+     */
+    enum ShapeTextWrapSide {
+        /**
+         * Has no wrap side property, such as those for inline shapes.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        none = "None",
+        /**
+         * Both left and right sides of the shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        both = "Both",
+        /**
+         * Left side of the shape only.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        left = "Left",
+        /**
+         * Right side of the shape only.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        right = "Right",
+        /**
+         * Side of the shape that's farther from the respective page margin.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        largest = "Largest",
+    }
+    /**
+     * Specifies the scale size type of a shape.
+     *
+     * @remarks
+     * [Api set: WordApiDesktop 1.2]
+     */
+    enum ShapeScaleType {
+        /**
+         * Scale from current size of the shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        currentSize = "CurrentSize",
+        /**
+         * Scale from original size of the shape. It only works for pictures.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        originalSize = "OriginalSize",
+    }
+    /**
+     * Specifies which part of the shape retains its position when the shape is scaled.
+     *
+     * @remarks
+     * [Api set: WordApiDesktop 1.2]
+     */
+    enum ShapeScaleFrom {
+        /**
+         * Scale from the top left corner of the shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        scaleFromTopLeft = "ScaleFromTopLeft",
+        /**
+         * Scale from the center of the shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        scaleFromMiddle = "ScaleFromMiddle",
+        /**
+         * Scale from the bottom right corner of the shape.
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        scaleFromBottomRight = "ScaleFromBottomRight",
+    }
     enum ErrorCodes {
         accessDenied = "AccessDenied",
         generalException = "GeneralException",
@@ -100412,6 +103451,18 @@ declare namespace Word {
         interface NoteItemCollectionUpdateData {
             items?: Word.Interfaces.NoteItemData[];
         }
+        /** An interface for updating data on the `PageCollection` object, for use in `pageCollection.set({ ... })`. */
+        interface PageCollectionUpdateData {
+            items?: Word.Interfaces.PageData[];
+        }
+        /** An interface for updating data on the `PaneCollection` object, for use in `paneCollection.set({ ... })`. */
+        interface PaneCollectionUpdateData {
+            items?: Word.Interfaces.PaneData[];
+        }
+        /** An interface for updating data on the `WindowCollection` object, for use in `windowCollection.set({ ... })`. */
+        interface WindowCollectionUpdateData {
+            items?: Word.Interfaces.WindowData[];
+        }
         /** An interface for updating data on the `Paragraph` object, for use in `paragraph.set({ ... })`. */
         interface ParagraphUpdateData {
             /**
@@ -101149,6 +104200,357 @@ declare namespace Word {
         interface TrackedChangeCollectionUpdateData {
             items?: Word.Interfaces.TrackedChangeData[];
         }
+        /** An interface for updating data on the `Shape` object, for use in `shape.set({ ... })`. */
+        interface ShapeUpdateData {
+            /**
+             * Represents the body object of the shape. Only applies to text boxes and geometric shapes.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            body?: Word.Interfaces.BodyUpdateData;
+            /**
+             * Gets the canvas associated with the shape. An object with its `isNullObject` property set to `true` will be returned if the shape type isn't "Canvas". For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            canvas?: Word.Interfaces.CanvasUpdateData;
+            /**
+             * Returns the fill formatting of the shape.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            fill?: Word.Interfaces.ShapeFillUpdateData;
+            /**
+             * Gets the top-level parent canvas shape of this child shape. It will be null if it isn't a child shape of a canvas.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            parentCanvas?: Word.Interfaces.ShapeUpdateData;
+            /**
+             * Gets the top-level parent group shape of this child shape. It will be null if it isn't a child shape of a group.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            parentGroup?: Word.Interfaces.ShapeUpdateData;
+            /**
+             * Gets the shape group associated with the shape. An object with its `isNullObject` property set to `true` will be returned if the shape type isn't "GroupShape". For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            shapeGroup?: Word.Interfaces.ShapeGroupUpdateData;
+            /**
+             * Gets the text frame object of the shape.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            textFrame?: Word.Interfaces.TextFrameUpdateData;
+            /**
+             * Returns the text wrap formatting of the shape.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            textWrap?: Word.Interfaces.ShapeTextWrapUpdateData;
+            /**
+             * Specifies whether a given shape can overlap other shapes.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            allowOverlap?: boolean;
+            /**
+             * Specifies a string that represents the alternative text associated with the shape.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            altTextDescription?: string;
+            /**
+             * The geometric shape type of the shape. It will be null if isn't a geometric shape.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            geometricShapeType?: Word.GeometricShapeType | "LineInverse" | "Triangle" | "RightTriangle" | "Rectangle" | "Diamond" | "Parallelogram" | "Trapezoid" | "NonIsoscelesTrapezoid" | "Pentagon" | "Hexagon" | "Heptagon" | "Octagon" | "Decagon" | "Dodecagon" | "Star4" | "Star5" | "Star6" | "Star7" | "Star8" | "Star10" | "Star12" | "Star16" | "Star24" | "Star32" | "RoundRectangle" | "Round1Rectangle" | "Round2SameRectangle" | "Round2DiagonalRectangle" | "SnipRoundRectangle" | "Snip1Rectangle" | "Snip2SameRectangle" | "Snip2DiagonalRectangle" | "Plaque" | "Ellipse" | "Teardrop" | "HomePlate" | "Chevron" | "PieWedge" | "Pie" | "BlockArc" | "Donut" | "NoSmoking" | "RightArrow" | "LeftArrow" | "UpArrow" | "DownArrow" | "StripedRightArrow" | "NotchedRightArrow" | "BentUpArrow" | "LeftRightArrow" | "UpDownArrow" | "LeftUpArrow" | "LeftRightUpArrow" | "QuadArrow" | "LeftArrowCallout" | "RightArrowCallout" | "UpArrowCallout" | "DownArrowCallout" | "LeftRightArrowCallout" | "UpDownArrowCallout" | "QuadArrowCallout" | "BentArrow" | "UturnArrow" | "CircularArrow" | "LeftCircularArrow" | "LeftRightCircularArrow" | "CurvedRightArrow" | "CurvedLeftArrow" | "CurvedUpArrow" | "CurvedDownArrow" | "SwooshArrow" | "Cube" | "Can" | "LightningBolt" | "Heart" | "Sun" | "Moon" | "SmileyFace" | "IrregularSeal1" | "IrregularSeal2" | "FoldedCorner" | "Bevel" | "Frame" | "HalfFrame" | "Corner" | "DiagonalStripe" | "Chord" | "Arc" | "LeftBracket" | "RightBracket" | "LeftBrace" | "RightBrace" | "BracketPair" | "BracePair" | "Callout1" | "Callout2" | "Callout3" | "AccentCallout1" | "AccentCallout2" | "AccentCallout3" | "BorderCallout1" | "BorderCallout2" | "BorderCallout3" | "AccentBorderCallout1" | "AccentBorderCallout2" | "AccentBorderCallout3" | "WedgeRectCallout" | "WedgeRRectCallout" | "WedgeEllipseCallout" | "CloudCallout" | "Cloud" | "Ribbon" | "Ribbon2" | "EllipseRibbon" | "EllipseRibbon2" | "LeftRightRibbon" | "VerticalScroll" | "HorizontalScroll" | "Wave" | "DoubleWave" | "Plus" | "FlowChartProcess" | "FlowChartDecision" | "FlowChartInputOutput" | "FlowChartPredefinedProcess" | "FlowChartInternalStorage" | "FlowChartDocument" | "FlowChartMultidocument" | "FlowChartTerminator" | "FlowChartPreparation" | "FlowChartManualInput" | "FlowChartManualOperation" | "FlowChartConnector" | "FlowChartPunchedCard" | "FlowChartPunchedTape" | "FlowChartSummingJunction" | "FlowChartOr" | "FlowChartCollate" | "FlowChartSort" | "FlowChartExtract" | "FlowChartMerge" | "FlowChartOfflineStorage" | "FlowChartOnlineStorage" | "FlowChartMagneticTape" | "FlowChartMagneticDisk" | "FlowChartMagneticDrum" | "FlowChartDisplay" | "FlowChartDelay" | "FlowChartAlternateProcess" | "FlowChartOffpageConnector" | "ActionButtonBlank" | "ActionButtonHome" | "ActionButtonHelp" | "ActionButtonInformation" | "ActionButtonForwardNext" | "ActionButtonBackPrevious" | "ActionButtonEnd" | "ActionButtonBeginning" | "ActionButtonReturn" | "ActionButtonDocument" | "ActionButtonSound" | "ActionButtonMovie" | "Gear6" | "Gear9" | "Funnel" | "MathPlus" | "MathMinus" | "MathMultiply" | "MathDivide" | "MathEqual" | "MathNotEqual" | "CornerTabs" | "SquareTabs" | "PlaqueTabs" | "ChartX" | "ChartStar" | "ChartPlus";
+            /**
+             * The height, in points, of the shape.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            height?: number;
+            /**
+             * The percentage of shape height to vertical relative size, see {@link Word.RelativeSize}. For an inline or child shape, it can't be set.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            heightRelative?: number;
+            /**
+             * The distance, in points, from the left side of the shape to the horizontal relative position, see {@link Word.RelativeHorizontalPosition}. For an inline shape, it will return 0 and can't be set. For a child shape in a canvas or group, it's relative to the top left corner.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            left?: number;
+            /**
+             * The relative left position as a percentage from the left side of the shape to the horizontal relative position, see {@link Word.RelativeHorizontalPosition}. For an inline or child shape, it will return 0 and can't be set.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            leftRelative?: number;
+            /**
+             * Specifies if the aspect ratio of this shape is locked.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            lockAspectRatio?: boolean;
+            /**
+             * The name of the shape.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            name?: string;
+            /**
+             * The relative horizontal position of the shape. For an inline shape, it can't be set. For details, see {@link Word.RelativeHorizontalPosition}.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            relativeHorizontalPosition?: Word.RelativeHorizontalPosition | "Margin" | "Page" | "Column" | "Character" | "LeftMargin" | "RightMargin" | "InsideMargin" | "OutsideMargin";
+            /**
+             * The relative horizontal size of the shape. For an inline or child shape, it can't be set. For details, see {@link Word.RelativeHorizontalPosition}.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            relativeHorizontalSize?: Word.RelativeSize | "Margin" | "Page" | "TopMargin" | "BottomMargin" | "InsideMargin" | "OutsideMargin";
+            /**
+             * The relative vertical position of the shape. For an inline shape, it can't be set. For details, See {@link Word.RelativeVerticalPosition}.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            relativeVerticalPosition?: Word.RelativeVerticalPosition | "Margin" | "Page" | "Paragraph" | "Line" | "TopMargin" | "BottomMargin" | "InsideMargin" | "OutsideMargin";
+            /**
+             * The relative vertical size of the shape. For an inline or child shape, it can't be set. For details, see {@link Word.RelativeHorizontalPosition}.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            relativeVerticalSize?: Word.RelativeSize | "Margin" | "Page" | "TopMargin" | "BottomMargin" | "InsideMargin" | "OutsideMargin";
+            /**
+             * Specifies the rotation, in degrees, of the shape. Not applicable to Canvas shape.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            rotation?: number;
+            /**
+             * The distance, in points, from the top edge of the shape to the vertical relative position, See {@link Word.RelativeVerticalPosition}. For an inline shape, it will return 0 and can't be set. For a child shape in a canvas or group, it's relative to the top left corner.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            top?: number;
+            /**
+             * The relative top position as a percentage from the top edge of the shape to the vertical relative position, see {@link Word.RelativeVerticalPosition}. For an inline or child shape, it will return 0 and can't be set.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            topRelative?: number;
+            /**
+             * Specifies if the shape is visible. Not applicable to inline shapes.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            visible?: boolean;
+            /**
+             * The width, in points, of the shape.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            width?: number;
+            /**
+             * The percentage of shape width to horizontal relative size, see {@link Word.RelativeSize}. For an inline or child shape, it can't be set.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            widthRelative?: number;
+        }
+        /** An interface for updating data on the `ShapeGroup` object, for use in `shapeGroup.set({ ... })`. */
+        interface ShapeGroupUpdateData {
+            /**
+            * Gets the Shape object associated with the group.
+            *
+            * @remarks
+            * [Api set: WordApiDesktop 1.2]
+            */
+            shape?: Word.Interfaces.ShapeUpdateData;
+        }
+        /** An interface for updating data on the `Canvas` object, for use in `canvas.set({ ... })`. */
+        interface CanvasUpdateData {
+            /**
+             * Gets the Shape object associated with the canvas.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            shape?: Word.Interfaces.ShapeUpdateData;
+        }
+        /** An interface for updating data on the `ShapeCollection` object, for use in `shapeCollection.set({ ... })`. */
+        interface ShapeCollectionUpdateData {
+            items?: Word.Interfaces.ShapeData[];
+        }
+        /** An interface for updating data on the `ShapeFill` object, for use in `shapeFill.set({ ... })`. */
+        interface ShapeFillUpdateData {
+            /**
+             * Specifies the shape fill background color. You can provide the value in the '#RRGGBB' format or the color name.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            backgroundColor?: string;
+            /**
+             * Specifies the shape fill foreground color. You can provide the value in the '#RRGGBB' format or the color name.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            foregroundColor?: string;
+            /**
+             * Specifies the transparency percentage of the fill as a value from 0.0 (opaque) through 1.0 (clear). Returns `null` if the shape type does not support transparency or the shape fill has inconsistent transparency, such as with a gradient fill type.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            transparency?: number;
+        }
+        /** An interface for updating data on the `TextFrame` object, for use in `textFrame.set({ ... })`. */
+        interface TextFrameUpdateData {
+            /**
+             * The automatic sizing settings for the text frame. A text frame can be set to automatically fit the text to the text frame, to automatically fit the text frame to the text, or not perform any automatic sizing.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            autoSizeSetting?: Word.ShapeAutoSize | "None" | "TextToFitShape" | "ShapeToFitText" | "Mixed";
+            /**
+             * Represents the bottom margin, in points, of the text frame.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            bottomMargin?: number;
+            /**
+             * Represents the left margin, in points, of the text frame.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            leftMargin?: number;
+            /**
+             * Returns True if text in the text frame shouldn't rotate when the shape is rotated.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            noTextRotation?: boolean;
+            /**
+             * Represents the angle to which the text is oriented for the text frame. See `Word.ShapeTextOrientation` for details.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            orientation?: Word.ShapeTextOrientation | "None" | "Horizontal" | "EastAsianVertical" | "Vertical270" | "Vertical" | "EastAsianHorizontalRotated" | "Mixed";
+            /**
+             * Represents the right margin, in points, of the text frame.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            rightMargin?: number;
+            /**
+             * Represents the top margin, in points, of the text frame.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            topMargin?: number;
+            /**
+             * Represents the vertical alignment of the text frame. See `Word.ShapeTextVerticalAlignment` for details.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            verticalAlignment?: Word.ShapeTextVerticalAlignment | "Top" | "Middle" | "Bottom";
+            /**
+             * Determines whether lines break automatically to fit text inside the shape.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            wordWrap?: boolean;
+        }
+        /** An interface for updating data on the `ShapeTextWrap` object, for use in `shapeTextWrap.set({ ... })`. */
+        interface ShapeTextWrapUpdateData {
+            /**
+             * Specifies the distance (in points) between the document text and the bottom edge of the text-free area surrounding the specified shape.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            bottomDistance?: number;
+            /**
+             * Specifies the distance (in points) between the document text and the left edge of the text-free area surrounding the specified shape.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            leftDistance?: number;
+            /**
+             * Specifies the distance (in points) between the document text and the right edge of the text-free area surrounding the specified shape.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            rightDistance?: number;
+            /**
+             * Specifies whether the document text should wrap on both sides of the specified shape, on either the left or right side only, or on the side of the shape that's farthest from the page margin.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            side?: Word.ShapeTextWrapSide | "None" | "Both" | "Left" | "Right" | "Largest";
+            /**
+             * Specifies the distance (in points) between the document text and the top edge of the text-free area surrounding the specified shape.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            topDistance?: number;
+            /**
+             * Specifies the text wrap type around the shape. See `Word.ShapeTextWrapType` for details.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            type?: Word.ShapeTextWrapType | "Inline" | "Square" | "Tight" | "Through" | "TopBottom" | "Behind" | "Front";
+        }
         /** An interface describing the data returned by calling `critiqueAnnotation.toJSON()`. */
         interface CritiqueAnnotationData {
             /**
@@ -101226,6 +104628,13 @@ declare namespace Word {
              * Important: Paragraphs in tables aren't returned for requirement sets 1.1 and 1.2. From requirement set 1.3, paragraphs in tables are also returned.
              */
             paragraphs?: Word.Interfaces.ParagraphData[];
+            /**
+             * Gets the collection of shape objects in the body, including both inline and floating shapes. Currently, only the following shapes are supported: text boxes, geometric shapes, groups, pictures, and canvases.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            shapes?: Word.Interfaces.ShapeData[];
             /**
              * Gets the collection of table objects in the body.
              *
@@ -101746,47 +105155,61 @@ declare namespace Word {
         /** An interface describing the data returned by calling `document.toJSON()`. */
         interface DocumentData {
             /**
-            * Gets the body object of the main document. The body is the text that excludes headers, footers, footnotes, textboxes, etc.
-            *
-            * @remarks
-            * [Api set: WordApi 1.1]
-            */
+             * Gets the active window for the document.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            activeWindow?: Word.Interfaces.WindowData;
+            /**
+             * Gets the body object of the main document. The body is the text that excludes headers, footers, footnotes, textboxes, etc.
+             *
+             * @remarks
+             * [Api set: WordApi 1.1]
+             */
             body?: Word.Interfaces.BodyData;
             /**
-            * Gets the collection of content control objects in the document. This includes content controls in the body of the document, headers, footers, textboxes, etc.
-            *
-            * @remarks
-            * [Api set: WordApi 1.1]
-            */
+             * Gets the collection of content control objects in the document. This includes content controls in the body of the document, headers, footers, textboxes, etc.
+             *
+             * @remarks
+             * [Api set: WordApi 1.1]
+             */
             contentControls?: Word.Interfaces.ContentControlData[];
             /**
-            * Gets the custom XML parts in the document.
-            *
-            * @remarks
-            * [Api set: WordApi 1.4]
-            */
+             * Gets the custom XML parts in the document.
+             *
+             * @remarks
+             * [Api set: WordApi 1.4]
+             */
             customXmlParts?: Word.Interfaces.CustomXmlPartData[];
             /**
-            * Gets the properties of the document.
-            *
-            * @remarks
-            * [Api set: WordApi 1.3]
-            */
+             * Gets the properties of the document.
+             *
+             * @remarks
+             * [Api set: WordApi 1.3]
+             */
             properties?: Word.Interfaces.DocumentPropertiesData;
             /**
-            * Gets the collection of section objects in the document.
-            *
-            * @remarks
-            * [Api set: WordApi 1.1]
-            */
+             * Gets the collection of section objects in the document.
+             *
+             * @remarks
+             * [Api set: WordApi 1.1]
+             */
             sections?: Word.Interfaces.SectionData[];
             /**
-            * Gets the add-in's settings in the document.
-            *
-            * @remarks
-            * [Api set: WordApi 1.4]
-            */
+             * Gets the add-in's settings in the document.
+             *
+             * @remarks
+             * [Api set: WordApi 1.4]
+             */
             settings?: Word.Interfaces.SettingData[];
+            /**
+             * Gets the collection of `Word.Window` objects for the document.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            windows?: Word.Interfaces.WindowData[];
             /**
              * Specifies the ChangeTracking mode.
              *
@@ -102371,6 +105794,62 @@ declare namespace Word {
         interface NoteItemCollectionData {
             items?: Word.Interfaces.NoteItemData[];
         }
+        /** An interface describing the data returned by calling `page.toJSON()`. */
+        interface PageData {
+            /**
+             * Gets the height, in points, of the paper defined in the Page Setup dialog box.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            height?: number;
+            /**
+             * Gets the index of the page. The page index is 1-based and independent of the user's custom page numbering.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            index?: number;
+            /**
+             * Gets the width, in points, of the paper defined in the Page Setup dialog box.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            width?: number;
+        }
+        /** An interface describing the data returned by calling `pageCollection.toJSON()`. */
+        interface PageCollectionData {
+            items?: Word.Interfaces.PageData[];
+        }
+        /** An interface describing the data returned by calling `pane.toJSON()`. */
+        interface PaneData {
+            /**
+             * Gets the collection of pages in the pane.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            pages?: Word.Interfaces.PageData[];
+            /**
+             * Gets the `PageCollection` shown in the viewport of the pane. If a page is partially visible in the pane, the whole page is returned.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            pagesEnclosingViewport?: Word.Interfaces.PageData[];
+        }
+        /** An interface describing the data returned by calling `paneCollection.toJSON()`. */
+        interface PaneCollectionData {
+            items?: Word.Interfaces.PaneData[];
+        }
+        /** An interface describing the data returned by calling `window.toJSON()`. */
+        interface WindowData {
+        }
+        /** An interface describing the data returned by calling `windowCollection.toJSON()`. */
+        interface WindowCollectionData {
+            items?: Word.Interfaces.WindowData[];
+        }
         /** An interface describing the data returned by calling `paragraph.toJSON()`. */
         interface ParagraphData {
             /**
@@ -102408,6 +105887,13 @@ declare namespace Word {
              * [Api set: WordApi 1.3]
              */
             listItemOrNullObject?: Word.Interfaces.ListItemData;
+            /**
+             * Gets the collection of shape objects anchored in the paragraph, including both inline and floating shapes. Currently, only the following shapes are supported: text boxes, geometric shapes, groups, pictures and canvases.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            shapes?: Word.Interfaces.ShapeData[];
             /**
              * Specifies the alignment for a paragraph. The value can be 'left', 'centered', 'right', or 'justified'.
              *
@@ -102656,6 +106142,20 @@ declare namespace Word {
              * [Api set: WordApi 1.2]
              */
             inlinePictures?: Word.Interfaces.InlinePictureData[];
+            /**
+             * Gets the collection of pages in the range.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            pages?: Word.Interfaces.PageData[];
+            /**
+             * Gets the collection of shape objects anchored in the range, including both inline and floating shapes. Currently, only the following shapes are supported: text boxes, geometric shapes, groups, pictures, and canvases.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            shapes?: Word.Interfaces.ShapeData[];
             /**
              * Gets the first hyperlink in the range, or sets a hyperlink on the range. All hyperlinks in the range are deleted when you set a new hyperlink on the range. Use a '#' to separate the address part from the optional location part.
              *
@@ -103355,6 +106855,420 @@ declare namespace Word {
         /** An interface describing the data returned by calling `trackedChangeCollection.toJSON()`. */
         interface TrackedChangeCollectionData {
             items?: Word.Interfaces.TrackedChangeData[];
+        }
+        /** An interface describing the data returned by calling `shape.toJSON()`. */
+        interface ShapeData {
+            /**
+             * Represents the body object of the shape. Only applies to text boxes and geometric shapes.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            body?: Word.Interfaces.BodyData;
+            /**
+             * Gets the canvas associated with the shape. An object with its `isNullObject` property set to `true` will be returned if the shape type isn't "Canvas". For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            canvas?: Word.Interfaces.CanvasData;
+            /**
+             * Returns the fill formatting of the shape.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            fill?: Word.Interfaces.ShapeFillData;
+            /**
+             * Gets the top-level parent canvas shape of this child shape. It will be null if it isn't a child shape of a canvas.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            parentCanvas?: Word.Interfaces.ShapeData;
+            /**
+             * Gets the top-level parent group shape of this child shape. It will be null if it isn't a child shape of a group.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            parentGroup?: Word.Interfaces.ShapeData;
+            /**
+             * Gets the shape group associated with the shape. An object with its `isNullObject` property set to `true` will be returned if the shape type isn't "GroupShape". For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            shapeGroup?: Word.Interfaces.ShapeGroupData;
+            /**
+             * Gets the text frame object of the shape.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            textFrame?: Word.Interfaces.TextFrameData;
+            /**
+             * Returns the text wrap formatting of the shape.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            textWrap?: Word.Interfaces.ShapeTextWrapData;
+            /**
+             * Specifies whether a given shape can overlap other shapes.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            allowOverlap?: boolean;
+            /**
+             * Specifies a string that represents the alternative text associated with the shape.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            altTextDescription?: string;
+            /**
+             * The geometric shape type of the shape. It will be null if isn't a geometric shape.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            geometricShapeType?: Word.GeometricShapeType | "LineInverse" | "Triangle" | "RightTriangle" | "Rectangle" | "Diamond" | "Parallelogram" | "Trapezoid" | "NonIsoscelesTrapezoid" | "Pentagon" | "Hexagon" | "Heptagon" | "Octagon" | "Decagon" | "Dodecagon" | "Star4" | "Star5" | "Star6" | "Star7" | "Star8" | "Star10" | "Star12" | "Star16" | "Star24" | "Star32" | "RoundRectangle" | "Round1Rectangle" | "Round2SameRectangle" | "Round2DiagonalRectangle" | "SnipRoundRectangle" | "Snip1Rectangle" | "Snip2SameRectangle" | "Snip2DiagonalRectangle" | "Plaque" | "Ellipse" | "Teardrop" | "HomePlate" | "Chevron" | "PieWedge" | "Pie" | "BlockArc" | "Donut" | "NoSmoking" | "RightArrow" | "LeftArrow" | "UpArrow" | "DownArrow" | "StripedRightArrow" | "NotchedRightArrow" | "BentUpArrow" | "LeftRightArrow" | "UpDownArrow" | "LeftUpArrow" | "LeftRightUpArrow" | "QuadArrow" | "LeftArrowCallout" | "RightArrowCallout" | "UpArrowCallout" | "DownArrowCallout" | "LeftRightArrowCallout" | "UpDownArrowCallout" | "QuadArrowCallout" | "BentArrow" | "UturnArrow" | "CircularArrow" | "LeftCircularArrow" | "LeftRightCircularArrow" | "CurvedRightArrow" | "CurvedLeftArrow" | "CurvedUpArrow" | "CurvedDownArrow" | "SwooshArrow" | "Cube" | "Can" | "LightningBolt" | "Heart" | "Sun" | "Moon" | "SmileyFace" | "IrregularSeal1" | "IrregularSeal2" | "FoldedCorner" | "Bevel" | "Frame" | "HalfFrame" | "Corner" | "DiagonalStripe" | "Chord" | "Arc" | "LeftBracket" | "RightBracket" | "LeftBrace" | "RightBrace" | "BracketPair" | "BracePair" | "Callout1" | "Callout2" | "Callout3" | "AccentCallout1" | "AccentCallout2" | "AccentCallout3" | "BorderCallout1" | "BorderCallout2" | "BorderCallout3" | "AccentBorderCallout1" | "AccentBorderCallout2" | "AccentBorderCallout3" | "WedgeRectCallout" | "WedgeRRectCallout" | "WedgeEllipseCallout" | "CloudCallout" | "Cloud" | "Ribbon" | "Ribbon2" | "EllipseRibbon" | "EllipseRibbon2" | "LeftRightRibbon" | "VerticalScroll" | "HorizontalScroll" | "Wave" | "DoubleWave" | "Plus" | "FlowChartProcess" | "FlowChartDecision" | "FlowChartInputOutput" | "FlowChartPredefinedProcess" | "FlowChartInternalStorage" | "FlowChartDocument" | "FlowChartMultidocument" | "FlowChartTerminator" | "FlowChartPreparation" | "FlowChartManualInput" | "FlowChartManualOperation" | "FlowChartConnector" | "FlowChartPunchedCard" | "FlowChartPunchedTape" | "FlowChartSummingJunction" | "FlowChartOr" | "FlowChartCollate" | "FlowChartSort" | "FlowChartExtract" | "FlowChartMerge" | "FlowChartOfflineStorage" | "FlowChartOnlineStorage" | "FlowChartMagneticTape" | "FlowChartMagneticDisk" | "FlowChartMagneticDrum" | "FlowChartDisplay" | "FlowChartDelay" | "FlowChartAlternateProcess" | "FlowChartOffpageConnector" | "ActionButtonBlank" | "ActionButtonHome" | "ActionButtonHelp" | "ActionButtonInformation" | "ActionButtonForwardNext" | "ActionButtonBackPrevious" | "ActionButtonEnd" | "ActionButtonBeginning" | "ActionButtonReturn" | "ActionButtonDocument" | "ActionButtonSound" | "ActionButtonMovie" | "Gear6" | "Gear9" | "Funnel" | "MathPlus" | "MathMinus" | "MathMultiply" | "MathDivide" | "MathEqual" | "MathNotEqual" | "CornerTabs" | "SquareTabs" | "PlaqueTabs" | "ChartX" | "ChartStar" | "ChartPlus";
+            /**
+             * The height, in points, of the shape.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            height?: number;
+            /**
+             * The percentage of shape height to vertical relative size, see {@link Word.RelativeSize}. For an inline or child shape, it can't be set.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            heightRelative?: number;
+            /**
+             * Gets an integer that represents the shape identifier.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            id?: number;
+            /**
+             * Check whether this shape is a child of a group shape or a canvas shape.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            isChild?: boolean;
+            /**
+             * The distance, in points, from the left side of the shape to the horizontal relative position, see {@link Word.RelativeHorizontalPosition}. For an inline shape, it will return 0 and can't be set. For a child shape in a canvas or group, it's relative to the top left corner.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            left?: number;
+            /**
+             * The relative left position as a percentage from the left side of the shape to the horizontal relative position, see {@link Word.RelativeHorizontalPosition}. For an inline or child shape, it will return 0 and can't be set.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            leftRelative?: number;
+            /**
+             * Specifies if the aspect ratio of this shape is locked.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            lockAspectRatio?: boolean;
+            /**
+             * The name of the shape.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            name?: string;
+            /**
+             * The relative horizontal position of the shape. For an inline shape, it can't be set. For details, see {@link Word.RelativeHorizontalPosition}.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            relativeHorizontalPosition?: Word.RelativeHorizontalPosition | "Margin" | "Page" | "Column" | "Character" | "LeftMargin" | "RightMargin" | "InsideMargin" | "OutsideMargin";
+            /**
+             * The relative horizontal size of the shape. For an inline or child shape, it can't be set. For details, see {@link Word.RelativeHorizontalPosition}.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            relativeHorizontalSize?: Word.RelativeSize | "Margin" | "Page" | "TopMargin" | "BottomMargin" | "InsideMargin" | "OutsideMargin";
+            /**
+             * The relative vertical position of the shape. For an inline shape, it can't be set. For details, See {@link Word.RelativeVerticalPosition}.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            relativeVerticalPosition?: Word.RelativeVerticalPosition | "Margin" | "Page" | "Paragraph" | "Line" | "TopMargin" | "BottomMargin" | "InsideMargin" | "OutsideMargin";
+            /**
+             * The relative vertical size of the shape. For an inline or child shape, it can't be set. For details, see {@link Word.RelativeHorizontalPosition}.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            relativeVerticalSize?: Word.RelativeSize | "Margin" | "Page" | "TopMargin" | "BottomMargin" | "InsideMargin" | "OutsideMargin";
+            /**
+             * Specifies the rotation, in degrees, of the shape. Not applicable to Canvas shape.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            rotation?: number;
+            /**
+             * The distance, in points, from the top edge of the shape to the vertical relative position, See {@link Word.RelativeVerticalPosition}. For an inline shape, it will return 0 and can't be set. For a child shape in a canvas or group, it's relative to the top left corner.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            top?: number;
+            /**
+             * The relative top position as a percentage from the top edge of the shape to the vertical relative position, see {@link Word.RelativeVerticalPosition}. For an inline or child shape, it will return 0 and can't be set.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            topRelative?: number;
+            /**
+             * Gets the shape type. Currently, only the following shapes are supported: text boxes, geometric shapes, groups, pictures, and canvases.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            type?: Word.ShapeType | "Unsupported" | "TextBox" | "GeometricShape" | "Group" | "Picture" | "Canvas";
+            /**
+             * Specifies if the shape is visible. Not applicable to inline shapes.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            visible?: boolean;
+            /**
+             * The width, in points, of the shape.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            width?: number;
+            /**
+             * The percentage of shape width to horizontal relative size, see {@link Word.RelativeSize}. For an inline or child shape, it can't be set.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            widthRelative?: number;
+        }
+        /** An interface describing the data returned by calling `shapeGroup.toJSON()`. */
+        interface ShapeGroupData {
+            /**
+            * Gets the Shape object associated with the group.
+            *
+            * @remarks
+            * [Api set: WordApiDesktop 1.2]
+            */
+            shape?: Word.Interfaces.ShapeData;
+            /**
+            * Gets the collection of Shape objects. Currently, only text boxes, geometric shapes, and pictures are supported.
+            *
+            * @remarks
+            * [Api set: WordApiDesktop 1.2]
+            */
+            shapes?: Word.Interfaces.ShapeData[];
+            /**
+             * Gets an integer that represents the shape group identifier.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            id?: number;
+        }
+        /** An interface describing the data returned by calling `canvas.toJSON()`. */
+        interface CanvasData {
+            /**
+            * Gets the Shape object associated with the canvas.
+            *
+            * @remarks
+            * [Api set: WordApiDesktop 1.2]
+            */
+            shape?: Word.Interfaces.ShapeData;
+            /**
+            * Gets the collection of Shape objects. Currently, only text boxes, pictures, and geometric shapes are supported.
+            *
+            * @remarks
+            * [Api set: WordApiDesktop 1.2]
+            */
+            shapes?: Word.Interfaces.ShapeData[];
+            /**
+             * Gets an integer that represents the canvas identifier.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            id?: number;
+        }
+        /** An interface describing the data returned by calling `shapeCollection.toJSON()`. */
+        interface ShapeCollectionData {
+            items?: Word.Interfaces.ShapeData[];
+        }
+        /** An interface describing the data returned by calling `shapeFill.toJSON()`. */
+        interface ShapeFillData {
+            /**
+             * Specifies the shape fill background color. You can provide the value in the '#RRGGBB' format or the color name.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            backgroundColor?: string;
+            /**
+             * Specifies the shape fill foreground color. You can provide the value in the '#RRGGBB' format or the color name.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            foregroundColor?: string;
+            /**
+             * Specifies the transparency percentage of the fill as a value from 0.0 (opaque) through 1.0 (clear). Returns `null` if the shape type does not support transparency or the shape fill has inconsistent transparency, such as with a gradient fill type.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            transparency?: number;
+            /**
+             * Returns the fill type of the shape. See `Word.ShapeFillType` for details.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            type?: Word.ShapeFillType | "NoFill" | "Solid" | "Gradient" | "Pattern" | "Picture" | "Texture" | "Mixed";
+        }
+        /** An interface describing the data returned by calling `textFrame.toJSON()`. */
+        interface TextFrameData {
+            /**
+             * The automatic sizing settings for the text frame. A text frame can be set to automatically fit the text to the text frame, to automatically fit the text frame to the text, or not perform any automatic sizing.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            autoSizeSetting?: Word.ShapeAutoSize | "None" | "TextToFitShape" | "ShapeToFitText" | "Mixed";
+            /**
+             * Represents the bottom margin, in points, of the text frame.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            bottomMargin?: number;
+            /**
+             * Specifies if the text frame contains text.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            hasText?: boolean;
+            /**
+             * Represents the left margin, in points, of the text frame.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            leftMargin?: number;
+            /**
+             * Returns True if text in the text frame shouldn't rotate when the shape is rotated.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            noTextRotation?: boolean;
+            /**
+             * Represents the angle to which the text is oriented for the text frame. See `Word.ShapeTextOrientation` for details.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            orientation?: Word.ShapeTextOrientation | "None" | "Horizontal" | "EastAsianVertical" | "Vertical270" | "Vertical" | "EastAsianHorizontalRotated" | "Mixed";
+            /**
+             * Represents the right margin, in points, of the text frame.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            rightMargin?: number;
+            /**
+             * Represents the top margin, in points, of the text frame.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            topMargin?: number;
+            /**
+             * Represents the vertical alignment of the text frame. See `Word.ShapeTextVerticalAlignment` for details.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            verticalAlignment?: Word.ShapeTextVerticalAlignment | "Top" | "Middle" | "Bottom";
+            /**
+             * Determines whether lines break automatically to fit text inside the shape.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            wordWrap?: boolean;
+        }
+        /** An interface describing the data returned by calling `shapeTextWrap.toJSON()`. */
+        interface ShapeTextWrapData {
+            /**
+             * Specifies the distance (in points) between the document text and the bottom edge of the text-free area surrounding the specified shape.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            bottomDistance?: number;
+            /**
+             * Specifies the distance (in points) between the document text and the left edge of the text-free area surrounding the specified shape.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            leftDistance?: number;
+            /**
+             * Specifies the distance (in points) between the document text and the right edge of the text-free area surrounding the specified shape.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            rightDistance?: number;
+            /**
+             * Specifies whether the document text should wrap on both sides of the specified shape, on either the left or right side only, or on the side of the shape that's farthest from the page margin.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            side?: Word.ShapeTextWrapSide | "None" | "Both" | "Left" | "Right" | "Largest";
+            /**
+             * Specifies the distance (in points) between the document text and the top edge of the text-free area surrounding the specified shape.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            topDistance?: number;
+            /**
+             * Specifies the text wrap type around the shape. See `Word.ShapeTextWrapType` for details.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            type?: Word.ShapeTextWrapType | "Inline" | "Square" | "Tight" | "Through" | "TopBottom" | "Behind" | "Front";
         }
         /**
          * Represents an annotation wrapper around critique displayed in the document.
@@ -105621,6 +109535,72 @@ declare namespace Word {
             type?: boolean;
         }
         /**
+         * Represents a page in the document. `Page` objects manage the page layout and content.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        interface PageLoadOptions {
+            /**
+              Specifying `$all` for the load options loads all the scalar properties (such as `Range.address`) but not the navigational properties (such as `Range.format.fill.color`).
+             */
+            $all?: boolean;
+            /**
+             * Gets the height, in points, of the paper defined in the Page Setup dialog box.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            height?: boolean;
+            /**
+             * Gets the index of the page. The page index is 1-based and independent of the user's custom page numbering.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            index?: boolean;
+            /**
+             * Gets the width, in points, of the paper defined in the Page Setup dialog box.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            width?: boolean;
+        }
+        /**
+         * Represents the collection of page.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        interface PageCollectionLoadOptions {
+            /**
+              Specifying `$all` for the load options loads all the scalar properties (such as `Range.address`) but not the navigational properties (such as `Range.format.fill.color`).
+             */
+            $all?: boolean;
+            /**
+             * For EACH ITEM in the collection: Gets the height, in points, of the paper defined in the Page Setup dialog box.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            height?: boolean;
+            /**
+             * For EACH ITEM in the collection: Gets the index of the page. The page index is 1-based and independent of the user's custom page numbering.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            index?: boolean;
+            /**
+             * For EACH ITEM in the collection: Gets the width, in points, of the paper defined in the Page Setup dialog box.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            width?: boolean;
+        }
+        /**
          * Represents a single paragraph in a selection, range, content control, or document body.
          *
          * @remarks
@@ -107708,6 +111688,678 @@ declare namespace Word {
              *
              * @remarks
              * [Api set: WordApi 1.6]
+             */
+            type?: boolean;
+        }
+        /**
+         * Represents a shape in the header, footer or document body. Currently, only the following shapes are supported: text boxes, geometric shapes, groups, pictures and canvases.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        interface ShapeLoadOptions {
+            /**
+              Specifying `$all` for the load options loads all the scalar properties (such as `Range.address`) but not the navigational properties (such as `Range.format.fill.color`).
+             */
+            $all?: boolean;
+            /**
+             * Represents the body object of the shape. Only applies to text boxes and geometric shapes.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            body?: Word.Interfaces.BodyLoadOptions;
+            /**
+             * Gets the canvas associated with the shape. An object with its `isNullObject` property set to `true` will be returned if the shape type isn't "Canvas". For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            canvas?: Word.Interfaces.CanvasLoadOptions;
+            /**
+             * Returns the fill formatting of the shape.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            fill?: Word.Interfaces.ShapeFillLoadOptions;
+            /**
+             * Gets the top-level parent canvas shape of this child shape. It will be null if it isn't a child shape of a canvas.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            parentCanvas?: Word.Interfaces.ShapeLoadOptions;
+            /**
+             * Gets the top-level parent group shape of this child shape. It will be null if it isn't a child shape of a group.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            parentGroup?: Word.Interfaces.ShapeLoadOptions;
+            /**
+             * Gets the shape group associated with the shape. An object with its `isNullObject` property set to `true` will be returned if the shape type isn't "GroupShape". For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            shapeGroup?: Word.Interfaces.ShapeGroupLoadOptions;
+            /**
+             * Gets the text frame object of the shape.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            textFrame?: Word.Interfaces.TextFrameLoadOptions;
+            /**
+             * Returns the text wrap formatting of the shape.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            textWrap?: Word.Interfaces.ShapeTextWrapLoadOptions;
+            /**
+              * Specifies whether a given shape can overlap other shapes.
+              *
+              * @remarks
+              * [Api set: WordApiDesktop 1.2]
+              */
+            allowOverlap?: boolean;
+            /**
+             * Specifies a string that represents the alternative text associated with the shape.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            altTextDescription?: boolean;
+            /**
+             * The geometric shape type of the shape. It will be null if isn't a geometric shape.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            geometricShapeType?: boolean;
+            /**
+             * The height, in points, of the shape.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            height?: boolean;
+            /**
+             * The percentage of shape height to vertical relative size, see {@link Word.RelativeSize}. For an inline or child shape, it can't be set.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            heightRelative?: boolean;
+            /**
+             * Gets an integer that represents the shape identifier.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            id?: boolean;
+            /**
+             * Check whether this shape is a child of a group shape or a canvas shape.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            isChild?: boolean;
+            /**
+             * The distance, in points, from the left side of the shape to the horizontal relative position, see {@link Word.RelativeHorizontalPosition}. For an inline shape, it will return 0 and can't be set. For a child shape in a canvas or group, it's relative to the top left corner.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            left?: boolean;
+            /**
+             * The relative left position as a percentage from the left side of the shape to the horizontal relative position, see {@link Word.RelativeHorizontalPosition}. For an inline or child shape, it will return 0 and can't be set.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            leftRelative?: boolean;
+            /**
+             * Specifies if the aspect ratio of this shape is locked.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            lockAspectRatio?: boolean;
+            /**
+             * The name of the shape.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            name?: boolean;
+            /**
+             * The relative horizontal position of the shape. For an inline shape, it can't be set. For details, see {@link Word.RelativeHorizontalPosition}.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            relativeHorizontalPosition?: boolean;
+            /**
+             * The relative horizontal size of the shape. For an inline or child shape, it can't be set. For details, see {@link Word.RelativeHorizontalPosition}.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            relativeHorizontalSize?: boolean;
+            /**
+             * The relative vertical position of the shape. For an inline shape, it can't be set. For details, See {@link Word.RelativeVerticalPosition}.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            relativeVerticalPosition?: boolean;
+            /**
+             * The relative vertical size of the shape. For an inline or child shape, it can't be set. For details, see {@link Word.RelativeHorizontalPosition}.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            relativeVerticalSize?: boolean;
+            /**
+             * Specifies the rotation, in degrees, of the shape. Not applicable to Canvas shape.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            rotation?: boolean;
+            /**
+             * The distance, in points, from the top edge of the shape to the vertical relative position, See {@link Word.RelativeVerticalPosition}. For an inline shape, it will return 0 and can't be set. For a child shape in a canvas or group, it's relative to the top left corner.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            top?: boolean;
+            /**
+             * The relative top position as a percentage from the top edge of the shape to the vertical relative position, see {@link Word.RelativeVerticalPosition}. For an inline or child shape, it will return 0 and can't be set.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            topRelative?: boolean;
+            /**
+             * Gets the shape type. Currently, only the following shapes are supported: text boxes, geometric shapes, groups, pictures, and canvases.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            type?: boolean;
+            /**
+             * Specifies if the shape is visible. Not applicable to inline shapes.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            visible?: boolean;
+            /**
+             * The width, in points, of the shape.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            width?: boolean;
+            /**
+             * The percentage of shape width to horizontal relative size, see {@link Word.RelativeSize}. For an inline or child shape, it can't be set.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            widthRelative?: boolean;
+        }
+        /**
+         * Represents a shape group in the document. To get the corresponding Shape object, use ShapeGroup.shape.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        interface ShapeGroupLoadOptions {
+            /**
+              Specifying `$all` for the load options loads all the scalar properties (such as `Range.address`) but not the navigational properties (such as `Range.format.fill.color`).
+             */
+            $all?: boolean;
+            /**
+             * Gets the Shape object associated with the group.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            shape?: Word.Interfaces.ShapeLoadOptions;
+            /**
+             * Gets an integer that represents the shape group identifier.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            id?: boolean;
+        }
+        /**
+         * Represents a canvas in the document. To get the corresponding Shape object, use Canvas.shape.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        interface CanvasLoadOptions {
+            /**
+              Specifying `$all` for the load options loads all the scalar properties (such as `Range.address`) but not the navigational properties (such as `Range.format.fill.color`).
+             */
+            $all?: boolean;
+            /**
+             * Gets the Shape object associated with the canvas.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            shape?: Word.Interfaces.ShapeLoadOptions;
+            /**
+             * Gets an integer that represents the canvas identifier.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            id?: boolean;
+        }
+        /**
+         * Contains a collection of {@link Word.Shape} objects. Currently, only the following shapes are supported: text boxes, geometric shapes, groups, pictures and canvases.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        interface ShapeCollectionLoadOptions {
+            /**
+              Specifying `$all` for the load options loads all the scalar properties (such as `Range.address`) but not the navigational properties (such as `Range.format.fill.color`).
+             */
+            $all?: boolean;
+            /**
+             * For EACH ITEM in the collection: Represents the body object of the shape. Only applies to text boxes and geometric shapes.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            body?: Word.Interfaces.BodyLoadOptions;
+            /**
+             * For EACH ITEM in the collection: Gets the canvas associated with the shape. An object with its `isNullObject` property set to `true` will be returned if the shape type isn't "Canvas". For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            canvas?: Word.Interfaces.CanvasLoadOptions;
+            /**
+             * For EACH ITEM in the collection: Returns the fill formatting of the shape.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            fill?: Word.Interfaces.ShapeFillLoadOptions;
+            /**
+             * For EACH ITEM in the collection: Gets the top-level parent canvas shape of this child shape. It will be null if it isn't a child shape of a canvas.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            parentCanvas?: Word.Interfaces.ShapeLoadOptions;
+            /**
+             * For EACH ITEM in the collection: Gets the top-level parent group shape of this child shape. It will be null if it isn't a child shape of a group.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            parentGroup?: Word.Interfaces.ShapeLoadOptions;
+            /**
+             * For EACH ITEM in the collection: Gets the shape group associated with the shape. An object with its `isNullObject` property set to `true` will be returned if the shape type isn't "GroupShape". For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            shapeGroup?: Word.Interfaces.ShapeGroupLoadOptions;
+            /**
+             * For EACH ITEM in the collection: Gets the text frame object of the shape.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            textFrame?: Word.Interfaces.TextFrameLoadOptions;
+            /**
+             * For EACH ITEM in the collection: Returns the text wrap formatting of the shape.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            textWrap?: Word.Interfaces.ShapeTextWrapLoadOptions;
+            /**
+             * For EACH ITEM in the collection: Specifies whether a given shape can overlap other shapes.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            allowOverlap?: boolean;
+            /**
+             * For EACH ITEM in the collection: Specifies a string that represents the alternative text associated with the shape.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            altTextDescription?: boolean;
+            /**
+             * For EACH ITEM in the collection: The geometric shape type of the shape. It will be null if isn't a geometric shape.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            geometricShapeType?: boolean;
+            /**
+             * For EACH ITEM in the collection: The height, in points, of the shape.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            height?: boolean;
+            /**
+             * For EACH ITEM in the collection: The percentage of shape height to vertical relative size, see {@link Word.RelativeSize}. For an inline or child shape, it can't be set.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            heightRelative?: boolean;
+            /**
+             * For EACH ITEM in the collection: Gets an integer that represents the shape identifier.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            id?: boolean;
+            /**
+             * For EACH ITEM in the collection: Check whether this shape is a child of a group shape or a canvas shape.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            isChild?: boolean;
+            /**
+             * For EACH ITEM in the collection: The distance, in points, from the left side of the shape to the horizontal relative position, see {@link Word.RelativeHorizontalPosition}. For an inline shape, it will return 0 and can't be set. For a child shape in a canvas or group, it's relative to the top left corner.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            left?: boolean;
+            /**
+             * For EACH ITEM in the collection: The relative left position as a percentage from the left side of the shape to the horizontal relative position, see {@link Word.RelativeHorizontalPosition}. For an inline or child shape, it will return 0 and can't be set.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            leftRelative?: boolean;
+            /**
+             * For EACH ITEM in the collection: Specifies if the aspect ratio of this shape is locked.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            lockAspectRatio?: boolean;
+            /**
+             * For EACH ITEM in the collection: The name of the shape.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            name?: boolean;
+            /**
+             * For EACH ITEM in the collection: The relative horizontal position of the shape. For an inline shape, it can't be set. For details, see {@link Word.RelativeHorizontalPosition}.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            relativeHorizontalPosition?: boolean;
+            /**
+             * For EACH ITEM in the collection: The relative horizontal size of the shape. For an inline or child shape, it can't be set. For details, see {@link Word.RelativeHorizontalPosition}.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            relativeHorizontalSize?: boolean;
+            /**
+             * For EACH ITEM in the collection: The relative vertical position of the shape. For an inline shape, it can't be set. For details, See {@link Word.RelativeVerticalPosition}.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            relativeVerticalPosition?: boolean;
+            /**
+             * For EACH ITEM in the collection: The relative vertical size of the shape. For an inline or child shape, it can't be set. For details, see {@link Word.RelativeHorizontalPosition}.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            relativeVerticalSize?: boolean;
+            /**
+             * For EACH ITEM in the collection: Specifies the rotation, in degrees, of the shape. Not applicable to Canvas shape.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            rotation?: boolean;
+            /**
+             * For EACH ITEM in the collection: The distance, in points, from the top edge of the shape to the vertical relative position, See {@link Word.RelativeVerticalPosition}. For an inline shape, it will return 0 and can't be set. For a child shape in a canvas or group, it's relative to the top left corner.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            top?: boolean;
+            /**
+             * For EACH ITEM in the collection: The relative top position as a percentage from the top edge of the shape to the vertical relative position, see {@link Word.RelativeVerticalPosition}. For an inline or child shape, it will return 0 and can't be set.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            topRelative?: boolean;
+            /**
+             * For EACH ITEM in the collection: Gets the shape type. Currently, only the following shapes are supported: text boxes, geometric shapes, groups, pictures, and canvases.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            type?: boolean;
+            /**
+             * For EACH ITEM in the collection: Specifies if the shape is visible. Not applicable to inline shapes.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            visible?: boolean;
+            /**
+             * For EACH ITEM in the collection: The width, in points, of the shape.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            width?: boolean;
+            /**
+             * For EACH ITEM in the collection: The percentage of shape width to horizontal relative size, see {@link Word.RelativeSize}. For an inline or child shape, it can't be set.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            widthRelative?: boolean;
+        }
+        /**
+         * Represents the fill formatting of a shape object.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        interface ShapeFillLoadOptions {
+            /**
+              Specifying `$all` for the load options loads all the scalar properties (such as `Range.address`) but not the navigational properties (such as `Range.format.fill.color`).
+             */
+            $all?: boolean;
+            /**
+             * Specifies the shape fill background color. You can provide the value in the '#RRGGBB' format or the color name.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            backgroundColor?: boolean;
+            /**
+             * Specifies the shape fill foreground color. You can provide the value in the '#RRGGBB' format or the color name.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            foregroundColor?: boolean;
+            /**
+             * Specifies the transparency percentage of the fill as a value from 0.0 (opaque) through 1.0 (clear). Returns `null` if the shape type does not support transparency or the shape fill has inconsistent transparency, such as with a gradient fill type.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            transparency?: boolean;
+            /**
+             * Returns the fill type of the shape. See `Word.ShapeFillType` for details.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            type?: boolean;
+        }
+        /**
+         * Represents the text frame of a shape object.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        interface TextFrameLoadOptions {
+            /**
+              Specifying `$all` for the load options loads all the scalar properties (such as `Range.address`) but not the navigational properties (such as `Range.format.fill.color`).
+             */
+            $all?: boolean;
+            /**
+             * The automatic sizing settings for the text frame. A text frame can be set to automatically fit the text to the text frame, to automatically fit the text frame to the text, or not perform any automatic sizing.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            autoSizeSetting?: boolean;
+            /**
+             * Represents the bottom margin, in points, of the text frame.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            bottomMargin?: boolean;
+            /**
+             * Specifies if the text frame contains text.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            hasText?: boolean;
+            /**
+             * Represents the left margin, in points, of the text frame.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            leftMargin?: boolean;
+            /**
+             * Returns True if text in the text frame shouldn't rotate when the shape is rotated.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            noTextRotation?: boolean;
+            /**
+             * Represents the angle to which the text is oriented for the text frame. See `Word.ShapeTextOrientation` for details.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            orientation?: boolean;
+            /**
+             * Represents the right margin, in points, of the text frame.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            rightMargin?: boolean;
+            /**
+             * Represents the top margin, in points, of the text frame.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            topMargin?: boolean;
+            /**
+             * Represents the vertical alignment of the text frame. See `Word.ShapeTextVerticalAlignment` for details.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            verticalAlignment?: boolean;
+            /**
+             * Determines whether lines break automatically to fit text inside the shape.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            wordWrap?: boolean;
+        }
+        /**
+         * Represents all the properties for wrapping text around a shape.
+         *
+         * @remarks
+         * [Api set: WordApiDesktop 1.2]
+         */
+        interface ShapeTextWrapLoadOptions {
+            /**
+              Specifying `$all` for the load options loads all the scalar properties (such as `Range.address`) but not the navigational properties (such as `Range.format.fill.color`).
+             */
+            $all?: boolean;
+            /**
+             * Specifies the distance (in points) between the document text and the bottom edge of the text-free area surrounding the specified shape.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            bottomDistance?: boolean;
+            /**
+             * Specifies the distance (in points) between the document text and the left edge of the text-free area surrounding the specified shape.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            leftDistance?: boolean;
+            /**
+             * Specifies the distance (in points) between the document text and the right edge of the text-free area surrounding the specified shape.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            rightDistance?: boolean;
+            /**
+             * Specifies whether the document text should wrap on both sides of the specified shape, on either the left or right side only, or on the side of the shape that's farthest from the page margin.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            side?: boolean;
+            /**
+             * Specifies the distance (in points) between the document text and the top edge of the text-free area surrounding the specified shape.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
+             */
+            topDistance?: boolean;
+            /**
+             * Specifies the text wrap type around the shape. See `Word.ShapeTextWrapType` for details.
+             *
+             * @remarks
+             * [Api set: WordApiDesktop 1.2]
              */
             type?: boolean;
         }

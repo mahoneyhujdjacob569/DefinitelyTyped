@@ -1,4 +1,4 @@
-// For Library Version: 1.132.0
+// For Library Version: 1.133.0
 
 declare module "sap/f/library" {
   export interface IShellBar {
@@ -37,7 +37,7 @@ declare module "sap/m/library" {
    * Returns invalid date value of UI5.
    *
    * @since 1.10
-   * @deprecated (since 1.12) - UI5 returns null for invalid date
+   * @deprecated As of version 1.12. UI5 returns null for invalid date
    *
    * @returns `null` as value for an invalid date
    */
@@ -480,7 +480,7 @@ declare module "sap/m/library" {
    * This enum is part of the 'sap/m/library' module export and must be accessed by the property 'ContentConfigType'.
    *
    * @since 1.122
-   * @experimental (since 1.122)
+   * @experimental As of version 1.122.
    */
   export enum ContentConfigType {
     /**
@@ -497,27 +497,28 @@ declare module "sap/m/library" {
    *
    * This enum is part of the 'sap/m/library' module export and must be accessed by the property 'DateTimeInputType'.
    *
-   * @deprecated (since 1.32.8) - Instead, use dedicated `sap.m.DatePicker` and/or `sap.m.TimePicker` controls.
+   * @deprecated As of version 1.32.8. Instead, use dedicated `sap.m.DatePicker` and/or `sap.m.TimePicker`
+   * controls.
    */
   export enum DateTimeInputType {
     /**
      * An input control for specifying a date value. The user can select a month, day of the month, and year.
      *
-     * @deprecated (since 1.22.0) - Instead, use dedicated `sap.m.DatePicker` control.
+     * @deprecated As of version 1.22.0. Instead, use dedicated `sap.m.DatePicker` control.
      */
     Date = "Date",
     /**
      * An input control for specifying a date and time value. The user can select a month, day of the month,
      * year, and time of day.
      *
-     * @deprecated (since 1.32.8) - Instead, use dedicated `sap.m.DatePicker` and `sap.m.TimePicker` controls.
+     * @deprecated As of version 1.32.8. Instead, use dedicated `sap.m.DatePicker` and `sap.m.TimePicker` controls.
      */
     DateTime = "DateTime",
     /**
      * An input control for specifying a time value. The user can select the hour, minute, and optionally AM
      * or PM.
      *
-     * @deprecated (since 1.32.8) - Instead, use dedicated `sap.m.TimePicker` control.
+     * @deprecated As of version 1.32.8. Instead, use dedicated `sap.m.TimePicker` control.
      */
     Time = "Time",
   }
@@ -999,7 +1000,7 @@ declare module "sap/m/library" {
     /**
      * The 2/3 frame type.
      *
-     * @deprecated (since 1.48.0)
+     * @deprecated As of version 1.48.0.
      * @ui5-protected DO NOT USE IN APPLICATIONS (only for related classes in the framework)
      */
     TwoThirds = "TwoThirds",
@@ -1052,7 +1053,7 @@ declare module "sap/m/library" {
      *
      * Generic Tile renders buttons that are specified under 'actionButtons' aggregation
      *
-     * @experimental (since 1.96)
+     * @experimental As of version 1.96.
      */
     ActionMode = "ActionMode",
     /**
@@ -1060,7 +1061,7 @@ declare module "sap/m/library" {
      *
      * Enables Article Mode.
      *
-     * @experimental (since 1.96)
+     * @experimental As of version 1.96.
      */
     ArticleMode = "ArticleMode",
     /**
@@ -1079,7 +1080,7 @@ declare module "sap/m/library" {
      * It is applicable only for the OneByOne FrameType and TwoByHalf FrameType.
      *
      * @since 1.96
-     * @experimental (since 1.96)
+     * @experimental As of version 1.96.
      */
     IconMode = "IconMode",
     /**
@@ -1253,7 +1254,7 @@ declare module "sap/m/library" {
    *
    * This enum is part of the 'sap/m/library' module export and must be accessed by the property 'IconTabFilterInteractionMode'.
    *
-   * @experimental (since 1.121) - Behavior might change.
+   * @experimental As of version 1.121. Behavior might change.
    */
   export enum IconTabFilterInteractionMode {
     /**
@@ -1311,7 +1312,7 @@ declare module "sap/m/library" {
      * application using those APIs can only request resources from the same origin the application was loaded
      * from unless the response from other origins includes the right CORS headers.
      *
-     * @experimental (since 1.106)
+     * @experimental As of version 1.106.
      */
     InlineSvg = "InlineSvg",
   }
@@ -1414,7 +1415,7 @@ declare module "sap/m/library" {
    * be switched off via the `bResolveInput/bResolveOutput` parameter of the suggest function.
    *
    * @since 1.21.2
-   * @deprecated (since 1.120) - In case of SAPUI5, see demokit sample 'Smart Field with ValueList Annotation'.
+   * @deprecated As of version 1.120. In case of SAPUI5, see demokit sample 'Smart Field with ValueList Annotation'.
    * In case of OpenUI5, see demokit sample 'Input - Suggestions - Dynamic'.
    */
   interface InputODataSuggestProvider {
@@ -1472,21 +1473,21 @@ declare module "sap/m/library" {
     /**
      * An input control for specifying a date value. The user can select a month, day of the month, and year.
      *
-     * @deprecated (since 1.9.1) - Please use dedicated {@link sap.m.DatePicker} to create date input.
+     * @deprecated As of version 1.9.1. Please use dedicated {@link sap.m.DatePicker} to create date input.
      */
     Date = "Date",
     /**
      * An input control for specifying a date and time value. The user can select a month, day of the month,
      * year, and time of day.
      *
-     * @deprecated (since 1.9.1) - Please use dedicated {@link sap.m.DateTimePicker} control to create date-time
-     * input.
+     * @deprecated As of version 1.9.1. Please use dedicated {@link sap.m.DateTimePicker} control to create
+     * date-time input.
      */
     Datetime = "Datetime",
     /**
      * An input control for specifying a date and time value where the format depends on the locale.
      *
-     * @deprecated (since 1.9.1) - Please use dedicated {@link sap.m.DateTimePicker} control create date-time
+     * @deprecated As of version 1.9.1. Please use dedicated {@link sap.m.DateTimePicker} control create date-time
      * input.
      */
     DatetimeLocale = "DatetimeLocale",
@@ -1497,7 +1498,7 @@ declare module "sap/m/library" {
     /**
      * An input control for selecting a month.
      *
-     * @deprecated (since 1.9.1) - There is no cross-platform support. Please do not use this Input type.
+     * @deprecated As of version 1.9.1. There is no cross-platform support. Please do not use this Input type.
      */
     Month = "Month",
     /**
@@ -1521,7 +1522,8 @@ declare module "sap/m/library" {
      * An input control for specifying a time value. The user can select the hour, minute, and optionally AM
      * or PM.
      *
-     * @deprecated (since 1.9.1) - Please use dedicated {@link sap.m.TimePicker} control to create time input.
+     * @deprecated As of version 1.9.1. Please use dedicated {@link sap.m.TimePicker} control to create time
+     * input.
      */
     Time = "Time",
     /**
@@ -1531,7 +1533,7 @@ declare module "sap/m/library" {
     /**
      * An input control for selecting a week.
      *
-     * @deprecated (since 1.9.1) - There is no cross-platform support. Please do not use this Input type.
+     * @deprecated As of version 1.9.1. There is no cross-platform support. Please do not use this Input type.
      */
     Week = "Week",
   }
@@ -1748,7 +1750,7 @@ declare module "sap/m/library" {
    *
    * This enum is part of the 'sap/m/library' module export and must be accessed by the property 'ListHeaderDesign'.
    *
-   * @deprecated (since 1.16) - Has no functionality since 1.16.
+   * @deprecated As of version 1.16. Has no functionality since 1.16.
    */
   export enum ListHeaderDesign {
     /**
@@ -2081,7 +2083,7 @@ declare module "sap/m/library" {
     /**
      * Deprecated - Use `sap.m.OverflowToolbarPriority.AlwaysOverflow` instead
      *
-     * @deprecated (since 1.48)
+     * @deprecated As of version 1.48.
      */
     Always = "Always",
     /**
@@ -2104,7 +2106,7 @@ declare module "sap/m/library" {
     /**
      * Deprecated - Use `sap.m.OverflowToolbarPriority.NeverOverflow` instead.
      *
-     * @deprecated (since 1.48)
+     * @deprecated As of version 1.48.
      */
     Never = "Never",
     /**
@@ -2308,14 +2310,14 @@ declare module "sap/m/library" {
      * Deprecated - use `sap.m.PlacementType.HorizontalPreferredLeft` type.
      *
      * @since 1.29
-     * @deprecated (since 1.36) - Instead, use `sap.m.PlacementType.HorizontalPreferredLeft` type.
+     * @deprecated As of version 1.36. Instead, use `sap.m.PlacementType.HorizontalPreferredLeft` type.
      */
     HorizontalPreferedLeft = "HorizontalPreferedLeft",
     /**
      * Deprecated - use `sap.m.PlacementType.HorizontalPreferredRight` type.
      *
      * @since 1.29
-     * @deprecated (since 1.36) - Instead, use `sap.m.PlacementType.HorizontalPreferredRight` type.
+     * @deprecated As of version 1.36. Instead, use `sap.m.PlacementType.HorizontalPreferredRight` type.
      */
     HorizontalPreferedRight = "HorizontalPreferedRight",
     /**
@@ -2380,14 +2382,14 @@ declare module "sap/m/library" {
      * Deprecated - use `sap.m.PlacementType.VerticalPreferredBottom` type.
      *
      * @since 1.29
-     * @deprecated (since 1.36) - Instead, use `sap.m.PlacementType.VerticalPreferredBottom` type.
+     * @deprecated As of version 1.36. Instead, use `sap.m.PlacementType.VerticalPreferredBottom` type.
      */
     VerticalPreferedBottom = "VerticalPreferedBottom",
     /**
      * Deprecated - use `sap.m.PlacementType.VerticalPreferredTop` type.
      *
      * @since 1.29
-     * @deprecated (since 1.36) - Instead, use `sap.m.PlacementType.VerticalPreferredTop` type.
+     * @deprecated As of version 1.36. Instead, use `sap.m.PlacementType.VerticalPreferredTop` type.
      */
     VerticalPreferedTop = "VerticalPreferedTop",
     /**
@@ -2620,6 +2622,21 @@ declare module "sap/m/library" {
      * Values are rounded to the nearest half value (e.g. 1.7 -> 1.5).
      */
     Half = "Half",
+  }
+  /**
+   * Reactive area modes of interactable elements.
+   *
+   * This enum is part of the 'sap/m/library' module export and must be accessed by the property 'ReactiveAreaMode'.
+   */
+  export enum ReactiveAreaMode {
+    /**
+     * The target element is displayed as part of a sentence.
+     */
+    Inline = "Inline",
+    /**
+     * The target element is displayed as on overlay on top of other interactive parts of the page.
+     */
+    Overlay = "Overlay",
   }
   /**
    * Enumeration of the `ResetAllMode` that can be used in a `TablePersoController`.
@@ -3318,13 +3335,13 @@ declare module "sap/m/library" {
     /**
      * Swipe from left to right
      *
-     * @deprecated (since 1.72) - replaced by {@link BeginToEnd}
+     * @deprecated As of version 1.72. replaced by {@link BeginToEnd}
      */
     LeftToRight = "LeftToRight",
     /**
      * Swipe from right to left.
      *
-     * @deprecated (since 1.72) - replaced by {@link EndToBegin}
+     * @deprecated As of version 1.72. replaced by {@link EndToBegin}
      */
     RightToLeft = "RightToLeft",
   }
@@ -3597,7 +3614,7 @@ declare module "sap/m/library" {
     /**
      * Placeholder for personalization settings button.
      *
-     * @deprecated (since 1.124) - the concept has been discarded.
+     * @deprecated As of version 1.124. the concept has been discarded.
      */
     PersonalizationSettingsPlaceholder = "PersonalizationSettingsPlaceholder",
     /**
@@ -3607,7 +3624,7 @@ declare module "sap/m/library" {
     /**
      * Placeholder for variant management.
      *
-     * @deprecated (since 1.124) - the concept has been discarded.
+     * @deprecated As of version 1.124. the concept has been discarded.
      */
     VariantManagementPlaceholder = "VariantManagementPlaceholder",
   }
@@ -4135,6 +4152,24 @@ declare module "sap/m/library" {
          */
         Sort = "Sort",
       }
+      /**
+       * Defines the available content sizes for the `sap.m.table.columnmenu.QuickAction` control.
+       *
+       * This enum is part of the 'sap/m/library' module export and must be accessed by the property 'table.columnmenu.QuickActionContentSize'.
+       */
+      enum QuickActionContentSize {
+        /**
+         * Large: Recommended for larger input controls, such as {@link sap.m.Input} or {@link sap.m.RatingIndicator}.
+         * If there is limited space, the input control moves to a new line below the label.
+         */
+        L = "L",
+        /**
+         * Small: Recommended for smaller controls, such as {@link sap.m.Switch} or {@link sap.m.Checkbox}. If there
+         * is limited space, only the label is wrapped. The input control is always right-aligned horizontally and
+         * middle-aligned vertically.
+         */
+        S = "S",
+      }
     }
   }
 
@@ -4314,7 +4349,7 @@ declare module "sap/m/ActionListItem" {
      *
      * @returns Mode of the list item.
      */
-    getMode(): (ListMode | keyof typeof ListMode) | "";
+    getMode(): ListMode | "";
     /**
      * Gets current value of property {@link #getText text}.
      *
@@ -4366,8 +4401,8 @@ declare module "sap/m/ActionSelect" {
    * and additionally trigger some actions.
    *
    * @since 1.16
-   * @deprecated (since 1.111) - with no replacement. The control is no longer considered part of the Fiori
-   * concept.
+   * @deprecated As of version 1.111. with no replacement. The control is no longer considered part of the
+   * Fiori concept.
    */
   export default class ActionSelect extends Select {
     /**
@@ -4471,8 +4506,8 @@ declare module "sap/m/ActionSelect" {
   /**
    * Describes the settings that can be provided to the ActionSelect constructor.
    *
-   * @deprecated (since 1.111) - with no replacement. The control is no longer considered part of the Fiori
-   * concept.
+   * @deprecated As of version 1.111. with no replacement. The control is no longer considered part of the
+   * Fiori concept.
    */
   export interface $ActionSelectSettings extends $SelectSettings {
     /**
@@ -4846,7 +4881,7 @@ declare module "sap/m/ActionSheet" {
      * This event is fired when the cancelButton is tapped. For iPad, this event is also fired when showCancelButton
      * is set to true, and Popover is closed by tapping outside.
      *
-     * @deprecated (since 1.20.0) - This event is deprecated, use the cancelButtonPress event instead.
+     * @deprecated As of version 1.20.0. This event is deprecated, use the cancelButtonPress event instead.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -4875,7 +4910,7 @@ declare module "sap/m/ActionSheet" {
      * This event is fired when the cancelButton is tapped. For iPad, this event is also fired when showCancelButton
      * is set to true, and Popover is closed by tapping outside.
      *
-     * @deprecated (since 1.20.0) - This event is deprecated, use the cancelButtonPress event instead.
+     * @deprecated As of version 1.20.0. This event is deprecated, use the cancelButtonPress event instead.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -4997,7 +5032,7 @@ declare module "sap/m/ActionSheet" {
      *
      * The passed function and listener object must match the ones used for event registration.
      *
-     * @deprecated (since 1.20.0) - This event is deprecated, use the cancelButtonPress event instead.
+     * @deprecated As of version 1.20.0. This event is deprecated, use the cancelButtonPress event instead.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -5079,7 +5114,7 @@ declare module "sap/m/ActionSheet" {
     /**
      * Fires event {@link #event:cancelButtonTap cancelButtonTap} to attached listeners.
      *
-     * @deprecated (since 1.20.0) - This event is deprecated, use the cancelButtonPress event instead.
+     * @deprecated As of version 1.20.0. This event is deprecated, use the cancelButtonPress event instead.
      * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * @returns Reference to `this` in order to allow method chaining
@@ -5124,7 +5159,7 @@ declare module "sap/m/ActionSheet" {
      *
      * @returns Value of property `placement`
      */
-    getPlacement(): PlacementType | keyof typeof PlacementType;
+    getPlacement(): PlacementType;
     /**
      * Gets the ID of the hidden label
      *
@@ -5354,7 +5389,7 @@ declare module "sap/m/ActionSheet" {
      * This event is fired when the cancelButton is tapped. For iPad, this event is also fired when showCancelButton
      * is set to true, and Popover is closed by tapping outside.
      *
-     * @deprecated (since 1.20.0) - This event is deprecated, use the cancelButtonPress event instead.
+     * @deprecated As of version 1.20.0. This event is deprecated, use the cancelButtonPress event instead.
      */
     cancelButtonTap?: (oEvent: Event) => void;
 
@@ -5469,14 +5504,14 @@ declare module "sap/m/ActionSheet" {
   /**
    * Parameters of the ActionSheet#cancelButtonTap event.
    *
-   * @deprecated (since 1.20.0) - This event is deprecated, use the cancelButtonPress event instead.
+   * @deprecated As of version 1.20.0. This event is deprecated, use the cancelButtonPress event instead.
    */
   export interface ActionSheet$CancelButtonTapEventParameters {}
 
   /**
    * Event object of the ActionSheet#cancelButtonTap event.
    *
-   * @deprecated (since 1.20.0) - This event is deprecated, use the cancelButtonPress event instead.
+   * @deprecated As of version 1.20.0. This event is deprecated, use the cancelButtonPress event instead.
    */
   export type ActionSheet$CancelButtonTapEvent = Event<
     ActionSheet$CancelButtonTapEventParameters,
@@ -5590,7 +5625,7 @@ declare module "sap/m/ActionTile" {
      *
      * @returns Value of property `badgeValueState`
      */
-    getBadgeValueState(): ValueState | keyof typeof ValueState;
+    getBadgeValueState(): ValueState;
     /**
      * Gets current value of property {@link #getEnableDynamicHeight enableDynamicHeight}.
      *
@@ -5626,7 +5661,7 @@ declare module "sap/m/ActionTile" {
      *
      * @returns Value of property `priority`
      */
-    getPriority(): Priority | keyof typeof Priority;
+    getPriority(): Priority;
     /**
      * Gets current value of property {@link #getPriorityText priorityText}.
      *
@@ -6219,7 +6254,7 @@ declare module "sap/m/App" {
      *
      * Fired when the orientation (portrait/landscape) of the device is changed.
      *
-     * @deprecated (since 1.20.0) - use {@link sap.ui.Device.orientation.attachHandler} instead.
+     * @deprecated As of version 1.20.0. use {@link sap.ui.Device.orientation.attachHandler} instead.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -6247,7 +6282,7 @@ declare module "sap/m/App" {
      *
      * Fired when the orientation (portrait/landscape) of the device is changed.
      *
-     * @deprecated (since 1.20.0) - use {@link sap.ui.Device.orientation.attachHandler} instead.
+     * @deprecated As of version 1.20.0. use {@link sap.ui.Device.orientation.attachHandler} instead.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -6267,7 +6302,7 @@ declare module "sap/m/App" {
      *
      * The passed function and listener object must match the ones used for event registration.
      *
-     * @deprecated (since 1.20.0) - use {@link sap.ui.Device.orientation.attachHandler} instead.
+     * @deprecated As of version 1.20.0. use {@link sap.ui.Device.orientation.attachHandler} instead.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -6284,7 +6319,7 @@ declare module "sap/m/App" {
     /**
      * Fires event {@link #event:orientationChange orientationChange} to attached listeners.
      *
-     * @deprecated (since 1.20.0) - use {@link sap.ui.Device.orientation.attachHandler} instead.
+     * @deprecated As of version 1.20.0. use {@link sap.ui.Device.orientation.attachHandler} instead.
      * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * @returns Reference to `this` in order to allow method chaining
@@ -6691,7 +6726,7 @@ declare module "sap/m/App" {
     /**
      * Fired when the orientation (portrait/landscape) of the device is changed.
      *
-     * @deprecated (since 1.20.0) - use {@link sap.ui.Device.orientation.attachHandler} instead.
+     * @deprecated As of version 1.20.0. use {@link sap.ui.Device.orientation.attachHandler} instead.
      */
     orientationChange?: (oEvent: App$OrientationChangeEvent) => void;
   }
@@ -6699,7 +6734,7 @@ declare module "sap/m/App" {
   /**
    * Parameters of the App#orientationChange event.
    *
-   * @deprecated (since 1.20.0) - use {@link sap.ui.Device.orientation.attachHandler} instead.
+   * @deprecated As of version 1.20.0. use {@link sap.ui.Device.orientation.attachHandler} instead.
    */
   export interface App$OrientationChangeEventParameters {
     /**
@@ -6711,7 +6746,7 @@ declare module "sap/m/App" {
   /**
    * Event object of the App#orientationChange event.
    *
-   * @deprecated (since 1.20.0) - use {@link sap.ui.Device.orientation.attachHandler} instead.
+   * @deprecated As of version 1.20.0. use {@link sap.ui.Device.orientation.attachHandler} instead.
    */
   export type App$OrientationChangeEvent = Event<
     App$OrientationChangeEventParameters,
@@ -6998,7 +7033,7 @@ declare module "sap/m/Avatar" {
      *
      * @returns Value of property `ariaHasPopup`
      */
-    getAriaHasPopup(): aria.HasPopup | keyof typeof aria.HasPopup;
+    getAriaHasPopup(): aria.HasPopup;
     /**
      * Returns array of IDs of the elements which are the current targets of the association {@link #getAriaLabelledBy ariaLabelledBy}.
      */
@@ -7013,7 +7048,7 @@ declare module "sap/m/Avatar" {
      *
      * @returns Value of property `backgroundColor`
      */
-    getBackgroundColor(): AvatarColor | keyof typeof AvatarColor;
+    getBackgroundColor(): AvatarColor;
     /**
      * Gets current value of property {@link #getBadgeIcon badgeIcon}.
      *
@@ -7046,7 +7081,7 @@ declare module "sap/m/Avatar" {
      *
      * @returns Value of property `badgeIconColor`
      */
-    getBadgeIconColor(): AvatarBadgeColor | keyof typeof AvatarBadgeColor;
+    getBadgeIconColor(): AvatarBadgeColor;
     /**
      * Gets current value of property {@link #getBadgeTooltip badgeTooltip}.
      *
@@ -7072,7 +7107,7 @@ declare module "sap/m/Avatar" {
      *
      * @returns Value of property `badgeValueState`
      */
-    getBadgeValueState(): ValueState | keyof typeof ValueState;
+    getBadgeValueState(): ValueState;
     /**
      * Gets current value of property {@link #getCustomDisplaySize customDisplaySize}.
      *
@@ -7132,7 +7167,7 @@ declare module "sap/m/Avatar" {
      *
      * @returns Value of property `displayShape`
      */
-    getDisplayShape(): AvatarShape | keyof typeof AvatarShape;
+    getDisplayShape(): AvatarShape;
     /**
      * Gets current value of property {@link #getDisplaySize displaySize}.
      *
@@ -7143,7 +7178,7 @@ declare module "sap/m/Avatar" {
      *
      * @returns Value of property `displaySize`
      */
-    getDisplaySize(): AvatarSize | keyof typeof AvatarSize;
+    getDisplaySize(): AvatarSize;
     /**
      * Gets current value of property {@link #getEnabled enabled}.
      *
@@ -7180,7 +7215,7 @@ declare module "sap/m/Avatar" {
      *
      * @returns Value of property `imageFitType`
      */
-    getImageFitType(): AvatarImageFitType | keyof typeof AvatarImageFitType;
+    getImageFitType(): AvatarImageFitType;
     /**
      * Gets current value of property {@link #getInitials initials}.
      *
@@ -8138,7 +8173,7 @@ declare module "sap/m/BadgeCustomData" {
      *
      * @returns Value of property `animation`
      */
-    getAnimation(): BadgeAnimationType | keyof typeof BadgeAnimationType;
+    getAnimation(): BadgeAnimationType;
     /**
      * Gets current value of property {@link #getVisible visible}.
      *
@@ -8475,7 +8510,7 @@ declare module "sap/m/Bar" {
      *
      * @returns Value of property `design`
      */
-    getDesign(): BarDesign | keyof typeof BarDesign;
+    getDesign(): BarDesign;
     /**
      * Gets current value of property {@link #getEnableFlexBox enableFlexBox}.
      *
@@ -8484,8 +8519,8 @@ declare module "sap/m/Bar" {
      *
      * Default value is `false`.
      *
-     * @deprecated (since 1.16) - replaced by `contentMiddle` aggregation. `contentMiddle` will always occupy
-     * of the 100% width when no `contentLeft` and `contentRight` are being set.
+     * @deprecated As of version 1.16. replaced by `contentMiddle` aggregation. `contentMiddle` will always
+     * occupy of the 100% width when no `contentLeft` and `contentRight` are being set.
      *
      * @returns Value of property `enableFlexBox`
      */
@@ -8497,7 +8532,7 @@ declare module "sap/m/Bar" {
      *
      * @returns The HTML-tag
      */
-    getHTMLTag(): IBarHTMLTag | keyof typeof IBarHTMLTag;
+    getHTMLTag(): IBarHTMLTag;
     /**
      * Gets current value of property {@link #getTitleAlignment titleAlignment}.
      *
@@ -8512,7 +8547,7 @@ declare module "sap/m/Bar" {
      *
      * @returns Value of property `titleAlignment`
      */
-    getTitleAlignment(): TitleAlignment | keyof typeof TitleAlignment;
+    getTitleAlignment(): TitleAlignment;
     /**
      * Gets current value of property {@link #getTranslucent translucent}.
      *
@@ -8521,8 +8556,8 @@ declare module "sap/m/Bar" {
      * Default value is `false`.
      *
      * @since 1.12
-     * @deprecated (since 1.18.6) - This property has no effect since release 1.18.6 and should not be used.
-     * Translucent bar may overlay an input and make it difficult to edit.
+     * @deprecated As of version 1.18.6. This property has no effect since release 1.18.6 and should not be
+     * used. Translucent bar may overlay an input and make it difficult to edit.
      *
      * @returns Value of property `translucent`
      */
@@ -8742,8 +8777,8 @@ declare module "sap/m/Bar" {
      *
      * Default value is `false`.
      *
-     * @deprecated (since 1.16) - replaced by `contentMiddle` aggregation. `contentMiddle` will always occupy
-     * of the 100% width when no `contentLeft` and `contentRight` are being set.
+     * @deprecated As of version 1.16. replaced by `contentMiddle` aggregation. `contentMiddle` will always
+     * occupy of the 100% width when no `contentLeft` and `contentRight` are being set.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -8798,8 +8833,8 @@ declare module "sap/m/Bar" {
      * Default value is `false`.
      *
      * @since 1.12
-     * @deprecated (since 1.18.6) - This property has no effect since release 1.18.6 and should not be used.
-     * Translucent bar may overlay an input and make it difficult to edit.
+     * @deprecated As of version 1.18.6. This property has no effect since release 1.18.6 and should not be
+     * used. Translucent bar may overlay an input and make it difficult to edit.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -8818,8 +8853,8 @@ declare module "sap/m/Bar" {
      * If this flag is set to true, contentMiddle will be rendered as a HBox and layoutData can be used to allocate
      * available space.
      *
-     * @deprecated (since 1.16) - replaced by `contentMiddle` aggregation. `contentMiddle` will always occupy
-     * of the 100% width when no `contentLeft` and `contentRight` are being set.
+     * @deprecated As of version 1.16. replaced by `contentMiddle` aggregation. `contentMiddle` will always
+     * occupy of the 100% width when no `contentLeft` and `contentRight` are being set.
      */
     enableFlexBox?: boolean | PropertyBindingInfo | `{${string}}`;
 
@@ -8827,8 +8862,8 @@ declare module "sap/m/Bar" {
      * Indicates whether the Bar is partially translucent. It is only applied for touch devices.
      *
      * @since 1.12
-     * @deprecated (since 1.18.6) - This property has no effect since release 1.18.6 and should not be used.
-     * Translucent bar may overlay an input and make it difficult to edit.
+     * @deprecated As of version 1.18.6. This property has no effect since release 1.18.6 and should not be
+     * used. Translucent bar may overlay an input and make it difficult to edit.
      */
     translucent?: boolean | PropertyBindingInfo | `{${string}}`;
 
@@ -9257,9 +9292,7 @@ declare module "sap/m/Breadcrumbs" {
      *
      * @returns Value of property `separatorStyle`
      */
-    getSeparatorStyle():
-      | BreadcrumbsSeparatorStyle
-      | keyof typeof BreadcrumbsSeparatorStyle;
+    getSeparatorStyle(): BreadcrumbsSeparatorStyle;
     /**
      * Checks for the provided `sap.m.Link` in the aggregation {@link #getLinks links}. and returns its index
      * if found or -1 otherwise.
@@ -9760,7 +9793,7 @@ declare module "sap/m/BusyDialog" {
      *
      * @returns Value of property `titleAlignment`
      */
-    getTitleAlignment(): TitleAlignment | keyof typeof TitleAlignment;
+    getTitleAlignment(): TitleAlignment;
     /**
      * Gets the tooltip of the BusyDialog.
      *
@@ -10212,7 +10245,7 @@ declare module "sap/m/BusyIndicator" {
      *
      * Default value is `"auto"`.
      *
-     * @deprecated (since 1.32.1) - the concept has been discarded.
+     * @deprecated As of version 1.32.1. the concept has been discarded.
      *
      * @returns Value of property `design`
      */
@@ -10252,7 +10285,7 @@ declare module "sap/m/BusyIndicator" {
      *
      * @returns Value of property `textDirection`
      */
-    getTextDirection(): TextDirection | keyof typeof TextDirection;
+    getTextDirection(): TextDirection;
     /**
      * Removes all the controls in the association named {@link #getAriaLabelledBy ariaLabelledBy}.
      *
@@ -10379,7 +10412,7 @@ declare module "sap/m/BusyIndicator" {
      *
      * Default value is `"auto"`.
      *
-     * @deprecated (since 1.32.1) - the concept has been discarded.
+     * @deprecated As of version 1.32.1. the concept has been discarded.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -10506,7 +10539,7 @@ declare module "sap/m/BusyIndicator" {
      * Setting this property will not have any effect on the appearance of the BusyIndicator in versions greater
      * than or equal to 1.32.1
      *
-     * @deprecated (since 1.32.1) - the concept has been discarded.
+     * @deprecated As of version 1.32.1. the concept has been discarded.
      */
     design?: string | PropertyBindingInfo;
 
@@ -10716,7 +10749,7 @@ declare module "sap/m/Button" {
      *
      * Fired when the user taps the control.
      *
-     * @deprecated (since 1.20) - replaced by `press` event
+     * @deprecated As of version 1.20. replaced by `press` event
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -10743,7 +10776,7 @@ declare module "sap/m/Button" {
      *
      * Fired when the user taps the control.
      *
-     * @deprecated (since 1.20) - replaced by `press` event
+     * @deprecated As of version 1.20. replaced by `press` event
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -10780,7 +10813,7 @@ declare module "sap/m/Button" {
      *
      * The passed function and listener object must match the ones used for event registration.
      *
-     * @deprecated (since 1.20) - replaced by `press` event
+     * @deprecated As of version 1.20. replaced by `press` event
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -10810,7 +10843,7 @@ declare module "sap/m/Button" {
     /**
      * Fires event {@link #event:tap tap} to attached listeners.
      *
-     * @deprecated (since 1.20) - replaced by `press` event
+     * @deprecated As of version 1.20. replaced by `press` event
      * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * @returns Reference to `this` in order to allow method chaining
@@ -10847,9 +10880,7 @@ declare module "sap/m/Button" {
      *
      * @returns Value of property `accessibleRole`
      */
-    getAccessibleRole():
-      | ButtonAccessibleRole
-      | keyof typeof ButtonAccessibleRole;
+    getAccessibleRole(): ButtonAccessibleRole;
     /**
      * Gets current value of property {@link #getActiveIcon activeIcon}.
      *
@@ -10885,7 +10916,7 @@ declare module "sap/m/Button" {
      *
      * @returns Value of property `ariaHasPopup`
      */
-    getAriaHasPopup(): aria.HasPopup | keyof typeof aria.HasPopup;
+    getAriaHasPopup(): aria.HasPopup;
     /**
      * Returns array of IDs of the elements which are the current targets of the association {@link #getAriaLabelledBy ariaLabelledBy}.
      */
@@ -10904,7 +10935,7 @@ declare module "sap/m/Button" {
      *
      * @returns Value of property `badgeStyle`
      */
-    getBadgeStyle(): BadgeStyle | keyof typeof BadgeStyle;
+    getBadgeStyle(): BadgeStyle;
     /**
      * Gets current value of property {@link #getEnabled enabled}.
      *
@@ -10986,7 +11017,7 @@ declare module "sap/m/Button" {
      *
      * @returns Value of property `textDirection`
      */
-    getTextDirection(): TextDirection | keyof typeof TextDirection;
+    getTextDirection(): TextDirection;
     /**
      * Gets current value of property {@link #getType type}.
      *
@@ -10997,7 +11028,7 @@ declare module "sap/m/Button" {
      *
      * @returns Value of property `type`
      */
-    getType(): ButtonType | keyof typeof ButtonType;
+    getType(): ButtonType;
     /**
      * Gets current value of property {@link #getWidth width}.
      *
@@ -11441,7 +11472,7 @@ declare module "sap/m/Button" {
     /**
      * Fired when the user taps the control.
      *
-     * @deprecated (since 1.20) - replaced by `press` event
+     * @deprecated As of version 1.20. replaced by `press` event
      */
     tap?: (oEvent: Event) => void;
 
@@ -11464,14 +11495,14 @@ declare module "sap/m/Button" {
   /**
    * Parameters of the Button#tap event.
    *
-   * @deprecated (since 1.20) - replaced by `press` event
+   * @deprecated As of version 1.20. replaced by `press` event
    */
   export interface Button$TapEventParameters {}
 
   /**
    * Event object of the Button#tap event.
    *
-   * @deprecated (since 1.20) - replaced by `press` event
+   * @deprecated As of version 1.20. replaced by `press` event
    */
   export type Button$TapEvent = Event<Button$TapEventParameters, Button>;
 }
@@ -11676,7 +11707,7 @@ declare module "sap/m/Carousel" {
      *
      * Carousel requires a new page to be loaded. This event may be used to fill the content of that page
      *
-     * @deprecated (since 1.18.7) - Since 1.18.7 pages are no longer loaded or unloaded
+     * @deprecated As of version 1.18.7. Since 1.18.7 pages are no longer loaded or unloaded
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -11703,7 +11734,7 @@ declare module "sap/m/Carousel" {
      *
      * Carousel requires a new page to be loaded. This event may be used to fill the content of that page
      *
-     * @deprecated (since 1.18.7) - Since 1.18.7 pages are no longer loaded or unloaded
+     * @deprecated As of version 1.18.7. Since 1.18.7 pages are no longer loaded or unloaded
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -11775,7 +11806,7 @@ declare module "sap/m/Carousel" {
      * Carousel does not display a page any longer and unloads it. This event may be used to clean up the content
      * of that page.
      *
-     * @deprecated (since 1.18.7) - Since 1.18.7 pages are no longer loaded or unloaded
+     * @deprecated As of version 1.18.7. Since 1.18.7 pages are no longer loaded or unloaded
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -11803,7 +11834,7 @@ declare module "sap/m/Carousel" {
      * Carousel does not display a page any longer and unloads it. This event may be used to clean up the content
      * of that page.
      *
-     * @deprecated (since 1.18.7) - Since 1.18.7 pages are no longer loaded or unloaded
+     * @deprecated As of version 1.18.7. Since 1.18.7 pages are no longer loaded or unloaded
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -11856,7 +11887,7 @@ declare module "sap/m/Carousel" {
      *
      * The passed function and listener object must match the ones used for event registration.
      *
-     * @deprecated (since 1.18.7) - Since 1.18.7 pages are no longer loaded or unloaded
+     * @deprecated As of version 1.18.7. Since 1.18.7 pages are no longer loaded or unloaded
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -11893,7 +11924,7 @@ declare module "sap/m/Carousel" {
      *
      * The passed function and listener object must match the ones used for event registration.
      *
-     * @deprecated (since 1.18.7) - Since 1.18.7 pages are no longer loaded or unloaded
+     * @deprecated As of version 1.18.7. Since 1.18.7 pages are no longer loaded or unloaded
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -11923,7 +11954,7 @@ declare module "sap/m/Carousel" {
     /**
      * Fires event {@link #event:loadPage loadPage} to attached listeners.
      *
-     * @deprecated (since 1.18.7) - Since 1.18.7 pages are no longer loaded or unloaded
+     * @deprecated As of version 1.18.7. Since 1.18.7 pages are no longer loaded or unloaded
      * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * @returns Reference to `this` in order to allow method chaining
@@ -11950,7 +11981,7 @@ declare module "sap/m/Carousel" {
     /**
      * Fires event {@link #event:unloadPage unloadPage} to attached listeners.
      *
-     * @deprecated (since 1.18.7) - Since 1.18.7 pages are no longer loaded or unloaded
+     * @deprecated As of version 1.18.7. Since 1.18.7 pages are no longer loaded or unloaded
      * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * @returns Reference to `this` in order to allow method chaining
@@ -11984,9 +12015,7 @@ declare module "sap/m/Carousel" {
      *
      * @returns Value of property `arrowsPlacement`
      */
-    getArrowsPlacement():
-      | CarouselArrowsPlacement
-      | keyof typeof CarouselArrowsPlacement;
+    getArrowsPlacement(): CarouselArrowsPlacement;
     /**
      * Gets current value of property {@link #getBackgroundDesign backgroundDesign}.
      *
@@ -11998,7 +12027,7 @@ declare module "sap/m/Carousel" {
      *
      * @returns Value of property `backgroundDesign`
      */
-    getBackgroundDesign(): BackgroundDesign | keyof typeof BackgroundDesign;
+    getBackgroundDesign(): BackgroundDesign;
     /**
      * Gets content of aggregation {@link #getCustomLayout customLayout}.
      *
@@ -12044,9 +12073,7 @@ declare module "sap/m/Carousel" {
      *
      * @returns Value of property `pageIndicatorBackgroundDesign`
      */
-    getPageIndicatorBackgroundDesign():
-      | BackgroundDesign
-      | keyof typeof BackgroundDesign;
+    getPageIndicatorBackgroundDesign(): BackgroundDesign;
     /**
      * Gets current value of property {@link #getPageIndicatorBorderDesign pageIndicatorBorderDesign}.
      *
@@ -12058,7 +12085,7 @@ declare module "sap/m/Carousel" {
      *
      * @returns Value of property `pageIndicatorBorderDesign`
      */
-    getPageIndicatorBorderDesign(): BorderDesign | keyof typeof BorderDesign;
+    getPageIndicatorBorderDesign(): BorderDesign;
     /**
      * Gets current value of property {@link #getPageIndicatorPlacement pageIndicatorPlacement}.
      *
@@ -12078,9 +12105,7 @@ declare module "sap/m/Carousel" {
      *
      * @returns Value of property `pageIndicatorPlacement`
      */
-    getPageIndicatorPlacement():
-      | CarouselPageIndicatorPlacementType
-      | keyof typeof CarouselPageIndicatorPlacementType;
+    getPageIndicatorPlacement(): CarouselPageIndicatorPlacementType;
     /**
      * Gets content of aggregation {@link #getPages pages}.
      *
@@ -12094,8 +12119,8 @@ declare module "sap/m/Carousel" {
      *
      * Default value is `true`.
      *
-     * @deprecated (since 1.18.7) - Since 1.18.7 pages are no longer loaded or unloaded. Therefore busy indicator
-     * is not necessary any longer.
+     * @deprecated As of version 1.18.7. Since 1.18.7 pages are no longer loaded or unloaded. Therefore busy
+     * indicator is not necessary any longer.
      *
      * @returns Value of property `showBusyIndicator`
      */
@@ -12393,8 +12418,8 @@ declare module "sap/m/Carousel" {
      *
      * Default value is `true`.
      *
-     * @deprecated (since 1.18.7) - Since 1.18.7 pages are no longer loaded or unloaded. Therefore busy indicator
-     * is not necessary any longer.
+     * @deprecated As of version 1.18.7. Since 1.18.7 pages are no longer loaded or unloaded. Therefore busy
+     * indicator is not necessary any longer.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -12492,8 +12517,8 @@ declare module "sap/m/Carousel" {
     /**
      * Show or hide busy indicator in the carousel when loading pages after swipe.
      *
-     * @deprecated (since 1.18.7) - Since 1.18.7 pages are no longer loaded or unloaded. Therefore busy indicator
-     * is not necessary any longer.
+     * @deprecated As of version 1.18.7. Since 1.18.7 pages are no longer loaded or unloaded. Therefore busy
+     * indicator is not necessary any longer.
      */
     showBusyIndicator?: boolean | PropertyBindingInfo | `{${string}}`;
 
@@ -12568,7 +12593,7 @@ declare module "sap/m/Carousel" {
     /**
      * Carousel requires a new page to be loaded. This event may be used to fill the content of that page
      *
-     * @deprecated (since 1.18.7) - Since 1.18.7 pages are no longer loaded or unloaded
+     * @deprecated As of version 1.18.7. Since 1.18.7 pages are no longer loaded or unloaded
      */
     loadPage?: (oEvent: Carousel$LoadPageEvent) => void;
 
@@ -12576,7 +12601,7 @@ declare module "sap/m/Carousel" {
      * Carousel does not display a page any longer and unloads it. This event may be used to clean up the content
      * of that page.
      *
-     * @deprecated (since 1.18.7) - Since 1.18.7 pages are no longer loaded or unloaded
+     * @deprecated As of version 1.18.7. Since 1.18.7 pages are no longer loaded or unloaded
      */
     unloadPage?: (oEvent: Carousel$UnloadPageEvent) => void;
 
@@ -12614,7 +12639,7 @@ declare module "sap/m/Carousel" {
   /**
    * Parameters of the Carousel#loadPage event.
    *
-   * @deprecated (since 1.18.7) - Since 1.18.7 pages are no longer loaded or unloaded
+   * @deprecated As of version 1.18.7. Since 1.18.7 pages are no longer loaded or unloaded
    */
   export interface Carousel$LoadPageEventParameters {
     /**
@@ -12626,7 +12651,7 @@ declare module "sap/m/Carousel" {
   /**
    * Event object of the Carousel#loadPage event.
    *
-   * @deprecated (since 1.18.7) - Since 1.18.7 pages are no longer loaded or unloaded
+   * @deprecated As of version 1.18.7. Since 1.18.7 pages are no longer loaded or unloaded
    */
   export type Carousel$LoadPageEvent = Event<
     Carousel$LoadPageEventParameters,
@@ -12664,7 +12689,7 @@ declare module "sap/m/Carousel" {
   /**
    * Parameters of the Carousel#unloadPage event.
    *
-   * @deprecated (since 1.18.7) - Since 1.18.7 pages are no longer loaded or unloaded
+   * @deprecated As of version 1.18.7. Since 1.18.7 pages are no longer loaded or unloaded
    */
   export interface Carousel$UnloadPageEventParameters {
     /**
@@ -12676,7 +12701,7 @@ declare module "sap/m/Carousel" {
   /**
    * Event object of the Carousel#unloadPage event.
    *
-   * @deprecated (since 1.18.7) - Since 1.18.7 pages are no longer loaded or unloaded
+   * @deprecated As of version 1.18.7. Since 1.18.7 pages are no longer loaded or unloaded
    */
   export type Carousel$UnloadPageEvent = Event<
     Carousel$UnloadPageEventParameters,
@@ -12774,7 +12799,7 @@ declare module "sap/m/CarouselLayout" {
      *
      * @returns Value of property `scrollMode`
      */
-    getScrollMode(): CarouselScrollMode | keyof typeof CarouselScrollMode;
+    getScrollMode(): CarouselScrollMode;
     /**
      * Gets current value of property {@link #getVisiblePagesCount visiblePagesCount}.
      *
@@ -13263,7 +13288,7 @@ declare module "sap/m/CheckBox" {
      *
      * @returns Value of property `textAlign`
      */
-    getTextAlign(): TextAlign | keyof typeof TextAlign;
+    getTextAlign(): TextAlign;
     /**
      * Gets current value of property {@link #getTextDirection textDirection}.
      *
@@ -13275,7 +13300,7 @@ declare module "sap/m/CheckBox" {
      *
      * @returns Value of property `textDirection`
      */
-    getTextDirection(): TextDirection | keyof typeof TextDirection;
+    getTextDirection(): TextDirection;
     /**
      * Gets current value of property {@link #getUseEntireWidth useEntireWidth}.
      *
@@ -13302,7 +13327,7 @@ declare module "sap/m/CheckBox" {
      *
      * @returns Value of property `valueState`
      */
-    getValueState(): ValueState | keyof typeof ValueState;
+    getValueState(): ValueState;
     /**
      * Gets current value of property {@link #getWidth width}.
      *
@@ -14161,7 +14186,7 @@ declare module "sap/m/ColorPalette" {
      * The last selected color in the ColorPalette.
      *
      * @since 1.122
-     * @experimental (since 1.122) - this property is in a beta state.
+     * @experimental As of version 1.122. this property is in a beta state.
      *
      * @returns Value of property `selectedColor`
      */
@@ -14205,7 +14230,7 @@ declare module "sap/m/ColorPalette" {
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
      * @since 1.122
-     * @experimental (since 1.122) - this property is in a beta state.
+     * @experimental As of version 1.122. this property is in a beta state.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -14229,7 +14254,7 @@ declare module "sap/m/ColorPalette" {
      * The last selected color in the ColorPalette.
      *
      * @since 1.122
-     * @experimental (since 1.122) - this property is in a beta state.
+     * @experimental As of version 1.122. this property is in a beta state.
      */
     selectedColor?: CSSColor | PropertyBindingInfo | `{${string}}`;
 
@@ -14610,16 +14635,14 @@ declare module "sap/m/ColorPalettePopover" {
      *
      * @returns Value of property `displayMode`
      */
-    getDisplayMode():
-      | ColorPickerDisplayMode
-      | keyof typeof ColorPickerDisplayMode;
+    getDisplayMode(): ColorPickerDisplayMode;
     /**
      * Gets current value of property {@link #getSelectedColor selectedColor}.
      *
      * The last selected color in the ColorPalette.
      *
      * @since 1.122
-     * @experimental (since 1.122) - this property is in a beta state.
+     * @experimental As of version 1.122. this property is in a beta state.
      *
      * @returns Value of property `selectedColor`
      */
@@ -14752,7 +14775,7 @@ declare module "sap/m/ColorPalettePopover" {
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
      * @since 1.122
-     * @experimental (since 1.122) - this property is in a beta state.
+     * @experimental As of version 1.122. this property is in a beta state.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -14838,7 +14861,7 @@ declare module "sap/m/ColorPalettePopover" {
      * The last selected color in the ColorPalette.
      *
      * @since 1.122
-     * @experimental (since 1.122) - this property is in a beta state.
+     * @experimental As of version 1.122. this property is in a beta state.
      */
     selectedColor?: CSSColor | PropertyBindingInfo | `{${string}}`;
 
@@ -15142,7 +15165,7 @@ declare module "sap/m/Column" {
      *
      * @returns Value of property `hAlign`
      */
-    getHAlign(): TextAlign | keyof typeof TextAlign;
+    getHAlign(): TextAlign;
     /**
      * Gets content of aggregation {@link #getHeader header}.
      *
@@ -15171,7 +15194,7 @@ declare module "sap/m/Column" {
      *
      * @returns Value of property `importance`
      */
-    getImportance(): Priority | keyof typeof Priority;
+    getImportance(): Priority;
     /**
      * Gets the rendering index of the column
      *
@@ -15262,7 +15285,7 @@ declare module "sap/m/Column" {
      *
      * @returns Value of property `popinDisplay`
      */
-    getPopinDisplay(): PopinDisplay | keyof typeof PopinDisplay;
+    getPopinDisplay(): PopinDisplay;
     /**
      * Gets current value of property {@link #getPopinHAlign popinHAlign}.
      *
@@ -15273,11 +15296,11 @@ declare module "sap/m/Column" {
      *
      * Default value is `Begin`.
      *
-     * @deprecated (since 1.14) - Use popinDisplay property instead.
+     * @deprecated As of version 1.14. Use popinDisplay property instead.
      *
      * @returns Value of property `popinHAlign`
      */
-    getPopinHAlign(): TextAlign | keyof typeof TextAlign;
+    getPopinHAlign(): TextAlign;
     /**
      * Gets current value of property {@link #getSortIndicator sortIndicator}.
      *
@@ -15291,7 +15314,7 @@ declare module "sap/m/Column" {
      *
      * @returns Value of property `sortIndicator`
      */
-    getSortIndicator(): SortOrder | keyof typeof SortOrder;
+    getSortIndicator(): SortOrder;
     /**
      * Gets current value of property {@link #getStyleClass styleClass}.
      *
@@ -15314,7 +15337,7 @@ declare module "sap/m/Column" {
      *
      * @returns Value of property `vAlign`
      */
-    getVAlign(): VerticalAlign | keyof typeof VerticalAlign;
+    getVAlign(): VerticalAlign;
     /**
      * Gets current value of property {@link #getVisible visible}.
      *
@@ -15631,7 +15654,7 @@ declare module "sap/m/Column" {
      *
      * Default value is `Begin`.
      *
-     * @deprecated (since 1.14) - Use popinDisplay property instead.
+     * @deprecated As of version 1.14. Use popinDisplay property instead.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -15808,7 +15831,7 @@ declare module "sap/m/Column" {
      *
      * **Note:** Controls with a text align do not inherit the horizontal alignment.
      *
-     * @deprecated (since 1.14) - Use popinDisplay property instead.
+     * @deprecated As of version 1.14. Use popinDisplay property instead.
      */
     popinHAlign?:
       | (TextAlign | keyof typeof TextAlign)
@@ -16086,7 +16109,7 @@ declare module "sap/m/ColumnListItem" {
      *
      * @returns Value of property `vAlign`
      */
-    getVAlign(): VerticalAlign | keyof typeof VerticalAlign;
+    getVAlign(): VerticalAlign;
     /**
      * Determines whether control has pop-in or not.
      *
@@ -17150,7 +17173,7 @@ declare module "sap/m/ComboBoxBase" {
     /**
      * Gets the enabled items from the aggregation named `items`.
      *
-     * @deprecated (since 1.86) - The enabled items should be managed by the application.
+     * @deprecated As of version 1.86. The enabled items should be managed by the application.
      *
      * @returns An array containing the enabled items.
      */
@@ -17219,7 +17242,7 @@ declare module "sap/m/ComboBoxBase" {
     /**
      * Gets the `list`.
      *
-     * @deprecated (since 1.62) - The list structure should not be used as per SAP note: 2746748.
+     * @deprecated As of version 1.62. The list structure should not be used as per SAP note: 2746748.
      * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * @returns The list instance object or `null`.
@@ -17844,7 +17867,7 @@ declare module "sap/m/ContentConfig" {
    * This element is used within the TileAttribute control that generates either a link or text
    *
    * @since 1.122
-   * @experimental (since 1.122)
+   * @experimental As of version 1.122.
    */
   export default class ContentConfig extends UI5Element {
     /**
@@ -17923,7 +17946,7 @@ declare module "sap/m/ContentConfig" {
      *
      * @returns Value of property `accessibleRole`
      */
-    getAccessibleRole(): LinkAccessibleRole | keyof typeof LinkAccessibleRole;
+    getAccessibleRole(): LinkAccessibleRole;
     /**
      * Gets current value of property {@link #getHref href}.
      *
@@ -17960,7 +17983,7 @@ declare module "sap/m/ContentConfig" {
      *
      * @returns Value of property `type`
      */
-    getType(): ContentConfigType | keyof typeof ContentConfigType;
+    getType(): ContentConfigType;
     /**
      * Sets a new value for property {@link #getAccessibleRole accessibleRole}.
      *
@@ -18041,7 +18064,7 @@ declare module "sap/m/ContentConfig" {
   /**
    * Describes the settings that can be provided to the ContentConfig constructor.
    *
-   * @experimental (since 1.122)
+   * @experimental As of version 1.122.
    */
   export interface $ContentConfigSettings extends $ElementSettings {
     /**
@@ -18328,7 +18351,7 @@ declare module "sap/m/CustomTile" {
    * is 8.5em and height is 10em.
    *
    * @since 1.12
-   * @deprecated (since 1.50) - use {@link sap.m.GenericTile} instead
+   * @deprecated As of version 1.50. use {@link sap.m.GenericTile} instead
    */
   export default class CustomTile extends Tile {
     /**
@@ -18422,7 +18445,7 @@ declare module "sap/m/CustomTile" {
   /**
    * Describes the settings that can be provided to the CustomTile constructor.
    *
-   * @deprecated (since 1.50) - use {@link sap.m.GenericTile} instead
+   * @deprecated As of version 1.50. use {@link sap.m.GenericTile} instead
    */
   export interface $CustomTileSettings extends $TileSettings {
     /**
@@ -18638,13 +18661,13 @@ declare module "sap/m/DatePicker" {
 
   import { AccessibilityInfo, ID } from "sap/ui/core/library";
 
-  import CalendarWeekNumbering from "sap/ui/core/date/CalendarWeekNumbering";
+  import CalendarWeekNumbering from "sap/base/i18n/date/CalendarWeekNumbering";
 
   import UI5Date from "sap/ui/core/date/UI5Date";
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
-  import CalendarType from "sap/ui/core/CalendarType";
+  import CalendarType from "sap/base/i18n/date/CalendarType";
 
   import UI5Element from "sap/ui/core/Element";
 
@@ -19157,8 +19180,8 @@ declare module "sap/m/DatePicker" {
      * Gets current value of property {@link #getDisplayFormatType displayFormatType}.
      *
      * Displays date in this given type in input field. Default value is taken from locale settings. Accepted
-     * are values of `sap.ui.core.CalendarType` or an empty string. If no type is set, the default type of the
-     * configuration is used. **Note:** If data binding on `value` property with type `sap.ui.model.type.Date`
+     * are values of {@link module:sap/base/i18n/date/CalendarType} or an empty string. If no type is set, the
+     * default type of the configuration is used. **Note:** If data binding on `value` property with type `sap.ui.model.type.Date`
      * is used, this property will be ignored.
      *
      * Default value is `empty string`.
@@ -19408,7 +19431,9 @@ declare module "sap/m/DatePicker" {
       /**
        * New value for property `calendarWeekNumbering`
        */
-      sCalendarWeekNumbering?: CalendarWeekNumbering
+      sCalendarWeekNumbering?:
+        | CalendarWeekNumbering
+        | keyof typeof CalendarWeekNumbering
     ): this;
     /**
      * Sets the displayFormat of the DatePicker.
@@ -19426,8 +19451,8 @@ declare module "sap/m/DatePicker" {
      * Sets a new value for property {@link #getDisplayFormatType displayFormatType}.
      *
      * Displays date in this given type in input field. Default value is taken from locale settings. Accepted
-     * are values of `sap.ui.core.CalendarType` or an empty string. If no type is set, the default type of the
-     * configuration is used. **Note:** If data binding on `value` property with type `sap.ui.model.type.Date`
+     * are values of {@link module:sap/base/i18n/date/CalendarType} or an empty string. If no type is set, the
+     * default type of the configuration is used. **Note:** If data binding on `value` property with type `sap.ui.model.type.Date`
      * is used, this property will be ignored.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
@@ -19525,7 +19550,7 @@ declare module "sap/m/DatePicker" {
       /**
        * New value for property `secondaryCalendarType`
        */
-      sSecondaryCalendarType: CalendarType
+      sSecondaryCalendarType: CalendarType | keyof typeof CalendarType
     ): this;
     /**
      * Sets a new value for property {@link #getShowCurrentDateButton showCurrentDateButton}.
@@ -19601,8 +19626,8 @@ declare module "sap/m/DatePicker" {
   export interface $DatePickerSettings extends $DateTimeFieldSettings {
     /**
      * Displays date in this given type in input field. Default value is taken from locale settings. Accepted
-     * are values of `sap.ui.core.CalendarType` or an empty string. If no type is set, the default type of the
-     * configuration is used. **Note:** If data binding on `value` property with type `sap.ui.model.type.Date`
+     * are values of {@link module:sap/base/i18n/date/CalendarType} or an empty string. If no type is set, the
+     * default type of the configuration is used. **Note:** If data binding on `value` property with type `sap.ui.model.type.Date`
      * is used, this property will be ignored.
      *
      * @since 1.28.6
@@ -19615,7 +19640,10 @@ declare module "sap/m/DatePicker" {
      *
      * @since 1.34.1
      */
-    secondaryCalendarType?: CalendarType | PropertyBindingInfo | `{${string}}`;
+    secondaryCalendarType?:
+      | (CalendarType | keyof typeof CalendarType)
+      | PropertyBindingInfo
+      | `{${string}}`;
 
     /**
      * Minimum date that can be shown and selected in the `DatePicker`. This must be a UI5Date or JavaScript
@@ -19678,7 +19706,7 @@ declare module "sap/m/DatePicker" {
      * @since 1.108.0
      */
     calendarWeekNumbering?:
-      | CalendarWeekNumbering
+      | (CalendarWeekNumbering | keyof typeof CalendarWeekNumbering)
       | PropertyBindingInfo
       | `{${string}}`;
 
@@ -20040,7 +20068,7 @@ declare module "sap/m/DateRangeSelection" {
     /**
      * Get the start date of the range.
      *
-     * @deprecated (since 1.22.0) - replaced by `dateValue` property of the {@link sap.m.DateTimeField}
+     * @deprecated As of version 1.22.0. replaced by `dateValue` property of the {@link sap.m.DateTimeField}
      *
      * @returns the start date of the date range
      */
@@ -20059,7 +20087,7 @@ declare module "sap/m/DateRangeSelection" {
     /**
      * Get the end date of the range.
      *
-     * @deprecated (since 1.22.0) - replaced by `secondDateValue` property
+     * @deprecated As of version 1.22.0. replaced by `secondDateValue` property
      *
      * @returns the end date of the date range
      */
@@ -20136,7 +20164,7 @@ declare module "sap/m/DateRangeSelection" {
     /**
      * Set the start date of the range.
      *
-     * @deprecated (since 1.22.0) - replaced by `dateValue` property of the {@link sap.m.DateTimeField}
+     * @deprecated As of version 1.22.0. replaced by `dateValue` property of the {@link sap.m.DateTimeField}
      *
      * @returns Reference to `this` for method chaining
      */
@@ -20191,7 +20219,7 @@ declare module "sap/m/DateRangeSelection" {
     /**
      * Set the end date of the range.
      *
-     * @deprecated (since 1.22.0) - replaced by `secondDateValue` property
+     * @deprecated As of version 1.22.0. replaced by `secondDateValue` property
      *
      * @returns Reference to `this` for method chaining
      */
@@ -20254,14 +20282,14 @@ declare module "sap/m/DateRangeSelection" {
     /**
      * Start date of the range.
      *
-     * @deprecated (since 1.22.0) - replaced by `dateValue` property of the {@link sap.m.DateTimeField}
+     * @deprecated As of version 1.22.0. replaced by `dateValue` property of the {@link sap.m.DateTimeField}
      */
     from?: object | PropertyBindingInfo | `{${string}}`;
 
     /**
      * End date of the range.
      *
-     * @deprecated (since 1.22.0) - replaced by `secondDateValue` property
+     * @deprecated As of version 1.22.0. replaced by `secondDateValue` property
      */
     to?: object | PropertyBindingInfo | `{${string}}`;
   }
@@ -20696,7 +20724,7 @@ declare module "sap/m/DateTimeInput" {
    * `sap.m.TimePicker` or `sap.m.DateTimePicker` control.
    *
    * @since 1.9.1
-   * @deprecated (since 1.32.8) - replaced by {@link sap.m.DatePicker}, {@link sap.m.TimePicker} or {@link sap.m.DateTimePicker}
+   * @deprecated As of version 1.32.8. replaced by {@link sap.m.DatePicker}, {@link sap.m.TimePicker} or {@link sap.m.DateTimePicker}
    */
   export default class DateTimeInput
     extends Control
@@ -20973,7 +21001,7 @@ declare module "sap/m/DateTimeInput" {
      *
      * @returns Value of property `textAlign`
      */
-    getTextAlign(): TextAlign | keyof typeof TextAlign;
+    getTextAlign(): TextAlign;
     /**
      * Gets current value of property {@link #getTextDirection textDirection}.
      *
@@ -20985,7 +21013,7 @@ declare module "sap/m/DateTimeInput" {
      *
      * @returns Value of property `textDirection`
      */
-    getTextDirection(): TextDirection | keyof typeof TextDirection;
+    getTextDirection(): TextDirection;
     /**
      * Gets current value of property {@link #getType type}.
      *
@@ -20996,7 +21024,7 @@ declare module "sap/m/DateTimeInput" {
      *
      * @returns Value of property `type`
      */
-    getType(): DateTimeInputType | keyof typeof DateTimeInputType;
+    getType(): DateTimeInputType;
     /**
      * Gets current value of property {@link #getValue value}.
      *
@@ -21031,7 +21059,7 @@ declare module "sap/m/DateTimeInput" {
      *
      * @returns Value of property `valueState`
      */
-    getValueState(): ValueState | keyof typeof ValueState;
+    getValueState(): ValueState;
     /**
      * Gets current value of property {@link #getValueStateText valueStateText}.
      *
@@ -21355,7 +21383,7 @@ declare module "sap/m/DateTimeInput" {
   /**
    * Describes the settings that can be provided to the DateTimeInput constructor.
    *
-   * @deprecated (since 1.32.8) - replaced by {@link sap.m.DatePicker}, {@link sap.m.TimePicker} or {@link sap.m.DateTimePicker}
+   * @deprecated As of version 1.32.8. replaced by {@link sap.m.DatePicker}, {@link sap.m.TimePicker} or {@link sap.m.DateTimePicker}
    */
   export interface $DateTimeInputSettings extends $ControlSettings {
     /**
@@ -22719,7 +22747,7 @@ declare module "sap/m/Dialog" {
      * ID of the element which is the current target of the association {@link #getLeftButton leftButton}, or
      * `null`.
      *
-     * @deprecated (since 1.15.1) - `LeftButton` has been deprecated since 1.15.1. Please use the `beginButton`
+     * @deprecated As of version 1.15.1. `LeftButton` has been deprecated since 1.15.1. Please use the `beginButton`
      * instead which is more RTL friendly.
      */
     getLeftButton(): ID | null;
@@ -22741,7 +22769,7 @@ declare module "sap/m/Dialog" {
      * ID of the element which is the current target of the association {@link #getRightButton rightButton},
      * or `null`.
      *
-     * @deprecated (since 1.15.1) - `RightButton` has been deprecated since 1.15.1. Please use the `endButton`
+     * @deprecated As of version 1.15.1. `RightButton` has been deprecated since 1.15.1. Please use the `endButton`
      * instead which is more RTL friendly.
      */
     getRightButton(): ID | null;
@@ -22772,7 +22800,7 @@ declare module "sap/m/Dialog" {
      *
      * @returns Value of property `state`
      */
-    getState(): ValueState | keyof typeof ValueState;
+    getState(): ValueState;
     /**
      * Gets current value of property {@link #getStretch stretch}.
      *
@@ -22795,9 +22823,9 @@ declare module "sap/m/Dialog" {
      * Default value is `false`.
      *
      * @since 1.11.2
-     * @deprecated (since 1.13.1) - Please use the new stretch property instead. This enables a stretched Dialog
-     * even on tablet and desktop. If you want to achieve the same effect as `stretchOnPhone`, please set the
-     * stretch with `Device.system.phone`, then the Dialog is only stretched when it runs on a phone.
+     * @deprecated As of version 1.13.1. Please use the new stretch property instead. This enables a stretched
+     * Dialog even on tablet and desktop. If you want to achieve the same effect as `stretchOnPhone`, please
+     * set the stretch with `Device.system.phone`, then the Dialog is only stretched when it runs on a phone.
      *
      * @returns Value of property `stretchOnPhone`
      */
@@ -22836,7 +22864,7 @@ declare module "sap/m/Dialog" {
      *
      * @returns Value of property `titleAlignment`
      */
-    getTitleAlignment(): TitleAlignment | keyof typeof TitleAlignment;
+    getTitleAlignment(): TitleAlignment;
     /**
      * Gets current value of property {@link #getType type}.
      *
@@ -22848,7 +22876,7 @@ declare module "sap/m/Dialog" {
      *
      * @returns Value of property `type`
      */
-    getType(): DialogType | keyof typeof DialogType;
+    getType(): DialogType;
     /**
      * Gets current value of property {@link #getVerticalScrolling verticalScrolling}.
      *
@@ -23240,7 +23268,7 @@ declare module "sap/m/Dialog" {
     /**
      * Sets the associated {@link #getLeftButton leftButton}.
      *
-     * @deprecated (since 1.15.1) - `LeftButton` has been deprecated since 1.15.1. Please use the `beginButton`
+     * @deprecated As of version 1.15.1. `LeftButton` has been deprecated since 1.15.1. Please use the `beginButton`
      * instead which is more RTL friendly.
      *
      * @returns Reference to `this` in order to allow method chaining
@@ -23276,7 +23304,7 @@ declare module "sap/m/Dialog" {
     /**
      * Sets the associated {@link #getRightButton rightButton}.
      *
-     * @deprecated (since 1.15.1) - `RightButton` has been deprecated since 1.15.1. Please use the `endButton`
+     * @deprecated As of version 1.15.1. `RightButton` has been deprecated since 1.15.1. Please use the `endButton`
      * instead which is more RTL friendly.
      *
      * @returns Reference to `this` in order to allow method chaining
@@ -23361,9 +23389,9 @@ declare module "sap/m/Dialog" {
      * Default value is `false`.
      *
      * @since 1.11.2
-     * @deprecated (since 1.13.1) - Please use the new stretch property instead. This enables a stretched Dialog
-     * even on tablet and desktop. If you want to achieve the same effect as `stretchOnPhone`, please set the
-     * stretch with `Device.system.phone`, then the Dialog is only stretched when it runs on a phone.
+     * @deprecated As of version 1.13.1. Please use the new stretch property instead. This enables a stretched
+     * Dialog even on tablet and desktop. If you want to achieve the same effect as `stretchOnPhone`, please
+     * set the stretch with `Device.system.phone`, then the Dialog is only stretched when it runs on a phone.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -23519,9 +23547,9 @@ declare module "sap/m/Dialog" {
      * Determines whether the Dialog will be displayed on full screen on a phone.
      *
      * @since 1.11.2
-     * @deprecated (since 1.13.1) - Please use the new stretch property instead. This enables a stretched Dialog
-     * even on tablet and desktop. If you want to achieve the same effect as `stretchOnPhone`, please set the
-     * stretch with `Device.system.phone`, then the Dialog is only stretched when it runs on a phone.
+     * @deprecated As of version 1.13.1. Please use the new stretch property instead. This enables a stretched
+     * Dialog even on tablet and desktop. If you want to achieve the same effect as `stretchOnPhone`, please
+     * set the stretch with `Device.system.phone`, then the Dialog is only stretched when it runs on a phone.
      */
     stretchOnPhone?: boolean | PropertyBindingInfo | `{${string}}`;
 
@@ -23700,7 +23728,7 @@ declare module "sap/m/Dialog" {
      * is only removed from the bar, not destroyed. When `showHeader` is set to `false`, this property will
      * be ignored. Setting `leftButton` will also set the `beginButton` internally.
      *
-     * @deprecated (since 1.15.1) - `LeftButton` has been deprecated since 1.15.1. Please use the `beginButton`
+     * @deprecated As of version 1.15.1. `LeftButton` has been deprecated since 1.15.1. Please use the `beginButton`
      * instead which is more RTL friendly.
      */
     leftButton?: Button | string;
@@ -23710,7 +23738,7 @@ declare module "sap/m/Dialog" {
      * the Right button from the bar. And the button is only removed from the bar, not destroyed. When `showHeader`
      * is set to false, this property will be ignored. Setting `rightButton` will also set the `endButton` internally.
      *
-     * @deprecated (since 1.15.1) - `RightButton` has been deprecated since 1.15.1. Please use the `endButton`
+     * @deprecated As of version 1.15.1. `RightButton` has been deprecated since 1.15.1. Please use the `endButton`
      * instead which is more RTL friendly.
      */
     rightButton?: Button | string;
@@ -23936,7 +23964,7 @@ declare module "sap/m/DisplayListItem" {
      *
      * @returns Value of property `valueTextDirection`
      */
-    getValueTextDirection(): TextDirection | keyof typeof TextDirection;
+    getValueTextDirection(): TextDirection;
     /**
      * Sets a new value for property {@link #getLabel label}.
      *
@@ -24119,7 +24147,7 @@ declare module "sap/m/DraftIndicator" {
      *
      * @returns Value of property `state`
      */
-    getState(): DraftIndicatorState | keyof typeof DraftIndicatorState;
+    getState(): DraftIndicatorState;
     /**
      * Sets a new value for property {@link #getMinDisplayTime minDisplayTime}.
      *
@@ -24701,7 +24729,7 @@ declare module "sap/m/DynamicDateRange" {
 
   import DynamicDateOption from "sap/m/DynamicDateOption";
 
-  import CalendarWeekNumbering from "sap/ui/core/date/CalendarWeekNumbering";
+  import CalendarWeekNumbering from "sap/base/i18n/date/CalendarWeekNumbering";
 
   import DynamicDateFormat from "sap/m/DynamicDateFormat";
 
@@ -25191,7 +25219,7 @@ declare module "sap/m/DynamicDateRange" {
      *
      * @returns Value of property `valueState`
      */
-    getValueState(): ValueState | keyof typeof ValueState;
+    getValueState(): ValueState;
     /**
      * Gets current value of property {@link #getValueStateText valueStateText}.
      *
@@ -25359,7 +25387,9 @@ declare module "sap/m/DynamicDateRange" {
       /**
        * New value for property `calendarWeekNumbering`
        */
-      sCalendarWeekNumbering?: CalendarWeekNumbering
+      sCalendarWeekNumbering?:
+        | CalendarWeekNumbering
+        | keyof typeof CalendarWeekNumbering
     ): this;
     /**
      * Sets a new value for property {@link #getEditable editable}.
@@ -25762,7 +25792,7 @@ declare module "sap/m/DynamicDateRange" {
      * @since 1.111.0
      */
     calendarWeekNumbering?:
-      | CalendarWeekNumbering
+      | (CalendarWeekNumbering | keyof typeof CalendarWeekNumbering)
       | PropertyBindingInfo
       | `{${string}}`;
 
@@ -26309,9 +26339,7 @@ declare module "sap/m/ExpandableText" {
      *
      * @returns Value of property `emptyIndicatorMode`
      */
-    getEmptyIndicatorMode():
-      | EmptyIndicatorMode
-      | keyof typeof EmptyIndicatorMode;
+    getEmptyIndicatorMode(): EmptyIndicatorMode;
     /**
      * Gets current value of property {@link #getMaxCharacters maxCharacters}.
      *
@@ -26333,9 +26361,7 @@ declare module "sap/m/ExpandableText" {
      *
      * @returns Value of property `overflowMode`
      */
-    getOverflowMode():
-      | ExpandableTextOverflowMode
-      | keyof typeof ExpandableTextOverflowMode;
+    getOverflowMode(): ExpandableTextOverflowMode;
     /**
      * Gets current value of property {@link #getRenderWhitespace renderWhitespace}.
      *
@@ -26370,7 +26396,7 @@ declare module "sap/m/ExpandableText" {
      *
      * @returns Value of property `textAlign`
      */
-    getTextAlign(): TextAlign | keyof typeof TextAlign;
+    getTextAlign(): TextAlign;
     /**
      * Gets current value of property {@link #getTextDirection textDirection}.
      *
@@ -26382,7 +26408,7 @@ declare module "sap/m/ExpandableText" {
      *
      * @returns Value of property `textDirection`
      */
-    getTextDirection(): TextDirection | keyof typeof TextDirection;
+    getTextDirection(): TextDirection;
     /**
      * Returns the text node container's DOM reference. This can be different from `getDomRef` when inner wrapper
      * is needed.
@@ -26402,7 +26428,7 @@ declare module "sap/m/ExpandableText" {
      *
      * @returns Value of property `wrappingType`
      */
-    getWrappingType(): WrappingType | keyof typeof WrappingType;
+    getWrappingType(): WrappingType;
     /**
      * Returns if the control can be bound to a label
      *
@@ -27030,7 +27056,7 @@ declare module "sap/m/FacetFilter" {
      *
      * @returns Value of property `type`
      */
-    getType(): FacetFilterType | keyof typeof FacetFilterType;
+    getType(): FacetFilterType;
     /**
      * Checks for the provided `sap.m.FacetFilterList` in the aggregation {@link #getLists lists}. and returns
      * its index if found or -1 otherwise.
@@ -27387,7 +27413,7 @@ declare module "sap/m/FacetFilterItem" {
      *
      * Defines the number of objects that match this item in the target data set.
      *
-     * @deprecated (since 1.18.11) - replaced by `setCounter` method
+     * @deprecated As of version 1.18.11. replaced by `setCounter` method
      *
      * @returns Value of property `count`
      */
@@ -27460,7 +27486,7 @@ declare module "sap/m/FacetFilterItem" {
     /**
      * Defines the number of objects that match this item in the target data set.
      *
-     * @deprecated (since 1.18.11) - replaced by `setCounter` method
+     * @deprecated As of version 1.18.11. replaced by `setCounter` method
      */
     count?: int | PropertyBindingInfo | `{${string}}`;
   }
@@ -27859,9 +27885,7 @@ declare module "sap/m/FacetFilterList" {
      *
      * @returns Value of property `dataType`
      */
-    getDataType():
-      | FacetFilterListDataType
-      | keyof typeof FacetFilterListDataType;
+    getDataType(): FacetFilterListDataType;
     /**
      * Gets current value of property {@link #getEnableCaseInsensitiveSearch enableCaseInsensitiveSearch}.
      *
@@ -27889,7 +27913,7 @@ declare module "sap/m/FacetFilterList" {
      *
      * Default value is `true`.
      *
-     * @deprecated (since 1.20.0) - replaced by `setMode` method. `FacetFilterList` overrides the `setMode`
+     * @deprecated As of version 1.20.0. replaced by `setMode` method. `FacetFilterList` overrides the `setMode`
      * method to restrict the possible modes to `MultiSelect` and `SingleSelectMaster`. All other modes are
      * ignored and will not be set.
      *
@@ -28219,7 +28243,7 @@ declare module "sap/m/FacetFilterList" {
     /**
      * Specifies whether multiple or single selection is used.
      *
-     * @deprecated (since 1.20.0) - replaced by `setMode` method. `FacetFilterList` overrides the `setMode`
+     * @deprecated As of version 1.20.0. replaced by `setMode` method. `FacetFilterList` overrides the `setMode`
      * method to restrict the possible modes to `MultiSelect` and `SingleSelectMaster`. All other modes are
      * ignored and will not be set.
      */
@@ -28544,12 +28568,12 @@ declare module "sap/m/FeedContent" {
      *
      * Default value is `Auto`.
      *
-     * @deprecated (since 1.38.0) - The FeedContent control has now a fixed size, depending on the used media
-     * (desktop, tablet or phone).
+     * @deprecated As of version 1.38.0. The FeedContent control has now a fixed size, depending on the used
+     * media (desktop, tablet or phone).
      *
      * @returns Value of property `size`
      */
-    getSize(): Size | keyof typeof Size;
+    getSize(): Size;
     /**
      * Gets current value of property {@link #getSubheader subheader}.
      *
@@ -28587,7 +28611,7 @@ declare module "sap/m/FeedContent" {
      *
      * @returns Value of property `valueColor`
      */
-    getValueColor(): ValueColor | keyof typeof ValueColor;
+    getValueColor(): ValueColor;
     /**
      * Sets a new value for property {@link #getContentText contentText}.
      *
@@ -28613,8 +28637,8 @@ declare module "sap/m/FeedContent" {
      *
      * Default value is `Auto`.
      *
-     * @deprecated (since 1.38.0) - The FeedContent control has now a fixed size, depending on the used media
-     * (desktop, tablet or phone).
+     * @deprecated As of version 1.38.0. The FeedContent control has now a fixed size, depending on the used
+     * media (desktop, tablet or phone).
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -28698,8 +28722,8 @@ declare module "sap/m/FeedContent" {
     /**
      * Updates the size of the chart. If not set then the default size is applied based on the device tile.
      *
-     * @deprecated (since 1.38.0) - The FeedContent control has now a fixed size, depending on the used media
-     * (desktop, tablet or phone).
+     * @deprecated As of version 1.38.0. The FeedContent control has now a fixed size, depending on the used
+     * media (desktop, tablet or phone).
      */
     size?: (Size | keyof typeof Size) | PropertyBindingInfo | `{${string}}`;
 
@@ -28922,7 +28946,7 @@ declare module "sap/m/FeedInput" {
      * Text for Picture which will be read by screenreader. If a new ariaLabelForPicture is set, any previously
      * set ariaLabelForPicture is deactivated.
      *
-     * @deprecated (since 1.88) - This will not have any effect in code now.
+     * @deprecated As of version 1.88. This will not have any effect in code now.
      *
      * @returns Value of property `ariaLabelForPicture`
      */
@@ -29001,7 +29025,7 @@ declare module "sap/m/FeedInput" {
      *
      * Default value is `true`.
      *
-     * @deprecated (since 1.88) - Image replaced by {@link sap.m.Avatar }
+     * @deprecated As of version 1.88. Image replaced by {@link sap.m.Avatar }
      *
      * @returns Value of property `iconDensityAware`
      */
@@ -29017,7 +29041,7 @@ declare module "sap/m/FeedInput" {
      *
      * @returns Value of property `iconDisplayShape`
      */
-    getIconDisplayShape(): AvatarShape | keyof typeof AvatarShape;
+    getIconDisplayShape(): AvatarShape;
     /**
      * Gets current value of property {@link #getIconInitials iconInitials}.
      *
@@ -29041,7 +29065,7 @@ declare module "sap/m/FeedInput" {
      *
      * @returns Value of property `iconSize`
      */
-    getIconSize(): AvatarSize | keyof typeof AvatarSize;
+    getIconSize(): AvatarSize;
     /**
      * Gets current value of property {@link #getMaxLength maxLength}.
      *
@@ -29122,7 +29146,7 @@ declare module "sap/m/FeedInput" {
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
-     * @deprecated (since 1.88) - This will not have any effect in code now.
+     * @deprecated As of version 1.88. This will not have any effect in code now.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -29243,7 +29267,7 @@ declare module "sap/m/FeedInput" {
      *
      * Default value is `true`.
      *
-     * @deprecated (since 1.88) - Image replaced by {@link sap.m.Avatar }
+     * @deprecated As of version 1.88. Image replaced by {@link sap.m.Avatar }
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -29528,7 +29552,7 @@ declare module "sap/m/FeedInput" {
      *
      * Please be aware that this property is relevant only for images and not for icons.
      *
-     * @deprecated (since 1.88) - Image replaced by {@link sap.m.Avatar }
+     * @deprecated As of version 1.88. Image replaced by {@link sap.m.Avatar }
      */
     iconDensityAware?: boolean | PropertyBindingInfo | `{${string}}`;
 
@@ -29545,7 +29569,7 @@ declare module "sap/m/FeedInput" {
      * Text for Picture which will be read by screenreader. If a new ariaLabelForPicture is set, any previously
      * set ariaLabelForPicture is deactivated.
      *
-     * @deprecated (since 1.88) - This will not have any effect in code now.
+     * @deprecated As of version 1.88. This will not have any effect in code now.
      */
     ariaLabelForPicture?: string | PropertyBindingInfo;
 
@@ -29890,7 +29914,7 @@ declare module "sap/m/FeedListItem" {
      *
      * @returns Value of property `convertLinksToAnchorTags`
      */
-    getConvertLinksToAnchorTags(): LinkConversion | keyof typeof LinkConversion;
+    getConvertLinksToAnchorTags(): LinkConversion;
     /**
      * Gets current value of property {@link #getIcon icon}.
      *
@@ -29923,7 +29947,7 @@ declare module "sap/m/FeedListItem" {
      *
      * Default value is `true`.
      *
-     * @deprecated (since 1.88) - Image is replaced by {@link sap.m.Avatar }
+     * @deprecated As of version 1.88. Image is replaced by {@link sap.m.Avatar }
      *
      * @returns Value of property `iconDensityAware`
      */
@@ -29939,7 +29963,7 @@ declare module "sap/m/FeedListItem" {
      *
      * @returns Value of property `iconDisplayShape`
      */
-    getIconDisplayShape(): AvatarShape | keyof typeof AvatarShape;
+    getIconDisplayShape(): AvatarShape;
     /**
      * Gets current value of property {@link #getIconInitials iconInitials}.
      *
@@ -29963,7 +29987,7 @@ declare module "sap/m/FeedListItem" {
      *
      * @returns Value of property `iconSize`
      */
-    getIconSize(): AvatarSize | keyof typeof AvatarSize;
+    getIconSize(): AvatarSize;
     /**
      * Gets current value of property {@link #getInfo info}.
      *
@@ -30221,7 +30245,7 @@ declare module "sap/m/FeedListItem" {
      *
      * Default value is `true`.
      *
-     * @deprecated (since 1.88) - Image is replaced by {@link sap.m.Avatar }
+     * @deprecated As of version 1.88. Image is replaced by {@link sap.m.Avatar }
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -30559,7 +30583,7 @@ declare module "sap/m/FeedListItem" {
      *
      * If bandwidth is the key for the application, set this value to false.
      *
-     * @deprecated (since 1.88) - Image is replaced by {@link sap.m.Avatar }
+     * @deprecated As of version 1.88. Image is replaced by {@link sap.m.Avatar }
      */
     iconDensityAware?: boolean | PropertyBindingInfo | `{${string}}`;
 
@@ -31157,7 +31181,7 @@ declare module "sap/m/FlexBox" {
      *
      * @returns Value of property `alignContent`
      */
-    getAlignContent(): FlexAlignContent | keyof typeof FlexAlignContent;
+    getAlignContent(): FlexAlignContent;
     /**
      * Gets current value of property {@link #getAlignItems alignItems}.
      *
@@ -31168,7 +31192,7 @@ declare module "sap/m/FlexBox" {
      *
      * @returns Value of property `alignItems`
      */
-    getAlignItems(): FlexAlignItems | keyof typeof FlexAlignItems;
+    getAlignItems(): FlexAlignItems;
     /**
      * Gets current value of property {@link #getBackgroundDesign backgroundDesign}.
      *
@@ -31180,7 +31204,7 @@ declare module "sap/m/FlexBox" {
      *
      * @returns Value of property `backgroundDesign`
      */
-    getBackgroundDesign(): BackgroundDesign | keyof typeof BackgroundDesign;
+    getBackgroundDesign(): BackgroundDesign;
     /**
      * Gets current value of property {@link #getDirection direction}.
      *
@@ -31191,7 +31215,7 @@ declare module "sap/m/FlexBox" {
      *
      * @returns Value of property `direction`
      */
-    getDirection(): FlexDirection | keyof typeof FlexDirection;
+    getDirection(): FlexDirection;
     /**
      * Gets current value of property {@link #getDisplayInline displayInline}.
      *
@@ -31245,7 +31269,7 @@ declare module "sap/m/FlexBox" {
      *
      * @returns Value of property `justifyContent`
      */
-    getJustifyContent(): FlexJustifyContent | keyof typeof FlexJustifyContent;
+    getJustifyContent(): FlexJustifyContent;
     /**
      * Gets current value of property {@link #getRenderType renderType}.
      *
@@ -31258,7 +31282,7 @@ declare module "sap/m/FlexBox" {
      *
      * @returns Value of property `renderType`
      */
-    getRenderType(): FlexRendertype | keyof typeof FlexRendertype;
+    getRenderType(): FlexRendertype;
     /**
      * Gets current value of property {@link #getWidth width}.
      *
@@ -31284,7 +31308,7 @@ declare module "sap/m/FlexBox" {
      *
      * @returns Value of property `wrap`
      */
-    getWrap(): FlexWrap | keyof typeof FlexWrap;
+    getWrap(): FlexWrap;
     /**
      * Checks for the provided `sap.ui.core.Control` in the aggregation {@link #getItems items}. and returns
      * its index if found or -1 otherwise.
@@ -31734,7 +31758,7 @@ declare module "sap/m/FlexItemData" {
      *
      * @returns Value of property `alignSelf`
      */
-    getAlignSelf(): FlexAlignSelf | keyof typeof FlexAlignSelf;
+    getAlignSelf(): FlexAlignSelf;
     /**
      * Gets current value of property {@link #getBackgroundDesign backgroundDesign}.
      *
@@ -31746,7 +31770,7 @@ declare module "sap/m/FlexItemData" {
      *
      * @returns Value of property `backgroundDesign`
      */
-    getBackgroundDesign(): BackgroundDesign | keyof typeof BackgroundDesign;
+    getBackgroundDesign(): BackgroundDesign;
     /**
      * Gets current value of property {@link #getBaseSize baseSize}.
      *
@@ -32240,7 +32264,7 @@ declare module "sap/m/FormattedText" {
      *
      * @returns Value of property `convertLinksToAnchorTags`
      */
-    getConvertLinksToAnchorTags(): LinkConversion | keyof typeof LinkConversion;
+    getConvertLinksToAnchorTags(): LinkConversion;
     /**
      * Gets current value of property {@link #getHeight height}.
      *
@@ -32304,7 +32328,7 @@ declare module "sap/m/FormattedText" {
      *
      * @returns Value of property `textAlign`
      */
-    getTextAlign(): TextAlign | keyof typeof TextAlign;
+    getTextAlign(): TextAlign;
     /**
      * Gets current value of property {@link #getTextDirection textDirection}.
      *
@@ -32320,7 +32344,7 @@ declare module "sap/m/FormattedText" {
      *
      * @returns Value of property `textDirection`
      */
-    getTextDirection(): TextDirection | keyof typeof TextDirection;
+    getTextDirection(): TextDirection;
     /**
      * Gets current value of property {@link #getWidth width}.
      *
@@ -32836,7 +32860,7 @@ declare module "sap/m/GenericTag" {
      *
      * @returns Value of property `design`
      */
-    getDesign(): GenericTagDesign | keyof typeof GenericTagDesign;
+    getDesign(): GenericTagDesign;
     /**
      * Sets the behavior of the `GenericTag` inside an `OverflowToolbar` configuration. Required by the {@link sap.m.IOverflowToolbarContent }
      * interface.
@@ -32856,7 +32880,7 @@ declare module "sap/m/GenericTag" {
      *
      * @returns Value of property `status`
      */
-    getStatus(): ValueState | keyof typeof ValueState;
+    getStatus(): ValueState;
     /**
      * Gets current value of property {@link #getText text}.
      *
@@ -32887,7 +32911,7 @@ declare module "sap/m/GenericTag" {
      *
      * @returns Value of property `valueState`
      */
-    getValueState(): GenericTagValueState | keyof typeof GenericTagValueState;
+    getValueState(): GenericTagValueState;
     /**
      * Removes all the controls in the association named {@link #getAriaLabelledBy ariaLabelledBy}.
      *
@@ -33315,7 +33339,7 @@ declare module "sap/m/GenericTile" {
     /**
      * Destroys the icon in the aggregation {@link #getIcon icon}.
      *
-     * @deprecated (since 1.36.0) - This aggregation is deprecated, use sap.m.ImageContent control to display
+     * @deprecated As of version 1.36.0. This aggregation is deprecated, use sap.m.ImageContent control to display
      * an icon instead.
      *
      * @returns Reference to `this` in order to allow method chaining
@@ -33496,7 +33520,7 @@ declare module "sap/m/GenericTile" {
      *
      * @returns Value of property `frameType`
      */
-    getFrameType(): FrameType | keyof typeof FrameType;
+    getFrameType(): FrameType;
     /**
      * Gets current value of property {@link #getHeader header}.
      *
@@ -33522,7 +33546,7 @@ declare module "sap/m/GenericTile" {
      * An icon or image to be displayed in the control. This aggregation is deprecated since version 1.36.0,
      * to display an icon or image use sap.m.ImageContent control instead.
      *
-     * @deprecated (since 1.36.0) - This aggregation is deprecated, use sap.m.ImageContent control to display
+     * @deprecated As of version 1.36.0. This aggregation is deprecated, use sap.m.ImageContent control to display
      * an icon instead.
      */
     getIcon(): Control;
@@ -33565,7 +33589,7 @@ declare module "sap/m/GenericTile" {
      *
      * @returns Value of property `mode`
      */
-    getMode(): GenericTileMode | keyof typeof GenericTileMode;
+    getMode(): GenericTileMode;
     /**
      * Gets current value of property {@link #getNavigationButtonText navigationButtonText}.
      *
@@ -33611,7 +33635,7 @@ declare module "sap/m/GenericTile" {
      *
      * @returns Value of property `scope`
      */
-    getScope(): GenericTileScope | keyof typeof GenericTileScope;
+    getScope(): GenericTileScope;
     /**
      * Gets current value of property {@link #getSize size}.
      *
@@ -33619,12 +33643,12 @@ declare module "sap/m/GenericTile" {
      *
      * Default value is `Auto`.
      *
-     * @deprecated (since 1.38.0) - The GenericTile control has now a fixed size, depending on the used media
-     * (desktop, tablet or phone).
+     * @deprecated As of version 1.38.0. The GenericTile control has now a fixed size, depending on the used
+     * media (desktop, tablet or phone).
      *
      * @returns Value of property `size`
      */
-    getSize(): Size | keyof typeof Size;
+    getSize(): Size;
     /**
      * Gets current value of property {@link #getSizeBehavior sizeBehavior}.
      *
@@ -33637,7 +33661,7 @@ declare module "sap/m/GenericTile" {
      *
      * @returns Value of property `sizeBehavior`
      */
-    getSizeBehavior(): TileSizeBehavior | keyof typeof TileSizeBehavior;
+    getSizeBehavior(): TileSizeBehavior;
     /**
      * Gets current value of property {@link #getState state}.
      *
@@ -33648,7 +33672,7 @@ declare module "sap/m/GenericTile" {
      *
      * @returns Value of property `state`
      */
-    getState(): LoadState | keyof typeof LoadState;
+    getState(): LoadState;
     /**
      * Gets current value of property {@link #getSubheader subheader}.
      *
@@ -33719,7 +33743,7 @@ declare module "sap/m/GenericTile" {
      *
      * @returns Value of property `valueColor`
      */
-    getValueColor(): ValueColor | keyof typeof ValueColor;
+    getValueColor(): ValueColor;
     /**
      * Gets current value of property {@link #getWidth width}.
      *
@@ -33741,7 +33765,7 @@ declare module "sap/m/GenericTile" {
      *
      * @returns Value of property `wrappingType`
      */
-    getWrappingType(): WrappingType | keyof typeof WrappingType;
+    getWrappingType(): WrappingType;
     /**
      * Checks for the provided `sap.m.Button` in the aggregation {@link #getActionButtons actionButtons}. and
      * returns its index if found or -1 otherwise.
@@ -34130,7 +34154,7 @@ declare module "sap/m/GenericTile" {
     /**
      * Sets the aggregated {@link #getIcon icon}.
      *
-     * @deprecated (since 1.36.0) - This aggregation is deprecated, use sap.m.ImageContent control to display
+     * @deprecated As of version 1.36.0. This aggregation is deprecated, use sap.m.ImageContent control to display
      * an icon instead.
      *
      * @returns Reference to `this` in order to allow method chaining
@@ -34270,8 +34294,8 @@ declare module "sap/m/GenericTile" {
      *
      * Default value is `Auto`.
      *
-     * @deprecated (since 1.38.0) - The GenericTile control has now a fixed size, depending on the used media
-     * (desktop, tablet or phone).
+     * @deprecated As of version 1.38.0. The GenericTile control has now a fixed size, depending on the used
+     * media (desktop, tablet or phone).
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -34529,8 +34553,8 @@ declare module "sap/m/GenericTile" {
     /**
      * The size of the tile. If not set, then the default size is applied based on the device.
      *
-     * @deprecated (since 1.38.0) - The GenericTile control has now a fixed size, depending on the used media
-     * (desktop, tablet or phone).
+     * @deprecated As of version 1.38.0. The GenericTile control has now a fixed size, depending on the used
+     * media (desktop, tablet or phone).
      */
     size?: (Size | keyof typeof Size) | PropertyBindingInfo | `{${string}}`;
 
@@ -34746,7 +34770,7 @@ declare module "sap/m/GenericTile" {
      * An icon or image to be displayed in the control. This aggregation is deprecated since version 1.36.0,
      * to display an icon or image use sap.m.ImageContent control instead.
      *
-     * @deprecated (since 1.36.0) - This aggregation is deprecated, use sap.m.ImageContent control to display
+     * @deprecated As of version 1.36.0. This aggregation is deprecated, use sap.m.ImageContent control to display
      * an icon instead.
      */
     icon?: Control;
@@ -34922,7 +34946,7 @@ declare module "sap/m/GroupHeaderListItem" {
      *
      * @returns Value of property `titleTextDirection`
      */
-    getTitleTextDirection(): TextDirection | keyof typeof TextDirection;
+    getTitleTextDirection(): TextDirection;
     /**
      * Gets current value of property {@link #getUpperCase upperCase}.
      *
@@ -34931,7 +34955,7 @@ declare module "sap/m/GroupHeaderListItem" {
      * Default value is `false`.
      *
      * @since 1.13.2
-     * @deprecated (since 1.40.10) - the concept has been discarded.
+     * @deprecated As of version 1.40.10. the concept has been discarded.
      *
      * @returns Value of property `upperCase`
      */
@@ -34999,7 +35023,7 @@ declare module "sap/m/GroupHeaderListItem" {
      * Default value is `false`.
      *
      * @since 1.13.2
-     * @deprecated (since 1.40.10) - the concept has been discarded.
+     * @deprecated As of version 1.40.10. the concept has been discarded.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -35029,7 +35053,7 @@ declare module "sap/m/GroupHeaderListItem" {
      * Allows to uppercase the group title.
      *
      * @since 1.13.2
-     * @deprecated (since 1.40.10) - the concept has been discarded.
+     * @deprecated As of version 1.40.10. the concept has been discarded.
      */
     upperCase?: boolean | PropertyBindingInfo | `{${string}}`;
 
@@ -35122,7 +35146,8 @@ declare module "sap/m/GrowingList" {
    * the control provides a loading mechanism to request data from the model and append the list items to
    * the list. The request is started manually by tapping on the trigger at the end of the list.
    *
-   * @deprecated (since 1.16) - Instead use "List" or "Table" control with setting "growing" property to "true"
+   * @deprecated As of version 1.16. Instead use "List" or "Table" control with setting "growing" property
+   * to "true"
    */
   export default class GrowingList extends List {
     /**
@@ -35290,7 +35315,8 @@ declare module "sap/m/GrowingList" {
   /**
    * Describes the settings that can be provided to the GrowingList constructor.
    *
-   * @deprecated (since 1.16) - Instead use "List" or "Table" control with setting "growing" property to "true"
+   * @deprecated As of version 1.16. Instead use "List" or "Table" control with setting "growing" property
+   * to "true"
    */
   export interface $GrowingListSettings extends $ListSettings {
     /**
@@ -35627,7 +35653,7 @@ declare module "sap/m/HeaderContainer" {
      *
      * @returns Value of property `backgroundDesign`
      */
-    getBackgroundDesign(): BackgroundDesign | keyof typeof BackgroundDesign;
+    getBackgroundDesign(): BackgroundDesign;
     /**
      * Gets content of aggregation {@link #getContent content}.
      *
@@ -35668,7 +35694,7 @@ declare module "sap/m/HeaderContainer" {
      *
      * @returns Value of property `orientation`
      */
-    getOrientation(): Orientation | keyof typeof Orientation;
+    getOrientation(): Orientation;
     /**
      * Gets current value of property {@link #getScrollStep scrollStep}.
      *
@@ -36517,7 +36543,7 @@ declare module "sap/m/IconTabBar" {
      *
      * @returns Value of property `backgroundDesign`
      */
-    getBackgroundDesign(): BackgroundDesign | keyof typeof BackgroundDesign;
+    getBackgroundDesign(): BackgroundDesign;
     /**
      * Gets content of aggregation {@link #getContent content}.
      *
@@ -36579,9 +36605,7 @@ declare module "sap/m/IconTabBar" {
      *
      * @returns Value of property `headerBackgroundDesign`
      */
-    getHeaderBackgroundDesign():
-      | BackgroundDesign
-      | keyof typeof BackgroundDesign;
+    getHeaderBackgroundDesign(): BackgroundDesign;
     /**
      * Gets current value of property {@link #getHeaderMode headerMode}.
      *
@@ -36593,7 +36617,7 @@ declare module "sap/m/IconTabBar" {
      *
      * @returns Value of property `headerMode`
      */
-    getHeaderMode(): IconTabHeaderMode | keyof typeof IconTabHeaderMode;
+    getHeaderMode(): IconTabHeaderMode;
     /**
      * Gets content of aggregation {@link #getItems items}.
      *
@@ -36632,8 +36656,8 @@ declare module "sap/m/IconTabBar" {
      * Default value is `false`.
      *
      * @since 1.42
-     * @deprecated (since 1.77) - the concept has been discarded. All tab filters that don't fit in the header,
-     * will be displayed in overflow menu.
+     * @deprecated As of version 1.77. the concept has been discarded. All tab filters that don't fit in the
+     * header, will be displayed in overflow menu.
      *
      * @returns Value of property `showOverflowSelectList`
      */
@@ -36645,7 +36669,7 @@ declare module "sap/m/IconTabBar" {
      *
      * Default value is `true`.
      *
-     * @deprecated (since 1.15.0) - Regarding to changes of this control this property is not needed anymore.
+     * @deprecated As of version 1.15.0. Regarding to changes of this control this property is not needed anymore.
      *
      * @returns Value of property `showSelection`
      */
@@ -36678,7 +36702,7 @@ declare module "sap/m/IconTabBar" {
      *
      * @returns Value of property `tabDensityMode`
      */
-    getTabDensityMode(): IconTabDensityMode | keyof typeof IconTabDensityMode;
+    getTabDensityMode(): IconTabDensityMode;
     /**
      * Gets current value of property {@link #getTabsOverflowMode tabsOverflowMode}.
      *
@@ -36694,7 +36718,7 @@ declare module "sap/m/IconTabBar" {
      *
      * @returns Value of property `tabsOverflowMode`
      */
-    getTabsOverflowMode(): TabsOverflowMode | keyof typeof TabsOverflowMode;
+    getTabsOverflowMode(): TabsOverflowMode;
     /**
      * Gets current value of property {@link #getUpperCase upperCase}.
      *
@@ -36982,8 +37006,8 @@ declare module "sap/m/IconTabBar" {
      * Default value is `false`.
      *
      * @since 1.42
-     * @deprecated (since 1.77) - the concept has been discarded. All tab filters that don't fit in the header,
-     * will be displayed in overflow menu.
+     * @deprecated As of version 1.77. the concept has been discarded. All tab filters that don't fit in the
+     * header, will be displayed in overflow menu.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -36996,7 +37020,7 @@ declare module "sap/m/IconTabBar" {
     /**
      * Reflector for the internal header's showSelection property.
      *
-     * @deprecated (since 1.15.0) - Regarding to changes of this control this property is not needed anymore.
+     * @deprecated As of version 1.15.0. Regarding to changes of this control this property is not needed anymore.
      *
      * @returns this IconTabBar reference for chaining.
      */
@@ -37088,7 +37112,7 @@ declare module "sap/m/IconTabBar" {
     /**
      * Defines whether the current selection should be visualized.
      *
-     * @deprecated (since 1.15.0) - Regarding to changes of this control this property is not needed anymore.
+     * @deprecated As of version 1.15.0. Regarding to changes of this control this property is not needed anymore.
      */
     showSelection?: boolean | PropertyBindingInfo | `{${string}}`;
 
@@ -37169,8 +37193,8 @@ declare module "sap/m/IconTabBar" {
      * specific tab filter easier.
      *
      * @since 1.42
-     * @deprecated (since 1.77) - the concept has been discarded. All tab filters that don't fit in the header,
-     * will be displayed in overflow menu.
+     * @deprecated As of version 1.77. the concept has been discarded. All tab filters that don't fit in the
+     * header, will be displayed in overflow menu.
      */
     showOverflowSelectList?: boolean | PropertyBindingInfo | `{${string}}`;
 
@@ -37499,7 +37523,7 @@ declare module "sap/m/IconTabFilter" {
      *
      * @returns Value of property `design`
      */
-    getDesign(): IconTabFilterDesign | keyof typeof IconTabFilterDesign;
+    getDesign(): IconTabFilterDesign;
     /**
      * Gets current value of property {@link #getIcon icon}.
      *
@@ -37526,7 +37550,7 @@ declare module "sap/m/IconTabFilter" {
      *
      * @returns Value of property `iconColor`
      */
-    getIconColor(): IconColor | keyof typeof IconColor;
+    getIconColor(): IconColor;
     /**
      * Gets current value of property {@link #getIconDensityAware iconDensityAware}.
      *
@@ -37548,14 +37572,12 @@ declare module "sap/m/IconTabFilter" {
      *
      * Default value is `Auto`.
      *
-     * @experimental (since 1.121) - Disclaimer: this property is in a beta state - incompatible API changes
+     * @experimental As of version 1.121. Disclaimer: this property is in a beta state - incompatible API changes
      * may be done before its official public release. Use at your own discretion.
      *
      * @returns Value of property `interactionMode`
      */
-    getInteractionMode():
-      | IconTabFilterInteractionMode
-      | keyof typeof IconTabFilterInteractionMode;
+    getInteractionMode(): IconTabFilterInteractionMode;
     /**
      * Gets content of aggregation {@link #getItems items}.
      *
@@ -37854,7 +37876,7 @@ declare module "sap/m/IconTabFilter" {
      *
      * Default value is `Auto`.
      *
-     * @experimental (since 1.121) - Disclaimer: this property is in a beta state - incompatible API changes
+     * @experimental As of version 1.121. Disclaimer: this property is in a beta state - incompatible API changes
      * may be done before its official public release. Use at your own discretion.
      *
      * @returns Reference to `this` in order to allow method chaining
@@ -37966,7 +37988,7 @@ declare module "sap/m/IconTabFilter" {
     /**
      * Specifies the interaction mode.
      *
-     * @experimental (since 1.121) - Disclaimer: this property is in a beta state - incompatible API changes
+     * @experimental As of version 1.121. Disclaimer: this property is in a beta state - incompatible API changes
      * may be done before its official public release. Use at your own discretion.
      */
     interactionMode?:
@@ -38216,7 +38238,7 @@ declare module "sap/m/IconTabHeader" {
      *
      * @returns Value of property `backgroundDesign`
      */
-    getBackgroundDesign(): BackgroundDesign | keyof typeof BackgroundDesign;
+    getBackgroundDesign(): BackgroundDesign;
     /**
      * Gets current value of property {@link #getEnableTabReordering enableTabReordering}.
      *
@@ -38263,7 +38285,7 @@ declare module "sap/m/IconTabHeader" {
      *
      * @returns Value of property `mode`
      */
-    getMode(): IconTabHeaderMode | keyof typeof IconTabHeaderMode;
+    getMode(): IconTabHeaderMode;
     /**
      * Gets current value of property {@link #getSelectedKey selectedKey}.
      *
@@ -38287,8 +38309,8 @@ declare module "sap/m/IconTabHeader" {
      *
      * Default value is `false`.
      *
-     * @deprecated (since 1.75) - the concept has been discarded. All tab filters that don't fit in the header,
-     * will be displayed in overflow menu.
+     * @deprecated As of version 1.75. the concept has been discarded. All tab filters that don't fit in the
+     * header, will be displayed in overflow menu.
      *
      * @returns Value of property `showOverflowSelectList`
      */
@@ -38300,7 +38322,7 @@ declare module "sap/m/IconTabHeader" {
      *
      * Default value is `true`.
      *
-     * @deprecated (since 1.15.0) - Regarding to changes of this control this property is not needed anymore.
+     * @deprecated As of version 1.15.0. Regarding to changes of this control this property is not needed anymore.
      *
      * @returns Value of property `showSelection`
      */
@@ -38320,7 +38342,7 @@ declare module "sap/m/IconTabHeader" {
      *
      * @returns Value of property `tabDensityMode`
      */
-    getTabDensityMode(): IconTabDensityMode | keyof typeof IconTabDensityMode;
+    getTabDensityMode(): IconTabDensityMode;
     /**
      * Gets current value of property {@link #getTabsOverflowMode tabsOverflowMode}.
      *
@@ -38336,7 +38358,7 @@ declare module "sap/m/IconTabHeader" {
      *
      * @returns Value of property `tabsOverflowMode`
      */
-    getTabsOverflowMode(): TabsOverflowMode | keyof typeof TabsOverflowMode;
+    getTabsOverflowMode(): TabsOverflowMode;
     /**
      * Gets current value of property {@link #getVisible visible}.
      *
@@ -38532,8 +38554,8 @@ declare module "sap/m/IconTabHeader" {
      *
      * Default value is `false`.
      *
-     * @deprecated (since 1.75) - the concept has been discarded. All tab filters that don't fit in the header,
-     * will be displayed in overflow menu.
+     * @deprecated As of version 1.75. the concept has been discarded. All tab filters that don't fit in the
+     * header, will be displayed in overflow menu.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -38552,7 +38574,7 @@ declare module "sap/m/IconTabHeader" {
      *
      * Default value is `true`.
      *
-     * @deprecated (since 1.15.0) - Regarding to changes of this control this property is not needed anymore.
+     * @deprecated As of version 1.15.0. Regarding to changes of this control this property is not needed anymore.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -38635,7 +38657,7 @@ declare module "sap/m/IconTabHeader" {
     /**
      * Defines whether the current selection is visualized.
      *
-     * @deprecated (since 1.15.0) - Regarding to changes of this control this property is not needed anymore.
+     * @deprecated As of version 1.15.0. Regarding to changes of this control this property is not needed anymore.
      */
     showSelection?: boolean | PropertyBindingInfo | `{${string}}`;
 
@@ -38672,8 +38694,8 @@ declare module "sap/m/IconTabHeader" {
      * The overflow select list represents a list, where all tab filters are displayed, so the user can select
      * specific tab filter easier.
      *
-     * @deprecated (since 1.75) - the concept has been discarded. All tab filters that don't fit in the header,
-     * will be displayed in overflow menu.
+     * @deprecated As of version 1.75. the concept has been discarded. All tab filters that don't fit in the
+     * header, will be displayed in overflow menu.
      */
     showOverflowSelectList?: boolean | PropertyBindingInfo | `{${string}}`;
 
@@ -39144,6 +39166,19 @@ declare module "sap/m/IllustratedMessage" {
       oAdditionalContent: Control
     ): this;
     /**
+     * Adds some illustrationAriaDescribedBy into the association {@link #getIllustrationAriaDescribedBy illustrationAriaDescribedBy}.
+     *
+     * @since 1.133.0
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    addIllustrationAriaDescribedBy(
+      /**
+       * The illustrationAriaDescribedBy to add; if empty, nothing is inserted
+       */
+      vIllustrationAriaDescribedBy: ID | Control
+    ): this;
+    /**
      * Adds some illustrationAriaLabelledBy into the association {@link #getIllustrationAriaLabelledBy illustrationAriaLabelledBy}.
      *
      * @since 1.106.0
@@ -39209,7 +39244,7 @@ declare module "sap/m/IllustratedMessage" {
      *
      * @returns Value of property `ariaTitleLevel`
      */
-    getAriaTitleLevel(): TitleLevel | keyof typeof TitleLevel;
+    getAriaTitleLevel(): TitleLevel;
     /**
      * Gets current value of property {@link #getDescription description}.
      *
@@ -39268,6 +39303,12 @@ declare module "sap/m/IllustratedMessage" {
      */
     getEnableVerticalResponsiveness(): boolean;
     /**
+     * Returns array of IDs of the elements which are the current targets of the association {@link #getIllustrationAriaDescribedBy illustrationAriaDescribedBy}.
+     *
+     * @since 1.133.0
+     */
+    getIllustrationAriaDescribedBy(): ID[];
+    /**
      * Returns array of IDs of the elements which are the current targets of the association {@link #getIllustrationAriaLabelledBy illustrationAriaLabelledBy}.
      *
      * @since 1.106.0
@@ -39287,9 +39328,7 @@ declare module "sap/m/IllustratedMessage" {
      *
      * @returns Value of property `illustrationSize`
      */
-    getIllustrationSize():
-      | IllustratedMessageSize
-      | keyof typeof IllustratedMessageSize;
+    getIllustrationSize(): IllustratedMessageSize;
     /**
      * Gets current value of property {@link #getIllustrationType illustrationType}.
      *
@@ -39403,6 +39442,14 @@ declare module "sap/m/IllustratedMessage" {
      */
     removeAllAdditionalContent(): Control[];
     /**
+     * Removes all the controls in the association named {@link #getIllustrationAriaDescribedBy illustrationAriaDescribedBy}.
+     *
+     * @since 1.133.0
+     *
+     * @returns An array of the removed elements (might be empty)
+     */
+    removeAllIllustrationAriaDescribedBy(): ID[];
+    /**
      * Removes all the controls in the association named {@link #getIllustrationAriaLabelledBy illustrationAriaLabelledBy}.
      *
      * @since 1.106.0
@@ -39410,6 +39457,19 @@ declare module "sap/m/IllustratedMessage" {
      * @returns An array of the removed elements (might be empty)
      */
     removeAllIllustrationAriaLabelledBy(): ID[];
+    /**
+     * Removes an illustrationAriaDescribedBy from the association named {@link #getIllustrationAriaDescribedBy illustrationAriaDescribedBy}.
+     *
+     * @since 1.133.0
+     *
+     * @returns The removed illustrationAriaDescribedBy or `null`
+     */
+    removeIllustrationAriaDescribedBy(
+      /**
+       * The illustrationAriaDescribedBy to be removed or its index or ID
+       */
+      vIllustrationAriaDescribedBy: int | ID | Control
+    ): ID | null;
     /**
      * Removes an illustrationAriaLabelledBy from the association named {@link #getIllustrationAriaLabelledBy illustrationAriaLabelledBy}.
      *
@@ -39763,6 +39823,13 @@ declare module "sap/m/IllustratedMessage" {
      * @since 1.106.0
      */
     illustrationAriaLabelledBy?: Array<Control | string>;
+
+    /**
+     * Association to controls / IDs which label those controls (see WAI-ARIA attribute aria-describedBy).
+     *
+     * @since 1.133.0
+     */
+    illustrationAriaDescribedBy?: Array<Control | string>;
   }
 }
 
@@ -40141,6 +40208,19 @@ declare module "sap/m/Illustration" {
      */
     static getMetadata(): ElementMetadata;
     /**
+     * Adds some ariaDescribedBy into the association {@link #getAriaDescribedBy ariaDescribedBy}.
+     *
+     * @since 1.133.0
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    addAriaDescribedBy(
+      /**
+       * The ariaDescribedBy to add; if empty, nothing is inserted
+       */
+      vAriaDescribedBy: ID | Control
+    ): this;
+    /**
      * Adds some ariaLabelledBy into the association {@link #getAriaLabelledBy ariaLabelledBy}.
      *
      * @since 1.106.0
@@ -40153,6 +40233,12 @@ declare module "sap/m/Illustration" {
        */
       vAriaLabelledBy: ID | Control
     ): this;
+    /**
+     * Returns array of IDs of the elements which are the current targets of the association {@link #getAriaDescribedBy ariaDescribedBy}.
+     *
+     * @since 1.133.0
+     */
+    getAriaDescribedBy(): ID[];
     /**
      * Returns array of IDs of the elements which are the current targets of the association {@link #getAriaLabelledBy ariaLabelledBy}.
      *
@@ -40190,6 +40276,14 @@ declare module "sap/m/Illustration" {
      */
     getType(): string;
     /**
+     * Removes all the controls in the association named {@link #getAriaDescribedBy ariaDescribedBy}.
+     *
+     * @since 1.133.0
+     *
+     * @returns An array of the removed elements (might be empty)
+     */
+    removeAllAriaDescribedBy(): ID[];
+    /**
      * Removes all the controls in the association named {@link #getAriaLabelledBy ariaLabelledBy}.
      *
      * @since 1.106.0
@@ -40197,6 +40291,19 @@ declare module "sap/m/Illustration" {
      * @returns An array of the removed elements (might be empty)
      */
     removeAllAriaLabelledBy(): ID[];
+    /**
+     * Removes an ariaDescribedBy from the association named {@link #getAriaDescribedBy ariaDescribedBy}.
+     *
+     * @since 1.133.0
+     *
+     * @returns The removed ariaDescribedBy or `null`
+     */
+    removeAriaDescribedBy(
+      /**
+       * The ariaDescribedBy to be removed or its index or ID
+       */
+      vAriaDescribedBy: int | ID | Control
+    ): ID | null;
     /**
      * Removes an ariaLabelledBy from the association named {@link #getAriaLabelledBy ariaLabelledBy}.
      *
@@ -40293,6 +40400,13 @@ declare module "sap/m/Illustration" {
      * @since 1.106.0
      */
     ariaLabelledBy?: Array<Control | string>;
+
+    /**
+     * Association to controls / IDs which label those controls (see WAI-ARIA attribute aria-describedBy).
+     *
+     * @since 1.133.0
+     */
+    ariaDescribedBy?: Array<Control | string>;
   }
 }
 
@@ -40715,7 +40829,7 @@ declare module "sap/m/Image" {
      *
      * Event is fired when the user clicks on the control.
      *
-     * @deprecated (since 1.107.0) - Use the {@link #event:press press} event instead.
+     * @deprecated As of version 1.107.0. Use the {@link #event:press press} event instead.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -40742,7 +40856,7 @@ declare module "sap/m/Image" {
      *
      * Event is fired when the user clicks on the control.
      *
-     * @deprecated (since 1.107.0) - Use the {@link #event:press press} event instead.
+     * @deprecated As of version 1.107.0. Use the {@link #event:press press} event instead.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -40839,7 +40953,7 @@ declare module "sap/m/Image" {
      *
      * The passed function and listener object must match the ones used for event registration.
      *
-     * @deprecated (since 1.107.0) - Use the {@link #event:press press} event instead.
+     * @deprecated As of version 1.107.0. Use the {@link #event:press press} event instead.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -40897,7 +41011,7 @@ declare module "sap/m/Image" {
     /**
      * Fires event {@link #event:tap tap} to attached listeners.
      *
-     * @deprecated (since 1.107.0) - Use the {@link #event:press press} event instead.
+     * @deprecated As of version 1.107.0. Use the {@link #event:press press} event instead.
      * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * @returns Reference to `this` in order to allow method chaining
@@ -40968,7 +41082,7 @@ declare module "sap/m/Image" {
      *
      * @returns Value of property `ariaHasPopup`
      */
-    getAriaHasPopup(): aria.HasPopup | keyof typeof aria.HasPopup;
+    getAriaHasPopup(): aria.HasPopup;
     /**
      * Returns array of IDs of the elements which are the current targets of the association {@link #getAriaLabelledBy ariaLabelledBy}.
      */
@@ -41107,7 +41221,7 @@ declare module "sap/m/Image" {
      *
      * @returns Value of property `mode`
      */
-    getMode(): ImageMode | keyof typeof ImageMode;
+    getMode(): ImageMode;
     /**
      * Gets current value of property {@link #getSrc src}.
      *
@@ -41691,7 +41805,7 @@ declare module "sap/m/Image" {
     /**
      * Event is fired when the user clicks on the control.
      *
-     * @deprecated (since 1.107.0) - Use the {@link #event:press press} event instead.
+     * @deprecated As of version 1.107.0. Use the {@link #event:press press} event instead.
      */
     tap?: (oEvent: Event) => void;
 
@@ -41749,14 +41863,14 @@ declare module "sap/m/Image" {
   /**
    * Parameters of the Image#tap event.
    *
-   * @deprecated (since 1.107.0) - Use the {@link #event:press press} event instead.
+   * @deprecated As of version 1.107.0. Use the {@link #event:press press} event instead.
    */
   export interface Image$TapEventParameters {}
 
   /**
    * Event object of the Image#tap event.
    *
-   * @deprecated (since 1.107.0) - Use the {@link #event:press press} event instead.
+   * @deprecated As of version 1.107.0. Use the {@link #event:press press} event instead.
    */
   export type Image$TapEvent = Event<Image$TapEventParameters, Image>;
 }
@@ -42739,8 +42853,8 @@ declare module "sap/m/Input" {
      *
      * Default value is `'YYYY-MM-dd'`.
      *
-     * @deprecated (since 1.9.1) - `sap.m.DatePicker`, `sap.m.TimePicker` or `sap.m.DateTimePicker` should be
-     * used for date/time inputs and formating.
+     * @deprecated As of version 1.9.1. `sap.m.DatePicker`, `sap.m.TimePicker` or `sap.m.DateTimePicker` should
+     * be used for date/time inputs and formating.
      *
      * @returns Value of property `dateFormat`
      */
@@ -43031,7 +43145,7 @@ declare module "sap/m/Input" {
      *
      * @returns Value of property `textFormatMode`
      */
-    getTextFormatMode(): InputTextFormatMode | keyof typeof InputTextFormatMode;
+    getTextFormatMode(): InputTextFormatMode;
     /**
      * Gets current value of property {@link #getTextFormatter textFormatter}.
      *
@@ -43059,7 +43173,7 @@ declare module "sap/m/Input" {
      *
      * @returns Value of property `type`
      */
-    getType(): InputType | keyof typeof InputType;
+    getType(): InputType;
     /**
      * Gets the input value.
      *
@@ -43097,7 +43211,7 @@ declare module "sap/m/Input" {
      * Default value is `false`.
      *
      * @since 1.21.0
-     * @deprecated (since 1.119) - The property valueHelpOnly should not be used anymore
+     * @deprecated As of version 1.119. The property valueHelpOnly should not be used anymore
      *
      * @returns Value of property `valueHelpOnly`
      */
@@ -43236,7 +43350,7 @@ declare module "sap/m/Input" {
     /**
      * Gets the supported openers for the valueHelpOnly. In the context of the Input, all targets are valid.
      *
-     * @deprecated (since 1.119) - the property valueHelpOnly should not be used anymore
+     * @deprecated As of version 1.119. the property valueHelpOnly should not be used anymore
      * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * @returns Boolean indicating if the target is a valid opener.
@@ -43436,8 +43550,8 @@ declare module "sap/m/Input" {
      *
      * Default value is `'YYYY-MM-dd'`.
      *
-     * @deprecated (since 1.9.1) - `sap.m.DatePicker`, `sap.m.TimePicker` or `sap.m.DateTimePicker` should be
-     * used for date/time inputs and formating.
+     * @deprecated As of version 1.9.1. `sap.m.DatePicker`, `sap.m.TimePicker` or `sap.m.DateTimePicker` should
+     * be used for date/time inputs and formating.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -43938,7 +44052,7 @@ declare module "sap/m/Input" {
      * Default value is `false`.
      *
      * @since 1.21.0
-     * @deprecated (since 1.119) - The property valueHelpOnly should not be used anymore
+     * @deprecated As of version 1.119. The property valueHelpOnly should not be used anymore
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -44079,8 +44193,8 @@ declare module "sap/m/Input" {
      * Only used if type=date and no datepicker is available. The data is displayed and the user input is parsed
      * according to this format. **Note:** The value property is always of the form RFC 3339 (YYYY-MM-dd).
      *
-     * @deprecated (since 1.9.1) - `sap.m.DatePicker`, `sap.m.TimePicker` or `sap.m.DateTimePicker` should be
-     * used for date/time inputs and formating.
+     * @deprecated As of version 1.9.1. `sap.m.DatePicker`, `sap.m.TimePicker` or `sap.m.DateTimePicker` should
+     * be used for date/time inputs and formating.
      */
     dateFormat?: string | PropertyBindingInfo;
 
@@ -44123,7 +44237,7 @@ declare module "sap/m/Input" {
      * etc). **Note:** Please note that there is no direct replacement for this property.
      *
      * @since 1.21.0
-     * @deprecated (since 1.119) - The property valueHelpOnly should not be used anymore
+     * @deprecated As of version 1.119. The property valueHelpOnly should not be used anymore
      */
     valueHelpOnly?: boolean | PropertyBindingInfo | `{${string}}`;
 
@@ -44964,7 +45078,7 @@ declare module "sap/m/InputBase" {
      *
      * @returns Value of property `textAlign`
      */
-    getTextAlign(): TextAlign | keyof typeof TextAlign;
+    getTextAlign(): TextAlign;
     /**
      * Gets current value of property {@link #getTextDirection textDirection}.
      *
@@ -44976,7 +45090,7 @@ declare module "sap/m/InputBase" {
      *
      * @returns Value of property `textDirection`
      */
-    getTextDirection(): TextDirection | keyof typeof TextDirection;
+    getTextDirection(): TextDirection;
     /**
      * Gets current value of property {@link #getValue value}.
      *
@@ -45004,7 +45118,7 @@ declare module "sap/m/InputBase" {
      *
      * @returns Value of property `valueState`
      */
-    getValueState(): ValueState | keyof typeof ValueState;
+    getValueState(): ValueState;
     /**
      * Gets current value of property {@link #getValueStateText valueStateText}.
      *
@@ -45724,8 +45838,8 @@ declare module "sap/m/InputBaseRenderer" {
      * Adds custom placeholder classes, if native placeholder is not used. To be overwritten by subclasses.
      * Note that this method should not be used anymore as native placeholder is used on all browsers
      *
-     * @deprecated (since 1.58.0) - This method should not be used anymore as native placeholder is used on
-     * all browsers.
+     * @deprecated As of version 1.58.0. This method should not be used anymore as native placeholder is used
+     * on all browsers.
      * @ui5-protected Do not call from applications (only from related classes in the framework)
      */
     addPlaceholderClasses(
@@ -45741,8 +45855,8 @@ declare module "sap/m/InputBaseRenderer" {
     /**
      * This method is reserved for derived classes to add extra styles for the placeholder, if rendered as label.
      *
-     * @deprecated (since 1.58.0) - This method should not be used anymore as native placeholder is used on
-     * all browsers.
+     * @deprecated As of version 1.58.0. This method should not be used anymore as native placeholder is used
+     * on all browsers.
      * @ui5-protected Do not call from applications (only from related classes in the framework)
      */
     addPlaceholderStyles(
@@ -46217,9 +46331,7 @@ declare module "sap/m/InputListItem" {
      *
      * @returns Value of property `contentSize`
      */
-    getContentSize():
-      | InputListItemContentSize
-      | keyof typeof InputListItemContentSize;
+    getContentSize(): InputListItemContentSize;
     /**
      * Gets current value of property {@link #getLabel label}.
      *
@@ -46241,7 +46353,7 @@ declare module "sap/m/InputListItem" {
      *
      * @returns Value of property `labelTextDirection`
      */
-    getLabelTextDirection(): TextDirection | keyof typeof TextDirection;
+    getLabelTextDirection(): TextDirection;
     /**
      * Checks for the provided `sap.ui.core.Control` in the aggregation {@link #getContent content}. and returns
      * its index if found or -1 otherwise.
@@ -46965,7 +47077,7 @@ declare module "sap/m/Label" {
      *
      * @returns Value of property `design`
      */
-    getDesign(): LabelDesign | keyof typeof LabelDesign;
+    getDesign(): LabelDesign;
     /**
      * Gets current value of property {@link #getDisplayOnly displayOnly}.
      *
@@ -47039,7 +47151,7 @@ declare module "sap/m/Label" {
      *
      * @returns Value of property `textAlign`
      */
-    getTextAlign(): TextAlign | keyof typeof TextAlign;
+    getTextAlign(): TextAlign;
     /**
      * Gets current value of property {@link #getTextDirection textDirection}.
      *
@@ -47051,7 +47163,7 @@ declare module "sap/m/Label" {
      *
      * @returns Value of property `textDirection`
      */
-    getTextDirection(): TextDirection | keyof typeof TextDirection;
+    getTextDirection(): TextDirection;
     /**
      * Gets current value of property {@link #getVAlign vAlign}.
      *
@@ -47063,7 +47175,7 @@ declare module "sap/m/Label" {
      *
      * @returns Value of property `vAlign`
      */
-    getVAlign(): VerticalAlign | keyof typeof VerticalAlign;
+    getVAlign(): VerticalAlign;
     /**
      * Gets current value of property {@link #getWidth width}.
      *
@@ -47102,7 +47214,7 @@ declare module "sap/m/Label" {
      *
      * @returns Value of property `wrappingType`
      */
-    getWrappingType(): WrappingType | keyof typeof WrappingType;
+    getWrappingType(): WrappingType;
     /**
      * Returns if the control can be bound to a label
      *
@@ -47940,7 +48052,11 @@ declare module "sap/m/Link" {
     CSSSize,
   } from "sap/ui/core/library";
 
-  import { LinkAccessibleRole, EmptyIndicatorMode } from "sap/m/library";
+  import {
+    LinkAccessibleRole,
+    EmptyIndicatorMode,
+    ReactiveAreaMode,
+  } from "sap/m/library";
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
@@ -48186,7 +48302,7 @@ declare module "sap/m/Link" {
      *
      * @returns Value of property `accessibleRole`
      */
-    getAccessibleRole(): LinkAccessibleRole | keyof typeof LinkAccessibleRole;
+    getAccessibleRole(): LinkAccessibleRole;
     /**
      * Returns array of IDs of the elements which are the current targets of the association {@link #getAriaDescribedBy ariaDescribedBy}.
      */
@@ -48211,7 +48327,7 @@ declare module "sap/m/Link" {
      *
      * @returns Value of property `ariaHasPopup`
      */
-    getAriaHasPopup(): aria.HasPopup | keyof typeof aria.HasPopup;
+    getAriaHasPopup(): aria.HasPopup;
     /**
      * Returns array of IDs of the elements which are the current targets of the association {@link #getAriaLabelledBy ariaLabelledBy}.
      */
@@ -48239,9 +48355,7 @@ declare module "sap/m/Link" {
      *
      * @returns Value of property `emptyIndicatorMode`
      */
-    getEmptyIndicatorMode():
-      | EmptyIndicatorMode
-      | keyof typeof EmptyIndicatorMode;
+    getEmptyIndicatorMode(): EmptyIndicatorMode;
     /**
      * Gets current value of property {@link #getEnabled enabled}.
      *
@@ -48294,6 +48408,27 @@ declare module "sap/m/Link" {
      * @returns Value of property `icon`
      */
     getIcon(): URI;
+    /**
+     * Gets current value of property {@link #getReactiveAreaMode reactiveAreaMode}.
+     *
+     * Defines the size of the reactive area of the link:
+     * 	 - `ReactiveAreaMode.Inline` - The link is displayed as part of a sentence.
+     * 	 - `ReactiveAreaMode.Overlay` - The link is displayed as an overlay on top of other interactive parts
+     *     of the page.
+     *
+     * **Note:**It is designed to make links easier to activate and helps meet the WCAG 2.2 Target Size requirement.
+     * It is applicable only for the SAP Horizon themes. **Note:**The Reactive area size is sufficiently large
+     * to help users avoid accidentally selecting (clicking or tapping) on unintented UI elements. UI elements
+     * positioned over other parts of the page may need an invisible active touch area. This will ensure that
+     * no elements beneath are activated accidentally when the user tries to interact with the overlay element.
+     *
+     * Default value is `Inline`.
+     *
+     * @since 1.133.0
+     *
+     * @returns Value of property `reactiveAreaMode`
+     */
+    getReactiveAreaMode(): ReactiveAreaMode;
     /**
      * Gets current value of property {@link #getRel rel}.
      *
@@ -48356,7 +48491,7 @@ declare module "sap/m/Link" {
      *
      * @returns Value of property `textAlign`
      */
-    getTextAlign(): TextAlign | keyof typeof TextAlign;
+    getTextAlign(): TextAlign;
     /**
      * Gets current value of property {@link #getTextDirection textDirection}.
      *
@@ -48369,7 +48504,7 @@ declare module "sap/m/Link" {
      *
      * @returns Value of property `textDirection`
      */
-    getTextDirection(): TextDirection | keyof typeof TextDirection;
+    getTextDirection(): TextDirection;
     /**
      * Gets current value of property {@link #getValidateUrl validateUrl}.
      *
@@ -48621,6 +48756,34 @@ declare module "sap/m/Link" {
        * New value for property `icon`
        */
       sIcon?: URI
+    ): this;
+    /**
+     * Sets a new value for property {@link #getReactiveAreaMode reactiveAreaMode}.
+     *
+     * Defines the size of the reactive area of the link:
+     * 	 - `ReactiveAreaMode.Inline` - The link is displayed as part of a sentence.
+     * 	 - `ReactiveAreaMode.Overlay` - The link is displayed as an overlay on top of other interactive parts
+     *     of the page.
+     *
+     * **Note:**It is designed to make links easier to activate and helps meet the WCAG 2.2 Target Size requirement.
+     * It is applicable only for the SAP Horizon themes. **Note:**The Reactive area size is sufficiently large
+     * to help users avoid accidentally selecting (clicking or tapping) on unintented UI elements. UI elements
+     * positioned over other parts of the page may need an invisible active touch area. This will ensure that
+     * no elements beneath are activated accidentally when the user tries to interact with the overlay element.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `Inline`.
+     *
+     * @since 1.133.0
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setReactiveAreaMode(
+      /**
+       * New value for property `reactiveAreaMode`
+       */
+      sReactiveAreaMode?: ReactiveAreaMode | keyof typeof ReactiveAreaMode
     ): this;
     /**
      * Sets a new value for property {@link #getRel rel}.
@@ -48950,6 +49113,25 @@ declare module "sap/m/Link" {
      */
     accessibleRole?:
       | (LinkAccessibleRole | keyof typeof LinkAccessibleRole)
+      | PropertyBindingInfo
+      | `{${string}}`;
+
+    /**
+     * Defines the size of the reactive area of the link:
+     * 	 - `ReactiveAreaMode.Inline` - The link is displayed as part of a sentence.
+     * 	 - `ReactiveAreaMode.Overlay` - The link is displayed as an overlay on top of other interactive parts
+     *     of the page.
+     *
+     * **Note:**It is designed to make links easier to activate and helps meet the WCAG 2.2 Target Size requirement.
+     * It is applicable only for the SAP Horizon themes. **Note:**The Reactive area size is sufficiently large
+     * to help users avoid accidentally selecting (clicking or tapping) on unintented UI elements. UI elements
+     * positioned over other parts of the page may need an invisible active touch area. This will ensure that
+     * no elements beneath are activated accidentally when the user tries to interact with the overlay element.
+     *
+     * @since 1.133.0
+     */
+    reactiveAreaMode?:
+      | (ReactiveAreaMode | keyof typeof ReactiveAreaMode)
       | PropertyBindingInfo
       | `{${string}}`;
 
@@ -49429,7 +49611,7 @@ declare module "sap/m/List" {
      *
      * @returns Value of property `backgroundDesign`
      */
-    getBackgroundDesign(): BackgroundDesign | keyof typeof BackgroundDesign;
+    getBackgroundDesign(): BackgroundDesign;
     /**
      * Sets a new value for property {@link #getBackgroundDesign backgroundDesign}.
      *
@@ -49715,7 +49897,7 @@ declare module "sap/m/ListBase" {
      * Fires after the new growing chunk has been fetched from the model and processed by the control.
      *
      * @since 1.16
-     * @deprecated (since 1.16.3) - Instead, use "updateFinished" event.
+     * @deprecated As of version 1.16.3. Instead, use "updateFinished" event.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -49744,7 +49926,7 @@ declare module "sap/m/ListBase" {
      * Fires after the new growing chunk has been fetched from the model and processed by the control.
      *
      * @since 1.16
-     * @deprecated (since 1.16.3) - Instead, use "updateFinished" event.
+     * @deprecated As of version 1.16.3. Instead, use "updateFinished" event.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -49768,7 +49950,7 @@ declare module "sap/m/ListBase" {
      * Fires before the new growing chunk is requested from the model.
      *
      * @since 1.16
-     * @deprecated (since 1.16.3) - Instead, use `updateStarted` event with listening `changeReason`.
+     * @deprecated As of version 1.16.3. Instead, use `updateStarted` event with listening `changeReason`.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -49797,7 +49979,7 @@ declare module "sap/m/ListBase" {
      * Fires before the new growing chunk is requested from the model.
      *
      * @since 1.16
-     * @deprecated (since 1.16.3) - Instead, use `updateStarted` event with listening `changeReason`.
+     * @deprecated As of version 1.16.3. Instead, use `updateStarted` event with listening `changeReason`.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -49869,7 +50051,7 @@ declare module "sap/m/ListBase" {
      * Fires when selection is changed via user interaction. In `MultiSelect` mode, this event is also fired
      * on deselection.
      *
-     * @deprecated (since 1.16) - Use the `selectionChange` event instead.
+     * @deprecated As of version 1.16. Use the `selectionChange` event instead.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -49897,7 +50079,7 @@ declare module "sap/m/ListBase" {
      * Fires when selection is changed via user interaction. In `MultiSelect` mode, this event is also fired
      * on deselection.
      *
-     * @deprecated (since 1.16) - Use the `selectionChange` event instead.
+     * @deprecated As of version 1.16. Use the `selectionChange` event instead.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -50229,7 +50411,7 @@ declare module "sap/m/ListBase" {
      * The passed function and listener object must match the ones used for event registration.
      *
      * @since 1.16
-     * @deprecated (since 1.16.3) - Instead, use "updateFinished" event.
+     * @deprecated As of version 1.16.3. Instead, use "updateFinished" event.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -50250,7 +50432,7 @@ declare module "sap/m/ListBase" {
      * The passed function and listener object must match the ones used for event registration.
      *
      * @since 1.16
-     * @deprecated (since 1.16.3) - Instead, use `updateStarted` event with listening `changeReason`.
+     * @deprecated As of version 1.16.3. Instead, use `updateStarted` event with listening `changeReason`.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -50288,7 +50470,7 @@ declare module "sap/m/ListBase" {
      *
      * The passed function and listener object must match the ones used for event registration.
      *
-     * @deprecated (since 1.16) - Use the `selectionChange` event instead.
+     * @deprecated As of version 1.16. Use the `selectionChange` event instead.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -50414,7 +50596,7 @@ declare module "sap/m/ListBase" {
      * Fires event {@link #event:growingFinished growingFinished} to attached listeners.
      *
      * @since 1.16
-     * @deprecated (since 1.16.3) - Instead, use "updateFinished" event.
+     * @deprecated As of version 1.16.3. Instead, use "updateFinished" event.
      * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * @returns Reference to `this` in order to allow method chaining
@@ -50429,7 +50611,7 @@ declare module "sap/m/ListBase" {
      * Fires event {@link #event:growingStarted growingStarted} to attached listeners.
      *
      * @since 1.16
-     * @deprecated (since 1.16.3) - Instead, use `updateStarted` event with listening `changeReason`.
+     * @deprecated As of version 1.16.3. Instead, use `updateStarted` event with listening `changeReason`.
      * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * @returns Reference to `this` in order to allow method chaining
@@ -50457,7 +50639,7 @@ declare module "sap/m/ListBase" {
     /**
      * Fires event {@link #event:select select} to attached listeners.
      *
-     * @deprecated (since 1.16) - Use the `selectionChange` event instead.
+     * @deprecated As of version 1.16. Use the `selectionChange` event instead.
      * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * @returns Reference to `this` in order to allow method chaining
@@ -50591,9 +50773,7 @@ declare module "sap/m/ListBase" {
      *
      * @returns Value of property `growingDirection`
      */
-    getGrowingDirection():
-      | ListGrowingDirection
-      | keyof typeof ListGrowingDirection;
+    getGrowingDirection(): ListGrowingDirection;
     /**
      * Returns growing information as object with "actual" and "total" keys. Note: This function returns "null"
      * if "growing" feature is disabled.
@@ -50652,11 +50832,11 @@ declare module "sap/m/ListBase" {
      * Default value is `Standard`.
      *
      * @since 1.14
-     * @deprecated (since 1.16) - No longer has any functionality.
+     * @deprecated As of version 1.16. No longer has any functionality.
      *
      * @returns Value of property `headerDesign`
      */
-    getHeaderDesign(): ListHeaderDesign | keyof typeof ListHeaderDesign;
+    getHeaderDesign(): ListHeaderDesign;
     /**
      * Gets current value of property {@link #getHeaderLevel headerLevel}.
      *
@@ -50674,7 +50854,7 @@ declare module "sap/m/ListBase" {
      *
      * @returns Value of property `headerLevel`
      */
-    getHeaderLevel(): TitleLevel | keyof typeof TitleLevel;
+    getHeaderLevel(): TitleLevel;
     /**
      * Gets current value of property {@link #getHeaderText headerText}.
      *
@@ -50751,7 +50931,7 @@ declare module "sap/m/ListBase" {
      *
      * @returns Value of property `keyboardMode`
      */
-    getKeyboardMode(): ListKeyboardMode | keyof typeof ListKeyboardMode;
+    getKeyboardMode(): ListKeyboardMode;
     /**
      * Returns the last list mode, the mode that is rendered This can be used to detect mode changes during
      * rendering
@@ -50769,7 +50949,7 @@ declare module "sap/m/ListBase" {
      *
      * @returns Value of property `mode`
      */
-    getMode(): ListMode | keyof typeof ListMode;
+    getMode(): ListMode;
     /**
      * Gets current value of property {@link #getModeAnimationOn modeAnimationOn}.
      *
@@ -50803,7 +50983,7 @@ declare module "sap/m/ListBase" {
      *
      * @returns Value of property `multiSelectMode`
      */
-    getMultiSelectMode(): MultiSelectMode | keyof typeof MultiSelectMode;
+    getMultiSelectMode(): MultiSelectMode;
     /**
      * Gets content of aggregation {@link #getNoData noData}.
      *
@@ -50890,7 +51070,7 @@ declare module "sap/m/ListBase" {
      *
      * @returns Value of property `showSeparators`
      */
-    getShowSeparators(): ListSeparators | keyof typeof ListSeparators;
+    getShowSeparators(): ListSeparators;
     /**
      * Gets current value of property {@link #getShowUnread showUnread}.
      *
@@ -50924,7 +51104,7 @@ declare module "sap/m/ListBase" {
      *
      * @returns Value of property `sticky`
      */
-    getSticky(): Array<Sticky | keyof typeof Sticky>;
+    getSticky(): Sticky[];
     /**
      * Gets content of aggregation {@link #getSwipeContent swipeContent}.
      *
@@ -50945,7 +51125,7 @@ declare module "sap/m/ListBase" {
      *
      * @returns Value of property `swipeDirection`
      */
-    getSwipeDirection(): SwipeDirection | keyof typeof SwipeDirection;
+    getSwipeDirection(): SwipeDirection;
     /**
      * Returns swiped list item. When no item is swiped, "null" is returned.
      */
@@ -51269,7 +51449,7 @@ declare module "sap/m/ListBase" {
      * Default value is `Standard`.
      *
      * @since 1.14
-     * @deprecated (since 1.16) - No longer has any functionality.
+     * @deprecated As of version 1.16. No longer has any functionality.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -51753,7 +51933,7 @@ declare module "sap/m/ListBase" {
      * Defines the header style of the control. Possible values are `Standard` and `Plain`.
      *
      * @since 1.14
-     * @deprecated (since 1.16) - No longer has any functionality.
+     * @deprecated As of version 1.16. No longer has any functionality.
      */
     headerDesign?:
       | (ListHeaderDesign | keyof typeof ListHeaderDesign)
@@ -52011,7 +52191,7 @@ declare module "sap/m/ListBase" {
      * Fires when selection is changed via user interaction. In `MultiSelect` mode, this event is also fired
      * on deselection.
      *
-     * @deprecated (since 1.16) - Use the `selectionChange` event instead.
+     * @deprecated As of version 1.16. Use the `selectionChange` event instead.
      */
     select?: (oEvent: ListBase$SelectEvent) => void;
 
@@ -52041,7 +52221,7 @@ declare module "sap/m/ListBase" {
      * Fires before the new growing chunk is requested from the model.
      *
      * @since 1.16
-     * @deprecated (since 1.16.3) - Instead, use `updateStarted` event with listening `changeReason`.
+     * @deprecated As of version 1.16.3. Instead, use `updateStarted` event with listening `changeReason`.
      */
     growingStarted?: (oEvent: ListBase$GrowingStartedEvent) => void;
 
@@ -52049,7 +52229,7 @@ declare module "sap/m/ListBase" {
      * Fires after the new growing chunk has been fetched from the model and processed by the control.
      *
      * @since 1.16
-     * @deprecated (since 1.16.3) - Instead, use "updateFinished" event.
+     * @deprecated As of version 1.16.3. Instead, use "updateFinished" event.
      */
     growingFinished?: (oEvent: ListBase$GrowingFinishedEvent) => void;
 
@@ -52126,7 +52306,7 @@ declare module "sap/m/ListBase" {
   /**
    * Parameters of the ListBase#growingFinished event.
    *
-   * @deprecated (since 1.16.3) - Instead, use "updateFinished" event.
+   * @deprecated As of version 1.16.3. Instead, use "updateFinished" event.
    */
   export interface ListBase$GrowingFinishedEventParameters {
     /**
@@ -52143,7 +52323,7 @@ declare module "sap/m/ListBase" {
   /**
    * Event object of the ListBase#growingFinished event.
    *
-   * @deprecated (since 1.16.3) - Instead, use "updateFinished" event.
+   * @deprecated As of version 1.16.3. Instead, use "updateFinished" event.
    */
   export type ListBase$GrowingFinishedEvent = Event<
     ListBase$GrowingFinishedEventParameters,
@@ -52153,7 +52333,7 @@ declare module "sap/m/ListBase" {
   /**
    * Parameters of the ListBase#growingStarted event.
    *
-   * @deprecated (since 1.16.3) - Instead, use `updateStarted` event with listening `changeReason`.
+   * @deprecated As of version 1.16.3. Instead, use `updateStarted` event with listening `changeReason`.
    */
   export interface ListBase$GrowingStartedEventParameters {
     /**
@@ -52170,7 +52350,7 @@ declare module "sap/m/ListBase" {
   /**
    * Event object of the ListBase#growingStarted event.
    *
-   * @deprecated (since 1.16.3) - Instead, use `updateStarted` event with listening `changeReason`.
+   * @deprecated As of version 1.16.3. Instead, use `updateStarted` event with listening `changeReason`.
    */
   export type ListBase$GrowingStartedEvent = Event<
     ListBase$GrowingStartedEventParameters,
@@ -52203,7 +52383,7 @@ declare module "sap/m/ListBase" {
   /**
    * Parameters of the ListBase#select event.
    *
-   * @deprecated (since 1.16) - Use the `selectionChange` event instead.
+   * @deprecated As of version 1.16. Use the `selectionChange` event instead.
    */
   export interface ListBase$SelectEventParameters {
     /**
@@ -52215,7 +52395,7 @@ declare module "sap/m/ListBase" {
   /**
    * Event object of the ListBase#select event.
    *
-   * @deprecated (since 1.16) - Use the `selectionChange` event instead.
+   * @deprecated As of version 1.16. Use the `selectionChange` event instead.
    */
   export type ListBase$SelectEvent = Event<
     ListBase$SelectEventParameters,
@@ -52497,7 +52677,7 @@ declare module "sap/m/ListItemBase" {
      *
      * Fires when the user taps on the detail button of the control.
      *
-     * @deprecated (since 1.20.0) - Instead, use `detailPress` event.
+     * @deprecated As of version 1.20.0. Instead, use `detailPress` event.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -52524,7 +52704,7 @@ declare module "sap/m/ListItemBase" {
      *
      * Fires when the user taps on the detail button of the control.
      *
-     * @deprecated (since 1.20.0) - Instead, use `detailPress` event.
+     * @deprecated As of version 1.20.0. Instead, use `detailPress` event.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -52599,7 +52779,7 @@ declare module "sap/m/ListItemBase" {
      *
      * Fires when the user taps on the control.
      *
-     * @deprecated (since 1.20.0) - Instead, use `press` event.
+     * @deprecated As of version 1.20.0. Instead, use `press` event.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -52626,7 +52806,7 @@ declare module "sap/m/ListItemBase" {
      *
      * Fires when the user taps on the control.
      *
-     * @deprecated (since 1.20.0) - Instead, use `press` event.
+     * @deprecated As of version 1.20.0. Instead, use `press` event.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -52663,7 +52843,7 @@ declare module "sap/m/ListItemBase" {
      *
      * The passed function and listener object must match the ones used for event registration.
      *
-     * @deprecated (since 1.20.0) - Instead, use `detailPress` event.
+     * @deprecated As of version 1.20.0. Instead, use `detailPress` event.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -52700,7 +52880,7 @@ declare module "sap/m/ListItemBase" {
      *
      * The passed function and listener object must match the ones used for event registration.
      *
-     * @deprecated (since 1.20.0) - Instead, use `press` event.
+     * @deprecated As of version 1.20.0. Instead, use `press` event.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -52730,7 +52910,7 @@ declare module "sap/m/ListItemBase" {
     /**
      * Fires event {@link #event:detailTap detailTap} to attached listeners.
      *
-     * @deprecated (since 1.20.0) - Instead, use `detailPress` event.
+     * @deprecated As of version 1.20.0. Instead, use `detailPress` event.
      * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * @returns Reference to `this` in order to allow method chaining
@@ -52757,7 +52937,7 @@ declare module "sap/m/ListItemBase" {
     /**
      * Fires event {@link #event:tap tap} to attached listeners.
      *
-     * @deprecated (since 1.20.0) - Instead, use `press` event.
+     * @deprecated As of version 1.20.0. Instead, use `press` event.
      * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * @returns Reference to `this` in order to allow method chaining
@@ -52796,14 +52976,15 @@ declare module "sap/m/ListItemBase" {
      *
      * Defines the highlight state of the list items.
      *
-     * Valid values for the `highlight` property are values of the enumerations {@link sap.ui.core.MessageType }
+     * Valid values for the `highlight` property are values of the enumerations {@link module:sap/ui/core/message/MessageType }
      * or {@link sap.ui.core.IndicationColor} (only values of `Indication01` to `Indication10` are supported
      * for accessibility contrast reasons).
      *
      * Accessibility support is provided through the associated {@link sap.m.ListItemBase#setHighlightText highlightText }
-     * property. If the `highlight` property is set to a value of {@link sap.ui.core.MessageType}, the `highlightText`
-     * property does not need to be set because a default text is used. However, the default text can be overridden
-     * by setting the `highlightText` property. In all other cases the `highlightText` property must be set.
+     * property. If the `highlight` property is set to a value of {@link module:sap/ui/core/message/MessageType},
+     * the `highlightText` property does not need to be set because a default text is used. However, the default
+     * text can be overridden by setting the `highlightText` property. In all other cases the `highlightText`
+     * property must be set.
      *
      * Default value is `"None"`.
      *
@@ -52876,7 +53057,7 @@ declare module "sap/m/ListItemBase" {
      *
      * @returns Value of property `type`
      */
-    getType(): ListType | keyof typeof ListType;
+    getType(): ListType;
     /**
      * Gets current value of property {@link #getUnread unread}.
      *
@@ -52904,8 +53085,8 @@ declare module "sap/m/ListItemBase" {
     /**
      * Returns the state of the item selection as a boolean
      *
-     * @deprecated (since 1.10.2) - API Change makes this method unnecessary. Use the {@link #getSelected} method
-     * instead.
+     * @deprecated As of version 1.10.2. API Change makes this method unnecessary. Use the {@link #getSelected }
+     * method instead.
      */
     isSelected(): boolean;
     /**
@@ -52950,14 +53131,15 @@ declare module "sap/m/ListItemBase" {
      *
      * Defines the highlight state of the list items.
      *
-     * Valid values for the `highlight` property are values of the enumerations {@link sap.ui.core.MessageType }
+     * Valid values for the `highlight` property are values of the enumerations {@link module:sap/ui/core/message/MessageType }
      * or {@link sap.ui.core.IndicationColor} (only values of `Indication01` to `Indication10` are supported
      * for accessibility contrast reasons).
      *
      * Accessibility support is provided through the associated {@link sap.m.ListItemBase#setHighlightText highlightText }
-     * property. If the `highlight` property is set to a value of {@link sap.ui.core.MessageType}, the `highlightText`
-     * property does not need to be set because a default text is used. However, the default text can be overridden
-     * by setting the `highlightText` property. In all other cases the `highlightText` property must be set.
+     * property. If the `highlight` property is set to a value of {@link module:sap/ui/core/message/MessageType},
+     * the `highlightText` property does not need to be set because a default text is used. However, the default
+     * text can be overridden by setting the `highlightText` property. In all other cases the `highlightText`
+     * property must be set.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -53129,14 +53311,15 @@ declare module "sap/m/ListItemBase" {
     /**
      * Defines the highlight state of the list items.
      *
-     * Valid values for the `highlight` property are values of the enumerations {@link sap.ui.core.MessageType }
+     * Valid values for the `highlight` property are values of the enumerations {@link module:sap/ui/core/message/MessageType }
      * or {@link sap.ui.core.IndicationColor} (only values of `Indication01` to `Indication10` are supported
      * for accessibility contrast reasons).
      *
      * Accessibility support is provided through the associated {@link sap.m.ListItemBase#setHighlightText highlightText }
-     * property. If the `highlight` property is set to a value of {@link sap.ui.core.MessageType}, the `highlightText`
-     * property does not need to be set because a default text is used. However, the default text can be overridden
-     * by setting the `highlightText` property. In all other cases the `highlightText` property must be set.
+     * property. If the `highlight` property is set to a value of {@link module:sap/ui/core/message/MessageType},
+     * the `highlightText` property does not need to be set because a default text is used. However, the default
+     * text can be overridden by setting the `highlightText` property. In all other cases the `highlightText`
+     * property must be set.
      *
      * @since 1.44.0
      */
@@ -53170,14 +53353,14 @@ declare module "sap/m/ListItemBase" {
     /**
      * Fires when the user taps on the control.
      *
-     * @deprecated (since 1.20.0) - Instead, use `press` event.
+     * @deprecated As of version 1.20.0. Instead, use `press` event.
      */
     tap?: (oEvent: Event) => void;
 
     /**
      * Fires when the user taps on the detail button of the control.
      *
-     * @deprecated (since 1.20.0) - Instead, use `detailPress` event.
+     * @deprecated As of version 1.20.0. Instead, use `detailPress` event.
      */
     detailTap?: (oEvent: Event) => void;
 
@@ -53211,14 +53394,14 @@ declare module "sap/m/ListItemBase" {
   /**
    * Parameters of the ListItemBase#detailTap event.
    *
-   * @deprecated (since 1.20.0) - Instead, use `detailPress` event.
+   * @deprecated As of version 1.20.0. Instead, use `detailPress` event.
    */
   export interface ListItemBase$DetailTapEventParameters {}
 
   /**
    * Event object of the ListItemBase#detailTap event.
    *
-   * @deprecated (since 1.20.0) - Instead, use `detailPress` event.
+   * @deprecated As of version 1.20.0. Instead, use `detailPress` event.
    */
   export type ListItemBase$DetailTapEvent = Event<
     ListItemBase$DetailTapEventParameters,
@@ -53241,14 +53424,14 @@ declare module "sap/m/ListItemBase" {
   /**
    * Parameters of the ListItemBase#tap event.
    *
-   * @deprecated (since 1.20.0) - Instead, use `press` event.
+   * @deprecated As of version 1.20.0. Instead, use `press` event.
    */
   export interface ListItemBase$TapEventParameters {}
 
   /**
    * Event object of the ListItemBase#tap event.
    *
-   * @deprecated (since 1.20.0) - Instead, use `press` event.
+   * @deprecated As of version 1.20.0. Instead, use `press` event.
    */
   export type ListItemBase$TapEvent = Event<
     ListItemBase$TapEventParameters,
@@ -54885,7 +55068,7 @@ declare module "sap/m/MenuButton" {
      *
      * @returns Value of property `buttonMode`
      */
-    getButtonMode(): MenuButtonMode | keyof typeof MenuButtonMode;
+    getButtonMode(): MenuButtonMode;
     /**
      * Gets current value of property {@link #getEnabled enabled}.
      *
@@ -54979,7 +55162,7 @@ declare module "sap/m/MenuButton" {
      *
      * @returns Value of property `textDirection`
      */
-    getTextDirection(): TextDirection | keyof typeof TextDirection;
+    getTextDirection(): TextDirection;
     /**
      * Gets current value of property {@link #getType type}.
      *
@@ -54992,7 +55175,7 @@ declare module "sap/m/MenuButton" {
      *
      * @returns Value of property `type`
      */
-    getType(): ButtonType | keyof typeof ButtonType;
+    getType(): ButtonType;
     /**
      * Gets current value of property {@link #getUseDefaultActionOnly useDefaultActionOnly}.
      *
@@ -57472,9 +57655,11 @@ declare module "sap/m/MessageItem" {
 
   import Link from "sap/m/Link";
 
-  import { URI, MessageType } from "sap/ui/core/library";
+  import { URI } from "sap/ui/core/library";
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
+
+  import MessageType from "sap/ui/core/message/MessageType";
 
   import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
 
@@ -57826,7 +58011,7 @@ declare module "sap/m/MessageItem" {
       /**
        * Type of Message
        */
-      sType: MessageType
+      sType: MessageType | keyof typeof MessageType
     ): this;
   }
   /**
@@ -57836,7 +58021,10 @@ declare module "sap/m/MessageItem" {
     /**
      * Specifies the type of the message
      */
-    type?: MessageType | PropertyBindingInfo | `{${string}}`;
+    type?:
+      | (MessageType | keyof typeof MessageType)
+      | PropertyBindingInfo
+      | `{${string}}`;
 
     /**
      * Specifies the title of the message
@@ -57918,7 +58106,7 @@ declare module "sap/m/MessagePage" {
    *     rather used within controls such as `NavContainer`, `App`, `Shell` or other container controls.
    *
    * @since 1.28
-   * @deprecated (since 1.112) - Use the {@link sap.m.IllustratedMessage} instead.
+   * @deprecated As of version 1.112. Use the {@link sap.m.IllustratedMessage} instead.
    */
   export default class MessagePage extends Control {
     /**
@@ -58257,7 +58445,7 @@ declare module "sap/m/MessagePage" {
      *
      * @returns Value of property `textDirection`
      */
-    getTextDirection(): TextDirection | keyof typeof TextDirection;
+    getTextDirection(): TextDirection;
     /**
      * Gets current value of property {@link #getTitle title}.
      *
@@ -58280,7 +58468,7 @@ declare module "sap/m/MessagePage" {
      *
      * @returns Value of property `titleLevel`
      */
-    getTitleLevel(): TitleLevel | keyof typeof TitleLevel;
+    getTitleLevel(): TitleLevel;
     /**
      * Checks for the provided `sap.m.Button` in the aggregation {@link #getButtons buttons}. and returns its
      * index if found or -1 otherwise.
@@ -58588,7 +58776,7 @@ declare module "sap/m/MessagePage" {
   /**
    * Describes the settings that can be provided to the MessagePage constructor.
    *
-   * @deprecated (since 1.112) - Use the {@link sap.m.IllustratedMessage} instead.
+   * @deprecated As of version 1.112. Use the {@link sap.m.IllustratedMessage} instead.
    */
   export interface $MessagePageSettings extends $ControlSettings {
     /**
@@ -58733,7 +58921,7 @@ declare module "sap/m/MessagePopover" {
     AggregationBindingInfo,
   } from "sap/ui/base/ManagedObject";
 
-  import { MessageType } from "sap/ui/core/library";
+  import MessageType from "sap/ui/core/message/MessageType";
 
   /**
    * A `MessagePopover` is used to display a summarized list of different types of messages (error, warning,
@@ -59677,7 +59865,7 @@ declare module "sap/m/MessagePopover" {
      *
      * @returns Value of property `placement`
      */
-    getPlacement(): VerticalPlacementType | keyof typeof VerticalPlacementType;
+    getPlacement(): VerticalPlacementType;
     /**
      * Checks for the provided `sap.m.MessageItem` in the aggregation {@link #getItems items}. and returns its
      * index if found or -1 otherwise.
@@ -60034,7 +60222,8 @@ declare module "sap/m/MessagePopover" {
    */
   export interface MessagePopover$BeforeCloseEventParameters {
     /**
-     * Refers to the control that opens the popover. See {@link sap.ui.core.MessageType} enum values for types.
+     * Refers to the control that opens the popover. See {@link module:sap/ui/core/message/MessageType} enum
+     * values for types.
      */
     openBy?: Control;
   }
@@ -60077,7 +60266,7 @@ declare module "sap/m/MessagePopover" {
     /**
      * Refers to the type of messages being shown.
      */
-    messageTypeFilter?: MessageType;
+    messageTypeFilter?: MessageType | keyof typeof MessageType;
   }
 
   /**
@@ -60095,7 +60284,7 @@ declare module "sap/m/MessagePopover" {
     /**
      * This parameter refers to the type of messages being shown.
      */
-    messageTypeFilter?: MessageType;
+    messageTypeFilter?: MessageType | keyof typeof MessageType;
   }
 
   /**
@@ -60145,7 +60334,7 @@ declare module "sap/m/MessagePopoverItem" {
    * Items provide information about Error Messages in the page.
    *
    * @since 1.28
-   * @deprecated (since 1.46) - use MessageItem instead
+   * @deprecated As of version 1.46. use MessageItem instead
    */
   export default class MessagePopoverItem extends MessageItem {
     /**
@@ -60206,7 +60395,7 @@ declare module "sap/m/MessagePopoverItem" {
   /**
    * Describes the settings that can be provided to the MessagePopoverItem constructor.
    *
-   * @deprecated (since 1.46) - use MessageItem instead
+   * @deprecated As of version 1.46. use MessageItem instead
    */
   export interface $MessagePopoverItemSettings extends $MessageItemSettings {}
 }
@@ -60218,9 +60407,11 @@ declare module "sap/m/MessageStrip" {
 
   import Event from "sap/ui/base/Event";
 
-  import { URI, MessageType } from "sap/ui/core/library";
+  import { URI } from "sap/ui/core/library";
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
+
+  import MessageType from "sap/ui/core/message/MessageType";
 
   import {
     PropertyBindingInfo,
@@ -60711,7 +60902,7 @@ declare module "sap/m/MessageStrip" {
       /**
        * New value for property `type`
        */
-      sType?: MessageType
+      sType?: MessageType | keyof typeof MessageType
     ): this;
   }
   /**
@@ -60728,7 +60919,10 @@ declare module "sap/m/MessageStrip" {
      * (default), Success, Warning, Error. If None is passed, the value is set to Information and a warning
      * is displayed in the console.
      */
-    type?: MessageType | PropertyBindingInfo | `{${string}}`;
+    type?:
+      | (MessageType | keyof typeof MessageType)
+      | PropertyBindingInfo
+      | `{${string}}`;
 
     /**
      * Determines a custom icon which is displayed. If none is set, the default icon for this message type is
@@ -60941,7 +61135,7 @@ declare module "sap/m/MessageView" {
     AggregationBindingInfo,
   } from "sap/ui/base/ManagedObject";
 
-  import { MessageType } from "sap/ui/core/library";
+  import MessageType from "sap/ui/core/message/MessageType";
 
   /**
    * It is used to display a summarized list of different types of messages (error, warning, success, and
@@ -61134,7 +61328,7 @@ declare module "sap/m/MessageView" {
      *
      * Event fired after the popover is opened.
      *
-     * @deprecated (since 1.72) - Use the appropriate event from the wrapper control, instead.
+     * @deprecated As of version 1.72. Use the appropriate event from the wrapper control, instead.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -61161,7 +61355,7 @@ declare module "sap/m/MessageView" {
      *
      * Event fired after the popover is opened.
      *
-     * @deprecated (since 1.72) - Use the appropriate event from the wrapper control, instead.
+     * @deprecated As of version 1.72. Use the appropriate event from the wrapper control, instead.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -61404,7 +61598,7 @@ declare module "sap/m/MessageView" {
      *
      * The passed function and listener object must match the ones used for event registration.
      *
-     * @deprecated (since 1.72) - Use the appropriate event from the wrapper control, instead.
+     * @deprecated As of version 1.72. Use the appropriate event from the wrapper control, instead.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -61508,7 +61702,7 @@ declare module "sap/m/MessageView" {
     /**
      * Fires event {@link #event:afterOpen afterOpen} to attached listeners.
      *
-     * @deprecated (since 1.72) - Use the appropriate event from the wrapper control, instead.
+     * @deprecated As of version 1.72. Use the appropriate event from the wrapper control, instead.
      * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * @returns Reference to `this` in order to allow method chaining
@@ -61809,7 +62003,7 @@ declare module "sap/m/MessageView" {
     /**
      * Event fired after the popover is opened.
      *
-     * @deprecated (since 1.72) - Use the appropriate event from the wrapper control, instead.
+     * @deprecated As of version 1.72. Use the appropriate event from the wrapper control, instead.
      */
     afterOpen?: (oEvent: MessageView$AfterOpenEvent) => void;
 
@@ -61862,7 +62056,7 @@ declare module "sap/m/MessageView" {
   /**
    * Parameters of the MessageView#afterOpen event.
    *
-   * @deprecated (since 1.72) - Use the appropriate event from the wrapper control, instead.
+   * @deprecated As of version 1.72. Use the appropriate event from the wrapper control, instead.
    */
   export interface MessageView$AfterOpenEventParameters {
     /**
@@ -61874,7 +62068,7 @@ declare module "sap/m/MessageView" {
   /**
    * Event object of the MessageView#afterOpen event.
    *
-   * @deprecated (since 1.72) - Use the appropriate event from the wrapper control, instead.
+   * @deprecated As of version 1.72. Use the appropriate event from the wrapper control, instead.
    */
   export type MessageView$AfterOpenEvent = Event<
     MessageView$AfterOpenEventParameters,
@@ -61891,9 +62085,9 @@ declare module "sap/m/MessageView" {
     item?: MessageItem;
 
     /**
-     * Refers to the type of messages being shown. See sap.ui.core.MessageType values for types.
+     * Refers to the type of messages being shown.
      */
-    messageTypeFilter?: MessageType;
+    messageTypeFilter?: MessageType | keyof typeof MessageType;
   }
 
   /**
@@ -61911,7 +62105,7 @@ declare module "sap/m/MessageView" {
     /**
      * This parameter refers to the type of messages being shown.
      */
-    messageTypeFilter?: MessageType;
+    messageTypeFilter?: MessageType | keyof typeof MessageType;
   }
 
   /**
@@ -62735,7 +62929,7 @@ declare module "sap/m/MultiInput" {
      *
      * Fired when the tokens aggregation changed (add / remove token)
      *
-     * @deprecated (since 1.46) - Please use the new event tokenUpdate.
+     * @deprecated As of version 1.46. Please use the new event tokenUpdate.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -62762,7 +62956,7 @@ declare module "sap/m/MultiInput" {
      *
      * Fired when the tokens aggregation changed (add / remove token)
      *
-     * @deprecated (since 1.46) - Please use the new event tokenUpdate.
+     * @deprecated As of version 1.46. Please use the new event tokenUpdate.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -62836,7 +63030,7 @@ declare module "sap/m/MultiInput" {
      * Close multi-line MultiInput in multi-line mode
      *
      * @since 1.28
-     * @deprecated (since 1.58) - replaced by N-more/N-items labels.
+     * @deprecated As of version 1.58. replaced by N-more/N-items labels.
      */
     closeMultiLine(): void;
     /**
@@ -62851,7 +63045,7 @@ declare module "sap/m/MultiInput" {
      *
      * The passed function and listener object must match the ones used for event registration.
      *
-     * @deprecated (since 1.46) - Please use the new event tokenUpdate.
+     * @deprecated As of version 1.46. Please use the new event tokenUpdate.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -62887,7 +63081,7 @@ declare module "sap/m/MultiInput" {
     /**
      * Fires event {@link #event:tokenChange tokenChange} to attached listeners.
      *
-     * @deprecated (since 1.46) - Please use the new event tokenUpdate.
+     * @deprecated As of version 1.46. Please use the new event tokenUpdate.
      * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * @returns Reference to `this` in order to allow method chaining
@@ -62951,7 +63145,7 @@ declare module "sap/m/MultiInput" {
      * Default value is `false`.
      *
      * @since 1.28
-     * @deprecated (since 1.58) - Replaced with N-more/N-items labels, which work in all cases.
+     * @deprecated As of version 1.58. Replaced with N-more/N-items labels, which work in all cases.
      *
      * @returns Value of property `enableMultiLineMode`
      */
@@ -63039,7 +63233,7 @@ declare module "sap/m/MultiInput" {
     /**
      * Gets the supported openers for the valueHelpOnly.
      *
-     * @deprecated (since 1.119) - the property valueHelpOnly should not be used anymore
+     * @deprecated As of version 1.119. the property valueHelpOnly should not be used anymore
      * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * @returns Boolean indicating if the target is a valid opener.
@@ -63121,7 +63315,7 @@ declare module "sap/m/MultiInput" {
      * Expand multi-line MultiInput in multi-line mode
      *
      * @since 1.28
-     * @deprecated (since 1.58) - replaced by N-more/N-items labels.
+     * @deprecated As of version 1.58. replaced by N-more/N-items labels.
      */
     openMultiLine(): void;
     /**
@@ -63171,7 +63365,7 @@ declare module "sap/m/MultiInput" {
      * Default value is `false`.
      *
      * @since 1.28
-     * @deprecated (since 1.58) - Replaced with N-more/N-items labels, which work in all cases.
+     * @deprecated As of version 1.58. Replaced with N-more/N-items labels, which work in all cases.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -63267,7 +63461,7 @@ declare module "sap/m/MultiInput" {
      * Do not enable multi-line mode in tables and forms.
      *
      * @since 1.28
-     * @deprecated (since 1.58) - Replaced with N-more/N-items labels, which work in all cases.
+     * @deprecated As of version 1.58. Replaced with N-more/N-items labels, which work in all cases.
      */
     enableMultiLineMode?: boolean | PropertyBindingInfo | `{${string}}`;
 
@@ -63294,7 +63488,7 @@ declare module "sap/m/MultiInput" {
     /**
      * Fired when the tokens aggregation changed (add / remove token)
      *
-     * @deprecated (since 1.46) - Please use the new event tokenUpdate.
+     * @deprecated As of version 1.46. Please use the new event tokenUpdate.
      */
     tokenChange?: (oEvent: MultiInput$TokenChangeEvent) => void;
 
@@ -63309,7 +63503,7 @@ declare module "sap/m/MultiInput" {
   /**
    * Parameters of the MultiInput#tokenChange event.
    *
-   * @deprecated (since 1.46) - Please use the new event tokenUpdate.
+   * @deprecated As of version 1.46. Please use the new event tokenUpdate.
    */
   export interface MultiInput$TokenChangeEventParameters {
     /**
@@ -63344,7 +63538,7 @@ declare module "sap/m/MultiInput" {
   /**
    * Event object of the MultiInput#tokenChange event.
    *
-   * @deprecated (since 1.46) - Please use the new event tokenUpdate.
+   * @deprecated As of version 1.46. Please use the new event tokenUpdate.
    */
   export type MultiInput$TokenChangeEvent = Event<
     MultiInput$TokenChangeEventParameters,
@@ -64848,12 +65042,12 @@ declare module "sap/m/NewsContent" {
      *
      * Default value is `"Auto"`.
      *
-     * @deprecated (since 1.38.0) - The NewsContent control has now a fixed size, depending on the used media
-     * (desktop, tablet or phone).
+     * @deprecated As of version 1.38.0. The NewsContent control has now a fixed size, depending on the used
+     * media (desktop, tablet or phone).
      *
      * @returns Value of property `size`
      */
-    getSize(): Size | keyof typeof Size;
+    getSize(): Size;
     /**
      * Gets current value of property {@link #getSubheader subheader}.
      *
@@ -64888,8 +65082,8 @@ declare module "sap/m/NewsContent" {
      *
      * Default value is `"Auto"`.
      *
-     * @deprecated (since 1.38.0) - The NewsContent control has now a fixed size, depending on the used media
-     * (desktop, tablet or phone).
+     * @deprecated As of version 1.38.0. The NewsContent control has now a fixed size, depending on the used
+     * media (desktop, tablet or phone).
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -64923,8 +65117,8 @@ declare module "sap/m/NewsContent" {
     /**
      * Updates the size of the chart. If not set then the default size is applied based on the device tile.
      *
-     * @deprecated (since 1.38.0) - The NewsContent control has now a fixed size, depending on the used media
-     * (desktop, tablet or phone).
+     * @deprecated As of version 1.38.0. The NewsContent control has now a fixed size, depending on the used
+     * media (desktop, tablet or phone).
      */
     size?: (Size | keyof typeof Size) | PropertyBindingInfo | `{${string}}`;
 
@@ -65258,7 +65452,7 @@ declare module "sap/m/NotificationListBase" {
      *
      * Default value is `empty string`.
      *
-     * @deprecated (since 1.123) - This property is available directly on {@link sap.m.NotificationListItem}.
+     * @deprecated As of version 1.123. This property is available directly on {@link sap.m.NotificationListItem}.
      *
      * @returns Value of property `authorName`
      */
@@ -65268,7 +65462,7 @@ declare module "sap/m/NotificationListBase" {
      *
      * Determines the URL of the notification author picture.
      *
-     * @deprecated (since 1.123) - This property is available directly on {@link sap.m.NotificationListItem}.
+     * @deprecated As of version 1.123. This property is available directly on {@link sap.m.NotificationListItem}.
      *
      * @returns Value of property `authorPicture`
      */
@@ -65286,7 +65480,7 @@ declare module "sap/m/NotificationListBase" {
      *
      * Default value is `empty string`.
      *
-     * @deprecated (since 1.123) - this property is available directly on {@link sap.m.NotificationListItem}.
+     * @deprecated As of version 1.123. this property is available directly on {@link sap.m.NotificationListItem}.
      *
      * @returns Value of property `datetime`
      */
@@ -65301,7 +65495,7 @@ declare module "sap/m/NotificationListBase" {
      *
      * @returns Value of property `priority`
      */
-    getPriority(): Priority | keyof typeof Priority;
+    getPriority(): Priority;
     /**
      * Gets current value of property {@link #getShowButtons showButtons}.
      *
@@ -65398,7 +65592,7 @@ declare module "sap/m/NotificationListBase" {
      *
      * Default value is `empty string`.
      *
-     * @deprecated (since 1.123) - This property is available directly on {@link sap.m.NotificationListItem}.
+     * @deprecated As of version 1.123. This property is available directly on {@link sap.m.NotificationListItem}.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -65415,7 +65609,7 @@ declare module "sap/m/NotificationListBase" {
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
-     * @deprecated (since 1.123) - This property is available directly on {@link sap.m.NotificationListItem}.
+     * @deprecated As of version 1.123. This property is available directly on {@link sap.m.NotificationListItem}.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -65434,7 +65628,7 @@ declare module "sap/m/NotificationListBase" {
      *
      * Default value is `empty string`.
      *
-     * @deprecated (since 1.123) - this property is available directly on {@link sap.m.NotificationListItem}.
+     * @deprecated As of version 1.123. this property is available directly on {@link sap.m.NotificationListItem}.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -65539,7 +65733,7 @@ declare module "sap/m/NotificationListBase" {
     /**
      * The time stamp of the Notification.
      *
-     * @deprecated (since 1.123) - this property is available directly on {@link sap.m.NotificationListItem}.
+     * @deprecated As of version 1.123. this property is available directly on {@link sap.m.NotificationListItem}.
      */
     datetime?: string | PropertyBindingInfo;
 
@@ -65558,14 +65752,14 @@ declare module "sap/m/NotificationListBase" {
     /**
      * Determines the notification author name.
      *
-     * @deprecated (since 1.123) - This property is available directly on {@link sap.m.NotificationListItem}.
+     * @deprecated As of version 1.123. This property is available directly on {@link sap.m.NotificationListItem}.
      */
     authorName?: string | PropertyBindingInfo;
 
     /**
      * Determines the URL of the notification author picture.
      *
-     * @deprecated (since 1.123) - This property is available directly on {@link sap.m.NotificationListItem}.
+     * @deprecated As of version 1.123. This property is available directly on {@link sap.m.NotificationListItem}.
      */
     authorPicture?: URI | PropertyBindingInfo | `{${string}}`;
 
@@ -65795,7 +65989,7 @@ declare module "sap/m/NotificationListGroup" {
      *
      * Default value is `empty string`.
      *
-     * @deprecated (since 1.73) - the concept has been discarded.
+     * @deprecated As of version 1.73. the concept has been discarded.
      *
      * @returns Value of property `authorName`
      */
@@ -65805,7 +65999,7 @@ declare module "sap/m/NotificationListGroup" {
      *
      * Determines the URL of the notification group's author picture.
      *
-     * @deprecated (since 1.73) - the concept has been discarded.
+     * @deprecated As of version 1.73. the concept has been discarded.
      *
      * @returns Value of property `authorPicture`
      */
@@ -65840,7 +66034,7 @@ declare module "sap/m/NotificationListGroup" {
      *
      * Default value is `empty string`.
      *
-     * @deprecated (since 1.73) - the concept has been discarded.
+     * @deprecated As of version 1.73. the concept has been discarded.
      *
      * @returns Value of property `datetime`
      */
@@ -65948,7 +66142,7 @@ declare module "sap/m/NotificationListGroup" {
      *
      * Default value is `empty string`.
      *
-     * @deprecated (since 1.73) - the concept has been discarded.
+     * @deprecated As of version 1.73. the concept has been discarded.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -65965,7 +66159,7 @@ declare module "sap/m/NotificationListGroup" {
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
-     * @deprecated (since 1.73) - the concept has been discarded.
+     * @deprecated As of version 1.73. the concept has been discarded.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -66021,7 +66215,7 @@ declare module "sap/m/NotificationListGroup" {
      *
      * Default value is `empty string`.
      *
-     * @deprecated (since 1.73) - the concept has been discarded.
+     * @deprecated As of version 1.73. the concept has been discarded.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -66129,21 +66323,21 @@ declare module "sap/m/NotificationListGroup" {
     /**
      * Determines the notification group's author name.
      *
-     * @deprecated (since 1.73) - the concept has been discarded.
+     * @deprecated As of version 1.73. the concept has been discarded.
      */
     authorName?: string | PropertyBindingInfo;
 
     /**
      * Determines the URL of the notification group's author picture.
      *
-     * @deprecated (since 1.73) - the concept has been discarded.
+     * @deprecated As of version 1.73. the concept has been discarded.
      */
     authorPicture?: URI | PropertyBindingInfo | `{${string}}`;
 
     /**
      * Determines the due date of the NotificationListGroup.
      *
-     * @deprecated (since 1.73) - the concept has been discarded.
+     * @deprecated As of version 1.73. the concept has been discarded.
      */
     datetime?: string | PropertyBindingInfo;
 
@@ -66293,7 +66487,7 @@ declare module "sap/m/NotificationListItem" {
      *
      * @returns Value of property `authorAvatarColor`
      */
-    getAuthorAvatarColor(): AvatarColor | keyof typeof AvatarColor;
+    getAuthorAvatarColor(): AvatarColor;
     /**
      * Gets current value of property {@link #getAuthorInitials authorInitials}.
      *
@@ -66765,7 +66959,7 @@ declare module "sap/m/NumericContent" {
      * Default value is `true`.
      *
      * @since 1.73
-     * @experimental (since 1.73) - Disclaimer: this property is in a beta state - incompatible API changes
+     * @experimental As of version 1.73. Disclaimer: this property is in a beta state - incompatible API changes
      * may be done before its official public release. Use at your own discretion.
      *
      * @returns Value of property `adaptiveFontSize`
@@ -66823,7 +67017,7 @@ declare module "sap/m/NumericContent" {
      *
      * @returns Value of property `indicator`
      */
-    getIndicator(): DeviationIndicator | keyof typeof DeviationIndicator;
+    getIndicator(): DeviationIndicator;
     /**
      * Gets current value of property {@link #getNullifyValue nullifyValue}.
      *
@@ -66853,12 +67047,12 @@ declare module "sap/m/NumericContent" {
      *
      * Default value is `"Auto"`.
      *
-     * @deprecated (since 1.38.0) - The NumericContent control has now a fixed size, depending on the used media
-     * (desktop, tablet or phone).
+     * @deprecated As of version 1.38.0. The NumericContent control has now a fixed size, depending on the used
+     * media (desktop, tablet or phone).
      *
      * @returns Value of property `size`
      */
-    getSize(): Size | keyof typeof Size;
+    getSize(): Size;
     /**
      * Gets current value of property {@link #getState state}.
      *
@@ -66869,7 +67063,7 @@ declare module "sap/m/NumericContent" {
      *
      * @returns Value of property `state`
      */
-    getState(): LoadState | keyof typeof LoadState;
+    getState(): LoadState;
     /**
      * Gets current value of property {@link #getTruncateValueTo truncateValueTo}.
      *
@@ -66901,7 +67095,7 @@ declare module "sap/m/NumericContent" {
      *
      * @returns Value of property `valueColor`
      */
-    getValueColor(): ValueColor | keyof typeof ValueColor;
+    getValueColor(): ValueColor;
     /**
      * Gets current value of property {@link #getWidth width}.
      *
@@ -66933,7 +67127,7 @@ declare module "sap/m/NumericContent" {
      * Default value is `true`.
      *
      * @since 1.73
-     * @experimental (since 1.73) - Disclaimer: this property is in a beta state - incompatible API changes
+     * @experimental As of version 1.73. Disclaimer: this property is in a beta state - incompatible API changes
      * may be done before its official public release. Use at your own discretion.
      *
      * @returns Reference to `this` in order to allow method chaining
@@ -67077,8 +67271,8 @@ declare module "sap/m/NumericContent" {
      *
      * Default value is `"Auto"`.
      *
-     * @deprecated (since 1.38.0) - The NumericContent control has now a fixed size, depending on the used media
-     * (desktop, tablet or phone).
+     * @deprecated As of version 1.38.0. The NumericContent control has now a fixed size, depending on the used
+     * media (desktop, tablet or phone).
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -67243,8 +67437,8 @@ declare module "sap/m/NumericContent" {
     /**
      * Updates the size of the control. If not set, then the default size is applied based on the device tile.
      *
-     * @deprecated (since 1.38.0) - The NumericContent control has now a fixed size, depending on the used media
-     * (desktop, tablet or phone).
+     * @deprecated As of version 1.38.0. The NumericContent control has now a fixed size, depending on the used
+     * media (desktop, tablet or phone).
      */
     size?: (Size | keyof typeof Size) | PropertyBindingInfo | `{${string}}`;
 
@@ -67292,7 +67486,7 @@ declare module "sap/m/NumericContent" {
      * language. When set to false the font size will always be large
      *
      * @since 1.73
-     * @experimental (since 1.73) - Disclaimer: this property is in a beta state - incompatible API changes
+     * @experimental As of version 1.73. Disclaimer: this property is in a beta state - incompatible API changes
      * may be done before its official public release. Use at your own discretion.
      */
     adaptiveFontSize?: boolean | PropertyBindingInfo | `{${string}}`;
@@ -67323,6 +67517,8 @@ declare module "sap/m/ObjectAttribute" {
   import { aria, TextDirection } from "sap/ui/core/library";
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
+
+  import { ReactiveAreaMode } from "sap/m/library";
 
   import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
 
@@ -67521,7 +67717,7 @@ declare module "sap/m/ObjectAttribute" {
      *
      * @returns Value of property `ariaHasPopup`
      */
-    getAriaHasPopup(): aria.HasPopup | keyof typeof aria.HasPopup;
+    getAriaHasPopup(): aria.HasPopup;
     /**
      * Gets content of aggregation {@link #getCustomContent customContent}.
      *
@@ -67548,6 +67744,27 @@ declare module "sap/m/ObjectAttribute" {
      */
     getPopupAnchorDomRef(): Element;
     /**
+     * Gets current value of property {@link #getReactiveAreaMode reactiveAreaMode}.
+     *
+     * Defines the size of the reactive area of the link:
+     * 	 - `ReactiveAreaMode.Inline` - The link is displayed as part of a sentence.
+     * 	 - `ReactiveAreaMode.Overlay` - The link is displayed as an overlay on top of other interactive parts
+     *     of the page.
+     *
+     * **Note:**It is designed to make links easier to activate and helps meet the WCAG 2.2 Target Size requirement.
+     * It is applicable only for the SAP Horizon themes. **Note:**The Reactive area size is sufficiently large
+     * to help users avoid accidentally selecting (clicking or tapping) on unintented UI elements. UI elements
+     * positioned over other parts of the page may need an invisible active touch area. This will ensure that
+     * no elements beneath are activated accidentally when the user tries to interact with the overlay element.
+     *
+     * Default value is `Inline`.
+     *
+     * @since 1.133.0
+     *
+     * @returns Value of property `reactiveAreaMode`
+     */
+    getReactiveAreaMode(): ReactiveAreaMode;
+    /**
      * Gets current value of property {@link #getText text}.
      *
      * Defines the ObjectAttribute text.
@@ -67567,7 +67784,7 @@ declare module "sap/m/ObjectAttribute" {
      *
      * @returns Value of property `textDirection`
      */
-    getTextDirection(): TextDirection | keyof typeof TextDirection;
+    getTextDirection(): TextDirection;
     /**
      * Gets current value of property {@link #getTitle title}.
      *
@@ -67638,6 +67855,34 @@ declare module "sap/m/ObjectAttribute" {
        * The customContent to set
        */
       oCustomContent: Control
+    ): this;
+    /**
+     * Sets a new value for property {@link #getReactiveAreaMode reactiveAreaMode}.
+     *
+     * Defines the size of the reactive area of the link:
+     * 	 - `ReactiveAreaMode.Inline` - The link is displayed as part of a sentence.
+     * 	 - `ReactiveAreaMode.Overlay` - The link is displayed as an overlay on top of other interactive parts
+     *     of the page.
+     *
+     * **Note:**It is designed to make links easier to activate and helps meet the WCAG 2.2 Target Size requirement.
+     * It is applicable only for the SAP Horizon themes. **Note:**The Reactive area size is sufficiently large
+     * to help users avoid accidentally selecting (clicking or tapping) on unintented UI elements. UI elements
+     * positioned over other parts of the page may need an invisible active touch area. This will ensure that
+     * no elements beneath are activated accidentally when the user tries to interact with the overlay element.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `Inline`.
+     *
+     * @since 1.133.0
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setReactiveAreaMode(
+      /**
+       * New value for property `reactiveAreaMode`
+       */
+      sReactiveAreaMode?: ReactiveAreaMode | keyof typeof ReactiveAreaMode
     ): this;
     /**
      * Sets a new value for property {@link #getText text}.
@@ -67715,6 +67960,25 @@ declare module "sap/m/ObjectAttribute" {
      * the `textDirection` property should be set to ensure correct display.
      */
     active?: boolean | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * Defines the size of the reactive area of the link:
+     * 	 - `ReactiveAreaMode.Inline` - The link is displayed as part of a sentence.
+     * 	 - `ReactiveAreaMode.Overlay` - The link is displayed as an overlay on top of other interactive parts
+     *     of the page.
+     *
+     * **Note:**It is designed to make links easier to activate and helps meet the WCAG 2.2 Target Size requirement.
+     * It is applicable only for the SAP Horizon themes. **Note:**The Reactive area size is sufficiently large
+     * to help users avoid accidentally selecting (clicking or tapping) on unintented UI elements. UI elements
+     * positioned over other parts of the page may need an invisible active touch area. This will ensure that
+     * no elements beneath are activated accidentally when the user tries to interact with the overlay element.
+     *
+     * @since 1.133.0
+     */
+    reactiveAreaMode?:
+      | (ReactiveAreaMode | keyof typeof ReactiveAreaMode)
+      | PropertyBindingInfo
+      | `{${string}}`;
 
     /**
      * Determines the direction of the text. Available options for the text direction are LTR (left-to-right),
@@ -68170,7 +68434,7 @@ declare module "sap/m/ObjectHeader" {
     /**
      * Destroys the firstStatus in the aggregation {@link #getFirstStatus firstStatus}.
      *
-     * @deprecated (since 1.16.0) - replaced by `statuses` aggregation
+     * @deprecated As of version 1.16.0. replaced by `statuses` aggregation
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -68193,7 +68457,7 @@ declare module "sap/m/ObjectHeader" {
     /**
      * Destroys the secondStatus in the aggregation {@link #getSecondStatus secondStatus}.
      *
-     * @deprecated (since 1.16.0) - replaced by `statuses` aggregation
+     * @deprecated As of version 1.16.0. replaced by `statuses` aggregation
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -68370,7 +68634,7 @@ declare module "sap/m/ObjectHeader" {
      *
      * @returns Value of property `backgroundDesign`
      */
-    getBackgroundDesign(): BackgroundDesign | keyof typeof BackgroundDesign;
+    getBackgroundDesign(): BackgroundDesign;
     /**
      * Gets current value of property {@link #getCondensed condensed}.
      *
@@ -68390,7 +68654,7 @@ declare module "sap/m/ObjectHeader" {
      * First status shown on the right side of the attributes above the second status. If it is not set the
      * first attribute will expand to take the entire row.
      *
-     * @deprecated (since 1.16.0) - replaced by `statuses` aggregation
+     * @deprecated As of version 1.16.0. replaced by `statuses` aggregation
      */
     getFirstStatus(): ObjectStatus;
     /**
@@ -68507,9 +68771,7 @@ declare module "sap/m/ObjectHeader" {
      *
      * @returns Value of property `imageShape`
      */
-    getImageShape():
-      | ObjectHeaderPictureShape
-      | keyof typeof ObjectHeaderPictureShape;
+    getImageShape(): ObjectHeaderPictureShape;
     /**
      * Gets current value of property {@link #getIntro intro}.
      *
@@ -68562,7 +68824,7 @@ declare module "sap/m/ObjectHeader" {
      *
      * @returns Value of property `introTextDirection`
      */
-    getIntroTextDirection(): TextDirection | keyof typeof TextDirection;
+    getIntroTextDirection(): TextDirection;
     /**
      * Gets content of aggregation {@link #getMarkers markers}.
      *
@@ -68582,8 +68844,8 @@ declare module "sap/m/ObjectHeader" {
      * Default value is `false`.
      *
      * @since 1.16.0
-     * @deprecated (since 1.42.0) - replaced by `markers` aggregation. Add {@link sap.m.ObjectMarker} with type
-     * `sap.m.ObjectMarkerType.Favorite`. You should use either this property or the `markers` aggregation,
+     * @deprecated As of version 1.42.0. replaced by `markers` aggregation. Add {@link sap.m.ObjectMarker} with
+     * type `sap.m.ObjectMarkerType.Favorite`. You should use either this property or the `markers` aggregation,
      * using both may lead to unpredicted behavior.
      *
      * @returns Value of property `markFavorite`
@@ -68598,9 +68860,9 @@ declare module "sap/m/ObjectHeader" {
      * Default value is `false`.
      *
      * @since 1.16.0
-     * @deprecated (since 1.42.0) - replaced by `markers` aggregation. Add {@link sap.m.ObjectMarker} with type
-     * `sap.m.ObjectMarkerType.Flagged`. You should use either this property or the `markers` aggregation, using
-     * both may lead to unpredicted behavior.
+     * @deprecated As of version 1.42.0. replaced by `markers` aggregation. Add {@link sap.m.ObjectMarker} with
+     * type `sap.m.ObjectMarkerType.Flagged`. You should use either this property or the `markers` aggregation,
+     * using both may lead to unpredicted behavior.
      *
      * @returns Value of property `markFlagged`
      */
@@ -68625,7 +68887,7 @@ declare module "sap/m/ObjectHeader" {
      *
      * @returns Value of property `numberState`
      */
-    getNumberState(): ValueState | keyof typeof ValueState;
+    getNumberState(): ValueState;
     /**
      * Gets current value of property {@link #getNumberTextDirection numberTextDirection}.
      *
@@ -68638,7 +68900,7 @@ declare module "sap/m/ObjectHeader" {
      *
      * @returns Value of property `numberTextDirection`
      */
-    getNumberTextDirection(): TextDirection | keyof typeof TextDirection;
+    getNumberTextDirection(): TextDirection;
     /**
      * Gets current value of property {@link #getNumberUnit numberUnit}.
      *
@@ -68676,7 +68938,7 @@ declare module "sap/m/ObjectHeader" {
      * Second status shown on the right side of the attributes below the first status. If it is not set the
      * second attribute will expand to take the entire row.
      *
-     * @deprecated (since 1.16.0) - replaced by `statuses` aggregation
+     * @deprecated As of version 1.16.0. replaced by `statuses` aggregation
      */
     getSecondStatus(): ObjectStatus;
     /**
@@ -68687,8 +68949,8 @@ declare module "sap/m/ObjectHeader" {
      * Default value is `false`.
      *
      * @since 1.16.0
-     * @deprecated (since 1.42.0) - replaced by `markers` aggregation. This property is valid only if you are
-     * using the already deprecated properties - `markFlagged` and `markFavorite`. If you are using `markers`,
+     * @deprecated As of version 1.42.0. replaced by `markers` aggregation. This property is valid only if you
+     * are using the already deprecated properties - `markFlagged` and `markFavorite`. If you are using `markers`,
      * the visibility of the markers depends on what is set in the aggregation itself.
      *
      * @returns Value of property `showMarkers`
@@ -68759,7 +69021,7 @@ declare module "sap/m/ObjectHeader" {
      *
      * @returns Value of property `titleLevel`
      */
-    getTitleLevel(): TitleLevel | keyof typeof TitleLevel;
+    getTitleLevel(): TitleLevel;
     /**
      * Gets current value of property {@link #getTitleSelectorTooltip titleSelectorTooltip}.
      *
@@ -68796,7 +69058,7 @@ declare module "sap/m/ObjectHeader" {
      *
      * @returns Value of property `titleTextDirection`
      */
-    getTitleTextDirection(): TextDirection | keyof typeof TextDirection;
+    getTitleTextDirection(): TextDirection;
     /**
      * Checks for the provided `sap.m.ObjectNumber` in the aggregation {@link #getAdditionalNumbers additionalNumbers}.
      * and returns its index if found or -1 otherwise.
@@ -69087,7 +69349,7 @@ declare module "sap/m/ObjectHeader" {
     /**
      * Sets the aggregated {@link #getFirstStatus firstStatus}.
      *
-     * @deprecated (since 1.16.0) - replaced by `statuses` aggregation
+     * @deprecated As of version 1.16.0. replaced by `statuses` aggregation
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -69348,8 +69610,8 @@ declare module "sap/m/ObjectHeader" {
     /**
      * Sets the visibility value of the Favorite marker.
      *
-     * @deprecated (since 1.42.0) - replaced by `markers` aggregation. Add {@link sap.m.ObjectMarker} with type
-     * `sap.m.ObjectMarkerType.Favorite`.
+     * @deprecated As of version 1.42.0. replaced by `markers` aggregation. Add {@link sap.m.ObjectMarker} with
+     * type `sap.m.ObjectMarkerType.Favorite`.
      *
      * @returns this pointer for chaining
      */
@@ -69362,8 +69624,8 @@ declare module "sap/m/ObjectHeader" {
     /**
      * Sets the visibility value of the Flagged marker.
      *
-     * @deprecated (since 1.42.0) - replaced by `markers` aggregation. Add {@link sap.m.ObjectMarker} with type
-     * `sap.m.ObjectMarkerType.Flagged`.
+     * @deprecated As of version 1.42.0. replaced by `markers` aggregation. Add {@link sap.m.ObjectMarker} with
+     * type `sap.m.ObjectMarkerType.Flagged`.
      *
      * @returns this pointer for chaining
      */
@@ -69459,7 +69721,7 @@ declare module "sap/m/ObjectHeader" {
     /**
      * Sets the aggregated {@link #getSecondStatus secondStatus}.
      *
-     * @deprecated (since 1.16.0) - replaced by `statuses` aggregation
+     * @deprecated As of version 1.16.0. replaced by `statuses` aggregation
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -69472,7 +69734,7 @@ declare module "sap/m/ObjectHeader" {
     /**
      * Sets the visibility value of the Flagged and Favorite markers.
      *
-     * @deprecated (since 1.42.0) - replaced by `markers` aggregationv.
+     * @deprecated As of version 1.42.0. replaced by `markers` aggregationv.
      *
      * @returns this pointer for chaining
      */
@@ -69714,8 +69976,8 @@ declare module "sap/m/ObjectHeader" {
      * this property to take effect.
      *
      * @since 1.16.0
-     * @deprecated (since 1.42.0) - replaced by `markers` aggregation. Add {@link sap.m.ObjectMarker} with type
-     * `sap.m.ObjectMarkerType.Favorite`. You should use either this property or the `markers` aggregation,
+     * @deprecated As of version 1.42.0. replaced by `markers` aggregation. Add {@link sap.m.ObjectMarker} with
+     * type `sap.m.ObjectMarkerType.Favorite`. You should use either this property or the `markers` aggregation,
      * using both may lead to unpredicted behavior.
      */
     markFavorite?: boolean | PropertyBindingInfo | `{${string}}`;
@@ -69725,9 +69987,9 @@ declare module "sap/m/ObjectHeader" {
      * property to take effect.
      *
      * @since 1.16.0
-     * @deprecated (since 1.42.0) - replaced by `markers` aggregation. Add {@link sap.m.ObjectMarker} with type
-     * `sap.m.ObjectMarkerType.Flagged`. You should use either this property or the `markers` aggregation, using
-     * both may lead to unpredicted behavior.
+     * @deprecated As of version 1.42.0. replaced by `markers` aggregation. Add {@link sap.m.ObjectMarker} with
+     * type `sap.m.ObjectMarkerType.Flagged`. You should use either this property or the `markers` aggregation,
+     * using both may lead to unpredicted behavior.
      */
     markFlagged?: boolean | PropertyBindingInfo | `{${string}}`;
 
@@ -69735,8 +69997,8 @@ declare module "sap/m/ObjectHeader" {
      * If set to `true`, the `ObjectHeader` can be marked with icons such as favorite and flag.
      *
      * @since 1.16.0
-     * @deprecated (since 1.42.0) - replaced by `markers` aggregation. This property is valid only if you are
-     * using the already deprecated properties - `markFlagged` and `markFavorite`. If you are using `markers`,
+     * @deprecated As of version 1.42.0. replaced by `markers` aggregation. This property is valid only if you
+     * are using the already deprecated properties - `markFlagged` and `markFavorite`. If you are using `markers`,
      * the visibility of the markers depends on what is set in the aggregation itself.
      */
     showMarkers?: boolean | PropertyBindingInfo | `{${string}}`;
@@ -69919,7 +70181,7 @@ declare module "sap/m/ObjectHeader" {
      * First status shown on the right side of the attributes above the second status. If it is not set the
      * first attribute will expand to take the entire row.
      *
-     * @deprecated (since 1.16.0) - replaced by `statuses` aggregation
+     * @deprecated As of version 1.16.0. replaced by `statuses` aggregation
      */
     firstStatus?: ObjectStatus;
 
@@ -69927,7 +70189,7 @@ declare module "sap/m/ObjectHeader" {
      * Second status shown on the right side of the attributes below the first status. If it is not set the
      * second attribute will expand to take the entire row.
      *
-     * @deprecated (since 1.16.0) - replaced by `statuses` aggregation
+     * @deprecated As of version 1.16.0. replaced by `statuses` aggregation
      */
     secondStatus?: ObjectStatus;
 
@@ -70086,7 +70348,7 @@ declare module "sap/m/ObjectIdentifier" {
 
   import { ID, AccessibilityInfo, TextDirection } from "sap/ui/core/library";
 
-  import { EmptyIndicatorMode } from "sap/m/library";
+  import { EmptyIndicatorMode, ReactiveAreaMode } from "sap/m/library";
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
@@ -70282,7 +70544,7 @@ declare module "sap/m/ObjectIdentifier" {
      *
      * Indicates whether or not the attachments icon is displayed.
      *
-     * @deprecated (since 1.24.0) - There is no replacement for the moment.
+     * @deprecated As of version 1.24.0. There is no replacement for the moment.
      *
      * @returns Value of property `badgeAttachments`
      */
@@ -70292,7 +70554,7 @@ declare module "sap/m/ObjectIdentifier" {
      *
      * Indicates whether or not the notes icon is displayed.
      *
-     * @deprecated (since 1.24.0) - There is no replacement for the moment.
+     * @deprecated As of version 1.24.0. There is no replacement for the moment.
      *
      * @returns Value of property `badgeNotes`
      */
@@ -70302,7 +70564,7 @@ declare module "sap/m/ObjectIdentifier" {
      *
      * Indicates whether or not the address book icon is displayed.
      *
-     * @deprecated (since 1.24.0) - There is no replacement for the moment.
+     * @deprecated As of version 1.24.0. There is no replacement for the moment.
      *
      * @returns Value of property `badgePeople`
      */
@@ -70318,9 +70580,28 @@ declare module "sap/m/ObjectIdentifier" {
      *
      * @returns Value of property `emptyIndicatorMode`
      */
-    getEmptyIndicatorMode():
-      | EmptyIndicatorMode
-      | keyof typeof EmptyIndicatorMode;
+    getEmptyIndicatorMode(): EmptyIndicatorMode;
+    /**
+     * Gets current value of property {@link #getReactiveAreaMode reactiveAreaMode}.
+     *
+     * Defines the size of the reactive area of the link:
+     * 	 - `ReactiveAreaMode.Inline` - The link is displayed as part of a sentence.
+     * 	 - `ReactiveAreaMode.Overlay` - The link is displayed as an overlay on top of other interactive parts
+     *     of the page.
+     *
+     * **Note:**It is designed to make links easier to activate and helps meet the WCAG 2.2 Target Size requirement.
+     * It is applicable only for the SAP Horizon themes. **Note:**The Reactive area size is sufficiently large
+     * to help users avoid accidentally selecting (clicking or tapping) on unintented UI elements. UI elements
+     * positioned over other parts of the page may need an invisible active touch area. This will ensure that
+     * no elements beneath are activated accidentally when the user tries to interact with the overlay element.
+     *
+     * Default value is `Inline`.
+     *
+     * @since 1.133.0
+     *
+     * @returns Value of property `reactiveAreaMode`
+     */
+    getReactiveAreaMode(): ReactiveAreaMode;
     /**
      * Gets current value of property {@link #getText text}.
      *
@@ -70342,7 +70623,7 @@ declare module "sap/m/ObjectIdentifier" {
      *
      * @returns Value of property `textDirection`
      */
-    getTextDirection(): TextDirection | keyof typeof TextDirection;
+    getTextDirection(): TextDirection;
     /**
      * Gets current value of property {@link #getTitle title}.
      *
@@ -70401,7 +70682,7 @@ declare module "sap/m/ObjectIdentifier" {
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
-     * @deprecated (since 1.24.0) - There is no replacement for the moment.
+     * @deprecated As of version 1.24.0. There is no replacement for the moment.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -70418,7 +70699,7 @@ declare module "sap/m/ObjectIdentifier" {
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
-     * @deprecated (since 1.24.0) - There is no replacement for the moment.
+     * @deprecated As of version 1.24.0. There is no replacement for the moment.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -70435,7 +70716,7 @@ declare module "sap/m/ObjectIdentifier" {
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
-     * @deprecated (since 1.24.0) - There is no replacement for the moment.
+     * @deprecated As of version 1.24.0. There is no replacement for the moment.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -70463,6 +70744,34 @@ declare module "sap/m/ObjectIdentifier" {
        * New value for property `emptyIndicatorMode`
        */
       sEmptyIndicatorMode?: EmptyIndicatorMode | keyof typeof EmptyIndicatorMode
+    ): this;
+    /**
+     * Sets a new value for property {@link #getReactiveAreaMode reactiveAreaMode}.
+     *
+     * Defines the size of the reactive area of the link:
+     * 	 - `ReactiveAreaMode.Inline` - The link is displayed as part of a sentence.
+     * 	 - `ReactiveAreaMode.Overlay` - The link is displayed as an overlay on top of other interactive parts
+     *     of the page.
+     *
+     * **Note:**It is designed to make links easier to activate and helps meet the WCAG 2.2 Target Size requirement.
+     * It is applicable only for the SAP Horizon themes. **Note:**The Reactive area size is sufficiently large
+     * to help users avoid accidentally selecting (clicking or tapping) on unintented UI elements. UI elements
+     * positioned over other parts of the page may need an invisible active touch area. This will ensure that
+     * no elements beneath are activated accidentally when the user tries to interact with the overlay element.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `Inline`.
+     *
+     * @since 1.133.0
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setReactiveAreaMode(
+      /**
+       * New value for property `reactiveAreaMode`
+       */
+      sReactiveAreaMode?: ReactiveAreaMode | keyof typeof ReactiveAreaMode
     ): this;
     /**
      * Sets text. Default value is empty/undefined.
@@ -70556,21 +70865,21 @@ declare module "sap/m/ObjectIdentifier" {
     /**
      * Indicates whether or not the notes icon is displayed.
      *
-     * @deprecated (since 1.24.0) - There is no replacement for the moment.
+     * @deprecated As of version 1.24.0. There is no replacement for the moment.
      */
     badgeNotes?: boolean | PropertyBindingInfo | `{${string}}`;
 
     /**
      * Indicates whether or not the address book icon is displayed.
      *
-     * @deprecated (since 1.24.0) - There is no replacement for the moment.
+     * @deprecated As of version 1.24.0. There is no replacement for the moment.
      */
     badgePeople?: boolean | PropertyBindingInfo | `{${string}}`;
 
     /**
      * Indicates whether or not the attachments icon is displayed.
      *
-     * @deprecated (since 1.24.0) - There is no replacement for the moment.
+     * @deprecated As of version 1.24.0. There is no replacement for the moment.
      */
     badgeAttachments?: boolean | PropertyBindingInfo | `{${string}}`;
 
@@ -70585,6 +70894,25 @@ declare module "sap/m/ObjectIdentifier" {
      * @since 1.26
      */
     titleActive?: boolean | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * Defines the size of the reactive area of the link:
+     * 	 - `ReactiveAreaMode.Inline` - The link is displayed as part of a sentence.
+     * 	 - `ReactiveAreaMode.Overlay` - The link is displayed as an overlay on top of other interactive parts
+     *     of the page.
+     *
+     * **Note:**It is designed to make links easier to activate and helps meet the WCAG 2.2 Target Size requirement.
+     * It is applicable only for the SAP Horizon themes. **Note:**The Reactive area size is sufficiently large
+     * to help users avoid accidentally selecting (clicking or tapping) on unintented UI elements. UI elements
+     * positioned over other parts of the page may need an invisible active touch area. This will ensure that
+     * no elements beneath are activated accidentally when the user tries to interact with the overlay element.
+     *
+     * @since 1.133.0
+     */
+    reactiveAreaMode?:
+      | (ReactiveAreaMode | keyof typeof ReactiveAreaMode)
+      | PropertyBindingInfo
+      | `{${string}}`;
 
     /**
      * Specifies the element's text directionality with enumerated options. By default, the control inherits
@@ -70853,7 +71181,7 @@ declare module "sap/m/ObjectListItem" {
      *
      * @returns Value of property `introTextDirection`
      */
-    getIntroTextDirection(): TextDirection | keyof typeof TextDirection;
+    getIntroTextDirection(): TextDirection;
     /**
      * Gets content of aggregation {@link #getMarkers markers}.
      *
@@ -70872,8 +71200,8 @@ declare module "sap/m/ObjectListItem" {
      *
      *
      * @since 1.16.0
-     * @deprecated (since 1.42.0) - replaced by `markers` aggregation. Add {@link sap.m.ObjectMarker} with type
-     * `sap.m.ObjectMarkerType.Favorite`. You should use either this property or the `markers` aggregation,
+     * @deprecated As of version 1.42.0. replaced by `markers` aggregation. Add {@link sap.m.ObjectMarker} with
+     * type `sap.m.ObjectMarkerType.Favorite`. You should use either this property or the `markers` aggregation,
      * using both may lead to unpredicted behavior.
      *
      * @returns Value of property `markFavorite`
@@ -70887,9 +71215,9 @@ declare module "sap/m/ObjectListItem" {
      *
      *
      * @since 1.16.0
-     * @deprecated (since 1.42.0) - replaced by `markers` aggregation. Add {@link sap.m.ObjectMarker} with type
-     * `sap.m.ObjectMarkerType.Flagged`. You should use either this property or the `markers` aggregation, using
-     * both may lead to unpredicted behavior.
+     * @deprecated As of version 1.42.0. replaced by `markers` aggregation. Add {@link sap.m.ObjectMarker} with
+     * type `sap.m.ObjectMarkerType.Flagged`. You should use either this property or the `markers` aggregation,
+     * using both may lead to unpredicted behavior.
      *
      * @returns Value of property `markFlagged`
      */
@@ -70904,9 +71232,9 @@ declare module "sap/m/ObjectListItem" {
      * Default value is `false`.
      *
      * @since 1.28
-     * @deprecated (since 1.42.0) - replaced by `markers` aggregation. Add {@link sap.m.ObjectMarker} with type
-     * `sap.m.ObjectMarkerType.Locked`. You should use either this property or the `markers` aggregation, using
-     * both may lead to unpredicted behavior.
+     * @deprecated As of version 1.42.0. replaced by `markers` aggregation. Add {@link sap.m.ObjectMarker} with
+     * type `sap.m.ObjectMarkerType.Locked`. You should use either this property or the `markers` aggregation,
+     * using both may lead to unpredicted behavior.
      *
      *
      *
@@ -70933,7 +71261,7 @@ declare module "sap/m/ObjectListItem" {
      *
      * @returns Value of property `numberState`
      */
-    getNumberState(): ValueState | keyof typeof ValueState;
+    getNumberState(): ValueState;
     /**
      * Gets current value of property {@link #getNumberTextDirection numberTextDirection}.
      *
@@ -70946,7 +71274,7 @@ declare module "sap/m/ObjectListItem" {
      *
      * @returns Value of property `numberTextDirection`
      */
-    getNumberTextDirection(): TextDirection | keyof typeof TextDirection;
+    getNumberTextDirection(): TextDirection;
     /**
      * Gets current value of property {@link #getNumberUnit numberUnit}.
      *
@@ -70970,9 +71298,9 @@ declare module "sap/m/ObjectListItem" {
      *
      *
      * @since 1.16.0
-     * @deprecated (since 1.42.0) - replaced by `markers` aggregation. This property is valid only if you are
-     * using the already deprecated properties - `markFlagged`, `markFavorite`, and `markLocked`. If you are
-     * using the `markers` aggregation, the visibility of the markers depends on what is set in the aggregation
+     * @deprecated As of version 1.42.0. replaced by `markers` aggregation. This property is valid only if you
+     * are using the already deprecated properties - `markFlagged`, `markFavorite`, and `markLocked`. If you
+     * are using the `markers` aggregation, the visibility of the markers depends on what is set in the aggregation
      * itself.
      *
      * @returns Value of property `showMarkers`
@@ -70998,7 +71326,7 @@ declare module "sap/m/ObjectListItem" {
      *
      * @returns Value of property `titleTextDirection`
      */
-    getTitleTextDirection(): TextDirection | keyof typeof TextDirection;
+    getTitleTextDirection(): TextDirection;
     /**
      * Checks for the provided `sap.m.ObjectAttribute` in the aggregation {@link #getAttributes attributes}.
      * and returns its index if found or -1 otherwise.
@@ -71206,8 +71534,8 @@ declare module "sap/m/ObjectListItem" {
     /**
      * Sets the visibility value of the Favorite marker.
      *
-     * @deprecated (since 1.42.0) - replaced by `markers` aggregation. Add {@link sap.m.ObjectMarker} with type
-     * `sap.m.ObjectMarkerType.Favorite`.
+     * @deprecated As of version 1.42.0. replaced by `markers` aggregation. Add {@link sap.m.ObjectMarker} with
+     * type `sap.m.ObjectMarkerType.Favorite`.
      *
      * @returns this pointer for chaining
      */
@@ -71220,8 +71548,8 @@ declare module "sap/m/ObjectListItem" {
     /**
      * Sets the visibility value of the Flagged marker.
      *
-     * @deprecated (since 1.42.0) - replaced by `markers` aggregation. Add {@link sap.m.ObjectMarker} with type
-     * `sap.m.ObjectMarkerType.Flagged`.
+     * @deprecated As of version 1.42.0. replaced by `markers` aggregation. Add {@link sap.m.ObjectMarker} with
+     * type `sap.m.ObjectMarkerType.Flagged`.
      *
      * @returns this pointer for chaining
      */
@@ -71234,8 +71562,8 @@ declare module "sap/m/ObjectListItem" {
     /**
      * Sets the visibility value of the Locked marker.
      *
-     * @deprecated (since 1.42.0) - replaced by `markers` aggregation. Add {@link sap.m.ObjectMarker} with type
-     * `sap.m.ObjectMarkerType.Locked`.
+     * @deprecated As of version 1.42.0. replaced by `markers` aggregation. Add {@link sap.m.ObjectMarker} with
+     * type `sap.m.ObjectMarkerType.Locked`.
      *
      * @returns this pointer for chaining
      */
@@ -71331,7 +71659,7 @@ declare module "sap/m/ObjectListItem" {
     /**
      * Sets the visibility value of the Flagged and Favorite markers.
      *
-     * @deprecated (since 1.42.0) - replaced by `markers` aggregation.
+     * @deprecated As of version 1.42.0. replaced by `markers` aggregation.
      *
      * @returns this pointer for chaining
      */
@@ -71425,8 +71753,8 @@ declare module "sap/m/ObjectListItem" {
      *
      *
      * @since 1.16.0
-     * @deprecated (since 1.42.0) - replaced by `markers` aggregation. Add {@link sap.m.ObjectMarker} with type
-     * `sap.m.ObjectMarkerType.Favorite`. You should use either this property or the `markers` aggregation,
+     * @deprecated As of version 1.42.0. replaced by `markers` aggregation. Add {@link sap.m.ObjectMarker} with
+     * type `sap.m.ObjectMarkerType.Favorite`. You should use either this property or the `markers` aggregation,
      * using both may lead to unpredicted behavior.
      */
     markFavorite?: boolean | PropertyBindingInfo | `{${string}}`;
@@ -71437,9 +71765,9 @@ declare module "sap/m/ObjectListItem" {
      *
      *
      * @since 1.16.0
-     * @deprecated (since 1.42.0) - replaced by `markers` aggregation. Add {@link sap.m.ObjectMarker} with type
-     * `sap.m.ObjectMarkerType.Flagged`. You should use either this property or the `markers` aggregation, using
-     * both may lead to unpredicted behavior.
+     * @deprecated As of version 1.42.0. replaced by `markers` aggregation. Add {@link sap.m.ObjectMarker} with
+     * type `sap.m.ObjectMarkerType.Flagged`. You should use either this property or the `markers` aggregation,
+     * using both may lead to unpredicted behavior.
      */
     markFlagged?: boolean | PropertyBindingInfo | `{${string}}`;
 
@@ -71449,9 +71777,9 @@ declare module "sap/m/ObjectListItem" {
      *
      *
      * @since 1.16.0
-     * @deprecated (since 1.42.0) - replaced by `markers` aggregation. This property is valid only if you are
-     * using the already deprecated properties - `markFlagged`, `markFavorite`, and `markLocked`. If you are
-     * using the `markers` aggregation, the visibility of the markers depends on what is set in the aggregation
+     * @deprecated As of version 1.42.0. replaced by `markers` aggregation. This property is valid only if you
+     * are using the already deprecated properties - `markFlagged`, `markFavorite`, and `markLocked`. If you
+     * are using the `markers` aggregation, the visibility of the markers depends on what is set in the aggregation
      * itself.
      */
     showMarkers?: boolean | PropertyBindingInfo | `{${string}}`;
@@ -71500,9 +71828,9 @@ declare module "sap/m/ObjectListItem" {
      *
      *
      * @since 1.28
-     * @deprecated (since 1.42.0) - replaced by `markers` aggregation. Add {@link sap.m.ObjectMarker} with type
-     * `sap.m.ObjectMarkerType.Locked`. You should use either this property or the `markers` aggregation, using
-     * both may lead to unpredicted behavior.
+     * @deprecated As of version 1.42.0. replaced by `markers` aggregation. Add {@link sap.m.ObjectMarker} with
+     * type `sap.m.ObjectMarkerType.Locked`. You should use either this property or the `markers` aggregation,
+     * using both may lead to unpredicted behavior.
      */
     markLocked?: boolean | PropertyBindingInfo | `{${string}}`;
 
@@ -71547,7 +71875,11 @@ declare module "sap/m/ObjectMarker" {
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
-  import { ObjectMarkerType, ObjectMarkerVisibility } from "sap/m/library";
+  import {
+    ReactiveAreaMode,
+    ObjectMarkerType,
+    ObjectMarkerVisibility,
+  } from "sap/m/library";
 
   import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
 
@@ -71754,6 +72086,27 @@ declare module "sap/m/ObjectMarker" {
      */
     getAriaLabelledBy(): ID[];
     /**
+     * Gets current value of property {@link #getReactiveAreaMode reactiveAreaMode}.
+     *
+     * Defines the size of the reactive area of the link:
+     * 	 - `ReactiveAreaMode.Inline` - The link is displayed as part of a sentence.
+     * 	 - `ReactiveAreaMode.Overlay` - The link is displayed as an overlay on top of other interactive parts
+     *     of the page.
+     *
+     * **Note:**It is designed to make links easier to activate and helps meet the WCAG 2.2 Target Size requirement.
+     * It is applicable only for the SAP Horizon themes. **Note:**The Reactive area size is sufficiently large
+     * to help users avoid accidentally selecting (clicking or tapping) on unintented UI elements. UI elements
+     * positioned over other parts of the page may need an invisible active touch area. This will ensure that
+     * no elements beneath are activated accidentally when the user tries to interact with the overlay element.
+     *
+     * Default value is `Inline`.
+     *
+     * @since 1.133.0
+     *
+     * @returns Value of property `reactiveAreaMode`
+     */
+    getReactiveAreaMode(): ReactiveAreaMode;
+    /**
      * Gets current value of property {@link #getType type}.
      *
      * Sets one of the predefined types.
@@ -71770,7 +72123,7 @@ declare module "sap/m/ObjectMarker" {
      *
      * @returns Value of property `type`
      */
-    getType(): ObjectMarkerType | keyof typeof ObjectMarkerType;
+    getType(): ObjectMarkerType;
     /**
      * Gets current value of property {@link #getVisibility visibility}.
      *
@@ -71782,9 +72135,7 @@ declare module "sap/m/ObjectMarker" {
      *
      * @returns Value of property `visibility`
      */
-    getVisibility():
-      | ObjectMarkerVisibility
-      | keyof typeof ObjectMarkerVisibility;
+    getVisibility(): ObjectMarkerVisibility;
     /**
      * Removes all the controls in the association named {@link #getAriaDescribedBy ariaDescribedBy}.
      *
@@ -71842,6 +72193,34 @@ declare module "sap/m/ObjectMarker" {
        * New value for property `additionalInfo`
        */
       sAdditionalInfo?: string
+    ): this;
+    /**
+     * Sets a new value for property {@link #getReactiveAreaMode reactiveAreaMode}.
+     *
+     * Defines the size of the reactive area of the link:
+     * 	 - `ReactiveAreaMode.Inline` - The link is displayed as part of a sentence.
+     * 	 - `ReactiveAreaMode.Overlay` - The link is displayed as an overlay on top of other interactive parts
+     *     of the page.
+     *
+     * **Note:**It is designed to make links easier to activate and helps meet the WCAG 2.2 Target Size requirement.
+     * It is applicable only for the SAP Horizon themes. **Note:**The Reactive area size is sufficiently large
+     * to help users avoid accidentally selecting (clicking or tapping) on unintented UI elements. UI elements
+     * positioned over other parts of the page may need an invisible active touch area. This will ensure that
+     * no elements beneath are activated accidentally when the user tries to interact with the overlay element.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `Inline`.
+     *
+     * @since 1.133.0
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setReactiveAreaMode(
+      /**
+       * New value for property `reactiveAreaMode`
+       */
+      sReactiveAreaMode?: ReactiveAreaMode | keyof typeof ReactiveAreaMode
     ): this;
     /**
      * Sets a new value for property {@link #getType type}.
@@ -71904,6 +72283,25 @@ declare module "sap/m/ObjectMarker" {
      */
     type?:
       | (ObjectMarkerType | keyof typeof ObjectMarkerType)
+      | PropertyBindingInfo
+      | `{${string}}`;
+
+    /**
+     * Defines the size of the reactive area of the link:
+     * 	 - `ReactiveAreaMode.Inline` - The link is displayed as part of a sentence.
+     * 	 - `ReactiveAreaMode.Overlay` - The link is displayed as an overlay on top of other interactive parts
+     *     of the page.
+     *
+     * **Note:**It is designed to make links easier to activate and helps meet the WCAG 2.2 Target Size requirement.
+     * It is applicable only for the SAP Horizon themes. **Note:**The Reactive area size is sufficiently large
+     * to help users avoid accidentally selecting (clicking or tapping) on unintented UI elements. UI elements
+     * positioned over other parts of the page may need an invisible active touch area. This will ensure that
+     * no elements beneath are activated accidentally when the user tries to interact with the overlay element.
+     *
+     * @since 1.133.0
+     */
+    reactiveAreaMode?:
+      | (ReactiveAreaMode | keyof typeof ReactiveAreaMode)
       | PropertyBindingInfo
       | `{${string}}`;
 
@@ -71974,7 +72372,7 @@ declare module "sap/m/ObjectNumber" {
 
   import Event from "sap/ui/base/Event";
 
-  import { EmptyIndicatorMode } from "sap/m/library";
+  import { EmptyIndicatorMode, ReactiveAreaMode } from "sap/m/library";
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
@@ -72222,9 +72620,7 @@ declare module "sap/m/ObjectNumber" {
      *
      * @returns Value of property `emptyIndicatorMode`
      */
-    getEmptyIndicatorMode():
-      | EmptyIndicatorMode
-      | keyof typeof EmptyIndicatorMode;
+    getEmptyIndicatorMode(): EmptyIndicatorMode;
     /**
      * Gets current value of property {@link #getInverted inverted}.
      *
@@ -72251,11 +72647,32 @@ declare module "sap/m/ObjectNumber" {
      *
      * Defines the number units qualifier.
      *
-     * @deprecated (since 1.16.1) - replaced by `unit` property
+     * @deprecated As of version 1.16.1. replaced by `unit` property
      *
      * @returns Value of property `numberUnit`
      */
     getNumberUnit(): string;
+    /**
+     * Gets current value of property {@link #getReactiveAreaMode reactiveAreaMode}.
+     *
+     * Defines the size of the reactive area of the link:
+     * 	 - `ReactiveAreaMode.Inline` - The link is displayed as part of a sentence.
+     * 	 - `ReactiveAreaMode.Overlay` - The link is displayed as an overlay on top of other interactive parts
+     *     of the page.
+     *
+     * **Note:**It is designed to make links easier to activate and helps meet the WCAG 2.2 Target Size requirement.
+     * It is applicable only for the SAP Horizon themes. **Note:**The Reactive area size is sufficiently large
+     * to help users avoid accidentally selecting (clicking or tapping) on unintented UI elements. UI elements
+     * positioned over other parts of the page may need an invisible active touch area. This will ensure that
+     * no elements beneath are activated accidentally when the user tries to interact with the overlay element.
+     *
+     * Default value is `Inline`.
+     *
+     * @since 1.133.0
+     *
+     * @returns Value of property `reactiveAreaMode`
+     */
+    getReactiveAreaMode(): ReactiveAreaMode;
     /**
      * Gets current value of property {@link #getState state}.
      *
@@ -72267,7 +72684,7 @@ declare module "sap/m/ObjectNumber" {
      *
      * @returns Value of property `state`
      */
-    getState(): ValueState | keyof typeof ValueState;
+    getState(): ValueState;
     /**
      * Gets current value of property {@link #getTextAlign textAlign}.
      *
@@ -72278,7 +72695,7 @@ declare module "sap/m/ObjectNumber" {
      *
      * @returns Value of property `textAlign`
      */
-    getTextAlign(): TextAlign | keyof typeof TextAlign;
+    getTextAlign(): TextAlign;
     /**
      * Gets current value of property {@link #getTextDirection textDirection}.
      *
@@ -72290,7 +72707,7 @@ declare module "sap/m/ObjectNumber" {
      *
      * @returns Value of property `textDirection`
      */
-    getTextDirection(): TextDirection | keyof typeof TextDirection;
+    getTextDirection(): TextDirection;
     /**
      * Gets current value of property {@link #getUnit unit}.
      *
@@ -72439,7 +72856,7 @@ declare module "sap/m/ObjectNumber" {
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
-     * @deprecated (since 1.16.1) - replaced by `unit` property
+     * @deprecated As of version 1.16.1. replaced by `unit` property
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -72448,6 +72865,34 @@ declare module "sap/m/ObjectNumber" {
        * New value for property `numberUnit`
        */
       sNumberUnit?: string
+    ): this;
+    /**
+     * Sets a new value for property {@link #getReactiveAreaMode reactiveAreaMode}.
+     *
+     * Defines the size of the reactive area of the link:
+     * 	 - `ReactiveAreaMode.Inline` - The link is displayed as part of a sentence.
+     * 	 - `ReactiveAreaMode.Overlay` - The link is displayed as an overlay on top of other interactive parts
+     *     of the page.
+     *
+     * **Note:**It is designed to make links easier to activate and helps meet the WCAG 2.2 Target Size requirement.
+     * It is applicable only for the SAP Horizon themes. **Note:**The Reactive area size is sufficiently large
+     * to help users avoid accidentally selecting (clicking or tapping) on unintented UI elements. UI elements
+     * positioned over other parts of the page may need an invisible active touch area. This will ensure that
+     * no elements beneath are activated accidentally when the user tries to interact with the overlay element.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `Inline`.
+     *
+     * @since 1.133.0
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setReactiveAreaMode(
+      /**
+       * New value for property `reactiveAreaMode`
+       */
+      sReactiveAreaMode?: ReactiveAreaMode | keyof typeof ReactiveAreaMode
     ): this;
     /**
      * Sets a new value for property {@link #getState state}.
@@ -72535,7 +72980,7 @@ declare module "sap/m/ObjectNumber" {
     /**
      * Defines the number units qualifier.
      *
-     * @deprecated (since 1.16.1) - replaced by `unit` property
+     * @deprecated As of version 1.16.1. replaced by `unit` property
      */
     numberUnit?: string | PropertyBindingInfo;
 
@@ -72585,6 +73030,25 @@ declare module "sap/m/ObjectNumber" {
      * @since 1.86
      */
     active?: boolean | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * Defines the size of the reactive area of the link:
+     * 	 - `ReactiveAreaMode.Inline` - The link is displayed as part of a sentence.
+     * 	 - `ReactiveAreaMode.Overlay` - The link is displayed as an overlay on top of other interactive parts
+     *     of the page.
+     *
+     * **Note:**It is designed to make links easier to activate and helps meet the WCAG 2.2 Target Size requirement.
+     * It is applicable only for the SAP Horizon themes. **Note:**The Reactive area size is sufficiently large
+     * to help users avoid accidentally selecting (clicking or tapping) on unintented UI elements. UI elements
+     * positioned over other parts of the page may need an invisible active touch area. This will ensure that
+     * no elements beneath are activated accidentally when the user tries to interact with the overlay element.
+     *
+     * @since 1.133.0
+     */
+    reactiveAreaMode?:
+      | (ReactiveAreaMode | keyof typeof ReactiveAreaMode)
+      | PropertyBindingInfo
+      | `{${string}}`;
 
     /**
      * Determines whether the background color reflects the set `state` instead of the control's text.
@@ -72649,7 +73113,7 @@ declare module "sap/m/ObjectStatus" {
 
   import Event from "sap/ui/base/Event";
 
-  import { EmptyIndicatorMode } from "sap/m/library";
+  import { EmptyIndicatorMode, ReactiveAreaMode } from "sap/m/library";
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
@@ -72894,9 +73358,7 @@ declare module "sap/m/ObjectStatus" {
      *
      * @returns Value of property `emptyIndicatorMode`
      */
-    getEmptyIndicatorMode():
-      | EmptyIndicatorMode
-      | keyof typeof EmptyIndicatorMode;
+    getEmptyIndicatorMode(): EmptyIndicatorMode;
     /**
      * Gets current value of property {@link #getIcon icon}.
      *
@@ -72932,6 +73394,27 @@ declare module "sap/m/ObjectStatus" {
      * @returns Value of property `inverted`
      */
     getInverted(): boolean;
+    /**
+     * Gets current value of property {@link #getReactiveAreaMode reactiveAreaMode}.
+     *
+     * Defines the size of the reactive area of the link:
+     * 	 - `ReactiveAreaMode.Inline` - The link is displayed as part of a sentence.
+     * 	 - `ReactiveAreaMode.Overlay` - The link is displayed as an overlay on top of other interactive parts
+     *     of the page.
+     *
+     * **Note:**It is designed to make links easier to activate and helps meet the WCAG 2.2 Target Size requirement.
+     * It is applicable only for the SAP Horizon themes. **Note:**The Reactive area size is sufficiently large
+     * to help users avoid accidentally selecting (clicking or tapping) on unintented UI elements. UI elements
+     * positioned over other parts of the page may need an invisible active touch area. This will ensure that
+     * no elements beneath are activated accidentally when the user tries to interact with the overlay element.
+     *
+     * Default value is `Inline`.
+     *
+     * @since 1.133.0
+     *
+     * @returns Value of property `reactiveAreaMode`
+     */
+    getReactiveAreaMode(): ReactiveAreaMode;
     /**
      * Gets current value of property {@link #getState state}.
      *
@@ -72975,7 +73458,7 @@ declare module "sap/m/ObjectStatus" {
      *
      * @returns Value of property `textDirection`
      */
-    getTextDirection(): TextDirection | keyof typeof TextDirection;
+    getTextDirection(): TextDirection;
     /**
      * Gets current value of property {@link #getTitle title}.
      *
@@ -73120,6 +73603,34 @@ declare module "sap/m/ObjectStatus" {
       bInverted?: boolean
     ): this;
     /**
+     * Sets a new value for property {@link #getReactiveAreaMode reactiveAreaMode}.
+     *
+     * Defines the size of the reactive area of the link:
+     * 	 - `ReactiveAreaMode.Inline` - The link is displayed as part of a sentence.
+     * 	 - `ReactiveAreaMode.Overlay` - The link is displayed as an overlay on top of other interactive parts
+     *     of the page.
+     *
+     * **Note:**It is designed to make links easier to activate and helps meet the WCAG 2.2 Target Size requirement.
+     * It is applicable only for the SAP Horizon themes. **Note:**The Reactive area size is sufficiently large
+     * to help users avoid accidentally selecting (clicking or tapping) on unintented UI elements. UI elements
+     * positioned over other parts of the page may need an invisible active touch area. This will ensure that
+     * no elements beneath are activated accidentally when the user tries to interact with the overlay element.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `Inline`.
+     *
+     * @since 1.133.0
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setReactiveAreaMode(
+      /**
+       * New value for property `reactiveAreaMode`
+       */
+      sReactiveAreaMode?: ReactiveAreaMode | keyof typeof ReactiveAreaMode
+    ): this;
+    /**
      * Sets value for the `state` property. The default value is `ValueState.None`.
      *
      *
@@ -73223,6 +73734,25 @@ declare module "sap/m/ObjectStatus" {
      * @since 1.54
      */
     active?: boolean | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * Defines the size of the reactive area of the link:
+     * 	 - `ReactiveAreaMode.Inline` - The link is displayed as part of a sentence.
+     * 	 - `ReactiveAreaMode.Overlay` - The link is displayed as an overlay on top of other interactive parts
+     *     of the page.
+     *
+     * **Note:**It is designed to make links easier to activate and helps meet the WCAG 2.2 Target Size requirement.
+     * It is applicable only for the SAP Horizon themes. **Note:**The Reactive area size is sufficiently large
+     * to help users avoid accidentally selecting (clicking or tapping) on unintented UI elements. UI elements
+     * positioned over other parts of the page may need an invisible active touch area. This will ensure that
+     * no elements beneath are activated accidentally when the user tries to interact with the overlay element.
+     *
+     * @since 1.133.0
+     */
+    reactiveAreaMode?:
+      | (ReactiveAreaMode | keyof typeof ReactiveAreaMode)
+      | PropertyBindingInfo
+      | `{${string}}`;
 
     /**
      * Defines the text value state. The allowed values are from the enum type `sap.ui.core.ValueState`. Since
@@ -73738,7 +74268,7 @@ declare module "sap/m/OverflowToolbarLayoutData" {
      *
      * Default value is `true`.
      *
-     * @deprecated (since 1.32) - Use {@link sap.m.OverflowToolbarPriority} instead.
+     * @deprecated As of version 1.32. Use {@link sap.m.OverflowToolbarPriority} instead.
      *
      * @returns Value of property `moveToOverflow`
      */
@@ -73755,9 +74285,7 @@ declare module "sap/m/OverflowToolbarLayoutData" {
      *
      * @returns Value of property `priority`
      */
-    getPriority():
-      | OverflowToolbarPriority
-      | keyof typeof OverflowToolbarPriority;
+    getPriority(): OverflowToolbarPriority;
     /**
      * Gets current value of property {@link #getStayInOverflow stayInOverflow}.
      *
@@ -73765,7 +74293,7 @@ declare module "sap/m/OverflowToolbarLayoutData" {
      *
      * Default value is `false`.
      *
-     * @deprecated (since 1.32) - Use {@link sap.m.OverflowToolbarPriority} instead.
+     * @deprecated As of version 1.32. Use {@link sap.m.OverflowToolbarPriority} instead.
      *
      * @returns Value of property `stayInOverflow`
      */
@@ -73820,7 +74348,7 @@ declare module "sap/m/OverflowToolbarLayoutData" {
      *
      * Default value is `true`.
      *
-     * @deprecated (since 1.32) - Use {@link sap.m.OverflowToolbarPriority} instead.
+     * @deprecated As of version 1.32. Use {@link sap.m.OverflowToolbarPriority} instead.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -73859,7 +74387,7 @@ declare module "sap/m/OverflowToolbarLayoutData" {
      *
      * Default value is `false`.
      *
-     * @deprecated (since 1.32) - Use {@link sap.m.OverflowToolbarPriority} instead.
+     * @deprecated As of version 1.32. Use {@link sap.m.OverflowToolbarPriority} instead.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -73878,14 +74406,14 @@ declare module "sap/m/OverflowToolbarLayoutData" {
     /**
      * The OverflowToolbar item can or cannot move to the overflow area
      *
-     * @deprecated (since 1.32) - Use {@link sap.m.OverflowToolbarPriority} instead.
+     * @deprecated As of version 1.32. Use {@link sap.m.OverflowToolbarPriority} instead.
      */
     moveToOverflow?: boolean | PropertyBindingInfo | `{${string}}`;
 
     /**
      * The OverflowToolbar item can or cannot stay in the overflow area
      *
-     * @deprecated (since 1.32) - Use {@link sap.m.OverflowToolbarPriority} instead.
+     * @deprecated As of version 1.32. Use {@link sap.m.OverflowToolbarPriority} instead.
      */
     stayInOverflow?: boolean | PropertyBindingInfo | `{${string}}`;
 
@@ -75337,7 +75865,7 @@ declare module "sap/m/p13n/Popup" {
      *
      * @returns Value of property `mode`
      */
-    getMode(): P13nPopupMode | keyof typeof P13nPopupMode;
+    getMode(): P13nPopupMode;
     /**
      * Returns the current panels in the `panels` aggregation.
      *
@@ -75958,7 +76486,7 @@ declare module "sap/m/p13n/SelectionPanel" {
      *
      * The first column in the panel describing the selectable fields.
      *
-     * Default value is `...see text or source`.
+     * Default value is `empty string`.
      *
      *
      * @returns Value of property `fieldColumn`
@@ -75987,7 +76515,7 @@ declare module "sap/m/p13n/SelectionPanel" {
      *
      * @returns Value of property `multiSelectMode`
      */
-    getMultiSelectMode(): MultiSelectMode | keyof typeof MultiSelectMode;
+    getMultiSelectMode(): MultiSelectMode;
     /**
      * Gets current value of property {@link #getShowHeader showHeader}.
      *
@@ -76055,7 +76583,7 @@ declare module "sap/m/p13n/SelectionPanel" {
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
-     * Default value is `...see text or source`.
+     * Default value is `empty string`.
      *
      *
      * @returns Reference to `this` in order to allow method chaining
@@ -76454,7 +76982,7 @@ declare module "sap/m/P13nColumnsItem" {
    * Type for `columnsItems` aggregation in `P13nColumnsPanel` control.
    *
    * @since 1.26.0
-   * @deprecated (since 1.120) - replaced by the artifacts in {@link sap.m.p13n}.
+   * @deprecated As of version 1.120. replaced by the artifacts in {@link sap.m.p13n}.
    */
   export default class P13nColumnsItem extends Item {
     /**
@@ -76658,7 +77186,7 @@ declare module "sap/m/P13nColumnsItem" {
   /**
    * Describes the settings that can be provided to the P13nColumnsItem constructor.
    *
-   * @deprecated (since 1.120) - replaced by the artifacts in {@link sap.m.p13n}.
+   * @deprecated As of version 1.120. replaced by the artifacts in {@link sap.m.p13n}.
    */
   export interface $P13nColumnsItemSettings extends $ItemSettings {
     /**
@@ -76716,7 +77244,7 @@ declare module "sap/m/P13nColumnsPanel" {
    * The `P13nColumnsPanel` control is used to define column-specific settings for table personalization.
    *
    * @since 1.26.0
-   * @deprecated (since 1.98) - Use the {@link sap.m.p13n.SelectionPanel} instead.
+   * @deprecated As of version 1.98. Use the {@link sap.m.p13n.SelectionPanel} instead.
    */
   export default class P13nColumnsPanel extends P13nPanel {
     /**
@@ -76804,7 +77332,7 @@ declare module "sap/m/P13nColumnsPanel" {
      * Event raised when a `columnsItem` is added.
      *
      * @since 1.26.0
-     * @deprecated (since 1.50) - replaced by extended event {@link sap.m.P13nColumnsPanel#event:changeColumnsItems}
+     * @deprecated As of version 1.50. replaced by extended event {@link sap.m.P13nColumnsPanel#event:changeColumnsItems}
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -76833,7 +77361,7 @@ declare module "sap/m/P13nColumnsPanel" {
      * Event raised when a `columnsItem` is added.
      *
      * @since 1.26.0
-     * @deprecated (since 1.50) - replaced by extended event {@link sap.m.P13nColumnsPanel#event:changeColumnsItems}
+     * @deprecated As of version 1.50. replaced by extended event {@link sap.m.P13nColumnsPanel#event:changeColumnsItems}
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -76908,7 +77436,7 @@ declare module "sap/m/P13nColumnsPanel" {
      * they can take up a lot of performance.
      *
      * @since 1.26.7
-     * @deprecated (since 1.50) - the event `setData` is obsolete.
+     * @deprecated As of version 1.50. the event `setData` is obsolete.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -76937,7 +77465,7 @@ declare module "sap/m/P13nColumnsPanel" {
      * they can take up a lot of performance.
      *
      * @since 1.26.7
-     * @deprecated (since 1.50) - the event `setData` is obsolete.
+     * @deprecated As of version 1.50. the event `setData` is obsolete.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -76982,7 +77510,7 @@ declare module "sap/m/P13nColumnsPanel" {
      * The passed function and listener object must match the ones used for event registration.
      *
      * @since 1.26.0
-     * @deprecated (since 1.50) - replaced by extended event {@link sap.m.P13nColumnsPanel#event:changeColumnsItems}
+     * @deprecated As of version 1.50. replaced by extended event {@link sap.m.P13nColumnsPanel#event:changeColumnsItems}
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -77022,7 +77550,7 @@ declare module "sap/m/P13nColumnsPanel" {
      * The passed function and listener object must match the ones used for event registration.
      *
      * @since 1.26.7
-     * @deprecated (since 1.50) - the event `setData` is obsolete.
+     * @deprecated As of version 1.50. the event `setData` is obsolete.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -77040,7 +77568,7 @@ declare module "sap/m/P13nColumnsPanel" {
      * Fires event {@link #event:addColumnsItem addColumnsItem} to attached listeners.
      *
      * @since 1.26.0
-     * @deprecated (since 1.50) - replaced by extended event {@link sap.m.P13nColumnsPanel#event:changeColumnsItems}
+     * @deprecated As of version 1.50. replaced by extended event {@link sap.m.P13nColumnsPanel#event:changeColumnsItems}
      * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * @returns Reference to `this` in order to allow method chaining
@@ -77069,7 +77597,7 @@ declare module "sap/m/P13nColumnsPanel" {
      * Fires event {@link #event:setData setData} to attached listeners.
      *
      * @since 1.26.7
-     * @deprecated (since 1.50) - the event `setData` is obsolete.
+     * @deprecated As of version 1.50. the event `setData` is obsolete.
      * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * @returns Reference to `this` in order to allow method chaining
@@ -77237,7 +77765,7 @@ declare module "sap/m/P13nColumnsPanel" {
   /**
    * Describes the settings that can be provided to the P13nColumnsPanel constructor.
    *
-   * @deprecated (since 1.98) - Use the {@link sap.m.p13n.SelectionPanel} instead.
+   * @deprecated As of version 1.98. Use the {@link sap.m.p13n.SelectionPanel} instead.
    */
   export interface $P13nColumnsPanelSettings extends $P13nPanelSettings {
     /**
@@ -77276,7 +77804,7 @@ declare module "sap/m/P13nColumnsPanel" {
      * Event raised when a `columnsItem` is added.
      *
      * @since 1.26.0
-     * @deprecated (since 1.50) - replaced by extended event {@link sap.m.P13nColumnsPanel#event:changeColumnsItems}
+     * @deprecated As of version 1.50. replaced by extended event {@link sap.m.P13nColumnsPanel#event:changeColumnsItems}
      */
     addColumnsItem?: (oEvent: P13nColumnsPanel$AddColumnsItemEvent) => void;
 
@@ -77294,7 +77822,7 @@ declare module "sap/m/P13nColumnsPanel" {
      * they can take up a lot of performance.
      *
      * @since 1.26.7
-     * @deprecated (since 1.50) - the event `setData` is obsolete.
+     * @deprecated As of version 1.50. the event `setData` is obsolete.
      */
     setData?: (oEvent: Event) => void;
   }
@@ -77302,7 +77830,7 @@ declare module "sap/m/P13nColumnsPanel" {
   /**
    * Parameters of the P13nColumnsPanel#addColumnsItem event.
    *
-   * @deprecated (since 1.50) - replaced by extended event {@link sap.m.P13nColumnsPanel#event:changeColumnsItems}
+   * @deprecated As of version 1.50. replaced by extended event {@link sap.m.P13nColumnsPanel#event:changeColumnsItems}
    */
   export interface P13nColumnsPanel$AddColumnsItemEventParameters {
     /**
@@ -77314,7 +77842,7 @@ declare module "sap/m/P13nColumnsPanel" {
   /**
    * Event object of the P13nColumnsPanel#addColumnsItem event.
    *
-   * @deprecated (since 1.50) - replaced by extended event {@link sap.m.P13nColumnsPanel#event:changeColumnsItems}
+   * @deprecated As of version 1.50. replaced by extended event {@link sap.m.P13nColumnsPanel#event:changeColumnsItems}
    */
   export type P13nColumnsPanel$AddColumnsItemEvent = Event<
     P13nColumnsPanel$AddColumnsItemEventParameters,
@@ -77355,14 +77883,14 @@ declare module "sap/m/P13nColumnsPanel" {
   /**
    * Parameters of the P13nColumnsPanel#setData event.
    *
-   * @deprecated (since 1.50) - the event `setData` is obsolete.
+   * @deprecated As of version 1.50. the event `setData` is obsolete.
    */
   export interface P13nColumnsPanel$SetDataEventParameters {}
 
   /**
    * Event object of the P13nColumnsPanel#setData event.
    *
-   * @deprecated (since 1.50) - the event `setData` is obsolete.
+   * @deprecated As of version 1.50. the event `setData` is obsolete.
    */
   export type P13nColumnsPanel$SetDataEvent = Event<
     P13nColumnsPanel$SetDataEventParameters,
@@ -77386,7 +77914,7 @@ declare module "sap/m/P13nConditionPanel" {
    * new Personalization dialog.
    *
    * @since 1.26.0
-   * @deprecated (since 1.124) - replaced by the artifacts in {@link sap.m.p13n}.
+   * @deprecated As of version 1.124. replaced by the artifacts in {@link sap.m.p13n}.
    */
   export default class P13nConditionPanel extends Control {
     /**
@@ -77709,7 +78237,7 @@ declare module "sap/m/P13nConditionPanel" {
        * defines the type for which the operations should be returned.
        */
       sType?: string
-    ): Array<P13nConditionOperation | keyof typeof P13nConditionOperation>;
+    ): P13nConditionOperation[];
     /**
      * Gets current value of property {@link #getShowLabel showLabel}.
      *
@@ -77996,7 +78524,7 @@ declare module "sap/m/P13nConditionPanel" {
   /**
    * Describes the settings that can be provided to the P13nConditionPanel constructor.
    *
-   * @deprecated (since 1.124) - replaced by the artifacts in {@link sap.m.p13n}.
+   * @deprecated As of version 1.124. replaced by the artifacts in {@link sap.m.p13n}.
    */
   export interface $P13nConditionPanelSettings extends $ControlSettings {
     /**
@@ -78105,7 +78633,7 @@ declare module "sap/m/P13nDialog" {
    * change the order of the columns or a panel to sort or filter tables.
    *
    * @since 1.26.0
-   * @deprecated (since 1.98) - Use the {@link sap.m.p13n.Popup} instead.
+   * @deprecated As of version 1.98. Use the {@link sap.m.p13n.Popup} instead.
    */
   export default class P13nDialog extends Dialog {
     /**
@@ -78642,7 +79170,7 @@ declare module "sap/m/P13nDialog" {
   /**
    * Describes the settings that can be provided to the P13nDialog constructor.
    *
-   * @deprecated (since 1.98) - Use the {@link sap.m.p13n.Popup} instead.
+   * @deprecated As of version 1.98. Use the {@link sap.m.p13n.Popup} instead.
    */
   export interface $P13nDialogSettings extends $DialogSettings {
     /**
@@ -78746,7 +79274,7 @@ declare module "sap/m/P13nDimMeasureItem" {
    * Type for `columnsItems` aggregation in `P13nDimMeasurePanel` control.
    *
    * @since 1.34.0
-   * @deprecated (since 1.120) - replaced by the artifacts in {@link sap.m.p13n}.
+   * @deprecated As of version 1.120. replaced by the artifacts in {@link sap.m.p13n}.
    */
   export default class P13nDimMeasureItem extends Item {
     /**
@@ -78923,7 +79451,7 @@ declare module "sap/m/P13nDimMeasureItem" {
   /**
    * Describes the settings that can be provided to the P13nDimMeasureItem constructor.
    *
-   * @deprecated (since 1.120) - replaced by the artifacts in {@link sap.m.p13n}.
+   * @deprecated As of version 1.120. replaced by the artifacts in {@link sap.m.p13n}.
    */
   export interface $P13nDimMeasureItemSettings extends $ItemSettings {
     /**
@@ -78971,7 +79499,7 @@ declare module "sap/m/P13nDimMeasurePanel" {
    * the order and roles of dimensions and measures for table personalization.
    *
    * @since 1.34.0
-   * @deprecated (since 1.120) - replaced by the artifacts in {@link sap.m.p13n}.
+   * @deprecated As of version 1.120. replaced by the artifacts in {@link sap.m.p13n}.
    */
   export default class P13nDimMeasurePanel extends P13nPanel {
     /**
@@ -79417,7 +79945,7 @@ declare module "sap/m/P13nDimMeasurePanel" {
   /**
    * Describes the settings that can be provided to the P13nDimMeasurePanel constructor.
    *
-   * @deprecated (since 1.120) - replaced by the artifacts in {@link sap.m.p13n}.
+   * @deprecated As of version 1.120. replaced by the artifacts in {@link sap.m.p13n}.
    */
   export interface $P13nDimMeasurePanelSettings extends $P13nPanelSettings {
     /**
@@ -79497,7 +80025,7 @@ declare module "sap/m/P13nFilterItem" {
    * Type for `filterItems` aggregation in P13nFilterPanel control.
    *
    * @since 1.26.0
-   * @deprecated (since 1.124) - replaced by the artifacts in {@link sap.m.p13n}.
+   * @deprecated As of version 1.124. replaced by the artifacts in {@link sap.m.p13n}.
    */
   export default class P13nFilterItem extends Item {
     /**
@@ -79695,7 +80223,7 @@ declare module "sap/m/P13nFilterItem" {
   /**
    * Describes the settings that can be provided to the P13nFilterItem constructor.
    *
-   * @deprecated (since 1.124) - replaced by the artifacts in {@link sap.m.p13n}.
+   * @deprecated As of version 1.124. replaced by the artifacts in {@link sap.m.p13n}.
    */
   export interface $P13nFilterItemSettings extends $ItemSettings {
     /**
@@ -79747,7 +80275,7 @@ declare module "sap/m/P13nFilterPanel" {
    * The P13nFilterPanel control is used to define filter-specific settings for table personalization.
    *
    * @since 1.26.0
-   * @deprecated (since 1.124) - replaced by the artifacts in {@link sap.m.p13n}.
+   * @deprecated As of version 1.124. replaced by the artifacts in {@link sap.m.p13n}.
    */
   export default class P13nFilterPanel extends P13nPanel {
     /**
@@ -80216,7 +80744,7 @@ declare module "sap/m/P13nFilterPanel" {
        * the type for which the operations are defined
        */
       sType: string
-    ): Array<P13nConditionOperation | keyof typeof P13nConditionOperation>;
+    ): P13nConditionOperation[];
     /**
      * Gets content of aggregation {@link #getFilterItems filterItems}.
      *
@@ -80234,7 +80762,7 @@ declare module "sap/m/P13nFilterPanel" {
        * for which the operations are defined
        */
       sType: string
-    ): P13nConditionOperation | keyof typeof P13nConditionOperation;
+    ): P13nConditionOperation;
     /**
      * Gets current value of property {@link #getLayoutMode layoutMode}.
      *
@@ -80497,7 +81025,7 @@ declare module "sap/m/P13nFilterPanel" {
     validateConditions(): boolean;
   }
   /**
-   * @deprecated (since 1.124) - replaced by the artifacts in {@link sap.m.p13n}.
+   * @deprecated As of version 1.124. replaced by the artifacts in {@link sap.m.p13n}.
    */
   export type FilterConditionOperations = {
     exclude: undefined | boolean;
@@ -80520,7 +81048,7 @@ declare module "sap/m/P13nFilterPanel" {
   /**
    * Describes the settings that can be provided to the P13nFilterPanel constructor.
    *
-   * @deprecated (since 1.124) - replaced by the artifacts in {@link sap.m.p13n}.
+   * @deprecated As of version 1.124. replaced by the artifacts in {@link sap.m.p13n}.
    */
   export interface $P13nFilterPanelSettings extends $P13nPanelSettings {
     /**
@@ -80672,7 +81200,7 @@ declare module "sap/m/P13nGroupItem" {
    * Type for `groupItems` aggregation in P13nGroupPanel control.
    *
    * @since 1.28.0
-   * @deprecated (since 1.120) - replaced by the artifacts in {@link sap.m.p13n}.
+   * @deprecated As of version 1.120. replaced by the artifacts in {@link sap.m.p13n}.
    */
   export default class P13nGroupItem extends Item {
     /**
@@ -80820,7 +81348,7 @@ declare module "sap/m/P13nGroupItem" {
   /**
    * Describes the settings that can be provided to the P13nGroupItem constructor.
    *
-   * @deprecated (since 1.120) - replaced by the artifacts in {@link sap.m.p13n}.
+   * @deprecated As of version 1.120. replaced by the artifacts in {@link sap.m.p13n}.
    */
   export interface $P13nGroupItemSettings extends $ItemSettings {
     /**
@@ -80858,7 +81386,7 @@ declare module "sap/m/P13nGroupPanel" {
    * The P13nGroupPanel control is used to define group-specific settings for table personalization.
    *
    * @since 1.26.0
-   * @deprecated (since 1.98) - Use the {@link sap.m.p13n.GroupPanel} instead.
+   * @deprecated As of version 1.98. Use the {@link sap.m.p13n.GroupPanel} instead.
    */
   export default class P13nGroupPanel extends P13nPanel {
     /**
@@ -81382,7 +81910,7 @@ declare module "sap/m/P13nGroupPanel" {
   /**
    * Describes the settings that can be provided to the P13nGroupPanel constructor.
    *
-   * @deprecated (since 1.98) - Use the {@link sap.m.p13n.GroupPanel} instead.
+   * @deprecated As of version 1.98. Use the {@link sap.m.p13n.GroupPanel} instead.
    */
   export interface $P13nGroupPanelSettings extends $P13nPanelSettings {
     /**
@@ -81478,7 +82006,7 @@ declare module "sap/m/P13nItem" {
    * Base type for `items` aggregation in `P13nPanel` control.
    *
    * @since 1.26.0
-   * @deprecated (since 1.124) - replaced by the artifacts in {@link sap.m.p13n}.
+   * @deprecated As of version 1.124. replaced by the artifacts in {@link sap.m.p13n}.
    */
   export default class P13nItem extends UI5Element {
     /**
@@ -82088,7 +82616,7 @@ declare module "sap/m/P13nItem" {
   /**
    * Describes the settings that can be provided to the P13nItem constructor.
    *
-   * @deprecated (since 1.124) - replaced by the artifacts in {@link sap.m.p13n}.
+   * @deprecated As of version 1.124. replaced by the artifacts in {@link sap.m.p13n}.
    */
   export interface $P13nItemSettings extends $ElementSettings {
     /**
@@ -82241,7 +82769,7 @@ declare module "sap/m/P13nPanel" {
    * An abstract base type for `panels` aggregation in `P13nDialog` control.
    *
    * @since 1.26.0
-   * @deprecated (since 1.124) - replaced by the artifacts in {@link sap.m.p13n}.
+   * @deprecated As of version 1.124. replaced by the artifacts in {@link sap.m.p13n}.
    */
   export default abstract class P13nPanel
     extends Control
@@ -82454,8 +82982,8 @@ declare module "sap/m/P13nPanel" {
      * This method can be overwritten by subclass in order to return a payload for Ok action
      *
      * @since 1.26.7
-     * @deprecated (since 1.50) - replaced by the event of the respective inherited control, for example {@link sap.m.P13nColumnsPanel#event:changeColumnsItems }
-     * of `P13nColumnsPanel` control.
+     * @deprecated As of version 1.50. replaced by the event of the respective inherited control, for example
+     * {@link sap.m.P13nColumnsPanel#event:changeColumnsItems} of `P13nColumnsPanel` control.
      *
      * @returns Object which describes the state after Ok has been pressed
      */
@@ -82719,7 +83247,7 @@ declare module "sap/m/P13nPanel" {
   /**
    * Describes the settings that can be provided to the P13nPanel constructor.
    *
-   * @deprecated (since 1.124) - replaced by the artifacts in {@link sap.m.p13n}.
+   * @deprecated As of version 1.124. replaced by the artifacts in {@link sap.m.p13n}.
    */
   export interface $P13nPanelSettings extends $ControlSettings {
     /**
@@ -82798,7 +83326,7 @@ declare module "sap/m/P13nSortItem" {
    * Type for `sortItems` aggregation in P13nSortPanel control.
    *
    * @since 1.26.0
-   * @deprecated (since 1.120) - replaced by the artifacts in {@link sap.m.p13n}.
+   * @deprecated As of version 1.120. replaced by the artifacts in {@link sap.m.p13n}.
    */
   export default class P13nSortItem extends Item {
     /**
@@ -82917,7 +83445,7 @@ declare module "sap/m/P13nSortItem" {
   /**
    * Describes the settings that can be provided to the P13nSortItem constructor.
    *
-   * @deprecated (since 1.120) - replaced by the artifacts in {@link sap.m.p13n}.
+   * @deprecated As of version 1.120. replaced by the artifacts in {@link sap.m.p13n}.
    */
   export interface $P13nSortItemSettings extends $ItemSettings {
     /**
@@ -82950,7 +83478,7 @@ declare module "sap/m/P13nSortPanel" {
    * The P13nSortPanel control is used to define settings for sorting in table personalization.
    *
    * @since 1.26.0
-   * @deprecated (since 1.98) - Use the {@link sap.m.p13n.SortPanel} instead.
+   * @deprecated As of version 1.98. Use the {@link sap.m.p13n.SortPanel} instead.
    */
   export default class P13nSortPanel extends P13nPanel {
     /**
@@ -83448,7 +83976,7 @@ declare module "sap/m/P13nSortPanel" {
   /**
    * Describes the settings that can be provided to the P13nSortPanel constructor.
    *
-   * @deprecated (since 1.98) - Use the {@link sap.m.p13n.SortPanel} instead.
+   * @deprecated As of version 1.98. Use the {@link sap.m.p13n.SortPanel} instead.
    */
   export interface $P13nSortPanelSettings extends $P13nPanelSettings {
     /**
@@ -83719,7 +84247,7 @@ declare module "sap/m/Page" {
      *
      * this event is fired when Nav Button is tapped
      *
-     * @deprecated (since 1.12.2) - the navButtonPress event is replacing this event
+     * @deprecated As of version 1.12.2. the navButtonPress event is replacing this event
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -83746,7 +84274,7 @@ declare module "sap/m/Page" {
      *
      * this event is fired when Nav Button is tapped
      *
-     * @deprecated (since 1.12.2) - the navButtonPress event is replacing this event
+     * @deprecated As of version 1.12.2. the navButtonPress event is replacing this event
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -83827,7 +84355,7 @@ declare module "sap/m/Page" {
      *
      * The passed function and listener object must match the ones used for event registration.
      *
-     * @deprecated (since 1.12.2) - the navButtonPress event is replacing this event
+     * @deprecated As of version 1.12.2. the navButtonPress event is replacing this event
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -83858,7 +84386,7 @@ declare module "sap/m/Page" {
     /**
      * Fires event {@link #event:navButtonTap navButtonTap} to attached listeners.
      *
-     * @deprecated (since 1.12.2) - the navButtonPress event is replacing this event
+     * @deprecated As of version 1.12.2. the navButtonPress event is replacing this event
      * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * @returns Reference to `this` in order to allow method chaining
@@ -83881,9 +84409,7 @@ declare module "sap/m/Page" {
      *
      * @returns Value of property `backgroundDesign`
      */
-    getBackgroundDesign():
-      | PageBackgroundDesign
-      | keyof typeof PageBackgroundDesign;
+    getBackgroundDesign(): PageBackgroundDesign;
     /**
      * Gets content of aggregation {@link #getContent content}.
      *
@@ -83963,7 +84489,7 @@ declare module "sap/m/Page" {
      * the icon that is rendered in the page header bar in non-iOS phone/tablet platforms. This property is
      * theme-dependent and only has an effect in the MVI theme.
      *
-     * @deprecated (since 1.20) - Deprecated since the MVI theme is removed now. This property only affected
+     * @deprecated As of version 1.20. Deprecated since the MVI theme is removed now. This property only affected
      * the NavButton in that theme.
      *
      * @returns Value of property `icon`
@@ -83983,7 +84509,7 @@ declare module "sap/m/Page" {
      * The text of the nav button when running in iOS (if shown) in case it deviates from the default, which
      * is "Back". This property is mvi-theme-dependent and will not have any effect in other themes.
      *
-     * @deprecated (since 1.20) - Deprecated since the MVI theme is removed now. This property only affected
+     * @deprecated As of version 1.20. Deprecated since the MVI theme is removed now. This property only affected
      * the NavButton in that theme.
      *
      * @returns Value of property `navButtonText`
@@ -84010,12 +84536,12 @@ declare module "sap/m/Page" {
      * Default value is `Back`.
      *
      * @since 1.12
-     * @deprecated (since 1.20) - Deprecated since the MVI theme is removed now. This property is only usable
-     * with a Button text in that theme.
+     * @deprecated As of version 1.20. Deprecated since the MVI theme is removed now. This property is only
+     * usable with a Button text in that theme.
      *
      * @returns Value of property `navButtonType`
      */
-    getNavButtonType(): ButtonType | keyof typeof ButtonType;
+    getNavButtonType(): ButtonType;
     /**
      * Gets current value of property {@link #getShowFooter showFooter}.
      *
@@ -84092,7 +84618,7 @@ declare module "sap/m/Page" {
      *
      * @returns Value of property `titleAlignment`
      */
-    getTitleAlignment(): TitleAlignment | keyof typeof TitleAlignment;
+    getTitleAlignment(): TitleAlignment;
     /**
      * Gets current value of property {@link #getTitleLevel titleLevel}.
      *
@@ -84104,7 +84630,7 @@ declare module "sap/m/Page" {
      *
      * @returns Value of property `titleLevel`
      */
-    getTitleLevel(): TitleLevel | keyof typeof TitleLevel;
+    getTitleLevel(): TitleLevel;
     /**
      * Checks for the provided `sap.ui.core.Control` in the aggregation {@link #getContent content}. and returns
      * its index if found or -1 otherwise.
@@ -84369,7 +84895,7 @@ declare module "sap/m/Page" {
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
-     * @deprecated (since 1.20) - Deprecated since the MVI theme is removed now. This property only affected
+     * @deprecated As of version 1.20. Deprecated since the MVI theme is removed now. This property only affected
      * the NavButton in that theme.
      *
      * @returns Reference to `this` in order to allow method chaining
@@ -84400,7 +84926,7 @@ declare module "sap/m/Page" {
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
-     * @deprecated (since 1.20) - Deprecated since the MVI theme is removed now. This property only affected
+     * @deprecated As of version 1.20. Deprecated since the MVI theme is removed now. This property only affected
      * the NavButton in that theme.
      *
      * @returns Reference to `this` in order to allow method chaining
@@ -84441,8 +84967,8 @@ declare module "sap/m/Page" {
      * Default value is `Back`.
      *
      * @since 1.12
-     * @deprecated (since 1.20) - Deprecated since the MVI theme is removed now. This property is only usable
-     * with a Button text in that theme.
+     * @deprecated As of version 1.20. Deprecated since the MVI theme is removed now. This property is only
+     * usable with a Button text in that theme.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -84638,7 +85164,7 @@ declare module "sap/m/Page" {
      * The text of the nav button when running in iOS (if shown) in case it deviates from the default, which
      * is "Back". This property is mvi-theme-dependent and will not have any effect in other themes.
      *
-     * @deprecated (since 1.20) - Deprecated since the MVI theme is removed now. This property only affected
+     * @deprecated As of version 1.20. Deprecated since the MVI theme is removed now. This property only affected
      * the NavButton in that theme.
      */
     navButtonText?: string | PropertyBindingInfo;
@@ -84665,7 +85191,7 @@ declare module "sap/m/Page" {
      * the icon that is rendered in the page header bar in non-iOS phone/tablet platforms. This property is
      * theme-dependent and only has an effect in the MVI theme.
      *
-     * @deprecated (since 1.20) - Deprecated since the MVI theme is removed now. This property only affected
+     * @deprecated As of version 1.20. Deprecated since the MVI theme is removed now. This property only affected
      * the NavButton in that theme.
      */
     icon?: URI | PropertyBindingInfo | `{${string}}`;
@@ -84686,8 +85212,8 @@ declare module "sap/m/Page" {
      * a normal button in the left header area, you can set the value to "Default".
      *
      * @since 1.12
-     * @deprecated (since 1.20) - Deprecated since the MVI theme is removed now. This property is only usable
-     * with a Button text in that theme.
+     * @deprecated As of version 1.20. Deprecated since the MVI theme is removed now. This property is only
+     * usable with a Button text in that theme.
      */
     navButtonType?:
       | (ButtonType | keyof typeof ButtonType)
@@ -84773,7 +85299,7 @@ declare module "sap/m/Page" {
     /**
      * this event is fired when Nav Button is tapped
      *
-     * @deprecated (since 1.12.2) - the navButtonPress event is replacing this event
+     * @deprecated As of version 1.12.2. the navButtonPress event is replacing this event
      */
     navButtonTap?: (oEvent: Event) => void;
 
@@ -84801,14 +85327,14 @@ declare module "sap/m/Page" {
   /**
    * Parameters of the Page#navButtonTap event.
    *
-   * @deprecated (since 1.12.2) - the navButtonPress event is replacing this event
+   * @deprecated As of version 1.12.2. the navButtonPress event is replacing this event
    */
   export interface Page$NavButtonTapEventParameters {}
 
   /**
    * Event object of the Page#navButtonTap event.
    *
-   * @deprecated (since 1.12.2) - the navButtonPress event is replacing this event
+   * @deprecated As of version 1.12.2. the navButtonPress event is replacing this event
    */
   export type Page$NavButtonTapEvent = Event<
     Page$NavButtonTapEventParameters,
@@ -84917,9 +85443,7 @@ declare module "sap/m/PageAccessibleLandmarkInfo" {
      *
      * @returns Value of property `contentRole`
      */
-    getContentRole():
-      | AccessibleLandmarkRole
-      | keyof typeof AccessibleLandmarkRole;
+    getContentRole(): AccessibleLandmarkRole;
     /**
      * Gets current value of property {@link #getFooterLabel footerLabel}.
      *
@@ -84944,9 +85468,7 @@ declare module "sap/m/PageAccessibleLandmarkInfo" {
      *
      * @returns Value of property `footerRole`
      */
-    getFooterRole():
-      | AccessibleLandmarkRole
-      | keyof typeof AccessibleLandmarkRole;
+    getFooterRole(): AccessibleLandmarkRole;
     /**
      * Gets current value of property {@link #getHeaderLabel headerLabel}.
      *
@@ -84971,9 +85493,7 @@ declare module "sap/m/PageAccessibleLandmarkInfo" {
      *
      * @returns Value of property `headerRole`
      */
-    getHeaderRole():
-      | AccessibleLandmarkRole
-      | keyof typeof AccessibleLandmarkRole;
+    getHeaderRole(): AccessibleLandmarkRole;
     /**
      * Gets current value of property {@link #getRootLabel rootLabel}.
      *
@@ -84998,7 +85518,7 @@ declare module "sap/m/PageAccessibleLandmarkInfo" {
      *
      * @returns Value of property `rootRole`
      */
-    getRootRole(): AccessibleLandmarkRole | keyof typeof AccessibleLandmarkRole;
+    getRootRole(): AccessibleLandmarkRole;
     /**
      * Gets current value of property {@link #getSubHeaderLabel subHeaderLabel}.
      *
@@ -85023,9 +85543,7 @@ declare module "sap/m/PageAccessibleLandmarkInfo" {
      *
      * @returns Value of property `subHeaderRole`
      */
-    getSubHeaderRole():
-      | AccessibleLandmarkRole
-      | keyof typeof AccessibleLandmarkRole;
+    getSubHeaderRole(): AccessibleLandmarkRole;
     /**
      * Sets a new value for property {@link #getContentLabel contentLabel}.
      *
@@ -85916,7 +86434,7 @@ declare module "sap/m/Panel" {
      *
      * @returns Value of property `accessibleRole`
      */
-    getAccessibleRole(): PanelAccessibleRole | keyof typeof PanelAccessibleRole;
+    getAccessibleRole(): PanelAccessibleRole;
     /**
      * Gets current value of property {@link #getBackgroundDesign backgroundDesign}.
      *
@@ -85929,7 +86447,7 @@ declare module "sap/m/Panel" {
      *
      * @returns Value of property `backgroundDesign`
      */
-    getBackgroundDesign(): BackgroundDesign | keyof typeof BackgroundDesign;
+    getBackgroundDesign(): BackgroundDesign;
     /**
      * Gets content of aggregation {@link #getContent content}.
      *
@@ -86810,13 +87328,13 @@ declare module "sap/m/PDFViewer" {
      *
      * @returns Value of property `displayType`
      */
-    getDisplayType(): PDFViewerDisplayType | keyof typeof PDFViewerDisplayType;
+    getDisplayType(): PDFViewerDisplayType;
     /**
      * Gets current value of property {@link #getErrorMessage errorMessage}.
      *
      * A custom error message that is displayed when the PDF file cannot be loaded.
      *
-     * @deprecated (since 1.50.0) - replaced by {@link sap.m.PDFViewer#getErrorPlaceholderMessage}.
+     * @deprecated As of version 1.50.0. replaced by {@link sap.m.PDFViewer#getErrorPlaceholderMessage}.
      *
      * @returns Value of property `errorMessage`
      */
@@ -86880,7 +87398,7 @@ declare module "sap/m/PDFViewer" {
      * A custom title for the PDF viewer popup dialog. Works only if the PDF viewer is set to open in a popup
      * dialog.
      *
-     * @deprecated (since 1.50.0) - replaced by {@link sap.m.PDFViewer#getTitle}.
+     * @deprecated As of version 1.50.0. replaced by {@link sap.m.PDFViewer#getTitle}.
      *
      * @returns Value of property `popupHeaderTitle`
      */
@@ -87028,7 +87546,7 @@ declare module "sap/m/PDFViewer" {
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
-     * @deprecated (since 1.50.0) - replaced by {@link sap.m.PDFViewer#getErrorPlaceholderMessage}.
+     * @deprecated As of version 1.50.0. replaced by {@link sap.m.PDFViewer#getErrorPlaceholderMessage}.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -87118,7 +87636,7 @@ declare module "sap/m/PDFViewer" {
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
-     * @deprecated (since 1.50.0) - replaced by {@link sap.m.PDFViewer#getTitle}.
+     * @deprecated As of version 1.50.0. replaced by {@link sap.m.PDFViewer#getTitle}.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -87228,7 +87746,7 @@ declare module "sap/m/PDFViewer" {
     /**
      * A custom error message that is displayed when the PDF file cannot be loaded.
      *
-     * @deprecated (since 1.50.0) - replaced by {@link sap.m.PDFViewer#getErrorPlaceholderMessage}.
+     * @deprecated As of version 1.50.0. replaced by {@link sap.m.PDFViewer#getErrorPlaceholderMessage}.
      */
     errorMessage?: string | PropertyBindingInfo;
 
@@ -87241,7 +87759,7 @@ declare module "sap/m/PDFViewer" {
      * A custom title for the PDF viewer popup dialog. Works only if the PDF viewer is set to open in a popup
      * dialog.
      *
-     * @deprecated (since 1.50.0) - replaced by {@link sap.m.PDFViewer#getTitle}.
+     * @deprecated As of version 1.50.0. replaced by {@link sap.m.PDFViewer#getTitle}.
      */
     popupHeaderTitle?: string | PropertyBindingInfo;
 
@@ -87381,7 +87899,7 @@ declare module "sap/m/PlanningCalendar" {
     GroupAppointmentsMode,
   } from "sap/ui/unified/library";
 
-  import CalendarWeekNumbering from "sap/ui/core/date/CalendarWeekNumbering";
+  import CalendarWeekNumbering from "sap/base/i18n/date/CalendarWeekNumbering";
 
   import UI5Date from "sap/ui/core/date/UI5Date";
 
@@ -87389,7 +87907,7 @@ declare module "sap/m/PlanningCalendar" {
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
-  import CalendarType from "sap/ui/core/CalendarType";
+  import CalendarType from "sap/base/i18n/date/CalendarType";
 
   import CalendarLegend from "sap/ui/unified/CalendarLegend";
 
@@ -87686,7 +88204,7 @@ declare module "sap/m/PlanningCalendar" {
      * Fires when a row header is clicked.
      *
      * @since 1.46.0
-     * @deprecated (since 1.119) - replaced by `rowHeaderPress` event
+     * @deprecated As of version 1.119. replaced by `rowHeaderPress` event
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -87715,7 +88233,7 @@ declare module "sap/m/PlanningCalendar" {
      * Fires when a row header is clicked.
      *
      * @since 1.46.0
-     * @deprecated (since 1.119) - replaced by `rowHeaderPress` event
+     * @deprecated As of version 1.119. replaced by `rowHeaderPress` event
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -88012,7 +88530,7 @@ declare module "sap/m/PlanningCalendar" {
      * The passed function and listener object must match the ones used for event registration.
      *
      * @since 1.46.0
-     * @deprecated (since 1.119) - replaced by `rowHeaderPress` event
+     * @deprecated As of version 1.119. replaced by `rowHeaderPress` event
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -88132,7 +88650,7 @@ declare module "sap/m/PlanningCalendar" {
      * Fires event {@link #event:rowHeaderClick rowHeaderClick} to attached listeners.
      *
      * @since 1.46.0
-     * @deprecated (since 1.119) - replaced by `rowHeaderPress` event
+     * @deprecated As of version 1.119. replaced by `rowHeaderPress` event
      * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * @returns Reference to `this` in order to allow method chaining
@@ -88207,9 +88725,7 @@ declare module "sap/m/PlanningCalendar" {
      *
      * @returns Value of property `appointmentHeight`
      */
-    getAppointmentHeight():
-      | CalendarAppointmentHeight
-      | keyof typeof CalendarAppointmentHeight;
+    getAppointmentHeight(): CalendarAppointmentHeight;
     /**
      * Gets current value of property {@link #getAppointmentRoundWidth appointmentRoundWidth}.
      *
@@ -88222,9 +88738,7 @@ declare module "sap/m/PlanningCalendar" {
      *
      * @returns Value of property `appointmentRoundWidth`
      */
-    getAppointmentRoundWidth():
-      | CalendarAppointmentRoundWidth
-      | keyof typeof CalendarAppointmentRoundWidth;
+    getAppointmentRoundWidth(): CalendarAppointmentRoundWidth;
     /**
      * Gets current value of property {@link #getAppointmentsReducedHeight appointmentsReducedHeight}.
      *
@@ -88236,7 +88750,7 @@ declare module "sap/m/PlanningCalendar" {
      * Default value is `false`.
      *
      * @since 1.38.0
-     * @deprecated (since 1.119) - Please use the `appointmentHeight` with value "Automatic" property instead.
+     * @deprecated As of version 1.119. Please use the `appointmentHeight` with value "Automatic" property instead.
      *
      * @returns Value of property `appointmentsReducedHeight`
      */
@@ -88252,9 +88766,7 @@ declare module "sap/m/PlanningCalendar" {
      *
      * @returns Value of property `appointmentsVisualization`
      */
-    getAppointmentsVisualization():
-      | CalendarAppointmentVisualization
-      | keyof typeof CalendarAppointmentVisualization;
+    getAppointmentsVisualization(): CalendarAppointmentVisualization;
     /**
      * Returns array of IDs of the elements which are the current targets of the association {@link #getAriaLabelledBy ariaLabelledBy}.
      *
@@ -88335,9 +88847,7 @@ declare module "sap/m/PlanningCalendar" {
      *
      * @returns Value of property `groupAppointmentsMode`
      */
-    getGroupAppointmentsMode():
-      | GroupAppointmentsMode
-      | keyof typeof GroupAppointmentsMode;
+    getGroupAppointmentsMode(): GroupAppointmentsMode;
     /**
      * Gets current value of property {@link #getHeight height}.
      *
@@ -88358,7 +88868,7 @@ declare module "sap/m/PlanningCalendar" {
      *
      * @returns Value of property `iconShape`
      */
-    getIconShape(): AvatarShape | keyof typeof AvatarShape;
+    getIconShape(): AvatarShape;
     /**
      * ID of the element which is the current target of the association {@link #getLegend legend}, or `null`.
      *
@@ -88959,7 +89469,7 @@ declare module "sap/m/PlanningCalendar" {
      * Default value is `false`.
      *
      * @since 1.38.0
-     * @deprecated (since 1.119) - Please use the `appointmentHeight` with value "Automatic" property instead.
+     * @deprecated As of version 1.119. Please use the `appointmentHeight` with value "Automatic" property instead.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -89031,7 +89541,9 @@ declare module "sap/m/PlanningCalendar" {
       /**
        * New value for property `calendarWeekNumbering`
        */
-      sCalendarWeekNumbering?: CalendarWeekNumbering
+      sCalendarWeekNumbering?:
+        | CalendarWeekNumbering
+        | keyof typeof CalendarWeekNumbering
     ): this;
     /**
      * Setter for custom sorting of appointments. If not used, the appointments will be sorted according to
@@ -89228,9 +89740,9 @@ declare module "sap/m/PlanningCalendar" {
      */
     setPrimaryCalendarType(
       /**
-       * the `sap.ui.core.CalendarType` to set as `sap.m.PlanningCalendar` `primaryCalendarType`.
+       * the `CalendarType` to set as `sap.m.PlanningCalendar` `primaryCalendarType`.
        */
-      sPrimaryCalendarType: CalendarType
+      sPrimaryCalendarType: CalendarType | keyof typeof CalendarType
     ): this;
     /**
      * Sets the secondaryCalendarType.
@@ -89240,9 +89752,9 @@ declare module "sap/m/PlanningCalendar" {
      */
     setSecondaryCalendarType(
       /**
-       * the `sap.ui.core.CalendarType` to set as `sap.m.PlanningCalendar` `secondaryCalendarType`.
+       * the `CalendarType` to set as `sap.m.PlanningCalendar` `secondaryCalendarType`.
        */
-      sSecondaryCalendarType: CalendarType
+      sSecondaryCalendarType: CalendarType | keyof typeof CalendarType
     ): this;
     /**
      * Sets a new value for property {@link #getShowDayNamesLine showDayNamesLine}.
@@ -89526,7 +90038,7 @@ declare module "sap/m/PlanningCalendar" {
      * to facilitate touching.
      *
      * @since 1.38.0
-     * @deprecated (since 1.119) - Please use the `appointmentHeight` with value "Automatic" property instead.
+     * @deprecated As of version 1.119. Please use the `appointmentHeight` with value "Automatic" property instead.
      */
     appointmentsReducedHeight?: boolean | PropertyBindingInfo | `{${string}}`;
 
@@ -89660,7 +90172,7 @@ declare module "sap/m/PlanningCalendar" {
      * @since 1.110.0
      */
     calendarWeekNumbering?:
-      | CalendarWeekNumbering
+      | (CalendarWeekNumbering | keyof typeof CalendarWeekNumbering)
       | PropertyBindingInfo
       | `{${string}}`;
 
@@ -89670,7 +90182,10 @@ declare module "sap/m/PlanningCalendar" {
      *
      * @since 1.108.0
      */
-    primaryCalendarType?: CalendarType | PropertyBindingInfo | `{${string}}`;
+    primaryCalendarType?:
+      | (CalendarType | keyof typeof CalendarType)
+      | PropertyBindingInfo
+      | `{${string}}`;
 
     /**
      * If set, the days are also represented in this calendar type. If not set, the dates are only represented
@@ -89679,7 +90194,10 @@ declare module "sap/m/PlanningCalendar" {
      *
      * @since 1.109.0
      */
-    secondaryCalendarType?: CalendarType | PropertyBindingInfo | `{${string}}`;
+    secondaryCalendarType?:
+      | (CalendarType | keyof typeof CalendarType)
+      | PropertyBindingInfo
+      | `{${string}}`;
 
     /**
      * Determines whether the selection of multiple appointments is enabled.
@@ -89834,7 +90352,7 @@ declare module "sap/m/PlanningCalendar" {
      * Fires when a row header is clicked.
      *
      * @since 1.46.0
-     * @deprecated (since 1.119) - replaced by `rowHeaderPress` event
+     * @deprecated As of version 1.119. replaced by `rowHeaderPress` event
      */
     rowHeaderClick?: (oEvent: PlanningCalendar$RowHeaderClickEvent) => void;
 
@@ -89916,7 +90434,7 @@ declare module "sap/m/PlanningCalendar" {
   /**
    * Parameters of the PlanningCalendar#rowHeaderClick event.
    *
-   * @deprecated (since 1.119) - replaced by `rowHeaderPress` event
+   * @deprecated As of version 1.119. replaced by `rowHeaderPress` event
    */
   export interface PlanningCalendar$RowHeaderClickEventParameters {
     /**
@@ -89936,7 +90454,7 @@ declare module "sap/m/PlanningCalendar" {
   /**
    * Event object of the PlanningCalendar#rowHeaderClick event.
    *
-   * @deprecated (since 1.119) - replaced by `rowHeaderPress` event
+   * @deprecated As of version 1.119. replaced by `rowHeaderPress` event
    */
   export type PlanningCalendar$RowHeaderClickEvent = Event<
     PlanningCalendar$RowHeaderClickEventParameters,
@@ -92180,9 +92698,7 @@ declare module "sap/m/PlanningCalendarView" {
      *
      * @returns Value of property `appointmentHeight`
      */
-    getAppointmentHeight():
-      | CalendarAppointmentHeight
-      | keyof typeof CalendarAppointmentHeight;
+    getAppointmentHeight(): CalendarAppointmentHeight;
     /**
      * Gets current value of property {@link #getDescription description}.
      *
@@ -93270,9 +93786,7 @@ declare module "sap/m/plugins/ContextMenuSetting" {
      *
      * @returns Value of property `scope`
      */
-    getScope():
-      | plugins.ContextMenuScope
-      | keyof typeof plugins.ContextMenuScope;
+    getScope(): plugins.ContextMenuScope;
     /**
      * Sets a new value for property {@link #getScope scope}.
      *
@@ -93566,9 +94080,7 @@ declare module "sap/m/plugins/CopyProvider" {
      *
      * @returns Value of property `copyPreference`
      */
-    getCopyPreference():
-      | plugins.CopyPreference
-      | keyof typeof plugins.CopyPreference;
+    getCopyPreference(): plugins.CopyPreference;
     /**
      * Gets current value of property {@link #getCopySparse copySparse}.
      *
@@ -97667,7 +98179,7 @@ declare module "sap/m/Popover" {
      *
      * Default value is `true`.
      *
-     * @deprecated (since 1.15.0) - replaced by verticalScrolling and horizontalScrolling properties.
+     * @deprecated As of version 1.15.0. replaced by verticalScrolling and horizontalScrolling properties.
      *
      * @returns Value of property `enableScrolling`
      */
@@ -97715,7 +98227,7 @@ declare module "sap/m/Popover" {
      * ID of the element which is the current target of the association {@link #getLeftButton leftButton}, or
      * `null`.
      *
-     * @deprecated (since 1.15.1) - This property has been deprecated since 1.15.1. Please use the beginButton
+     * @deprecated As of version 1.15.1. This property has been deprecated since 1.15.1. Please use the beginButton
      * instead.
      */
     getLeftButton(): ID | null;
@@ -97768,7 +98280,7 @@ declare module "sap/m/Popover" {
      *
      * @returns Value of property `placement`
      */
-    getPlacement(): PlacementType | keyof typeof PlacementType;
+    getPlacement(): PlacementType;
     /**
      * Gets current value of property {@link #getResizable resizable}.
      *
@@ -97785,7 +98297,7 @@ declare module "sap/m/Popover" {
      * ID of the element which is the current target of the association {@link #getRightButton rightButton},
      * or `null`.
      *
-     * @deprecated (since 1.15.1) - This property has been deprecated since 1.15.1. Please use the endButton
+     * @deprecated As of version 1.15.1. This property has been deprecated since 1.15.1. Please use the endButton
      * instead.
      */
     getRightButton(): ID | null;
@@ -97847,7 +98359,7 @@ declare module "sap/m/Popover" {
      *
      * @returns Value of property `titleAlignment`
      */
-    getTitleAlignment(): TitleAlignment | keyof typeof TitleAlignment;
+    getTitleAlignment(): TitleAlignment;
     /**
      * Gets current value of property {@link #getVerticalScrolling verticalScrolling}.
      *
@@ -98095,7 +98607,7 @@ declare module "sap/m/Popover" {
      *
      * Default value is `true`.
      *
-     * @deprecated (since 1.15.0) - replaced by verticalScrolling and horizontalScrolling properties.
+     * @deprecated As of version 1.15.0. replaced by verticalScrolling and horizontalScrolling properties.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -98188,7 +98700,7 @@ declare module "sap/m/Popover" {
     /**
      * Sets the associated {@link #getLeftButton leftButton}.
      *
-     * @deprecated (since 1.15.1) - This property has been deprecated since 1.15.1. Please use the beginButton
+     * @deprecated As of version 1.15.1. This property has been deprecated since 1.15.1. Please use the beginButton
      * instead.
      *
      * @returns Reference to `this` in order to allow method chaining
@@ -98289,7 +98801,7 @@ declare module "sap/m/Popover" {
     /**
      * Sets the associated {@link #getRightButton rightButton}.
      *
-     * @deprecated (since 1.15.1) - This property has been deprecated since 1.15.1. Please use the endButton
+     * @deprecated As of version 1.15.1. This property has been deprecated since 1.15.1. Please use the endButton
      * instead.
      *
      * @returns Reference to `this` in order to allow method chaining
@@ -98504,7 +99016,7 @@ declare module "sap/m/Popover" {
      * This property is deprecated. Please use properties verticalScrolling and horizontalScrolling instead.
      * If you still use this property it will be mapped on the new properties verticalScrolling and horizontalScrolling.
      *
-     * @deprecated (since 1.15.0) - replaced by verticalScrolling and horizontalScrolling properties.
+     * @deprecated As of version 1.15.0. replaced by verticalScrolling and horizontalScrolling properties.
      */
     enableScrolling?: boolean | PropertyBindingInfo | `{${string}}`;
 
@@ -98536,7 +99048,7 @@ declare module "sap/m/Popover" {
      * Whether bouncing is enabled.
      *
      * @since 1.16.5
-     * @deprecated (since 1.42) - This parameter is obsolete and has no effect.
+     * @deprecated As of version 1.42. This parameter is obsolete and has no effect.
      */
     bounce?: boolean | PropertyBindingInfo | `{${string}}`;
 
@@ -98605,7 +99117,7 @@ declare module "sap/m/Popover" {
      * platforms. Please set this to null if you want to remove the left button from the bar. And the button
      * is only removed from the bar, not destroyed. When showHeader is set to false, this property will be ignored.
      *
-     * @deprecated (since 1.15.1) - This property has been deprecated since 1.15.1. Please use the beginButton
+     * @deprecated As of version 1.15.1. This property has been deprecated since 1.15.1. Please use the beginButton
      * instead.
      */
     leftButton?: Button | string;
@@ -98615,7 +99127,7 @@ declare module "sap/m/Popover" {
      * the right button from the bar. And the button is only removed from the bar, not destroyed. When showHeader
      * is set to false, this property will be ignored.
      *
-     * @deprecated (since 1.15.1) - This property has been deprecated since 1.15.1. Please use the endButton
+     * @deprecated As of version 1.15.1. This property has been deprecated since 1.15.1. Please use the endButton
      * instead.
      */
     rightButton?: Button | string;
@@ -98915,7 +99427,7 @@ declare module "sap/m/ProgressIndicator" {
      *
      * Default value is `true`.
      *
-     * @deprecated (since 1.130) - with no replacement.
+     * @deprecated As of version 1.130. with no replacement.
      *
      * @returns Value of property `enabled`
      */
@@ -98967,7 +99479,7 @@ declare module "sap/m/ProgressIndicator" {
      *
      * @returns Value of property `state`
      */
-    getState(): ValueState | keyof typeof ValueState;
+    getState(): ValueState;
     /**
      * Gets current value of property {@link #getTextDirection textDirection}.
      *
@@ -98980,7 +99492,7 @@ declare module "sap/m/ProgressIndicator" {
      *
      * @returns Value of property `textDirection`
      */
-    getTextDirection(): TextDirection | keyof typeof TextDirection;
+    getTextDirection(): TextDirection;
     /**
      * Gets current value of property {@link #getWidth width}.
      *
@@ -99098,7 +99610,7 @@ declare module "sap/m/ProgressIndicator" {
      *
      * Default value is `true`.
      *
-     * @deprecated (since 1.130) - with no replacement.
+     * @deprecated As of version 1.130. with no replacement.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -99230,7 +99742,7 @@ declare module "sap/m/ProgressIndicator" {
     /**
      * Switches enabled state of the control. Disabled fields have different colors, and cannot be focused.
      *
-     * @deprecated (since 1.130) - with no replacement.
+     * @deprecated As of version 1.130. with no replacement.
      */
     enabled?: boolean | PropertyBindingInfo | `{${string}}`;
 
@@ -100088,7 +100600,7 @@ declare module "sap/m/QuickView" {
      *
      * @returns Value of property `placement`
      */
-    getPlacement(): PlacementType | keyof typeof PlacementType;
+    getPlacement(): PlacementType;
     /**
      * Gets current value of property {@link #getWidth width}.
      *
@@ -101299,9 +101811,7 @@ declare module "sap/m/QuickViewGroupElement" {
      *
      * @returns Value of property `type`
      */
-    getType():
-      | QuickViewGroupElementType
-      | keyof typeof QuickViewGroupElementType;
+    getType(): QuickViewGroupElementType;
     /**
      * Gets current value of property {@link #getUrl url}.
      *
@@ -101697,8 +102207,8 @@ declare module "sap/m/QuickViewPage" {
      * Specifies the application which provides target and param configuration for cross-application navigation
      * from the 'page header'.
      *
-     * @deprecated (since 1.111) - Attach listener to the avatar `press` event and perform navigation as appropriate
-     * in your environment instead.
+     * @deprecated As of version 1.111. Attach listener to the avatar `press` event and perform navigation as
+     * appropriate in your environment instead.
      *
      * @returns Value of property `crossAppNavCallback`
      */
@@ -101726,7 +102236,7 @@ declare module "sap/m/QuickViewPage" {
      * **Note:** Accepted values are only icons from the SAP icon font.
      *
      * @since 1.69
-     * @deprecated (since 1.92) - Use the `avatar` aggregation and use its property `fallbackIcon` instead.
+     * @deprecated As of version 1.92. Use the `avatar` aggregation and use its property `fallbackIcon` instead.
      *
      * @returns Value of property `fallbackIcon`
      */
@@ -101755,7 +102265,7 @@ declare module "sap/m/QuickViewPage" {
      *
      * Default value is `empty string`.
      *
-     * @deprecated (since 1.92) - Use the `avatar` aggregation instead.
+     * @deprecated As of version 1.92. Use the `avatar` aggregation instead.
      *
      * @returns Value of property `icon`
      */
@@ -101867,8 +102377,8 @@ declare module "sap/m/QuickViewPage" {
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
-     * @deprecated (since 1.111) - Attach listener to the avatar `press` event and perform navigation as appropriate
-     * in your environment instead.
+     * @deprecated As of version 1.111. Attach listener to the avatar `press` event and perform navigation as
+     * appropriate in your environment instead.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -101910,7 +102420,7 @@ declare module "sap/m/QuickViewPage" {
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
      * @since 1.69
-     * @deprecated (since 1.92) - Use the `avatar` aggregation and use its property `fallbackIcon` instead.
+     * @deprecated As of version 1.92. Use the `avatar` aggregation and use its property `fallbackIcon` instead.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -101947,7 +102457,7 @@ declare module "sap/m/QuickViewPage" {
      *
      * Default value is `empty string`.
      *
-     * @deprecated (since 1.92) - Use the `avatar` aggregation instead.
+     * @deprecated As of version 1.92. Use the `avatar` aggregation instead.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -102057,8 +102567,8 @@ declare module "sap/m/QuickViewPage" {
      * Specifies the application which provides target and param configuration for cross-application navigation
      * from the 'page header'.
      *
-     * @deprecated (since 1.111) - Attach listener to the avatar `press` event and perform navigation as appropriate
-     * in your environment instead.
+     * @deprecated As of version 1.111. Attach listener to the avatar `press` event and perform navigation as
+     * appropriate in your environment instead.
      */
     crossAppNavCallback?: object | PropertyBindingInfo | `{${string}}`;
 
@@ -102070,7 +102580,7 @@ declare module "sap/m/QuickViewPage" {
     /**
      * Specifies the URL of the icon or image displayed under the header of the page.
      *
-     * @deprecated (since 1.92) - Use the `avatar` aggregation instead.
+     * @deprecated As of version 1.92. Use the `avatar` aggregation instead.
      */
     icon?: string | PropertyBindingInfo;
 
@@ -102080,7 +102590,7 @@ declare module "sap/m/QuickViewPage" {
      * **Note:** Accepted values are only icons from the SAP icon font.
      *
      * @since 1.69
-     * @deprecated (since 1.92) - Use the `avatar` aggregation and use its property `fallbackIcon` instead.
+     * @deprecated As of version 1.92. Use the `avatar` aggregation and use its property `fallbackIcon` instead.
      */
     fallbackIcon?: URI | PropertyBindingInfo | `{${string}}`;
 
@@ -102444,7 +102954,7 @@ declare module "sap/m/RadioButton" {
      *
      * @returns Value of property `textAlign`
      */
-    getTextAlign(): TextAlign | keyof typeof TextAlign;
+    getTextAlign(): TextAlign;
     /**
      * Gets current value of property {@link #getTextDirection textDirection}.
      *
@@ -102456,7 +102966,7 @@ declare module "sap/m/RadioButton" {
      *
      * @returns Value of property `textDirection`
      */
-    getTextDirection(): TextDirection | keyof typeof TextDirection;
+    getTextDirection(): TextDirection;
     /**
      * Gets current value of property {@link #getUseEntireWidth useEntireWidth}.
      *
@@ -102481,7 +102991,7 @@ declare module "sap/m/RadioButton" {
      *
      * @returns Value of property `valueState`
      */
-    getValueState(): ValueState | keyof typeof ValueState;
+    getValueState(): ValueState;
     /**
      * Gets current value of property {@link #getWidth width}.
      *
@@ -102519,7 +103029,7 @@ declare module "sap/m/RadioButton" {
      *
      * @returns Value of property `wrappingType`
      */
-    getWrappingType(): WrappingType | keyof typeof WrappingType;
+    getWrappingType(): WrappingType;
     /**
      * Pseudo event for pseudo 'select' event... space, enter, ... without modifiers (Ctrl, Alt or Shift)
      */
@@ -103291,7 +103801,7 @@ declare module "sap/m/RadioButtonGroup" {
      *
      * @returns Value of property `textDirection`
      */
-    getTextDirection(): TextDirection | keyof typeof TextDirection;
+    getTextDirection(): TextDirection;
     /**
      * Gets current value of property {@link #getValueState valueState}.
      *
@@ -103305,7 +103815,7 @@ declare module "sap/m/RadioButtonGroup" {
      *
      * @returns Value of property `valueState`
      */
-    getValueState(): ValueState | keyof typeof ValueState;
+    getValueState(): ValueState;
     /**
      * Gets current value of property {@link #getWidth width}.
      *
@@ -104285,9 +104795,7 @@ declare module "sap/m/RatingIndicator" {
      *
      * @returns Value of property `visualMode`
      */
-    getVisualMode():
-      | RatingIndicatorVisualMode
-      | keyof typeof RatingIndicatorVisualMode;
+    getVisualMode(): RatingIndicatorVisualMode;
     /**
      * Removes all the controls in the association named {@link #getAriaDescribedBy ariaDescribedBy}.
      *
@@ -105299,7 +105807,7 @@ declare module "sap/m/ResponsivePopover" {
      *
      * @returns Value of property `placement`
      */
-    getPlacement(): PlacementType | keyof typeof PlacementType;
+    getPlacement(): PlacementType;
     /**
      * Gets current value of property {@link #getResizable resizable}.
      *
@@ -105378,7 +105886,7 @@ declare module "sap/m/ResponsivePopover" {
      *
      * @returns Value of property `titleAlignment`
      */
-    getTitleAlignment(): TitleAlignment | keyof typeof TitleAlignment;
+    getTitleAlignment(): TitleAlignment;
     /**
      * Gets current value of property {@link #getVerticalScrolling verticalScrolling}.
      *
@@ -106287,7 +106795,7 @@ declare module "sap/m/routing/RouteMatchedHandler" {
    * splitContainer.
    *
    *
-   * @deprecated (since 1.28) - use {@link sap.m.routing.Router} or {@link sap.m.routing.Targets} instead.
+   * @deprecated As of version 1.28. use {@link sap.m.routing.Router} or {@link sap.m.routing.Targets} instead.
    * The functionality of the routematched handler is built in into these two classes, there is no need to
    * create this anymore.
    */
@@ -108132,7 +108640,7 @@ declare module "sap/m/SearchField" {
      * in the current local language (if supported) or in English. Tooltips are not displayed on touch devices.
      *
      * @since 1.16
-     * @deprecated (since 1.110.0) - the concept has been discarded.
+     * @deprecated As of version 1.110.0. the concept has been discarded.
      *
      * @returns Value of property `refreshButtonTooltip`
      */
@@ -108147,8 +108655,8 @@ declare module "sap/m/SearchField" {
      * Default value is `true`.
      *
      * @since 1.20
-     * @deprecated (since 1.38) - This parameter is deprecated and has no effect in run time. The cursor position
-     * of a focused search field is restored after re-rendering automatically.
+     * @deprecated As of version 1.38. This parameter is deprecated and has no effect in run time. The cursor
+     * position of a focused search field is restored after re-rendering automatically.
      *
      * @returns Value of property `selectOnFocus`
      */
@@ -108160,7 +108668,7 @@ declare module "sap/m/SearchField" {
      *
      * Default value is `true`.
      *
-     * @deprecated (since 1.16.0) - This parameter is deprecated. Use "showSearchButton" instead.
+     * @deprecated As of version 1.16.0. This parameter is deprecated. Use "showSearchButton" instead.
      *
      * @returns Value of property `showMagnifier`
      */
@@ -108413,7 +108921,7 @@ declare module "sap/m/SearchField" {
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
      * @since 1.16
-     * @deprecated (since 1.110.0) - the concept has been discarded.
+     * @deprecated As of version 1.110.0. the concept has been discarded.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -108435,8 +108943,8 @@ declare module "sap/m/SearchField" {
      * Default value is `true`.
      *
      * @since 1.20
-     * @deprecated (since 1.38) - This parameter is deprecated and has no effect in run time. The cursor position
-     * of a focused search field is restored after re-rendering automatically.
+     * @deprecated As of version 1.38. This parameter is deprecated and has no effect in run time. The cursor
+     * position of a focused search field is restored after re-rendering automatically.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -108455,7 +108963,7 @@ declare module "sap/m/SearchField" {
      *
      * Default value is `true`.
      *
-     * @deprecated (since 1.16.0) - This parameter is deprecated. Use "showSearchButton" instead.
+     * @deprecated As of version 1.16.0. This parameter is deprecated. Use "showSearchButton" instead.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -108622,7 +109130,7 @@ declare module "sap/m/SearchField" {
     /**
      * Set to `false` to hide the magnifier icon.
      *
-     * @deprecated (since 1.16.0) - This parameter is deprecated. Use "showSearchButton" instead.
+     * @deprecated As of version 1.16.0. This parameter is deprecated. Use "showSearchButton" instead.
      */
     showMagnifier?: boolean | PropertyBindingInfo | `{${string}}`;
 
@@ -108641,7 +109149,7 @@ declare module "sap/m/SearchField" {
      * in the current local language (if supported) or in English. Tooltips are not displayed on touch devices.
      *
      * @since 1.16
-     * @deprecated (since 1.110.0) - the concept has been discarded.
+     * @deprecated As of version 1.110.0. the concept has been discarded.
      */
     refreshButtonTooltip?: string | PropertyBindingInfo;
 
@@ -108668,8 +109176,8 @@ declare module "sap/m/SearchField" {
      * disable text selection by focus.
      *
      * @since 1.20
-     * @deprecated (since 1.38) - This parameter is deprecated and has no effect in run time. The cursor position
-     * of a focused search field is restored after re-rendering automatically.
+     * @deprecated As of version 1.38. This parameter is deprecated and has no effect in run time. The cursor
+     * position of a focused search field is restored after re-rendering automatically.
      */
     selectOnFocus?: boolean | PropertyBindingInfo | `{${string}}`;
 
@@ -108968,7 +109476,7 @@ declare module "sap/m/SegmentedButton" {
     /**
      * Adds some button to the aggregation {@link #getButtons buttons}.
      *
-     * @deprecated (since 1.28.0) - replaced by `items` aggregation
+     * @deprecated As of version 1.28.0. replaced by `items` aggregation
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -108998,7 +109506,7 @@ declare module "sap/m/SegmentedButton" {
      *
      * Fires when the user selects a button, which returns the ID and button object.
      *
-     * @deprecated (since 1.52) - replaced by `selectionChange` event
+     * @deprecated As of version 1.52. replaced by `selectionChange` event
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -109025,7 +109533,7 @@ declare module "sap/m/SegmentedButton" {
      *
      * Fires when the user selects a button, which returns the ID and button object.
      *
-     * @deprecated (since 1.52) - replaced by `selectionChange` event
+     * @deprecated As of version 1.52. replaced by `selectionChange` event
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -109152,7 +109660,7 @@ declare module "sap/m/SegmentedButton" {
     /**
      * Destroys all the buttons in the aggregation {@link #getButtons buttons}.
      *
-     * @deprecated (since 1.28.0) - replaced by `items` aggregation
+     * @deprecated As of version 1.28.0. replaced by `items` aggregation
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -109170,7 +109678,7 @@ declare module "sap/m/SegmentedButton" {
      *
      * The passed function and listener object must match the ones used for event registration.
      *
-     * @deprecated (since 1.52) - replaced by `selectionChange` event
+     * @deprecated As of version 1.52. replaced by `selectionChange` event
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -109207,7 +109715,7 @@ declare module "sap/m/SegmentedButton" {
     /**
      * Fires event {@link #event:select select} to attached listeners.
      *
-     * @deprecated (since 1.52) - replaced by `selectionChange` event
+     * @deprecated As of version 1.52. replaced by `selectionChange` event
      * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * @returns Reference to `this` in order to allow method chaining
@@ -109257,7 +109765,7 @@ declare module "sap/m/SegmentedButton" {
      * of the Button control are evaluated. Setting other properties of the button will have no effect. Alternatively,
      * you can use the createButton method to add buttons.
      *
-     * @deprecated (since 1.28.0) - replaced by `items` aggregation
+     * @deprecated As of version 1.28.0. replaced by `items` aggregation
      */
     getButtons(): Button[];
     /**
@@ -109297,7 +109805,7 @@ declare module "sap/m/SegmentedButton" {
      * ID of the element which is the current target of the association {@link #getSelectedButton selectedButton},
      * or `null`.
      *
-     * @deprecated (since 1.52) - replaced by `selectedItem` association
+     * @deprecated As of version 1.52. replaced by `selectedItem` association
      */
     getSelectedButton(): ID | null;
     /**
@@ -109329,7 +109837,7 @@ declare module "sap/m/SegmentedButton" {
      * Checks for the provided `sap.m.Button` in the aggregation {@link #getButtons buttons}. and returns its
      * index if found or -1 otherwise.
      *
-     * @deprecated (since 1.28.0) - replaced by `items` aggregation
+     * @deprecated As of version 1.28.0. replaced by `items` aggregation
      *
      * @returns The index of the provided control in the aggregation if found, or -1 otherwise
      */
@@ -109356,7 +109864,7 @@ declare module "sap/m/SegmentedButton" {
     /**
      * Inserts a button into the aggregation {@link #getButtons buttons}.
      *
-     * @deprecated (since 1.28.0) - replaced by `items` aggregation
+     * @deprecated As of version 1.28.0. replaced by `items` aggregation
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -109407,7 +109915,7 @@ declare module "sap/m/SegmentedButton" {
      *
      * Additionally, it unregisters them from the hosting UIArea.
      *
-     * @deprecated (since 1.28.0) - replaced by `items` aggregation
+     * @deprecated As of version 1.28.0. replaced by `items` aggregation
      *
      * @returns An array of the removed elements (might be empty)
      */
@@ -109448,7 +109956,7 @@ declare module "sap/m/SegmentedButton" {
     /**
      * Removes a button from the aggregation {@link #getButtons buttons}.
      *
-     * @deprecated (since 1.28.0) - replaced by `items` aggregation
+     * @deprecated As of version 1.28.0. replaced by `items` aggregation
      *
      * @returns The removed button or `null`
      */
@@ -109592,7 +110100,7 @@ declare module "sap/m/SegmentedButton" {
      * of the Button control are evaluated. Setting other properties of the button will have no effect. Alternatively,
      * you can use the createButton method to add buttons.
      *
-     * @deprecated (since 1.28.0) - replaced by `items` aggregation
+     * @deprecated As of version 1.28.0. replaced by `items` aggregation
      */
     buttons?: Button[] | Button | AggregationBindingInfo | `{${string}}`;
 
@@ -109617,7 +110125,7 @@ declare module "sap/m/SegmentedButton" {
      * value (for example, an ID of a button that does not exist) the selection on the SegmentedButton will
      * be removed.
      *
-     * @deprecated (since 1.52) - replaced by `selectedItem` association
+     * @deprecated As of version 1.52. replaced by `selectedItem` association
      */
     selectedButton?: Button | string;
 
@@ -109641,7 +110149,7 @@ declare module "sap/m/SegmentedButton" {
     /**
      * Fires when the user selects a button, which returns the ID and button object.
      *
-     * @deprecated (since 1.52) - replaced by `selectionChange` event
+     * @deprecated As of version 1.52. replaced by `selectionChange` event
      */
     select?: (oEvent: SegmentedButton$SelectEvent) => void;
 
@@ -109656,7 +110164,7 @@ declare module "sap/m/SegmentedButton" {
   /**
    * Parameters of the SegmentedButton#select event.
    *
-   * @deprecated (since 1.52) - replaced by `selectionChange` event
+   * @deprecated As of version 1.52. replaced by `selectionChange` event
    */
   export interface SegmentedButton$SelectEventParameters {
     /**
@@ -109679,7 +110187,7 @@ declare module "sap/m/SegmentedButton" {
   /**
    * Event object of the SegmentedButton#select event.
    *
-   * @deprecated (since 1.52) - replaced by `selectionChange` event
+   * @deprecated As of version 1.52. replaced by `selectionChange` event
    */
   export type SegmentedButton$SelectEvent = Event<
     SegmentedButton$SelectEventParameters,
@@ -110740,7 +111248,7 @@ declare module "sap/m/Select" {
      *
      * @returns Value of property `textAlign`
      */
-    getTextAlign(): TextAlign | keyof typeof TextAlign;
+    getTextAlign(): TextAlign;
     /**
      * Gets current value of property {@link #getTextDirection textDirection}.
      *
@@ -110753,7 +111261,7 @@ declare module "sap/m/Select" {
      *
      * @returns Value of property `textDirection`
      */
-    getTextDirection(): TextDirection | keyof typeof TextDirection;
+    getTextDirection(): TextDirection;
     /**
      * Gets current value of property {@link #getType type}.
      *
@@ -110765,7 +111273,7 @@ declare module "sap/m/Select" {
      *
      * @returns Value of property `type`
      */
-    getType(): SelectType | keyof typeof SelectType;
+    getType(): SelectType;
     /**
      * Gets current value of property {@link #getValueState valueState}.
      *
@@ -110777,7 +111285,7 @@ declare module "sap/m/Select" {
      *
      * @returns Value of property `valueState`
      */
-    getValueState(): ValueState | keyof typeof ValueState;
+    getValueState(): ValueState;
     /**
      * Gets current value of property {@link #getValueStateText valueStateText}.
      *
@@ -110919,6 +111427,13 @@ declare module "sap/m/Select" {
        */
       vItem: int | ID | Item
     ): Item | null;
+    /**
+     * Select next selectable item in the select list
+     *
+     *
+     * @returns item to be selected
+     */
+    selectNextSelectableItem(): Item;
     /**
      * Sets a new value for property {@link #getAutoAdjustWidth autoAdjustWidth}.
      *
@@ -112298,7 +112813,7 @@ declare module "sap/m/SelectDialog" {
      *
      * @returns Value of property `titleAlignment`
      */
-    getTitleAlignment(): TitleAlignment | keyof typeof TitleAlignment;
+    getTitleAlignment(): TitleAlignment;
     /**
      * Forward method to the inner dialog: hasStyleClass
      *
@@ -113257,9 +113772,7 @@ declare module "sap/m/SelectDialogBase" {
      *
      * @returns Value of property `initialFocus`
      */
-    getInitialFocus():
-      | SelectDialogInitialFocus
-      | keyof typeof SelectDialogInitialFocus;
+    getInitialFocus(): SelectDialogInitialFocus;
     /**
      * Sets a new value for property {@link #getInitialFocus initialFocus}.
      *
@@ -114284,9 +114797,7 @@ declare module "sap/m/ViewSettingsDialog" {
      *
      * @returns Value of property `filterSearchOperator`
      */
-    getFilterSearchOperator():
-      | StringFilterOperator
-      | keyof typeof StringFilterOperator;
+    getFilterSearchOperator(): StringFilterOperator;
     /**
      * Gets current value of property {@link #getGroupDescending groupDescending}.
      *
@@ -114337,7 +114848,7 @@ declare module "sap/m/ViewSettingsDialog" {
      *
      * It can be used to create matching sorters and filters to apply the selected settings to the data.
      *
-     * @deprecated (since 1.42) - replaced by `getSelectedFilterCompoundKeys` method
+     * @deprecated As of version 1.42. replaced by `getSelectedFilterCompoundKeys` method
      *
      * @returns An object with item and sub-item keys
      */
@@ -114408,7 +114919,7 @@ declare module "sap/m/ViewSettingsDialog" {
      *
      * @returns Value of property `titleAlignment`
      */
-    getTitleAlignment(): TitleAlignment | keyof typeof TitleAlignment;
+    getTitleAlignment(): TitleAlignment;
     /**
      * Forward method to the inner dialog method: hasStyleClass.
      *
@@ -114807,7 +115318,7 @@ declare module "sap/m/ViewSettingsDialog" {
      * Sets the selected filter object in format {key: boolean}. **Note:** Do not use duplicated item keys with
      * this method.
      *
-     * @deprecated (since 1.42) - replaced by `setSelectedFilterCompoundKeys` method
+     * @deprecated As of version 1.42. replaced by `setSelectedFilterCompoundKeys` method
      *
      * @returns Reference to `this` for method chaining
      */
@@ -117544,9 +118055,7 @@ declare module "sap/m/SelectList" {
      *
      * @returns Value of property `keyboardNavigationMode`
      */
-    getKeyboardNavigationMode():
-      | SelectListKeyboardNavigationMode
-      | keyof typeof SelectListKeyboardNavigationMode;
+    getKeyboardNavigationMode(): SelectListKeyboardNavigationMode;
     /**
      * Gets the enabled items from the aggregation named `items`.
      *
@@ -122685,9 +123194,7 @@ declare module "sap/m/semantic/SemanticPage" {
      *
      * @returns Value of property `backgroundDesign`
      */
-    getBackgroundDesign():
-      | PageBackgroundDesign
-      | keyof typeof PageBackgroundDesign;
+    getBackgroundDesign(): PageBackgroundDesign;
     /**
      * Gets content of aggregation {@link #getContent content}.
      *
@@ -122749,9 +123256,7 @@ declare module "sap/m/semantic/SemanticPage" {
      *
      * @returns Value of property `semanticRuleSet`
      */
-    getSemanticRuleSet():
-      | semantic.SemanticRuleSetType
-      | keyof typeof semantic.SemanticRuleSetType;
+    getSemanticRuleSet(): semantic.SemanticRuleSetType;
     /**
      * Gets current value of property {@link #getShowFooter showFooter}.
      *
@@ -122810,7 +123315,7 @@ declare module "sap/m/semantic/SemanticPage" {
      *
      * @returns Value of property `titleLevel`
      */
-    getTitleLevel(): TitleLevel | keyof typeof TitleLevel;
+    getTitleLevel(): TitleLevel;
     /**
      * Checks for the provided `sap.ui.core.Control` in the aggregation {@link #getContent content}. and returns
      * its index if found or -1 otherwise.
@@ -124771,7 +125276,7 @@ declare module "sap/m/Shell" {
      *
      * @returns Value of property `titleLevel`
      */
-    getTitleLevel(): TitleLevel | keyof typeof TitleLevel;
+    getTitleLevel(): TitleLevel;
     /**
      * Sets the aggregated {@link #getApp app}.
      *
@@ -125122,7 +125627,7 @@ declare module "sap/m/SinglePlanningCalendar" {
 
   import Event from "sap/ui/base/Event";
 
-  import CalendarWeekNumbering from "sap/ui/core/date/CalendarWeekNumbering";
+  import CalendarWeekNumbering from "sap/base/i18n/date/CalendarWeekNumbering";
 
   import {
     SinglePlanningCalendarSelectionMode,
@@ -126325,9 +126830,7 @@ declare module "sap/m/SinglePlanningCalendar" {
      *
      * @returns Value of property `dateSelectionMode`
      */
-    getDateSelectionMode():
-      | SinglePlanningCalendarSelectionMode
-      | keyof typeof SinglePlanningCalendarSelectionMode;
+    getDateSelectionMode(): SinglePlanningCalendarSelectionMode;
     /**
      * Gets current value of property {@link #getEnableAppointmentsCreate enableAppointmentsCreate}.
      *
@@ -126411,6 +126914,14 @@ declare module "sap/m/SinglePlanningCalendar" {
      * @returns Value of property `endHour`
      */
     getEndHour(): int;
+    /**
+     * Finds the start and end dates in the visible range.
+     *
+     * @since 1.133
+     *
+     * @returns returns an object that stores both the start and end date within the currently visible range.
+     */
+    getFirstAndLastVisibleDates(): Object;
     /**
      * Gets current value of property {@link #getFirstDayOfWeek firstDayOfWeek}.
      *
@@ -126568,9 +127079,7 @@ declare module "sap/m/SinglePlanningCalendar" {
      *
      * @returns Value of property `stickyMode`
      */
-    getStickyMode():
-      | PlanningCalendarStickyMode
-      | keyof typeof PlanningCalendarStickyMode;
+    getStickyMode(): PlanningCalendarStickyMode;
     /**
      * Gets current value of property {@link #getTitle title}.
      *
@@ -126937,7 +127446,9 @@ declare module "sap/m/SinglePlanningCalendar" {
       /**
        * New value for property `calendarWeekNumbering`
        */
-      sCalendarWeekNumbering?: CalendarWeekNumbering
+      sCalendarWeekNumbering?:
+        | CalendarWeekNumbering
+        | keyof typeof CalendarWeekNumbering
     ): this;
     /**
      * Sets a new value for property {@link #getDateSelectionMode dateSelectionMode}.
@@ -127375,7 +127886,7 @@ declare module "sap/m/SinglePlanningCalendar" {
      * @since 1.110.0
      */
     calendarWeekNumbering?:
-      | CalendarWeekNumbering
+      | (CalendarWeekNumbering | keyof typeof CalendarWeekNumbering)
       | PropertyBindingInfo
       | `{${string}}`;
 
@@ -128021,7 +128532,7 @@ declare module "sap/m/SinglePlanningCalendarView" {
 
   import UI5Date from "sap/ui/core/date/UI5Date";
 
-  import CalendarWeekNumbering from "sap/ui/core/date/CalendarWeekNumbering";
+  import CalendarWeekNumbering from "sap/base/i18n/date/CalendarWeekNumbering";
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
@@ -128187,7 +128698,9 @@ declare module "sap/m/SinglePlanningCalendarView" {
       /**
        * New value for property `calendarWeekNumbering`
        */
-      sCalendarWeekNumbering?: CalendarWeekNumbering
+      sCalendarWeekNumbering?:
+        | CalendarWeekNumbering
+        | keyof typeof CalendarWeekNumbering
     ): this;
     /**
      * Sets a new value for property {@link #getFirstDayOfWeek firstDayOfWeek}.
@@ -128278,7 +128791,7 @@ declare module "sap/m/SinglePlanningCalendarView" {
      * @since 1.110.0
      */
     calendarWeekNumbering?:
-      | CalendarWeekNumbering
+      | (CalendarWeekNumbering | keyof typeof CalendarWeekNumbering)
       | PropertyBindingInfo
       | `{${string}}`;
   }
@@ -129927,7 +130440,7 @@ declare module "sap/m/SlideTile" {
      *
      * @returns Value of property `scope`
      */
-    getScope(): GenericTileScope | keyof typeof GenericTileScope;
+    getScope(): GenericTileScope;
     /**
      * Gets current value of property {@link #getSizeBehavior sizeBehavior}.
      *
@@ -129941,7 +130454,7 @@ declare module "sap/m/SlideTile" {
      *
      * @returns Value of property `sizeBehavior`
      */
-    getSizeBehavior(): TileSizeBehavior | keyof typeof TileSizeBehavior;
+    getSizeBehavior(): TileSizeBehavior;
     /**
      * Gets content of aggregation {@link #getTiles tiles}.
      *
@@ -130335,7 +130848,7 @@ declare module "sap/m/SplitApp" {
      *
      * Fires when orientation (portrait/landscape) is changed.
      *
-     * @deprecated (since 1.87) - use {@link sap.ui.Device.orientation.attachHandler} instead.
+     * @deprecated As of version 1.87. use {@link sap.ui.Device.orientation.attachHandler} instead.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -130363,7 +130876,7 @@ declare module "sap/m/SplitApp" {
      *
      * Fires when orientation (portrait/landscape) is changed.
      *
-     * @deprecated (since 1.87) - use {@link sap.ui.Device.orientation.attachHandler} instead.
+     * @deprecated As of version 1.87. use {@link sap.ui.Device.orientation.attachHandler} instead.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -130383,7 +130896,7 @@ declare module "sap/m/SplitApp" {
      *
      * The passed function and listener object must match the ones used for event registration.
      *
-     * @deprecated (since 1.87) - use {@link sap.ui.Device.orientation.attachHandler} instead.
+     * @deprecated As of version 1.87. use {@link sap.ui.Device.orientation.attachHandler} instead.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -130400,7 +130913,7 @@ declare module "sap/m/SplitApp" {
     /**
      * Fires event {@link #event:orientationChange orientationChange} to attached listeners.
      *
-     * @deprecated (since 1.87) - use {@link sap.ui.Device.orientation.attachHandler} instead.
+     * @deprecated As of version 1.87. use {@link sap.ui.Device.orientation.attachHandler} instead.
      * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * @returns Reference to `this` in order to allow method chaining
@@ -130506,7 +131019,7 @@ declare module "sap/m/SplitApp" {
     /**
      * Fires when orientation (portrait/landscape) is changed.
      *
-     * @deprecated (since 1.87) - use {@link sap.ui.Device.orientation.attachHandler} instead.
+     * @deprecated As of version 1.87. use {@link sap.ui.Device.orientation.attachHandler} instead.
      */
     orientationChange?: (oEvent: SplitApp$OrientationChangeEvent) => void;
   }
@@ -130514,7 +131027,7 @@ declare module "sap/m/SplitApp" {
   /**
    * Parameters of the SplitApp#orientationChange event.
    *
-   * @deprecated (since 1.87) - use {@link sap.ui.Device.orientation.attachHandler} instead.
+   * @deprecated As of version 1.87. use {@link sap.ui.Device.orientation.attachHandler} instead.
    */
   export interface SplitApp$OrientationChangeEventParameters {
     /**
@@ -130526,7 +131039,7 @@ declare module "sap/m/SplitApp" {
   /**
    * Event object of the SplitApp#orientationChange event.
    *
-   * @deprecated (since 1.87) - use {@link sap.ui.Device.orientation.attachHandler} instead.
+   * @deprecated As of version 1.87. use {@link sap.ui.Device.orientation.attachHandler} instead.
    */
   export type SplitApp$OrientationChangeEvent = Event<
     SplitApp$OrientationChangeEventParameters,
@@ -131818,7 +132331,7 @@ declare module "sap/m/SplitContainer" {
      *
      * @returns Value of property `mode`
      */
-    getMode(): SplitAppMode | keyof typeof SplitAppMode;
+    getMode(): SplitAppMode;
     /**
      * Returns the page with the given ID from either master area, or detail area depending on the master parameter
      * (if there's no page that has the given ID, null is returned).
@@ -133042,7 +133555,7 @@ declare module "sap/m/StandardListItem" {
      *
      * @returns Value of property `infoState`
      */
-    getInfoState(): ValueState | keyof typeof ValueState;
+    getInfoState(): ValueState;
     /**
      * Gets current value of property {@link #getInfoStateInverted infoStateInverted}.
      *
@@ -133069,7 +133582,7 @@ declare module "sap/m/StandardListItem" {
      *
      * @returns Value of property `infoTextDirection`
      */
-    getInfoTextDirection(): TextDirection | keyof typeof TextDirection;
+    getInfoTextDirection(): TextDirection;
     /**
      * Gets current value of property {@link #getTitle title}.
      *
@@ -133091,7 +133604,7 @@ declare module "sap/m/StandardListItem" {
      *
      * @returns Value of property `titleTextDirection`
      */
-    getTitleTextDirection(): TextDirection | keyof typeof TextDirection;
+    getTitleTextDirection(): TextDirection;
     /**
      * Gets current value of property {@link #getWrapCharLimit wrapCharLimit}.
      *
@@ -133573,7 +134086,7 @@ declare module "sap/m/StandardTile" {
    * The StandardTile control is displayed in the tile container.
    *
    * @since 1.12
-   * @deprecated (since 1.50) - replaced by {@link sap.m.GenericTile}
+   * @deprecated As of version 1.50. replaced by {@link sap.m.GenericTile}
    */
   export default class StandardTile extends Tile {
     /**
@@ -133703,7 +134216,7 @@ declare module "sap/m/StandardTile" {
      *
      * @returns Value of property `infoState`
      */
-    getInfoState(): ValueState | keyof typeof ValueState;
+    getInfoState(): ValueState;
     /**
      * Gets current value of property {@link #getNumber number}.
      *
@@ -133741,7 +134254,7 @@ declare module "sap/m/StandardTile" {
      *
      * @returns Value of property `type`
      */
-    getType(): StandardTileType | keyof typeof StandardTileType;
+    getType(): StandardTileType;
     /**
      * Removes all the controls in the association named {@link #getAriaDescribedBy ariaDescribedBy}.
      *
@@ -133918,7 +134431,7 @@ declare module "sap/m/StandardTile" {
   /**
    * Describes the settings that can be provided to the StandardTile constructor.
    *
-   * @deprecated (since 1.50) - replaced by {@link sap.m.GenericTile}
+   * @deprecated As of version 1.50. replaced by {@link sap.m.GenericTile}
    */
   export interface $StandardTileSettings extends $TileSettings {
     /**
@@ -134566,7 +135079,7 @@ declare module "sap/m/StepInput" {
      *
      * @returns Value of property `stepMode`
      */
-    getStepMode(): StepInputStepModeType | keyof typeof StepInputStepModeType;
+    getStepMode(): StepInputStepModeType;
     /**
      * Gets current value of property {@link #getTextAlign textAlign}.
      *
@@ -134578,7 +135091,7 @@ declare module "sap/m/StepInput" {
      *
      * @returns Value of property `textAlign`
      */
-    getTextAlign(): TextAlign | keyof typeof TextAlign;
+    getTextAlign(): TextAlign;
     /**
      * Gets current value of property {@link #getValidationMode validationMode}.
      *
@@ -134590,9 +135103,7 @@ declare module "sap/m/StepInput" {
      *
      * @returns Value of property `validationMode`
      */
-    getValidationMode():
-      | StepInputValidationMode
-      | keyof typeof StepInputValidationMode;
+    getValidationMode(): StepInputValidationMode;
     /**
      * Gets current value of property {@link #getValue value}.
      *
@@ -134615,7 +135126,7 @@ declare module "sap/m/StepInput" {
      *
      * @returns Value of property `valueState`
      */
-    getValueState(): ValueState | keyof typeof ValueState;
+    getValueState(): ValueState;
     /**
      * Gets current value of property {@link #getValueStateText valueStateText}.
      *
@@ -135631,7 +136142,7 @@ declare module "sap/m/Switch" {
      *
      * @returns Value of property `type`
      */
-    getType(): SwitchType | keyof typeof SwitchType;
+    getType(): SwitchType;
     /**
      * Removes all the controls in the association named {@link #getAriaLabelledBy ariaLabelledBy}.
      *
@@ -136255,9 +136766,7 @@ declare module "sap/m/TabContainer" {
      *
      * @returns Value of property `backgroundDesign`
      */
-    getBackgroundDesign():
-      | PageBackgroundDesign
-      | keyof typeof PageBackgroundDesign;
+    getBackgroundDesign(): PageBackgroundDesign;
     /**
      * Gets content of aggregation {@link #getItems items}.
      *
@@ -137386,7 +137895,7 @@ declare module "sap/m/Table" {
      *
      * @returns Value of property `backgroundDesign`
      */
-    getBackgroundDesign(): BackgroundDesign | keyof typeof BackgroundDesign;
+    getBackgroundDesign(): BackgroundDesign;
     /**
      * Getter for aggregation columns.
      *
@@ -137481,7 +137990,7 @@ declare module "sap/m/Table" {
      *
      * @returns Value of property `hiddenInPopin`
      */
-    getHiddenInPopin(): Array<Priority | keyof typeof Priority>;
+    getHiddenInPopin(): Priority[];
     /**
      * Gets current value of property {@link #getPopinLayout popinLayout}.
      *
@@ -137494,7 +138003,7 @@ declare module "sap/m/Table" {
      *
      * @returns Value of property `popinLayout`
      */
-    getPopinLayout(): PopinLayout | keyof typeof PopinLayout;
+    getPopinLayout(): PopinLayout;
     /**
      * Gets current value of property {@link #getShowOverlay showOverlay}.
      *
@@ -138408,6 +138917,7 @@ declare module "sap/m/table/columnmenu/Item" {
    * control- and application-specific menu items.
    *
    * @since 1.110
+   * @deprecated As of version 1.132. the concept has been discarded.
    */
   export default class Item extends ItemBase {
     /**
@@ -138906,6 +139416,8 @@ declare module "sap/m/table/columnmenu/Item" {
   }
   /**
    * Describes the settings that can be provided to the Item constructor.
+   *
+   * @deprecated As of version 1.132. the concept has been discarded.
    */
   export interface $ItemSettings extends $ItemBaseSettings {
     /**
@@ -139185,11 +139697,16 @@ declare module "sap/m/table/columnmenu/Menu" {
 
   import QuickActionBase from "sap/m/table/columnmenu/QuickActionBase";
 
+  import Event from "sap/ui/base/Event";
+
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
   import Control from "sap/ui/core/Control";
 
-  import { AggregationBindingInfo } from "sap/ui/base/ManagedObject";
+  import {
+    PropertyBindingInfo,
+    AggregationBindingInfo,
+  } from "sap/ui/base/ManagedObject";
 
   /**
    * The `Menu` control is a popover, intended to be used by a table. It serves as an entry point for the
@@ -139292,6 +139809,55 @@ declare module "sap/m/table/columnmenu/Menu" {
       oQuickAction: QuickActionBase
     ): this;
     /**
+     * Attaches event handler `fnFunction` to the {@link #event:tableSettingsPressed tableSettingsPressed} event
+     * of this `sap.m.table.columnmenu.Menu`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.table.columnmenu.Menu` itself.
+     *
+     * Fires when the table settings button is pressed.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachTableSettingsPressed(
+      /**
+       * An application-specific payload object that will be passed to the event handler along with the event
+       * object when firing the event
+       */
+      oData: object,
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.table.columnmenu.Menu` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:tableSettingsPressed tableSettingsPressed} event
+     * of this `sap.m.table.columnmenu.Menu`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.table.columnmenu.Menu` itself.
+     *
+     * Fires when the table settings button is pressed.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachTableSettingsPressed(
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.table.columnmenu.Menu` itself
+       */
+      oListener?: object
+    ): this;
+    /**
      * Destroys all the items in the aggregation {@link #getItems items}.
      *
      *
@@ -139306,6 +139872,38 @@ declare module "sap/m/table/columnmenu/Menu" {
      */
     destroyQuickActions(): this;
     /**
+     * Detaches event handler `fnFunction` from the {@link #event:tableSettingsPressed tableSettingsPressed }
+     * event of this `sap.m.table.columnmenu.Menu`.
+     *
+     * The passed function and listener object must match the ones used for event registration.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    detachTableSettingsPressed(
+      /**
+       * The function to be called, when the event occurs
+       */
+      fnFunction: (p1: Event) => void,
+      /**
+       * Context object on which the given function had to be called
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Fires event {@link #event:tableSettingsPressed tableSettingsPressed} to attached listeners.
+     *
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    fireTableSettingsPressed(
+      /**
+       * Parameters to pass along with the event
+       */
+      mParameters?: object
+    ): this;
+    /**
      * Gets content of aggregation {@link #getItems items}.
      *
      * Defines the items of the column menu.
@@ -139317,6 +139915,17 @@ declare module "sap/m/table/columnmenu/Menu" {
      * Defines the quick actions of the column menu.
      */
     getQuickActions(): QuickActionBase[];
+    /**
+     * Gets current value of property {@link #getShowTableSettingsButton showTableSettingsButton}.
+     *
+     * Specifies whether the table settings button is visible.
+     *
+     * Default value is `false`.
+     *
+     *
+     * @returns Value of property `showTableSettingsButton`
+     */
+    getShowTableSettingsButton(): boolean;
     /**
      * Checks for the provided `sap.m.table.columnmenu.ItemBase` in the aggregation {@link #getItems items}.
      * and returns its index if found or -1 otherwise.
@@ -139434,11 +140043,34 @@ declare module "sap/m/table/columnmenu/Menu" {
        */
       vQuickAction: int | string | QuickActionBase
     ): QuickActionBase | null;
+    /**
+     * Sets a new value for property {@link #getShowTableSettingsButton showTableSettingsButton}.
+     *
+     * Specifies whether the table settings button is visible.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `false`.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setShowTableSettingsButton(
+      /**
+       * New value for property `showTableSettingsButton`
+       */
+      bShowTableSettingsButton?: boolean
+    ): this;
   }
   /**
    * Describes the settings that can be provided to the Menu constructor.
    */
   export interface $MenuSettings extends $MenuBaseSettings {
+    /**
+     * Specifies whether the table settings button is visible.
+     */
+    showTableSettingsButton?: boolean | PropertyBindingInfo | `{${string}}`;
+
     /**
      * Defines the quick actions of the column menu.
      */
@@ -139452,7 +140084,25 @@ declare module "sap/m/table/columnmenu/Menu" {
      * Defines the items of the column menu.
      */
     items?: ItemBase[] | ItemBase | AggregationBindingInfo | `{${string}}`;
+
+    /**
+     * Fires when the table settings button is pressed.
+     */
+    tableSettingsPressed?: (oEvent: Event) => void;
   }
+
+  /**
+   * Parameters of the Menu#tableSettingsPressed event.
+   */
+  export interface Menu$TableSettingsPressedEventParameters {}
+
+  /**
+   * Event object of the Menu#tableSettingsPressed event.
+   */
+  export type Menu$TableSettingsPressedEvent = Event<
+    Menu$TableSettingsPressedEventParameters,
+    Menu
+  >;
 }
 
 declare module "sap/m/table/columnmenu/MenuBase" {
@@ -139708,7 +140358,7 @@ declare module "sap/m/table/columnmenu/MenuBase" {
      *
      * @returns `sap.ui.core.aria.HasPopup` type of the menu
      */
-    getAriaHasPopupType(): aria.HasPopup | keyof typeof aria.HasPopup;
+    getAriaHasPopupType(): aria.HasPopup;
     /**
      * Determines whether the menu is open.
      *
@@ -139889,26 +140539,31 @@ declare module "sap/m/table/columnmenu/QuickAction" {
      *
      * @returns Value of property `category`
      */
-    getCategory():
-      | table.columnmenu.Category
-      | keyof typeof table.columnmenu.Category;
+    getCategory(): table.columnmenu.Category;
     /**
      * Gets content of aggregation {@link #getContent content}.
      *
      * Defines the content that is shown for the quick action.
      *
-     * **Notes:**
-     * 	 - Adding additional content to the quick action or altering its layout will only take effect once the
-     *     popover has been closed and reopened again.
-     * 	 - The layout of the content of `QuickAction` can be altered by providing {@link sap.ui.layout.GridData }
-     *     for each `layoutData` aggregation of each content control. In size S, content controls can take up to
-     *     12 columns, while in sizes M and bigger, content controls can take up to 8 columns of space.
-     * 	 - If there are more than 2 controls inside a quick action, they will be shown underneath each other
-     *     if the `ColumnMenu` is in size S.
-     * 	 - By default, the content controls of `QuickAction` will take up the same amount of space and will
-     *     have the same size.
+     * **Note:**Adding content to the quick action, altering its layout or visibility will only take effect
+     * once the popover has been closed and reopened again.
+     *
+     * The expected content are single controls that implement the `sap.ui.core.IFormContent` interface. The
+     * use case with more complex content and layouts that use the `sap.ui.layout.GridData` is deprecated as
+     * of version 1.132.
      */
     getContent(): Control[];
+    /**
+     * Gets current value of property {@link #getContentSize contentSize}.
+     *
+     * Determines how much space is allocated for the content.
+     *
+     * Default value is `"L"`.
+     *
+     *
+     * @returns Value of property `contentSize`
+     */
+    getContentSize(): table.columnmenu.QuickActionContentSize;
     /**
      * Gets current value of property {@link #getLabel label}.
      *
@@ -139993,6 +140648,26 @@ declare module "sap/m/table/columnmenu/QuickAction" {
         | keyof typeof table.columnmenu.Category
     ): this;
     /**
+     * Sets a new value for property {@link #getContentSize contentSize}.
+     *
+     * Determines how much space is allocated for the content.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `"L"`.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setContentSize(
+      /**
+       * New value for property `contentSize`
+       */
+      sContentSize?:
+        | table.columnmenu.QuickActionContentSize
+        | keyof typeof table.columnmenu.QuickActionContentSize
+    ): this;
+    /**
      * Sets a new value for property {@link #getLabel label}.
      *
      * Defines the text for the label.
@@ -140029,18 +140704,25 @@ declare module "sap/m/table/columnmenu/QuickAction" {
       | `{${string}}`;
 
     /**
+     * Determines how much space is allocated for the content.
+     */
+    contentSize?:
+      | (
+          | table.columnmenu.QuickActionContentSize
+          | keyof typeof table.columnmenu.QuickActionContentSize
+        )
+      | PropertyBindingInfo
+      | `{${string}}`;
+
+    /**
      * Defines the content that is shown for the quick action.
      *
-     * **Notes:**
-     * 	 - Adding additional content to the quick action or altering its layout will only take effect once the
-     *     popover has been closed and reopened again.
-     * 	 - The layout of the content of `QuickAction` can be altered by providing {@link sap.ui.layout.GridData }
-     *     for each `layoutData` aggregation of each content control. In size S, content controls can take up to
-     *     12 columns, while in sizes M and bigger, content controls can take up to 8 columns of space.
-     * 	 - If there are more than 2 controls inside a quick action, they will be shown underneath each other
-     *     if the `ColumnMenu` is in size S.
-     * 	 - By default, the content controls of `QuickAction` will take up the same amount of space and will
-     *     have the same size.
+     * **Note:**Adding content to the quick action, altering its layout or visibility will only take effect
+     * once the popover has been closed and reopened again.
+     *
+     * The expected content are single controls that implement the `sap.ui.core.IFormContent` interface. The
+     * use case with more complex content and layouts that use the `sap.ui.layout.GridData` is deprecated as
+     * of version 1.132.
      */
     content?: Control[] | Control | AggregationBindingInfo | `{${string}}`;
   }
@@ -140278,17 +140960,6 @@ declare module "sap/m/table/columnmenu/QuickActionItem" {
        */
       sLabel?: string
     ): this;
-    /**
-     * Calls _updateContent method on QuickActionItem parent object. Can be {@link sap.m.table.columnmenu.QuickGroup#_updateContent }
-     * or {@link sap.m.table.columnmenu.QuickTotal#_updateContent}. This is needed to trigger a re-rendering
-     * of the `ToggleButton` enhanced by a call of its `setText` method.
-     *
-     * @since 1.122
-     * @ui5-protected Do not call from applications (only from related classes in the framework)
-     *
-     * @returns this
-     */
-    updateContent(): QuickActionItem;
   }
   /**
    * Describes the settings that can be provided to the QuickActionItem constructor.
@@ -141083,7 +141754,7 @@ declare module "sap/m/table/columnmenu/QuickSortItem" {
      *
      * @returns Value of property `sortOrder`
      */
-    getSortOrder(): SortOrder | keyof typeof SortOrder;
+    getSortOrder(): SortOrder;
     /**
      * Sets a new value for property {@link #getSortOrder sortOrder}.
      *
@@ -141603,7 +142274,8 @@ declare module "sap/m/TablePersoController" {
   /**
    * Table Personalization Controller
    *
-   * @deprecated (since 1.115) - Please use the {@link sap.m.p13n.Engine Engine} for personalization instead.
+   * @deprecated As of version 1.115. Please use the {@link sap.m.p13n.Engine Engine} for personalization
+   * instead.
    */
   export default class TablePersoController extends ManagedObject {
     /**
@@ -141869,7 +142541,7 @@ declare module "sap/m/TablePersoController" {
      *
      * @returns Value of property `resetAllMode`
      */
-    getResetAllMode(): ResetAllMode | keyof typeof ResetAllMode;
+    getResetAllMode(): ResetAllMode;
     /**
      * Gets current value of property {@link #getShowResetAll showResetAll}.
      *
@@ -142083,7 +142755,8 @@ declare module "sap/m/TablePersoController" {
   /**
    * Describes the settings that can be provided to the TablePersoController constructor.
    *
-   * @deprecated (since 1.115) - Please use the {@link sap.m.p13n.Engine Engine} for personalization instead.
+   * @deprecated As of version 1.115. Please use the {@link sap.m.p13n.Engine Engine} for personalization
+   * instead.
    */
   export interface $TablePersoControllerSettings
     extends $ManagedObjectSettings {
@@ -142164,7 +142837,7 @@ declare module "sap/m/TablePersoDialog" {
   /**
    * Table Personalization Dialog
    *
-   * @deprecated (since 1.115) - Please use the {@link sap.m.p13n.Popup Popup} for personalization instead.
+   * @deprecated As of version 1.115. Please use the {@link sap.m.p13n.Popup Popup} for personalization instead.
    */
   export default class TablePersoDialog extends ManagedObject {
     /**
@@ -142335,7 +143008,7 @@ declare module "sap/m/TablePersoDialog" {
     /**
      * Destroys the persoService in the aggregation {@link #getPersoService persoService}.
      *
-     * @deprecated (since 1.30.1) - This aggregate is no longer used. It collided with the TablePersoController's
+     * @deprecated As of version 1.30.1. This aggregate is no longer used. It collided with the TablePersoController's
      * persoService reference
      *
      * @returns Reference to `this` in order to allow method chaining
@@ -142455,7 +143128,7 @@ declare module "sap/m/TablePersoDialog" {
      *
      * Refers to the service for reading and writing the personalization.
      *
-     * @deprecated (since 1.30.1) - This aggregate is no longer used. It collided with the TablePersoController's
+     * @deprecated As of version 1.30.1. This aggregate is no longer used. It collided with the TablePersoController's
      * persoService reference
      */
     getPersoService(): Object;
@@ -142592,7 +143265,7 @@ declare module "sap/m/TablePersoDialog" {
     /**
      * Sets the aggregated {@link #getPersoService persoService}.
      *
-     * @deprecated (since 1.30.1) - This aggregate is no longer used. It collided with the TablePersoController's
+     * @deprecated As of version 1.30.1. This aggregate is no longer used. It collided with the TablePersoController's
      * persoService reference
      *
      * @returns Reference to `this` in order to allow method chaining
@@ -142631,7 +143304,7 @@ declare module "sap/m/TablePersoDialog" {
   /**
    * Describes the settings that can be provided to the TablePersoDialog constructor.
    *
-   * @deprecated (since 1.115) - Please use the {@link sap.m.p13n.Popup Popup} for personalization instead.
+   * @deprecated As of version 1.115. Please use the {@link sap.m.p13n.Popup Popup} for personalization instead.
    */
   export interface $TablePersoDialogSettings extends $ManagedObjectSettings {
     contentWidth?: CSSSize | PropertyBindingInfo | `{${string}}`;
@@ -142653,7 +143326,7 @@ declare module "sap/m/TablePersoDialog" {
     /**
      * Refers to the service for reading and writing the personalization.
      *
-     * @deprecated (since 1.30.1) - This aggregate is no longer used. It collided with the TablePersoController's
+     * @deprecated As of version 1.30.1. This aggregate is no longer used. It collided with the TablePersoController's
      * persoService reference
      */
     persoService?: Object;
@@ -142708,7 +143381,7 @@ declare module "sap/m/TablePersoProvider" {
   /**
    * Table Personalization Provider
    *
-   * @deprecated (since 1.115) - replaced by {@link sap.m.p13n.Engine}
+   * @deprecated As of version 1.115. replaced by {@link sap.m.p13n.Engine}
    */
   export default abstract class TablePersoProvider extends ManagedObject {
     /**
@@ -142832,7 +143505,7 @@ declare module "sap/m/TablePersoProvider" {
   /**
    * Describes the settings that can be provided to the TablePersoProvider constructor.
    *
-   * @deprecated (since 1.115) - replaced by {@link sap.m.p13n.Engine}
+   * @deprecated As of version 1.115. replaced by {@link sap.m.p13n.Engine}
    */
   export interface $TablePersoProviderSettings extends $ManagedObjectSettings {}
 }
@@ -143561,7 +144234,7 @@ declare module "sap/m/TableSelectDialog" {
      *
      * @returns Value of property `titleAlignment`
      */
-    getTitleAlignment(): TitleAlignment | keyof typeof TitleAlignment;
+    getTitleAlignment(): TitleAlignment;
     /**
      * Transfers method to the inner dialog: hasStyleClass
      *
@@ -144332,7 +145005,7 @@ declare module "sap/m/Text" {
      * Default value is true.
      *
      * @since 1.22
-     * @deprecated (since 1.121) - Native line clamp is now available in all supported browsers.
+     * @deprecated As of version 1.121. Native line clamp is now available in all supported browsers.
      * @ui5-protected DO NOT USE IN APPLICATIONS (only for related classes in the framework)
      */
     cacheLineHeight: boolean;
@@ -144343,7 +145016,7 @@ declare module "sap/m/Text" {
      * Can be overwritten with 3dots(...) if fonts do not support this UTF-8 character.
      *
      * @since 1.13.2
-     * @deprecated (since 1.121) - Native line clamp is now available in all supported browsers.
+     * @deprecated As of version 1.121. Native line clamp is now available in all supported browsers.
      * @ui5-protected DO NOT USE IN APPLICATIONS (only for related classes in the framework)
      */
     ellipsis: string;
@@ -144352,7 +145025,7 @@ declare module "sap/m/Text" {
      * Defines whether browser supports native line clamp or not
      *
      * @since 1.13.2
-     * @deprecated (since 1.121) - Native line clamp is now available in all supported browsers.
+     * @deprecated As of version 1.121. Native line clamp is now available in all supported browsers.
      * @ui5-protected DO NOT USE IN APPLICATIONS (only for related classes in the framework)
      */
     static hasNativeLineClamp: undefined;
@@ -144366,7 +145039,7 @@ declare module "sap/m/Text" {
      * and can also vary within a given face.
      *
      * @since 1.22
-     * @deprecated (since 1.121)
+     * @deprecated As of version 1.121.
      * @ui5-protected DO NOT USE IN APPLICATIONS (only for related classes in the framework)
      */
     normalLineHeight: int;
@@ -144407,8 +145080,8 @@ declare module "sap/m/Text" {
      * of the first child if it exists.
      *
      * @since 1.30.3
-     * @deprecated (since 1.121) - Since native line clamp is now available in all supported browsers and the
-     * renderer uses `apiVersion: 2`, this method is no longer needed.
+     * @deprecated As of version 1.121. Since native line clamp is now available in all supported browsers and
+     * the renderer uses `apiVersion: 2`, this method is no longer needed.
      * @ui5-protected Do not call from applications (only from related classes in the framework)
      */
     static setNodeValue(
@@ -144442,7 +145115,7 @@ declare module "sap/m/Text" {
      * In RTL mode native line clamp feature is not supported.
      *
      * @since 1.20
-     * @deprecated (since 1.121) - Native line clamp is now available in all supported browsers.
+     * @deprecated As of version 1.121. Native line clamp is now available in all supported browsers.
      * @ui5-protected Do not call from applications (only from related classes in the framework)
      */
     canUseNativeLineClamp(): boolean;
@@ -144450,7 +145123,7 @@ declare module "sap/m/Text" {
      * Sets the max height to support `maxLines` property.
      *
      * @since 1.22
-     * @deprecated (since 1.121) - Native line clamp is now available in all supported browsers.
+     * @deprecated As of version 1.121. Native line clamp is now available in all supported browsers.
      * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * @returns Calculated max height value.
@@ -144466,7 +145139,7 @@ declare module "sap/m/Text" {
      * be used for better performance.
      *
      * @since 1.20
-     * @deprecated (since 1.121) - Native line clamp is now available in all supported browsers.
+     * @deprecated As of version 1.121. Native line clamp is now available in all supported browsers.
      * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * @returns Returns found ellipsis position or `undefined`.
@@ -144500,7 +145173,7 @@ declare module "sap/m/Text" {
      * height!
      *
      * @since 1.22
-     * @deprecated (since 1.121) - Native line clamp is now available in all supported browsers.
+     * @deprecated As of version 1.121. Native line clamp is now available in all supported browsers.
      * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * @returns The clamp height of the text.
@@ -144522,16 +145195,14 @@ declare module "sap/m/Text" {
      *
      * @returns Value of property `emptyIndicatorMode`
      */
-    getEmptyIndicatorMode():
-      | EmptyIndicatorMode
-      | keyof typeof EmptyIndicatorMode;
+    getEmptyIndicatorMode(): EmptyIndicatorMode;
     /**
      * Caches and returns the computed line height of the text.
      * See:
      * 	sap.m.Text#cacheLineHeight
      *
      * @since 1.22
-     * @deprecated (since 1.121) - Native line clamp is now available in all supported browsers.
+     * @deprecated As of version 1.121. Native line clamp is now available in all supported browsers.
      * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * @returns returns calculated line height
@@ -144588,7 +145259,7 @@ declare module "sap/m/Text" {
      *
      * @returns Value of property `textAlign`
      */
-    getTextAlign(): TextAlign | keyof typeof TextAlign;
+    getTextAlign(): TextAlign;
     /**
      * Gets current value of property {@link #getTextDirection textDirection}.
      *
@@ -144600,7 +145271,7 @@ declare module "sap/m/Text" {
      *
      * @returns Value of property `textDirection`
      */
-    getTextDirection(): TextDirection | keyof typeof TextDirection;
+    getTextDirection(): TextDirection;
     /**
      * Returns the text node container's DOM reference. This can be different from `getDomRef` when inner wrapper
      * is needed.
@@ -144645,7 +145316,7 @@ declare module "sap/m/Text" {
      *
      * @returns Value of property `wrappingType`
      */
-    getWrappingType(): WrappingType | keyof typeof WrappingType;
+    getWrappingType(): WrappingType;
     /**
      * Returns if the control can be bound to a label
      *
@@ -145208,7 +145879,7 @@ declare module "sap/m/TextArea" {
      *
      * @returns Value of property `wrapping`
      */
-    getWrapping(): Wrapping | keyof typeof Wrapping;
+    getWrapping(): Wrapping;
     /**
      * Sets a new value for property {@link #getCols cols}.
      *
@@ -145493,7 +146164,7 @@ declare module "sap/m/Tile" {
    * method in the renderer, implement your content HTML in the _renderContent method of the specialized tile.
    *
    * @since 1.12
-   * @deprecated (since 1.50) - replaced by {@link sap.m.GenericTile}
+   * @deprecated As of version 1.50. replaced by {@link sap.m.GenericTile}
    */
   export default class Tile extends Control {
     /**
@@ -145671,7 +146342,7 @@ declare module "sap/m/Tile" {
   /**
    * Describes the settings that can be provided to the Tile constructor.
    *
-   * @deprecated (since 1.50) - replaced by {@link sap.m.GenericTile}
+   * @deprecated As of version 1.50. replaced by {@link sap.m.GenericTile}
    */
   export interface $TileSettings extends $ControlSettings {
     /**
@@ -145713,7 +146384,7 @@ declare module "sap/m/TileAttribute" {
    * Holds detail of an attribute used in the ActionTile.
    *
    * @since 1.122
-   * @experimental (since 1.122)
+   * @experimental As of version 1.122.
    */
   export default class TileAttribute extends Control {
     /**
@@ -145883,7 +146554,7 @@ declare module "sap/m/TileAttribute" {
   /**
    * Describes the settings that can be provided to the TileAttribute constructor.
    *
-   * @experimental (since 1.122)
+   * @experimental As of version 1.122.
    */
   export interface $TileAttributeSettings extends $ControlSettings {
     /**
@@ -145923,7 +146594,8 @@ declare module "sap/m/TileContainer" {
    * A container that arranges same-size tiles nicely on carousel pages.
    *
    * @since 1.12
-   * @deprecated (since 1.50) - replaced by a container of your choice with {@link sap.m.GenericTile} instances
+   * @deprecated As of version 1.50. replaced by a container of your choice with {@link sap.m.GenericTile }
+   * instances
    */
   export default class TileContainer extends Control {
     /**
@@ -146467,7 +147139,8 @@ declare module "sap/m/TileContainer" {
   /**
    * Describes the settings that can be provided to the TileContainer constructor.
    *
-   * @deprecated (since 1.50) - replaced by a container of your choice with {@link sap.m.GenericTile} instances
+   * @deprecated As of version 1.50. replaced by a container of your choice with {@link sap.m.GenericTile }
+   * instances
    */
   export interface $TileContainerSettings extends $ControlSettings {
     /**
@@ -146711,7 +147384,7 @@ declare module "sap/m/TileContent" {
      *
      * @returns Value of property `footerColor`
      */
-    getFooterColor(): ValueColor | keyof typeof ValueColor;
+    getFooterColor(): ValueColor;
     /**
      * Gets current value of property {@link #getFrameType frameType}.
      *
@@ -146722,7 +147395,7 @@ declare module "sap/m/TileContent" {
      *
      * @returns Value of property `frameType`
      */
-    getFrameType(): FrameType | keyof typeof FrameType;
+    getFrameType(): FrameType;
     /**
      * Gets current value of property {@link #getPriority priority}.
      *
@@ -146734,7 +147407,7 @@ declare module "sap/m/TileContent" {
      *
      * @returns Value of property `priority`
      */
-    getPriority(): Priority | keyof typeof Priority;
+    getPriority(): Priority;
     /**
      * Gets current value of property {@link #getPriorityText priorityText}.
      *
@@ -146753,12 +147426,12 @@ declare module "sap/m/TileContent" {
      *
      * Default value is `"Auto"`.
      *
-     * @deprecated (since 1.38.0) - The TileContent control has now a fixed size, depending on the used media
-     * (desktop, tablet or phone).
+     * @deprecated As of version 1.38.0. The TileContent control has now a fixed size, depending on the used
+     * media (desktop, tablet or phone).
      *
      * @returns Value of property `size`
      */
-    getSize(): Size | keyof typeof Size;
+    getSize(): Size;
     /**
      * Gets current value of property {@link #getState state}.
      *
@@ -146770,7 +147443,7 @@ declare module "sap/m/TileContent" {
      *
      * @returns Value of property `state`
      */
-    getState(): LoadState | keyof typeof LoadState;
+    getState(): LoadState;
     /**
      * Gets current value of property {@link #getUnit unit}.
      *
@@ -146937,8 +147610,8 @@ declare module "sap/m/TileContent" {
      *
      * Default value is `"Auto"`.
      *
-     * @deprecated (since 1.38.0) - The TileContent control has now a fixed size, depending on the used media
-     * (desktop, tablet or phone).
+     * @deprecated As of version 1.38.0. The TileContent control has now a fixed size, depending on the used
+     * media (desktop, tablet or phone).
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -147014,8 +147687,8 @@ declare module "sap/m/TileContent" {
      * Updates the size of the tile. If it is not set, then the default size is applied based on the device
      * tile.
      *
-     * @deprecated (since 1.38.0) - The TileContent control has now a fixed size, depending on the used media
-     * (desktop, tablet or phone).
+     * @deprecated As of version 1.38.0. The TileContent control has now a fixed size, depending on the used
+     * media (desktop, tablet or phone).
      */
     size?: (Size | keyof typeof Size) | PropertyBindingInfo | `{${string}}`;
 
@@ -147161,7 +147834,7 @@ declare module "sap/m/TileInfo" {
      *
      * @returns Value of property `backgroundColor`
      */
-    getBackgroundColor(): TileInfoColor | keyof typeof TileInfoColor;
+    getBackgroundColor(): TileInfoColor;
     /**
      * Gets current value of property {@link #getBorderColor borderColor}.
      *
@@ -147172,7 +147845,7 @@ declare module "sap/m/TileInfo" {
      *
      * @returns Value of property `borderColor`
      */
-    getBorderColor(): TileInfoColor | keyof typeof TileInfoColor;
+    getBorderColor(): TileInfoColor;
     /**
      * Gets current value of property {@link #getSrc src}.
      *
@@ -147213,7 +147886,7 @@ declare module "sap/m/TileInfo" {
      *
      * @returns Value of property `textColor`
      */
-    getTextColor(): TileInfoColor | keyof typeof TileInfoColor;
+    getTextColor(): TileInfoColor;
     /**
      * Sets a new value for property {@link #getBackgroundColor backgroundColor}.
      *
@@ -147959,7 +148632,7 @@ declare module "sap/m/TimePicker" {
      *
      * @returns Value of property `maskMode`
      */
-    getMaskMode(): TimePickerMaskMode | keyof typeof TimePickerMaskMode;
+    getMaskMode(): TimePickerMaskMode;
     /**
      * Gets current value of property {@link #getMinutesStep minutesStep}.
      *
@@ -149420,7 +150093,7 @@ declare module "sap/m/Title" {
      *
      * @returns Value of property `level`
      */
-    getLevel(): TitleLevel | keyof typeof TitleLevel;
+    getLevel(): TitleLevel;
     /**
      * Gets current value of property {@link #getText text}.
      *
@@ -149446,7 +150119,7 @@ declare module "sap/m/Title" {
      *
      * @returns Value of property `textAlign`
      */
-    getTextAlign(): TextAlign | keyof typeof TextAlign;
+    getTextAlign(): TextAlign;
     /**
      * Gets current value of property {@link #getTextDirection textDirection}.
      *
@@ -149460,7 +150133,7 @@ declare module "sap/m/Title" {
      *
      * @returns Value of property `textDirection`
      */
-    getTextDirection(): TextDirection | keyof typeof TextDirection;
+    getTextDirection(): TextDirection;
     /**
      * ID of the element which is the current target of the association {@link #getTitle title}, or `null`.
      */
@@ -149478,7 +150151,7 @@ declare module "sap/m/Title" {
      *
      * @returns Value of property `titleStyle`
      */
-    getTitleStyle(): TitleLevel | keyof typeof TitleLevel;
+    getTitleStyle(): TitleLevel;
     /**
      * Gets current value of property {@link #getWidth width}.
      *
@@ -149517,7 +150190,7 @@ declare module "sap/m/Title" {
      *
      * @returns Value of property `wrappingType`
      */
-    getWrappingType(): WrappingType | keyof typeof WrappingType;
+    getWrappingType(): WrappingType;
     /**
      * Sets the aggregated {@link #getContent content}.
      *
@@ -150552,7 +151225,7 @@ declare module "sap/m/Token" {
      *
      * @returns Value of property `textDirection`
      */
-    getTextDirection(): TextDirection | keyof typeof TextDirection;
+    getTextDirection(): TextDirection;
     /**
      * Removes all the controls in the association named {@link #getAriaDescribedBy ariaDescribedBy}.
      *
@@ -150810,14 +151483,13 @@ declare module "sap/m/Tokenizer" {
   import Event from "sap/ui/base/Event";
 
   /**
-   * Overview: A tokenizer is a container for {@link sap.m.Token Tokens}. It also handles all actions associated
-   * with the tokens like adding, deleting, selecting and editing. Structure: The tokens are stored in the
-   * `tokens` aggregation. The tokenizer can determine, by setting the `editable` property, whether the tokens
-   * in it are editable. Still the Token itself can determine if it is `editable`. This allows you to have
-   * non-editable Tokens in an editable Tokenizer.
-   *
-   * Usage: When to use:: The tokenizer can only be used as part of {@link sap.m.MultiComboBox MultiComboBox},
-   * {@link sap.m.MultiInput MultiInput} or sap.ui.comp.valuehelpdialog.ValueHelpDialog.
+   * Overview: A Тokenizer is a container for {@link sap.m.Token Tokens}. The tokenizer supports keyboard
+   * navigation and token selection. It also handles all actions associated with the tokens like adding, deleting,
+   * selecting and editing. Structure: The tokenizer consists of two parts: - Tokens - displays the available
+   * tokens. - N-more indicator - contains the number of the remaining tokens that cannot be displayed due
+   * to the limited space. The tokens are stored in the `tokens` aggregation. The tokenizer can determine,
+   * by setting the `editable` property, whether the tokens in it are editable. Still the Token itself can
+   * determine if it is `editable`. This allows you to have non-editable Tokens in an editable Tokenizer.
    *
    * @since 1.22
    */
@@ -150927,7 +151599,7 @@ declare module "sap/m/Tokenizer" {
     /**
      * Function validates the given text and adds a new token if validation was successful.
      *
-     * @deprecated (since 1.81) - replaced by {@link MultiInput.prototype.addValidator}
+     * @deprecated As of version 1.81. replaced by {@link MultiInput.prototype.addValidator}
      */
     addValidateToken(
       /**
@@ -150955,7 +151627,7 @@ declare module "sap/m/Tokenizer" {
     /**
      * Function adds a validation callback called before any new token gets added to the tokens aggregation.
      *
-     * @deprecated (since 1.81) - replaced by {@link MultiInput.prototype.addValidator}
+     * @deprecated As of version 1.81. replaced by {@link MultiInput.prototype.addValidator}
      */
     addValidator(
       /**
@@ -150964,6 +151636,57 @@ declare module "sap/m/Tokenizer" {
       fValidator: Function
     ): void;
     /**
+     * Attaches event handler `fnFunction` to the {@link #event:renderModeChange renderModeChange} event of
+     * this `sap.m.Tokenizer`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.Tokenizer` itself.
+     *
+     * Fired when the render mode of the Tokenizer changes between `Narrow` (collapsed) and `Loose` (expanded).
+     *
+     * @since 1.133
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachRenderModeChange(
+      /**
+       * An application-specific payload object that will be passed to the event handler along with the event
+       * object when firing the event
+       */
+      oData: object,
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: Tokenizer$RenderModeChangeEvent) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.Tokenizer` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:renderModeChange renderModeChange} event of
+     * this `sap.m.Tokenizer`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.Tokenizer` itself.
+     *
+     * Fired when the render mode of the Tokenizer changes between `Narrow` (collapsed) and `Loose` (expanded).
+     *
+     * @since 1.133
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachRenderModeChange(
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: Tokenizer$RenderModeChangeEvent) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.Tokenizer` itself
+       */
+      oListener?: object
+    ): this;
+    /**
      * Attaches event handler `fnFunction` to the {@link #event:tokenChange tokenChange} event of this `sap.m.Tokenizer`.
      *
      * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
@@ -150971,7 +151694,7 @@ declare module "sap/m/Tokenizer" {
      *
      * Fired when the tokens aggregation changed (add / remove token)
      *
-     * @deprecated (since 1.82) - replaced by `tokenDelete` event.
+     * @deprecated As of version 1.82. replaced by `tokenDelete` event.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -150998,7 +151721,7 @@ declare module "sap/m/Tokenizer" {
      *
      * Fired when the tokens aggregation changed (add / remove token)
      *
-     * @deprecated (since 1.82) - replaced by `tokenDelete` event.
+     * @deprecated As of version 1.82. replaced by `tokenDelete` event.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -151072,7 +151795,7 @@ declare module "sap/m/Tokenizer" {
      * Fired when the tokens aggregation changed due to a user interaction (add / remove token)
      *
      * @since 1.46
-     * @deprecated (since 1.82) - replaced by `tokenDelete` event.
+     * @deprecated As of version 1.82. replaced by `tokenDelete` event.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -151100,7 +151823,7 @@ declare module "sap/m/Tokenizer" {
      * Fired when the tokens aggregation changed due to a user interaction (add / remove token)
      *
      * @since 1.46
-     * @deprecated (since 1.82) - replaced by `tokenDelete` event.
+     * @deprecated As of version 1.82. replaced by `tokenDelete` event.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -151114,6 +151837,14 @@ declare module "sap/m/Tokenizer" {
        */
       oListener?: object
     ): this;
+    /**
+     * Checks whether the Tokenizer or one of its internal DOM elements has the focus.
+     *
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
+     *
+     * @returns The control that has the focus
+     */
+    checkFocus(): object;
     /**
      * Destroys all the tokens in the aggregation {@link #getTokens tokens}.
      *
@@ -151122,11 +151853,31 @@ declare module "sap/m/Tokenizer" {
      */
     destroyTokens(): this;
     /**
+     * Detaches event handler `fnFunction` from the {@link #event:renderModeChange renderModeChange} event of
+     * this `sap.m.Tokenizer`.
+     *
+     * The passed function and listener object must match the ones used for event registration.
+     *
+     * @since 1.133
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    detachRenderModeChange(
+      /**
+       * The function to be called, when the event occurs
+       */
+      fnFunction: (p1: Tokenizer$RenderModeChangeEvent) => void,
+      /**
+       * Context object on which the given function had to be called
+       */
+      oListener?: object
+    ): this;
+    /**
      * Detaches event handler `fnFunction` from the {@link #event:tokenChange tokenChange} event of this `sap.m.Tokenizer`.
      *
      * The passed function and listener object must match the ones used for event registration.
      *
-     * @deprecated (since 1.82) - replaced by `tokenDelete` event.
+     * @deprecated As of version 1.82. replaced by `tokenDelete` event.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -151165,7 +151916,7 @@ declare module "sap/m/Tokenizer" {
      * The passed function and listener object must match the ones used for event registration.
      *
      * @since 1.46
-     * @deprecated (since 1.82) - replaced by `tokenDelete` event.
+     * @deprecated As of version 1.82. replaced by `tokenDelete` event.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -151180,9 +151931,23 @@ declare module "sap/m/Tokenizer" {
       oListener?: object
     ): this;
     /**
+     * Fires event {@link #event:renderModeChange renderModeChange} to attached listeners.
+     *
+     * @since 1.133
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    fireRenderModeChange(
+      /**
+       * Parameters to pass along with the event
+       */
+      mParameters?: Tokenizer$RenderModeChangeEventParameters
+    ): this;
+    /**
      * Fires event {@link #event:tokenChange tokenChange} to attached listeners.
      *
-     * @deprecated (since 1.82) - replaced by `tokenDelete` event.
+     * @deprecated As of version 1.82. replaced by `tokenDelete` event.
      * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * @returns Reference to `this` in order to allow method chaining
@@ -151214,7 +151979,7 @@ declare module "sap/m/Tokenizer" {
      * event object. The return value of this method indicates whether the default action should be executed.
      *
      * @since 1.46
-     * @deprecated (since 1.82) - replaced by `tokenDelete` event.
+     * @deprecated As of version 1.82. replaced by `tokenDelete` event.
      * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * @returns Whether or not to prevent the default action
@@ -151253,6 +152018,17 @@ declare module "sap/m/Tokenizer" {
      */
     getEffectiveTabIndex(): boolean;
     /**
+     * Gets current value of property {@link #getEnabled enabled}.
+     *
+     * Defines if the Tokenizer is enabled
+     *
+     * Default value is `true`.
+     *
+     *
+     * @returns Value of property `enabled`
+     */
+    getEnabled(): boolean;
+    /**
      * Gets the count of hidden tokens that will be used for the n-More indicator. If the count is 0, there
      * is no n-More indicator shown.
      *
@@ -151280,7 +152056,10 @@ declare module "sap/m/Tokenizer" {
      * 	 - `sap.m.TokenizerRenderMode.Narrow` mode forces the Tokenizer to show only as much tokens as possible
      *     in its width and add an n-More indicator
      *
-     * Default value is `RenderMode.Loose`.
+     * **Note**: Have in mind that the `renderMode` property is used internally by the Tokenizer and controls
+     * that use the Tokenizer. Therefore, modifying this property may alter the expected behavior of the control.
+     *
+     * Default value is `RenderMode.Narrow`.
      *
      *
      * @returns Value of property `renderMode`
@@ -151404,7 +152183,7 @@ declare module "sap/m/Tokenizer" {
     /**
      * Function removes all validation callbacks
      *
-     * @deprecated (since 1.81) - replaced by {@link MultiInput.prototype.addValidator}
+     * @deprecated As of version 1.81. replaced by {@link MultiInput.prototype.addValidator}
      */
     removeAllValidators(): void;
     /**
@@ -151446,7 +152225,7 @@ declare module "sap/m/Tokenizer" {
     /**
      * Function removes a validation callback.
      *
-     * @deprecated (since 1.81) - replaced by {@link MultiInput.prototype.addValidator}
+     * @deprecated As of version 1.81. replaced by {@link MultiInput.prototype.addValidator}
      */
     removeValidator(
       /**
@@ -151491,6 +152270,24 @@ declare module "sap/m/Tokenizer" {
        * New value for property `editable`
        */
       bEditable?: boolean
+    ): this;
+    /**
+     * Sets a new value for property {@link #getEnabled enabled}.
+     *
+     * Defines if the Tokenizer is enabled
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `true`.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setEnabled(
+      /**
+       * New value for property `enabled`
+       */
+      bEnabled?: boolean
     ): this;
     /**
      * Sets the first token truncation.
@@ -151540,9 +152337,12 @@ declare module "sap/m/Tokenizer" {
      * 	 - `sap.m.TokenizerRenderMode.Narrow` mode forces the Tokenizer to show only as much tokens as possible
      *     in its width and add an n-More indicator
      *
+     * **Note**: Have in mind that the `renderMode` property is used internally by the Tokenizer and controls
+     * that use the Tokenizer. Therefore, modifying this property may alter the expected behavior of the control.
+     *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
-     * Default value is `RenderMode.Loose`.
+     * Default value is `RenderMode.Narrow`.
      *
      *
      * @returns Reference to `this` in order to allow method chaining
@@ -151591,6 +152391,11 @@ declare module "sap/m/Tokenizer" {
     editable?: boolean | PropertyBindingInfo | `{${string}}`;
 
     /**
+     * Defines if the Tokenizer is enabled
+     */
+    enabled?: boolean | PropertyBindingInfo | `{${string}}`;
+
+    /**
      * Defines the width of the Tokenizer.
      */
     width?: CSSSize | PropertyBindingInfo | `{${string}}`;
@@ -151605,6 +152410,9 @@ declare module "sap/m/Tokenizer" {
      * 	 - `sap.m.TokenizerRenderMode.Loose` mode shows all tokens, no matter the width of the Tokenizer
      * 	 - `sap.m.TokenizerRenderMode.Narrow` mode forces the Tokenizer to show only as much tokens as possible
      *     in its width and add an n-More indicator
+     *
+     * **Note**: Have in mind that the `renderMode` property is used internally by the Tokenizer and controls
+     * that use the Tokenizer. Therefore, modifying this property may alter the expected behavior of the control.
      */
     renderMode?: string | PropertyBindingInfo;
 
@@ -151626,7 +152434,7 @@ declare module "sap/m/Tokenizer" {
     /**
      * Fired when the tokens aggregation changed (add / remove token)
      *
-     * @deprecated (since 1.82) - replaced by `tokenDelete` event.
+     * @deprecated As of version 1.82. replaced by `tokenDelete` event.
      */
     tokenChange?: (oEvent: Tokenizer$TokenChangeEvent) => void;
 
@@ -151634,7 +152442,7 @@ declare module "sap/m/Tokenizer" {
      * Fired when the tokens aggregation changed due to a user interaction (add / remove token)
      *
      * @since 1.46
-     * @deprecated (since 1.82) - replaced by `tokenDelete` event.
+     * @deprecated As of version 1.82. replaced by `tokenDelete` event.
      */
     tokenUpdate?: (oEvent: Tokenizer$TokenUpdateEvent) => void;
 
@@ -151645,12 +152453,37 @@ declare module "sap/m/Tokenizer" {
      * @since 1.82
      */
     tokenDelete?: (oEvent: Tokenizer$TokenDeleteEvent) => void;
+
+    /**
+     * Fired when the render mode of the Tokenizer changes between `Narrow` (collapsed) and `Loose` (expanded).
+     *
+     * @since 1.133
+     */
+    renderModeChange?: (oEvent: Tokenizer$RenderModeChangeEvent) => void;
   }
+
+  /**
+   * Parameters of the Tokenizer#renderModeChange event.
+   */
+  export interface Tokenizer$RenderModeChangeEventParameters {
+    /**
+     * The render mode of the Tokenizer.
+     */
+    renderMode?: string;
+  }
+
+  /**
+   * Event object of the Tokenizer#renderModeChange event.
+   */
+  export type Tokenizer$RenderModeChangeEvent = Event<
+    Tokenizer$RenderModeChangeEventParameters,
+    Tokenizer
+  >;
 
   /**
    * Parameters of the Tokenizer#tokenChange event.
    *
-   * @deprecated (since 1.82) - replaced by `tokenDelete` event.
+   * @deprecated As of version 1.82. replaced by `tokenDelete` event.
    */
   export interface Tokenizer$TokenChangeEventParameters {
     /**
@@ -151685,7 +152518,7 @@ declare module "sap/m/Tokenizer" {
   /**
    * Event object of the Tokenizer#tokenChange event.
    *
-   * @deprecated (since 1.82) - replaced by `tokenDelete` event.
+   * @deprecated As of version 1.82. replaced by `tokenDelete` event.
    */
   export type Tokenizer$TokenChangeEvent = Event<
     Tokenizer$TokenChangeEventParameters,
@@ -151718,7 +152551,7 @@ declare module "sap/m/Tokenizer" {
   /**
    * Parameters of the Tokenizer#tokenUpdate event.
    *
-   * @deprecated (since 1.82) - replaced by `tokenDelete` event.
+   * @deprecated As of version 1.82. replaced by `tokenDelete` event.
    */
   export interface Tokenizer$TokenUpdateEventParameters {
     /**
@@ -151741,7 +152574,7 @@ declare module "sap/m/Tokenizer" {
   /**
    * Event object of the Tokenizer#tokenUpdate event.
    *
-   * @deprecated (since 1.82) - replaced by `tokenDelete` event.
+   * @deprecated As of version 1.82. replaced by `tokenDelete` event.
    */
   export type Tokenizer$TokenUpdateEvent = Event<
     Tokenizer$TokenUpdateEventParameters,
@@ -152052,7 +152885,7 @@ declare module "sap/m/Toolbar" {
      *
      * @returns Value of property `design`
      */
-    getDesign(): ToolbarDesign | keyof typeof ToolbarDesign;
+    getDesign(): ToolbarDesign;
     /**
      * Gets current value of property {@link #getEnabled enabled}.
      *
@@ -152100,7 +152933,7 @@ declare module "sap/m/Toolbar" {
      *
      * @returns Value of property `style`
      */
-    getStyle(): ToolbarStyle | keyof typeof ToolbarStyle;
+    getStyle(): ToolbarStyle;
     /**
      * Returns the first sap.m.Title control instance inside the toolbar for the accessibility
      *
@@ -153126,7 +153959,7 @@ declare module "sap/m/Tree" {
     /**
      * The `growing` property is not supported by the `Tree` control.
      *
-     * @deprecated (since 1.46) - the `growing` property is not supported by the `Tree` control.
+     * @deprecated As of version 1.46. the `growing` property is not supported by the `Tree` control.
      *
      * @returns Returns `this` to allow method chaining
      */
@@ -153139,7 +153972,7 @@ declare module "sap/m/Tree" {
     /**
      * The `growingDirection` property is not supported by the `Tree` control.
      *
-     * @deprecated (since 1.46) - the `growingDirection` property is not supported by the `Tree` control.
+     * @deprecated As of version 1.46. the `growingDirection` property is not supported by the `Tree` control.
      *
      * @returns Returns `this` to allow method chaining
      */
@@ -153152,7 +153985,7 @@ declare module "sap/m/Tree" {
     /**
      * The `growingScrollToLoad` property is not supported by the `Tree` control.
      *
-     * @deprecated (since 1.46) - the `growingScrollToLoad` property is not supported by the `Tree` control.
+     * @deprecated As of version 1.46. the `growingScrollToLoad` property is not supported by the `Tree` control.
      *
      * @returns Returns `this` to allow method chaining
      */
@@ -153165,7 +153998,7 @@ declare module "sap/m/Tree" {
     /**
      * The `growingThreshold` property is not supported by the `Tree` control.
      *
-     * @deprecated (since 1.46) - the `growingThreshold` property is not supported by the `Tree` control.
+     * @deprecated As of version 1.46. the `growingThreshold` property is not supported by the `Tree` control.
      *
      * @returns Returns `this` to allow method chaining
      */
@@ -153178,7 +154011,7 @@ declare module "sap/m/Tree" {
     /**
      * The `growingTriggerText` property is not supported by the `Tree` control.
      *
-     * @deprecated (since 1.46) - the `growingTriggerText` property is not supported by the `Tree` control.
+     * @deprecated As of version 1.46. the `growingTriggerText` property is not supported by the `Tree` control.
      *
      * @returns Returns `this` to allow method chaining
      */
@@ -153451,9 +154284,7 @@ declare module "sap/m/upload/ActionsPlaceholder" {
      *
      * @returns Value of property `placeholderFor`
      */
-    getPlaceholderFor():
-      | UploadSetwithTableActionPlaceHolder
-      | keyof typeof UploadSetwithTableActionPlaceHolder;
+    getPlaceholderFor(): UploadSetwithTableActionPlaceHolder;
     /**
      * Sets a new value for property {@link #getPlaceholderFor placeholderFor}.
      *
@@ -153507,7 +154338,7 @@ declare module "sap/m/upload/Column" {
    * control.
    *
    * @since 1.120
-   * @experimental (since 1.120)
+   * @experimental As of version 1.120.
    */
   export default class Column extends Column1 {
     /**
@@ -153721,7 +154552,7 @@ declare module "sap/m/upload/Column" {
   /**
    * Describes the settings that can be provided to the Column constructor.
    *
-   * @experimental (since 1.120)
+   * @experimental As of version 1.120.
    */
   export interface $ColumnSettings extends $ColumnSettings1 {
     /**
@@ -154027,7 +154858,7 @@ declare module "sap/m/upload/Uploader" {
    * A basic implementation for uploading and downloading one or multiple files.
    *
    * @since 1.63
-   * @deprecated (since 1.129) - replaced by {@link sap.m.upload.UploaderTableItem}
+   * @deprecated As of version 1.129. replaced by {@link sap.m.upload.UploaderTableItem}
    */
   export default class Uploader extends UI5Element {
     /**
@@ -154593,7 +155424,7 @@ declare module "sap/m/upload/Uploader" {
   /**
    * Describes the settings that can be provided to the Uploader constructor.
    *
-   * @deprecated (since 1.129) - replaced by {@link sap.m.upload.UploaderTableItem}
+   * @deprecated As of version 1.129. replaced by {@link sap.m.upload.UploaderTableItem}
    */
   export interface $UploaderSettings extends $ElementSettings {
     /**
@@ -155559,7 +156390,7 @@ declare module "sap/m/upload/UploadItem" {
      *
      * @returns Value of property `uploadState`
      */
-    getUploadState(): UploadState | keyof typeof UploadState;
+    getUploadState(): UploadState;
     /**
      * Gets current value of property {@link #getUploadUrl uploadUrl}.
      *
@@ -156191,7 +157022,7 @@ declare module "sap/m/upload/UploadSet" {
    * also helps to avoid template-related issues and ensures better data handling.
    *
    * @since 1.63
-   * @deprecated (since 1.129) - replaced by {@link sap.m.plugins.UploadSetwithTable}
+   * @deprecated As of version 1.129. replaced by {@link sap.m.plugins.UploadSetwithTable}
    */
   export default class UploadSet extends Control {
     /**
@@ -157872,7 +158703,7 @@ declare module "sap/m/upload/UploadSet" {
      *
      * Default value is `empty string`.
      *
-     * @experimental (since 1.106)
+     * @experimental As of version 1.106.
      *
      * @returns Value of property `cloudFilePickerButtonText`
      */
@@ -157884,7 +158715,7 @@ declare module "sap/m/upload/UploadSet" {
      *
      * Default value is `false`.
      *
-     * @experimental (since 1.106)
+     * @experimental As of version 1.106.
      *
      * @returns Value of property `cloudFilePickerEnabled`
      */
@@ -157896,7 +158727,7 @@ declare module "sap/m/upload/UploadSet" {
      *
      * Default value is `empty string`.
      *
-     * @experimental (since 1.106)
+     * @experimental As of version 1.106.
      *
      * @returns Value of property `cloudFilePickerServiceUrl`
      */
@@ -158052,7 +158883,7 @@ declare module "sap/m/upload/UploadSet" {
      *
      * @returns Value of property `mode`
      */
-    getMode(): ListMode | keyof typeof ListMode;
+    getMode(): ListMode;
     /**
      * Gets current value of property {@link #getMultiple multiple}.
      *
@@ -158072,7 +158903,7 @@ declare module "sap/m/upload/UploadSet" {
      *
      * Defines custom text for the 'No data' description label.
      *
-     * @deprecated (since 1.121) - Use illustratedMessage instead.
+     * @deprecated As of version 1.121. Use illustratedMessage instead.
      *
      * @returns Value of property `noDataDescription`
      */
@@ -158085,7 +158916,7 @@ declare module "sap/m/upload/UploadSet" {
      * Default value is `NoData`.
      *
      * @since 1.117
-     * @deprecated (since 1.121) - Use illustratedMessage instead.
+     * @deprecated As of version 1.121. Use illustratedMessage instead.
      *
      * @returns Value of property `noDataIllustrationType`
      */
@@ -158095,7 +158926,7 @@ declare module "sap/m/upload/UploadSet" {
      *
      * Defines custom text for the 'No data' text label.
      *
-     * @deprecated (since 1.121) - Use illustratedMessage instead.
+     * @deprecated As of version 1.121. Use illustratedMessage instead.
      *
      * @returns Value of property `noDataText`
      */
@@ -158393,7 +159224,7 @@ declare module "sap/m/upload/UploadSet" {
      *
      * Default value is `empty string`.
      *
-     * @experimental (since 1.106)
+     * @experimental As of version 1.106.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -158412,7 +159243,7 @@ declare module "sap/m/upload/UploadSet" {
      *
      * Default value is `false`.
      *
-     * @experimental (since 1.106)
+     * @experimental As of version 1.106.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -158431,7 +159262,7 @@ declare module "sap/m/upload/UploadSet" {
      *
      * Default value is `empty string`.
      *
-     * @experimental (since 1.106)
+     * @experimental As of version 1.106.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -158662,7 +159493,7 @@ declare module "sap/m/upload/UploadSet" {
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
-     * @deprecated (since 1.121) - Use illustratedMessage instead.
+     * @deprecated As of version 1.121. Use illustratedMessage instead.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -158682,7 +159513,7 @@ declare module "sap/m/upload/UploadSet" {
      * Default value is `NoData`.
      *
      * @since 1.117
-     * @deprecated (since 1.121) - Use illustratedMessage instead.
+     * @deprecated As of version 1.121. Use illustratedMessage instead.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -158699,7 +159530,7 @@ declare module "sap/m/upload/UploadSet" {
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
-     * @deprecated (since 1.121) - Use illustratedMessage instead.
+     * @deprecated As of version 1.121. Use illustratedMessage instead.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -158898,7 +159729,7 @@ declare module "sap/m/upload/UploadSet" {
   /**
    * Describes the settings that can be provided to the UploadSet constructor.
    *
-   * @deprecated (since 1.129) - replaced by {@link sap.m.plugins.UploadSetwithTable}
+   * @deprecated As of version 1.129. replaced by {@link sap.m.plugins.UploadSetwithTable}
    */
   export interface $UploadSetSettings extends $ControlSettings {
     /**
@@ -158928,14 +159759,14 @@ declare module "sap/m/upload/UploadSet" {
     /**
      * Defines custom text for the 'No data' text label.
      *
-     * @deprecated (since 1.121) - Use illustratedMessage instead.
+     * @deprecated As of version 1.121. Use illustratedMessage instead.
      */
     noDataText?: string | PropertyBindingInfo;
 
     /**
      * Defines custom text for the 'No data' description label.
      *
-     * @deprecated (since 1.121) - Use illustratedMessage instead.
+     * @deprecated As of version 1.121. Use illustratedMessage instead.
      */
     noDataDescription?: string | PropertyBindingInfo;
 
@@ -158943,7 +159774,7 @@ declare module "sap/m/upload/UploadSet" {
      * Determines which illustration type is displayed when the control holds no data.
      *
      * @since 1.117
-     * @deprecated (since 1.121) - Use illustratedMessage instead.
+     * @deprecated As of version 1.121. Use illustratedMessage instead.
      */
     noDataIllustrationType?:
       | IllustratedMessageType
@@ -159036,14 +159867,14 @@ declare module "sap/m/upload/UploadSet" {
     /**
      * Enables CloudFile picker feature to upload files from cloud.
      *
-     * @experimental (since 1.106)
+     * @experimental As of version 1.106.
      */
     cloudFilePickerEnabled?: boolean | PropertyBindingInfo | `{${string}}`;
 
     /**
      * Url of the FileShare OData V4 service supplied for CloudFile picker control.
      *
-     * @experimental (since 1.106)
+     * @experimental As of version 1.106.
      */
     cloudFilePickerServiceUrl?: URI | PropertyBindingInfo | `{${string}}`;
 
@@ -159051,7 +159882,7 @@ declare module "sap/m/upload/UploadSet" {
      * The text of the CloudFile picker button. The default text is "Upload from cloud" (translated to the respective
      * language).
      *
-     * @experimental (since 1.106)
+     * @experimental As of version 1.106.
      */
     cloudFilePickerButtonText?: string | PropertyBindingInfo;
 
@@ -159619,7 +160450,7 @@ declare module "sap/m/upload/UploadSetItem" {
    * Item that represents one file to be uploaded using the {@link sap.m.upload.UploadSet} control.
    *
    * @since 1.63
-   * @deprecated (since 1.129) - replaced by {@link sap.m.upload.UploadItem}
+   * @deprecated As of version 1.129. replaced by {@link sap.m.upload.UploadItem}
    */
   export default class UploadSetItem extends UI5Element {
     /**
@@ -160083,7 +160914,7 @@ declare module "sap/m/upload/UploadSetItem" {
      *
      * @returns Value of property `uploadState`
      */
-    getUploadState(): UploadState | keyof typeof UploadState;
+    getUploadState(): UploadState;
     /**
      * Returns the upload type of the item The method by default returns Native It is recommended to use this
      * method, when the user has uploded the instance
@@ -160092,7 +160923,7 @@ declare module "sap/m/upload/UploadSetItem" {
      *
      * @returns edit state of uploadSetItem
      */
-    getUploadType(): UploadType | keyof typeof UploadType;
+    getUploadType(): UploadType;
     /**
      * Gets current value of property {@link #getUploadUrl uploadUrl}.
      *
@@ -160619,7 +161450,7 @@ declare module "sap/m/upload/UploadSetItem" {
   /**
    * Describes the settings that can be provided to the UploadSetItem constructor.
    *
-   * @deprecated (since 1.129) - replaced by {@link sap.m.upload.UploadItem}
+   * @deprecated As of version 1.129. replaced by {@link sap.m.upload.UploadItem}
    */
   export interface $UploadSetItemSettings extends $ElementSettings {
     /**
@@ -160789,7 +161620,7 @@ declare module "sap/m/upload/UploadSetToolbarPlaceholder" {
    * and it is placed by the application.
    *
    * @since 1.103.0
-   * @deprecated (since 1.129) - replaced by {@link sap.m.upload.ActionsPlaceholder}
+   * @deprecated As of version 1.129. replaced by {@link sap.m.upload.ActionsPlaceholder}
    */
   export default class UploadSetToolbarPlaceholder extends Control {
     /**
@@ -160864,7 +161695,7 @@ declare module "sap/m/upload/UploadSetToolbarPlaceholder" {
   /**
    * Describes the settings that can be provided to the UploadSetToolbarPlaceholder constructor.
    *
-   * @deprecated (since 1.129) - replaced by {@link sap.m.upload.ActionsPlaceholder}
+   * @deprecated As of version 1.129. replaced by {@link sap.m.upload.ActionsPlaceholder}
    */
   export interface $UploadSetToolbarPlaceholderSettings
     extends $ControlSettings {}
@@ -160903,7 +161734,7 @@ declare module "sap/m/UploadCollection" {
    * control. {@link sap.m.upload.UploadSet} provides enhanced handling of headers and requests, unified behavior
    * of instant and deferred uploads, as well as improved progress indication.
    *
-   * @deprecated (since 1.88) - replaced by {@link sap.m.upload.UploadSet}
+   * @deprecated As of version 1.88. replaced by {@link sap.m.upload.UploadSet}
    */
   export default class UploadCollection extends Control {
     /**
@@ -161988,7 +162819,7 @@ declare module "sap/m/UploadCollection" {
      *
      * @returns Value of property `mode`
      */
-    getMode(): ListMode | keyof typeof ListMode;
+    getMode(): ListMode;
     /**
      * Gets current value of property {@link #getMultiple multiple}.
      *
@@ -162081,7 +162912,7 @@ declare module "sap/m/UploadCollection" {
      *
      * @returns Value of property `showSeparators`
      */
-    getShowSeparators(): ListSeparators | keyof typeof ListSeparators;
+    getShowSeparators(): ListSeparators;
     /**
      * Gets current value of property {@link #getTerminationEnabled terminationEnabled}.
      *
@@ -162699,7 +163530,7 @@ declare module "sap/m/UploadCollection" {
   /**
    * Describes the settings that can be provided to the UploadCollection constructor.
    *
-   * @deprecated (since 1.88) - replaced by {@link sap.m.upload.UploadSet}
+   * @deprecated As of version 1.88. replaced by {@link sap.m.upload.UploadSet}
    */
   export interface $UploadCollectionSettings extends $ControlSettings {
     /**
@@ -163253,7 +164084,7 @@ declare module "sap/m/UploadCollectionItem" {
    * Defines a structure of the element of the 'items' aggregation.
    *
    * @since 1.26.0
-   * @deprecated (since 1.88) - replaced by {@link sap.m.upload.UploadSetItem}.
+   * @deprecated As of version 1.88. replaced by {@link sap.m.upload.UploadSetItem}.
    */
   export default class UploadCollectionItem extends UI5Element {
     /**
@@ -163643,9 +164474,9 @@ declare module "sap/m/UploadCollectionItem" {
      *
      * Specifies the name of the user who uploaded the file.
      *
-     * @deprecated (since 1.30) - This property is deprecated; use the aggregation attributes instead. However,
-     * if the property is filled, it is displayed as an attribute. To make sure the title does not appear twice,
-     * do not use the property.
+     * @deprecated As of version 1.30. This property is deprecated; use the aggregation attributes instead.
+     * However, if the property is filled, it is displayed as an attribute. To make sure the title does not
+     * appear twice, do not use the property.
      *
      * @returns Value of property `contributor`
      */
@@ -163697,7 +164528,7 @@ declare module "sap/m/UploadCollectionItem" {
      *
      * Specifies the size of the uploaded file (in megabytes).
      *
-     * @deprecated (since 1.30) - This property is deprecated; use the aggregation attributes instead.
+     * @deprecated As of version 1.30. This property is deprecated; use the aggregation attributes instead.
      *
      * @returns Value of property `fileSize`
      */
@@ -163761,7 +164592,7 @@ declare module "sap/m/UploadCollectionItem" {
      *
      * Specifies the date on which the file was uploaded. The application has to define the date format.
      *
-     * @deprecated (since 1.30) - This property is deprecated; use the aggregation attributes instead.
+     * @deprecated As of version 1.30. This property is deprecated; use the aggregation attributes instead.
      *
      * @returns Value of property `uploadedDate`
      */
@@ -163992,9 +164823,9 @@ declare module "sap/m/UploadCollectionItem" {
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
-     * @deprecated (since 1.30) - This property is deprecated; use the aggregation attributes instead. However,
-     * if the property is filled, it is displayed as an attribute. To make sure the title does not appear twice,
-     * do not use the property.
+     * @deprecated As of version 1.30. This property is deprecated; use the aggregation attributes instead.
+     * However, if the property is filled, it is displayed as an attribute. To make sure the title does not
+     * appear twice, do not use the property.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -164081,7 +164912,7 @@ declare module "sap/m/UploadCollectionItem" {
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
-     * @deprecated (since 1.30) - This property is deprecated; use the aggregation attributes instead.
+     * @deprecated As of version 1.30. This property is deprecated; use the aggregation attributes instead.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -164163,7 +164994,7 @@ declare module "sap/m/UploadCollectionItem" {
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
-     * @deprecated (since 1.30) - This property is deprecated; use the aggregation attributes instead.
+     * @deprecated As of version 1.30. This property is deprecated; use the aggregation attributes instead.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -164256,15 +165087,15 @@ declare module "sap/m/UploadCollectionItem" {
   /**
    * Describes the settings that can be provided to the UploadCollectionItem constructor.
    *
-   * @deprecated (since 1.88) - replaced by {@link sap.m.upload.UploadSetItem}.
+   * @deprecated As of version 1.88. replaced by {@link sap.m.upload.UploadSetItem}.
    */
   export interface $UploadCollectionItemSettings extends $ElementSettings {
     /**
      * Specifies the name of the user who uploaded the file.
      *
-     * @deprecated (since 1.30) - This property is deprecated; use the aggregation attributes instead. However,
-     * if the property is filled, it is displayed as an attribute. To make sure the title does not appear twice,
-     * do not use the property.
+     * @deprecated As of version 1.30. This property is deprecated; use the aggregation attributes instead.
+     * However, if the property is filled, it is displayed as an attribute. To make sure the title does not
+     * appear twice, do not use the property.
      */
     contributor?: string | PropertyBindingInfo;
 
@@ -164281,7 +165112,7 @@ declare module "sap/m/UploadCollectionItem" {
     /**
      * Specifies the size of the uploaded file (in megabytes).
      *
-     * @deprecated (since 1.30) - This property is deprecated; use the aggregation attributes instead.
+     * @deprecated As of version 1.30. This property is deprecated; use the aggregation attributes instead.
      */
     fileSize?: float | PropertyBindingInfo | `{${string}}`;
 
@@ -164298,7 +165129,7 @@ declare module "sap/m/UploadCollectionItem" {
     /**
      * Specifies the date on which the file was uploaded. The application has to define the date format.
      *
-     * @deprecated (since 1.30) - This property is deprecated; use the aggregation attributes instead.
+     * @deprecated As of version 1.30. This property is deprecated; use the aggregation attributes instead.
      */
     uploadedDate?: string | PropertyBindingInfo;
 
@@ -164449,7 +165280,7 @@ declare module "sap/m/UploadCollectionParameter" {
   /**
    * Defines a structure of the element of the 'parameters' aggregation.
    *
-   * @deprecated (since 1.88) - the concept has been discarded.
+   * @deprecated As of version 1.88. the concept has been discarded.
    */
   export default class UploadCollectionParameter extends UI5Element {
     /**
@@ -164572,7 +165403,7 @@ declare module "sap/m/UploadCollectionParameter" {
   /**
    * Describes the settings that can be provided to the UploadCollectionParameter constructor.
    *
-   * @deprecated (since 1.88) - the concept has been discarded.
+   * @deprecated As of version 1.88. the concept has been discarded.
    */
   export interface $UploadCollectionParameterSettings extends $ElementSettings {
     /**
@@ -164601,7 +165432,7 @@ declare module "sap/m/UploadCollectionToolbarPlaceholder" {
    * the toolbar and will be placed by the application.
    *
    * @since 1.34.0
-   * @deprecated (since 1.88) - replaced by {@link sap.m.upload.UploadSetToolbarPlaceholder}.
+   * @deprecated As of version 1.88. replaced by {@link sap.m.upload.UploadSetToolbarPlaceholder}.
    */
   export default class UploadCollectionToolbarPlaceholder extends Control {
     /**
@@ -164676,7 +165507,7 @@ declare module "sap/m/UploadCollectionToolbarPlaceholder" {
   /**
    * Describes the settings that can be provided to the UploadCollectionToolbarPlaceholder constructor.
    *
-   * @deprecated (since 1.88) - replaced by {@link sap.m.upload.UploadSetToolbarPlaceholder}.
+   * @deprecated As of version 1.88. replaced by {@link sap.m.upload.UploadSetToolbarPlaceholder}.
    */
   export interface $UploadCollectionToolbarPlaceholderSettings
     extends $ControlSettings {}
@@ -165693,7 +166524,7 @@ declare module "sap/m/VariantManagement" {
      *
      * @returns Value of property `level`
      */
-    getLevel(): TitleLevel | keyof typeof TitleLevel;
+    getLevel(): TitleLevel;
     /**
      * Gets current value of property {@link #getMaxWidth maxWidth}.
      *
@@ -165858,7 +166689,7 @@ declare module "sap/m/VariantManagement" {
      *
      * @returns Value of property `titleStyle`
      */
-    getTitleStyle(): TitleLevel | keyof typeof TitleLevel;
+    getTitleStyle(): TitleLevel;
     /**
      * Checks for the provided `sap.m.VariantItem` in the aggregation {@link #getItems items}. and returns its
      * index if found or -1 otherwise.
@@ -166588,7 +167419,7 @@ declare module "sap/m/VBox" {
      *
      * @returns Value of property `direction`
      */
-    getDirection(): FlexDirection | keyof typeof FlexDirection;
+    getDirection(): FlexDirection;
     /**
      * Sets a new value for property {@link #getDirection direction}.
      *
@@ -168767,9 +169598,7 @@ declare module "sap/m/Wizard" {
      *
      * @returns Value of property `backgroundDesign`
      */
-    getBackgroundDesign():
-      | PageBackgroundDesign
-      | keyof typeof PageBackgroundDesign;
+    getBackgroundDesign(): PageBackgroundDesign;
     /**
      * ID of the element which is the current target of the association {@link #getCurrentStep currentStep},
      * or `null`.
@@ -168836,7 +169665,7 @@ declare module "sap/m/Wizard" {
      *
      * @returns Value of property `renderMode`
      */
-    getRenderMode(): WizardRenderMode | keyof typeof WizardRenderMode;
+    getRenderMode(): WizardRenderMode;
     /**
      * Gets current value of property {@link #getShowNextButton showNextButton}.
      *
@@ -168867,7 +169696,7 @@ declare module "sap/m/Wizard" {
      *
      * @returns Value of property `stepTitleLevel`
      */
-    getStepTitleLevel(): TitleLevel | keyof typeof TitleLevel;
+    getStepTitleLevel(): TitleLevel;
     /**
      * Gets current value of property {@link #getWidth width}.
      *

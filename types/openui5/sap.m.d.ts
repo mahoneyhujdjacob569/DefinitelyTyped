@@ -1,4 +1,4 @@
-// For Library Version: 1.133.0
+// For Library Version: 1.134.0
 
 declare module "sap/f/library" {
   export interface IShellBar {
@@ -14201,7 +14201,7 @@ declare module "sap/m/ColorPalette" {
       /**
        * the selected color
        */
-      color: CSSColor
+      sColor: CSSColor
     ): this;
     /**
      * Sets a new value for property {@link #getColors colors}.
@@ -17481,7 +17481,7 @@ declare module "sap/m/ComboBoxBase" {
       /**
        * A callback function called when typing in a ComboBoxBase control or ancestor.
        */
-      fnFilter?: (p1: string, p2: Item) => boolean
+      fnFilter?: (p1?: string, p2?: Item) => boolean
     ): this;
     /**
      * Sets the property `_sPickerType`.
@@ -19163,7 +19163,7 @@ declare module "sap/m/DatePicker" {
      *
      * @returns the value of property `dateValue`
      */
-    getDateValue(): Date | UI5Date;
+    getDateValue(): Date | UI5Date | null;
     /**
      * The date is displayed in the input field using this format. By default, the medium format of the used
      * locale is used.
@@ -20052,7 +20052,7 @@ declare module "sap/m/DateRangeSelection" {
      *
      * @returns the value of property `dateValue`
      */
-    getDateValue(): Date | UI5Date;
+    getDateValue(): Date | UI5Date | null;
     /**
      * Gets current value of property {@link #getDelimiter delimiter}.
      *
@@ -20072,7 +20072,7 @@ declare module "sap/m/DateRangeSelection" {
      *
      * @returns the start date of the date range
      */
-    getFrom(): Date;
+    getFrom(): Date | UI5Date | null;
     /**
      * Getter for property `secondDateValue`.
      *
@@ -20083,7 +20083,7 @@ declare module "sap/m/DateRangeSelection" {
      *
      * @returns the value of property `secondDateValue`
      */
-    getSecondDateValue(): Date | UI5Date;
+    getSecondDateValue(): Date | UI5Date | null;
     /**
      * Get the end date of the range.
      *
@@ -20091,7 +20091,7 @@ declare module "sap/m/DateRangeSelection" {
      *
      * @returns the end date of the date range
      */
-    getTo(): Date | UI5Date;
+    getTo(): Date | UI5Date | null;
     /**
      * Getter for property `value`.
      *
@@ -20128,7 +20128,7 @@ declare module "sap/m/DateRangeSelection" {
       /**
        * New value for property `dateValue`
        */
-      oDateValue: Date | UI5Date
+      oDateValue: Date | UI5Date | null
     ): this;
     /**
      * Sets a new value for property {@link #getDelimiter delimiter}.
@@ -20172,7 +20172,7 @@ declare module "sap/m/DateRangeSelection" {
       /**
        * A date instance
        */
-      oFrom: Date | UI5Date
+      oFrom: Date | UI5Date | null
     ): this;
     /**
      * Set maximum date that can be shown and selected in the `DatePicker`. This must be a UI5Date or JavaScript
@@ -20214,7 +20214,7 @@ declare module "sap/m/DateRangeSelection" {
       /**
        * New value for property `dateValue`
        */
-      oSecondDateValue: Date | UI5Date
+      oSecondDateValue: Date | UI5Date | null
     ): this;
     /**
      * Set the end date of the range.
@@ -20227,7 +20227,7 @@ declare module "sap/m/DateRangeSelection" {
       /**
        * A date instance
        */
-      oTo: Date | UI5Date
+      oTo: Date | UI5Date | null
     ): this;
     /**
      * Setter for property `value`.
@@ -20322,9 +20322,9 @@ declare module "sap/m/DateRangeSelection" {
 declare module "sap/m/DateTimeField" {
   import { default as InputBase, $InputBaseSettings } from "sap/m/InputBase";
 
-  import ElementMetadata from "sap/ui/core/ElementMetadata";
-
   import UI5Date from "sap/ui/core/date/UI5Date";
+
+  import ElementMetadata from "sap/ui/core/ElementMetadata";
 
   import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
 
@@ -20489,18 +20489,16 @@ declare module "sap/m/DateTimeField" {
       mParameters?: DateTimeField$LiveChangeEventParameters
     ): this;
     /**
-     * Gets current value of property {@link #getDateValue dateValue}.
+     * Getter for property `dateValue`.
      *
-     * Holds a reference to a UI5Date or JavaScript Date object. The `value` (string) property will be set according
-     * to it. Alternatively, if the `value` and `valueFormat` pair properties are supplied instead, the `dateValue`
-     * will be instantiated according to the parsed `value`. Use `dateValue` as a helper property to easily
-     * obtain the day, month, year, hours, minutes and seconds of the chosen date and time. Although possible
-     * to bind it, the recommendation is not to do it. When binding is needed, use `value` property instead.
+     * The date and time in DateTimeField as UI5Date or JavaScript Date object.
+     *
+     * **Note:** If this property is used, the `value` property should not be changed from the caller.
      *
      *
-     * @returns Value of property `dateValue`
+     * @returns the value of property `dateValue`
      */
-    getDateValue(): object;
+    getDateValue(): Date | UI5Date | null;
     /**
      * Gets current value of property {@link #getDisplayFormat displayFormat}.
      *
@@ -20565,7 +20563,7 @@ declare module "sap/m/DateTimeField" {
       /**
        * A date instance
        */
-      oDate: Date | UI5Date
+      oDate: Date | UI5Date | null
     ): this;
     /**
      * Sets a new value for property {@link #getDisplayFormat displayFormat}.
@@ -22686,21 +22684,16 @@ declare module "sap/m/Dialog" {
     /**
      * Gets current value of property {@link #getEscapeHandler escapeHandler}.
      *
-     * This property expects a function with one parameter of type Promise. In the function, you should call
-     * either `resolve()` or `reject()` on the Promise object. The function allows you to define custom behavior
-     * which will be executed when the Escape key is pressed. By default, when the Escape key is pressed, the
-     * dialog is immediately closed.
+     * This property allows to define custom behavior if the Escape key is pressed. By default, the Dialog is
+     * closed.
+     *  The property expects a function with one object parameter with `resolve` and `reject` properties. In
+     * the function, either call `resolve` to close the dialog or call `reject` to prevent it from being closed.
      *
+     * @since 1.44
      *
      * @returns Value of property `escapeHandler`
      */
-    getEscapeHandler():
-      | ((p1: {
-          resolve: Function;
-
-          reject: Function;
-        }) => void)
-      | null;
+    getEscapeHandler(): EscapeHandler;
     /**
      * Gets content of aggregation {@link #getFooter footer}.
      *
@@ -23176,15 +23169,16 @@ declare module "sap/m/Dialog" {
       oEndButton: Button
     ): this;
     /**
-     * Sets a new value for property {@link #setEscapeHandler escapeHandler}.
+     * Sets a new value for property {@link #getEscapeHandler escapeHandler}.
      *
-     * This property expects a function with one parameter of type Promise. In the function, you should call
-     * either `resolve()` or `reject()` on the Promise object. The function allows you to define custom behavior
-     * which will be executed when the Escape key is pressed. By default, when the Escape key is pressed, the
-     * dialog is immediately closed.
+     * This property allows to define custom behavior if the Escape key is pressed. By default, the Dialog is
+     * closed.
+     *  The property expects a function with one object parameter with `resolve` and `reject` properties. In
+     * the function, either call `resolve` to close the dialog or call `reject` to prevent it from being closed.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
+     * @since 1.44
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -23192,11 +23186,7 @@ declare module "sap/m/Dialog" {
       /**
        * New value for property `escapeHandler`
        */
-      fnEscapeHandler?: (p1: {
-        resolve: Function;
-
-        reject: Function;
-      }) => void
+      sEscapeHandler?: EscapeHandler
     ): this;
     /**
      * Sets the aggregated {@link #getFooter footer}.
@@ -23496,6 +23486,11 @@ declare module "sap/m/Dialog" {
     ): this;
   }
   /**
+   * Escape handler for sap.m.Dialog control.
+   */
+  export type EscapeHandler = (oHandlers: object) => void;
+
+  /**
    * Describes the settings that can be provided to the Dialog constructor.
    */
   export interface $DialogSettings extends $ControlSettings {
@@ -23621,14 +23616,14 @@ declare module "sap/m/Dialog" {
     draggable?: boolean | PropertyBindingInfo | `{${string}}`;
 
     /**
-     * This property expects a function with one parameter of type Promise. In the function, you should call
-     * either `resolve()` or `reject()` on the Promise object.
-     *  The function allows you to define custom behavior which will be executed when the Escape key is pressed.
-     * By default, when the Escape key is pressed, the Dialog is immediately closed.
+     * This property allows to define custom behavior if the Escape key is pressed. By default, the Dialog is
+     * closed.
+     *  The property expects a function with one object parameter with `resolve` and `reject` properties. In
+     * the function, either call `resolve` to close the dialog or call `reject` to prevent it from being closed.
      *
      * @since 1.44
      */
-    escapeHandler?: Function | PropertyBindingInfo | `{${string}}`;
+    escapeHandler?: EscapeHandler | PropertyBindingInfo | `{${string}}`;
 
     /**
      * Indicates whether the Dialog will be closed automatically when a routing navigation occurs.
@@ -31046,7 +31041,11 @@ declare module "sap/m/FeedListItemAction" {
 declare module "sap/m/FlexBox" {
   import { default as Control, $ControlSettings } from "sap/ui/core/Control";
 
-  import { AccessibilityInfo, CSSSize } from "sap/ui/core/library";
+  import {
+    AccessibilityInfo,
+    CSSSize,
+    CSSGapShortHand,
+  } from "sap/ui/core/library";
 
   import {
     FlexAlignContent,
@@ -31206,6 +31205,18 @@ declare module "sap/m/FlexBox" {
      */
     getBackgroundDesign(): BackgroundDesign;
     /**
+     * Gets current value of property {@link #getColumnGap columnGap}.
+     *
+     * The size of the gap between columns.
+     *
+     * Default value is `empty string`.
+     *
+     * @since 1.134
+     *
+     * @returns Value of property `columnGap`
+     */
+    getColumnGap(): CSSSize;
+    /**
      * Gets current value of property {@link #getDirection direction}.
      *
      * Determines the direction of the layout of child elements.
@@ -31240,6 +31251,20 @@ declare module "sap/m/FlexBox" {
      * @returns Value of property `fitContainer`
      */
     getFitContainer(): boolean;
+    /**
+     * Gets current value of property {@link #getGap gap}.
+     *
+     * The size of the gap between columns and rows. It serves as a shorthand property for `rowGap` and `columnGap`
+     * properties. If either of the properties is set, the `gap` value will have lower priority and will be
+     * overwritten.
+     *
+     * Default value is `empty string`.
+     *
+     * @since 1.134
+     *
+     * @returns Value of property `gap`
+     */
+    getGap(): CSSGapShortHand;
     /**
      * Gets current value of property {@link #getHeight height}.
      *
@@ -31283,6 +31308,18 @@ declare module "sap/m/FlexBox" {
      * @returns Value of property `renderType`
      */
     getRenderType(): FlexRendertype;
+    /**
+     * Gets current value of property {@link #getRowGap rowGap}.
+     *
+     * The size of the gap between rows.
+     *
+     * Default value is `empty string`.
+     *
+     * @since 1.134
+     *
+     * @returns Value of property `rowGap`
+     */
+    getRowGap(): CSSSize;
     /**
      * Gets current value of property {@link #getWidth width}.
      *
@@ -31418,6 +31455,25 @@ declare module "sap/m/FlexBox" {
       sBackgroundDesign?: BackgroundDesign | keyof typeof BackgroundDesign
     ): this;
     /**
+     * Sets a new value for property {@link #getColumnGap columnGap}.
+     *
+     * The size of the gap between columns.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `empty string`.
+     *
+     * @since 1.134
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setColumnGap(
+      /**
+       * New value for property `columnGap`
+       */
+      sColumnGap?: CSSSize
+    ): this;
+    /**
      * Sets a new value for property {@link #getDirection direction}.
      *
      * Determines the direction of the layout of child elements.
@@ -31474,6 +31530,27 @@ declare module "sap/m/FlexBox" {
       bFitContainer?: boolean
     ): this;
     /**
+     * Sets a new value for property {@link #getGap gap}.
+     *
+     * The size of the gap between columns and rows. It serves as a shorthand property for `rowGap` and `columnGap`
+     * properties. If either of the properties is set, the `gap` value will have lower priority and will be
+     * overwritten.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `empty string`.
+     *
+     * @since 1.134
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setGap(
+      /**
+       * New value for property `gap`
+       */
+      sGap?: CSSGapShortHand
+    ): this;
+    /**
      * Sets a new value for property {@link #getHeight height}.
      *
      * The height of the `sap.m.FlexBox`. Note that when a percentage is given, for the height to work as expected,
@@ -31522,6 +31599,25 @@ declare module "sap/m/FlexBox" {
        * Render type in string format.
        */
       sValue: FlexRendertype | keyof typeof FlexRendertype
+    ): this;
+    /**
+     * Sets a new value for property {@link #getRowGap rowGap}.
+     *
+     * The size of the gap between rows.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `empty string`.
+     *
+     * @since 1.134
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setRowGap(
+      /**
+       * New value for property `rowGap`
+       */
+      sRowGap?: CSSSize
     ): this;
     /**
      * Sets a new value for property {@link #getWidth width}.
@@ -31660,6 +31756,29 @@ declare module "sap/m/FlexBox" {
       | (BackgroundDesign | keyof typeof BackgroundDesign)
       | PropertyBindingInfo
       | `{${string}}`;
+
+    /**
+     * The size of the gap between columns and rows. It serves as a shorthand property for `rowGap` and `columnGap`
+     * properties. If either of the properties is set, the `gap` value will have lower priority and will be
+     * overwritten.
+     *
+     * @since 1.134
+     */
+    gap?: CSSGapShortHand | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * The size of the gap between rows.
+     *
+     * @since 1.134
+     */
+    rowGap?: CSSSize | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * The size of the gap between columns.
+     *
+     * @since 1.134
+     */
+    columnGap?: CSSSize | PropertyBindingInfo | `{${string}}`;
 
     /**
      * Flex items within the flexible box layout
@@ -32266,6 +32385,17 @@ declare module "sap/m/FormattedText" {
      */
     getConvertLinksToAnchorTags(): LinkConversion;
     /**
+     * Gets current value of property {@link #getDisableStyleAttribute disableStyleAttribute}.
+     *
+     * Disables rendering of the `style` attribute in the `FormattedText`.
+     *
+     * Default value is `false`.
+     *
+     *
+     * @returns Value of property `disableStyleAttribute`
+     */
+    getDisableStyleAttribute(): boolean;
+    /**
      * Gets current value of property {@link #getHeight height}.
      *
      * Optional height of the control in CSS units.
@@ -32448,6 +32578,24 @@ declare module "sap/m/FormattedText" {
        * New value for property `convertLinksToAnchorTags`
        */
       sConvertLinksToAnchorTags?: LinkConversion | keyof typeof LinkConversion
+    ): this;
+    /**
+     * Sets a new value for property {@link #getDisableStyleAttribute disableStyleAttribute}.
+     *
+     * Disables rendering of the `style` attribute in the `FormattedText`.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `false`.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setDisableStyleAttribute(
+      /**
+       * New value for property `disableStyleAttribute`
+       */
+      bDisableStyleAttribute?: boolean
     ): this;
     /**
      * Sets a new value for property {@link #getHeight height}.
@@ -32635,6 +32783,11 @@ declare module "sap/m/FormattedText" {
       | (TextAlign | keyof typeof TextAlign)
       | PropertyBindingInfo
       | `{${string}}`;
+
+    /**
+     * Disables rendering of the `style` attribute in the `FormattedText`.
+     */
+    disableStyleAttribute?: boolean | PropertyBindingInfo | `{${string}}`;
 
     /**
      * List of `sap.m.Link` controls that will be used to replace the placeholders in the text. Placeholders
@@ -33125,7 +33278,11 @@ declare module "sap/m/GenericTile" {
    *
    * @since 1.34.0
    */
-  export default class GenericTile extends Control {
+  export default class GenericTile
+    extends Control
+    implements /* was: sap.f.IGridContainerItem */ Object
+  {
+    __implements__sap_f_IGridContainerItem: boolean;
     /**
      * Constructor for a new sap.m.GenericTile control.
      *
@@ -33432,7 +33589,8 @@ declare module "sap/m/GenericTile" {
     /**
      * Gets current value of property {@link #getAriaRole ariaRole}.
      *
-     * Additional description for aria-role.
+     * Additional description for aria-role. *Note:** When the control is placed inside a `sap.f.GridContainer`,
+     * its accessibility role is overridden by the accessibility role specified by the `sap.f.GridContainer`.
      *
      * @since 1.83
      *
@@ -33521,6 +33679,13 @@ declare module "sap/m/GenericTile" {
      * @returns Value of property `frameType`
      */
     getFrameType(): FrameType;
+    /**
+     * Returns the accessibility role for the `sap.f.GridContainer` item.
+     *
+     *
+     * @returns The accessibility role for the `sap.f.GridContainer` item
+     */
+    getGridItemRole(): string;
     /**
      * Gets current value of property {@link #getHeader header}.
      *
@@ -33984,7 +34149,8 @@ declare module "sap/m/GenericTile" {
     /**
      * Sets a new value for property {@link #getAriaRole ariaRole}.
      *
-     * Additional description for aria-role.
+     * Additional description for aria-role. *Note:** When the control is placed inside a `sap.f.GridContainer`,
+     * its accessibility role is overridden by the accessibility role specified by the `sap.f.GridContainer`.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -34634,6 +34800,9 @@ declare module "sap/m/GenericTile" {
 
     /**
      * Additional description for aria-role.
+     *
+     * **Note:** When the control is placed inside a `sap.f.GridContainer`, its accessibility role is overridden
+     * by the accessibility role specified by the `sap.f.GridContainer`.
      *
      * @since 1.83
      */
@@ -43667,9 +43836,9 @@ declare module "sap/m/Input" {
        * filtered. Returning true will add this item to the popup, returning false will not display it.
        */
       fnFilter: (
-        p1: string,
-        p2: Item,
-        p3: boolean
+        p1?: string,
+        p2?: Item,
+        p3?: boolean
       ) => boolean | undefined | Function
     ): this;
     /**
@@ -43747,9 +43916,9 @@ declare module "sap/m/Input" {
        * must return a result string that will be displayed as the input field's value.
        */
       fnFilter: (
-        p1: string,
-        p2: Item,
-        p3: boolean
+        p1?: string,
+        p2?: Item,
+        p3?: boolean
       ) => boolean | undefined | Function
     ): this;
     /**
@@ -112203,7 +112372,10 @@ declare module "sap/m/SelectDialog" {
    *     instead.   Note:: The property `growing` determines the progressive loading. If it's set to `true`
    *     (the default value), the selected count (if present) and search, will work for currently loaded items
    *     only. To make sure that all items in the list are loaded at once and the above features works properly,
-   *     we recommend setting the `growing` property to `false`. Responsive Behavior:
+   *     we recommend setting the `growing` property to `false`. **Note: **The default size limit for entries
+   *     used for list bindings is set to 100. To change this behavior, you can adjust the size limit by using
+   *     `sap.ui.model.Model.prototype.setSizeLimit`; see {@link sap.ui.model.Model#setSizeLimit}. Responsive
+   *     Behavior:
    * 	 -  On phones, the select dialog takes up the whole screen.
    * 	 -  On desktop and tablet devices, the select dialog appears as a popover.   When using the `sap.m.SelectDialog`
    *     in SAP Quartz and Horizon themes, the breakpoints and layout paddings could be determined by the dialog's
@@ -112689,8 +112861,8 @@ declare module "sap/m/SelectDialog" {
      * bound model (progressive loading). **Note:** This feature only works when an `items` aggregation is bound.
      * **Note:** Growing property, must not be used together with two-way binding. **Note:** If the property
      * is set to `true`, selected count (if present) and search, will work for currently loaded items only.
-     * To make sure that all items in the table are loaded at once and the above features work properly, we
-     * recommend setting the `growing` property to false.
+     * To make sure that all items in the list are loaded at once and the above features work properly, we recommend
+     * setting the `growing` property to false.
      *
      * Default value is `true`.
      *
@@ -113195,8 +113367,8 @@ declare module "sap/m/SelectDialog" {
      * bound model (progressive loading). **Note:** This feature only works when an `items` aggregation is bound.
      * **Note:** Growing property, must not be used together with two-way binding. **Note:** If the property
      * is set to `true`, selected count (if present) and search, will work for currently loaded items only.
-     * To make sure that all items in the table are loaded at once and the above features work properly, we
-     * recommend setting the `growing` property to false.
+     * To make sure that all items in the list are loaded at once and the above features work properly, we recommend
+     * setting the `growing` property to false.
      *
      * @since 1.56
      */
@@ -143567,12 +143739,15 @@ declare module "sap/m/TableSelectDialog" {
    * 	 - The property `growing` must not be used together with two-way binding. When the property `growing`
    *     is set to `true` (default value), selected count (if present) and search, will work for currently loaded
    *     items only. To make sure that all items in the table are loaded at once and the above features work properly,
-   *     set the property to `false`. Since version 1.58, the columns headers and the info toolbar are sticky
-   *     (remain fixed on top when scrolling). This feature is not supported in all browsers. The TableSelectDialog
-   *     is usually displayed at the center of the screen. Its size and position can be changed by the user. To
-   *     enable this you need to set the `resizable` and `draggable` properties. Both properties are available
-   *     only in desktop mode. For more information on current restrictions, you can refer to the {@link sap.m.ListBase sap.m.ListBase }
-   *     `sticky` property.  Responsive Behavior:
+   *     set the property to `false`. **Note: **The default size limit for entries used for table bindings is
+   *     set to 100. To change this behavior, you can adjust the size limit by using `sap.ui.model.Model.prototype.setSizeLimit`;
+   *     see {@link sap.ui.model.Model#setSizeLimit}. Since version 1.58, the columns headers and the info
+   *     toolbar are sticky (remain fixed on top when scrolling). This feature is not supported in all browsers.
+   *     The TableSelectDialog is usually displayed at the center of the screen. Its size and position can
+   *     be changed by the user. To enable this you need to set the `resizable` and `draggable` properties. Both
+   *     properties are available only in desktop mode. For more information on current restrictions, you can
+   *     refer to the {@link sap.m.ListBase sap.m.ListBase} `sticky` property.  Responsive Behavior:
+   *
    * 	 - On smaller screens, the columns of the table wrap and build a list that shows all the information.
    *      When using the `sap.m.TableSelectDialog` in SAP Quartz and Horizon themes, the breakpoints and
    *     layout paddings could be determined by the dialog's width. To enable this concept and add responsive
@@ -149199,6 +149374,8 @@ declare module "sap/m/TimePickerClocks" {
 
   import UI5Date from "sap/ui/core/date/UI5Date";
 
+  import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
+
   /**
    * A picker clocks container control used inside the {@link sap.m.TimePicker}.
    *
@@ -149268,6 +149445,17 @@ declare module "sap/m/TimePickerClocks" {
      */
     static getMetadata(): ElementMetadata;
     /**
+     * Gets current value of property {@link #getSkipAnimation skipAnimation}.
+     *
+     * When set to `true`, the clock will be displayed without the animation.
+     *
+     * Default value is `false`.
+     *
+     *
+     * @returns Value of property `skipAnimation`
+     */
+    getSkipAnimation(): boolean;
+    /**
      * Gets the time values from the clocks, as a date object.
      *
      *
@@ -149278,6 +149466,32 @@ declare module "sap/m/TimePickerClocks" {
      * Initializes the control.
      */
     init(): void;
+    /**
+     * Prepare the control for opening. If there are already clock and button objects created, set their appearance-related
+     * properties.
+     *
+     *
+     * @returns Pointer to the control instance to allow method chaining
+     */
+    prepareForOpen(): this;
+    /**
+     * Sets a new value for property {@link #getSkipAnimation skipAnimation}.
+     *
+     * When set to `true`, the clock will be displayed without the animation.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `false`.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setSkipAnimation(
+      /**
+       * New value for property `skipAnimation`
+       */
+      bSkipAnimation?: boolean
+    ): this;
     /**
      * Sets the value of the `TimePickerClocks` container.
      *
@@ -149290,18 +149504,16 @@ declare module "sap/m/TimePickerClocks" {
        */
       sValue: string
     ): this;
-    /**
-     * Opens first clock.
-     *
-     *
-     * @returns Pointer to the control instance to allow method chaining
-     */
-    showFirstClock(): this;
   }
   /**
    * Describes the settings that can be provided to the TimePickerClocks constructor.
    */
-  export interface $TimePickerClocksSettings extends $ControlSettings {}
+  export interface $TimePickerClocksSettings extends $ControlSettings {
+    /**
+     * When set to `true`, the clock will be displayed without the animation.
+     */
+    skipAnimation?: boolean | PropertyBindingInfo | `{${string}}`;
+  }
 }
 
 declare module "sap/m/TimePickerInputs" {
@@ -155824,6 +156036,55 @@ declare module "sap/m/upload/UploaderTableItem" {
       oListener?: object
     ): this;
     /**
+     * Attaches event handler `fnFunction` to the {@link #event:uploadTerminated uploadTerminated} event of
+     * this `sap.m.upload.UploaderTableItem`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.upload.UploaderTableItem` itself.
+     *
+     * The event is fired when an XHR request reports its termination.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachUploadTerminated(
+      /**
+       * An application-specific payload object that will be passed to the event handler along with the event
+       * object when firing the event
+       */
+      oData: object,
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: UploaderTableItem$UploadTerminatedEvent) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.upload.UploaderTableItem` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:uploadTerminated uploadTerminated} event of
+     * this `sap.m.upload.UploaderTableItem`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.upload.UploaderTableItem` itself.
+     *
+     * The event is fired when an XHR request reports its termination.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachUploadTerminated(
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: UploaderTableItem$UploadTerminatedEvent) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.upload.UploaderTableItem` itself
+       */
+      oListener?: object
+    ): this;
+    /**
      * Detaches event handler `fnFunction` from the {@link #event:uploadCompleted uploadCompleted} event of
      * this `sap.m.upload.UploaderTableItem`.
      *
@@ -155875,6 +156136,25 @@ declare module "sap/m/upload/UploaderTableItem" {
        * The function to be called, when the event occurs
        */
       fnFunction: (p1: UploaderTableItem$UploadStartedEvent) => void,
+      /**
+       * Context object on which the given function had to be called
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Detaches event handler `fnFunction` from the {@link #event:uploadTerminated uploadTerminated} event of
+     * this `sap.m.upload.UploaderTableItem`.
+     *
+     * The passed function and listener object must match the ones used for event registration.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    detachUploadTerminated(
+      /**
+       * The function to be called, when the event occurs
+       */
+      fnFunction: (p1: UploaderTableItem$UploadTerminatedEvent) => void,
       /**
        * Context object on which the given function had to be called
        */
@@ -155938,6 +156218,19 @@ declare module "sap/m/upload/UploaderTableItem" {
        * Parameters to pass along with the event
        */
       mParameters?: UploaderTableItem$UploadStartedEventParameters
+    ): this;
+    /**
+     * Fires event {@link #event:uploadTerminated uploadTerminated} to attached listeners.
+     *
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    fireUploadTerminated(
+      /**
+       * Parameters to pass along with the event
+       */
+      mParameters?: UploaderTableItem$UploadTerminatedEventParameters
     ): this;
     /**
      * Gets current value of property {@link #getDownloadUrl downloadUrl}.
@@ -156050,6 +156343,15 @@ declare module "sap/m/upload/UploaderTableItem" {
       bUseMultipart?: boolean
     ): this;
     /**
+     * Attempts to terminate the process of uploading the specified file.
+     */
+    terminateItem(
+      /**
+       * Item representing the file whose ongoing upload process is to be terminated.
+       */
+      oItem: UploadItem
+    ): void;
+    /**
      * Starts the process of uploading the specified file.
      */
     uploadItem(
@@ -156107,6 +156409,13 @@ declare module "sap/m/upload/UploaderTableItem" {
      * The event is fired when an XHR request reports successful completion of upload process.
      */
     uploadCompleted?: (oEvent: UploaderTableItem$UploadCompletedEvent) => void;
+
+    /**
+     * The event is fired when an XHR request reports its termination.
+     */
+    uploadTerminated?: (
+      oEvent: UploaderTableItem$UploadTerminatedEvent
+    ) => void;
   }
 
   /**
@@ -156190,6 +156499,24 @@ declare module "sap/m/upload/UploaderTableItem" {
     UploaderTableItem$UploadStartedEventParameters,
     UploaderTableItem
   >;
+
+  /**
+   * Parameters of the UploaderTableItem#uploadTerminated event.
+   */
+  export interface UploaderTableItem$UploadTerminatedEventParameters {
+    /**
+     * The item that is going to be deleted.
+     */
+    item?: UploadItem;
+  }
+
+  /**
+   * Event object of the UploaderTableItem#uploadTerminated event.
+   */
+  export type UploaderTableItem$UploadTerminatedEvent = Event<
+    UploaderTableItem$UploadTerminatedEventParameters,
+    UploaderTableItem
+  >;
 }
 
 declare module "sap/m/upload/UploadItem" {
@@ -156205,6 +156532,8 @@ declare module "sap/m/upload/UploadItem" {
     PropertyBindingInfo,
     AggregationBindingInfo,
   } from "sap/ui/base/ManagedObject";
+
+  import Event from "sap/ui/base/Event";
 
   /**
    * `sap.m.upload.UploadItem` represents one item to be uploaded using the {@link sap.m.plugins.UploadSetwithTable UploadSetwithTable}
@@ -156290,12 +156619,148 @@ declare module "sap/m/upload/UploadItem" {
       oHeaderField: Item
     ): this;
     /**
+     * Attaches event handler `fnFunction` to the {@link #event:uploadProgress uploadProgress} event of this
+     * `sap.m.upload.UploadItem`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.upload.UploadItem` itself.
+     *
+     * The event is fired every time an XHR request reports progress while uploading.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachUploadProgress(
+      /**
+       * An application-specific payload object that will be passed to the event handler along with the event
+       * object when firing the event
+       */
+      oData: object,
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: UploadItem$UploadProgressEvent) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.upload.UploadItem` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:uploadProgress uploadProgress} event of this
+     * `sap.m.upload.UploadItem`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.upload.UploadItem` itself.
+     *
+     * The event is fired every time an XHR request reports progress while uploading.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachUploadProgress(
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: UploadItem$UploadProgressEvent) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.upload.UploadItem` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:uploadTerminated uploadTerminated} event of
+     * this `sap.m.upload.UploadItem`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.upload.UploadItem` itself.
+     *
+     * This event is fired right after the upload is terminated.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachUploadTerminated(
+      /**
+       * An application-specific payload object that will be passed to the event handler along with the event
+       * object when firing the event
+       */
+      oData: object,
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: UploadItem$UploadTerminatedEvent) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.upload.UploadItem` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:uploadTerminated uploadTerminated} event of
+     * this `sap.m.upload.UploadItem`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.upload.UploadItem` itself.
+     *
+     * This event is fired right after the upload is terminated.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachUploadTerminated(
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: UploadItem$UploadTerminatedEvent) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.upload.UploadItem` itself
+       */
+      oListener?: object
+    ): this;
+    /**
      * Destroys all the headerFields in the aggregation {@link #getHeaderFields headerFields}.
      *
      *
      * @returns Reference to `this` in order to allow method chaining
      */
     destroyHeaderFields(): this;
+    /**
+     * Detaches event handler `fnFunction` from the {@link #event:uploadProgress uploadProgress} event of this
+     * `sap.m.upload.UploadItem`.
+     *
+     * The passed function and listener object must match the ones used for event registration.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    detachUploadProgress(
+      /**
+       * The function to be called, when the event occurs
+       */
+      fnFunction: (p1: UploadItem$UploadProgressEvent) => void,
+      /**
+       * Context object on which the given function had to be called
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Detaches event handler `fnFunction` from the {@link #event:uploadTerminated uploadTerminated} event of
+     * this `sap.m.upload.UploadItem`.
+     *
+     * The passed function and listener object must match the ones used for event registration.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    detachUploadTerminated(
+      /**
+       * The function to be called, when the event occurs
+       */
+      fnFunction: (p1: UploadItem$UploadTerminatedEvent) => void,
+      /**
+       * Context object on which the given function had to be called
+       */
+      oListener?: object
+    ): this;
     /**
      * Downloads the item. Only possible when the item has a valid URL specified in the `url` property.
      *
@@ -156308,6 +156773,32 @@ declare module "sap/m/upload/UploadItem" {
        */
       bAskForLocation: boolean
     ): boolean;
+    /**
+     * Fires event {@link #event:uploadProgress uploadProgress} to attached listeners.
+     *
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    fireUploadProgress(
+      /**
+       * Parameters to pass along with the event
+       */
+      mParameters?: UploadItem$UploadProgressEventParameters
+    ): this;
+    /**
+     * Fires event {@link #event:uploadTerminated uploadTerminated} to attached listeners.
+     *
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    fireUploadTerminated(
+      /**
+       * Parameters to pass along with the event
+       */
+      mParameters?: UploadItem$UploadTerminatedEventParameters
+    ): this;
     /**
      * Returns the details of the file selected from the CloudFilePicker control.
      *
@@ -156606,6 +157097,14 @@ declare module "sap/m/upload/UploadItem" {
        */
       sUrl?: string
     ): this;
+    /**
+     * API to terminate the upload of an item. With success, the event `uploadTerminated` is fired on the `UploadItem`.
+     * Termination is only possible if the item is in `Uploading` state and uploadItem is associated with `UploadSetwithTable`
+     * plugin.
+     *
+     * @since 1.134
+     */
+    terminateUpload(): void;
   }
   /**
    * Describes the settings that can be provided to the UploadItem constructor.
@@ -156662,7 +157161,60 @@ declare module "sap/m/upload/UploadItem" {
      * Header fields to be included in the header section of an XMLHttpRequest (XHR) request
      */
     headerFields?: Item[] | Item | AggregationBindingInfo | `{${string}}`;
+
+    /**
+     * The event is fired every time an XHR request reports progress while uploading.
+     */
+    uploadProgress?: (oEvent: UploadItem$UploadProgressEvent) => void;
+
+    /**
+     * This event is fired right after the upload is terminated.
+     */
+    uploadTerminated?: (oEvent: UploadItem$UploadTerminatedEvent) => void;
   }
+
+  /**
+   * Parameters of the UploadItem#uploadProgress event.
+   */
+  export interface UploadItem$UploadProgressEventParameters {
+    /**
+     * The number of bytes transferred since the beginning of the operation. laoded parameter doesn't include
+     * headers and other overhead, but only the content itself
+     */
+    loaded?: int;
+
+    /**
+     * The total number of bytes of content that is transferred during the operation. If the total size is unknown,
+     * this value is zero.
+     */
+    total?: int;
+  }
+
+  /**
+   * Event object of the UploadItem#uploadProgress event.
+   */
+  export type UploadItem$UploadProgressEvent = Event<
+    UploadItem$UploadProgressEventParameters,
+    UploadItem
+  >;
+
+  /**
+   * Parameters of the UploadItem#uploadTerminated event.
+   */
+  export interface UploadItem$UploadTerminatedEventParameters {
+    /**
+     * The file whose upload has just been terminated.
+     */
+    item?: UploadItem;
+  }
+
+  /**
+   * Event object of the UploadItem#uploadTerminated event.
+   */
+  export type UploadItem$UploadTerminatedEvent = Event<
+    UploadItem$UploadTerminatedEventParameters,
+    UploadItem
+  >;
 }
 
 declare module "sap/m/upload/UploadItemConfiguration" {

@@ -1,4 +1,4 @@
-// For Library Version: 1.134.0
+// For Library Version: 1.135.0
 
 declare module "sap/f/library" {
   export interface IShellBar {
@@ -1645,6 +1645,17 @@ declare module "sap/m/library" {
    */
   export interface ITableItem {
     __implements__sap_m_ITableItem: boolean;
+  }
+
+  /**
+   * Interface for controls placed in the `content` aggregation of `{@link sap.m.Toolbar}` or `{@link sap.m.OverflowToolbar}`,
+   * which need to indicate whether they are interactive or not.
+   *
+   * Controls that implement this interface should have the following method: `_getToolbarInteractive` - returns
+   * boolean value that shows whether the control is interactive or not
+   */
+  export interface IToolbarInteractiveControl {
+    __implements__sap_m_IToolbarInteractiveControl: boolean;
   }
 
   /**
@@ -3896,6 +3907,8 @@ declare module "sap/m/library" {
    * In case the less parameter color cannot be determined, the validation fails. You need to check if less
    * parameters are supported on control level. An empty string is also allowed and has the same effect as
    * setting no color.
+   *
+   * @deprecated As of version 1.135. the concept has been discarded.
    */
   export type ValueCSSColor = string;
 
@@ -9106,6 +9119,7 @@ declare module "sap/m/Breadcrumbs" {
   import {
     IBreadcrumbs,
     IOverflowToolbarContent,
+    IToolbarInteractiveControl,
     BreadcrumbsSeparatorStyle,
   } from "sap/m/library";
 
@@ -9133,7 +9147,7 @@ declare module "sap/m/Breadcrumbs" {
       IBreadcrumbs,
       IOverflowToolbarContent,
       IShrinkable,
-      /* was: sap.m.IToolbarInteractiveControl */ Object
+      IToolbarInteractiveControl
   {
     __implements__sap_m_IBreadcrumbs: boolean;
     __implements__sap_m_IOverflowToolbarContent: boolean;
@@ -10566,9 +10580,14 @@ declare module "sap/m/Button" {
     CSSSize,
   } from "sap/ui/core/library";
 
-  import Event from "sap/ui/base/Event";
+  import {
+    IToolbarInteractiveControl,
+    ButtonAccessibleRole,
+    BadgeStyle,
+    ButtonType,
+  } from "sap/m/library";
 
-  import { ButtonAccessibleRole, BadgeStyle, ButtonType } from "sap/m/library";
+  import Event from "sap/ui/base/Event";
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
@@ -10596,10 +10615,7 @@ declare module "sap/m/Button" {
    */
   export default class Button
     extends Control
-    implements
-      IFormContent,
-      IAccessKeySupport,
-      /* was: sap.m.IToolbarInteractiveControl */ Object
+    implements IFormContent, IAccessKeySupport, IToolbarInteractiveControl
   {
     __implements__sap_ui_core_IFormContent: boolean;
     __implements__sap_ui_core_IAccessKeySupport: boolean;
@@ -12905,6 +12921,8 @@ declare module "sap/m/CheckBox" {
     CSSSize,
   } from "sap/ui/core/library";
 
+  import { IToolbarInteractiveControl } from "sap/m/library";
+
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
   import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
@@ -12951,7 +12969,7 @@ declare module "sap/m/CheckBox" {
       IFormContent,
       ISemanticFormContent,
       IAccessKeySupport,
-      /* was: sap.m.IToolbarInteractiveControl */ Object
+      IToolbarInteractiveControl
   {
     __implements__sap_ui_core_IFormContent: boolean;
     __implements__sap_ui_core_ISemanticFormContent: boolean;
@@ -16233,6 +16251,8 @@ declare module "sap/m/ComboBox" {
     $ComboBoxBaseSettings,
   } from "sap/m/ComboBoxBase";
 
+  import { IToolbarInteractiveControl } from "sap/m/library";
+
   import List from "sap/m/List";
 
   import Popover from "sap/m/Popover";
@@ -16305,7 +16325,7 @@ declare module "sap/m/ComboBox" {
    */
   export default class ComboBox
     extends ComboBoxBase
-    implements /* was: sap.m.IToolbarInteractiveControl */ Object
+    implements IToolbarInteractiveControl
   {
     __implements__sap_m_IToolbarInteractiveControl: boolean;
     /**
@@ -20697,6 +20717,8 @@ declare module "sap/m/DateTimeField" {
 declare module "sap/m/DateTimeInput" {
   import { default as Control, $ControlSettings } from "sap/ui/core/Control";
 
+  import { IToolbarInteractiveControl, DateTimeInputType } from "sap/m/library";
+
   import {
     ID,
     AccessibilityInfo,
@@ -20709,8 +20731,6 @@ declare module "sap/m/DateTimeInput" {
   import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
-
-  import { DateTimeInputType } from "sap/m/library";
 
   import Event from "sap/ui/base/Event";
 
@@ -20726,7 +20746,7 @@ declare module "sap/m/DateTimeInput" {
    */
   export default class DateTimeInput
     extends Control
-    implements /* was: sap.m.IToolbarInteractiveControl */ Object
+    implements IToolbarInteractiveControl
   {
     __implements__sap_m_IToolbarInteractiveControl: boolean;
     /**
@@ -29911,6 +29931,17 @@ declare module "sap/m/FeedListItem" {
      */
     getConvertLinksToAnchorTags(): LinkConversion;
     /**
+     * Gets current value of property {@link #getDisableStyleAttribute disableStyleAttribute}.
+     *
+     * Disables rendering of the `style` attribute in the `FormattedText`.
+     *
+     * Default value is `false`.
+     *
+     *
+     * @returns Value of property `disableStyleAttribute`
+     */
+    getDisableStyleAttribute(): boolean;
+    /**
      * Gets current value of property {@link #getIcon icon}.
      *
      * Icon to be displayed as graphical element within the FeedListItem. This can be an image or an icon from
@@ -30191,6 +30222,24 @@ declare module "sap/m/FeedListItem" {
        * New value for property `convertLinksToAnchorTags`
        */
       sConvertLinksToAnchorTags?: LinkConversion | keyof typeof LinkConversion
+    ): this;
+    /**
+     * Sets a new value for property {@link #getDisableStyleAttribute disableStyleAttribute}.
+     *
+     * Disables rendering of the `style` attribute in the `FormattedText`.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `false`.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setDisableStyleAttribute(
+      /**
+       * New value for property `disableStyleAttribute`
+       */
+      bDisableStyleAttribute?: boolean
     ): this;
     /**
      * Sets a new value for property {@link #getIcon icon}.
@@ -30615,6 +30664,11 @@ declare module "sap/m/FeedListItem" {
      * is able to set the value to its needs.
      */
     maxCharacters?: int | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * Disables rendering of the `style` attribute in the `FormattedText`.
+     */
+    disableStyleAttribute?: boolean | PropertyBindingInfo | `{${string}}`;
 
     /**
      * Contains {@link sap.m.FeedListItemAction elements} that are displayed in the action sheet.
@@ -32803,6 +32857,7 @@ declare module "sap/m/GenericTag" {
 
   import {
     IOverflowToolbarContent,
+    IToolbarInteractiveControl,
     GenericTagDesign,
     OverflowToolbarConfig,
     GenericTagValueState,
@@ -32831,9 +32886,7 @@ declare module "sap/m/GenericTag" {
    */
   export default class GenericTag
     extends Control
-    implements
-      IOverflowToolbarContent,
-      /* was: sap.m.IToolbarInteractiveControl */ Object
+    implements IOverflowToolbarContent, IToolbarInteractiveControl
   {
     __implements__sap_m_IOverflowToolbarContent: boolean;
     __implements__sap_m_IToolbarInteractiveControl: boolean;
@@ -35014,6 +35067,11 @@ declare module "sap/m/GroupHeaderListItem" {
    * `sap.m.GroupHeaderListItem` is used to display the title of a group and act as separator between groups
    * in `sap.m.List` and `sap.m.Table`. **Note:** The inherited properties `unread`, `selected`, `counter`
    * and `press` event from `sap.m.ListItemBase` are not supported.
+   *
+   * There are the following known restrictions:
+   * 	 - When a list is manually populated with items and groups without using data binding, changes to the
+   *     order or group structure will only be correctly applied when all items are removed and reinserted again.
+   *
    *
    * @since 1.12
    */
@@ -39778,9 +39836,7 @@ declare module "sap/m/IllustratedMessage" {
       /**
        * New value for property `illustrationSize`
        */
-      sIllustrationSize?:
-        | IllustratedMessageSize
-        | keyof typeof IllustratedMessageSize
+      sIllustrationSize?: IllustratedMessageSize
     ): this;
     /**
      * Sets a new value for property {@link #getIllustrationType illustrationType}.
@@ -39916,7 +39972,7 @@ declare module "sap/m/IllustratedMessage" {
      * @since 1.98
      */
     illustrationSize?:
-      | (IllustratedMessageSize | keyof typeof IllustratedMessageSize)
+      | IllustratedMessageSize
       | PropertyBindingInfo
       | `{${string}}`;
 
@@ -40026,20 +40082,52 @@ declare module "sap/m/IllustratedMessageSize" {
     Base = "Base",
     /**
      * Dialog `Illustration` size (M breakpoint). Suitable for dialogs.
+     *
+     * @deprecated As of version 1.135. replaced by {@link sap.m.IllustratedMessageSize.Medium}
      */
     Dialog = "Dialog",
     /**
      * Dot `Illustration` size (XS breakpoint). Suitable for spaces with little vertical space.
      *
      * @since 1.108
+     * @deprecated As of version 1.135. replaced by {@link sap.m.IllustratedMessageSize.ExtraSmall}
      */
     Dot = "Dot",
     /**
+     * Extra Small `Illustration` size. Alias for `Dot` size (XS breakpoint). Suitable for spaces with little
+     * vertical space.
+     *
+     * @since 1.136
+     */
+    ExtraSmall = "Dot",
+    /**
+     * Large `Illustration` size. Alias for `Scene` size (L breakpoint). Suitable for a `Page` or a table.
+     *
+     * @since 1.136
+     */
+    Large = "Scene",
+    /**
+     * Medium `Illustration` size. Alias for `Dialog` size (M breakpoint). Suitable for dialogs.
+     *
+     * @since 1.136
+     */
+    Medium = "Dialog",
+    /**
      * Scene `Illustration` size (L breakpoint). Suitable for a `Page` or a table.
+     *
+     * @deprecated As of version 1.135. replaced by {@link sap.m.IllustratedMessageSize.Large}
      */
     Scene = "Scene",
     /**
+     * Small `Illustration` size. Alias for `Spot` size (S breakpoint). Suitable for cards (four columns).
+     *
+     * @since 1.136
+     */
+    Small = "Spot",
+    /**
      * Spot `Illustration` size (S breakpoint). Suitable for cards (four columns).
+     *
+     * @deprecated As of version 1.135. replaced by {@link sap.m.IllustratedMessageSize.Small}
      */
     Spot = "Spot",
   }
@@ -40054,7 +40142,13 @@ declare module "sap/m/IllustratedMessageType" {
    */
   enum IllustratedMessageType {
     /**
+     * "Achievement" illustration type.
+     */
+    Achievement = "sapIllus-Achievement",
+    /**
      * "Add Column" illustration type.
+     *
+     * @deprecated As of version 1.135. replaced by {@link sap.m.IllustratedMessageType.AddingColumns}
      */
     AddColumn = "sapIllus-AddColumn",
     /**
@@ -40062,9 +40156,19 @@ declare module "sap/m/IllustratedMessageType" {
      */
     AddDimensions = "sapIllus-AddDimensions",
     /**
+     * "Adding Columns" illustration type.
+     */
+    AddingColumns = "sapIllus-AddingColumns",
+    /**
      * "Add People" illustration type.
+     *
+     * @deprecated As of version 1.135. replaced by {@link sap.m.IllustratedMessageType.AddPeopleToCalendar}
      */
     AddPeople = "sapIllus-AddPeople",
+    /**
+     * "Add People To Calendar" illustration type.
+     */
+    AddPeopleToCalendar = "sapIllus-AddPeopleToCalendar",
     /**
      * "Balloon Sky" illustration type.
      */
@@ -40078,11 +40182,19 @@ declare module "sap/m/IllustratedMessageType" {
      */
     Connection = "sapIllus-Connection",
     /**
+     * "Drag Files To Upload" illustration type.
+     */
+    DragFilesToUpload = "sapIllus-DragFilesToUpload",
+    /**
      * "Empty Calendar" illustration type.
+     *
+     * @deprecated As of version 1.135. replaced by {@link sap.m.IllustratedMessageType.NoActivities}
      */
     EmptyCalendar = "sapIllus-EmptyCalendar",
     /**
      * "Empty List" illustration type.
+     *
+     * @deprecated As of version 1.135. replaced by {@link sap.m.IllustratedMessageType.NoEntries}
      */
     EmptyList = "sapIllus-EmptyList",
     /**
@@ -40091,16 +40203,34 @@ declare module "sap/m/IllustratedMessageType" {
     EmptyPlanningCalendar = "sapIllus-EmptyPlanningCalendar",
     /**
      * "Error Screen" illustration type.
+     *
+     * @deprecated As of version 1.135. replaced by {@link sap.m.IllustratedMessageType.UnableToUpload}
      */
     ErrorScreen = "sapIllus-ErrorScreen",
     /**
+     * "Filtering Columns" illustration type.
+     */
+    FilteringColumns = "sapIllus-FilteringColumns",
+    /**
      * "Filter Table" illustration type.
+     *
+     * @deprecated As of version 1.135. replaced by {@link sap.m.IllustratedMessageType.FilteringColumns}
      */
     FilterTable = "sapIllus-FilterTable",
     /**
+     * "Grouping Columns" illustration type.
+     */
+    GroupingColumns = "sapIllus-GroupingColumns",
+    /**
      * "Group Table" illustration type.
+     *
+     * @deprecated As of version 1.135. replaced by {@link sap.m.IllustratedMessageType.GroupingColumns}
      */
     GroupTable = "sapIllus-GroupTable",
+    /**
+     * "KeyTask" illustration type.
+     */
+    KeyTask = "sapIllus-KeyTask",
     /**
      * "New Mail" illustration type.
      */
@@ -40109,6 +40239,10 @@ declare module "sap/m/IllustratedMessageType" {
      * "No Activities" illustration type.
      */
     NoActivities = "sapIllus-NoActivities",
+    /**
+     * "No Chart Data" illustration type.
+     */
+    NoChartData = "sapIllus-NoChartData",
     /**
      * "No Columns Set" illustration type.
      */
@@ -40119,6 +40253,8 @@ declare module "sap/m/IllustratedMessageType" {
     NoData = "sapIllus-NoData",
     /**
      * "No Dimensions Set" illustration type.
+     *
+     * @deprecated As of version 1.135. replaced by {@link sap.m.IllustratedMessageType.NoChartData}
      */
     NoDimensionsSet = "sapIllus-NoDimensionsSet",
     /**
@@ -40135,6 +40271,8 @@ declare module "sap/m/IllustratedMessageType" {
     NoMail = "sapIllus-NoMail",
     /**
      * "No Email v1" illustration type.
+     *
+     * @deprecated As of version 1.135. replaced by {@link sap.m.IllustratedMessageType.NoMail}
      */
     NoMailV1 = "sapIllus-NoMail_v1",
     /**
@@ -40147,6 +40285,8 @@ declare module "sap/m/IllustratedMessageType" {
     NoSavedItems = "sapIllus-NoSavedItems",
     /**
      * "No Saved Items v1" illustration type.
+     *
+     * @deprecated As of version 1.135. replaced by {@link sap.m.IllustratedMessageType.NoSavedItems}
      */
     NoSavedItemsV1 = "sapIllus-NoSavedItems_v1",
     /**
@@ -40159,6 +40299,8 @@ declare module "sap/m/IllustratedMessageType" {
     NoTasks = "sapIllus-NoTasks",
     /**
      * "No Tasks v1" illustration type.
+     *
+     * @deprecated As of version 1.135. replaced by {@link sap.m.IllustratedMessageType.NoTasks}
      */
     NoTasksV1 = "sapIllus-NoTasks_v1",
     /**
@@ -40166,19 +40308,35 @@ declare module "sap/m/IllustratedMessageType" {
      */
     PageNotFound = "sapIllus-PageNotFound",
     /**
+     * "Receive Appreciation" illustration type.
+     */
+    ReceiveAppreciation = "sapIllus-ReceiveAppreciation",
+    /**
      * "Reload Screen" illustration type.
+     *
+     * @deprecated As of version 1.135. replaced by {@link sap.m.IllustratedMessageType.UnableToLoad}
      */
     ReloadScreen = "sapIllus-ReloadScreen",
     /**
      * "Resize Column" illustration type.
+     *
+     * @deprecated As of version 1.135. replaced by {@link sap.m.IllustratedMessageType.ResizingColumns}
      */
     ResizeColumn = "sapIllus-ResizeColumn",
     /**
+     * "Resizing Columns" illustration type.
+     */
+    ResizingColumns = "sapIllus-ResizingColumns",
+    /**
      * "Search Earth" illustration type.
+     *
+     * @deprecated As of version 1.135. replaced by {@link sap.m.IllustratedMessageType.BeforeSearch}
      */
     SearchEarth = "sapIllus-SearchEarth",
     /**
      * "Search Folder" illustration type.
+     *
+     * @deprecated As of version 1.135. replaced by {@link sap.m.IllustratedMessageType.NoSearchResults}
      */
     SearchFolder = "sapIllus-SearchFolder",
     /**
@@ -40187,18 +40345,26 @@ declare module "sap/m/IllustratedMessageType" {
     SignOut = "sapIllus-SignOut",
     /**
      * "Simple Balloon" illustration type.
+     *
+     * @deprecated As of version 1.135. replaced by {@link sap.m.IllustratedMessageType.ReceiveAppreciation}
      */
     SimpleBalloon = "sapIllus-SimpleBalloon",
     /**
      * "Simple Bell" illustration type.
+     *
+     * @deprecated As of version 1.135. replaced by {@link sap.m.IllustratedMessageType.NoNotifications}
      */
     SimpleBell = "sapIllus-SimpleBell",
     /**
      * "Simple Calendar" illustration type.
+     *
+     * @deprecated As of version 1.135. replaced by {@link sap.m.IllustratedMessageType.NoActivities}
      */
     SimpleCalendar = "sapIllus-SimpleCalendar",
     /**
      * "Simple CheckMark" illustration type.
+     *
+     * @deprecated As of version 1.135. replaced by {@link sap.m.IllustratedMessageType.KeyTask}
      */
     SimpleCheckMark = "sapIllus-SimpleCheckMark",
     /**
@@ -40207,62 +40373,96 @@ declare module "sap/m/IllustratedMessageType" {
     SimpleConnection = "sapIllus-SimpleConnection",
     /**
      * "Simple Empty Doc" illustration type.
+     *
+     * @deprecated As of version 1.135. replaced by {@link sap.m.IllustratedMessageType.NoData}
      */
     SimpleEmptyDoc = "sapIllus-SimpleEmptyDoc",
     /**
      * "Simple Empty List" illustration type.
+     *
+     * @deprecated As of version 1.135. replaced by {@link sap.m.IllustratedMessageType.NoEntries}
      */
     SimpleEmptyList = "sapIllus-SimpleEmptyList",
     /**
      * "Simple Error" illustration type.
+     *
+     * @deprecated As of version 1.135. replaced by {@link sap.m.IllustratedMessageType.UnableToUpload}
      */
     SimpleError = "sapIllus-SimpleError",
     /**
      * "Simple Magnifier" illustration type.
+     *
+     * @deprecated As of version 1.135. replaced by {@link sap.m.IllustratedMessageType.BeforeSearch}
      */
     SimpleMagnifier = "sapIllus-SimpleMagnifier",
     /**
      * "Simple Mail" illustration type.
+     *
+     * @deprecated As of version 1.135. replaced by {@link sap.m.IllustratedMessageType.NoMail}
      */
     SimpleMail = "sapIllus-SimpleMail",
     /**
      * "Simple No Saved Items" illustration type.
+     *
+     * @deprecated As of version 1.135. replaced by {@link sap.m.IllustratedMessageType.NoSavedItems}
      */
     SimpleNoSavedItems = "sapIllus-SimpleNoSavedItems",
     /**
      * "Simple Not Found Magnifier" illustration type.
+     *
+     * @deprecated As of version 1.135. replaced by {@link sap.m.IllustratedMessageType.NoSearchResults}
      */
     SimpleNotFoundMagnifier = "sapIllus-SimpleNotFoundMagnifier",
     /**
      * "Simple Reload" illustration type.
+     *
+     * @deprecated As of version 1.135. replaced by {@link sap.m.IllustratedMessageType.UnableToLoad}
      */
     SimpleReload = "sapIllus-SimpleReload",
     /**
      * "Simple Task" illustration type.
+     *
+     * @deprecated As of version 1.135. replaced by {@link sap.m.IllustratedMessageType.NoTasks}
      */
     SimpleTask = "sapIllus-SimpleTask",
     /**
      * "Sleeping Bell" illustration type.
+     *
+     * @deprecated As of version 1.135. replaced by {@link sap.m.IllustratedMessageType.NoNotifications}
      */
     SleepingBell = "sapIllus-SleepingBell",
     /**
      * "Sort Column" illustration type.
+     *
+     * @deprecated As of version 1.135. replaced by {@link sap.m.IllustratedMessageType.SortingColumns}
      */
     SortColumn = "sapIllus-SortColumn",
     /**
+     * "Sorting Columns" illustration type.
+     */
+    SortingColumns = "sapIllus-SortingColumns",
+    /**
      * "Success Balloon" illustration type.
+     *
+     * @deprecated As of version 1.135. replaced by {@link sap.m.IllustratedMessageType.ReceiveAppreciation}
      */
     SuccessBalloon = "sapIllus-SuccessBalloon",
     /**
      * "Success CheckMark" illustration type.
+     *
+     * @deprecated As of version 1.135. replaced by {@link sap.m.IllustratedMessageType.KeyTask}
      */
     SuccessCheckMark = "sapIllus-SuccessCheckMark",
     /**
      * "Success HighFive" illustration type.
+     *
+     * @deprecated As of version 1.135. replaced by {@link sap.m.IllustratedMessageType.ReceiveAppreciation}
      */
     SuccessHighFive = "sapIllus-SuccessHighFive",
     /**
      * "Success Screen" illustration type.
+     *
+     * @deprecated As of version 1.135. replaced by {@link sap.m.IllustratedMessageType.KeyTask}
      */
     SuccessScreen = "sapIllus-SuccessScreen",
     /**
@@ -40271,6 +40471,8 @@ declare module "sap/m/IllustratedMessageType" {
     Survey = "sapIllus-Survey",
     /**
      * "Tent" illustration type.
+     *
+     * @deprecated As of version 1.135. replaced by {@link sap.m.IllustratedMessageType.NoData}
      */
     Tent = "sapIllus-Tent",
     /**
@@ -40287,12 +40489,18 @@ declare module "sap/m/IllustratedMessageType" {
     UnableToUpload = "sapIllus-UnableToUpload",
     /**
      * "Upload Collection" illustration type.
+     *
+     * @deprecated As of version 1.135. replaced by {@link sap.m.IllustratedMessageType.DragFilesToUpload}
      */
     UploadCollection = "sapIllus-UploadCollection",
     /**
      * "Upload To Cloud" illustration type.
      */
     UploadToCloud = "sapIllus-UploadToCloud",
+    /**
+     * "User has signed up for an application" illustration type.
+     */
+    UserHasSignedUp = "sapIllus-UserHasSignedUp",
   }
   export default IllustratedMessageType;
 }
@@ -40662,7 +40870,11 @@ declare module "sap/m/IllustrationPool" {
       /**
        * whether or not all of the assets for the Illustration Set should be loaded once the metadata is loaded
        */
-      bLoadAllResources: boolean
+      bLoadAllResources: boolean,
+      /**
+       * optional array containing the Illustration Set symbols
+       */
+      aOptionalSymbols: any[]
     ): void;
   }
   const IllustrationPool: IllustrationPool;
@@ -44791,6 +45003,8 @@ declare module "sap/m/InputBase" {
     CSSSize,
   } from "sap/ui/core/library";
 
+  import { IToolbarInteractiveControl } from "sap/m/library";
+
   import Icon from "sap/ui/core/Icon";
 
   import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
@@ -44814,7 +45028,7 @@ declare module "sap/m/InputBase" {
       IFormContent,
       ISemanticFormContent,
       ILabelable,
-      /* was: sap.m.IToolbarInteractiveControl */ Object
+      IToolbarInteractiveControl
   {
     __implements__sap_ui_core_IFormContent: boolean;
     __implements__sap_ui_core_ISemanticFormContent: boolean;
@@ -45288,6 +45502,22 @@ declare module "sap/m/InputBase" {
      * @returns Value of property `valueState`
      */
     getValueState(): ValueState;
+    /**
+     * Gets the ID of the hidden value state message related to value state links
+     *
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
+     *
+     * @returns The ID of the hidden value state message related to value state links
+     */
+    getValueStateLinksShortcutsId(): string;
+    /**
+     * Returns the keyboard shortcuts announcement for the value state links
+     *
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
+     *
+     * @returns The text for value state links shortcuts
+     */
+    getValueStateLinksShortcutsTextAcc(): string;
     /**
      * Gets current value of property {@link #getValueStateText valueStateText}.
      *
@@ -47116,6 +47346,7 @@ declare module "sap/m/Label" {
 
   import {
     IOverflowToolbarContent,
+    IToolbarInteractiveControl,
     LabelDesign,
     OverflowToolbarConfig,
     WrappingType,
@@ -47152,7 +47383,7 @@ declare module "sap/m/Label" {
       IAccessKeySupport,
       ILabelable,
       IOverflowToolbarContent,
-      /* was: sap.m.IToolbarInteractiveControl */ Object
+      IToolbarInteractiveControl
   {
     __implements__sap_ui_core_Label: boolean;
     __implements__sap_ui_core_IShrinkable: boolean;
@@ -48222,6 +48453,7 @@ declare module "sap/m/Link" {
   } from "sap/ui/core/library";
 
   import {
+    IToolbarInteractiveControl,
     LinkAccessibleRole,
     EmptyIndicatorMode,
     ReactiveAreaMode,
@@ -48266,7 +48498,7 @@ declare module "sap/m/Link" {
       ITitleContent,
       IAccessKeySupport,
       ILabelable,
-      /* was: sap.m.IToolbarInteractiveControl */ Object
+      IToolbarInteractiveControl
   {
     __implements__sap_ui_core_IShrinkable: boolean;
     __implements__sap_ui_core_IFormContent: boolean;
@@ -54919,11 +55151,15 @@ declare module "sap/m/Menu" {
 declare module "sap/m/MenuButton" {
   import { default as Control, $ControlSettings } from "sap/ui/core/Control";
 
+  import {
+    IToolbarInteractiveControl,
+    MenuButtonMode,
+    ButtonType,
+  } from "sap/m/library";
+
   import { ID, URI, TextDirection, CSSSize } from "sap/ui/core/library";
 
   import Event from "sap/ui/base/Event";
-
-  import { MenuButtonMode, ButtonType } from "sap/m/library";
 
   import Menu from "sap/m/Menu";
 
@@ -54940,7 +55176,7 @@ declare module "sap/m/MenuButton" {
    */
   export default class MenuButton
     extends Control
-    implements /* was: sap.m.IToolbarInteractiveControl */ Object
+    implements IToolbarInteractiveControl
   {
     __implements__sap_m_IToolbarInteractiveControl: boolean;
     /**
@@ -62958,8 +63194,8 @@ declare module "sap/m/MultiInput" {
    *      When not to use::
    * 	 -  When you need to select only one value.
    * 	 -  When you want the user to select from a predefined set of options. Use {@link sap.m.MultiComboBox }
-   *     instead.  Responsive Behavior: If there are many tokens, the control shows only the last selected
-   *     tokens that fit and for the others a label N-more is provided. In case the length of the last
+   *     instead.  Responsive Behavior: If there are many tokens, the control shows only the first selected
+   *     tokens that fit and for the others a label N-more is provided. In case the length of the first
    *     selected token is exceeding the width of the control, only a label N-Items is shown. In both cases,
    *     pressing on the label will show the tokens in a popup. On Phones:
    * 	 -  Only the last entered token is displayed.
@@ -74239,7 +74475,10 @@ declare module "sap/m/OverflowToolbarButton" {
 
   import { IShellBar } from "sap/f/library";
 
-  import { IOverflowToolbarContent } from "sap/m/library";
+  import {
+    IOverflowToolbarContent,
+    IToolbarInteractiveControl,
+  } from "sap/m/library";
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
@@ -74254,10 +74493,7 @@ declare module "sap/m/OverflowToolbarButton" {
    */
   export default class OverflowToolbarButton
     extends Button
-    implements
-      IShellBar,
-      IOverflowToolbarContent,
-      /* was: sap.m.IToolbarInteractiveControl */ Object
+    implements IShellBar, IOverflowToolbarContent, IToolbarInteractiveControl
   {
     __implements__sap_f_IShellBar: boolean;
     __implements__sap_m_IOverflowToolbarContent: boolean;
@@ -75780,6 +76016,15 @@ declare module "sap/m/p13n/MetadataHelper" {
        */
       sKey: string
     ): MetadataObject | undefined;
+    /**
+     * Gets a list of properties that are redundant and should be filtered out in the {@link sap.ui.mdc.p13n.SelectionController }
+     * for personalization.
+     *
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
+     *
+     * @returns A list of properties
+     */
+    getRedundantProperties(): object[];
   }
   /**
    * Personalization `MetadataObject` type.
@@ -76160,6 +76405,10 @@ declare module "sap/m/p13n/Popup" {
          * Width configuration for the related popup container
          */
         contentWidth?: CSSSize;
+        /**
+         * Key of active panel that is opened initially
+         */
+        activePanel?: string;
       }
     ): void;
     /**
@@ -89626,27 +89875,17 @@ declare module "sap/m/PlanningCalendar" {
         | keyof typeof CalendarAppointmentRoundWidth
     ): this;
     /**
-     * Sets a new value for property {@link #getAppointmentsReducedHeight appointmentsReducedHeight}.
+     * Set the appointment reduced height property to the appointments in the calendar
      *
-     * Determines whether the appointments that have only title without text are rendered with smaller height.
-     *
-     * **Note:** On phone devices this property is ignored, appointments are always rendered in full height
-     * to facilitate touching.
-     *
-     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
-     *
-     * Default value is `false`.
-     *
-     * @since 1.38.0
      * @deprecated As of version 1.119. Please use the `appointmentHeight` with value "Automatic" property instead.
      *
-     * @returns Reference to `this` in order to allow method chaining
+     * @returns Reference to `this` for method chaining
      */
     setAppointmentsReducedHeight(
       /**
-       * New value for property `appointmentsReducedHeight`
+       * if set to true, the appointments will have a reduced height
        */
-      bAppointmentsReducedHeight?: boolean
+      bAppointmentsReducedHeight: boolean
     ): this;
     /**
      * Sets a new value for property {@link #getAppointmentsVisualization appointmentsVisualization}.
@@ -102796,9 +103035,9 @@ declare module "sap/m/RadioButton" {
     CSSSize,
   } from "sap/ui/core/library";
 
-  import ElementMetadata from "sap/ui/core/ElementMetadata";
+  import { IToolbarInteractiveControl, WrappingType } from "sap/m/library";
 
-  import { WrappingType } from "sap/m/library";
+  import ElementMetadata from "sap/ui/core/ElementMetadata";
 
   import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
 
@@ -102839,7 +103078,7 @@ declare module "sap/m/RadioButton" {
    */
   export default class RadioButton
     extends Control
-    implements IFormContent, /* was: sap.m.IToolbarInteractiveControl */ Object
+    implements IFormContent, IToolbarInteractiveControl
   {
     __implements__sap_ui_core_IFormContent: boolean;
     __implements__sap_m_IToolbarInteractiveControl: boolean;
@@ -108243,6 +108482,8 @@ declare module "sap/m/SearchField" {
 
   import { IShellBar } from "sap/f/library";
 
+  import { IToolbarInteractiveControl } from "sap/m/library";
+
   import SuggestionItem from "sap/m/SuggestionItem";
 
   import {
@@ -108272,10 +108513,7 @@ declare module "sap/m/SearchField" {
    */
   export default class SearchField
     extends Control
-    implements
-      IFormContent,
-      IShellBar,
-      /* was: sap.m.IToolbarInteractiveControl */ Object
+    implements IFormContent, IShellBar, IToolbarInteractiveControl
   {
     __implements__sap_ui_core_IFormContent: boolean;
     __implements__sap_f_IShellBar: boolean;
@@ -109518,7 +109756,10 @@ declare module "sap/m/SegmentedButton" {
     CSSSize,
   } from "sap/ui/core/library";
 
-  import { IOverflowToolbarContent } from "sap/m/library";
+  import {
+    IOverflowToolbarContent,
+    IToolbarInteractiveControl,
+  } from "sap/m/library";
 
   import Button from "sap/m/Button";
 
@@ -109544,10 +109785,7 @@ declare module "sap/m/SegmentedButton" {
    */
   export default class SegmentedButton
     extends Control
-    implements
-      IFormContent,
-      IOverflowToolbarContent,
-      /* was: sap.m.IToolbarInteractiveControl */ Object
+    implements IFormContent, IOverflowToolbarContent, IToolbarInteractiveControl
   {
     __implements__sap_ui_core_IFormContent: boolean;
     __implements__sap_m_IOverflowToolbarContent: boolean;
@@ -110691,6 +110929,7 @@ declare module "sap/m/Select" {
 
   import {
     IOverflowToolbarContent,
+    IToolbarInteractiveControl,
     SelectColumnRatio,
     OverflowToolbarConfig,
     SelectType,
@@ -110719,7 +110958,7 @@ declare module "sap/m/Select" {
       ISemanticFormContent,
       ILabelable,
       IOverflowToolbarContent,
-      /* was: sap.m.IToolbarInteractiveControl */ Object,
+      IToolbarInteractiveControl,
       IShellBar
   {
     __implements__sap_ui_core_IFormContent: boolean;
@@ -129161,13 +129400,13 @@ declare module "sap/m/Slider" {
     CSSSize,
   } from "sap/ui/core/library";
 
+  import { IToolbarInteractiveControl, IScale } from "sap/m/library";
+
   import SliderTooltipBase from "sap/m/SliderTooltipBase";
 
   import UI5Element from "sap/ui/core/Element";
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
-
-  import { IScale } from "sap/m/library";
 
   import {
     PropertyBindingInfo,
@@ -129218,10 +129457,7 @@ declare module "sap/m/Slider" {
    */
   export default class Slider
     extends Control
-    implements
-      IFormContent,
-      ISemanticFormContent,
-      /* was: sap.m.IToolbarInteractiveControl */ Object
+    implements IFormContent, ISemanticFormContent, IToolbarInteractiveControl
   {
     __implements__sap_ui_core_IFormContent: boolean;
     __implements__sap_ui_core_ISemanticFormContent: boolean;
@@ -136057,7 +136293,11 @@ declare module "sap/m/Switch" {
 
   import { IFormContent, ID } from "sap/ui/core/library";
 
-  import { IOverflowToolbarContent, SwitchType } from "sap/m/library";
+  import {
+    IOverflowToolbarContent,
+    IToolbarInteractiveControl,
+    SwitchType,
+  } from "sap/m/library";
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
@@ -136071,10 +136311,7 @@ declare module "sap/m/Switch" {
    */
   export default class Switch
     extends Control
-    implements
-      IFormContent,
-      IOverflowToolbarContent,
-      /* was: sap.m.IToolbarInteractiveControl */ Object
+    implements IFormContent, IOverflowToolbarContent, IToolbarInteractiveControl
   {
     __implements__sap_ui_core_IFormContent: boolean;
     __implements__sap_m_IOverflowToolbarContent: boolean;
@@ -145108,9 +145345,13 @@ declare module "sap/m/Text" {
     CSSSize,
   } from "sap/ui/core/library";
 
-  import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
+  import {
+    IToolbarInteractiveControl,
+    EmptyIndicatorMode,
+    WrappingType,
+  } from "sap/m/library";
 
-  import { EmptyIndicatorMode, WrappingType } from "sap/m/library";
+  import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
@@ -145131,7 +145372,7 @@ declare module "sap/m/Text" {
       IFormContent,
       ISemanticFormContent,
       ILabelable,
-      /* was: sap.m.IToolbarInteractiveControl */ Object
+      IToolbarInteractiveControl
   {
     __implements__sap_ui_core_IShrinkable: boolean;
     __implements__sap_ui_core_IFormContent: boolean;
@@ -150149,9 +150390,9 @@ declare module "sap/m/Title" {
     CSSSize,
   } from "sap/ui/core/library";
 
-  import ElementMetadata from "sap/ui/core/ElementMetadata";
+  import { IToolbarInteractiveControl, WrappingType } from "sap/m/library";
 
-  import { WrappingType } from "sap/m/library";
+  import ElementMetadata from "sap/ui/core/ElementMetadata";
 
   import Title1 from "sap/ui/core/Title";
 
@@ -150187,7 +150428,7 @@ declare module "sap/m/Title" {
    */
   export default class Title
     extends Control
-    implements IShrinkable, /* was: sap.m.IToolbarInteractiveControl */ Object
+    implements IShrinkable, IToolbarInteractiveControl
   {
     __implements__sap_ui_core_IShrinkable: boolean;
     __implements__sap_m_IToolbarInteractiveControl: boolean;
@@ -150714,6 +150955,8 @@ declare module "sap/m/ToggleButton" {
     Button$PressEventParameters,
   } from "sap/m/Button";
 
+  import { IToolbarInteractiveControl } from "sap/m/library";
+
   import { AccessibilityInfo } from "sap/ui/core/library";
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
@@ -150730,7 +150973,7 @@ declare module "sap/m/ToggleButton" {
    */
   export default class ToggleButton
     extends Button
-    implements /* was: sap.m.IToolbarInteractiveControl */ Object
+    implements IToolbarInteractiveControl
   {
     __implements__sap_m_IToolbarInteractiveControl: boolean;
     /**
@@ -151847,6 +152090,12 @@ declare module "sap/m/Tokenizer" {
        */
       fValidator: Function
     ): void;
+    /**
+     * Function to execute after the n-more popover is closed.
+     *
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
+     */
+    afterPopupClose(): void;
     /**
      * Attaches event handler `fnFunction` to the {@link #event:renderModeChange renderModeChange} event of
      * this `sap.m.Tokenizer`.
@@ -166506,6 +166755,7 @@ declare module "sap/m/VariantManagement" {
 
   import {
     IOverflowToolbarContent,
+    IToolbarInteractiveControl,
     VariantManagementRename,
     VariantManagementExe,
     VariantManagementFav,
@@ -166533,10 +166783,7 @@ declare module "sap/m/VariantManagement" {
    */
   export default class VariantManagement
     extends Control
-    implements
-      IShrinkable,
-      IOverflowToolbarContent,
-      /* was: sap.m.IToolbarInteractiveControl */ Object
+    implements IShrinkable, IOverflowToolbarContent, IToolbarInteractiveControl
   {
     __implements__sap_ui_core_IShrinkable: boolean;
     __implements__sap_m_IOverflowToolbarContent: boolean;

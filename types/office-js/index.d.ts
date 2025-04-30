@@ -125128,6 +125128,13 @@ declare namespace PowerPoint {
         /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
         context: RequestContext;
         /**
+         * Returns a collection of bindings that are associated with the presentation.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        readonly bindings: PowerPoint.BindingCollection;
+        /**
          * Returns a collection of custom XML parts that are associated with the presentation.
          *
          * @remarks
@@ -125275,6 +125282,20 @@ declare namespace PowerPoint {
          * [Api set: PowerPointApi 1.3]
          */
         slideMasterId?: string;
+    }
+    /**
+     * Represents the possible binding types.
+     *
+     * @remarks
+     * [Api set: PowerPointApi 1.8]
+     */
+    enum BindingType {
+        /**
+         * Represents a shape binding.
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        shape = "Shape",
     }
     /**
      * Represents a custom XML part object.
@@ -125512,6 +125533,134 @@ declare namespace PowerPoint {
         toJSON(): PowerPoint.Interfaces.CustomXmlPartCollectionData;
     }
     /**
+     * Specifies the type of a placeholder.
+     *
+     * @remarks
+     * [Api set: PowerPointApi 1.8]
+     */
+    enum PlaceholderType {
+        /**
+         * The placeholder is unsupported.
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        unsupported = "Unsupported",
+        /**
+         * The placeholder is for a date.
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        date = "Date",
+        /**
+         * The placeholder is for a slide number.
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        slideNumber = "SlideNumber",
+        /**
+         * The placeholder is for a footer.
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        footer = "Footer",
+        /**
+         * The placeholder is for a header.
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        header = "Header",
+        /**
+         * The placeholder is for a title.
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        title = "Title",
+        /**
+         * The placeholder is for a body.
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        body = "Body",
+        /**
+         * The placeholder is for a center title.
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        centerTitle = "CenterTitle",
+        /**
+         * The placeholder is for a subtitle.
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        subtitle = "Subtitle",
+        /**
+         * The placeholder is for a vertical title.
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        verticalTitle = "VerticalTitle",
+        /**
+         * The placeholder is for a vertical body.
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        verticalBody = "VerticalBody",
+        /**
+         * The placeholder is for generic content.
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        content = "Content",
+        /**
+         * The placeholder is for a chart.
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        chart = "Chart",
+        /**
+         * The placeholder is for a table.
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        table = "Table",
+        /**
+         * The placeholder is for an online picture.
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        onlinePicture = "OnlinePicture",
+        /**
+         * The placeholder is for a SmartArt.
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        smartArt = "SmartArt",
+        /**
+         * The placeholder is for media.
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        media = "Media",
+        /**
+         * The placeholder is for generic vertical content.
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        verticalContent = "VerticalContent",
+        /**
+         * The placeholder is for a picture.
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        picture = "Picture",
+        /**
+         * The placeholder is for a cameo.
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        cameo = "Cameo",
+    }
+    /**
      * Specifies the type of a shape.
      *
      * @remarks
@@ -125632,6 +125781,57 @@ declare namespace PowerPoint {
          * [Api set: PowerPointApi 1.4]
          */
         textBox = "TextBox",
+    }
+    /**
+     * Represents the properties of a `placeholder` shape.
+     *
+     * @remarks
+     * [Api set: PowerPointApi 1.8]
+     */
+    class PlaceholderFormat extends OfficeExtension.ClientObject {
+        /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
+        context: RequestContext;
+        /**
+         * Gets the type of the shape contained within the placeholder. See {@link PowerPoint.ShapeType} for details.
+                    Returns `null` if the placeholder is empty.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        readonly containedType: PowerPoint.ShapeType | "Unsupported" | "Image" | "GeometricShape" | "Group" | "Line" | "Table" | "Callout" | "Chart" | "ContentApp" | "Diagram" | "Freeform" | "Graphic" | "Ink" | "Media" | "Model3D" | "Ole" | "Placeholder" | "SmartArt" | "TextBox" | null;
+        /**
+         * Returns the type of this placeholder. See {@link PowerPoint.PlaceholderType} for details.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        readonly type: PowerPoint.PlaceholderType | "Unsupported" | "Date" | "SlideNumber" | "Footer" | "Header" | "Title" | "Body" | "CenterTitle" | "Subtitle" | "VerticalTitle" | "VerticalBody" | "Content" | "Chart" | "Table" | "OnlinePicture" | "SmartArt" | "Media" | "VerticalContent" | "Picture" | "Cameo";
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param options Provides options for which properties of the object to load.
+         */
+        load(options?: PowerPoint.Interfaces.PlaceholderFormatLoadOptions): PowerPoint.PlaceholderFormat;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): PowerPoint.PlaceholderFormat;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: {
+            select?: string;
+            expand?: string;
+        }): PowerPoint.PlaceholderFormat;
+        /**
+        * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that's passed to it.)
+        * Whereas the original `PowerPoint.PlaceholderFormat` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `PowerPoint.Interfaces.PlaceholderFormatData`) that contains shallow copies of any loaded child properties from the original object.
+        */
+        toJSON(): PowerPoint.Interfaces.PlaceholderFormatData;
     }
     /**
      * Represents a single hyperlink.
@@ -127086,6 +127286,15 @@ declare namespace PowerPoint {
          */
         clear(): void;
         /**
+         * Sets the fill formatting of the shape to an image. This changes the fill type to `PictureAndTexture`.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         *
+         * @param base64EncodedImage A string that is a Base64 encoding of the image data.
+         */
+        setImage(base64EncodedImage: string): void;
+        /**
          * Sets the fill formatting of the shape to a uniform color. This changes the fill type to `Solid`.
          *
          * @remarks
@@ -127241,6 +127450,19 @@ declare namespace PowerPoint {
         /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
         context: RequestContext;
         /**
+         * Specifies whether the text in the `TextRange` is set to use the **All Caps** attribute which makes lowercase letters appear as uppercase letters. The possible values are as follows:
+         *
+         * - `true`: All the text has the **All Caps** attribute.
+         *
+         * - `false`: None of the text has the **All Caps** attribute.
+         *
+         * - `null`: Returned if some, but not all, of the text has the **All Caps** attribute.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        allCaps: boolean | null;
+        /**
          * Specifies whether the text in the `TextRange` is set to bold. The possible values are as follows:
          *
          * - `true`: All the text is bold.
@@ -127260,6 +127482,19 @@ declare namespace PowerPoint {
          * [Api set: PowerPointApi 1.4]
          */
         color: string | null;
+        /**
+         * Specifies whether the text in the `TextRange` is set to use the **Double strikethrough** attribute. The possible values are as follows:
+         *
+         * - `true`: All the text has the **Double strikethrough** attribute.
+         *
+         * - `false`: None of the text has the **Double strikethrough** attribute.
+         *
+         * - `null`: Returned if some, but not all, of the text has the **Double strikethrough** attribute.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        doubleStrikethrough: boolean | null;
         /**
          * Specifies whether the text in the `TextRange` is set to italic. The possible values are as follows:
          *
@@ -127287,6 +127522,58 @@ declare namespace PowerPoint {
          * [Api set: PowerPointApi 1.4]
          */
         size: number | null;
+        /**
+         * Specifies whether the text in the `TextRange` is set to use the **Small Caps** attribute which makes lowercase letters appear as small uppercase letters. The possible values are as follows:
+         *
+         * - `true`: All the text has the **Small Caps** attribute.
+         *
+         * - `false`: None of the text has the **Small Caps** attribute.
+         *
+         * - `null`: Returned if some, but not all, of the text has the **Small Caps** attribute.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        smallCaps: boolean | null;
+        /**
+         * Specifies whether the text in the `TextRange` is set to use the **Strikethrough** attribute. The possible values are as follows:
+         *
+         * - `true`: All the text has the **Strikethrough** attribute.
+         *
+         * - `false`: None of the text has the **Strikethrough** attribute.
+         *
+         * - `null`: Returned if some, but not all, of the text has the **Strikethrough** attribute.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        strikethrough: boolean | null;
+        /**
+         * Specifies whether the text in the `TextRange` is set to use the **Subscript** attribute. The possible values are as follows:
+         *
+         * - `true`: All the text has the **Subscript** attribute.
+         *
+         * - `false`: None of the text has the **Subscript** attribute.
+         *
+         * - `null`: Returned if some, but not all, of the text has the **Subscript** attribute.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        subscript: boolean | null;
+        /**
+         * Specifies whether the text in the `TextRange` is set to use the **Superscript** attribute. The possible values are as follows:
+         *
+         * - `true`: All the text has the **Superscript** attribute.
+         *
+         * - `false`: None of the text has the **Superscript** attribute.
+         *
+         * - `null`: Returned if some, but not all, of the text has the **Superscript** attribute.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        superscript: boolean | null;
         /**
          * Specifies the type of underline applied to the font. Returns `null` if the `TextRange` contains text fragments with different underline styles. See {@link PowerPoint.ShapeFontUnderlineStyle} for details.
          *
@@ -127320,6 +127607,120 @@ declare namespace PowerPoint {
         * Whereas the original `PowerPoint.ShapeFont` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `PowerPoint.Interfaces.ShapeFontData`) that contains shallow copies of any loaded child properties from the original object.
         */
         toJSON(): PowerPoint.Interfaces.ShapeFontData;
+    }
+    /**
+     * Represents the font attributes, such as font name, size, and color.
+     *
+     * @remarks
+     * [Api set: PowerPointApi 1.8]
+     */
+    interface FontProperties {
+        /**
+         * Represents whether the font uses all caps, where lowercase letters are shown as capital letters.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        allCaps?: boolean | undefined;
+        /**
+         * Represents the bold status of font.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        bold?: boolean | undefined;
+        /**
+         * Represents the HTML color in the hexadecimal format (e.g., "#FF0000" represents red) or as a named HTML color value (e.g., "red").
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        color?: string | undefined;
+        /**
+         * Represents the double-strikethrough status of the font.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        doubleStrikethrough?: boolean | undefined;
+        /**
+         * Represents the italic status of font.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        italic?: boolean | undefined;
+        /**
+         * Represents the font name (e.g., "Calibri"). If the text is a Complex Script or East Asian language, this is the corresponding font name; otherwise it's the Latin font name.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        name?: string | undefined;
+        /**
+         * Represents the font size in points (e.g., 11).
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        size?: number | undefined;
+        /**
+         * Represents whether the text uses small caps, where lowercase letters are shown as small capital letters.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        smallCaps?: boolean | undefined;
+        /**
+         * Represents the strikethrough status of the font.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        strikethrough?: boolean | undefined;
+        /**
+         * Represents the subscript status of the font.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        subscript?: boolean | undefined;
+        /**
+         * Represents the superscript status of the font.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        superscript?: boolean | undefined;
+        /**
+         * Type of underline applied to the font. See {@link PowerPoint.ShapeFontUnderlineStyle} for details.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        underline?: PowerPoint.ShapeFontUnderlineStyle | "None" | "Single" | "Double" | "Heavy" | "Dotted" | "DottedHeavy" | "Dash" | "DashHeavy" | "DashLong" | "DashLongHeavy" | "DotDash" | "DotDashHeavy" | "DotDotDash" | "DotDotDashHeavy" | "Wavy" | "WavyHeavy" | "WavyDouble" | undefined;
+    }
+    /**
+     * Represents a sequence of one or more characters with the same font attributes.
+     *
+     * @remarks
+     * [Api set: PowerPointApi 1.8]
+     */
+    interface TextRun {
+        /**
+         * The font attributes (such as font name, font size, and color) applied to this text run.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        font?: PowerPoint.FontProperties;
+        /**
+         * The text of this text run.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        text: string;
     }
     /**
      * Represents the vertical alignment of a {@link PowerPoint.TextFrame} in a {@link PowerPoint.Shape}.
@@ -127368,6 +127769,619 @@ declare namespace PowerPoint {
         bottomCentered = "BottomCentered",
     }
     /**
+     * Represents a table.
+     *
+     * @remarks
+     * [Api set: PowerPointApi 1.8]
+     */
+    class TableCell extends OfficeExtension.ClientObject {
+        /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
+        context: RequestContext;
+        /**
+         * Gets the number of table columns this cell spans across.
+                    Will be greater than or equal to 1.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        readonly columnCount: number;
+        /**
+         * Gets the zero-based column index of the cell within the table.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        readonly columnIndex: number;
+        /**
+         * Gets the number of table rows this cell spans across.
+                    Will be greater than or equal to 1.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        readonly rowCount: number;
+        /**
+         * Gets the zero-based row index of the cell within the table.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        readonly rowIndex: number;
+        /**
+         * Specifies the text content of the table cell.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        text: string;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param options Provides options for which properties of the object to load.
+         */
+        load(options?: PowerPoint.Interfaces.TableCellLoadOptions): PowerPoint.TableCell;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): PowerPoint.TableCell;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: {
+            select?: string;
+            expand?: string;
+        }): PowerPoint.TableCell;
+        /**
+        * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that's passed to it.)
+        * Whereas the original `PowerPoint.TableCell` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `PowerPoint.Interfaces.TableCellData`) that contains shallow copies of any loaded child properties from the original object.
+        */
+        toJSON(): PowerPoint.Interfaces.TableCellData;
+    }
+    /**
+     * Represents a collection of table cells.
+     *
+     * @remarks
+     * [Api set: PowerPointApi 1.8]
+     */
+    class TableCellCollection extends OfficeExtension.ClientObject {
+        /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
+        context: RequestContext;
+        /** Gets the loaded child items in this collection. */
+        readonly items: PowerPoint.TableCell[];
+        /**
+         * Gets the number of table cells in the collection.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         * @returns The number of table cells in the collection.
+         */
+        getCount(): OfficeExtension.ClientResult<number>;
+        /**
+         * Gets the table cell using its zero-based index in the collection. If the `TableCell` does not exist, then this method returns an object with its `isNullObject` property set to `true`. For further information, see {@link [https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties](https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties) | *OrNullObject methods and properties}.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         *
+         * @param row Row index value of the table cell to be retrieved, as a zero-based index.
+         * @param column Column index value of the table cell to be retrieved, as a zero-based index.
+         * @returns The `TableCell` object.
+         */
+        getItemAtOrNullObject(row: number, column: number): PowerPoint.TableCell;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param options Provides options for which properties of the object to load.
+         */
+        load(options?: PowerPoint.Interfaces.TableCellCollectionLoadOptions & PowerPoint.Interfaces.CollectionLoadOptions): PowerPoint.TableCellCollection;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): PowerPoint.TableCellCollection;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: OfficeExtension.LoadOption): PowerPoint.TableCellCollection;
+        /**
+        * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that's passed to it.)
+        * Whereas the original `PowerPoint.TableCellCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `PowerPoint.Interfaces.TableCellCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
+        */
+        toJSON(): PowerPoint.Interfaces.TableCellCollectionData;
+    }
+    /**
+     * Represents the fill formatting of a table cell.
+     *
+     * @remarks
+     * [Api set: PowerPointApi 1.8]
+     */
+    interface FillProperties {
+        /**
+         * Represents the shape fill color in the hexadecimal format #RRGGBB (e.g., "FFA500") or as a named HTML color value (e.g., "orange").
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        color?: string | undefined;
+        /**
+         * Specifies the transparency percentage of the fill as a value from 0.0 (opaque) through 1.0 (clear).
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        transparency?: number | undefined;
+    }
+    /**
+     * Represents the properties for a table cell border.
+     *
+     * @remarks
+     * [Api set: PowerPointApi 1.8]
+     */
+    interface BorderProperties {
+        /**
+         * Represents the line color in the hexadecimal format #RRGGBB (e.g., "FFA500") or as a named HTML color value (e.g., "orange").
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        color?: string | undefined;
+        /**
+         * Represents the dash style of the line.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        dashStyle?: PowerPoint.ShapeLineDashStyle | "Dash" | "DashDot" | "DashDotDot" | "LongDash" | "LongDashDot" | "RoundDot" | "Solid" | "SquareDot" | "LongDashDotDot" | "SystemDash" | "SystemDot" | "SystemDashDot" | undefined;
+        /**
+         * Specifies the transparency percentage of the line as a value from 0.0 (opaque) through 1.0 (clear).
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        transparency?: number | undefined;
+        /**
+         * Represents the weight of the line, in points.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        weight?: number | undefined;
+    }
+    /**
+     * Represents the borders of a table cell.
+     *
+     * @remarks
+     * [Api set: PowerPointApi 1.8]
+     */
+    interface TableCellBorders {
+        /**
+         * Represents the bottom border.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        bottom?: PowerPoint.BorderProperties;
+        /**
+         * Represents the diagonal border (top-left to bottom-right).
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        diagonalDown?: PowerPoint.BorderProperties;
+        /**
+         * Represents the diagonal border (bottom-left to top-right).
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        diagonalUp?: PowerPoint.BorderProperties;
+        /**
+         * Represents the left border.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        left?: PowerPoint.BorderProperties;
+        /**
+         * Represents the right border.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        right?: PowerPoint.BorderProperties;
+        /**
+         * Represents the top border.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        top?: PowerPoint.BorderProperties;
+    }
+    /**
+     * Represents the margins of a table cell.
+     *
+     * @remarks
+     * [Api set: PowerPointApi 1.8]
+     */
+    interface TableCellMargins {
+        /**
+         * Specifies the bottom margin in points.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        bottom?: number | undefined;
+        /**
+         * Specifies the left margin in points.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        left?: number | undefined;
+        /**
+         * Specifies the right margin in points.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        right?: number | undefined;
+        /**
+         * Specifies the top margin in points.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        top?: number | undefined;
+    }
+    /**
+     * Represents the table cell properties to update.
+     *
+     * @remarks
+     * [Api set: PowerPointApi 1.8]
+     */
+    interface TableCellProperties {
+        /**
+         * Specifies the border formatting of the table cell.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        borders?: PowerPoint.TableCellBorders;
+        /**
+         * Specifies the fill formatting of the table cell.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        fill?: PowerPoint.FillProperties;
+        /**
+         * Specifies the font formatting of the table cell.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        font?: PowerPoint.FontProperties;
+        /**
+         * Represents the horizontal alignment of the table cell.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        horizontalAlignment?: PowerPoint.ParagraphHorizontalAlignment | "Left" | "Center" | "Right" | "Justify" | "JustifyLow" | "Distributed" | "ThaiDistributed" | undefined;
+        /**
+         * Represents the indent level of the text in the table cell.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        indentLevel?: number | undefined;
+        /**
+         * Specifies the margin settings in the table cell.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        margins?: PowerPoint.TableCellMargins;
+        /**
+         * Specifies the text content of the table cell.
+                    
+                    If a portion of the text requires different formatting, use the `textRuns` property instead.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        text?: string;
+        /**
+         * Specifies the contents of the table cell as an array of {@link TextRun} objects.
+                    Each `TextRun` object represents a sequence of one or more characters that share the same font attributes.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        textRuns?: PowerPoint.TextRun[];
+        /**
+         * Represents the vertical alignment of the table cell.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        verticalAlignment?: PowerPoint.TextVerticalAlignment | "Top" | "Middle" | "Bottom" | "TopCentered" | "MiddleCentered" | "BottomCentered" | undefined;
+    }
+    /**
+     * Represents a table.
+     *
+     * @remarks
+     * [Api set: PowerPointApi 1.8]
+     */
+    class Table extends OfficeExtension.ClientObject {
+        /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
+        context: RequestContext;
+        /**
+         * Gets the number of columns in the table.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        readonly columnCount: number;
+        /**
+         * Gets the number of rows in the table.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        readonly rowCount: number;
+        /**
+         * Gets all of the values in the table.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        readonly values: string[][];
+        /**
+         * Gets the cell at the specified `rowIndex` and `columnIndex`.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         *
+         * @param rowIndex The zero-based row index of the cell.
+         * @param columnIndex The zero-based column index of the cell.
+         * @returns The cell at the specified row and column. If the cell is part of a merged area and not the top left cell of the merged area, an object with the `isNullObject` property set to `true` is returned.
+         */
+        getCellOrNullObject(rowIndex: number, columnIndex: number): PowerPoint.TableCell;
+        /**
+         * Gets a collection of cells that represent the merged areas of the table.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         * @returns a `TableCellCollection` with cells that represent the merged areas of the table.
+         */
+        getMergedAreas(): PowerPoint.TableCellCollection;
+        /**
+         * Gets the shape object for the table.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        getShape(): PowerPoint.Shape;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param options Provides options for which properties of the object to load.
+         */
+        load(options?: PowerPoint.Interfaces.TableLoadOptions): PowerPoint.Table;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): PowerPoint.Table;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: {
+            select?: string;
+            expand?: string;
+        }): PowerPoint.Table;
+        /**
+        * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that's passed to it.)
+        * Whereas the original `PowerPoint.Table` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `PowerPoint.Interfaces.TableData`) that contains shallow copies of any loaded child properties from the original object.
+        */
+        toJSON(): PowerPoint.Interfaces.TableData;
+    }
+    /**
+     * Provides the table column properties.
+     *
+     * @remarks
+     * [Api set: PowerPointApi 1.8]
+     */
+    interface TableColumnProperties {
+        /**
+         * Represents the desired width of each column in points, or is undefined.
+                    
+                    When a table is being added, for columns whose width is undefined,
+                    the column width will be calculated by evenly dividing the remaining width
+                    of the table amongst those columns. If the table does not have a defined width,
+                    a default column width will be used.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        columnWidth?: number | undefined;
+    }
+    /**
+     * Represents the properties of a merged area of cells in a table.
+     *
+     * @remarks
+     * [Api set: PowerPointApi 1.8]
+     */
+    interface TableMergedAreaProperties {
+        /**
+         * Specifies the number of columns for the merged cells area.
+                    Must be 1 or greater.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        columnCount: number;
+        /**
+         * Specifies the zero-based index of the column of the top left cell of the merged area.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        columnIndex: number;
+        /**
+         * Specifies the number of rows for the merged cells area.
+                    Must be 1 or greater.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        rowCount: number;
+        /**
+         * Specifies the zero-based index of the row of the top left cell of the merged area.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        rowIndex: number;
+    }
+    /**
+     * Provides the table row properties.
+     *
+     * @remarks
+     * [Api set: PowerPointApi 1.8]
+     */
+    interface TableRowProperties {
+        /**
+         * Represents the desired height of each row in points, or is undefined.
+                    
+                    When a table is being added, for rows whose height is undefined,
+                    the row height will be calculated by evenly dividing the remaining height
+                    of the table amongst those rows. If the table does not have a defined height,
+                    a default row height will be used.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        rowHeight?: number | undefined;
+    }
+    /**
+     * Represents the available options when adding a table.
+     *
+     * @remarks
+     * [Api set: PowerPointApi 1.8]
+     */
+    interface TableAddOptions {
+        /**
+         * If provided, specifies properties for each column in the table.
+                    The array length must be equal to the number of columns in the table.
+                    Specify an empty object for columns that should use the default formatting.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        columns?: PowerPoint.TableColumnProperties[];
+        /**
+         * Specifies the height, in points, of the table.
+                    A default value is used when this parameter is not provided.
+                    Throws an `InvalidArgument` exception when set with a negative value.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        height?: number | undefined;
+        /**
+         * Specifies the distance, in points, from the left side of the table to the left side of the slide.
+                    The table is centered horizontally when this parameter is not provided.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        left?: number | undefined;
+        /**
+         * If specified, represents an rectangular area where multiple cells appear as a single cell.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        mergedAreas?: PowerPoint.TableMergedAreaProperties[];
+        /**
+         * If provided, specifies properties for each row in the table.
+                    The array length must be equal to the number of rows in the table.
+                    Specify an empty object for rows that should use the default formatting.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        rows?: PowerPoint.TableRowProperties[];
+        /**
+         * If provided, specifies properties for each cell in the table.
+                    
+                    This should be an 2D array with the same number of rows and columns as the table.
+                    If a cell does not require specific formatting, specify an empty object for that cell.
+                    Only the top left cell of a merged are can have properties specified, which will be applied
+                    to the entire merged area. For the other cells in the merged area, an empty object should be provided.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        specificCellProperties?: PowerPoint.TableCellProperties[][];
+        /**
+         * Specifies the distance, in points, from the top edge of the table to the top edge of the slide.
+                    A default value is used when this parameter is not provided.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        top?: number | undefined;
+        /**
+         * Specifies the formatting which applies uniformly to all of the table cells.
+                    
+                    To apply specific formatting to individual cells, use specificCellProperties.
+                    
+                    If both uniformCellProperties and specificCellProperties are undefined, the default formatting
+                    will be used, and the default table style will be applied. The table will have the same
+                    appearance as when the user adds a table through the PowerPoint UI.
+                    
+                    To provide a plain appearance for the table, set this property to an empty object
+                    and do not specify specificCellProperties.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        uniformCellProperties?: PowerPoint.TableCellProperties;
+        /**
+         * If provided, specifies the values for the table.
+                    
+                    When the table contains areas of merged cells,
+                    only the top left cell of each merged area can have a
+                    non-empty string value. The other cells
+                    in the merged area must be an empty string.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        values?: string[][];
+        /**
+         * Specifies the width, in points, of the table.
+                    A default value is used when this parameter is not provided.
+                    Throws an `InvalidArgument` exception when set with a negative value.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        width?: number | undefined;
+    }
+    /**
      * Represents the collection of shapes.
      *
      * @remarks
@@ -127401,6 +128415,16 @@ declare namespace PowerPoint {
          */
         addGeometricShape(geometricShapeType: "LineInverse" | "Triangle" | "RightTriangle" | "Rectangle" | "Diamond" | "Parallelogram" | "Trapezoid" | "NonIsoscelesTrapezoid" | "Pentagon" | "Hexagon" | "Heptagon" | "Octagon" | "Decagon" | "Dodecagon" | "Star4" | "Star5" | "Star6" | "Star7" | "Star8" | "Star10" | "Star12" | "Star16" | "Star24" | "Star32" | "RoundRectangle" | "Round1Rectangle" | "Round2SameRectangle" | "Round2DiagonalRectangle" | "SnipRoundRectangle" | "Snip1Rectangle" | "Snip2SameRectangle" | "Snip2DiagonalRectangle" | "Plaque" | "Ellipse" | "Teardrop" | "HomePlate" | "Chevron" | "PieWedge" | "Pie" | "BlockArc" | "Donut" | "NoSmoking" | "RightArrow" | "LeftArrow" | "UpArrow" | "DownArrow" | "StripedRightArrow" | "NotchedRightArrow" | "BentUpArrow" | "LeftRightArrow" | "UpDownArrow" | "LeftUpArrow" | "LeftRightUpArrow" | "QuadArrow" | "LeftArrowCallout" | "RightArrowCallout" | "UpArrowCallout" | "DownArrowCallout" | "LeftRightArrowCallout" | "UpDownArrowCallout" | "QuadArrowCallout" | "BentArrow" | "UturnArrow" | "CircularArrow" | "LeftCircularArrow" | "LeftRightCircularArrow" | "CurvedRightArrow" | "CurvedLeftArrow" | "CurvedUpArrow" | "CurvedDownArrow" | "SwooshArrow" | "Cube" | "Can" | "LightningBolt" | "Heart" | "Sun" | "Moon" | "SmileyFace" | "IrregularSeal1" | "IrregularSeal2" | "FoldedCorner" | "Bevel" | "Frame" | "HalfFrame" | "Corner" | "DiagonalStripe" | "Chord" | "Arc" | "LeftBracket" | "RightBracket" | "LeftBrace" | "RightBrace" | "BracketPair" | "BracePair" | "Callout1" | "Callout2" | "Callout3" | "AccentCallout1" | "AccentCallout2" | "AccentCallout3" | "BorderCallout1" | "BorderCallout2" | "BorderCallout3" | "AccentBorderCallout1" | "AccentBorderCallout2" | "AccentBorderCallout3" | "WedgeRectCallout" | "WedgeRRectCallout" | "WedgeEllipseCallout" | "CloudCallout" | "Cloud" | "Ribbon" | "Ribbon2" | "EllipseRibbon" | "EllipseRibbon2" | "LeftRightRibbon" | "VerticalScroll" | "HorizontalScroll" | "Wave" | "DoubleWave" | "Plus" | "FlowChartProcess" | "FlowChartDecision" | "FlowChartInputOutput" | "FlowChartPredefinedProcess" | "FlowChartInternalStorage" | "FlowChartDocument" | "FlowChartMultidocument" | "FlowChartTerminator" | "FlowChartPreparation" | "FlowChartManualInput" | "FlowChartManualOperation" | "FlowChartConnector" | "FlowChartPunchedCard" | "FlowChartPunchedTape" | "FlowChartSummingJunction" | "FlowChartOr" | "FlowChartCollate" | "FlowChartSort" | "FlowChartExtract" | "FlowChartMerge" | "FlowChartOfflineStorage" | "FlowChartOnlineStorage" | "FlowChartMagneticTape" | "FlowChartMagneticDisk" | "FlowChartMagneticDrum" | "FlowChartDisplay" | "FlowChartDelay" | "FlowChartAlternateProcess" | "FlowChartOffpageConnector" | "ActionButtonBlank" | "ActionButtonHome" | "ActionButtonHelp" | "ActionButtonInformation" | "ActionButtonForwardNext" | "ActionButtonBackPrevious" | "ActionButtonEnd" | "ActionButtonBeginning" | "ActionButtonReturn" | "ActionButtonDocument" | "ActionButtonSound" | "ActionButtonMovie" | "Gear6" | "Gear9" | "Funnel" | "MathPlus" | "MathMinus" | "MathMultiply" | "MathDivide" | "MathEqual" | "MathNotEqual" | "CornerTabs" | "SquareTabs" | "PlaqueTabs" | "ChartX" | "ChartStar" | "ChartPlus", options?: PowerPoint.ShapeAddOptions): PowerPoint.Shape;
         /**
+         * Create a shape group for several shapes.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         *
+         * @param values An array of shape IDs or `Shape` objects.
+         * @returns A `Shape` object that represents the shape group. Use the `Shape.group` property to access the `ShapeGroup` object for the group.
+         */
+        addGroup(values: Array<string | Shape>): PowerPoint.Shape;
+        /**
          * Adds a line to the slide. Returns a `Shape` object that represents the new line.
          *
          * @remarks
@@ -127423,6 +128447,19 @@ declare namespace PowerPoint {
          */
         addLine(connectorType?: "Straight" | "Elbow" | "Curve", options?: PowerPoint.ShapeAddOptions): PowerPoint.Shape;
         /**
+         * Adds a table to the slide. Returns a `Shape` object that represents the new table.
+                    Use the `Shape.table` property to get the `Table` object for the shape.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         *
+         * @param rowCount Number of rows in the table. Must be 1 or greater.
+         * @param columnCount Number of columns in the table. Must be 1 or greater.
+         * @param options Provides options describing the new table.
+         * @returns The newly inserted shape.
+         */
+                    addTable(rowCount: number, columnCount: number, options?: PowerPoint.TableAddOptions): PowerPoint.Shape;
+                    /**
          * Adds a text box to the slide with the provided text as the content. Returns a `Shape` object that represents the new text box.
          *
          * @remarks
@@ -127496,6 +128533,258 @@ declare namespace PowerPoint {
         toJSON(): PowerPoint.Interfaces.ShapeCollectionData;
     }
     /**
+     * Represents the available options when getting an image of a slide.
+     *
+     * @remarks
+     * [Api set: PowerPointApi 1.8]
+     */
+    interface SlideGetImageOptions {
+        /**
+         * The desired height of the resulting image in pixels.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        height?: number;
+        /**
+         * The desired width of the resulting image in pixels.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        width?: number;
+    }
+    /**
+     * Specifies the type of a slide layout.
+     *
+     * @remarks
+     * [Api set: PowerPointApi 1.8]
+     */
+    enum SlideLayoutType {
+        /**
+         * Blank layout.
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        blank = "Blank",
+        /**
+         * Chart layout.
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        chart = "Chart",
+        /**
+         * Chart and text layout.
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        chartAndText = "ChartAndText",
+        /**
+         * ClipArt and text layout.
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        clipArtAndText = "ClipArtAndText",
+        /**
+         * ClipArt and vertical text layout.
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        clipArtAndVerticalText = "ClipArtAndVerticalText",
+        /**
+         * Comparison layout.
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        comparison = "Comparison",
+        /**
+         * Content with caption layout.
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        contentWithCaption = "ContentWithCaption",
+        /**
+         * Custom layout.
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        custom = "Custom",
+        /**
+         * Four objects layout.
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        fourObjects = "FourObjects",
+        /**
+         * Large object layout.
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        largeObject = "LargeObject",
+        /**
+         * MediaClip and text layout.
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        mediaClipAndText = "MediaClipAndText",
+        /**
+         * Mixed layout.
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        mixed = "Mixed",
+        /**
+         * Object layout.
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        object = "Object",
+        /**
+         * Object and text layout.
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        objectAndText = "ObjectAndText",
+        /**
+         * Object and two objects layout.
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        objectAndTwoObjects = "ObjectAndTwoObjects",
+        /**
+         * Object over text layout.
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        objectOverText = "ObjectOverText",
+        /**
+         * Organization chart layout.
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        organizationChart = "OrganizationChart",
+        /**
+         * Picture with caption layout.
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        pictureWithCaption = "PictureWithCaption",
+        /**
+         * Section header layout.
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        sectionHeader = "SectionHeader",
+        /**
+         * Table layout.
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        table = "Table",
+        /**
+         * Text layout.
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        text = "Text",
+        /**
+         * Text and chart layout.
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        textAndChart = "TextAndChart",
+        /**
+         * Text and ClipArt layout.
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        textAndClipArt = "TextAndClipArt",
+        /**
+         * Text and MediaClip layout.
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        textAndMediaClip = "TextAndMediaClip",
+        /**
+         * Text and object layout.
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        textAndObject = "TextAndObject",
+        /**
+         * Text and two objects layout.
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        textAndTwoObjects = "TextAndTwoObjects",
+        /**
+         * Text over object layout.
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        textOverObject = "TextOverObject",
+        /**
+         * Title layout.
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        title = "Title",
+        /**
+         * Title only layout.
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        titleOnly = "TitleOnly",
+        /**
+         * Two-column text layout.
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        twoColumnText = "TwoColumnText",
+        /**
+         * Two objects layout.
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        twoObjects = "TwoObjects",
+        /**
+         * Two objects and object layout.
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        twoObjectsAndObject = "TwoObjectsAndObject",
+        /**
+         * Two objects and text layout.
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        twoObjectsAndText = "TwoObjectsAndText",
+        /**
+         * Two objects over text layout.
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        twoObjectsOverText = "TwoObjectsOverText",
+        /**
+         * Vertical text layout.
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        verticalText = "VerticalText",
+        /**
+         * Vertical title and text layout.
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        verticalTitleAndText = "VerticalTitleAndText",
+        /**
+         * Vertical title and text over chart layout.
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        verticalTitleAndTextOverChart = "VerticalTitleAndTextOverChart",
+    }
+    /**
      * Represents the layout of a slide.
      *
      * @remarks
@@ -127532,6 +128821,13 @@ declare namespace PowerPoint {
          * [Api set: PowerPointApi 1.3]
          */
         readonly name: string;
+        /**
+         * Returns the type of the slide layout.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        readonly type: PowerPoint.SlideLayoutType | "Blank" | "Chart" | "ChartAndText" | "ClipArtAndText" | "ClipArtAndVerticalText" | "Comparison" | "ContentWithCaption" | "Custom" | "FourObjects" | "LargeObject" | "MediaClipAndText" | "Mixed" | "Object" | "ObjectAndText" | "ObjectAndTwoObjects" | "ObjectOverText" | "OrganizationChart" | "PictureWithCaption" | "SectionHeader" | "Table" | "Text" | "TextAndChart" | "TextAndClipArt" | "TextAndMediaClip" | "TextAndObject" | "TextAndTwoObjects" | "TextOverObject" | "Title" | "TitleOnly" | "TwoColumnText" | "TwoObjects" | "TwoObjectsAndObject" | "TwoObjectsAndText" | "TwoObjectsOverText" | "VerticalText" | "VerticalTitleAndText" | "VerticalTitleAndTextOverChart";
         /**
          * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
          *
@@ -127905,12 +129201,56 @@ declare namespace PowerPoint {
          */
         readonly id: string;
         /**
+         * Returns the zero-based index of the slide representing its position in the presentation.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        readonly index: number;
+        /**
+         * Applies the specified layout to the slide, changing its design and structure according to the chosen layout.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         *
+         * @param slideLayout The layout to be applied to the slide. This is typically an instance of a predefined layout from the slide master.
+         */
+        applyLayout(slideLayout: PowerPoint.SlideLayout): void;
+        /**
          * Deletes the slide from the presentation. Does nothing if the slide does not exist.
          *
          * @remarks
          * [Api set: PowerPointApi 1.2]
          */
         delete(): void;
+        /**
+         * Exports the slide to its own presentation file, returned as Base64-encoded data.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        exportAsBase64(): OfficeExtension.ClientResult<string>;
+        /**
+         * Renders an image of the slide. The image is scaled to fit into the desired dimensions.
+                    If width and height aren't specified, the true size of the slide is used. If only one
+                    of either width or height is specified, the other will be calculated to preserve aspect ratio.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         *
+         * @param options Optional. Options to specify the desired size of the slide image.
+         * @returns A Base64 string of the slide image in PNG format.
+         */
+        getImageAsBase64(options?: PowerPoint.SlideGetImageOptions): OfficeExtension.ClientResult<string>;
+        /**
+         * Moves the slide to a new position within the presentation.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         *
+         * @param slideIndex The zero-based index where the slide should be moved.
+         */
+        moveTo(slideIndex: number): void;
         /**
          * Selects the specified shapes. Existing shape selection is replaced with the new selection.
          *
@@ -127997,6 +129337,15 @@ declare namespace PowerPoint {
          */
         getItemOrNullObject(id: string): PowerPoint.Shape;
         /**
+         * Groups all shapes in this collection into a single shape.
+                    If the collection contains fewer than two shapes, then this method returns the `GeneralException` error.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         * @returns The newly created grouped shape as a {@link PowerPoint.Shape}.
+         */
+        group(): PowerPoint.Shape;
+        /**
          * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
          *
          * @param options Provides options for which properties of the object to load.
@@ -128019,6 +129368,70 @@ declare namespace PowerPoint {
          * Whereas the original `PowerPoint.ShapeScopedCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `PowerPoint.Interfaces.ShapeScopedCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
          */
         toJSON(): PowerPoint.Interfaces.ShapeScopedCollectionData;
+    }
+    /**
+     * Represents a shape group inside a presentation. To get the corresponding Shape object, use `ShapeGroup.shape`.
+     *
+     * @remarks
+     * [Api set: PowerPointApi 1.8]
+     */
+    class ShapeGroup extends OfficeExtension.ClientObject {
+        /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
+        context: RequestContext;
+        /**
+         * Returns the `Shape` object associated with the group.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        readonly shape: PowerPoint.Shape;
+        /**
+         * Returns the collection of `Shape` objects in the group.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        readonly shapes: PowerPoint.ShapeScopedCollection;
+        /**
+         * Gets the unique ID of the shape group.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        readonly id: string;
+        /**
+         * Ungroups any grouped shapes in the specified shape group.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        ungroup(): void;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param options Provides options for which properties of the object to load.
+         */
+        load(options?: PowerPoint.Interfaces.ShapeGroupLoadOptions): PowerPoint.ShapeGroup;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): PowerPoint.ShapeGroup;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: {
+            select?: string;
+            expand?: string;
+        }): PowerPoint.ShapeGroup;
+        /**
+        * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that's passed to it.)
+        * Whereas the original `PowerPoint.ShapeGroup` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `PowerPoint.Interfaces.ShapeGroupData`) that contains shallow copies of any loaded child properties from the original object.
+        */
+        toJSON(): PowerPoint.Interfaces.ShapeGroupData;
     }
     /**
      * Specifies the style for a line.
@@ -128472,6 +129885,38 @@ declare namespace PowerPoint {
         toJSON(): PowerPoint.Interfaces.TextFrameData;
     }
     /**
+     * Use with `setZOrder` to move the specified shape up or down the collection's z-order, which shifts it in front of or behind other shapes.
+     *
+     * @remarks
+     * [Api set: PowerPointApi 1.8]
+     */
+    enum ShapeZOrder {
+        /**
+         * Brings the shape forward one spot in the z-order.
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        bringForward = "BringForward",
+        /**
+         * Brings the shape to the front of the z-order.
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        bringToFront = "BringToFront",
+        /**
+         * Sends the shape backward one spot in the z-order.
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        sendBackward = "SendBackward",
+        /**
+         * Sends the shape to the back of the z-order.
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        sendToBack = "SendToBack",
+    }
+    /**
      * Represents a single shape in the slide.
      *
      * @remarks
@@ -128495,12 +129940,36 @@ declare namespace PowerPoint {
          */
         readonly fill: PowerPoint.ShapeFill;
         /**
+         * Returns the `ShapeGroup` associated with the shape.
+                    If the shape type isn't `group`, then this method returns the `GeneralException` error.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        readonly group: PowerPoint.ShapeGroup;
+        /**
          * Returns the line formatting of this shape.
          *
          * @remarks
          * [Api set: PowerPointApi 1.4]
          */
         readonly lineFormat: PowerPoint.ShapeLineFormat;
+        /**
+         * Returns the parent group of this shape.
+                    If the shape isn't part of a group, then this method returns the `GeneralException` error.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        readonly parentGroup: PowerPoint.Shape;
+        /**
+         * Returns the properties that apply specifically to this placeholder.
+                    If the shape type isn't `placeholder`, then this method returns the `GeneralException` error.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        readonly placeholderFormat: PowerPoint.PlaceholderFormat;
         /**
          * Returns a collection of tags in the shape.
          *
@@ -128537,6 +130006,19 @@ declare namespace PowerPoint {
          */
         left: number;
         /**
+         * Returns the level of the specified shape.
+                    
+                    - A level of 0 means the shape isn't part of a group.
+                    
+                    - A level of 1 means the shape is part of a top-level group.
+                    
+                    - A level greater than 1 indicates the shape is a nested group.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        readonly level: number;
+        /**
          * Specifies the name of this shape.
          *
          * @remarks
@@ -128564,6 +130046,14 @@ declare namespace PowerPoint {
          * [Api set: PowerPointApi 1.4]
          */
         width: number;
+        /**
+         * Returns the z-order position of the shape, with 0 representing the bottom of the order stack. Every shape on a slide has a unique z-order, but
+                    each slide also has a unique z-order stack, so two shapes on separate slides could have the same z-order number.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        readonly zOrderPosition: number;
         /**
          * Deletes the shape from the shape collection. Does nothing if the shape does not exist.
          *
@@ -128614,6 +130104,31 @@ declare namespace PowerPoint {
          */
         getParentSlideOrNullObject(): PowerPoint.Slide;
         /**
+         * Returns the `Table` object if this shape is a table.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        getTable(): PowerPoint.Table;
+        /**
+         * Moves the specified shape up or down the collection's z-order, which shifts it in front of or behind other shapes.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         *
+         * @param position Specifies how to move the shape within the z-order stack. Uses the `ShapeZOrder` enum.
+         */
+        setZOrder(position: PowerPoint.ShapeZOrder): void;
+        /**
+         * Moves the specified shape up or down the collection's z-order, which shifts it in front of or behind other shapes.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         *
+         * @param position Specifies how to move the shape within the z-order stack. Uses the `ShapeZOrder` enum.
+         */
+        setZOrder(position: "BringForward" | "BringToFront" | "SendBackward" | "SendToBack"): void;
+        /**
          * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
          *
          * @param options Provides options for which properties of the object to load.
@@ -128639,6 +130154,184 @@ declare namespace PowerPoint {
          * Whereas the original `PowerPoint.Shape` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `PowerPoint.Interfaces.ShapeData`) that contains shallow copies of any loaded child properties from the original object.
          */
         toJSON(): PowerPoint.Interfaces.ShapeData;
+    }
+    /**
+     * Represents an Office.js binding that is defined in the presentation.
+     *
+     * @remarks
+     * [Api set: PowerPointApi 1.8]
+     */
+    class Binding extends OfficeExtension.ClientObject {
+        /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
+        context: RequestContext;
+        /**
+         * Represents the binding identifier.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        readonly id: string;
+        /**
+         * Returns the type of the binding. See `BindingType` for details.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        readonly type: PowerPoint.BindingType | "Shape";
+        /**
+         * Deletes the binding.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        delete(): void;
+        /**
+         * Returns the shape represented by the binding. Will throw an error if the binding is not of the correct type.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        getShape(): PowerPoint.Shape;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param options Provides options for which properties of the object to load.
+         */
+        load(options?: PowerPoint.Interfaces.BindingLoadOptions): PowerPoint.Binding;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): PowerPoint.Binding;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: {
+            select?: string;
+            expand?: string;
+        }): PowerPoint.Binding;
+        /**
+        * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that's passed to it.)
+        * Whereas the original `PowerPoint.Binding` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `PowerPoint.Interfaces.BindingData`) that contains shallow copies of any loaded child properties from the original object.
+        */
+        toJSON(): PowerPoint.Interfaces.BindingData;
+    }
+    /**
+     * Represents the collection of all the binding objects that are part of the presentation.
+     *
+     * @remarks
+     * [Api set: PowerPointApi 1.8]
+     */
+    class BindingCollection extends OfficeExtension.ClientObject {
+        /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
+        context: RequestContext;
+        /** Gets the loaded child items in this collection. */
+        readonly items: PowerPoint.Binding[];
+        /**
+         * Adds a new binding to a particular Shape. If the provided ID is already being used by a binding, the existing binding will be overwritten.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         *
+         * @param shape Shape to which the binding is added.
+         * @param bindingType Type of binding. See `BindingType`.
+         * @param id ID of the binding.
+         */
+        add(shape: PowerPoint.Shape, bindingType: PowerPoint.BindingType, id: string): PowerPoint.Binding;
+        /**
+         * Adds a new binding to a particular Shape. If the provided ID is already being used by a binding, the existing binding will be overwritten.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         *
+         * @param shape Shape to which the binding is added.
+         * @param bindingType Type of binding. See `BindingType`.
+         * @param id ID of the binding.
+         */
+        add(shape: PowerPoint.Shape, bindingType: "Shape", id: string): PowerPoint.Binding;
+        /**
+         * Adds a new binding based on the current selection.
+                             If the selection has multiple areas, the `InvalidReference` error will be returned.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         *
+         * @param bindingType Type of binding. See `BindingType`.
+         * @param id ID of the binding.
+         */
+        addFromSelection(bindingType: PowerPoint.BindingType, id: string): PowerPoint.Binding;
+        /**
+         * Adds a new binding based on the current selection.
+                             If the selection has multiple areas, the `InvalidReference` error will be returned.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         *
+         * @param bindingType Type of binding. See `BindingType`.
+         * @param id ID of the binding.
+         */
+        addFromSelection(bindingType: "Shape", id: string): PowerPoint.Binding;
+        /**
+         * Gets the number of bindings in the collection.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        getCount(): OfficeExtension.ClientResult<number>;
+        /**
+         * Gets a binding object by ID. Throws an ItemNotFoundException if there's no binding with that ID.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         *
+         * @param key ID of the binding object to be retrieved.
+         */
+        getItem(key: string): PowerPoint.Binding;
+        /**
+         * Gets a binding object based on its position in the items array. Throws an InvalidArgumentException if the index less than 0, or greater than or equal to the count of items in the collection.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         *
+         * @param index Index value of the object to be retrieved. Zero-indexed.
+         */
+        getItemAt(index: number): PowerPoint.Binding;
+        /**
+         * Gets a binding object by ID. If the binding object doesn't exist, then this method returns an object with its `isNullObject` property set to `true`.
+                             For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         *
+         * @param id ID of the binding object to be retrieved.
+         */
+        getItemOrNullObject(id: string): PowerPoint.Binding;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param options Provides options for which properties of the object to load.
+         */
+        load(options?: PowerPoint.Interfaces.BindingCollectionLoadOptions & PowerPoint.Interfaces.CollectionLoadOptions): PowerPoint.BindingCollection;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNames A comma-delimited string or an array of strings that specify the properties to load.
+         */
+        load(propertyNames?: string | string[]): PowerPoint.BindingCollection;
+        /**
+         * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
+         *
+         * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
+         */
+        load(propertyNamesAndPaths?: OfficeExtension.LoadOption): PowerPoint.BindingCollection;
+        /**
+        * Overrides the JavaScript `toJSON()` method in order to provide more useful output when an API object is passed to `JSON.stringify()`. (`JSON.stringify`, in turn, calls the `toJSON` method of the object that's passed to it.)
+        * Whereas the original `PowerPoint.BindingCollection` object is an API object, the `toJSON` method returns a plain JavaScript object (typed as `PowerPoint.Interfaces.BindingCollectionData`) that contains an "items" array with shallow copies of any loaded properties from the collection's items.
+        */
+        toJSON(): PowerPoint.Interfaces.BindingCollectionData;
     }
     /**
      * Specifies the document property type for custom properties.
@@ -129195,7 +130888,7 @@ declare namespace PowerPoint {
         getItemAt(index: number): PowerPoint.SlideMaster;
         /**
          * Gets a Slide Master using its unique ID. If such a Slide Master does not exist, an object with an `isNullObject` property set to true is returned.
-                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}."
+                    For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
          * [Api set: PowerPointApi 1.3]
@@ -129294,6 +130987,19 @@ declare namespace PowerPoint {
         /** An interface for updating data on the `ShapeFont` object, for use in `shapeFont.set({ ... })`. */
         interface ShapeFontUpdateData {
             /**
+             * Specifies whether the text in the `TextRange` is set to use the **All Caps** attribute which makes lowercase letters appear as uppercase letters. The possible values are as follows:
+             *
+             * - `true`: All the text has the **All Caps** attribute.
+             *
+             * - `false`: None of the text has the **All Caps**attribute.
+             *
+             * - `null`: Some, but not all, of the text has the **All Caps** attribute.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            allCaps?: boolean | null;
+            /**
              * Specifies whether the text in the `TextRange` is set to bold. The possible values are as follows:
              *
              * - `true`: All the text is bold.
@@ -129313,6 +131019,19 @@ declare namespace PowerPoint {
              * [Api set: PowerPointApi 1.4]
              */
             color?: string | null;
+            /**
+             * Specifies whether the text in the `TextRange` is set to use the **Double strikethrough** attribute. The possible values are as follows:
+             *
+             * - `true`: All the text has the **Double strikethrough** attribute.
+             *
+             * - `false`: None of the text has the **Double strikethrough** attribute.
+             *
+             * - `null`: Returned if some, but not all, of the text has the **Double strikethrough** attribute.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            doubleStrikethrough?: boolean | null;
             /**
              * Specifies whether the text in the `TextRange` is set to italic. The possible values are as follows:
              *
@@ -129341,12 +131060,78 @@ declare namespace PowerPoint {
              */
             size?: number | null;
             /**
+             * Specifies whether the text in the `TextRange` is set to use the **Small Caps** attribute which makes lowercase letters appear as small uppercase letters. The possible values are as follows:
+             *
+             * - `true`: All the text has the **Small Caps** attribute.
+             *
+             * - `false`: None of the text has the **Small Caps** attribute.
+             *
+             * - `null`: Returned if some, but not all, of the text has the **Small Caps** attribute.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            smallCaps?: boolean | null;
+            /**
+             * Specifies whether the text in the `TextRange` is set to use the **Strikethrough** attribute. The possible values are as follows:
+             *
+             * - `true`: All the text has the **Strikethrough** attribute.
+             *
+             * - `false`: None of the text has the **Strikethrough** attribute.
+             *
+             * - `null`: Returned if some, but not all, of the text has the **Strikethrough** attribute.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            strikethrough?: boolean | null;
+            /**
+             * Specifies whether the text in the `TextRange` is set to use the **Subscript** attribute. The possible values are as follows:
+             *
+             * - `true`: All the text has the **Subscript** attribute.
+             *
+             * - `false`: None of the text has the **Subscript** attribute.
+             *
+             * - `null`: Returned if some, but not all, of the text has the **Subscript** attribute.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            subscript?: boolean | null;
+            /**
+             * Specifies whether the text in the `TextRange` is set to use the **Superscript** attribute. The possible values are as follows:
+             *
+             * - `true`: All the text has the **Superscript** attribute.
+             *
+             * - `false`: None of the text has the **Superscript** attribute.
+             *
+             * - `null`: Returned if some, but not all, of the text has the **Superscript** attribute.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            superscript?: boolean | null;
+            /**
              * Specifies the type of underline applied to the font. Returns `null` if the `TextRange` contains text fragments with different underline styles. See {@link PowerPoint.ShapeFontUnderlineStyle} for details.
              *
              * @remarks
              * [Api set: PowerPointApi 1.4]
              */
             underline?: PowerPoint.ShapeFontUnderlineStyle | "None" | "Single" | "Double" | "Heavy" | "Dotted" | "DottedHeavy" | "Dash" | "DashHeavy" | "DashLong" | "DashLongHeavy" | "DotDash" | "DotDashHeavy" | "DotDotDash" | "DotDotDashHeavy" | "Wavy" | "WavyHeavy" | "WavyDouble" | null;
+        }
+        /** An interface for updating data on the `TableCell` object, for use in `tableCell.set({ ... })`. */
+        interface TableCellUpdateData {
+            /**
+             * Specifies the text content of the table cell.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            text?: string;
+        }
+        /** An interface for updating data on the `TableCellCollection` object, for use in `tableCellCollection.set({ ... })`. */
+        interface TableCellCollectionUpdateData {
+            items?: PowerPoint.Interfaces.TableCellData[];
         }
         /** An interface for updating data on the `ShapeCollection` object, for use in `shapeCollection.set({ ... })`. */
         interface ShapeCollectionUpdateData {
@@ -129555,6 +131340,10 @@ declare namespace PowerPoint {
              */
             width?: number;
         }
+        /** An interface for updating data on the `BindingCollection` object, for use in `bindingCollection.set({ ... })`. */
+        interface BindingCollectionUpdateData {
+            items?: PowerPoint.Interfaces.BindingData[];
+        }
         /** An interface for updating data on the `CustomProperty` object, for use in `customProperty.set({ ... })`. */
         interface CustomPropertyUpdateData {
             /**
@@ -129684,6 +131473,24 @@ declare namespace PowerPoint {
         interface CustomXmlPartCollectionData {
             items?: PowerPoint.Interfaces.CustomXmlPartData[];
         }
+        /** An interface describing the data returned by calling `placeholderFormat.toJSON()`. */
+        interface PlaceholderFormatData {
+            /**
+             * Gets the type of the shape contained within the placeholder. See {@link PowerPoint.ShapeType} for details.
+                        Returns `null` if the placeholder is empty.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            containedType?: PowerPoint.ShapeType | "Unsupported" | "Image" | "GeometricShape" | "Group" | "Line" | "Table" | "Callout" | "Chart" | "ContentApp" | "Diagram" | "Freeform" | "Graphic" | "Ink" | "Media" | "Model3D" | "Ole" | "Placeholder" | "SmartArt" | "TextBox" | null;
+            /**
+             * Returns the type of this placeholder. See {@link PowerPoint.PlaceholderType} for details.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            type?: PowerPoint.PlaceholderType | "Unsupported" | "Date" | "SlideNumber" | "Footer" | "Header" | "Title" | "Body" | "CenterTitle" | "Subtitle" | "VerticalTitle" | "VerticalBody" | "Content" | "Chart" | "Table" | "OnlinePicture" | "SmartArt" | "Media" | "VerticalContent" | "Picture" | "Cameo";
+        }
         /** An interface describing the data returned by calling `hyperlink.toJSON()`. */
         interface HyperlinkData {
             /**
@@ -129732,6 +131539,19 @@ declare namespace PowerPoint {
         /** An interface describing the data returned by calling `shapeFont.toJSON()`. */
         interface ShapeFontData {
             /**
+             * Specifies whether the text in the `TextRange` is set to use the **All Caps** attribute which makes lowercase letters appear as uppercase letters. The possible values are as follows:
+             *
+             * - `true`: All the text has the **All Caps** attribute.
+             *
+             * - `false`: None of the text has the **All Caps**attribute.
+             *
+             * - `null`: Some, but not all, of the text has the **All Caps** attribute.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            allCaps?: boolean | null;
+           /**
              * Specifies whether the text in the `TextRange` is set to bold. The possible values are as follows:
              *
              * - `true`: All the text is bold.
@@ -129751,6 +131571,19 @@ declare namespace PowerPoint {
              * [Api set: PowerPointApi 1.4]
              */
             color?: string | null;
+            /**
+             * Specifies whether the text in the `TextRange` is set to use the **Double strikethrough** attribute. The possible values are as follows:
+             *
+             * - `true`: All the text has the **Double strikethrough** attribute.
+             *
+             * - `false`: None of the text has the **Double strikethrough** attribute.
+             *
+             * - `null`: Returned if some, but not all, of the text has the **Double strikethrough** attribute.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            doubleStrikethrough?: boolean | null;
             /**
              * Specifies whether the text in the `TextRange` is set to italic. The possible values are as follows:
              *
@@ -129779,12 +131612,132 @@ declare namespace PowerPoint {
              */
             size?: number | null;
             /**
+             * Specifies whether the text in the `TextRange` is set to use the **Small Caps** attribute which makes lowercase letters appear as small uppercase letters. The possible values are as follows:
+             *
+             * - `true`: All the text has the **Small Caps** attribute.
+             *
+             * - `false`: None of the text has the **Small Caps** attribute.
+             *
+             * - `null`: Returned if some, but not all, of the text has the **Small Caps** attribute.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            smallCaps?: boolean | null;
+            /**
+             * Specifies whether the text in the `TextRange` is set to use the **Strikethrough** attribute. The possible values are as follows:
+             *
+             * - `true`: All the text has the **Strikethrough** attribute.
+             *
+             * - `false`: None of the text has the **Strikethrough** attribute.
+             *
+             * - `null`: Returned if some, but not all, of the text has the **Strikethrough** attribute.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            strikethrough?: boolean | null;
+            /**
+             * Specifies whether the text in the `TextRange` is set to use the **Subscript** attribute. The possible values are as follows:
+             *
+             * - `true`: All the text has the **Subscript** attribute.
+             *
+             * - `false`: None of the text has the **Subscript** attribute.
+             *
+             * - `null`: Returned if some, but not all, of the text has the **Subscript** attribute.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            subscript?: boolean | null;
+            /**
+             * Specifies whether the text in the `TextRange` is set to use the **Superscript** attribute. The possible values are as follows:
+             *
+             * - `true`: All the text has the **Superscript** attribute.
+             *
+             * - `false`: None of the text has the **Superscript** attribute.
+             *
+             * - `null`: Returned if some, but not all, of the text has the **Superscript** attribute.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            superscript?: boolean | null;
+            /**
              * Specifies the type of underline applied to the font. Returns `null` if the `TextRange` contains text fragments with different underline styles. See {@link PowerPoint.ShapeFontUnderlineStyle} for details.
              *
              * @remarks
              * [Api set: PowerPointApi 1.4]
              */
             underline?: PowerPoint.ShapeFontUnderlineStyle | "None" | "Single" | "Double" | "Heavy" | "Dotted" | "DottedHeavy" | "Dash" | "DashHeavy" | "DashLong" | "DashLongHeavy" | "DotDash" | "DotDashHeavy" | "DotDotDash" | "DotDotDashHeavy" | "Wavy" | "WavyHeavy" | "WavyDouble" | null;
+        }
+        /** An interface describing the data returned by calling `tableCell.toJSON()`. */
+        interface TableCellData {
+            /**
+             * Gets the number of table columns this cell spans across.
+                        Will be greater than or equal to 1.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            columnCount?: number;
+            /**
+             * Gets the zero-based column index of the cell within the table.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            columnIndex?: number;
+            /**
+             * Gets the number of table rows this cell spans across.
+                        Will be greater than or equal to 1.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            rowCount?: number;
+            /**
+             * Gets the zero-based row index of the cell within the table.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            rowIndex?: number;
+            /**
+             * Specifies the text content of the table cell.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            text?: string;
+        }
+        /** An interface describing the data returned by calling `tableCellCollection.toJSON()`. */
+        interface TableCellCollectionData {
+            items?: PowerPoint.Interfaces.TableCellData[];
+        }
+        /** An interface describing the data returned by calling `table.toJSON()`. */
+        interface TableData {
+            /**
+             * Gets the number of columns in the table.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            columnCount?: number;
+            /**
+             * Gets the number of rows in the table.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            rowCount?: number;
+            /**
+             * Gets all of the values in the table.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            values?: string[][];
         }
         /** An interface describing the data returned by calling `shapeCollection.toJSON()`. */
         interface ShapeCollectionData {
@@ -129806,6 +131759,13 @@ declare namespace PowerPoint {
              * [Api set: PowerPointApi 1.3]
              */
             name?: string;
+            /**
+             * Returns the type of the slide layout.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            type?: PowerPoint.SlideLayoutType | "Blank" | "Chart" | "ChartAndText" | "ClipArtAndText" | "ClipArtAndVerticalText" | "Comparison" | "ContentWithCaption" | "Custom" | "FourObjects" | "LargeObject" | "MediaClipAndText" | "Mixed" | "Object" | "ObjectAndText" | "ObjectAndTwoObjects" | "ObjectOverText" | "OrganizationChart" | "PictureWithCaption" | "SectionHeader" | "Table" | "Text" | "TextAndChart" | "TextAndClipArt" | "TextAndMediaClip" | "TextAndObject" | "TextAndTwoObjects" | "TextOverObject" | "Title" | "TitleOnly" | "TwoColumnText" | "TwoObjects" | "TwoObjectsAndObject" | "TwoObjectsAndText" | "TwoObjectsOverText" | "VerticalText" | "VerticalTitleAndText" | "VerticalTitleAndTextOverChart";
         }
         /** An interface describing the data returned by calling `slideLayoutCollection.toJSON()`. */
         interface SlideLayoutCollectionData {
@@ -129858,10 +131818,27 @@ declare namespace PowerPoint {
              * [Api set: PowerPointApi 1.2]
              */
             id?: string;
+            /**
+             * Returns the zero-based index of the slide representing its position in the presentation.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            index?: number;
         }
         /** An interface describing the data returned by calling `shapeScopedCollection.toJSON()`. */
         interface ShapeScopedCollectionData {
             items?: PowerPoint.Interfaces.ShapeData[];
+        }
+        /** An interface describing the data returned by calling `shapeGroup.toJSON()`. */
+        interface ShapeGroupData {
+            /**
+             * Gets the unique ID of the shape group.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            id?: string;
         }
         /** An interface describing the data returned by calling `shapeLineFormat.toJSON()`. */
         interface ShapeLineFormatData {
@@ -130037,6 +132014,19 @@ declare namespace PowerPoint {
              */
             left?: number;
             /**
+             * Returns the level of the specified shape.
+                        
+                        - A level of 0 means the shape isn't part of a group.
+                        
+                        - A level of 1 means the shape is part of a top-level group.
+                        
+                        - A level greater than 1 indicates the shape is a nested group.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            level?: number;
+            /**
              * Specifies the name of this shape.
              *
              * @remarks
@@ -130064,6 +132054,35 @@ declare namespace PowerPoint {
              * [Api set: PowerPointApi 1.4]
              */
             width?: number;
+            /**
+             * Returns the z-order position of the shape, with 0 representing the bottom of the order stack. Every shape on a slide has a unique z-order, but
+                        each slide also has a unique z-order stack, so two shapes on separate slides could have the same z-order number.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            zOrderPosition?: number;
+        }
+        /** An interface describing the data returned by calling `binding.toJSON()`. */
+        interface BindingData {
+            /**
+             * Represents the binding identifier.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            id?: string;
+            /**
+             * Returns the type of the binding. See `BindingType` for details.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            type?: PowerPoint.BindingType | "Shape";
+        }
+        /** An interface describing the data returned by calling `bindingCollection.toJSON()`. */
+        interface BindingCollectionData {
+            items?: PowerPoint.Interfaces.BindingData[];
         }
         /** An interface describing the data returned by calling `customProperty.toJSON()`. */
         interface CustomPropertyData {
@@ -130292,6 +132311,33 @@ declare namespace PowerPoint {
             namespaceUri?: boolean;
         }
         /**
+         * Represents the properties of a `placeholder` shape.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        interface PlaceholderFormatLoadOptions {
+            /**
+              Specifying `$all` for the load options loads all the scalar properties (such as `Range.address`) but not the navigational properties (such as `Range.format.fill.color`).
+             */
+            $all?: boolean;
+            /**
+             * Gets the type of the shape contained within the placeholder. See {@link PowerPoint.ShapeType} for details.
+                        Returns `null` if the placeholder is empty.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            containedType?: boolean;
+            /**
+             * Returns the type of this placeholder. See {@link PowerPoint.PlaceholderType} for details.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            type?: boolean;
+        }
+        /**
          * Represents a single hyperlink.
          *
          * @remarks
@@ -130388,6 +132434,19 @@ declare namespace PowerPoint {
              */
             $all?: boolean;
             /**
+             * Specifies whether the text in the `TextRange` is set to use the **All Caps** attribute which makes lowercase letters appear as uppercase letters. The possible values are as follows:
+             *
+             * - `true`: All the text has the **All Caps** attribute.
+             *
+             * - `false`: None of the text has the **All Caps**attribute.
+             *
+             * - `null`: Some, but not all, of the text has the **All Caps** attribute.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            allCaps?: boolean;
+            /**
              * Specifies whether the text in the `TextRange` is set to bold. The possible values are as follows:
              *
              * - `true`: All the text is bold.
@@ -130407,6 +132466,19 @@ declare namespace PowerPoint {
              * [Api set: PowerPointApi 1.4]
              */
             color?: boolean;
+            /**
+             * Specifies whether the text in the `TextRange` is set to use the **Double strikethrough** attribute. The possible values are as follows:
+             *
+             * - `true`: All the text has the **Double strikethrough** attribute.
+             *
+             * - `false`: None of the text has the **Double strikethrough** attribute.
+             *
+             * - `null`: Returned if some, but not all, of the text has the **Double strikethrough** attribute.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            doubleStrikethrough?: boolean;
             /**
              * Specifies whether the text in the `TextRange` is set to italic. The possible values are as follows:
              *
@@ -130435,12 +132507,195 @@ declare namespace PowerPoint {
              */
             size?: boolean;
             /**
+             * Specifies whether the text in the `TextRange` is set to use the **Small Caps** attribute which makes lowercase letters appear as small uppercase letters. The possible values are as follows:
+             *
+             * - `true`: All the text has the **Small Caps** attribute.
+             *
+             * - `false`: None of the text has the **Small Caps** attribute.
+             *
+             * - `null`: Returned if some, but not all, of the text has the **Small Caps** attribute.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            smallCaps?: boolean;
+            /**
+             * Specifies whether the text in the `TextRange` is set to use the **Strikethrough** attribute. The possible values are as follows:
+             *
+             * - `true`: All the text has the **Strikethrough** attribute.
+             *
+             * - `false`: None of the text has the **Strikethrough** attribute.
+             *
+             * - `null`: Returned if some, but not all, of the text has the **Strikethrough** attribute.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            strikethrough?: boolean;
+            /**
+             * Specifies whether the text in the `TextRange` is set to use the **Subscript** attribute. The possible values are as follows:
+             *
+             * - `true`: All the text has the **Subscript** attribute.
+             *
+             * - `false`: None of the text has the **Subscript** attribute.
+             *
+             * - `null`: Returned if some, but not all, of the text has the **Subscript** attribute.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            subscript?: boolean;
+            /**
+             * Specifies whether the text in the `TextRange` is set to use the **Superscript** attribute. The possible values are as follows:
+             *
+             * - `true`: All the text has the **Superscript** attribute.
+             *
+             * - `false`: None of the text has the **Superscript** attribute.
+             *
+             * - `null`: Returned if some, but not all, of the text has the **Superscript** attribute.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            superscript?: boolean;
+            /**
              * Specifies the type of underline applied to the font. Returns `null` if the `TextRange` contains text fragments with different underline styles. See {@link PowerPoint.ShapeFontUnderlineStyle} for details.
              *
              * @remarks
              * [Api set: PowerPointApi 1.4]
              */
             underline?: boolean;
+        }
+        /**
+         * Represents a table.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        interface TableCellLoadOptions {
+            /**
+              Specifying `$all` for the load options loads all the scalar properties (such as `Range.address`) but not the navigational properties (such as `Range.format.fill.color`).
+             */
+            $all?: boolean;
+            /**
+             * Gets the number of table columns this cell spans across.
+                        Will be greater than or equal to 1.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            columnCount?: boolean;
+            /**
+             * Gets the zero-based column index of the cell within the table.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            columnIndex?: boolean;
+            /**
+             * Gets the number of table rows this cell spans across.
+                        Will be greater than or equal to 1.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            rowCount?: boolean;
+            /**
+             * Gets the zero-based row index of the cell within the table.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            rowIndex?: boolean;
+            /**
+             * Specifies the text content of the table cell.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            text?: boolean;
+        }
+        /**
+         * Represents a collection of table cells.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        interface TableCellCollectionLoadOptions {
+            /**
+              Specifying `$all` for the load options loads all the scalar properties (such as `Range.address`) but not the navigational properties (such as `Range.format.fill.color`).
+             */
+            $all?: boolean;
+            /**
+             * For EACH ITEM in the collection: Gets the number of table columns this cell spans across.
+                        Will be greater than or equal to 1.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            columnCount?: boolean;
+            /**
+             * For EACH ITEM in the collection: Gets the zero-based column index of the cell within the table.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            columnIndex?: boolean;
+            /**
+             * For EACH ITEM in the collection: Gets the number of table rows this cell spans across.
+                        Will be greater than or equal to 1.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            rowCount?: boolean;
+            /**
+             * For EACH ITEM in the collection: Gets the zero-based row index of the cell within the table.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            rowIndex?: boolean;
+            /**
+             * For EACH ITEM in the collection: Specifies the text content of the table cell.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            text?: boolean;
+        }
+        /**
+         * Represents a table.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        interface TableLoadOptions {
+            /**
+              Specifying `$all` for the load options loads all the scalar properties (such as `Range.address`) but not the navigational properties (such as `Range.format.fill.color`).
+             */
+            $all?: boolean;
+            /**
+             * Gets the number of columns in the table.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            columnCount?: boolean;
+            /**
+             * Gets the number of rows in the table.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            rowCount?: boolean;
+            /**
+             * Gets all of the values in the table.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            values?: boolean;
         }
         /**
          * Represents the collection of shapes.
@@ -130461,12 +132716,36 @@ declare namespace PowerPoint {
              */
             fill?: PowerPoint.Interfaces.ShapeFillLoadOptions;
             /**
+            * For EACH ITEM in the collection: Returns the `ShapeGroup` associated with the shape.
+            If the shape type isn't `group`, then this method returns the `GeneralException` error.
+            *
+            * @remarks
+            * [Api set: PowerPointApi 1.8]
+            */
+            group?: PowerPoint.Interfaces.ShapeGroupLoadOptions;
+            /**
              * For EACH ITEM in the collection: Returns the line formatting of this shape.
              *
              * @remarks
              * [Api set: PowerPointApi 1.4]
              */
             lineFormat?: PowerPoint.Interfaces.ShapeLineFormatLoadOptions;
+            /**
+            * For EACH ITEM in the collection: Returns the parent group of this shape.
+            If the shape isn't part of a group, then this method returns the `GeneralException` error.
+            *
+            * @remarks
+            * [Api set: PowerPointApi 1.8]
+            */
+            parentGroup?: PowerPoint.Interfaces.ShapeLoadOptions;
+            /**
+            * For EACH ITEM in the collection: Returns the properties that apply specifically to this placeholder.
+            If the shape type isn't `placeholder`, then this method returns the `GeneralException` error.
+            *
+            * @remarks
+            * [Api set: PowerPointApi 1.8]
+            */
+            placeholderFormat?: PowerPoint.Interfaces.PlaceholderFormatLoadOptions;
             /**
              * For EACH ITEM in the collection: Returns the text frame object of this shape.
              *
@@ -130496,6 +132775,19 @@ declare namespace PowerPoint {
              */
             left?: boolean;
             /**
+             * For EACH ITEM in the collection: Returns the level of the specified shape.
+                        
+                        - A level of 0 means the shape isn't part of a group.
+                        
+                        - A level of 1 means the shape is part of a top-level group.
+                        
+                        - A level greater than 1 indicates the shape is a nested group.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            level?: boolean;
+            /**
              * For EACH ITEM in the collection: Specifies the name of this shape.
              *
              * @remarks
@@ -130523,6 +132815,14 @@ declare namespace PowerPoint {
              * [Api set: PowerPointApi 1.4]
              */
             width?: boolean;
+            /**
+             * For EACH ITEM in the collection: Returns the z-order position of the shape, with 0 representing the bottom of the order stack. Every shape on a slide has a unique z-order, but
+                        each slide also has a unique z-order stack, so two shapes on separate slides could have the same z-order number.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            zOrderPosition?: boolean;
         }
         /**
          * Represents the layout of a slide.
@@ -130549,6 +132849,13 @@ declare namespace PowerPoint {
              * [Api set: PowerPointApi 1.3]
              */
             name?: boolean;
+            /**
+             * Returns the type of the slide layout.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            type?: boolean;
         }
         /**
          * Represents the collection of layouts provided by the Slide Master for slides.
@@ -130575,6 +132882,13 @@ declare namespace PowerPoint {
              * [Api set: PowerPointApi 1.3]
              */
             name?: boolean;
+            /**
+             * For EACH ITEM in the collection: Returns the type of the slide layout.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            type?: boolean;
         }
         /**
          * Represents the Slide Master of a slide.
@@ -130686,6 +133000,13 @@ declare namespace PowerPoint {
              * [Api set: PowerPointApi 1.2]
              */
             id?: boolean;
+            /**
+             * Returns the zero-based index of the slide representing its position in the presentation.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            index?: boolean;
         }
         /**
          * Represents a collection of shapes.
@@ -130706,12 +133027,36 @@ declare namespace PowerPoint {
              */
             fill?: PowerPoint.Interfaces.ShapeFillLoadOptions;
             /**
+            * For EACH ITEM in the collection: Returns the `ShapeGroup` associated with the shape.
+            If the shape type isn't `group`, then this method returns the `GeneralException` error.
+            *
+            * @remarks
+            * [Api set: PowerPointApi 1.8]
+            */
+            group?: PowerPoint.Interfaces.ShapeGroupLoadOptions;
+            /**
              * For EACH ITEM in the collection: Returns the line formatting of this shape.
              *
              * @remarks
              * [Api set: PowerPointApi 1.5]
              */
             lineFormat?: PowerPoint.Interfaces.ShapeLineFormatLoadOptions;
+            /**
+            * For EACH ITEM in the collection: Returns the parent group of this shape.
+            If the shape isn't part of a group, then this method returns the `GeneralException` error.
+            *
+            * @remarks
+            * [Api set: PowerPointApi 1.8]
+            */
+            parentGroup?: PowerPoint.Interfaces.ShapeLoadOptions;
+            /**
+            * For EACH ITEM in the collection: Returns the properties that apply specifically to this placeholder.
+            If the shape type isn't `placeholder`, then this method returns the `GeneralException` error.
+            *
+            * @remarks
+            * [Api set: PowerPointApi 1.8]
+            */
+            placeholderFormat?: PowerPoint.Interfaces.PlaceholderFormatLoadOptions;
             /**
              * For EACH ITEM in the collection: Returns the text frame object of this shape.
              *
@@ -130741,6 +133086,19 @@ declare namespace PowerPoint {
              */
             left?: boolean;
             /**
+             * For EACH ITEM in the collection: Returns the level of the specified shape.
+                        
+                        - A level of 0 means the shape isn't part of a group.
+                        
+                        - A level of 1 means the shape is part of a top-level group.
+                        
+                        - A level greater than 1 indicates the shape is a nested group.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            level?: boolean;
+            /**
              * For EACH ITEM in the collection: Specifies the name of this shape.
              *
              * @remarks
@@ -130768,6 +133126,40 @@ declare namespace PowerPoint {
              * [Api set: PowerPointApi 1.4]
              */
             width?: boolean;
+            /**
+             * For EACH ITEM in the collection: Returns the z-order position of the shape, with 0 representing the bottom of the order stack. Every shape on a slide has a unique z-order, but
+                        each slide also has a unique z-order stack, so two shapes on separate slides could have the same z-order number.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            zOrderPosition?: boolean;
+        }
+        /**
+         * Represents a shape group inside a presentation. To get the corresponding Shape object, use `ShapeGroup.shape`.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        interface ShapeGroupLoadOptions {
+            /**
+              Specifying `$all` for the load options loads all the scalar properties (such as `Range.address`) but not the navigational properties (such as `Range.format.fill.color`).
+             */
+            $all?: boolean;
+            /**
+            * Returns the `Shape` object associated with the group.
+            *
+            * @remarks
+            * [Api set: PowerPointApi 1.8]
+            */
+            shape?: PowerPoint.Interfaces.ShapeLoadOptions;
+            /**
+             * Gets the unique ID of the shape group.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            id?: boolean;
         }
         /**
          * Represents the line formatting for the shape object. For images and geometric shapes, line formatting represents the border of the shape.
@@ -131011,12 +133403,36 @@ declare namespace PowerPoint {
              */
             fill?: PowerPoint.Interfaces.ShapeFillLoadOptions;
             /**
+            * Returns the `ShapeGroup` associated with the shape.
+            If the shape type isn't `group`, then this method returns the `GeneralException` error.
+            *
+            * @remarks
+            * [Api set: PowerPointApi 1.8]
+            */
+            group?: PowerPoint.Interfaces.ShapeGroupLoadOptions;
+            /**
              * Returns the line formatting of this shape.
              *
              * @remarks
              * [Api set: PowerPointApi 1.4]
              */
             lineFormat?: PowerPoint.Interfaces.ShapeLineFormatLoadOptions;
+            /**
+            * Returns the parent group of this shape.
+            If the shape isn't part of a group, then this method returns the `GeneralException` error.
+            *
+            * @remarks
+            * [Api set: PowerPointApi 1.8]
+            */
+            parentGroup?: PowerPoint.Interfaces.ShapeLoadOptions;
+            /**
+            * Returns the properties that apply specifically to this placeholder.
+            If the shape type isn't `placeholder`, then this method returns the `GeneralException` error.
+            *
+            * @remarks
+            * [Api set: PowerPointApi 1.8]
+            */
+            placeholderFormat?: PowerPoint.Interfaces.PlaceholderFormatLoadOptions;
             /**
              * Returns the text frame object of this shape.
              *
@@ -131046,6 +133462,19 @@ declare namespace PowerPoint {
              */
             left?: boolean;
             /**
+             * Returns the level of the specified shape.
+                        
+                        - A level of 0 means the shape isn't part of a group.
+                        
+                        - A level of 1 means the shape is part of a top-level group.
+                        
+                        - A level greater than 1 indicates the shape is a nested group.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+                        level?: boolean;
+                        /**
              * Specifies the name of this shape.
              *
              * @remarks
@@ -131073,6 +133502,66 @@ declare namespace PowerPoint {
              * [Api set: PowerPointApi 1.4]
              */
             width?: boolean;
+            /**
+             * Returns the z-order position of the shape, with 0 representing the bottom of the order stack. Every shape on a slide has a unique z-order, but
+                        each slide also has a unique z-order stack, so two shapes on separate slides could have the same z-order number.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            zOrderPosition?: boolean;
+        }
+        /**
+         * Represents an Office.js binding that is defined in the presentation.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        interface BindingLoadOptions {
+            /**
+              Specifying `$all` for the load options loads all the scalar properties (such as `Range.address`) but not the navigational properties (such as `Range.format.fill.color`).
+             */
+            $all?: boolean;
+            /**
+             * Represents the binding identifier.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            id?: boolean;
+            /**
+             * Returns the type of the binding. See `BindingType` for details.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            type?: boolean;
+        }
+        /**
+         * Represents the collection of all the binding objects that are part of the presentation.
+         *
+         * @remarks
+         * [Api set: PowerPointApi 1.8]
+         */
+        interface BindingCollectionLoadOptions {
+            /**
+              Specifying `$all` for the load options loads all the scalar properties (such as `Range.address`) but not the navigational properties (such as `Range.format.fill.color`).
+             */
+            $all?: boolean;
+            /**
+             * For EACH ITEM in the collection: Represents the binding identifier.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            id?: boolean;
+            /**
+             * For EACH ITEM in the collection: Returns the type of the binding. See `BindingType` for details.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            type?: boolean;
         }
         /**
          * Represents a custom property.
@@ -131263,6 +133752,13 @@ declare namespace PowerPoint {
              * [Api set: PowerPointApi 1.2]
              */
             id?: boolean;
+            /**
+             * For EACH ITEM in the collection: Returns the zero-based index of the slide representing its position in the presentation.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            index?: boolean;
         }
         /**
          * Represents a collection of slides in the presentation.
@@ -131296,6 +133792,13 @@ declare namespace PowerPoint {
              * [Api set: PowerPointApi 1.2]
              */
             id?: boolean;
+            /**
+             * For EACH ITEM in the collection: Returns the zero-based index of the slide representing its position in the presentation.
+             *
+             * @remarks
+             * [Api set: PowerPointApi 1.8]
+             */
+            index?: boolean;
         }
         /**
          * Represents the collection of Slide Masters in the presentation.

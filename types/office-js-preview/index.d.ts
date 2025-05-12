@@ -136805,7 +136805,7 @@ declare namespace PowerPoint {
          * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
          * @beta
          *
-         * @param index Optional. Specifies the zero-based index where the new columnss are added. Existing columns starting at the index location are shifted right. If the index value is undefined, null, -1, or greater than the number of columns in the table, the new columns are added at the end of the table.
+         * @param index Optional. Specifies the zero-based index where the new columns are added. Existing columns starting at the index location are shifted right. If the index value is undefined, null, -1, or greater than the number of columns in the table, the new columns are added at the end of the table.
          * @param count Optional. The number of columns to add. If the value is undefined or 0, only one column is added.
          */
         add(index?: number | null, count?: number): void;

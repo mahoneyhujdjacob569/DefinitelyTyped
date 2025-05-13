@@ -24982,16 +24982,14 @@ declare namespace Excel {
      * The basic compact layout properties.
      *
      * @remarks
-     * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-     * @beta
+     * [Api set: ExcelApi 1.19]
      */
     interface BasicCompactLayout {
         /**
          * Specifies the name of the icon which is used to open the card.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         icon?: string | EntityCompactLayoutIcons;
     }
@@ -24999,16 +24997,14 @@ declare namespace Excel {
      * Represents a card layout used for the Boolean, double, and string basic types.
      *
      * @remarks
-     * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-     * @beta
+     * [Api set: ExcelApi 1.19]
      */
     interface BasicCardLayout extends CardLayoutStandardProperties {
         /**
          * Represents the type of this layout.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         layout?: EntityCardLayoutType.entity | "Entity";
     }
@@ -25016,8 +25012,7 @@ declare namespace Excel {
      * Represents layout information for various views of the value and its properties.
      *
      * @remarks
-     * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-     * @beta
+     * [Api set: ExcelApi 1.19]
      */
     interface BasicViewLayouts {
         /**
@@ -25025,16 +25020,14 @@ declare namespace Excel {
          * If the `BasicCardLayout` object does not have a layout property, it is assumed to be "Entity".
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         card?: BasicCardLayout;
         /**
          * Represents the layout used when there is limited space to represent the value.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         compact?: BasicCompactLayout;
     }
@@ -25300,7 +25293,7 @@ declare namespace Excel {
         errorSubType?: BlockedErrorCellValueSubType | "Unknown" | "DataTypeRestrictedDomain" | "DataTypePrivacySetting" | "DataTypeUnsupportedApp" | "ExternalLinksGeneric" | "RichDataLinkDisabled" | "SignInError" | "NoLicense" | "XlmDisabledInTrustCenter" | "XlmNotSupportedOnPlatform" | "ImageDownloadBlocked" | "ImageInvalidUrlNonHttps" | "ImageExceedsSizeLimit" | "ImageExceedsTotalSizeLimit" | "EnvironmentExceedsQuota" | "EnvironmentExceedsQuotaDaily" | "EnvironmentExceedsQuotaMonthly" | "EnvironmentExceedsTakerQuotaMonthly" | "WrongAccountType" | "EnvironmentExceedsComputeResourceEver" | "EnvironmentExceedsComputeResourceCountDaily" | "PythonUnsupportedOnThisPlatform" | "UnmetRequirements" | "PythonFunction" | "EnvironmentConnectionExceedQuota" | "UnsupportedEnvironment" | "UnsupportedInCalculationMode";
     }
     /**
-     * Represents the value of a cell containing a boolean.
+     * Represents the value of a cell containing a Boolean.
      *
      * @remarks
      * [Api set: ExcelApi 1.16]
@@ -25331,8 +25324,7 @@ declare namespace Excel {
          * Represents additional properties of this boolean value.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         properties?: {
             [key: string]: EntityPropertyType;
@@ -25341,8 +25333,7 @@ declare namespace Excel {
          * Represents layout information for views of this boolean value.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         layouts?: BasicViewLayouts;
         /**
@@ -25350,16 +25341,14 @@ declare namespace Excel {
          * This information can be used for branding in card view.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         provider?: CellValueProviderAttributes;
         /**
          * Represents the cell values which are referenced within `BooleanCellValue.properties`.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         referencedValues?: ReferencedValue[];
     }
@@ -25743,16 +25732,14 @@ declare namespace Excel {
      * Represents a section of a card that is arranged as two columns in card view.
      *
      * @remarks
-     * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-     * @beta
+     * [Api set: ExcelApi 1.19]
      */
     interface CardLayoutTwoColumnSection extends CardLayoutSectionStandardProperties {
         /**
          * Represents the type of layout for this section.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         layout: "TwoColumn";
     }
@@ -25810,16 +25797,14 @@ declare namespace Excel {
      * Types of entity card layouts.
      *
      * @remarks
-     * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-     * @beta
+     * [Api set: ExcelApi 1.19]
      */
     enum EntityCardLayoutType {
         /**
          * Entity layout of the entity card.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         entity = "Entity",
         /**
@@ -25850,16 +25835,14 @@ declare namespace Excel {
      * Represents the types of the `FunctionCellValue` object.
      *
      * @remarks
-     * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-     * @beta
+     * [Api set: ExcelApi 1.19]
      */
     enum FunctionCellValueType {
         /**
          * Reference to a JavaScript custom function. For more information, see {@link https://learn.microsoft.com/office/dev/add-ins/excel/custom-functions-overview  | Create custom functions in Excel}.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         javaScriptReference = "JavaScriptReference"
     }
@@ -25867,16 +25850,14 @@ declare namespace Excel {
      * Represents a reference to a JavaScript custom function.
      *
      * @remarks
-     * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-     * @beta
+     * [Api set: ExcelApi 1.19]
      */
     interface JavaScriptCustomFunctionReferenceCellValue {
         /**
          * Represents the type of this cell value.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         type: CellValueType.function | "Function";
         /**
@@ -25885,40 +25866,35 @@ declare namespace Excel {
          * When accessed through a `valuesAsJsonLocal` property, this string value aligns with the user's display locale.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         basicValue?: "#VALUE!" | string;
         /**
          * Represents the value that would be returned by `Range.valueTypes` for a cell with this value.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         basicType?: RangeValueType.error | "Error";
         /**
          * Represents the type of `FunctionCellValue`.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         functionType: FunctionCellValueType.javaScriptReference | "JavaScriptReference";
         /**
          * Represents the namespace used by the custom function. For more information, see {@link https://learn.microsoft.com/javascript/api/manifest/namespace  | Manifest reference: Namespace}.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         namespace: string;
         /**
          * Represents the ID of the custom function. For more information, see {@link https://learn.microsoft.com/office/dev/add-ins/excel/custom-functions-json-autogeneration#id  | Autogenerate JSON metadata for custom functions: ID}.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         id: string;
     }
@@ -25926,8 +25902,7 @@ declare namespace Excel {
      * Represents a cell value which can be evaluated as a function.
      *
      * @remarks
-     * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-     * @beta
+     * [Api set: ExcelApi 1.19]
      */
     type FunctionCellValue = JavaScriptCustomFunctionReferenceCellValue;
     /**
@@ -29892,24 +29867,21 @@ declare namespace Excel {
          * Represents a `DoubleCellValue`.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         double = "Double",
         /**
          * Represents a `StringCellValue`.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         string = "String",
         /**
          * Represents a `BooleanCellValue`.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         boolean = "Boolean"
     }
@@ -29988,8 +29960,7 @@ declare namespace Excel {
          * Represents a `FunctionCellValue`.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         function = "Function",
         /**
@@ -30604,16 +30575,14 @@ declare namespace Excel {
          * To learn more, see {@link https://support.microsoft.com/office/c0a1d1fa-d3f4-4018-96b7-9c9354dd99f5 | Review guidelines for customizing a number format}.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         numberFormat?: string;
         /**
          * Represents additional properties of this double value.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         properties?: {
             [key: string]: EntityPropertyType;
@@ -30622,8 +30591,7 @@ declare namespace Excel {
          * Represents layout information for views of this double value.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         layouts?: BasicViewLayouts;
         /**
@@ -30631,16 +30599,14 @@ declare namespace Excel {
          * This information can be used for branding in card view.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         provider?: CellValueProviderAttributes;
         /**
          * Represents the cell values which are referenced within `DoubleCellValue.properties`.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         referencedValues?: ReferencedValue[];
     }
@@ -31179,12 +31145,16 @@ declare namespace Excel {
      * Represents the value of a cell containing a number with a format string. Number format strings must conform to Excel guidelines. To learn more, see {@link https://support.microsoft.com/office/c0a1d1fa-d3f4-4018-96b7-9c9354dd99f5  | Review guidelines for customizing a number format}.
      * In this scenario, the format is applied to the value and not to the cell, so the value retains its format string throughout calculation.
      *
+     * @deprecated As of [Api set: ExcelApi 1.19], use {@link https://learn.microsoft.com/javascript/api/excel/excel.doublecellvalue | DoubleCellValue} instead.
+     *
      * @remarks
      * [Api set: ExcelApi 1.16]
      */
     interface FormattedNumberCellValue {
         /**
          * Represents the type of this cell value.
+         *
+         * @deprecated Deprecated since [Api set: ExcelApi 1.19].
          *
          * @remarks
          * [Api set: ExcelApi 1.16]
@@ -31193,12 +31163,16 @@ declare namespace Excel {
         /**
          * Represents the value that would be returned by `Range.values` for a cell with this value.
          *
+         * @deprecated Deprecated since [Api set: ExcelApi 1.19].
+         *
          * @remarks
          * [Api set: ExcelApi 1.16]
          */
         basicValue: number;
         /**
          * Represents the value that would be returned by `Range.valueTypes` for a cell with this value.
+         *
+         * @deprecated Deprecated since [Api set: ExcelApi 1.19].
          *
          * @remarks
          * [Api set: ExcelApi 1.16]
@@ -31209,6 +31183,8 @@ declare namespace Excel {
          * When accessed through a `valuesAsJson` property, this number format string is in the en-US locale.  When accessed through a `valuesAsJsonLocal` property, this number format is in the user's display locale.
          * Number format strings must conform to Excel guidelines.
          * To learn more, see {@link https://support.microsoft.com/office/c0a1d1fa-d3f4-4018-96b7-9c9354dd99f5 | Review guidelines for customizing a number format}.
+         *
+         * @deprecated Deprecated since [Api set: ExcelApi 1.19].
          *
          * @remarks
          * [Api set: ExcelApi 1.16]
@@ -31257,24 +31233,21 @@ declare namespace Excel {
      * Represents a request to `@linkedEntityLoadService` custom function to load `LinkedEntityCellValue` objects.
      *
      * @remarks
-     * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-     * @beta
+     * [Api set: ExcelApi 1.19]
      */
     interface LinkedEntityLoadServiceRequest {
         /**
          * Represents the domain specific to the service used to create the `LinkedEntityCellValue` objects.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         domainId: string;
         /**
          * Represents the entity IDs and cultures of the `LinkedEntityCellValue` objects to load.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         entities: LinkedEntityIdCulture[];
     }
@@ -31282,16 +31255,14 @@ declare namespace Excel {
      * Represents the result of a request to `@linkedEntityLoadService` custom function to load `LinkedEntityCellValue` objects.
      *
      * @remarks
-     * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-     * @beta
+     * [Api set: ExcelApi 1.19]
      */
     interface LinkedEntityLoadServiceResult {
         /**
          * Represents the loaded `LinkedEntityCellValue` objects. The loaded objects must be returned in the same order as the `entities` property of `LinkedEntityLoadServiceRequest`.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         entities: LinkedEntityCellValue[];
     }
@@ -31335,24 +31306,21 @@ declare namespace Excel {
      * Represents the entity ID and culture for a `LinkedEntityCellValue` object.
      *
      * @remarks
-     * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-     * @beta
+     * [Api set: ExcelApi 1.19]
      */
     interface LinkedEntityIdCulture {
         /**
          * Represents the identifier specific to a service used to create the `LinkedEntityCellValue` object.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         entityId: string;
         /**
          * Represents the language culture used to create the `LinkedEntityCellValue` object.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         culture: string;
     }
@@ -32050,8 +32018,7 @@ declare namespace Excel {
          * Represents additional properties of this string value.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         properties?: {
             [key: string]: EntityPropertyType;
@@ -32060,8 +32027,7 @@ declare namespace Excel {
          * Represents layout information for views of this string value.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         layouts?: BasicViewLayouts;
         /**
@@ -32069,16 +32035,14 @@ declare namespace Excel {
          * This information can be used for branding in card view.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         provider?: CellValueProviderAttributes;
         /**
          * Represents the cell values which are referenced within `StringCellValue.properties`.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         referencedValues?: ReferencedValue[];
     }
@@ -33245,7 +33209,8 @@ declare namespace Excel {
         /**
         * Specifies whether to load on the `textRuns` property.
         *
-        * [Api set: ExcelApi 1.18]  
+        * @remarks
+        * [Api set: ExcelApi 1.18]
         */
         textRuns?: boolean;
     }
@@ -33448,7 +33413,8 @@ declare namespace Excel {
         /**
         * Represents the `textRuns` property.
         *
-        * [Api set: ExcelApi 1.18]  
+        * @remarks
+        * [Api set: ExcelApi 1.18]
         */
         textRuns?: RangeTextRun[];
     }
@@ -38926,8 +38892,7 @@ declare namespace Excel {
          * Returns a collection of linked entity data domains that are available in the workbook.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         readonly linkedEntityDataDomains: Excel.LinkedEntityDataDomainCollection;
         /**
@@ -39194,8 +39159,7 @@ declare namespace Excel {
          * Gets the active shape in the workbook. If there is no active shape, an `ItemNotFound` error is thrown.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         getActiveShape(): Excel.Shape;
         /**
@@ -39203,8 +39167,7 @@ declare namespace Excel {
                     For more information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         getActiveShapeOrNullObject(): Excel.Shape;
         /**
@@ -39592,8 +39555,7 @@ declare namespace Excel {
          * Specifies if data type icons are visible on the worksheet. By default, data type icons are visible.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         showDataTypeIcons: boolean;
         /**
@@ -41231,8 +41193,7 @@ declare namespace Excel {
                     Unlike `getCellProperties`, which only shows properties that are set directly for the cell, this returns properties that are displayed from indirect sources, such as conditional formatting or styles.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          *
          * @param cellPropertiesLoadOptions An object that represents which cell properties to load.
          * @returns A 2D array where each item represents the requested display properties of the corresponding cell.
@@ -47678,8 +47639,7 @@ declare namespace Excel {
          * Gets an object that represents the leader lines of the data labels.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         readonly leaderLines: Excel.ChartLeaderLines;
         /**
@@ -47690,12 +47650,11 @@ declare namespace Excel {
          */
         autoText: boolean;
         /**
-         * Gets or sets the geometric shape type of the data labels. See `Excel.GeometricShapeType` for more details.
+         * Specifies the geometric shape type of the data labels. See `Excel.GeometricShapeType` for more details.
                     Value is `null` if the data labels are not geometric shapes.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         geometricShapeType: Excel.GeometricShapeType | "LineInverse" | "Triangle" | "RightTriangle" | "Rectangle" | "Diamond" | "Parallelogram" | "Trapezoid" | "NonIsoscelesTrapezoid" | "Pentagon" | "Hexagon" | "Heptagon" | "Octagon" | "Decagon" | "Dodecagon" | "Star4" | "Star5" | "Star6" | "Star7" | "Star8" | "Star10" | "Star12" | "Star16" | "Star24" | "Star32" | "RoundRectangle" | "Round1Rectangle" | "Round2SameRectangle" | "Round2DiagonalRectangle" | "SnipRoundRectangle" | "Snip1Rectangle" | "Snip2SameRectangle" | "Snip2DiagonalRectangle" | "Plaque" | "Ellipse" | "Teardrop" | "HomePlate" | "Chevron" | "PieWedge" | "Pie" | "BlockArc" | "Donut" | "NoSmoking" | "RightArrow" | "LeftArrow" | "UpArrow" | "DownArrow" | "StripedRightArrow" | "NotchedRightArrow" | "BentUpArrow" | "LeftRightArrow" | "UpDownArrow" | "LeftUpArrow" | "LeftRightUpArrow" | "QuadArrow" | "LeftArrowCallout" | "RightArrowCallout" | "UpArrowCallout" | "DownArrowCallout" | "LeftRightArrowCallout" | "UpDownArrowCallout" | "QuadArrowCallout" | "BentArrow" | "UturnArrow" | "CircularArrow" | "LeftCircularArrow" | "LeftRightCircularArrow" | "CurvedRightArrow" | "CurvedLeftArrow" | "CurvedUpArrow" | "CurvedDownArrow" | "SwooshArrow" | "Cube" | "Can" | "LightningBolt" | "Heart" | "Sun" | "Moon" | "SmileyFace" | "IrregularSeal1" | "IrregularSeal2" | "FoldedCorner" | "Bevel" | "Frame" | "HalfFrame" | "Corner" | "DiagonalStripe" | "Chord" | "Arc" | "LeftBracket" | "RightBracket" | "LeftBrace" | "RightBrace" | "BracketPair" | "BracePair" | "Callout1" | "Callout2" | "Callout3" | "AccentCallout1" | "AccentCallout2" | "AccentCallout3" | "BorderCallout1" | "BorderCallout2" | "BorderCallout3" | "AccentBorderCallout1" | "AccentBorderCallout2" | "AccentBorderCallout3" | "WedgeRectCallout" | "WedgeRRectCallout" | "WedgeEllipseCallout" | "CloudCallout" | "Cloud" | "Ribbon" | "Ribbon2" | "EllipseRibbon" | "EllipseRibbon2" | "LeftRightRibbon" | "VerticalScroll" | "HorizontalScroll" | "Wave" | "DoubleWave" | "Plus" | "FlowChartProcess" | "FlowChartDecision" | "FlowChartInputOutput" | "FlowChartPredefinedProcess" | "FlowChartInternalStorage" | "FlowChartDocument" | "FlowChartMultidocument" | "FlowChartTerminator" | "FlowChartPreparation" | "FlowChartManualInput" | "FlowChartManualOperation" | "FlowChartConnector" | "FlowChartPunchedCard" | "FlowChartPunchedTape" | "FlowChartSummingJunction" | "FlowChartOr" | "FlowChartCollate" | "FlowChartSort" | "FlowChartExtract" | "FlowChartMerge" | "FlowChartOfflineStorage" | "FlowChartOnlineStorage" | "FlowChartMagneticTape" | "FlowChartMagneticDisk" | "FlowChartMagneticDrum" | "FlowChartDisplay" | "FlowChartDelay" | "FlowChartAlternateProcess" | "FlowChartOffpageConnector" | "ActionButtonBlank" | "ActionButtonHome" | "ActionButtonHelp" | "ActionButtonInformation" | "ActionButtonForwardNext" | "ActionButtonBackPrevious" | "ActionButtonEnd" | "ActionButtonBeginning" | "ActionButtonReturn" | "ActionButtonDocument" | "ActionButtonSound" | "ActionButtonMovie" | "Gear6" | "Gear9" | "Funnel" | "MathPlus" | "MathMinus" | "MathMultiply" | "MathDivide" | "MathEqual" | "MathNotEqual" | "CornerTabs" | "SquareTabs" | "PlaqueTabs" | "ChartX" | "ChartStar" | "ChartPlus";
         /**
@@ -47738,8 +47697,7 @@ declare namespace Excel {
          * Gets a value that indicates whether the data labels are shown as a callout with the tail anchor attached to the data point. If `true`, the callout is one of the following values: "AccentCallout1", "AccentCallout2", "BorderCallout1", "BorderCallout2", "WedgeRectCallout", "WedgeRRectCallout" or "WedgeEllipseCallout". See {@link Excel.GeometricShapeType | GeometricShapeType} for more details.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         readonly showAsStickyCallout: boolean;
         /**
@@ -47757,11 +47715,10 @@ declare namespace Excel {
          */
         showCategoryName: boolean;
         /**
-         * Gets or sets a value that indicates whether leader lines are displayed for the data labels. `true` if leader lines are shown; otherwise, `false`.
+         * Specifies a value that indicates whether leader lines are displayed for the data labels. `true` if leader lines are shown; otherwise, `false`.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         showLeaderLines: boolean;
         /**
@@ -47873,12 +47830,11 @@ declare namespace Excel {
          */
         formula: string;
         /**
-         * Gets or sets the geometric shape type of the data label. See `Excel.GeometricShapeType` for more details.
+         * Specifies the geometric shape type of the data label. See `Excel.GeometricShapeType` for more details.
                     Value is `null` if the data label is not a geometric shape.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         geometricShapeType: Excel.GeometricShapeType | "LineInverse" | "Triangle" | "RightTriangle" | "Rectangle" | "Diamond" | "Parallelogram" | "Trapezoid" | "NonIsoscelesTrapezoid" | "Pentagon" | "Hexagon" | "Heptagon" | "Octagon" | "Decagon" | "Dodecagon" | "Star4" | "Star5" | "Star6" | "Star7" | "Star8" | "Star10" | "Star12" | "Star16" | "Star24" | "Star32" | "RoundRectangle" | "Round1Rectangle" | "Round2SameRectangle" | "Round2DiagonalRectangle" | "SnipRoundRectangle" | "Snip1Rectangle" | "Snip2SameRectangle" | "Snip2DiagonalRectangle" | "Plaque" | "Ellipse" | "Teardrop" | "HomePlate" | "Chevron" | "PieWedge" | "Pie" | "BlockArc" | "Donut" | "NoSmoking" | "RightArrow" | "LeftArrow" | "UpArrow" | "DownArrow" | "StripedRightArrow" | "NotchedRightArrow" | "BentUpArrow" | "LeftRightArrow" | "UpDownArrow" | "LeftUpArrow" | "LeftRightUpArrow" | "QuadArrow" | "LeftArrowCallout" | "RightArrowCallout" | "UpArrowCallout" | "DownArrowCallout" | "LeftRightArrowCallout" | "UpDownArrowCallout" | "QuadArrowCallout" | "BentArrow" | "UturnArrow" | "CircularArrow" | "LeftCircularArrow" | "LeftRightCircularArrow" | "CurvedRightArrow" | "CurvedLeftArrow" | "CurvedUpArrow" | "CurvedDownArrow" | "SwooshArrow" | "Cube" | "Can" | "LightningBolt" | "Heart" | "Sun" | "Moon" | "SmileyFace" | "IrregularSeal1" | "IrregularSeal2" | "FoldedCorner" | "Bevel" | "Frame" | "HalfFrame" | "Corner" | "DiagonalStripe" | "Chord" | "Arc" | "LeftBracket" | "RightBracket" | "LeftBrace" | "RightBrace" | "BracketPair" | "BracePair" | "Callout1" | "Callout2" | "Callout3" | "AccentCallout1" | "AccentCallout2" | "AccentCallout3" | "BorderCallout1" | "BorderCallout2" | "BorderCallout3" | "AccentBorderCallout1" | "AccentBorderCallout2" | "AccentBorderCallout3" | "WedgeRectCallout" | "WedgeRRectCallout" | "WedgeEllipseCallout" | "CloudCallout" | "Cloud" | "Ribbon" | "Ribbon2" | "EllipseRibbon" | "EllipseRibbon2" | "LeftRightRibbon" | "VerticalScroll" | "HorizontalScroll" | "Wave" | "DoubleWave" | "Plus" | "FlowChartProcess" | "FlowChartDecision" | "FlowChartInputOutput" | "FlowChartPredefinedProcess" | "FlowChartInternalStorage" | "FlowChartDocument" | "FlowChartMultidocument" | "FlowChartTerminator" | "FlowChartPreparation" | "FlowChartManualInput" | "FlowChartManualOperation" | "FlowChartConnector" | "FlowChartPunchedCard" | "FlowChartPunchedTape" | "FlowChartSummingJunction" | "FlowChartOr" | "FlowChartCollate" | "FlowChartSort" | "FlowChartExtract" | "FlowChartMerge" | "FlowChartOfflineStorage" | "FlowChartOnlineStorage" | "FlowChartMagneticTape" | "FlowChartMagneticDisk" | "FlowChartMagneticDrum" | "FlowChartDisplay" | "FlowChartDelay" | "FlowChartAlternateProcess" | "FlowChartOffpageConnector" | "ActionButtonBlank" | "ActionButtonHome" | "ActionButtonHelp" | "ActionButtonInformation" | "ActionButtonForwardNext" | "ActionButtonBackPrevious" | "ActionButtonEnd" | "ActionButtonBeginning" | "ActionButtonReturn" | "ActionButtonDocument" | "ActionButtonSound" | "ActionButtonMovie" | "Gear6" | "Gear9" | "Funnel" | "MathPlus" | "MathMinus" | "MathMultiply" | "MathDivide" | "MathEqual" | "MathNotEqual" | "CornerTabs" | "SquareTabs" | "PlaqueTabs" | "ChartX" | "ChartStar" | "ChartPlus";
         /**
@@ -47935,8 +47891,7 @@ declare namespace Excel {
          * Gets a value that indicates whether the data label is shown as a callout with the tail anchor attached to the data point. If `true`, the callout is one of the following values: "AccentCallout1", "AccentCallout2", "BorderCallout1", "BorderCallout2", "WedgeRectCallout", "WedgeRRectCallout" or "WedgeEllipseCallout". See {@link Excel.GeometricShapeType | GeometricShapeType} for more details.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         readonly showAsStickyCallout: boolean;
         /**
@@ -48029,8 +47984,7 @@ declare namespace Excel {
          * Returns a substring of the data label. The line break character '\n' counts as one character.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          *
          * @param start The zero-based starting character position of a substring in the data label.
          * @param length Optional. The number of characters in the substring. If length is omitted, all the characters from start to the end of the data label are retrieved.
@@ -48040,16 +47994,14 @@ declare namespace Excel {
          * Returns the tail anchor of the data label which is shown as a sticky callout.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         getTailAnchor(): Excel.ChartDataLabelAnchor;
         /**
          * Sets the height of the data label in points.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          *
          * @param height The height of the data label in points.
          */
@@ -48058,8 +48010,7 @@ declare namespace Excel {
          * Sets the width of the data label in points.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          *
          * @param width The width of the data label in points.
          */
@@ -48160,8 +48111,7 @@ declare namespace Excel {
      * Represents the chart data label anchor.
      *
      * @remarks
-     * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-     * @beta
+     * [Api set: ExcelApi 1.19]
      */
     class ChartDataLabelAnchor extends OfficeExtension.ClientObject {
         /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
@@ -48170,16 +48120,14 @@ declare namespace Excel {
          * Represents the distance, in points, from the anchor to the left edge of the chart data label. Note that when getting the value, it may differ slightly from the set value.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         left: number;
         /**
          * Represents the distance, in points, from the anchor to the top edge of the chart data label. Note that when getting the value, it may differ slightly from the set value.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         top: number;
         /**
@@ -50326,8 +50274,7 @@ declare namespace Excel {
      * Gets an object that represents the formatting of chart leader lines.
      *
      * @remarks
-     * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-     * @beta
+     * [Api set: ExcelApi 1.19]
      */
     class ChartLeaderLines extends OfficeExtension.ClientObject {
         /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
@@ -50336,8 +50283,7 @@ declare namespace Excel {
          * Represents the formatting of leader lines of data labels in a series.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         readonly format: Excel.ChartLeaderLinesFormat;
         /**
@@ -50379,8 +50325,7 @@ declare namespace Excel {
      * Encapsulates the format properties for leader lines.
      *
      * @remarks
-     * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-     * @beta
+     * [Api set: ExcelApi 1.19]
      */
     class ChartLeaderLinesFormat extends OfficeExtension.ClientObject {
         /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
@@ -50389,8 +50334,7 @@ declare namespace Excel {
          * Gets an object that represents the line formatting of chart leader lines.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         readonly line: Excel.ChartLineFormat;
         /**
@@ -60137,8 +60081,7 @@ declare namespace Excel {
                 A data domain is a category of data, such as stocks, geography, or currencies. A data provider is a service, such as Bing, Power BI, or an Office Add-in.
      *
      * @remarks
-     * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-     * @beta
+     * [Api set: ExcelApi 1.19]
      */
     class LinkedEntityDataDomain extends OfficeExtension.ClientObject {
         /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
@@ -60148,8 +60091,7 @@ declare namespace Excel {
                     This name can change based on the information provided by the data provider.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         readonly dataProvider: string;
         /**
@@ -60157,8 +60099,7 @@ declare namespace Excel {
                     This ID is not applicable to linked entity data domains defined by service data providers, such as Bing or Power BI.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         readonly id: string;
         /**
@@ -60166,8 +60107,7 @@ declare namespace Excel {
                     Returns `undefined` if `LinkedEntityCellValue` objects have not been refreshed since the workbook was opened.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         readonly lastRefreshed: Date;
         /**
@@ -60176,8 +60116,7 @@ declare namespace Excel {
          * This ID is not applicable to linked entity data domains defined by service data providers, such as Bing or Power BI.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         readonly loadFunctionId: string;
         /**
@@ -60185,8 +60124,7 @@ declare namespace Excel {
                     This name can change based on the information provided by the data provider.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         readonly name: string;
         /**
@@ -60194,18 +60132,16 @@ declare namespace Excel {
                     The refresh interval only applies if the `refreshMode` is set to "Periodic".
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         readonly periodicRefreshInterval: number;
         /**
-         * Gets or sets the refresh mode that defines how and when the `LinkedEntityCellValue` objects of this linked entity data domain are refreshed.
+         * Specifies the refresh mode that defines how and when the `LinkedEntityCellValue` objects of this linked entity data domain are refreshed.
                     If the refresh mode being set is not supported by this linked entity data domain, then the current refresh mode is not changed.
                     If the refresh mode is set to "Periodic", the refresh interval is set to the `periodicRefreshInterval` of this linked entity data domain.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         refreshMode: Excel.LinkedEntityDataDomainRefreshMode | "Unknown" | "Manual" | "OnLoad" | "Periodic";
         /**
@@ -60214,8 +60150,7 @@ declare namespace Excel {
                     This ID never changes across user sessions.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         readonly serviceId: number;
         /**
@@ -60223,8 +60158,7 @@ declare namespace Excel {
                     This array can change based on the information provided by the data provider.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         readonly supportedRefreshModes: Excel.LinkedEntityDataDomainRefreshMode[];
         /**
@@ -60233,8 +60167,7 @@ declare namespace Excel {
                     An Office Add-in can only delete linked entity data domains that it created.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         delete(): void;
         /**
@@ -60242,8 +60175,7 @@ declare namespace Excel {
                     The refresh request can fail if the data provider is busy or temporarily inaccessible.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         refresh(): void;
         /**
@@ -60277,8 +60209,7 @@ declare namespace Excel {
      * Provides information about the identity of the linked entity data domain that was just added to the workbook.
      *
      * @remarks
-     * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-     * @beta
+     * [Api set: ExcelApi 1.19]
      */
     interface LinkedEntityDataDomainAddedEventArgs {
         /**
@@ -60286,32 +60217,28 @@ declare namespace Excel {
                     This ID is not applicable to linked entity data domains defined by service data providers, such as Bing or Power BI.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         id?: string;
         /**
          * Gets the service ID of the linked entity data domain that was just added to the workbook.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         serviceId: number;
         /**
          * Gets the source of the event. See `Excel.EventSource` for details.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         source: Excel.EventSource | "Local" | "Remote";
         /**
          * Gets the type of the event. See `Excel.EventType` for details.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         type: "LinkedEntityDataDomainLinkedEntityDataDomainAdded";
     }
@@ -60320,8 +60247,7 @@ declare namespace Excel {
                 The collection can contain linked entity data domains such as stocks, geography, or currencies defined by service data providers, such as Bing or Power BI, or linked entity data domains defined by Office Add-ins.
      *
      * @remarks
-     * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-     * @beta
+     * [Api set: ExcelApi 1.19]
      */
     class LinkedEntityDataDomainCollection extends OfficeExtension.ClientObject {
         /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
@@ -60333,8 +60259,7 @@ declare namespace Excel {
                     Once the linked entity data domain is added, it can be used to create `LinkedEntityCellValue` objects.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          *
          * @param options Options that are used to create the linked entity data domain to be added.
          */
@@ -60343,16 +60268,14 @@ declare namespace Excel {
          * Gets the number of linked entity data domains in the collection.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         getCount(): OfficeExtension.ClientResult<number>;
         /**
          * Gets a linked entity data domain by its `id`.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          *
          * @param id The `id` of the `LinkedEntityDataDomain` object to be retrieved.
          * @returns The linked entity data domain with the given `id`. If there are multiple linked entity data domains with the same `id`, the one defined by this Office Add-in will be returned.
@@ -60362,8 +60285,7 @@ declare namespace Excel {
          * Gets a linked entity data domain by its index in the collection.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          *
          * @param index The index of the linked entity data domain in the collection.
          * @returns The linked entity data domain at the given index.
@@ -60373,8 +60295,7 @@ declare namespace Excel {
          * Gets a linked entity data domain by its `name`.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          *
          * @param name The `name` of the `LinkedEntityDataDomain` object to be retrieved.
          * @returns The linked entity data domain with the given `name`. If there are multiple linked entity data domains with the same `name`, the one defined by this Office Add-in will be returned.
@@ -60386,8 +60307,7 @@ declare namespace Excel {
                     For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          *
          * @param name The `name` of the `LinkedEntityDataDomain` object to be retrieved.
          * @returns The linked entity data domain with the given `name`. If there are multiple linked entity data domains with the same `name`, the one defined by this Office Add-in will be returned.
@@ -60399,8 +60319,7 @@ declare namespace Excel {
                     For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model#ornullobject-methods-and-properties | *OrNullObject methods and properties}.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          *
          * @param id The `id` of the `LinkedEntityDataDomain` object to be retrieved.
          * @returns The linked entity data domain with the given `id`. If there are multiple linked entity data domains with the same `id`, the one defined by this Office Add-in will be returned.
@@ -60411,8 +60330,7 @@ declare namespace Excel {
                     The refresh request can fail if the data providers are busy or temporarily inaccessible.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         refreshAll(): void;
         /**
@@ -60437,30 +60355,27 @@ declare namespace Excel {
          * Occurs when a new linked entity data domain is added to the workbook.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
+         * [Api set: ExcelApi 1.19]
          *
          * @eventproperty
-         * @beta
          */
         readonly onLinkedEntityDataDomainAdded: OfficeExtension.EventHandlers<Excel.LinkedEntityDataDomainAddedEventArgs>;
         /**
          * Occurs when the request to refresh `LinkedEntityCellValue` objects of a linked entity data domain is completed.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
+         * [Api set: ExcelApi 1.19]
          *
          * @eventproperty
-         * @beta
          */
         readonly onRefreshCompleted: OfficeExtension.EventHandlers<Excel.LinkedEntityDataDomainRefreshCompletedEventArgs>;
         /**
          * Occurs when the `refreshMode` of a linked entity data domain is changed.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
+         * [Api set: ExcelApi 1.19]
          *
          * @eventproperty
-         * @beta
          */
         readonly onRefreshModeChanged: OfficeExtension.EventHandlers<Excel.LinkedEntityDataDomainRefreshModeChangedEventArgs>;
         /**
@@ -60473,65 +60388,58 @@ declare namespace Excel {
      * Represents options that are used to create the `LinkedEntityDataDomain` object being added to the `LinkedEntityDataDomainCollection`.
      *
      * @remarks
-     * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-     * @beta
+     * [Api set: ExcelApi 1.19]
      */
     interface LinkedEntityDataDomainCreateOptions {
         /**
-         * Gets or sets the name of the data provider for the linked entity data domain.
+         * Specifies the name of the data provider for the linked entity data domain.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         dataProvider: string;
         /**
-         * Gets or sets the ID of the linked entity data domain.
+         * Specifies the ID of the linked entity data domain.
                     This ID must be unique across all linked entity data domains defined by this Office Add-in.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         id: string;
         /**
-         * Gets or sets the ID of the custom function that will be called on demand to resolve or refresh the `LinkedEntityCellValue` objects of this linked entity data domain.
+         * Specifies the ID of the custom function that will be called on demand to resolve or refresh the `LinkedEntityCellValue` objects of this linked entity data domain.
          * For further information, see {@link https://learn.microsoft.com/office/dev/add-ins/excel/custom-functions-json-autogeneration#id | Autogenerate JSON metadata for custom functions: ID }.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         loadFunctionId: string;
         /**
-         * Gets or sets the name of the linked entity data domain.
+         * Specifies the name of the linked entity data domain.
                     This name must be unique across all linked entity data domains defined by this Office Add-in.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         name: string;
         /**
-         * Gets or sets the frequency, in seconds, at which `LinkedEntityCellValue` objects of this linked entity data domain are refreshed automatically. The minimum valid value is 300.
+         * Specifies the frequency, in seconds, at which `LinkedEntityCellValue` objects of this linked entity data domain are refreshed automatically. The minimum valid value is 300.
                     This property is required if the `supportedRefreshModes` array contains the value "Periodic".
                     This property only applies if the `refreshMode` of the linked entity data domain is set to "Periodic".
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         periodicRefreshInterval?: number;
         /**
-         * Gets or sets all the refresh modes supported by the linked entity data domain.
+         * Specifies all the refresh modes supported by the linked entity data domain.
                     The default value is `["Manual"]`, which is always supported even if not specified.
                     The refresh mode saved in the workbook is loaded as the default refresh mode of the linked entity data domain on the next workbook open.
                     If the refresh mode was not saved in the workbook, the first value in the array is set as the default refresh mode of the linked entity data domain.
                     If the array has the value "Periodic", the `periodicRefreshInterval` property must also be set for the linked entity data domain.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         supportedRefreshModes?: Excel.LinkedEntityDataDomainRefreshMode[];
     }
@@ -60539,16 +60447,14 @@ declare namespace Excel {
      * Provides information about the linked entity data domain whose `LinkedEntityCellValue` objects were refreshed.
      *
      * @remarks
-     * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-     * @beta
+     * [Api set: ExcelApi 1.19]
      */
     interface LinkedEntityDataDomainRefreshCompletedEventArgs {
         /**
          * Gets any errors encountered during the request to refresh `LinkedEntityCellValue` objects of the linked entity data domain.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         errors?: string[];
         /**
@@ -60556,40 +60462,35 @@ declare namespace Excel {
                     This ID is not applicable to linked entity data domains defined by service data providers, such as Bing or Power BI.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         id?: string;
         /**
          * Returns `true` if the `LinkedEntityCellValue` objects of the linked entity data domain were refreshed successfully, otherwise returns `false`.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         refreshed: boolean;
         /**
          * Gets the service ID of the linked entity data domain whose `LinkedEntityCellValue` objects were refreshed.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         serviceId: number;
         /**
          * Gets the source of the event. See `Excel.EventSource` for details.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         source: Excel.EventSource | "Local" | "Remote";
         /**
          * Gets the type of the event. See `Excel.EventType` for details.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         type: "LinkedEntityDataDomainRefreshCompleted";
     }
@@ -60597,31 +60498,27 @@ declare namespace Excel {
      * Represents the refresh mode setting for the `LinkedEntityCellValue` objects of a `LinkedEntityDataDomain`.
      *
      * @remarks
-     * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-     * @beta
+     * [Api set: ExcelApi 1.19]
      */
     enum LinkedEntityDataDomainRefreshMode {
         /**
          * Refresh mode is unknown or unsupported.
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         unknown = "Unknown",
         /**
          * Manual refresh by the user.
                     Refresh is not triggered automatically.
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         manual = "Manual",
         /**
          * Refresh on workbook load, applicable to linked entity data domains defined by service data providers, such as Bing or Power BI.
                     Refresh on add-in load, applicable to linked entity data domains defined by Office Add-ins.
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         onLoad = "OnLoad",
         /**
@@ -60629,8 +60526,7 @@ declare namespace Excel {
                     For linked entity data domains defined by service data providers, such as Bing or Power BI, this value also initiates a refresh each time the workbook is opened.
                     For linked entity data domains defined by Office Add-ins, this value also initiates a refresh each time the add-in loads.
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         periodic = "Periodic"
     }
@@ -60638,8 +60534,7 @@ declare namespace Excel {
      * Provides information about the linked entity data domain whose refresh mode was changed.
      *
      * @remarks
-     * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-     * @beta
+     * [Api set: ExcelApi 1.19]
      */
     interface LinkedEntityDataDomainRefreshModeChangedEventArgs {
         /**
@@ -60647,40 +60542,35 @@ declare namespace Excel {
                     This ID is not applicable to linked entity data domains defined by service data providers, such as Bing or Power BI.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         id?: string;
         /**
          * Gets the new refresh mode of the linked entity data domain.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         refreshMode: Excel.LinkedEntityDataDomainRefreshMode | "Unknown" | "Manual" | "OnLoad" | "Periodic";
         /**
          * Gets the service ID of the linked entity data domain whose refresh mode was changed.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         serviceId: number;
         /**
          * Gets the source of the event. See `Excel.EventSource` for details.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         source: Excel.EventSource | "Local" | "Remote";
         /**
          * Gets the type of the event. See `Excel.EventType` for details.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         type: "LinkedEntityDataDomainRefreshModeChanged";
     }
@@ -65034,22 +64924,19 @@ declare namespace Excel {
         /**
          * LinkedEntityDataDomainAdded represents the type of event registered when a new linked entity data domain is added to the workbook.
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         linkedEntityDataDomainLinkedEntityDataDomainAdded = "LinkedEntityDataDomainLinkedEntityDataDomainAdded",
         /**
          * LinkedEntityDataDomainRefreshCompleted represents the type of event registered when the request to refresh `LinkedEntityCellValue` objects of a linked entity data domain is completed.
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         linkedEntityDataDomainRefreshCompleted = "LinkedEntityDataDomainRefreshCompleted",
         /**
          * LinkedEntityDataDomainRefreshModeChanged represents the type of event registered when the `refreshMode` of a linked entity data domain is changed.
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         linkedEntityDataDomainRefreshModeChanged = "LinkedEntityDataDomainRefreshModeChanged",
         /**
@@ -72153,8 +72040,7 @@ declare namespace Excel {
              * Specifies if data type icons are visible on the worksheet. By default, data type icons are visible.
              *
              * @remarks
-             * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: ExcelApi 1.19]
              */
             showDataTypeIcons?: boolean;
             /**
@@ -73880,8 +73766,7 @@ declare namespace Excel {
             * Gets an object that represents the leader lines of the data labels.
             *
             * @remarks
-            * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-            * @beta
+            * [Api set: ExcelApi 1.19]
             */
             leaderLines?: Excel.Interfaces.ChartLeaderLinesUpdateData;
             /**
@@ -73892,12 +73777,11 @@ declare namespace Excel {
              */
             autoText?: boolean;
             /**
-             * Gets or sets the geometric shape type of the data labels. See `Excel.GeometricShapeType` for more details.
+             * Specifies the geometric shape type of the data labels. See `Excel.GeometricShapeType` for more details.
                         Value is `null` if the data labels are not geometric shapes.
              *
              * @remarks
-             * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: ExcelApi 1.19]
              */
             geometricShapeType?: Excel.GeometricShapeType | "LineInverse" | "Triangle" | "RightTriangle" | "Rectangle" | "Diamond" | "Parallelogram" | "Trapezoid" | "NonIsoscelesTrapezoid" | "Pentagon" | "Hexagon" | "Heptagon" | "Octagon" | "Decagon" | "Dodecagon" | "Star4" | "Star5" | "Star6" | "Star7" | "Star8" | "Star10" | "Star12" | "Star16" | "Star24" | "Star32" | "RoundRectangle" | "Round1Rectangle" | "Round2SameRectangle" | "Round2DiagonalRectangle" | "SnipRoundRectangle" | "Snip1Rectangle" | "Snip2SameRectangle" | "Snip2DiagonalRectangle" | "Plaque" | "Ellipse" | "Teardrop" | "HomePlate" | "Chevron" | "PieWedge" | "Pie" | "BlockArc" | "Donut" | "NoSmoking" | "RightArrow" | "LeftArrow" | "UpArrow" | "DownArrow" | "StripedRightArrow" | "NotchedRightArrow" | "BentUpArrow" | "LeftRightArrow" | "UpDownArrow" | "LeftUpArrow" | "LeftRightUpArrow" | "QuadArrow" | "LeftArrowCallout" | "RightArrowCallout" | "UpArrowCallout" | "DownArrowCallout" | "LeftRightArrowCallout" | "UpDownArrowCallout" | "QuadArrowCallout" | "BentArrow" | "UturnArrow" | "CircularArrow" | "LeftCircularArrow" | "LeftRightCircularArrow" | "CurvedRightArrow" | "CurvedLeftArrow" | "CurvedUpArrow" | "CurvedDownArrow" | "SwooshArrow" | "Cube" | "Can" | "LightningBolt" | "Heart" | "Sun" | "Moon" | "SmileyFace" | "IrregularSeal1" | "IrregularSeal2" | "FoldedCorner" | "Bevel" | "Frame" | "HalfFrame" | "Corner" | "DiagonalStripe" | "Chord" | "Arc" | "LeftBracket" | "RightBracket" | "LeftBrace" | "RightBrace" | "BracketPair" | "BracePair" | "Callout1" | "Callout2" | "Callout3" | "AccentCallout1" | "AccentCallout2" | "AccentCallout3" | "BorderCallout1" | "BorderCallout2" | "BorderCallout3" | "AccentBorderCallout1" | "AccentBorderCallout2" | "AccentBorderCallout3" | "WedgeRectCallout" | "WedgeRRectCallout" | "WedgeEllipseCallout" | "CloudCallout" | "Cloud" | "Ribbon" | "Ribbon2" | "EllipseRibbon" | "EllipseRibbon2" | "LeftRightRibbon" | "VerticalScroll" | "HorizontalScroll" | "Wave" | "DoubleWave" | "Plus" | "FlowChartProcess" | "FlowChartDecision" | "FlowChartInputOutput" | "FlowChartPredefinedProcess" | "FlowChartInternalStorage" | "FlowChartDocument" | "FlowChartMultidocument" | "FlowChartTerminator" | "FlowChartPreparation" | "FlowChartManualInput" | "FlowChartManualOperation" | "FlowChartConnector" | "FlowChartPunchedCard" | "FlowChartPunchedTape" | "FlowChartSummingJunction" | "FlowChartOr" | "FlowChartCollate" | "FlowChartSort" | "FlowChartExtract" | "FlowChartMerge" | "FlowChartOfflineStorage" | "FlowChartOnlineStorage" | "FlowChartMagneticTape" | "FlowChartMagneticDisk" | "FlowChartMagneticDrum" | "FlowChartDisplay" | "FlowChartDelay" | "FlowChartAlternateProcess" | "FlowChartOffpageConnector" | "ActionButtonBlank" | "ActionButtonHome" | "ActionButtonHelp" | "ActionButtonInformation" | "ActionButtonForwardNext" | "ActionButtonBackPrevious" | "ActionButtonEnd" | "ActionButtonBeginning" | "ActionButtonReturn" | "ActionButtonDocument" | "ActionButtonSound" | "ActionButtonMovie" | "Gear6" | "Gear9" | "Funnel" | "MathPlus" | "MathMinus" | "MathMultiply" | "MathDivide" | "MathEqual" | "MathNotEqual" | "CornerTabs" | "SquareTabs" | "PlaqueTabs" | "ChartX" | "ChartStar" | "ChartPlus";
             /**
@@ -73951,11 +73835,10 @@ declare namespace Excel {
              */
             showCategoryName?: boolean;
             /**
-             * Gets or sets a value that indicates whether leader lines are displayed for the data labels. `true` if leader lines are shown; otherwise, `false`.
+             * Specifies a value that indicates whether leader lines are displayed for the data labels. `true` if leader lines are shown; otherwise, `false`.
              *
              * @remarks
-             * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: ExcelApi 1.19]
              */
             showLeaderLines?: boolean;
             /**
@@ -74026,12 +73909,11 @@ declare namespace Excel {
              */
             formula?: string;
             /**
-             * Gets or sets the geometric shape type of the data label. See `Excel.GeometricShapeType` for more details.
+             * Specifies the geometric shape type of the data label. See `Excel.GeometricShapeType` for more details.
                         Value is `null` if the data label is not a geometric shape.
              *
              * @remarks
-             * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: ExcelApi 1.19]
              */
             geometricShapeType?: Excel.GeometricShapeType | "LineInverse" | "Triangle" | "RightTriangle" | "Rectangle" | "Diamond" | "Parallelogram" | "Trapezoid" | "NonIsoscelesTrapezoid" | "Pentagon" | "Hexagon" | "Heptagon" | "Octagon" | "Decagon" | "Dodecagon" | "Star4" | "Star5" | "Star6" | "Star7" | "Star8" | "Star10" | "Star12" | "Star16" | "Star24" | "Star32" | "RoundRectangle" | "Round1Rectangle" | "Round2SameRectangle" | "Round2DiagonalRectangle" | "SnipRoundRectangle" | "Snip1Rectangle" | "Snip2SameRectangle" | "Snip2DiagonalRectangle" | "Plaque" | "Ellipse" | "Teardrop" | "HomePlate" | "Chevron" | "PieWedge" | "Pie" | "BlockArc" | "Donut" | "NoSmoking" | "RightArrow" | "LeftArrow" | "UpArrow" | "DownArrow" | "StripedRightArrow" | "NotchedRightArrow" | "BentUpArrow" | "LeftRightArrow" | "UpDownArrow" | "LeftUpArrow" | "LeftRightUpArrow" | "QuadArrow" | "LeftArrowCallout" | "RightArrowCallout" | "UpArrowCallout" | "DownArrowCallout" | "LeftRightArrowCallout" | "UpDownArrowCallout" | "QuadArrowCallout" | "BentArrow" | "UturnArrow" | "CircularArrow" | "LeftCircularArrow" | "LeftRightCircularArrow" | "CurvedRightArrow" | "CurvedLeftArrow" | "CurvedUpArrow" | "CurvedDownArrow" | "SwooshArrow" | "Cube" | "Can" | "LightningBolt" | "Heart" | "Sun" | "Moon" | "SmileyFace" | "IrregularSeal1" | "IrregularSeal2" | "FoldedCorner" | "Bevel" | "Frame" | "HalfFrame" | "Corner" | "DiagonalStripe" | "Chord" | "Arc" | "LeftBracket" | "RightBracket" | "LeftBrace" | "RightBrace" | "BracketPair" | "BracePair" | "Callout1" | "Callout2" | "Callout3" | "AccentCallout1" | "AccentCallout2" | "AccentCallout3" | "BorderCallout1" | "BorderCallout2" | "BorderCallout3" | "AccentBorderCallout1" | "AccentBorderCallout2" | "AccentBorderCallout3" | "WedgeRectCallout" | "WedgeRRectCallout" | "WedgeEllipseCallout" | "CloudCallout" | "Cloud" | "Ribbon" | "Ribbon2" | "EllipseRibbon" | "EllipseRibbon2" | "LeftRightRibbon" | "VerticalScroll" | "HorizontalScroll" | "Wave" | "DoubleWave" | "Plus" | "FlowChartProcess" | "FlowChartDecision" | "FlowChartInputOutput" | "FlowChartPredefinedProcess" | "FlowChartInternalStorage" | "FlowChartDocument" | "FlowChartMultidocument" | "FlowChartTerminator" | "FlowChartPreparation" | "FlowChartManualInput" | "FlowChartManualOperation" | "FlowChartConnector" | "FlowChartPunchedCard" | "FlowChartPunchedTape" | "FlowChartSummingJunction" | "FlowChartOr" | "FlowChartCollate" | "FlowChartSort" | "FlowChartExtract" | "FlowChartMerge" | "FlowChartOfflineStorage" | "FlowChartOnlineStorage" | "FlowChartMagneticTape" | "FlowChartMagneticDisk" | "FlowChartMagneticDrum" | "FlowChartDisplay" | "FlowChartDelay" | "FlowChartAlternateProcess" | "FlowChartOffpageConnector" | "ActionButtonBlank" | "ActionButtonHome" | "ActionButtonHelp" | "ActionButtonInformation" | "ActionButtonForwardNext" | "ActionButtonBackPrevious" | "ActionButtonEnd" | "ActionButtonBeginning" | "ActionButtonReturn" | "ActionButtonDocument" | "ActionButtonSound" | "ActionButtonMovie" | "Gear6" | "Gear9" | "Funnel" | "MathPlus" | "MathMinus" | "MathMultiply" | "MathDivide" | "MathEqual" | "MathNotEqual" | "CornerTabs" | "SquareTabs" | "PlaqueTabs" | "ChartX" | "ChartStar" | "ChartPlus";
             /**
@@ -74172,16 +74054,14 @@ declare namespace Excel {
              * Represents the distance, in points, from the anchor to the left edge of the chart data label. Note that when getting the value, it may differ slightly from the set value.
              *
              * @remarks
-             * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: ExcelApi 1.19]
              */
             left?: number;
             /**
              * Represents the distance, in points, from the anchor to the top edge of the chart data label. Note that when getting the value, it may differ slightly from the set value.
              *
              * @remarks
-             * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: ExcelApi 1.19]
              */
             top?: number;
         }
@@ -75015,8 +74895,7 @@ declare namespace Excel {
             * Represents the formatting of leader lines of data labels in a series.
             *
             * @remarks
-            * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-            * @beta
+            * [Api set: ExcelApi 1.19]
             */
             format?: Excel.Interfaces.ChartLeaderLinesFormatUpdateData;
         }
@@ -75026,8 +74905,7 @@ declare namespace Excel {
             * Gets an object that represents the line formatting of chart leader lines.
             *
             * @remarks
-            * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-            * @beta
+            * [Api set: ExcelApi 1.19]
             */
             line?: Excel.Interfaces.ChartLineFormatUpdateData;
         }
@@ -76987,13 +76865,12 @@ declare namespace Excel {
         /** An interface for updating data on the `LinkedEntityDataDomain` object, for use in `linkedEntityDataDomain.set({ ... })`. */
         interface LinkedEntityDataDomainUpdateData {
             /**
-             * Gets or sets the refresh mode that defines how and when the `LinkedEntityCellValue` objects of this linked entity data domain are refreshed.
+             * Specifies the refresh mode that defines how and when the `LinkedEntityCellValue` objects of this linked entity data domain are refreshed.
                         If the refresh mode being set is not supported by this linked entity data domain, then the current refresh mode is not changed.
                         If the refresh mode is set to "Periodic", the refresh interval is set to the `periodicRefreshInterval` of this linked entity data domain.
              *
              * @remarks
-             * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: ExcelApi 1.19]
              */
             refreshMode?: Excel.LinkedEntityDataDomainRefreshMode | "Unknown" | "Manual" | "OnLoad" | "Periodic";
         }
@@ -77800,8 +77677,7 @@ declare namespace Excel {
              * Specifies if data type icons are visible on the worksheet. By default, data type icons are visible.
              *
              * @remarks
-             * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: ExcelApi 1.19]
              */
             showDataTypeIcons?: boolean;
             /**
@@ -80181,8 +80057,7 @@ declare namespace Excel {
             * Gets an object that represents the leader lines of the data labels.
             *
             * @remarks
-            * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-            * @beta
+            * [Api set: ExcelApi 1.19]
             */
             leaderLines?: Excel.Interfaces.ChartLeaderLinesData;
             /**
@@ -80193,12 +80068,11 @@ declare namespace Excel {
              */
             autoText?: boolean;
             /**
-             * Gets or sets the geometric shape type of the data labels. See `Excel.GeometricShapeType` for more details.
+             * Specifies the geometric shape type of the data labels. See `Excel.GeometricShapeType` for more details.
                         Value is `null` if the data labels are not geometric shapes.
              *
              * @remarks
-             * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: ExcelApi 1.19]
              */
             geometricShapeType?: Excel.GeometricShapeType | "LineInverse" | "Triangle" | "RightTriangle" | "Rectangle" | "Diamond" | "Parallelogram" | "Trapezoid" | "NonIsoscelesTrapezoid" | "Pentagon" | "Hexagon" | "Heptagon" | "Octagon" | "Decagon" | "Dodecagon" | "Star4" | "Star5" | "Star6" | "Star7" | "Star8" | "Star10" | "Star12" | "Star16" | "Star24" | "Star32" | "RoundRectangle" | "Round1Rectangle" | "Round2SameRectangle" | "Round2DiagonalRectangle" | "SnipRoundRectangle" | "Snip1Rectangle" | "Snip2SameRectangle" | "Snip2DiagonalRectangle" | "Plaque" | "Ellipse" | "Teardrop" | "HomePlate" | "Chevron" | "PieWedge" | "Pie" | "BlockArc" | "Donut" | "NoSmoking" | "RightArrow" | "LeftArrow" | "UpArrow" | "DownArrow" | "StripedRightArrow" | "NotchedRightArrow" | "BentUpArrow" | "LeftRightArrow" | "UpDownArrow" | "LeftUpArrow" | "LeftRightUpArrow" | "QuadArrow" | "LeftArrowCallout" | "RightArrowCallout" | "UpArrowCallout" | "DownArrowCallout" | "LeftRightArrowCallout" | "UpDownArrowCallout" | "QuadArrowCallout" | "BentArrow" | "UturnArrow" | "CircularArrow" | "LeftCircularArrow" | "LeftRightCircularArrow" | "CurvedRightArrow" | "CurvedLeftArrow" | "CurvedUpArrow" | "CurvedDownArrow" | "SwooshArrow" | "Cube" | "Can" | "LightningBolt" | "Heart" | "Sun" | "Moon" | "SmileyFace" | "IrregularSeal1" | "IrregularSeal2" | "FoldedCorner" | "Bevel" | "Frame" | "HalfFrame" | "Corner" | "DiagonalStripe" | "Chord" | "Arc" | "LeftBracket" | "RightBracket" | "LeftBrace" | "RightBrace" | "BracketPair" | "BracePair" | "Callout1" | "Callout2" | "Callout3" | "AccentCallout1" | "AccentCallout2" | "AccentCallout3" | "BorderCallout1" | "BorderCallout2" | "BorderCallout3" | "AccentBorderCallout1" | "AccentBorderCallout2" | "AccentBorderCallout3" | "WedgeRectCallout" | "WedgeRRectCallout" | "WedgeEllipseCallout" | "CloudCallout" | "Cloud" | "Ribbon" | "Ribbon2" | "EllipseRibbon" | "EllipseRibbon2" | "LeftRightRibbon" | "VerticalScroll" | "HorizontalScroll" | "Wave" | "DoubleWave" | "Plus" | "FlowChartProcess" | "FlowChartDecision" | "FlowChartInputOutput" | "FlowChartPredefinedProcess" | "FlowChartInternalStorage" | "FlowChartDocument" | "FlowChartMultidocument" | "FlowChartTerminator" | "FlowChartPreparation" | "FlowChartManualInput" | "FlowChartManualOperation" | "FlowChartConnector" | "FlowChartPunchedCard" | "FlowChartPunchedTape" | "FlowChartSummingJunction" | "FlowChartOr" | "FlowChartCollate" | "FlowChartSort" | "FlowChartExtract" | "FlowChartMerge" | "FlowChartOfflineStorage" | "FlowChartOnlineStorage" | "FlowChartMagneticTape" | "FlowChartMagneticDisk" | "FlowChartMagneticDrum" | "FlowChartDisplay" | "FlowChartDelay" | "FlowChartAlternateProcess" | "FlowChartOffpageConnector" | "ActionButtonBlank" | "ActionButtonHome" | "ActionButtonHelp" | "ActionButtonInformation" | "ActionButtonForwardNext" | "ActionButtonBackPrevious" | "ActionButtonEnd" | "ActionButtonBeginning" | "ActionButtonReturn" | "ActionButtonDocument" | "ActionButtonSound" | "ActionButtonMovie" | "Gear6" | "Gear9" | "Funnel" | "MathPlus" | "MathMinus" | "MathMultiply" | "MathDivide" | "MathEqual" | "MathNotEqual" | "CornerTabs" | "SquareTabs" | "PlaqueTabs" | "ChartX" | "ChartStar" | "ChartPlus";
             /**
@@ -80241,8 +80115,7 @@ declare namespace Excel {
              * Gets a value that indicates whether the data labels are shown as a callout with the tail anchor attached to the data point. If `true`, the callout is one of the following values: "AccentCallout1", "AccentCallout2", "BorderCallout1", "BorderCallout2", "WedgeRectCallout", "WedgeRRectCallout" or "WedgeEllipseCallout". See {@link Excel.GeometricShapeType | GeometricShapeType} for more details.
              *
              * @remarks
-             * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: ExcelApi 1.19]
              */
             showAsStickyCallout?: boolean;
             /**
@@ -80260,11 +80133,10 @@ declare namespace Excel {
              */
             showCategoryName?: boolean;
             /**
-             * Gets or sets a value that indicates whether leader lines are displayed for the data labels. `true` if leader lines are shown; otherwise, `false`.
+             * Specifies a value that indicates whether leader lines are displayed for the data labels. `true` if leader lines are shown; otherwise, `false`.
              *
              * @remarks
-             * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: ExcelApi 1.19]
              */
             showLeaderLines?: boolean;
             /**
@@ -80335,12 +80207,11 @@ declare namespace Excel {
              */
             formula?: string;
             /**
-             * Gets or sets the geometric shape type of the data label. See `Excel.GeometricShapeType` for more details.
+             * Specifies the geometric shape type of the data label. See `Excel.GeometricShapeType` for more details.
                         Value is `null` if the data label is not a geometric shape.
              *
              * @remarks
-             * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: ExcelApi 1.19]
              */
             geometricShapeType?: Excel.GeometricShapeType | "LineInverse" | "Triangle" | "RightTriangle" | "Rectangle" | "Diamond" | "Parallelogram" | "Trapezoid" | "NonIsoscelesTrapezoid" | "Pentagon" | "Hexagon" | "Heptagon" | "Octagon" | "Decagon" | "Dodecagon" | "Star4" | "Star5" | "Star6" | "Star7" | "Star8" | "Star10" | "Star12" | "Star16" | "Star24" | "Star32" | "RoundRectangle" | "Round1Rectangle" | "Round2SameRectangle" | "Round2DiagonalRectangle" | "SnipRoundRectangle" | "Snip1Rectangle" | "Snip2SameRectangle" | "Snip2DiagonalRectangle" | "Plaque" | "Ellipse" | "Teardrop" | "HomePlate" | "Chevron" | "PieWedge" | "Pie" | "BlockArc" | "Donut" | "NoSmoking" | "RightArrow" | "LeftArrow" | "UpArrow" | "DownArrow" | "StripedRightArrow" | "NotchedRightArrow" | "BentUpArrow" | "LeftRightArrow" | "UpDownArrow" | "LeftUpArrow" | "LeftRightUpArrow" | "QuadArrow" | "LeftArrowCallout" | "RightArrowCallout" | "UpArrowCallout" | "DownArrowCallout" | "LeftRightArrowCallout" | "UpDownArrowCallout" | "QuadArrowCallout" | "BentArrow" | "UturnArrow" | "CircularArrow" | "LeftCircularArrow" | "LeftRightCircularArrow" | "CurvedRightArrow" | "CurvedLeftArrow" | "CurvedUpArrow" | "CurvedDownArrow" | "SwooshArrow" | "Cube" | "Can" | "LightningBolt" | "Heart" | "Sun" | "Moon" | "SmileyFace" | "IrregularSeal1" | "IrregularSeal2" | "FoldedCorner" | "Bevel" | "Frame" | "HalfFrame" | "Corner" | "DiagonalStripe" | "Chord" | "Arc" | "LeftBracket" | "RightBracket" | "LeftBrace" | "RightBrace" | "BracketPair" | "BracePair" | "Callout1" | "Callout2" | "Callout3" | "AccentCallout1" | "AccentCallout2" | "AccentCallout3" | "BorderCallout1" | "BorderCallout2" | "BorderCallout3" | "AccentBorderCallout1" | "AccentBorderCallout2" | "AccentBorderCallout3" | "WedgeRectCallout" | "WedgeRRectCallout" | "WedgeEllipseCallout" | "CloudCallout" | "Cloud" | "Ribbon" | "Ribbon2" | "EllipseRibbon" | "EllipseRibbon2" | "LeftRightRibbon" | "VerticalScroll" | "HorizontalScroll" | "Wave" | "DoubleWave" | "Plus" | "FlowChartProcess" | "FlowChartDecision" | "FlowChartInputOutput" | "FlowChartPredefinedProcess" | "FlowChartInternalStorage" | "FlowChartDocument" | "FlowChartMultidocument" | "FlowChartTerminator" | "FlowChartPreparation" | "FlowChartManualInput" | "FlowChartManualOperation" | "FlowChartConnector" | "FlowChartPunchedCard" | "FlowChartPunchedTape" | "FlowChartSummingJunction" | "FlowChartOr" | "FlowChartCollate" | "FlowChartSort" | "FlowChartExtract" | "FlowChartMerge" | "FlowChartOfflineStorage" | "FlowChartOnlineStorage" | "FlowChartMagneticTape" | "FlowChartMagneticDisk" | "FlowChartMagneticDrum" | "FlowChartDisplay" | "FlowChartDelay" | "FlowChartAlternateProcess" | "FlowChartOffpageConnector" | "ActionButtonBlank" | "ActionButtonHome" | "ActionButtonHelp" | "ActionButtonInformation" | "ActionButtonForwardNext" | "ActionButtonBackPrevious" | "ActionButtonEnd" | "ActionButtonBeginning" | "ActionButtonReturn" | "ActionButtonDocument" | "ActionButtonSound" | "ActionButtonMovie" | "Gear6" | "Gear9" | "Funnel" | "MathPlus" | "MathMinus" | "MathMultiply" | "MathDivide" | "MathEqual" | "MathNotEqual" | "CornerTabs" | "SquareTabs" | "PlaqueTabs" | "ChartX" | "ChartStar" | "ChartPlus";
             /**
@@ -80397,8 +80268,7 @@ declare namespace Excel {
              * Gets a value that indicates whether the data label is shown as a callout with the tail anchor attached to the data point. If `true`, the callout is one of the following values: "AccentCallout1", "AccentCallout2", "BorderCallout1", "BorderCallout2", "WedgeRectCallout", "WedgeRRectCallout" or "WedgeEllipseCallout". See {@link Excel.GeometricShapeType | GeometricShapeType} for more details.
              *
              * @remarks
-             * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: ExcelApi 1.19]
              */
             showAsStickyCallout?: boolean;
             /**
@@ -80503,16 +80373,14 @@ declare namespace Excel {
              * Represents the distance, in points, from the anchor to the left edge of the chart data label. Note that when getting the value, it may differ slightly from the set value.
              *
              * @remarks
-             * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: ExcelApi 1.19]
              */
             left?: number;
             /**
              * Represents the distance, in points, from the anchor to the top edge of the chart data label. Note that when getting the value, it may differ slightly from the set value.
              *
              * @remarks
-             * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: ExcelApi 1.19]
              */
             top?: number;
         }
@@ -81416,8 +81284,7 @@ declare namespace Excel {
             * Represents the formatting of leader lines of data labels in a series.
             *
             * @remarks
-            * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-            * @beta
+            * [Api set: ExcelApi 1.19]
             */
             format?: Excel.Interfaces.ChartLeaderLinesFormatData;
         }
@@ -81427,8 +81294,7 @@ declare namespace Excel {
             * Gets an object that represents the line formatting of chart leader lines.
             *
             * @remarks
-            * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-            * @beta
+            * [Api set: ExcelApi 1.19]
             */
             line?: Excel.Interfaces.ChartLineFormatData;
         }
@@ -84125,8 +83991,7 @@ declare namespace Excel {
                         This name can change based on the information provided by the data provider.
              *
              * @remarks
-             * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: ExcelApi 1.19]
              */
             dataProvider?: string;
             /**
@@ -84134,8 +83999,7 @@ declare namespace Excel {
                         This ID is not applicable to linked entity data domains defined by service data providers, such as Bing or Power BI.
              *
              * @remarks
-             * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: ExcelApi 1.19]
              */
             id?: string;
             /**
@@ -84143,8 +84007,7 @@ declare namespace Excel {
                         Returns `undefined` if `LinkedEntityCellValue` objects have not been refreshed since the workbook was opened.
              *
              * @remarks
-             * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: ExcelApi 1.19]
              */
             lastRefreshed?: Date;
             /**
@@ -84153,8 +84016,7 @@ declare namespace Excel {
                         This ID is not applicable to linked entity data domains defined by service data providers, such as Bing or Power BI.
              *
              * @remarks
-             * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: ExcelApi 1.19]
              */
             loadFunctionId?: string;
             /**
@@ -84162,8 +84024,7 @@ declare namespace Excel {
                         This name can change based on the information provided by the data provider.
              *
              * @remarks
-             * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: ExcelApi 1.19]
              */
             name?: string;
             /**
@@ -84171,18 +84032,16 @@ declare namespace Excel {
                         The refresh interval only applies if the `refreshMode` is set to "Periodic".
              *
              * @remarks
-             * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: ExcelApi 1.19]
              */
             periodicRefreshInterval?: number;
             /**
-             * Gets or sets the refresh mode that defines how and when the `LinkedEntityCellValue` objects of this linked entity data domain are refreshed.
+             * Specifies the refresh mode that defines how and when the `LinkedEntityCellValue` objects of this linked entity data domain are refreshed.
                         If the refresh mode being set is not supported by this linked entity data domain, then the current refresh mode is not changed.
                         If the refresh mode is set to "Periodic", the refresh interval is set to the `periodicRefreshInterval` of this linked entity data domain.
              *
              * @remarks
-             * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: ExcelApi 1.19]
              */
             refreshMode?: Excel.LinkedEntityDataDomainRefreshMode | "Unknown" | "Manual" | "OnLoad" | "Periodic";
             /**
@@ -84191,8 +84050,7 @@ declare namespace Excel {
                         This ID never changes across user sessions.
              *
              * @remarks
-             * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: ExcelApi 1.19]
              */
             serviceId?: number;
             /**
@@ -84200,8 +84058,7 @@ declare namespace Excel {
                         This array can change based on the information provided by the data provider.
              *
              * @remarks
-             * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: ExcelApi 1.19]
              */
             supportedRefreshModes?: Excel.LinkedEntityDataDomainRefreshMode[];
         }
@@ -85311,8 +85168,7 @@ declare namespace Excel {
              * Specifies if data type icons are visible on the worksheet. By default, data type icons are visible.
              *
              * @remarks
-             * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: ExcelApi 1.19]
              */
             showDataTypeIcons?: boolean;
             /**
@@ -85447,8 +85303,7 @@ declare namespace Excel {
              * For EACH ITEM in the collection: Specifies if data type icons are visible on the worksheet. By default, data type icons are visible.
              *
              * @remarks
-             * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: ExcelApi 1.19]
              */
             showDataTypeIcons?: boolean;
             /**
@@ -89334,8 +89189,7 @@ declare namespace Excel {
             * Gets an object that represents the leader lines of the data labels.
             *
             * @remarks
-            * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-            * @beta
+            * [Api set: ExcelApi 1.19]
             */
             leaderLines?: Excel.Interfaces.ChartLeaderLinesLoadOptions;
             /**
@@ -89346,12 +89200,11 @@ declare namespace Excel {
              */
             autoText?: boolean;
             /**
-             * Gets or sets the geometric shape type of the data labels. See `Excel.GeometricShapeType` for more details.
+             * Specifies the geometric shape type of the data labels. See `Excel.GeometricShapeType` for more details.
                         Value is `null` if the data labels are not geometric shapes.
              *
              * @remarks
-             * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: ExcelApi 1.19]
              */
             geometricShapeType?: boolean;
             /**
@@ -89394,8 +89247,7 @@ declare namespace Excel {
              * Gets a value that indicates whether the data labels are shown as a callout with the tail anchor attached to the data point. If `true`, the callout is one of the following values: "AccentCallout1", "AccentCallout2", "BorderCallout1", "BorderCallout2", "WedgeRectCallout", "WedgeRRectCallout" or "WedgeEllipseCallout". See {@link Excel.GeometricShapeType | GeometricShapeType} for more details.
              *
              * @remarks
-             * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: ExcelApi 1.19]
              */
             showAsStickyCallout?: boolean;
             /**
@@ -89413,11 +89265,10 @@ declare namespace Excel {
              */
             showCategoryName?: boolean;
             /**
-             * Gets or sets a value that indicates whether leader lines are displayed for the data labels. `true` if leader lines are shown; otherwise, `false`.
+             * Specifies a value that indicates whether leader lines are displayed for the data labels. `true` if leader lines are shown; otherwise, `false`.
              *
              * @remarks
-             * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: ExcelApi 1.19]
              */
             showLeaderLines?: boolean;
             /**
@@ -89497,12 +89348,11 @@ declare namespace Excel {
              */
             formula?: boolean;
             /**
-             * Gets or sets the geometric shape type of the data label. See `Excel.GeometricShapeType` for more details.
+             * Specifies the geometric shape type of the data label. See `Excel.GeometricShapeType` for more details.
                         Value is `null` if the data label is not a geometric shape.
              *
              * @remarks
-             * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: ExcelApi 1.19]
              */
             geometricShapeType?: boolean;
             /**
@@ -89559,8 +89409,7 @@ declare namespace Excel {
              * Gets a value that indicates whether the data label is shown as a callout with the tail anchor attached to the data point. If `true`, the callout is one of the following values: "AccentCallout1", "AccentCallout2", "BorderCallout1", "BorderCallout2", "WedgeRectCallout", "WedgeRRectCallout" or "WedgeEllipseCallout". See {@link Excel.GeometricShapeType | GeometricShapeType} for more details.
              *
              * @remarks
-             * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: ExcelApi 1.19]
              */
             showAsStickyCallout?: boolean;
             /**
@@ -89672,8 +89521,7 @@ declare namespace Excel {
          * Represents the chart data label anchor.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         interface ChartDataLabelAnchorLoadOptions {
             /**
@@ -89684,16 +89532,14 @@ declare namespace Excel {
              * Represents the distance, in points, from the anchor to the left edge of the chart data label. Note that when getting the value, it may differ slightly from the set value.
              *
              * @remarks
-             * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: ExcelApi 1.19]
              */
             left?: boolean;
             /**
              * Represents the distance, in points, from the anchor to the top edge of the chart data label. Note that when getting the value, it may differ slightly from the set value.
              *
              * @remarks
-             * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: ExcelApi 1.19]
              */
             top?: boolean;
         }
@@ -90939,8 +90785,7 @@ declare namespace Excel {
          * Gets an object that represents the formatting of chart leader lines.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         interface ChartLeaderLinesLoadOptions {
             /**
@@ -90951,8 +90796,7 @@ declare namespace Excel {
             * Represents the formatting of leader lines of data labels in a series.
             *
             * @remarks
-            * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-            * @beta
+            * [Api set: ExcelApi 1.19]
             */
             format?: Excel.Interfaces.ChartLeaderLinesFormatLoadOptions;
         }
@@ -90960,8 +90804,7 @@ declare namespace Excel {
          * Encapsulates the format properties for leader lines.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         interface ChartLeaderLinesFormatLoadOptions {
             /**
@@ -90972,8 +90815,7 @@ declare namespace Excel {
             * Gets an object that represents the line formatting of chart leader lines.
             *
             * @remarks
-            * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-            * @beta
+            * [Api set: ExcelApi 1.19]
             */
             line?: Excel.Interfaces.ChartLineFormatLoadOptions;
         }
@@ -96220,8 +96062,7 @@ declare namespace Excel {
                     A data domain is a category of data, such as stocks, geography, or currencies. A data provider is a service, such as Bing, Power BI, or an Office Add-in.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         interface LinkedEntityDataDomainLoadOptions {
             /**
@@ -96233,8 +96074,7 @@ declare namespace Excel {
                         This name can change based on the information provided by the data provider.
              *
              * @remarks
-             * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: ExcelApi 1.19]
              */
             dataProvider?: boolean;
             /**
@@ -96242,8 +96082,7 @@ declare namespace Excel {
                         This ID is not applicable to linked entity data domains defined by service data providers, such as Bing or Power BI.
              *
              * @remarks
-             * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: ExcelApi 1.19]
              */
             id?: boolean;
             /**
@@ -96251,8 +96090,7 @@ declare namespace Excel {
                         Returns `undefined` if `LinkedEntityCellValue` objects have not been refreshed since the workbook was opened.
              *
              * @remarks
-             * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: ExcelApi 1.19]
              */
             lastRefreshed?: boolean;
             /**
@@ -96261,8 +96099,7 @@ declare namespace Excel {
                         This ID is not applicable to linked entity data domains defined by service data providers, such as Bing or Power BI.
              *
              * @remarks
-             * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: ExcelApi 1.19]
              */
             loadFunctionId?: boolean;
             /**
@@ -96270,8 +96107,7 @@ declare namespace Excel {
                         This name can change based on the information provided by the data provider.
              *
              * @remarks
-             * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: ExcelApi 1.19]
              */
             name?: boolean;
             /**
@@ -96279,18 +96115,16 @@ declare namespace Excel {
                         The refresh interval only applies if the `refreshMode` is set to "Periodic".
              *
              * @remarks
-             * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: ExcelApi 1.19]
              */
             periodicRefreshInterval?: boolean;
             /**
-             * Gets or sets the refresh mode that defines how and when the `LinkedEntityCellValue` objects of this linked entity data domain are refreshed.
+             * Specifies the refresh mode that defines how and when the `LinkedEntityCellValue` objects of this linked entity data domain are refreshed.
                         If the refresh mode being set is not supported by this linked entity data domain, then the current refresh mode is not changed.
                         If the refresh mode is set to "Periodic", the refresh interval is set to the `periodicRefreshInterval` of this linked entity data domain.
              *
              * @remarks
-             * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: ExcelApi 1.19]
              */
             refreshMode?: boolean;
             /**
@@ -96299,8 +96133,7 @@ declare namespace Excel {
                         This ID never changes across user sessions.
              *
              * @remarks
-             * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: ExcelApi 1.19]
              */
             serviceId?: boolean;
             /**
@@ -96308,8 +96141,7 @@ declare namespace Excel {
                         This array can change based on the information provided by the data provider.
              *
              * @remarks
-             * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: ExcelApi 1.19]
              */
             supportedRefreshModes?: boolean;
         }
@@ -96318,8 +96150,7 @@ declare namespace Excel {
                     The collection can contain linked entity data domains such as stocks, geography or currencies defined by service data providers, such as Bing or Power BI, or linked entity data domains defined by Office Add-ins.
          *
          * @remarks
-         * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: ExcelApi 1.19]
          */
         interface LinkedEntityDataDomainCollectionLoadOptions {
             /**
@@ -96331,8 +96162,7 @@ declare namespace Excel {
                         This name can change based on the information provided by the data provider.
              *
              * @remarks
-             * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: ExcelApi 1.19]
              */
             dataProvider?: boolean;
             /**
@@ -96340,8 +96170,7 @@ declare namespace Excel {
                         This ID is not applicable to linked entity data domains defined by service data providers, such as Bing or Power BI.
              *
              * @remarks
-             * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: ExcelApi 1.19]
              */
             id?: boolean;
             /**
@@ -96349,8 +96178,7 @@ declare namespace Excel {
                         Returns `undefined` if `LinkedEntityCellValue` objects have not been refreshed since the workbook was opened.
              *
              * @remarks
-             * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: ExcelApi 1.19]
              */
             lastRefreshed?: boolean;
             /**
@@ -96359,8 +96187,7 @@ declare namespace Excel {
                         This ID is not applicable to linked entity data domains defined by service data providers, such as Bing or Power BI.
              *
              * @remarks
-             * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: ExcelApi 1.19]
              */
             loadFunctionId?: boolean;
             /**
@@ -96368,8 +96195,7 @@ declare namespace Excel {
                         This name can change based on the information provided by the data provider.
              *
              * @remarks
-             * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: ExcelApi 1.19]
              */
             name?: boolean;
             /**
@@ -96377,18 +96203,16 @@ declare namespace Excel {
                         The refresh interval only applies if the `refreshMode` is set to "Periodic".
              *
              * @remarks
-             * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: ExcelApi 1.19]
              */
             periodicRefreshInterval?: boolean;
             /**
-             * For EACH ITEM in the collection: Gets or sets the refresh mode that defines how and when the `LinkedEntityCellValue` objects of this linked entity data domain are refreshed.
+             * For EACH ITEM in the collection: Specifies the refresh mode that defines how and when the `LinkedEntityCellValue` objects of this linked entity data domain are refreshed.
                         If the refresh mode being set is not supported by this linked entity data domain, then the current refresh mode is not changed.
                         If the refresh mode is set to "Periodic", the refresh interval is set to the `periodicRefreshInterval` of this linked entity data domain.
              *
              * @remarks
-             * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: ExcelApi 1.19]
              */
             refreshMode?: boolean;
             /**
@@ -96397,8 +96221,7 @@ declare namespace Excel {
                         This ID never changes across user sessions.
              *
              * @remarks
-             * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: ExcelApi 1.19]
              */
             serviceId?: boolean;
             /**
@@ -96406,8 +96229,7 @@ declare namespace Excel {
                         This array can change based on the information provided by the data provider.
              *
              * @remarks
-             * [Api set: ExcelApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: ExcelApi 1.19]
              */
             supportedRefreshModes?: boolean;
         }

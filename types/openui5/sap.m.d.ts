@@ -1,4 +1,4 @@
-// For Library Version: 1.135.0
+// For Library Version: 1.136.0
 
 declare module "sap/f/library" {
   export interface IShellBar {
@@ -39836,7 +39836,9 @@ declare module "sap/m/IllustratedMessage" {
       /**
        * New value for property `illustrationSize`
        */
-      sIllustrationSize?: IllustratedMessageSize
+      sIllustrationSize?:
+        | IllustratedMessageSize
+        | keyof typeof IllustratedMessageSize
     ): this;
     /**
      * Sets a new value for property {@link #getIllustrationType illustrationType}.
@@ -39972,7 +39974,7 @@ declare module "sap/m/IllustratedMessage" {
      * @since 1.98
      */
     illustrationSize?:
-      | IllustratedMessageSize
+      | (IllustratedMessageSize | keyof typeof IllustratedMessageSize)
       | PropertyBindingInfo
       | `{${string}}`;
 
@@ -40099,19 +40101,19 @@ declare module "sap/m/IllustratedMessageSize" {
      *
      * @since 1.136
      */
-    ExtraSmall = "Dot",
+    ExtraSmall = "ExtraSmall",
     /**
      * Large `Illustration` size. Alias for `Scene` size (L breakpoint). Suitable for a `Page` or a table.
      *
      * @since 1.136
      */
-    Large = "Scene",
+    Large = "Large",
     /**
      * Medium `Illustration` size. Alias for `Dialog` size (M breakpoint). Suitable for dialogs.
      *
      * @since 1.136
      */
-    Medium = "Dialog",
+    Medium = "Medium",
     /**
      * Scene `Illustration` size (L breakpoint). Suitable for a `Page` or a table.
      *
@@ -40123,7 +40125,7 @@ declare module "sap/m/IllustratedMessageSize" {
      *
      * @since 1.136
      */
-    Small = "Spot",
+    Small = "Small",
     /**
      * Spot `Illustration` size (S breakpoint). Suitable for cards (four columns).
      *
@@ -54553,7 +54555,7 @@ declare module "sap/m/MaskInputRule" {
 declare module "sap/m/Menu" {
   import { default as Control, $ControlSettings } from "sap/ui/core/Control";
 
-  import { IContextMenu, Dock } from "sap/ui/core/library";
+  import { IContextMenu } from "sap/ui/core/library";
 
   import { IMenuItem } from "sap/m/library";
 
@@ -54567,6 +54569,8 @@ declare module "sap/m/Menu" {
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
   import UI5Element from "sap/ui/core/Element";
+
+  import Popup from "sap/ui/core/Popup";
 
   import MenuItem from "sap/m/MenuItem";
 
@@ -55020,11 +55024,11 @@ declare module "sap/m/Menu" {
       /**
        * The reference docking location of the `Menu` for positioning the menu on the screen
        */
-      sDockMy?: Dock,
+      sDockMy?: typeof Popup.Dock | keyof typeof Popup.Dock,
       /**
        * The `oControl` reference docking location for positioning the menu on the screen
        */
-      sDockAt?: Dock,
+      sDockAt?: typeof Popup.Dock | keyof typeof Popup.Dock,
       /**
        * The offset relative to the docking point, specified as a string with space-separated pixel values (e.g.
        * "0 10" to move the popup 10 pixels to the right). If the docking of both "my" and "at" is RTL-sensitive
@@ -55768,7 +55772,7 @@ declare module "sap/m/MenuButton" {
       /**
        * New value for property `menuPosition`
        */
-      sMenuPosition?: typeof Popup.Dock
+      sMenuPosition?: typeof Popup.Dock | keyof typeof Popup.Dock
     ): this;
     /**
      * Sets a new value for property {@link #getText text}.
@@ -55959,7 +55963,10 @@ declare module "sap/m/MenuButton" {
      *
      * @since 1.56.0
      */
-    menuPosition?: typeof Popup.Dock | PropertyBindingInfo | `{${string}}`;
+    menuPosition?:
+      | (typeof Popup.Dock | keyof typeof Popup.Dock)
+      | PropertyBindingInfo
+      | `{${string}}`;
 
     /**
      * Controls whether the default action handler is invoked always or it is invoked only until a menu item
@@ -61473,12 +61480,12 @@ declare module "sap/m/MessageToast" {
          * Specifies which point of the message toast should be aligned (e.g. `Dock.LeftTop` To use as align point
          * the left top corner of the message toast).
          */
-        my?: typeof Popup.Dock;
+        my?: typeof Popup.Dock | keyof typeof Popup.Dock;
         /**
          * Specifies the point of the reference element to which the message toast should be aligned (e.g. `Dock.RightBottom`
          * To position the message toast according to the bottom right corner of the reference element).
          */
-        at?: typeof Popup.Dock;
+        at?: typeof Popup.Dock | keyof typeof Popup.Dock;
         /**
          * Specifies the reference element to which the message toast should be aligned, by default it is aligned
          * to the browser visual viewport.
@@ -93892,6 +93899,206 @@ declare module "sap/m/plugins/CellSelector" {
   >;
 }
 
+declare module "sap/m/plugins/ColumnAIAction" {
+  import { default as UI5Element, $ElementSettings } from "sap/ui/core/Element";
+
+  import ElementMetadata from "sap/ui/core/ElementMetadata";
+
+  import Control from "sap/ui/core/Control";
+
+  import Event from "sap/ui/base/Event";
+
+  /**
+   * This plugin adds an AI related action to a table column.
+   *
+   * @since 1.136
+   */
+  export default class ColumnAIAction extends UI5Element {
+    /**
+     * Constructor for a new `ColumnAIAction` plugin that can be used to add an AI related action for table
+     * columns.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor(
+      /**
+       * Initial settings for the `ColumnAIAction`
+       */
+      mSettings?: $ColumnAIActionSettings
+    );
+    /**
+     * Constructor for a new `ColumnAIAction` plugin that can be used to add an AI related action for table
+     * columns.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor(
+      /**
+       * ID for the new `ColumnAIAction`, generated automatically if no ID is given
+       */
+      sId?: string,
+      /**
+       * Initial settings for the `ColumnAIAction`
+       */
+      mSettings?: $ColumnAIActionSettings
+    );
+
+    /**
+     * Creates a new subclass of class sap.m.plugins.ColumnAIAction with name `sClassName` and enriches it with
+     * the information contained in `oClassInfo`.
+     *
+     * `oClassInfo` might contain the same kind of information as described in {@link sap.ui.core.Element.extend}.
+     *
+     *
+     * @returns Created class / constructor function
+     */
+    static extend<T extends Record<string, unknown>>(
+      /**
+       * Name of the class being created
+       */
+      sClassName: string,
+      /**
+       * Object literal with information about the class
+       */
+      oClassInfo?: sap.ClassInfo<T, ColumnAIAction>,
+      /**
+       * Constructor function for the metadata object; if not given, it defaults to the metadata implementation
+       * used by this class
+       */
+      FNMetaImpl?: Function
+    ): Function;
+    /**
+     * Searches a plugin of the corresponding type in the aggregations of the given `Element` instance. The
+     * first plugin that is found is returned.
+     *
+     *
+     * @returns The found plugin instance or `undefined` if not found
+     */
+    static findOn(
+      /**
+       * The `Element` instance to check for
+       */
+      oElement: UI5Element
+    ): UI5Element | undefined;
+    /**
+     * Returns a metadata object for class sap.m.plugins.ColumnAIAction.
+     *
+     *
+     * @returns Metadata object describing this class
+     */
+    static getMetadata(): ElementMetadata;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:press press} event of this `sap.m.plugins.ColumnAIAction`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.plugins.ColumnAIAction` itself.
+     *
+     * Fired when the AI action is pressed.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachPress(
+      /**
+       * An application-specific payload object that will be passed to the event handler along with the event
+       * object when firing the event
+       */
+      oData: object,
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: ColumnAIAction$PressEvent) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.plugins.ColumnAIAction` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:press press} event of this `sap.m.plugins.ColumnAIAction`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.plugins.ColumnAIAction` itself.
+     *
+     * Fired when the AI action is pressed.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachPress(
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: ColumnAIAction$PressEvent) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.plugins.ColumnAIAction` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Detaches event handler `fnFunction` from the {@link #event:press press} event of this `sap.m.plugins.ColumnAIAction`.
+     *
+     * The passed function and listener object must match the ones used for event registration.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    detachPress(
+      /**
+       * The function to be called, when the event occurs
+       */
+      fnFunction: (p1: ColumnAIAction$PressEvent) => void,
+      /**
+       * Context object on which the given function had to be called
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Fires event {@link #event:press press} to attached listeners.
+     *
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    firePress(
+      /**
+       * Parameters to pass along with the event
+       */
+      mParameters?: ColumnAIAction$PressEventParameters
+    ): this;
+  }
+  /**
+   * Describes the settings that can be provided to the ColumnAIAction constructor.
+   */
+  export interface $ColumnAIActionSettings extends $ElementSettings {
+    /**
+     * Fired when the AI action is pressed.
+     */
+    press?: (oEvent: ColumnAIAction$PressEvent) => void;
+  }
+
+  /**
+   * Parameters of the ColumnAIAction#press event.
+   */
+  export interface ColumnAIAction$PressEventParameters {
+    /**
+     * The column action that triggered the event.
+     */
+    action?: Control;
+  }
+
+  /**
+   * Event object of the ColumnAIAction#press event.
+   */
+  export type ColumnAIAction$PressEvent = Event<
+    ColumnAIAction$PressEventParameters,
+    ColumnAIAction
+  >;
+}
+
 declare module "sap/m/plugins/ColumnResizer" {
   import { default as UI5Element, $ElementSettings } from "sap/ui/core/Element";
 
@@ -96894,6 +97101,24 @@ declare module "sap/m/plugins/UploadSetwithTable" {
      */
     getDirectory(): boolean;
     /**
+     * Gets current value of property {@link #getFileNameValidationConfig fileNameValidationConfig}.
+     *
+     * File name validation configuration.
+     *  Set this property to configure the file name validation characters and the validation mode.
+     *  This configuration is used to validate the file name when a file is selected for renaming.
+     *  For the plugin to pick up this configuration, mode and characters of the property must be set to validate
+     * the file name.
+     *  see {@link sap.m.plugins.UploadSetwithTable.FilenameValidationConfigMode mode} to configure the file
+     * name validation mode.
+     *
+     *  The default restricted filename character set is: \:/*?"<>|[]{}@#$
+     *
+     * @since 1.136
+     *
+     * @returns Value of property `fileNameValidationConfig`
+     */
+    getFileNameValidationConfig(): FilenameValidationConfig;
+    /**
      * Gets current value of property {@link #getFileTypes fileTypes}.
      *
      * File types that are allowed to be uploaded.
@@ -97205,6 +97430,31 @@ declare module "sap/m/plugins/UploadSetwithTable" {
       bDirectory?: boolean
     ): this;
     /**
+     * Sets a new value for property {@link #getFileNameValidationConfig fileNameValidationConfig}.
+     *
+     * File name validation configuration.
+     *  Set this property to configure the file name validation characters and the validation mode.
+     *  This configuration is used to validate the file name when a file is selected for renaming.
+     *  For the plugin to pick up this configuration, mode and characters of the property must be set to validate
+     * the file name.
+     *  see {@link sap.m.plugins.UploadSetwithTable.FilenameValidationConfigMode mode} to configure the file
+     * name validation mode.
+     *
+     *  The default restricted filename character set is: \:/*?"<>|[]{}@#$
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * @since 1.136
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setFileNameValidationConfig(
+      /**
+       * New value for property `fileNameValidationConfig`
+       */
+      sFileNameValidationConfig?: FilenameValidationConfig
+    ): this;
+    /**
      * Sets a new value for property {@link #getFileTypes fileTypes}.
      *
      * File types that are allowed to be uploaded.
@@ -97467,6 +97717,43 @@ declare module "sap/m/plugins/UploadSetwithTable" {
     ): UploadItem;
   }
   /**
+   * This property type is used to define the file name validation configuration. Object is passed to {@link sap.m.plugins.UploadSetwithTable fileNameValidationConfig property}
+   */
+  export type FilenameValidationConfig = {
+    /**
+     * The file name validation config mode.
+     */
+    mode: FilenameValidationConfigMode;
+    /**
+     * The file name validation configuration characters.
+     *
+     *  The default restricted filename character set is: \:/*?"<>|[]{}@#$
+     */
+    characters: string;
+  };
+
+  /**
+   * Key property of {@link sap.m.plugins.UploadSetwithTable.FilenameValidationConfig FileNameValidationConfig}.
+   * Used to determine the mode for file name validation.
+   *
+   * @since 1.136
+   */
+  export type FilenameValidationConfigMode = {
+    /**
+     * The file name validation mode. The allowed values are 'include', 'exclude', or 'override'.
+     *
+     *  If the mode is 'include', the specified characters are added to the default restricted character set.
+     *
+     *  If the mode is 'exclude', the specified characters are excluded from the default resrtricted character
+     * set.
+     *  If the mode is 'override', the specified characters replace the entire default restricted character
+     * set.
+     *  If the mode is not set, the default restricted file name character set is used.
+     */
+    mode: string;
+  };
+
+  /**
    * Item info object sent as paramter to {@link sap.m.plugins.UploadSetwithTable.itemValidationHandler itemValidationHandler callback}
    */
   export type ItemInfo = {
@@ -97581,6 +97868,24 @@ declare module "sap/m/plugins/UploadSetwithTable" {
      * language).
      */
     cloudFilePickerButtonText?: string | PropertyBindingInfo;
+
+    /**
+     * File name validation configuration.
+     *  Set this property to configure the file name validation characters and the validation mode.
+     *  This configuration is used to validate the file name when a file is selected for renaming.
+     *  For the plugin to pick up this configuration, mode and characters of the property must be set to validate
+     * the file name.
+     *  see {@link sap.m.plugins.UploadSetwithTable.FilenameValidationConfigMode mode} to configure the file
+     * name validation mode.
+     *
+     *  The default restricted filename character set is: \:/*?"<>|[]{}@#$
+     *
+     * @since 1.136
+     */
+    fileNameValidationConfig?:
+      | FilenameValidationConfig
+      | PropertyBindingInfo
+      | `{${string}}`;
 
     /**
      * Defines the uploader to be used. If not specified, the default implementation is used.
@@ -147815,7 +148120,8 @@ declare module "sap/m/TileContent" {
     /**
      * Gets current value of property {@link #getPriority priority}.
      *
-     * Adds a priority badge before the content. Works only in Generic Tile ActionMode.
+     * Adds a priority badge before the content. Works only in Generic Tiles in ActionMode or Article Mode containing
+     * NewsContent.
      *
      * Default value is `None`.
      *
@@ -147827,7 +148133,8 @@ declare module "sap/m/TileContent" {
     /**
      * Gets current value of property {@link #getPriorityText priorityText}.
      *
-     * Sets the Text inside the Priority badge in Generic Tile ActionMode.
+     * Sets the Text inside the Priority badge in Generic Tile. Works only in Generic Tiles in ActionMode or
+     * Article Mode containing NewsContent.
      *
      * @since 1.103
      *
@@ -147953,40 +148260,28 @@ declare module "sap/m/TileContent" {
       sFrameType?: FrameType | keyof typeof FrameType
     ): this;
     /**
-     * Sets a new value for property {@link #getPriority priority}.
+     * Sets the priority of the tile content.
      *
-     * Adds a priority badge before the content. Works only in Generic Tile ActionMode.
      *
-     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
-     *
-     * Default value is `None`.
-     *
-     * @since 1.96
-     *
-     * @returns Reference to `this` in order to allow method chaining
+     * @returns Reference to the current instance for method chaining.
      */
     setPriority(
       /**
-       * New value for property `priority`
+       * The priority level.
        */
-      sPriority?: Priority | keyof typeof Priority
+      sPriority: Priority | keyof typeof Priority
     ): this;
     /**
-     * Sets a new value for property {@link #getPriorityText priorityText}.
+     * Sets the text for the priority badge.
      *
-     * Sets the Text inside the Priority badge in Generic Tile ActionMode.
      *
-     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
-     *
-     * @since 1.103
-     *
-     * @returns Reference to `this` in order to allow method chaining
+     * @returns Reference to the current instance for method chaining.
      */
     setPriorityText(
       /**
-       * New value for property `priorityText`
+       * The text to be displayed on the badge.
        */
-      sPriorityText?: string
+      sPriorityText: string
     ): this;
     /**
      * Setter for protected property to enable or disable content rendering. This function does not invalidate
@@ -148127,7 +148422,8 @@ declare module "sap/m/TileContent" {
       | `{${string}}`;
 
     /**
-     * Adds a priority badge before the content. Works only in Generic Tile ActionMode.
+     * Adds a priority badge before the content. Works only in Generic Tiles in ActionMode or Article Mode containing
+     * NewsContent.
      *
      * @since 1.96
      */
@@ -148137,7 +148433,8 @@ declare module "sap/m/TileContent" {
       | `{${string}}`;
 
     /**
-     * Sets the Text inside the Priority badge in Generic Tile ActionMode.
+     * Sets the Text inside the Priority badge in Generic Tile. Works only in Generic Tiles in ActionMode or
+     * Article Mode containing NewsContent.
      *
      * @since 1.103
      */
@@ -155165,6 +155462,64 @@ declare module "sap/m/upload/FilePreviewDialog" {
      */
     getAdditionalFooterButtons(): Button[];
     /**
+     * Gets current value of property {@link #getCustomPageContentHandler customPageContentHandler}.
+     *
+     * Callback function to insert custom content into the preview dialog using a control to display the preview
+     * of unsupported file types.
+     * Use this property as callback function to insert a control with the content into the preview dialog.
+     *
+     * Callback function returns a promise that resolves with a control that is displayed in the preview dialog.
+     * Reject the promise to display the default illustrated message.
+     * Callback function is invoked with {@link sap.m.upload.UploadItem item} for each unsupported file type.
+     *
+     *
+     * Example: There is a file with an xml extension and you want to display the content inside a codeeditor
+     * control for the file type.
+     *
+     *
+     * ```javascript
+     *
+     * 	<UploadSetwithTable>
+     * 		<upload:FilePreviewDialog customPageContentHandler="{onCustomContentHandler}"></upload:FilePreviewDialog>
+     * 	</UploadSetwithTable>
+     * ```
+     *
+     *
+     *
+     * ```javascript
+     *
+     * 	onCustomContentHandler: function(oItem) {
+     *
+     * 			return new Promise(function(resolve, reject) {
+     *
+     * 				switch (oItem.getMediaType().toLowerCase()) {
+     *
+     * 					case "application/xml":
+     *
+     * 						var oCodeEditor = new CodeEditor({
+     * 							value: "XML content",
+     * 							width: "100%",
+     * 							height: "100%"
+     * 						});
+     *
+     * 						resolve(oCodeEditor);
+     * 						break;
+     *
+     * 					default:
+     * 						reject(); // reject the promise to display the default illustrated message.
+     * 						break;
+     * 				}
+     * 			});
+     * 	}
+     * ```
+     *
+     *
+     * @since 1.136
+     *
+     * @returns Value of property `customPageContentHandler`
+     */
+    getCustomPageContentHandler(): Function;
+    /**
      * Gets current value of property {@link #getMaxFileSizeforPreview maxFileSizeforPreview}.
      *
      * Size limit of the file in megabytes that is allowed to be previewed.
@@ -155238,6 +155593,71 @@ declare module "sap/m/upload/FilePreviewDialog" {
      */
     removeAllAdditionalFooterButtons(): Button[];
     /**
+     * Sets a new value for property {@link #getCustomPageContentHandler customPageContentHandler}.
+     *
+     * Callback function to insert custom content into the preview dialog using a control to display the preview
+     * of unsupported file types.
+     * Use this property as callback function to insert a control with the content into the preview dialog.
+     *
+     * Callback function returns a promise that resolves with a control that is displayed in the preview dialog.
+     * Reject the promise to display the default illustrated message.
+     * Callback function is invoked with {@link sap.m.upload.UploadItem item} for each unsupported file type.
+     *
+     *
+     * Example: There is a file with an xml extension and you want to display the content inside a codeeditor
+     * control for the file type.
+     *
+     *
+     * ```javascript
+     *
+     * 	<UploadSetwithTable>
+     * 		<upload:FilePreviewDialog customPageContentHandler="{onCustomContentHandler}"></upload:FilePreviewDialog>
+     * 	</UploadSetwithTable>
+     * ```
+     *
+     *
+     *
+     * ```javascript
+     *
+     * 	onCustomContentHandler: function(oItem) {
+     *
+     * 			return new Promise(function(resolve, reject) {
+     *
+     * 				switch (oItem.getMediaType().toLowerCase()) {
+     *
+     * 					case "application/xml":
+     *
+     * 						var oCodeEditor = new CodeEditor({
+     * 							value: "XML content",
+     * 							width: "100%",
+     * 							height: "100%"
+     * 						});
+     *
+     * 						resolve(oCodeEditor);
+     * 						break;
+     *
+     * 					default:
+     * 						reject(); // reject the promise to display the default illustrated message.
+     * 						break;
+     * 				}
+     * 			});
+     * 	}
+     * ```
+     *
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * @since 1.136
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setCustomPageContentHandler(
+      /**
+       * New value for property `customPageContentHandler`
+       */
+      fnCustomPageContentHandler?: Function
+    ): this;
+    /**
      * Sets a new value for property {@link #getMaxFileSizeforPreview maxFileSizeforPreview}.
      *
      * Size limit of the file in megabytes that is allowed to be previewed.
@@ -155287,6 +155707,61 @@ declare module "sap/m/upload/FilePreviewDialog" {
      * If not set, files of any size can be previewed.
      */
     maxFileSizeforPreview?: float | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * Callback function to insert custom content into the preview dialog using a control to display the preview
+     * of unsupported file types.
+     * Use this property as callback function to insert a control with the content into the preview dialog.
+     *
+     * Callback function returns a promise that resolves with a control that is displayed in the preview dialog.
+     * Reject the promise to display the default illustrated message.
+     * Callback function is invoked with {@link sap.m.upload.UploadItem item} for each unsupported file type.
+     *
+     *
+     * Example: There is a file with an xml extension and you want to display the content inside a codeeditor
+     * control for the file type.
+     *
+     *
+     * ```javascript
+     *
+     * 	<UploadSetwithTable>
+     * 		<upload:FilePreviewDialog customPageContentHandler="{onCustomContentHandler}"></upload:FilePreviewDialog>
+     * 	</UploadSetwithTable>
+     * ```
+     *
+     *
+     *
+     * ```javascript
+     *
+     * 	onCustomContentHandler: function(oItem) {
+     *
+     * 			return new Promise(function(resolve, reject) {
+     *
+     * 				switch (oItem.getMediaType().toLowerCase()) {
+     *
+     * 					case "application/xml":
+     *
+     * 						var oCodeEditor = new CodeEditor({
+     * 							value: "XML content",
+     * 							width: "100%",
+     * 							height: "100%"
+     * 						});
+     *
+     * 						resolve(oCodeEditor);
+     * 						break;
+     *
+     * 					default:
+     * 						reject(); // reject the promise to display the default illustrated message.
+     * 						break;
+     * 				}
+     * 			});
+     * 	}
+     * ```
+     *
+     *
+     * @since 1.136
+     */
+    customPageContentHandler?: Function | PropertyBindingInfo | `{${string}}`;
 
     /**
      * Custom buttons, to be displayed in the preview dialog footer.
@@ -156410,7 +156885,9 @@ declare module "sap/m/upload/UploaderTableItem" {
       oListener?: object
     ): this;
     /**
-     * Starts the process of downloading a file.
+     * Starts the process of downloading a file. Plugin uses the URL set in the item or the downloadUrl set
+     * in the uploader class to download the file. If the URL is not set, a warning is logged. API downloads
+     * the file with xhr response of blob type or string type.
      *
      *
      * @returns It returns true if the download is processed successfully
@@ -171898,6 +172375,8 @@ declare namespace sap {
     "sap/m/PlanningCalendarView": undefined;
 
     "sap/m/plugins/CellSelector": undefined;
+
+    "sap/m/plugins/ColumnAIAction": undefined;
 
     "sap/m/plugins/ColumnResizer": undefined;
 

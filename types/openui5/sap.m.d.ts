@@ -1,4 +1,4 @@
-// For Library Version: 1.136.0
+// For Library Version: 1.138.0
 
 declare module "sap/f/library" {
   export interface IShellBar {
@@ -554,11 +554,11 @@ declare module "sap/m/library" {
     /**
      * Represents the ARIA role `alertdialog`.
      */
-    AlertDialog = "alertdialog",
+    AlertDialog = "AlertDialog",
     /**
      * Represents the ARIA role `dialog`.
      */
-    Dialog = "dialog",
+    Dialog = "Dialog",
   }
   /**
    * Enum for the type of {@link sap.m.Dialog} control.
@@ -1317,12 +1317,47 @@ declare module "sap/m/library" {
     InlineSvg = "InlineSvg",
   }
   /**
-   * Interface for controls which are suitable to be added as items of sap.m.Menu.
+   * Interface definition for controls suitable to be used as items of `sap.m.Menu`.
    *
    * @since 1.127.0
    */
   export interface IMenuItem {
     __implements__sap_m_IMenuItem: boolean;
+  }
+
+  /**
+   * Interface definition for controls suitable to be used as items of `sap.m.Menu`. This interface is used
+   * to define the behavior of the menu item.
+   *
+   * @since 1.137.0
+   */
+  export interface IMenuItemBehavior {
+    __implements__sap_m_IMenuItemBehavior: boolean;
+
+    /**
+     * Returns whether the item can be counted in total items count. **Note:** This method can be overridden
+     * by subclasses to implement custom behavior.
+     *
+     *
+     * @returns Whether the item is counted in total items count
+     */
+    isCountable(): boolean;
+    /**
+     * Returns whether the item can be focused. **Note:** This method can be overridden by subclasses to implement
+     * custom behavior.
+     *
+     *
+     * @returns Whether the item is enabled for focus
+     */
+    isFocusable(): boolean;
+    /**
+     * Returns whether the firing of `press` event is allowed. **Note:** This method can be overridden by subclasses
+     * to implement custom behavior.
+     *
+     *
+     * @returns Whether the item is enabled for click/press
+     */
+    isInteractive(): boolean;
   }
 
   /**
@@ -1772,6 +1807,30 @@ declare module "sap/m/library" {
      * Standard header style
      */
     Standard = "Standard",
+  }
+  /**
+   * Defines the action types available for list items.
+   *
+   * This enum is part of the 'sap/m/library' module export and must be accessed by the property 'ListItemActionType'.
+   *
+   * @since 1.137
+   */
+  export enum ListItemActionType {
+    /**
+     * Defines a custom action for a list item. **Note:** The `icon` and `text` properties in the `sap.m.ListItemAction`
+     * are required for this action type.
+     */
+    Custom = "Custom",
+    /**
+     * Indicates that the list item is deletable. **Note:** The `icon` and `text` properties must not be set
+     * in `sap.m.ListItemAction` for this action type.
+     */
+    Delete = "Delete",
+    /**
+     * Indicates that the list item is editable. **Note:** The `icon` and `text` properties must not be set
+     * in `sap.m.ListItemAction` for this action type.
+     */
+    Edit = "Edit",
   }
   /**
    * Defines the keyboard handling behavior of the `sap.m.List` or `sap.m.Table`.
@@ -2812,11 +2871,11 @@ declare module "sap/m/library" {
     /**
      * Private mode of the `VariantItem`.
      */
-    Private = "private",
+    Private = "Private",
     /**
      * Public mode of the `VariantItem`.
      */
-    Public = "public",
+    Public = "Public",
   }
   /**
    * Available selection modes for the {@link sap.m.SinglePlanningCalendar}
@@ -23508,7 +23567,16 @@ declare module "sap/m/Dialog" {
   /**
    * Escape handler for sap.m.Dialog control.
    */
-  export type EscapeHandler = (oHandlers: object) => void;
+  export type EscapeHandler = (oHandlers: {
+    /**
+     * Call this function if the dialog should be closed.
+     */
+    resolve: () => void;
+    /**
+     * Call this function if the dialog should not be closed.
+     */
+    reject: () => void;
+  }) => void;
 
   /**
    * Describes the settings that can be provided to the Dialog constructor.
@@ -29620,8 +29688,6 @@ declare module "sap/m/FeedListItem" {
     $ListItemBaseSettings,
   } from "sap/m/ListItemBase";
 
-  import FeedListItemAction from "sap/m/FeedListItemAction";
-
   import { URI } from "sap/ui/core/library";
 
   import { LinkConversion, ListType } from "sap/m/library";
@@ -29632,17 +29698,16 @@ declare module "sap/m/FeedListItem" {
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
-  import {
-    PropertyBindingInfo,
-    AggregationBindingInfo,
-  } from "sap/ui/base/ManagedObject";
+  import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
 
   import Event from "sap/ui/base/Event";
 
   /**
    * The control provides a set of properties for text, sender information, time stamp. Beginning with release
    * 1.23 the new feature expand / collapse was introduced, which uses the property maxCharacters. Beginning
-   * with release 1.44, sap.m.FormattedText was introduced which allows html formatted text to be displayed
+   * with release 1.44, sap.m.FormattedText was introduced which allows html formatted text to be displayed.
+   * The `actions` aggregation must contain instances of {@link sap.m.FeedListItemAction} in order to display
+   * them in the action sheet.
    *
    * @since 1.12
    */
@@ -29710,19 +29775,6 @@ declare module "sap/m/FeedListItem" {
      */
     static getMetadata(): ElementMetadata;
     /**
-     * Adds some action to the aggregation {@link #getActions actions}.
-     *
-     * @since 1.52.0
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    addAction(
-      /**
-       * The action to add; if empty, nothing is inserted
-       */
-      oAction: FeedListItemAction
-    ): this;
-    /**
      * Attaches event handler `fnFunction` to the {@link #event:iconPress iconPress} event of this `sap.m.FeedListItem`.
      *
      * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
@@ -29816,14 +29868,6 @@ declare module "sap/m/FeedListItem" {
        */
       oListener?: object
     ): this;
-    /**
-     * Destroys all the actions in the aggregation {@link #getActions actions}.
-     *
-     * @since 1.52.0
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    destroyActions(): this;
     /**
      * Detaches event handler `fnFunction` from the {@link #event:iconPress iconPress} event of this `sap.m.FeedListItem`.
      *
@@ -29886,14 +29930,6 @@ declare module "sap/m/FeedListItem" {
        */
       mParameters?: FeedListItem$SenderPressEventParameters
     ): this;
-    /**
-     * Gets content of aggregation {@link #getActions actions}.
-     *
-     * Contains {@link sap.m.FeedListItemAction elements} that are displayed in the action sheet.
-     *
-     * @since 1.52.0
-     */
-    getActions(): FeedListItemAction[];
     /**
      * Gets current value of property {@link #getActiveIcon activeIcon}.
      *
@@ -30110,62 +30146,6 @@ declare module "sap/m/FeedListItem" {
      * @returns Value of property `timestamp`
      */
     getTimestamp(): string;
-    /**
-     * Checks for the provided `sap.m.FeedListItemAction` in the aggregation {@link #getActions actions}. and
-     * returns its index if found or -1 otherwise.
-     *
-     * @since 1.52.0
-     *
-     * @returns The index of the provided control in the aggregation if found, or -1 otherwise
-     */
-    indexOfAction(
-      /**
-       * The action whose index is looked for
-       */
-      oAction: FeedListItemAction
-    ): int;
-    /**
-     * Inserts a action into the aggregation {@link #getActions actions}.
-     *
-     * @since 1.52.0
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    insertAction(
-      /**
-       * The action to insert; if empty, nothing is inserted
-       */
-      oAction: FeedListItemAction,
-      /**
-       * The `0`-based index the action should be inserted at; for a negative value of `iIndex`, the action is
-       * inserted at position 0; for a value greater than the current size of the aggregation, the action is inserted
-       * at the last position
-       */
-      iIndex: int
-    ): this;
-    /**
-     * Removes a action from the aggregation {@link #getActions actions}.
-     *
-     * @since 1.52.0
-     *
-     * @returns The removed action or `null`
-     */
-    removeAction(
-      /**
-       * The action to remove or its index or id
-       */
-      vAction: int | string | FeedListItemAction
-    ): FeedListItemAction | null;
-    /**
-     * Removes all the controls from the aggregation {@link #getActions actions}.
-     *
-     * Additionally, it unregisters them from the hosting UIArea.
-     *
-     * @since 1.52.0
-     *
-     * @returns An array of the removed elements (might be empty)
-     */
-    removeAllActions(): FeedListItemAction[];
     /**
      * Sets a new value for property {@link #getActiveIcon activeIcon}.
      *
@@ -30671,17 +30651,6 @@ declare module "sap/m/FeedListItem" {
     disableStyleAttribute?: boolean | PropertyBindingInfo | `{${string}}`;
 
     /**
-     * Contains {@link sap.m.FeedListItemAction elements} that are displayed in the action sheet.
-     *
-     * @since 1.52.0
-     */
-    actions?:
-      | FeedListItemAction[]
-      | FeedListItemAction
-      | AggregationBindingInfo
-      | `{${string}}`;
-
-    /**
      * Event is fired when name of the sender is pressed.
      */
     senderPress?: (oEvent: FeedListItem$SenderPressEvent) => void;
@@ -30742,11 +30711,12 @@ declare module "sap/m/FeedListItem" {
 }
 
 declare module "sap/m/FeedListItemAction" {
-  import { default as UI5Element, $ElementSettings } from "sap/ui/core/Element";
+  import {
+    default as ListItemActionBase,
+    $ListItemActionBaseSettings,
+  } from "sap/m/ListItemActionBase";
 
   import Event from "sap/ui/base/Event";
-
-  import { URI } from "sap/ui/core/library";
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
@@ -30757,7 +30727,7 @@ declare module "sap/m/FeedListItemAction" {
    *
    * @since 1.52.0
    */
-  export default class FeedListItemAction extends UI5Element {
+  export default class FeedListItemAction extends ListItemActionBase {
     /**
      * Constructor for a new FeedListItemAction.
      *
@@ -30793,7 +30763,7 @@ declare module "sap/m/FeedListItemAction" {
      * Creates a new subclass of class sap.m.FeedListItemAction with name `sClassName` and enriches it with
      * the information contained in `oClassInfo`.
      *
-     * `oClassInfo` might contain the same kind of information as described in {@link sap.ui.core.Element.extend}.
+     * `oClassInfo` might contain the same kind of information as described in {@link sap.m.ListItemActionBase.extend}.
      *
      *
      * @returns Created class / constructor function
@@ -30911,15 +30881,6 @@ declare module "sap/m/FeedListItemAction" {
      */
     getEnabled(): boolean;
     /**
-     * Gets current value of property {@link #getIcon icon}.
-     *
-     * The icon of the action.
-     *
-     *
-     * @returns Value of property `icon`
-     */
-    getIcon(): URI;
-    /**
      * Gets current value of property {@link #getKey key}.
      *
      * The key of the item.
@@ -30930,28 +30891,6 @@ declare module "sap/m/FeedListItemAction" {
      * @returns Value of property `key`
      */
     getKey(): string;
-    /**
-     * Gets current value of property {@link #getText text}.
-     *
-     * The text of the item. It is used as a tooltip and for accessibility reasons.
-     *
-     * Default value is `empty string`.
-     *
-     *
-     * @returns Value of property `text`
-     */
-    getText(): string;
-    /**
-     * Gets current value of property {@link #getVisible visible}.
-     *
-     * Hides or shows a button on the UI.
-     *
-     * Default value is `true`.
-     *
-     *
-     * @returns Value of property `visible`
-     */
-    getVisible(): boolean;
     /**
      * Sets a new value for property {@link #getEnabled enabled}.
      *
@@ -30972,22 +30911,6 @@ declare module "sap/m/FeedListItemAction" {
       bEnabled?: boolean
     ): this;
     /**
-     * Sets a new value for property {@link #getIcon icon}.
-     *
-     * The icon of the action.
-     *
-     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
-     *
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    setIcon(
-      /**
-       * New value for property `icon`
-       */
-      sIcon?: URI
-    ): this;
-    /**
      * Sets a new value for property {@link #getKey key}.
      *
      * The key of the item.
@@ -31005,66 +30928,16 @@ declare module "sap/m/FeedListItemAction" {
        */
       sKey?: string
     ): this;
-    /**
-     * Sets a new value for property {@link #getText text}.
-     *
-     * The text of the item. It is used as a tooltip and for accessibility reasons.
-     *
-     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
-     *
-     * Default value is `empty string`.
-     *
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    setText(
-      /**
-       * New value for property `text`
-       */
-      sText?: string
-    ): this;
-    /**
-     * Sets a new value for property {@link #getVisible visible}.
-     *
-     * Hides or shows a button on the UI.
-     *
-     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
-     *
-     * Default value is `true`.
-     *
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    setVisible(
-      /**
-       * New value for property `visible`
-       */
-      bVisible?: boolean
-    ): this;
   }
   /**
    * Describes the settings that can be provided to the FeedListItemAction constructor.
    */
-  export interface $FeedListItemActionSettings extends $ElementSettings {
-    /**
-     * The icon of the action.
-     */
-    icon?: URI | PropertyBindingInfo | `{${string}}`;
-
-    /**
-     * The text of the item. It is used as a tooltip and for accessibility reasons.
-     */
-    text?: string | PropertyBindingInfo;
-
+  export interface $FeedListItemActionSettings
+    extends $ListItemActionBaseSettings {
     /**
      * The key of the item.
      */
     key?: string | PropertyBindingInfo;
-
-    /**
-     * Hides or shows a button on the UI.
-     */
-    visible?: boolean | PropertyBindingInfo | `{${string}}`;
 
     /**
      * Enables or disables a button on the UI. All buttons are enabled by default. Disabled buttons are colored
@@ -35065,8 +34938,8 @@ declare module "sap/m/GroupHeaderListItem" {
 
   /**
    * `sap.m.GroupHeaderListItem` is used to display the title of a group and act as separator between groups
-   * in `sap.m.List` and `sap.m.Table`. **Note:** The inherited properties `unread`, `selected`, `counter`
-   * and `press` event from `sap.m.ListItemBase` are not supported.
+   * in `sap.m.List` and `sap.m.Table`. **Note:** The inherited properties `unread`, `selected`, `counter`,
+   * the `press` event, and the `actions` aggregation from `sap.m.ListItemBase` are not supported.
    *
    * There are the following known restrictions:
    * 	 - When a list is manually populated with items and groups without using data binding, changes to the
@@ -39473,6 +39346,21 @@ declare module "sap/m/IllustratedMessage" {
      */
     getAriaTitleLevel(): TitleLevel;
     /**
+     * Gets current value of property {@link #getDecorative decorative}.
+     *
+     * Defines whether the illustration is decorative.
+     *
+     * When set to true, the attributes `role="presentation"` and `aria-hidden="true"` are applied to the SVG
+     * element.
+     *
+     * Default value is `false`.
+     *
+     * @experimental As of version 1.138.
+     *
+     * @returns Value of property `decorative`
+     */
+    getDecorative(): boolean;
+    /**
      * Gets current value of property {@link #getDescription description}.
      *
      * Defines the description displayed below the title.
@@ -40032,6 +39920,16 @@ declare module "sap/m/IllustratedMessage" {
       | `{${string}}`;
 
     /**
+     * Defines whether the illustration is decorative.
+     *
+     * When set to true, the attributes `role="presentation"` and `aria-hidden="true"` are applied to the SVG
+     * element.
+     *
+     * @experimental As of version 1.138.
+     */
+    decorative?: boolean | PropertyBindingInfo | `{${string}}`;
+
+    /**
      * Defines the controls placed below the description as additional content.
      *
      * **Note:** Not displayed when `illustrationSize` is set to `Base`.
@@ -40173,6 +40071,8 @@ declare module "sap/m/IllustratedMessageType" {
     AddPeopleToCalendar = "sapIllus-AddPeopleToCalendar",
     /**
      * "Balloon Sky" illustration type.
+     *
+     * @deprecated As of version 1.136. replaced by {@link sap.m.IllustratedMessageType.ReceiveAppreciation}
      */
     BalloonSky = "sapIllus-BalloonSky",
     /**
@@ -40181,6 +40081,8 @@ declare module "sap/m/IllustratedMessageType" {
     BeforeSearch = "sapIllus-BeforeSearch",
     /**
      * "Connection" illustration type.
+     *
+     * @deprecated As of version 1.136. replaced by {@link sap.m.IllustratedMessageType.UnableToLoad}
      */
     Connection = "sapIllus-Connection",
     /**
@@ -40371,6 +40273,8 @@ declare module "sap/m/IllustratedMessageType" {
     SimpleCheckMark = "sapIllus-SimpleCheckMark",
     /**
      * "Simple Connection" illustration type.
+     *
+     * @deprecated As of version 1.136. replaced by {@link sap.m.IllustratedMessageType.UnableToLoad}
      */
     SimpleConnection = "sapIllus-SimpleConnection",
     /**
@@ -40625,6 +40529,18 @@ declare module "sap/m/Illustration" {
      */
     getAriaLabelledBy(): ID[];
     /**
+     * Gets current value of property {@link #getDecorative decorative}.
+     *
+     * Defines whether the illustration is decorative.
+     *
+     * Default value is `false`.
+     *
+     * @experimental As of version 1.138.
+     *
+     * @returns Value of property `decorative`
+     */
+    getDecorative(): boolean;
+    /**
      * Gets current value of property {@link #getMedia media}.
      *
      * Defines which media/breakpoint should be used when building the Symbol ID.
@@ -40696,6 +40612,25 @@ declare module "sap/m/Illustration" {
        */
       vAriaLabelledBy: int | ID | Control
     ): ID | null;
+    /**
+     * Sets a new value for property {@link #getDecorative decorative}.
+     *
+     * Defines whether the illustration is decorative.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `false`.
+     *
+     * @experimental As of version 1.138.
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setDecorative(
+      /**
+       * New value for property `decorative`
+       */
+      bDecorative?: boolean
+    ): this;
     /**
      * Sets a new value for property {@link #getMedia media}.
      *
@@ -40772,6 +40707,13 @@ declare module "sap/m/Illustration" {
      * @since 1.98
      */
     type?: string | PropertyBindingInfo;
+
+    /**
+     * Defines whether the illustration is decorative.
+     *
+     * @experimental As of version 1.138.
+     */
+    decorative?: boolean | PropertyBindingInfo | `{${string}}`;
 
     /**
      * Association to controls / IDs which label those controls (see WAI-ARIA attribute aria-labelledBy).
@@ -50086,6 +50028,8 @@ declare module "sap/m/ListBase" {
 
   import Event from "sap/ui/base/Event";
 
+  import ListItemAction from "sap/m/ListItemAction";
+
   /**
    * The `sap.m.ListBase` control provides a base functionality of the `sap.m.List` and `sap.m.Table` controls.
    * Selection, deletion, unread states and inset style are also maintained in `sap.m.ListBase`.
@@ -50391,6 +50335,57 @@ declare module "sap/m/ListBase" {
        * The function to be called when the event occurs
        */
       fnFunction: (p1: ListBase$GrowingStartedEvent) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.ListBase` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:itemActionPress itemActionPress} event of this
+     * `sap.m.ListBase`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.ListBase` itself.
+     *
+     * Fired when an item action is pressed.
+     *
+     * @since 1.137
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachItemActionPress(
+      /**
+       * An application-specific payload object that will be passed to the event handler along with the event
+       * object when firing the event
+       */
+      oData: object,
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: ListBase$ItemActionPressEvent) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.ListBase` itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:itemActionPress itemActionPress} event of this
+     * `sap.m.ListBase`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.ListBase` itself.
+     *
+     * Fired when an item action is pressed.
+     *
+     * @since 1.137
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachItemActionPress(
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: ListBase$ItemActionPressEvent) => void,
       /**
        * Context object to call the event handler with. Defaults to this `sap.m.ListBase` itself
        */
@@ -50850,6 +50845,26 @@ declare module "sap/m/ListBase" {
       oListener?: object
     ): this;
     /**
+     * Detaches event handler `fnFunction` from the {@link #event:itemActionPress itemActionPress} event of
+     * this `sap.m.ListBase`.
+     *
+     * The passed function and listener object must match the ones used for event registration.
+     *
+     * @since 1.137
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    detachItemActionPress(
+      /**
+       * The function to be called, when the event occurs
+       */
+      fnFunction: (p1: ListBase$ItemActionPressEvent) => void,
+      /**
+       * Context object on which the given function had to be called
+       */
+      oListener?: object
+    ): this;
+    /**
      * Detaches event handler `fnFunction` from the {@link #event:itemPress itemPress} event of this `sap.m.ListBase`.
      *
      * The passed function and listener object must match the ones used for event registration.
@@ -51024,6 +51039,20 @@ declare module "sap/m/ListBase" {
        * Parameters to pass along with the event
        */
       mParameters?: ListBase$GrowingStartedEventParameters
+    ): this;
+    /**
+     * Fires event {@link #event:itemActionPress itemActionPress} to attached listeners.
+     *
+     * @since 1.137
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    fireItemActionPress(
+      /**
+       * Parameters to pass along with the event
+       */
+      mParameters?: ListBase$ItemActionPressEventParameters
     ): this;
     /**
      * Fires event {@link #event:itemPress itemPress} to attached listeners.
@@ -51310,6 +51339,25 @@ declare module "sap/m/ListBase" {
      * @returns Value of property `inset`
      */
     getInset(): boolean;
+    /**
+     * Gets current value of property {@link #getItemActionCount itemActionCount}.
+     *
+     * Defines the maximum number of item actions.
+     *
+     * If the number of item actions exceeds the `itemActionCount` property value, an overflow button will appear,
+     * providing access to the additional actions.
+     *
+     * **Note:** Only values between `0-2` enables the use of the new `actions` aggregation. When enabled, the
+     * {@link sap.m.ListMode Delete} mode and the {@link sap.m.ListType Detail} list item type have no effect.
+     * Instead, dedicated actions of {@link sap.m.ListItemActionType type} `Delete` or `Edit` should be used.
+     *
+     * Default value is `-1`.
+     *
+     * @since 1.137
+     *
+     * @returns Value of property `itemActionCount`
+     */
+    getItemActionCount(): int;
     /**
      * Returns the ItemNavigation delegate of the list
      *
@@ -51970,6 +52018,32 @@ declare module "sap/m/ListBase" {
       bInset?: boolean
     ): this;
     /**
+     * Sets a new value for property {@link #getItemActionCount itemActionCount}.
+     *
+     * Defines the maximum number of item actions.
+     *
+     * If the number of item actions exceeds the `itemActionCount` property value, an overflow button will appear,
+     * providing access to the additional actions.
+     *
+     * **Note:** Only values between `0-2` enables the use of the new `actions` aggregation. When enabled, the
+     * {@link sap.m.ListMode Delete} mode and the {@link sap.m.ListType Detail} list item type have no effect.
+     * Instead, dedicated actions of {@link sap.m.ListItemActionType type} `Delete` or `Edit` should be used.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `-1`.
+     *
+     * @since 1.137
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setItemActionCount(
+      /**
+       * New value for property `itemActionCount`
+       */
+      iItemActionCount?: int
+    ): this;
+    /**
      * Sets a new value for property {@link #getKeyboardMode keyboardMode}.
      *
      * Defines keyboard handling behavior of the control.
@@ -52536,6 +52610,20 @@ declare module "sap/m/ListBase" {
       | `{${string}}`;
 
     /**
+     * Defines the maximum number of item actions.
+     *
+     * If the number of item actions exceeds the `itemActionCount` property value, an overflow button will appear,
+     * providing access to the additional actions.
+     *
+     * **Note:** Only values between `0-2` enables the use of the new `actions` aggregation. When enabled, the
+     * {@link sap.m.ListMode Delete} mode and the {@link sap.m.ListType Detail} list item type have no effect.
+     * Instead, dedicated actions of {@link sap.m.ListItemActionType type} `Delete` or `Edit` should be used.
+     *
+     * @since 1.137
+     */
+    itemActionCount?: int | PropertyBindingInfo | `{${string}}`;
+
+    /**
      * Defines the items contained within this control.
      */
     items?:
@@ -52668,6 +52756,13 @@ declare module "sap/m/ListBase" {
     beforeOpenContextMenu?: (
       oEvent: ListBase$BeforeOpenContextMenuEvent
     ) => void;
+
+    /**
+     * Fired when an item action is pressed.
+     *
+     * @since 1.137
+     */
+    itemActionPress?: (oEvent: ListBase$ItemActionPressEvent) => void;
   }
 
   /**
@@ -52757,6 +52852,29 @@ declare module "sap/m/ListBase" {
    */
   export type ListBase$GrowingStartedEvent = Event<
     ListBase$GrowingStartedEventParameters,
+    ListBase
+  >;
+
+  /**
+   * Parameters of the ListBase#itemActionPress event.
+   */
+  export interface ListBase$ItemActionPressEventParameters {
+    /**
+     * The list item action that fired the event
+     */
+    itemAction?: ListItemAction;
+
+    /**
+     * The list item in which the action was performed
+     */
+    listItem?: ListItemBase;
+  }
+
+  /**
+   * Event object of the ListBase#itemActionPress event.
+   */
+  export type ListBase$ItemActionPressEvent = Event<
+    ListBase$ItemActionPressEventParameters,
     ListBase
   >;
 
@@ -52931,8 +53049,290 @@ declare module "sap/m/ListBase" {
   >;
 }
 
+declare module "sap/m/ListItemAction" {
+  import Metadata from "sap/ui/base/Metadata";
+
+  import { ListItemActionType } from "sap/m/library";
+
+  /**
+   * The `sap.m.ListItemAction` control provides the option to define actions directly related to list items.
+   *
+   * @since 1.137
+   */
+  export default class ListItemAction
+    extends /* was: sap.ui.core.ListItemActionBase */ Object
+  {
+    /**
+     * Constructor for a new action for list items.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor(
+      /**
+       * id for the new control, generated automatically if no id is given
+       */
+      sId?: string,
+      /**
+       * Initial settings for the new control
+       */
+      mSettings?: object
+    );
+
+    /**
+     * Creates a new subclass of class sap.m.ListItemAction with name `sClassName` and enriches it with the
+     * information contained in `oClassInfo`.
+     *
+     * `oClassInfo` might contain the same kind of information as described in {@link sap.ui.core.ListItemActionBase.extend}.
+     *
+     *
+     * @returns Created class / constructor function
+     */
+    static extend<T extends Record<string, unknown>>(
+      /**
+       * Name of the class being created
+       */
+      sClassName: string,
+      /**
+       * Object literal with information about the class
+       */
+      oClassInfo?: sap.ClassInfo<T, ListItemAction>,
+      /**
+       * Constructor function for the metadata object; if not given, it defaults to the metadata implementation
+       * used by this class
+       */
+      FNMetaImpl?: Function
+    ): Function;
+    /**
+     * Returns a metadata object for class sap.m.ListItemAction.
+     *
+     *
+     * @returns Metadata object describing this class
+     */
+    static getMetadata(): Metadata;
+    /**
+     * Gets current value of property {@link #getType type}.
+     *
+     * Defines the type of the action.
+     *
+     * Default value is `Custom`.
+     *
+     *
+     * @returns Value of property `type`
+     */
+    getType(): ListItemActionType;
+    /**
+     * Sets a new value for property {@link #getType type}.
+     *
+     * Defines the type of the action.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `Custom`.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setType(
+      /**
+       * New value for property `type`
+       */
+      sType?: ListItemActionType | keyof typeof ListItemActionType
+    ): this;
+  }
+}
+
+declare module "sap/m/ListItemActionBase" {
+  import { default as UI5Element, $ElementSettings } from "sap/ui/core/Element";
+
+  import { URI } from "sap/ui/core/library";
+
+  import ElementMetadata from "sap/ui/core/ElementMetadata";
+
+  import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
+
+  /**
+   * The `sap.m.ListItemActionBase` class serves as a foundation for list item actions.
+   *
+   * @since 1.137
+   */
+  export default abstract class ListItemActionBase extends UI5Element {
+    /**
+     * Constructor for a new action for list items.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor(
+      /**
+       * Initial settings for the new action
+       */
+      mSettings?: $ListItemActionBaseSettings
+    );
+    /**
+     * Constructor for a new action for list items.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor(
+      /**
+       * id for the new control, generated automatically if no id is given
+       */
+      sId?: string,
+      /**
+       * Initial settings for the new action
+       */
+      mSettings?: $ListItemActionBaseSettings
+    );
+
+    /**
+     * Creates a new subclass of class sap.m.ListItemActionBase with name `sClassName` and enriches it with
+     * the information contained in `oClassInfo`.
+     *
+     * `oClassInfo` might contain the same kind of information as described in {@link sap.ui.core.Element.extend}.
+     *
+     *
+     * @returns Created class / constructor function
+     */
+    static extend<T extends Record<string, unknown>>(
+      /**
+       * Name of the class being created
+       */
+      sClassName: string,
+      /**
+       * Object literal with information about the class
+       */
+      oClassInfo?: sap.ClassInfo<T, ListItemActionBase>,
+      /**
+       * Constructor function for the metadata object; if not given, it defaults to the metadata implementation
+       * used by this class
+       */
+      FNMetaImpl?: Function
+    ): Function;
+    /**
+     * Returns a metadata object for class sap.m.ListItemActionBase.
+     *
+     *
+     * @returns Metadata object describing this class
+     */
+    static getMetadata(): ElementMetadata;
+    /**
+     * Gets current value of property {@link #getIcon icon}.
+     *
+     * Defines the icon of the action.
+     *
+     * Default value is `empty string`.
+     *
+     *
+     * @returns Value of property `icon`
+     */
+    getIcon(): URI;
+    /**
+     * Gets current value of property {@link #getText text}.
+     *
+     * Defines the text of the action.
+     *
+     * Default value is `empty string`.
+     *
+     *
+     * @returns Value of property `text`
+     */
+    getText(): string;
+    /**
+     * Gets current value of property {@link #getVisible visible}.
+     *
+     * Defines the visibility of the action.
+     *
+     * Default value is `true`.
+     *
+     *
+     * @returns Value of property `visible`
+     */
+    getVisible(): boolean;
+    /**
+     * Sets a new value for property {@link #getIcon icon}.
+     *
+     * Defines the icon of the action.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `empty string`.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setIcon(
+      /**
+       * New value for property `icon`
+       */
+      sIcon?: URI
+    ): this;
+    /**
+     * Sets a new value for property {@link #getText text}.
+     *
+     * Defines the text of the action.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `empty string`.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setText(
+      /**
+       * New value for property `text`
+       */
+      sText?: string
+    ): this;
+    /**
+     * Sets a new value for property {@link #getVisible visible}.
+     *
+     * Defines the visibility of the action.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `true`.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setVisible(
+      /**
+       * New value for property `visible`
+       */
+      bVisible?: boolean
+    ): this;
+  }
+  /**
+   * Describes the settings that can be provided to the ListItemActionBase constructor.
+   */
+  export interface $ListItemActionBaseSettings extends $ElementSettings {
+    /**
+     * Defines the icon of the action.
+     */
+    icon?: URI | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * Defines the text of the action.
+     */
+    text?: string | PropertyBindingInfo;
+
+    /**
+     * Defines the visibility of the action.
+     */
+    visible?: boolean | PropertyBindingInfo | `{${string}}`;
+  }
+}
+
 declare module "sap/m/ListItemBase" {
   import { default as Control, $ControlSettings } from "sap/ui/core/Control";
+
+  import ListItemActionBase from "sap/m/ListItemActionBase";
 
   import { ID } from "sap/ui/core/library";
 
@@ -52942,7 +53342,10 @@ declare module "sap/m/ListItemBase" {
 
   import { ListType } from "sap/m/library";
 
-  import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
+  import {
+    PropertyBindingInfo,
+    AggregationBindingInfo,
+  } from "sap/ui/base/ManagedObject";
 
   /**
    * ListItemBase contains the base features of all specific list items. **Note:** If not mentioned otherwise
@@ -53012,6 +53415,19 @@ declare module "sap/m/ListItemBase" {
      * @returns Metadata object describing this class
      */
     static getMetadata(): ElementMetadata;
+    /**
+     * Adds some action to the aggregation {@link #getActions actions}.
+     *
+     * @since 1.137
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    addAction(
+      /**
+       * The action to add; if empty, nothing is inserted
+       */
+      oAction: ListItemActionBase
+    ): this;
     /**
      * Adds some ariaLabelledBy into the association {@link #getAriaLabelledBy ariaLabelledBy}.
      *
@@ -53224,6 +53640,14 @@ declare module "sap/m/ListItemBase" {
       oListener?: object
     ): this;
     /**
+     * Destroys all the actions in the aggregation {@link #getActions actions}.
+     *
+     * @since 1.137
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    destroyActions(): this;
+    /**
      * Detaches event handler `fnFunction` from the {@link #event:detailPress detailPress} event of this `sap.m.ListItemBase`.
      *
      * The passed function and listener object must match the ones used for event registration.
@@ -53351,6 +53775,14 @@ declare module "sap/m/ListItemBase" {
        */
       mParameters?: object
     ): this;
+    /**
+     * Gets content of aggregation {@link #getActions actions}.
+     *
+     * Defines the actions contained within this control.
+     *
+     * @since 1.137
+     */
+    getActions(): ListItemActionBase[];
     /**
      * Returns array of IDs of the elements which are the current targets of the association {@link #getAriaLabelledBy ariaLabelledBy}.
      *
@@ -53486,12 +53918,68 @@ declare module "sap/m/ListItemBase" {
      */
     getVisible(): boolean;
     /**
+     * Checks for the provided `sap.m.ListItemActionBase` in the aggregation {@link #getActions actions}. and
+     * returns its index if found or -1 otherwise.
+     *
+     * @since 1.137
+     *
+     * @returns The index of the provided control in the aggregation if found, or -1 otherwise
+     */
+    indexOfAction(
+      /**
+       * The action whose index is looked for
+       */
+      oAction: ListItemActionBase
+    ): int;
+    /**
+     * Inserts a action into the aggregation {@link #getActions actions}.
+     *
+     * @since 1.137
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    insertAction(
+      /**
+       * The action to insert; if empty, nothing is inserted
+       */
+      oAction: ListItemActionBase,
+      /**
+       * The `0`-based index the action should be inserted at; for a negative value of `iIndex`, the action is
+       * inserted at position 0; for a value greater than the current size of the aggregation, the action is inserted
+       * at the last position
+       */
+      iIndex: int
+    ): this;
+    /**
      * Returns the state of the item selection as a boolean
      *
      * @deprecated As of version 1.10.2. API Change makes this method unnecessary. Use the {@link #getSelected }
      * method instead.
      */
     isSelected(): boolean;
+    /**
+     * Removes a action from the aggregation {@link #getActions actions}.
+     *
+     * @since 1.137
+     *
+     * @returns The removed action or `null`
+     */
+    removeAction(
+      /**
+       * The action to remove or its index or id
+       */
+      vAction: int | string | ListItemActionBase
+    ): ListItemActionBase | null;
+    /**
+     * Removes all the controls from the aggregation {@link #getActions actions}.
+     *
+     * Additionally, it unregisters them from the hosting UIArea.
+     *
+     * @since 1.137
+     *
+     * @returns An array of the removed elements (might be empty)
+     */
+    removeAllActions(): ListItemActionBase[];
     /**
      * Removes all the controls in the association named {@link #getAriaLabelledBy ariaLabelledBy}.
      *
@@ -53745,6 +54233,17 @@ declare module "sap/m/ListItemBase" {
      * @since 1.72
      */
     navigated?: boolean | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * Defines the actions contained within this control.
+     *
+     * @since 1.137
+     */
+    actions?:
+      | ListItemActionBase[]
+      | ListItemActionBase
+      | AggregationBindingInfo
+      | `{${string}}`;
 
     /**
      * Association to controls / ids which label this control (see WAI-ARIA attribute aria-labelledby).
@@ -54570,18 +55069,9 @@ declare module "sap/m/Menu" {
 
   import UI5Element from "sap/ui/core/Element";
 
-  import Popup from "sap/ui/core/Popup";
-
-  import MenuItem from "sap/m/MenuItem";
-
   /**
    * The `sap.m.Menu` control represents a hierarchical menu. When opened on mobile devices it occupies the
    * whole screen.
-   *
-   * **Note:** The application developer should add dependency to `sap.ui.unified` library on application
-   * level to ensure that the library is loaded before the module dependencies will be required. If the `sap.ui.unified`
-   * library is not loaded in advance, this could lead to CSP compliance issues and adds an additional waiting
-   * time. To prevent this, ensure that the `sap.ui.unified` library is loaded in advance.
    */
   export default class Menu extends Control implements IContextMenu {
     __implements__sap_ui_core_IContextMenu: boolean;
@@ -54681,7 +55171,7 @@ declare module "sap/m/Menu" {
       /**
        * The function to be called when the event occurs
        */
-      fnFunction: (p1: Event) => void,
+      fnFunction: (p1: Menu$BeforeCloseEvent) => void,
       /**
        * Context object to call the event handler with. Defaults to this `sap.m.Menu` itself
        */
@@ -54704,7 +55194,7 @@ declare module "sap/m/Menu" {
       /**
        * The function to be called when the event occurs
        */
-      fnFunction: (p1: Event) => void,
+      fnFunction: (p1: Menu$BeforeCloseEvent) => void,
       /**
        * Context object to call the event handler with. Defaults to this `sap.m.Menu` itself
        */
@@ -54820,9 +55310,17 @@ declare module "sap/m/Menu" {
       oBindingInfo: AggregationBindingInfo
     ): this;
     /**
-     * Closes the `Menu`.
+     * Closes the `Menu` if the `beforeClose` event isn`t prevented.
+     *
+     *
+     * @returns `this` to allow method chaining
      */
-    close(): void;
+    close(
+      /**
+       * closePopover event
+       */
+      oEvent: Event
+    ): this;
     /**
      * Destroys all the items in the aggregation {@link #getItems items}.
      *
@@ -54843,7 +55341,7 @@ declare module "sap/m/Menu" {
       /**
        * The function to be called, when the event occurs
        */
-      fnFunction: (p1: Event) => void,
+      fnFunction: (p1: Menu$BeforeCloseEvent) => void,
       /**
        * Context object on which the given function had to be called
        */
@@ -54900,7 +55398,7 @@ declare module "sap/m/Menu" {
       /**
        * Parameters to pass along with the event
        */
-      mParameters?: object
+      mParameters?: Menu$BeforeCloseEventParameters
     ): boolean;
     /**
      * Fires event {@link #event:closed closed} to attached listeners.
@@ -55000,7 +55498,7 @@ declare module "sap/m/Menu" {
      */
     openAsContextMenu(
       /**
-       * The event object or an object containing offsetX, offsetY values and left, top values of the element's
+       * The event object or an object containing offsetX, offsetY values and left, top values for the element's
        * position
        */
       oEvent: jQuery.Event | object,
@@ -55011,31 +55509,16 @@ declare module "sap/m/Menu" {
     ): void;
     /**
      * Opens the `Menu` next to the given control.
+     *
+     *
+     * @returns `this` to allow method chaining
      */
     openBy(
       /**
        * The control that defines the position for the menu
        */
-      oControl: Control,
-      /**
-       * Whether the menu is opened with a shortcut or not
-       */
-      bWithKeyboard: boolean,
-      /**
-       * The reference docking location of the `Menu` for positioning the menu on the screen
-       */
-      sDockMy?: typeof Popup.Dock | keyof typeof Popup.Dock,
-      /**
-       * The `oControl` reference docking location for positioning the menu on the screen
-       */
-      sDockAt?: typeof Popup.Dock | keyof typeof Popup.Dock,
-      /**
-       * The offset relative to the docking point, specified as a string with space-separated pixel values (e.g.
-       * "0 10" to move the popup 10 pixels to the right). If the docking of both "my" and "at" is RTL-sensitive
-       * ("begin" or "end"), this offset is automatically mirrored in the RTL case as well.
-       */
-      sOffset?: string
-    ): void;
+      oControl: Control
+    ): this;
     /**
      * Removes all the controls from the aggregation {@link #getItems items}.
      *
@@ -55058,7 +55541,7 @@ declare module "sap/m/Menu" {
       vItem: int | string | IMenuItem
     ): IMenuItem | null;
     /**
-     * Sets the title of the `Menu`.
+     * Sets the title of the `Menu` in mobile view.
      *
      *
      * @returns `this` to allow method chaining
@@ -55107,13 +55590,18 @@ declare module "sap/m/Menu" {
      *
      * @since 1.131
      */
-    beforeClose?: (oEvent: Event) => void;
+    beforeClose?: (oEvent: Menu$BeforeCloseEvent) => void;
   }
 
   /**
    * Parameters of the Menu#beforeClose event.
    */
-  export interface Menu$BeforeCloseEventParameters {}
+  export interface Menu$BeforeCloseEventParameters {
+    /**
+     * The `MenuItem` which was selected (if any).
+     */
+    item?: IMenuItem;
+  }
 
   /**
    * Event object of the Menu#beforeClose event.
@@ -55140,7 +55628,7 @@ declare module "sap/m/Menu" {
     /**
      * The `MenuItem` which was selected.
      */
-    item?: MenuItem;
+    item?: IMenuItem;
   }
 
   /**
@@ -56032,11 +56520,9 @@ declare module "sap/m/MenuButton" {
 }
 
 declare module "sap/m/MenuItem" {
-  import { default as Item, $ItemSettings } from "sap/ui/core/Item";
+  import { default as Control, $ControlSettings } from "sap/ui/core/Control";
 
-  import { IMenuItem } from "sap/m/library";
-
-  import Control from "sap/ui/core/Control";
+  import { IMenuItem, IMenuItemBehavior } from "sap/m/library";
 
   import Event from "sap/ui/base/Event";
 
@@ -56047,13 +56533,19 @@ declare module "sap/m/MenuItem" {
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
+  import { TextDirection } from "sap/ui/core/library";
+
   /**
-   * The `MenuItem` control is used for creating items for the `sap.m.Menu`. It is derived from a core `sap.ui.core.Item`.
+   * The `MenuItem` control is used for creating items for the `sap.m.Menu`. It is derived from a core `sap.ui.core.Control`.
    *
    * @since 1.38
    */
-  export default class MenuItem extends Item implements IMenuItem {
+  export default class MenuItem
+    extends Control
+    implements IMenuItem, IMenuItemBehavior
+  {
     __implements__sap_m_IMenuItem: boolean;
+    __implements__sap_m_IMenuItemBehavior: boolean;
     /**
      * Constructor for a new `MenuItem`.
      *
@@ -56089,7 +56581,7 @@ declare module "sap/m/MenuItem" {
      * Creates a new subclass of class sap.m.MenuItem with name `sClassName` and enriches it with the information
      * contained in `oClassInfo`.
      *
-     * `oClassInfo` might contain the same kind of information as described in {@link sap.ui.core.Item.extend}.
+     * `oClassInfo` might contain the same kind of information as described in {@link sap.ui.core.Control.extend}.
      *
      *
      * @returns Created class / constructor function
@@ -56142,55 +56634,6 @@ declare module "sap/m/MenuItem" {
       oItem: IMenuItem
     ): this;
     /**
-     * Attaches event handler `fnFunction` to the {@link #event:aggregationChanged aggregationChanged} event
-     * of this `sap.m.MenuItem`.
-     *
-     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
-     * otherwise it will be bound to this `sap.m.MenuItem` itself.
-     *
-     * Fired when aggregation of the item changes.
-     *
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    attachAggregationChanged(
-      /**
-       * An application-specific payload object that will be passed to the event handler along with the event
-       * object when firing the event
-       */
-      oData: object,
-      /**
-       * The function to be called when the event occurs
-       */
-      fnFunction: (p1: MenuItem$AggregationChangedEvent) => void,
-      /**
-       * Context object to call the event handler with. Defaults to this `sap.m.MenuItem` itself
-       */
-      oListener?: object
-    ): this;
-    /**
-     * Attaches event handler `fnFunction` to the {@link #event:aggregationChanged aggregationChanged} event
-     * of this `sap.m.MenuItem`.
-     *
-     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
-     * otherwise it will be bound to this `sap.m.MenuItem` itself.
-     *
-     * Fired when aggregation of the item changes.
-     *
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    attachAggregationChanged(
-      /**
-       * The function to be called when the event occurs
-       */
-      fnFunction: (p1: MenuItem$AggregationChangedEvent) => void,
-      /**
-       * Context object to call the event handler with. Defaults to this `sap.m.MenuItem` itself
-       */
-      oListener?: object
-    ): this;
-    /**
      * Attaches event handler `fnFunction` to the {@link #event:press press} event of this `sap.m.MenuItem`.
      *
      * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
@@ -56232,55 +56675,6 @@ declare module "sap/m/MenuItem" {
        * The function to be called when the event occurs
        */
       fnFunction: (p1: Event) => void,
-      /**
-       * Context object to call the event handler with. Defaults to this `sap.m.MenuItem` itself
-       */
-      oListener?: object
-    ): this;
-    /**
-     * Attaches event handler `fnFunction` to the {@link #event:propertyChanged propertyChanged} event of this
-     * `sap.m.MenuItem`.
-     *
-     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
-     * otherwise it will be bound to this `sap.m.MenuItem` itself.
-     *
-     * Fired when a property of the item changes.
-     *
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    attachPropertyChanged(
-      /**
-       * An application-specific payload object that will be passed to the event handler along with the event
-       * object when firing the event
-       */
-      oData: object,
-      /**
-       * The function to be called when the event occurs
-       */
-      fnFunction: (p1: MenuItem$PropertyChangedEvent) => void,
-      /**
-       * Context object to call the event handler with. Defaults to this `sap.m.MenuItem` itself
-       */
-      oListener?: object
-    ): this;
-    /**
-     * Attaches event handler `fnFunction` to the {@link #event:propertyChanged propertyChanged} event of this
-     * `sap.m.MenuItem`.
-     *
-     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
-     * otherwise it will be bound to this `sap.m.MenuItem` itself.
-     *
-     * Fired when a property of the item changes.
-     *
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    attachPropertyChanged(
-      /**
-       * The function to be called when the event occurs
-       */
-      fnFunction: (p1: MenuItem$PropertyChangedEvent) => void,
       /**
        * Context object to call the event handler with. Defaults to this `sap.m.MenuItem` itself
        */
@@ -56317,25 +56711,6 @@ declare module "sap/m/MenuItem" {
      */
     destroyItems(): this;
     /**
-     * Detaches event handler `fnFunction` from the {@link #event:aggregationChanged aggregationChanged} event
-     * of this `sap.m.MenuItem`.
-     *
-     * The passed function and listener object must match the ones used for event registration.
-     *
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    detachAggregationChanged(
-      /**
-       * The function to be called, when the event occurs
-       */
-      fnFunction: (p1: MenuItem$AggregationChangedEvent) => void,
-      /**
-       * Context object on which the given function had to be called
-       */
-      oListener?: object
-    ): this;
-    /**
      * Detaches event handler `fnFunction` from the {@link #event:press press} event of this `sap.m.MenuItem`.
      *
      * The passed function and listener object must match the ones used for event registration.
@@ -56354,38 +56729,6 @@ declare module "sap/m/MenuItem" {
       oListener?: object
     ): this;
     /**
-     * Detaches event handler `fnFunction` from the {@link #event:propertyChanged propertyChanged} event of
-     * this `sap.m.MenuItem`.
-     *
-     * The passed function and listener object must match the ones used for event registration.
-     *
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    detachPropertyChanged(
-      /**
-       * The function to be called, when the event occurs
-       */
-      fnFunction: (p1: MenuItem$PropertyChangedEvent) => void,
-      /**
-       * Context object on which the given function had to be called
-       */
-      oListener?: object
-    ): this;
-    /**
-     * Fires event {@link #event:aggregationChanged aggregationChanged} to attached listeners.
-     *
-     * @ui5-protected Do not call from applications (only from related classes in the framework)
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    fireAggregationChanged(
-      /**
-       * Parameters to pass along with the event
-       */
-      mParameters?: MenuItem$AggregationChangedEventParameters
-    ): this;
-    /**
      * Fires event {@link #event:press press} to attached listeners.
      *
      * @ui5-protected Do not call from applications (only from related classes in the framework)
@@ -56399,23 +56742,25 @@ declare module "sap/m/MenuItem" {
       mParameters?: object
     ): this;
     /**
-     * Fires event {@link #event:propertyChanged propertyChanged} to attached listeners.
+     * Gets current value of property {@link #getEnabled enabled}.
      *
-     * @ui5-protected Do not call from applications (only from related classes in the framework)
+     * Enabled items can be selected.
      *
-     * @returns Reference to `this` in order to allow method chaining
+     * Default value is `true`.
+     *
+     *
+     * @returns Value of property `enabled`
      */
-    firePropertyChanged(
-      /**
-       * Parameters to pass along with the event
-       */
-      mParameters?: MenuItem$PropertyChangedEventParameters
-    ): this;
+    getEnabled(): boolean;
     /**
      * Gets content of aggregation {@link #getEndContent endContent}.
      *
      * Defines the content that is displayed at the end of a menu item. This aggregation allows for the addition
      * of custom elements, such as icons and buttons.
+     *
+     * **Note:** Application developers are responsible for ensuring that interactive `endContent` controls
+     * have the correct accessibility behaviour, including their enabled or disabled states. The Menu
+     * does not manage these aspects when the menu item state changes.
      *
      * @since 1.131
      */
@@ -56432,9 +56777,18 @@ declare module "sap/m/MenuItem" {
     /**
      * Gets content of aggregation {@link #getItems items}.
      *
-     * Defines the sub-items contained within this element.
+     * Defines the subitems contained within this element.
      */
     getItems(): IMenuItem[];
+    /**
+     * Gets current value of property {@link #getKey key}.
+     *
+     * Can be used as input for subsequent actions.
+     *
+     *
+     * @returns Value of property `key`
+     */
+    getKey(): string;
     /**
      * Gets current value of property {@link #getSelected selected}.
      *
@@ -56473,6 +56827,28 @@ declare module "sap/m/MenuItem" {
      * @returns Value of property `startsSection`
      */
     getStartsSection(): boolean;
+    /**
+     * Gets current value of property {@link #getText text}.
+     *
+     * The text to be displayed for the item.
+     *
+     * Default value is `empty string`.
+     *
+     *
+     * @returns Value of property `text`
+     */
+    getText(): string;
+    /**
+     * Gets current value of property {@link #getTextDirection textDirection}.
+     *
+     * Options are RTL and LTR. Alternatively, an item can inherit its text direction from its parent control.
+     *
+     * Default value is `Inherit`.
+     *
+     *
+     * @returns Value of property `textDirection`
+     */
+    getTextDirection(): TextDirection;
     /**
      * Gets current value of property {@link #getVisible visible}.
      *
@@ -56550,6 +56926,30 @@ declare module "sap/m/MenuItem" {
       iIndex: int
     ): this;
     /**
+     * Returns whether the item can be counted in total items count. **Note:** This method can be overridden
+     * by subclasses to implement custom behavior.
+     *
+     *
+     * @returns Whether the item is counted in total items count
+     */
+    isCountable(): boolean;
+    /**
+     * Returns whether the item can be focused. **Note:** This method can be overridden by subclasses to implement
+     * custom behavior.
+     *
+     *
+     * @returns Whether the item is enabled for focus
+     */
+    isFocusable(): boolean;
+    /**
+     * Returns whether the firing of press event is allowed. **Note:** This method can be overridden by subclasses
+     * to implement custom behavior.
+     *
+     *
+     * @returns Whether the item is enabled for click/press
+     */
+    isInteractive(): boolean;
+    /**
      * Removes all the controls from the aggregation {@link #getEndContent endContent}.
      *
      * Additionally, it unregisters them from the hosting UIArea.
@@ -56594,6 +56994,24 @@ declare module "sap/m/MenuItem" {
       vItem: int | string | IMenuItem
     ): IMenuItem | null;
     /**
+     * Sets a new value for property {@link #getEnabled enabled}.
+     *
+     * Enabled items can be selected.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `true`.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setEnabled(
+      /**
+       * New value for property `enabled`
+       */
+      bEnabled?: boolean
+    ): this;
+    /**
      * Sets a new value for property {@link #getIcon icon}.
      *
      * Defines the icon, which belongs to the item. This can be a URI to an image or an icon font URI.
@@ -56608,6 +57026,22 @@ declare module "sap/m/MenuItem" {
        * New value for property `icon`
        */
       sIcon?: string
+    ): this;
+    /**
+     * Sets a new value for property {@link #getKey key}.
+     *
+     * Can be used as input for subsequent actions.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setKey(
+      /**
+       * New value for property `key`
+       */
+      sKey?: string
     ): this;
     /**
      * Sets a new value for property {@link #getShortcutText shortcutText}.
@@ -56648,6 +57082,42 @@ declare module "sap/m/MenuItem" {
       bStartsSection?: boolean
     ): this;
     /**
+     * Sets a new value for property {@link #getText text}.
+     *
+     * The text to be displayed for the item.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `empty string`.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setText(
+      /**
+       * New value for property `text`
+       */
+      sText?: string
+    ): this;
+    /**
+     * Sets a new value for property {@link #getTextDirection textDirection}.
+     *
+     * Options are RTL and LTR. Alternatively, an item can inherit its text direction from its parent control.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `Inherit`.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setTextDirection(
+      /**
+       * New value for property `textDirection`
+       */
+      sTextDirection?: TextDirection | keyof typeof TextDirection
+    ): this;
+    /**
      * Sets a new value for property {@link #getVisible visible}.
      *
      * Defines whether the item should be visible on the screen. If set to `false`, a placeholder is rendered
@@ -56677,11 +57147,21 @@ declare module "sap/m/MenuItem" {
   /**
    * Describes the settings that can be provided to the MenuItem constructor.
    */
-  export interface $MenuItemSettings extends $ItemSettings {
+  export interface $MenuItemSettings extends $ControlSettings {
+    /**
+     * The text to be displayed for the item.
+     */
+    text?: string | PropertyBindingInfo;
+
     /**
      * Defines the icon, which belongs to the item. This can be a URI to an image or an icon font URI.
      */
     icon?: string | PropertyBindingInfo;
+
+    /**
+     * Enabled items can be selected.
+     */
+    enabled?: boolean | PropertyBindingInfo | `{${string}}`;
 
     /**
      * Defines whether the item should be visible on the screen. If set to `false`, a placeholder is rendered
@@ -56711,13 +57191,30 @@ declare module "sap/m/MenuItem" {
     startsSection?: boolean | PropertyBindingInfo | `{${string}}`;
 
     /**
-     * Defines the sub-items contained within this element.
+     * Options are RTL and LTR. Alternatively, an item can inherit its text direction from its parent control.
+     */
+    textDirection?:
+      | (TextDirection | keyof typeof TextDirection)
+      | PropertyBindingInfo
+      | `{${string}}`;
+
+    /**
+     * Can be used as input for subsequent actions.
+     */
+    key?: string | PropertyBindingInfo;
+
+    /**
+     * Defines the subitems contained within this element.
      */
     items?: IMenuItem[] | IMenuItem | AggregationBindingInfo | `{${string}}`;
 
     /**
      * Defines the content that is displayed at the end of a menu item. This aggregation allows for the addition
      * of custom elements, such as icons and buttons.
+     *
+     * **Note:** Application developers are responsible for ensuring that interactive `endContent` controls
+     * have the correct accessibility behaviour, including their enabled or disabled states. The Menu
+     * does not manage these aspects when the menu item state changes.
      *
      * @since 1.131
      */
@@ -56727,45 +57224,7 @@ declare module "sap/m/MenuItem" {
      * Fired after the item has been pressed.
      */
     press?: (oEvent: Event) => void;
-
-    /**
-     * Fired when a property of the item changes.
-     */
-    propertyChanged?: (oEvent: MenuItem$PropertyChangedEvent) => void;
-
-    /**
-     * Fired when aggregation of the item changes.
-     */
-    aggregationChanged?: (oEvent: MenuItem$AggregationChangedEvent) => void;
   }
-
-  /**
-   * Parameters of the MenuItem#aggregationChanged event.
-   */
-  export interface MenuItem$AggregationChangedEventParameters {
-    /**
-     * The aggregation name of the changed aggregation.
-     */
-    aggregationName?: string;
-
-    /**
-     * Which method changed the aggregation.
-     */
-    methodName?: string;
-
-    /**
-     * What parameters were used to change the aggregation.
-     */
-    methodParams?: object;
-  }
-
-  /**
-   * Event object of the MenuItem#aggregationChanged event.
-   */
-  export type MenuItem$AggregationChangedEvent = Event<
-    MenuItem$AggregationChangedEventParameters,
-    MenuItem
-  >;
 
   /**
    * Parameters of the MenuItem#press event.
@@ -56777,29 +57236,6 @@ declare module "sap/m/MenuItem" {
    */
   export type MenuItem$PressEvent = Event<
     MenuItem$PressEventParameters,
-    MenuItem
-  >;
-
-  /**
-   * Parameters of the MenuItem#propertyChanged event.
-   */
-  export interface MenuItem$PropertyChangedEventParameters {
-    /**
-     * The property name to be changed.
-     */
-    propertyKey?: string;
-
-    /**
-     * The new property value.
-     */
-    propertyValue?: any;
-  }
-
-  /**
-   * Event object of the MenuItem#propertyChanged event.
-   */
-  export type MenuItem$PropertyChangedEvent = Event<
-    MenuItem$PropertyChangedEventParameters,
     MenuItem
   >;
 }
@@ -56821,7 +57257,7 @@ declare module "sap/m/MenuItemGroup" {
   /**
    * Group item to be used inside a menu. Represents a collection of menu items that can have the same selection
    * mode (e.g. {@link sap.ui.core.ItemSelectionMode.None}, {@link sap.ui.core.ItemSelectionMode.SingleSelect},
-   * or {@link sap.ui.unified.ItemSelectionMode.MultiSelect}).
+   * or {@link sap.ui.core.ItemSelectionMode.MultiSelect}).
    *
    * @since 1.127.0
    */
@@ -56890,33 +57326,24 @@ declare module "sap/m/MenuItemGroup" {
      */
     static getMetadata(): ElementMetadata;
     /**
-     * Adds an item to `items` aggregation.
+     * Adds some item to the aggregation {@link #getItems items}.
      *
      *
-     * @returns `this` to allow method chaining
+     * @returns Reference to `this` in order to allow method chaining
      */
     addItem(
       /**
-       * Menu item to be added
+       * The item to add; if empty, nothing is inserted
        */
-      oItem: IMenuItem,
-      /**
-       * Whether to suppress the invalidation of the control
-       */
-      bSuppressInvalidate: boolean
+      oItem: IMenuItem
     ): this;
     /**
-     * Destroys all items from `items` aggregation.
+     * Destroys all the items in the aggregation {@link #getItems items}.
      *
      *
-     * @returns `this` to allow method chaining
+     * @returns Reference to `this` in order to allow method chaining
      */
-    destroyItems(
-      /**
-       * Whether to suppress the invalidation of the control
-       */
-      bSuppressInvalidate: boolean
-    ): this;
+    destroyItems(): this;
     /**
      * Gets content of aggregation {@link #getItems items}.
      *
@@ -56949,68 +57376,61 @@ declare module "sap/m/MenuItemGroup" {
       oItem: IMenuItem
     ): int;
     /**
-     * Inserts an item to the specified position in `items` aggregation.
+     * Inserts a item into the aggregation {@link #getItems items}.
      *
      *
-     * @returns `this` to allow method chaining
+     * @returns Reference to `this` in order to allow method chaining
      */
     insertItem(
       /**
-       * Menu item to be added
+       * The item to insert; if empty, nothing is inserted
        */
       oItem: IMenuItem,
       /**
-       * Index at which the item should be inserted
+       * The `0`-based index the item should be inserted at; for a negative value of `iIndex`, the item is inserted
+       * at position 0; for a value greater than the current size of the aggregation, the item is inserted at
+       * the last position
        */
-      iIndex: int,
-      /**
-       * Whether to suppress the invalidation of the control
-       */
-      bSuppressInvalidate: boolean
+      iIndex: int
     ): this;
     /**
-     * Removes all items from `items` aggregation.
+     * Removes all the controls from the aggregation {@link #getItems items}.
+     *
+     * Additionally, it unregisters them from the hosting UIArea.
      *
      *
-     * @returns array containing the removed items, or `null` if there are no items to remove
+     * @returns An array of the removed elements (might be empty)
      */
-    removeAllItems(
-      /**
-       * Whether to suppress the invalidation of the control
-       */
-      bSuppressInvalidate: boolean
-    ): any[] | null;
+    removeAllItems(): IMenuItem[];
     /**
-     * Removes an item from `items` aggregation.
+     * Removes a item from the aggregation {@link #getItems items}.
      *
      *
-     * @returns the removed object, or `null` if there are no items to remove
+     * @returns The removed item or `null`
      */
     removeItem(
       /**
-       * Menu item to be removed (as index, ID or object)
+       * The item to remove or its index or id
        */
-      vItem: int | string | IMenuItem,
-      /**
-       * Whether to suppress the invalidation of the control
-       */
-      bSuppressInvalidate: boolean
+      vItem: int | string | IMenuItem
     ): IMenuItem | null;
     /**
-     * Override of the default setter that also ensures single selection if necessary.
+     * Sets a new value for property {@link #getItemSelectionMode itemSelectionMode}.
+     *
+     * Defines the selection mode of the child items (e.g. `None`, `SingleSelect`, `MultiSelect`)
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `None`.
      *
      *
-     * @returns `this` to allow method chaining
+     * @returns Reference to `this` in order to allow method chaining
      */
     setItemSelectionMode(
       /**
-       * item selection mode to be set
+       * New value for property `itemSelectionMode`
        */
-      sSelectionMode: string,
-      /**
-       * Whether to suppress the invalidation of the control
-       */
-      bSuppressInvalidate: boolean
+      sItemSelectionMode?: ItemSelectionMode
     ): this;
   }
   /**
@@ -57651,7 +58071,7 @@ declare module "sap/m/MessageBox" {
         /**
          * The icon to be displayed.
          */
-        icon?: Icon;
+        icon?: Icon | keyof typeof Icon;
         /**
          * The title of the message box.
          */
@@ -58038,27 +58458,27 @@ declare module "sap/m/MessageBox" {
     /**
      * Shows the error icon in the message box.
      */
-    ERROR = "undefined",
+    ERROR = "ERROR",
     /**
      * Shows the information icon in the message box.
      */
-    INFORMATION = "undefined",
+    INFORMATION = "INFORMATION",
     /**
      * Shows no icon in the message box.
      */
-    NONE = "undefined",
+    NONE = "NONE",
     /**
      * Shows the question icon in the message box.
      */
-    QUESTION = "undefined",
+    QUESTION = "QUESTION",
     /**
      * Shows the success icon in the message box.
      */
-    SUCCESS = "undefined",
+    SUCCESS = "SUCCESS",
     /**
      * Shows the warning icon in the message box.
      */
-    WARNING = "undefined",
+    WARNING = "WARNING",
   }
 }
 
@@ -61424,8 +61844,8 @@ declare module "sap/m/MessageToast" {
    * sap.m.MessageToast.show("This message should appear in the message toast", {
    *     duration: 3000,                  // default
    *     width: "15em",                   // default
-   *     my: "center bottom",             // default
-   *     at: "center bottom",             // default
+   *     my: "CenterBottom",             // default
+   *     at: "CenterBottom",             // default
    *     of: window,                      // default
    *     offset: "0 0",                   // default
    *     collision: "fit fit",            // default
@@ -61445,7 +61865,8 @@ declare module "sap/m/MessageToast" {
    * 	 - You want to make sure that users read the message before they leave the page.
    * 	 - You want users to be able to copy some part of the message text. (In this case, show a success {@link sap.m.Dialog Message Dialog}.)
    *      Responsive Behavior: The message toast has the same behavior on all devices. However, you can adjust
-   *     the width of the control, for example, for use on a desktop device.
+   *     the width of the control depending on the device you're using, for example desktop. Note that the width
+   *     can be customized up to a maximum of 15rem.
    * See:
    * 	{@link fiori:https://experience.sap.com/fiori-design-web/message-toast/ Message Toast}
    *
@@ -63194,7 +63615,10 @@ declare module "sap/m/MultiInput" {
    * 	 -  Provide meaningful labels for all input fields. Do not use the placeholder as a replacement for
    *     the label.
    * 	 -  The `showValueHelp` property is overwritten and after initialization of the control, its value becomes
-   *     `truthy`.  Usage: When to use::
+   *     `truthy`.
+   * 	 -  A mix of read-only and deletable tokens isn't supported.
+   * 	 -  The read-only state of tokens should be controlled using the `editable` property of the MultiInput
+   *     control.  Usage: When to use::
    * 	 -  You need to provide the value help option to help users select or search multiple business objects.
    *
    * 	 -  The dataset to choose from is expected to increase over time (for example, to more than 200 values).
@@ -75474,7 +75898,11 @@ declare module "sap/m/p13n/Engine" {
       /**
        * The handler function to call when the event occurs
        */
-      fnStateEventHandler: (p1: Event) => void
+      fnStateEventHandler: (p1: Event) => void,
+      /**
+       * The context object to call the event handler with (value of `this` in the event handler function).
+       */
+      oListener?: object
     ): this;
     /**
      * Unregisters a registered control. By unregistering a control the control is removed from the `Engine`
@@ -75497,7 +75925,11 @@ declare module "sap/m/p13n/Engine" {
       /**
        * The handler function to detach from the event
        */
-      fnStateEventHandler: (p1: Event) => void
+      fnStateEventHandler: (p1: Event) => void,
+      /**
+       * The context object to call the event handler with (value of `this` in the event handler function).
+       */
+      oListener?: object
     ): this;
 
     register(
@@ -97487,7 +97919,9 @@ declare module "sap/m/plugins/UploadSetwithTable" {
       /**
        * New value for property `httpRequestMethod`
        */
-      sHttpRequestMethod?: UploaderHttpRequestMethod
+      sHttpRequestMethod?:
+        | UploaderHttpRequestMethod
+        | keyof typeof UploaderHttpRequestMethod
     ): this;
     /**
      * Sets a new value for property {@link #getItemValidationHandler itemValidationHandler}.
@@ -97816,7 +98250,7 @@ declare module "sap/m/plugins/UploadSetwithTable" {
      * HTTP request method chosen for file upload.
      */
     httpRequestMethod?:
-      | UploaderHttpRequestMethod
+      | (UploaderHttpRequestMethod | keyof typeof UploaderHttpRequestMethod)
       | PropertyBindingInfo
       | `{${string}}`;
 
@@ -127631,13 +128065,13 @@ declare module "sap/m/SinglePlanningCalendar" {
      */
     getEndHour(): int;
     /**
-     * Finds the start and end dates in the visible range.
+     * Returns an object containing the start and end dates in the currently visible range.
      *
      * @since 1.133
      *
-     * @returns returns an object that stores both the start and end date within the currently visible range.
+     * @returns An object containing the start and end date in the currently visible range.
      */
-    getFirstAndLastVisibleDates(): Object;
+    getFirstAndLastVisibleDates(): VisibleDates;
     /**
      * Gets current value of property {@link #getFirstDayOfWeek firstDayOfWeek}.
      *
@@ -128466,6 +128900,20 @@ declare module "sap/m/SinglePlanningCalendar" {
       sTitle?: string
     ): this;
   }
+  /**
+   * Object which contains the start and end dates in the currently visible range.
+   */
+  export type VisibleDates = {
+    /**
+     * The start date in the currently visible range.
+     */
+    oStartDate?: Date | UI5Date;
+    /**
+     * The end date in the currently visible range.
+     */
+    oEndDate?: Date | UI5Date;
+  };
+
   /**
    * Describes the settings that can be provided to the SinglePlanningCalendar constructor.
    */
@@ -131188,7 +131636,8 @@ declare module "sap/m/SlideTile" {
     /**
      * Gets current value of property {@link #getWidth width}.
      *
-     * Width of the control.
+     * Width of the control. If the tiles within the SlideTile are in ArticleMode and have a frameType of Stretch,
+     * and if the SlideTile's width exceeds 799px, the image in the tile appears on the right side
      *
      * @since 1.72
      *
@@ -131343,7 +131792,8 @@ declare module "sap/m/SlideTile" {
     /**
      * Sets a new value for property {@link #getWidth width}.
      *
-     * Width of the control.
+     * Width of the control. If the tiles within the SlideTile are in ArticleMode and have a frameType of Stretch,
+     * and if the SlideTile's width exceeds 799px, the image in the tile appears on the right side
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -131401,7 +131851,8 @@ declare module "sap/m/SlideTile" {
       | `{${string}}`;
 
     /**
-     * Width of the control.
+     * Width of the control. If the tiles within the SlideTile are in ArticleMode and have a frameType of Stretch,
+     * and if the SlideTile's width exceeds 799px, the image in the tile appears on the right side
      *
      * @since 1.72
      */
@@ -131480,8 +131931,12 @@ declare module "sap/m/SplitApp" {
    * header tags to the HTML page which are considered useful for mobile applications and allows the configuration
    * of the application's home icon via the `homeIcon` property.
    *
-   * Usage: SplitApp should take the full width of the page and be used as the root of the application, not
-   * as child of another container.
+   * Usage:
+   * 	 - Use SplitApp as the root control of your application. It should not be nested inside or alongside
+   *     other controls.
+   * 	 - SplitApp requires its parent elements (including `body` and `html`) to have a height set to 100%
+   *     for proper layout. If this is not set, `SplitApp` will attempt to set the height itself. SplitApp
+   *     requires 100% of the page width for proper layout.
    */
   export default class SplitApp extends SplitContainer {
     /**
@@ -142093,6 +142548,240 @@ declare module "sap/m/table/columnmenu/QuickGroupItem" {
   }
 }
 
+declare module "sap/m/table/columnmenu/QuickResize" {
+  import {
+    default as QuickActionBase,
+    $QuickActionBaseSettings,
+  } from "sap/m/table/columnmenu/QuickActionBase";
+
+  import ElementMetadata from "sap/ui/core/ElementMetadata";
+
+  import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
+
+  import Event from "sap/ui/base/Event";
+
+  /**
+   * The `QuickResize` class is used for quick resizing of columns via the `sap.m.table.columnmenu.Menu`.
+   * It can be used to specify quick actions for accessible column resizing.
+   *
+   * @since 1.137
+   */
+  export default class QuickResize extends QuickActionBase {
+    /**
+     * Constructor for a new `QuickResize`.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor(
+      /**
+       * Initial settings for the new `QuickResize`
+       */
+      mSettings?: $QuickResizeSettings
+    );
+    /**
+     * Constructor for a new `QuickResize`.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor(
+      /**
+       * ID for the new `QuickResize`, generated automatically if no ID is given
+       */
+      sId?: string,
+      /**
+       * Initial settings for the new `QuickResize`
+       */
+      mSettings?: $QuickResizeSettings
+    );
+
+    /**
+     * Creates a new subclass of class sap.m.table.columnmenu.QuickResize with name `sClassName` and enriches
+     * it with the information contained in `oClassInfo`.
+     *
+     * `oClassInfo` might contain the same kind of information as described in {@link sap.m.table.columnmenu.QuickActionBase.extend}.
+     *
+     *
+     * @returns Created class / constructor function
+     */
+    static extend<T extends Record<string, unknown>>(
+      /**
+       * Name of the class being created
+       */
+      sClassName: string,
+      /**
+       * Object literal with information about the class
+       */
+      oClassInfo?: sap.ClassInfo<T, QuickResize>,
+      /**
+       * Constructor function for the metadata object; if not given, it defaults to the metadata implementation
+       * used by this class
+       */
+      FNMetaImpl?: Function
+    ): Function;
+    /**
+     * Returns a metadata object for class sap.m.table.columnmenu.QuickResize.
+     *
+     *
+     * @returns Metadata object describing this class
+     */
+    static getMetadata(): ElementMetadata;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:change change} event of this `sap.m.table.columnmenu.QuickResize`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.table.columnmenu.QuickResize` itself.
+     *
+     * Fires the change event.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachChange(
+      /**
+       * An application-specific payload object that will be passed to the event handler along with the event
+       * object when firing the event
+       */
+      oData: object,
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: QuickResize$ChangeEvent) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.table.columnmenu.QuickResize`
+       * itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Attaches event handler `fnFunction` to the {@link #event:change change} event of this `sap.m.table.columnmenu.QuickResize`.
+     *
+     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
+     * otherwise it will be bound to this `sap.m.table.columnmenu.QuickResize` itself.
+     *
+     * Fires the change event.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    attachChange(
+      /**
+       * The function to be called when the event occurs
+       */
+      fnFunction: (p1: QuickResize$ChangeEvent) => void,
+      /**
+       * Context object to call the event handler with. Defaults to this `sap.m.table.columnmenu.QuickResize`
+       * itself
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Detaches event handler `fnFunction` from the {@link #event:change change} event of this `sap.m.table.columnmenu.QuickResize`.
+     *
+     * The passed function and listener object must match the ones used for event registration.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    detachChange(
+      /**
+       * The function to be called, when the event occurs
+       */
+      fnFunction: (p1: QuickResize$ChangeEvent) => void,
+      /**
+       * Context object on which the given function had to be called
+       */
+      oListener?: object
+    ): this;
+    /**
+     * Fires event {@link #event:change change} to attached listeners.
+     *
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    fireChange(
+      /**
+       * Parameters to pass along with the event
+       */
+      mParameters?: QuickResize$ChangeEventParameters
+    ): this;
+    /**
+     * Gets current value of property {@link #getWidth width}.
+     *
+     * The width of the column.
+     *
+     * **Note**: This property is used to set the initial value of the input control. The `QuickResize` doesn't
+     * have a built-in mechanism to automatically determine the value from the actual column width.
+     *
+     * Default value is `200`.
+     *
+     *
+     * @returns Value of property `width`
+     */
+    getWidth(): int;
+    /**
+     * Sets a new value for property {@link #getWidth width}.
+     *
+     * The width of the column.
+     *
+     * **Note**: This property is used to set the initial value of the input control. The `QuickResize` doesn't
+     * have a built-in mechanism to automatically determine the value from the actual column width.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `200`.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setWidth(
+      /**
+       * New value for property `width`
+       */
+      iWidth?: int
+    ): this;
+  }
+  /**
+   * Describes the settings that can be provided to the QuickResize constructor.
+   */
+  export interface $QuickResizeSettings extends $QuickActionBaseSettings {
+    /**
+     * The width of the column.
+     *
+     * **Note**: This property is used to set the initial value of the input control. The `QuickResize` doesn't
+     * have a built-in mechanism to automatically determine the value from the actual column width.
+     */
+    width?: int | PropertyBindingInfo | `{${string}}`;
+
+    /**
+     * Fires the change event.
+     */
+    change?: (oEvent: QuickResize$ChangeEvent) => void;
+  }
+
+  /**
+   * Parameters of the QuickResize#change event.
+   */
+  export interface QuickResize$ChangeEventParameters {
+    /**
+     * The new width.
+     */
+    width?: int;
+  }
+
+  /**
+   * Event object of the QuickResize#change event.
+   */
+  export type QuickResize$ChangeEvent = Event<
+    QuickResize$ChangeEventParameters,
+    QuickResize
+  >;
+}
+
 declare module "sap/m/table/columnmenu/QuickSort" {
   import {
     default as QuickActionBase,
@@ -148121,7 +148810,7 @@ declare module "sap/m/TileContent" {
      * Gets current value of property {@link #getPriority priority}.
      *
      * Adds a priority badge before the content. Works only in Generic Tiles in ActionMode or Article Mode containing
-     * NewsContent.
+     * FrameType Stretch.
      *
      * Default value is `None`.
      *
@@ -148134,7 +148823,7 @@ declare module "sap/m/TileContent" {
      * Gets current value of property {@link #getPriorityText priorityText}.
      *
      * Sets the Text inside the Priority badge in Generic Tile. Works only in Generic Tiles in ActionMode or
-     * Article Mode containing NewsContent.
+     * Article Mode containing FrameType Stretch.
      *
      * @since 1.103
      *
@@ -148423,7 +149112,7 @@ declare module "sap/m/TileContent" {
 
     /**
      * Adds a priority badge before the content. Works only in Generic Tiles in ActionMode or Article Mode containing
-     * NewsContent.
+     * FrameType Stretch.
      *
      * @since 1.96
      */
@@ -148434,7 +149123,7 @@ declare module "sap/m/TileContent" {
 
     /**
      * Sets the Text inside the Priority badge in Generic Tile. Works only in Generic Tiles in ActionMode or
-     * Article Mode containing NewsContent.
+     * Article Mode containing FrameType Stretch.
      *
      * @since 1.103
      */
@@ -156296,7 +156985,9 @@ declare module "sap/m/upload/Uploader" {
       /**
        * New value for property `httpRequestMethod`
        */
-      sHttpRequestMethod?: UploaderHttpRequestMethod
+      sHttpRequestMethod?:
+        | UploaderHttpRequestMethod
+        | keyof typeof UploaderHttpRequestMethod
     ): this;
     /**
      * Sets a new value for property {@link #getUploadUrl uploadUrl}.
@@ -156379,7 +157070,7 @@ declare module "sap/m/upload/Uploader" {
      * @since 1.90
      */
     httpRequestMethod?:
-      | UploaderHttpRequestMethod
+      | (UploaderHttpRequestMethod | keyof typeof UploaderHttpRequestMethod)
       | PropertyBindingInfo
       | `{${string}}`;
 
@@ -156523,11 +157214,11 @@ declare module "sap/m/upload/UploaderHttpRequestMethod" {
     /**
      * HTTP request POST method.
      */
-    Post = "POST",
+    Post = "Post",
     /**
      * HTTP request PUT method.
      */
-    Put = "PUT",
+    Put = "Put",
   }
   export default UploaderHttpRequestMethod;
 }
@@ -157031,7 +157722,9 @@ declare module "sap/m/upload/UploaderTableItem" {
       /**
        * New value for property `httpRequestMethod`
        */
-      sHttpRequestMethod?: UploaderHttpRequestMethod
+      sHttpRequestMethod?:
+        | UploaderHttpRequestMethod
+        | keyof typeof UploaderHttpRequestMethod
     ): this;
     /**
      * Sets a new value for property {@link #getUploadUrl uploadUrl}.
@@ -157109,7 +157802,7 @@ declare module "sap/m/upload/UploaderTableItem" {
      * HTTP request method chosen for file upload.
      */
     httpRequestMethod?:
-      | UploaderHttpRequestMethod
+      | (UploaderHttpRequestMethod | keyof typeof UploaderHttpRequestMethod)
       | PropertyBindingInfo
       | `{${string}}`;
 
@@ -160635,7 +161328,9 @@ declare module "sap/m/upload/UploadSet" {
       /**
        * New value for property `httpRequestMethod`
        */
-      sHttpRequestMethod?: UploaderHttpRequestMethod
+      sHttpRequestMethod?:
+        | UploaderHttpRequestMethod
+        | keyof typeof UploaderHttpRequestMethod
     ): this;
     /**
      * Sets the aggregated {@link #getIllustratedMessage illustratedMessage}.
@@ -161116,7 +161811,7 @@ declare module "sap/m/upload/UploadSet" {
      * @since 1.90
      */
     httpRequestMethod?:
-      | UploaderHttpRequestMethod
+      | (UploaderHttpRequestMethod | keyof typeof UploaderHttpRequestMethod)
       | PropertyBindingInfo
       | `{${string}}`;
 
@@ -167121,7 +167816,7 @@ declare module "sap/m/VariantItem" {
       /**
        * New value for property `sharing`
        */
-      sSharing?: SharingMode
+      sSharing?: SharingMode | keyof typeof SharingMode
     ): this;
     /**
      * Sets a new value for property {@link #getTitle title}.
@@ -167170,7 +167865,10 @@ declare module "sap/m/VariantItem" {
     /**
      * Contains the information is the item is public or private.
      */
-    sharing?: SharingMode | PropertyBindingInfo | `{${string}}`;
+    sharing?:
+      | (SharingMode | keyof typeof SharingMode)
+      | PropertyBindingInfo
+      | `{${string}}`;
 
     /**
      * Indicates if the item is removable.
@@ -172214,6 +172912,10 @@ declare namespace sap {
 
     "sap/m/ListBase": undefined;
 
+    "sap/m/ListItemAction": undefined;
+
+    "sap/m/ListItemActionBase": undefined;
+
     "sap/m/ListItemBase": undefined;
 
     "sap/m/MaskInput": undefined;
@@ -172325,6 +173027,8 @@ declare namespace sap {
     "sap/m/p13n/SortController": undefined;
 
     "sap/m/p13n/SortPanel": undefined;
+
+    "sap/m/p13n/util/diff": undefined;
 
     "sap/m/P13nColumnsItem": undefined;
 
@@ -172585,6 +173289,8 @@ declare namespace sap {
     "sap/m/table/columnmenu/QuickGroup": undefined;
 
     "sap/m/table/columnmenu/QuickGroupItem": undefined;
+
+    "sap/m/table/columnmenu/QuickResize": undefined;
 
     "sap/m/table/columnmenu/QuickSort": undefined;
 

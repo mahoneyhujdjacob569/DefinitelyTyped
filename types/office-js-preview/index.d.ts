@@ -114731,7 +114731,7 @@ declare namespace Word {
         toJSON(): Word.Interfaces.RevisionsFilterData;
     }
     /**
-     * Represents a single item in a {@link Word.RepeatingSectionControlControl}.
+     * Represents a single item in a {@link Word.RepeatingSectionContentControl}.
      *
      * @remarks
      * [Api set: WordApi BETA (PREVIEW ONLY)]
@@ -157240,7 +157240,7 @@ declare namespace Word {
             view?: boolean;
         }
         /**
-         * Represents a single item in a {@link Word.RepeatingSectionControlControl}.
+         * Represents a single item in a {@link Word.RepeatingSectionContentControl}.
          *
          * @remarks
          * [Api set: WordApi BETA (PREVIEW ONLY)]

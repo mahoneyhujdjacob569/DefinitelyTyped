@@ -7275,7 +7275,7 @@ declare namespace Office {
          *
          * @remarks
          *
-         * **Important**: The `fluentThemeData` property is only supported on Win32.
+         * **Important**: The `fluentThemeData` property is only supported on the Excel, PowerPoint, and Word desktop clients for Windows.
          */
         fluentThemeData?: object;
     }

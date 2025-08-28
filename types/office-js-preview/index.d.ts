@@ -172302,8 +172302,7 @@ declare namespace PowerPoint {
      * Represents the properties for a table cell border.
      *
      * @remarks
-     * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-     * @beta
+     * [Api set: PowerPointApi 1.9]
      */
     class Border extends OfficeExtension.ClientObject {
         /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
@@ -172312,32 +172311,28 @@ declare namespace PowerPoint {
          * Represents the line color in the hexadecimal format #RRGGBB (e.g., "FFA500") or as a named HTML color value (e.g., "orange").
          *
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         color: string | undefined;
         /**
          * Represents the dash style of the line.
          *
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         dashStyle: PowerPoint.ShapeLineDashStyle | "Dash" | "DashDot" | "DashDotDot" | "LongDash" | "LongDashDot" | "RoundDot" | "Solid" | "SquareDot" | "LongDashDotDot" | "SystemDash" | "SystemDot" | "SystemDashDot" | undefined;
         /**
          * Specifies the transparency percentage of the line as a value from 0.0 (opaque) through 1.0 (clear).
          *
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         transparency: number | undefined;
         /**
          * Represents the weight of the line, in points.
          *
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         weight: number | undefined;
         /**
@@ -172371,8 +172366,7 @@ declare namespace PowerPoint {
      * Represents the borders for a table cell.
      *
      * @remarks
-     * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-     * @beta
+     * [Api set: PowerPointApi 1.9]
      */
     class Borders extends OfficeExtension.ClientObject {
         /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
@@ -172381,48 +172375,42 @@ declare namespace PowerPoint {
          * Gets the bottom border.
          *
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         readonly bottom: PowerPoint.Border;
         /**
          * Gets the diagonal border (top-left to bottom-right).
          *
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         readonly diagonalDown: PowerPoint.Border;
         /**
          * Gets the diagonal border (bottom-left to top-right).
          *
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         readonly diagonalUp: PowerPoint.Border;
         /**
          * Gets the left border.
          *
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         readonly left: PowerPoint.Border;
         /**
          * Gets the right border.
          *
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         readonly right: PowerPoint.Border;
         /**
          * Gets the top border.
          *
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         readonly top: PowerPoint.Border;
         /**
@@ -172456,8 +172444,7 @@ declare namespace PowerPoint {
      * Represents the margins of a table cell.
      *
      * @remarks
-     * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-     * @beta
+     * [Api set: PowerPointApi 1.9]
      */
     class Margins extends OfficeExtension.ClientObject {
         /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
@@ -172466,32 +172453,28 @@ declare namespace PowerPoint {
          * Specifies the bottom margin in points.
          *
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         bottom: number | undefined;
         /**
          * Specifies the left margin in points.
          *
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         left: number | undefined;
         /**
          * Specifies the right margin in points.
          *
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         right: number | undefined;
         /**
          * Specifies the top margin in points.
          *
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         top: number | undefined;
         /**
@@ -173148,32 +173131,28 @@ declare namespace PowerPoint {
          * Gets the collection of borders for the table cell.
          *
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         readonly borders: PowerPoint.Borders;
         /**
          * Gets the fill color of the table cell.
          *
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         readonly fill: PowerPoint.ShapeFill;
         /**
          * Gets the font of the table cell.
          *
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         readonly font: PowerPoint.ShapeFont;
         /**
          * Gets the set of margins in the table cell.
          *
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         readonly margins: PowerPoint.Margins;
         /**
@@ -173195,16 +173174,14 @@ declare namespace PowerPoint {
          * Specifies the horizontal alignment of the text in the table cell. Returns `null` if the cell text contains different alignments.
          *
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         horizontalAlignment: PowerPoint.ParagraphHorizontalAlignment | "Left" | "Center" | "Right" | "Justify" | "JustifyLow" | "Distributed" | "ThaiDistributed" | null;
         /**
          * Specifies the indent level of the text in the table cell. Returns `null` if the cell text contains different indent levels.
          *
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         indentLevel: number | null;
         /**
@@ -173234,16 +173211,14 @@ declare namespace PowerPoint {
                     Each `TextRun` object represents a sequence of one or more characters that share the same font attributes.
          *
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         textRuns: PowerPoint.TextRun[];
         /**
          * Specifies the vertical alignment of the text in the table cell.
          *
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         verticalAlignment: PowerPoint.TextVerticalAlignment | "Top" | "Middle" | "Bottom" | "TopCentered" | "MiddleCentered" | "BottomCentered";
         /**
@@ -173253,8 +173228,7 @@ declare namespace PowerPoint {
                     a merged area.
          *
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          *
          * @param rowCount The number of rows the cell will span across. Must be greater than 0.
          * @param columnCount The number of columns the cell will span across. Must be greater than 0.
@@ -173264,8 +173238,7 @@ declare namespace PowerPoint {
          * Splits the cell into the specified number of rows and columns.
          *
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          *
          * @param rowCount The number of rows to split into. Must be greater than 0.
          * @param columnCount The number of columns to split into. Must be greater than 0.
@@ -173356,8 +173329,7 @@ declare namespace PowerPoint {
      * Represents a column in a table.
      *
      * @remarks
-     * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-     * @beta
+     * [Api set: PowerPointApi 1.9]
      */
     class TableColumn extends OfficeExtension.ClientObject {
         /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
@@ -173366,24 +173338,21 @@ declare namespace PowerPoint {
          * Returns the index number of the column within the column collection of the table. Zero-indexed.
          *
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         readonly columnIndex: number;
         /**
          * Retrieves the width of the column in points. If the set column width is less than the minimum width, the column width will be increased to the minimum width.
          *
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         width: number;
         /**
          * Deletes the column.
          *
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         delete(): void;
         /**
@@ -173635,8 +173604,7 @@ declare namespace PowerPoint {
      * Represents a collection of table columns.
      *
      * @remarks
-     * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-     * @beta
+     * [Api set: PowerPointApi 1.9]
      */
     class TableColumnCollection extends OfficeExtension.ClientObject {
         /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
@@ -173647,8 +173615,7 @@ declare namespace PowerPoint {
          * Adds one or more columns to the table.
          *
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          *
          * @param index Optional. Specifies the zero-based index where the new columns are added. Existing columns starting at the index location are shifted right. If the index value is undefined, null, -1, or greater than the number of columns in the table, the new columns are added at the end of the table.
          * @param count Optional. The number of columns to add. If the value is undefined or 0, only one column is added.
@@ -173659,8 +173626,7 @@ declare namespace PowerPoint {
          * Deletes the specified columns from the collection.
          *
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          *
          * @param columns An array of `TableColumn` objects representing the columns to be deleted.
          */
@@ -173669,8 +173635,7 @@ declare namespace PowerPoint {
          * Gets the number of columns in the collection.
          *
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          * @returns The number of columns in the collection.
          */
         getCount(): OfficeExtension.ClientResult<number>;
@@ -173678,8 +173643,7 @@ declare namespace PowerPoint {
          * Gets the column using its zero-based index in the collection.
          *
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          *
          * @param index Index value of the column to be retrieved, as a zero-based index.
          * @returns The column object.
@@ -173713,32 +173677,28 @@ declare namespace PowerPoint {
      * Represents the available options when clearing a table.
      *
      * @remarks
-     * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-     * @beta
+     * [Api set: PowerPointApi 1.9]
      */
     interface TableClearOptions {
         /**
          * Specifies if both values and formatting of the table should be cleared.
          *
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         all?: boolean;
         /**
          * Specifies if the formatting of the table should be cleared.
          *
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         format?: boolean;
         /**
          * Specifies if the values of the table should be cleared.
          *
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         text?: boolean;
     }
@@ -173746,8 +173706,7 @@ declare namespace PowerPoint {
      * Represents a row in a table.
      *
      * @remarks
-     * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-     * @beta
+     * [Api set: PowerPointApi 1.9]
      */
     class TableRow extends OfficeExtension.ClientObject {
         /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
@@ -173756,32 +173715,28 @@ declare namespace PowerPoint {
          * Retrieves the current height of the row in points.
          *
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         readonly currentHeight: number;
         /**
          * Specifies the height of the row in points. If the set row height is less than the minimum height, the row height will be increased to the minimum height.
          *
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         height: number;
         /**
          * Returns the index number of the row within the rows collection of the table. Zero-indexed.
          *
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         readonly rowIndex: number;
         /**
          * Deletes the row.
          *
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         delete(): void;
         /**
@@ -173815,8 +173770,7 @@ declare namespace PowerPoint {
      * Represents a collection of table rows.
      *
      * @remarks
-     * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-     * @beta
+     * [Api set: PowerPointApi 1.9]
      */
     class TableRowCollection extends OfficeExtension.ClientObject {
         /** The request context associated with the object. This connects the add-in's process to the Office host application's process. */
@@ -173827,8 +173781,7 @@ declare namespace PowerPoint {
          * Adds one or more rows to the table.
          *
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          *
          * @param index Optional. Specifies the zero-based index where the new rows are added. Existing rows starting at the index location are shifted down. If the index value is undefined, null, -1, or greater than the number of rows in the table, the new rows are added at the end of the table.
          * @param count Optional. The number of rows to add. If the value is undefined or 0, only one row is added.
@@ -173839,8 +173792,7 @@ declare namespace PowerPoint {
          * Deletes the specified rows from the collection.
          *
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          *
          * @param rows An array of `TableRow` objects representing the rows to be deleted.
          */
@@ -173849,8 +173801,7 @@ declare namespace PowerPoint {
          * Gets the number of rows in the collection.
          *
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          * @returns The number of rows in the collection.
          */
         getCount(): OfficeExtension.ClientResult<number>;
@@ -173858,8 +173809,7 @@ declare namespace PowerPoint {
          * Gets the row using its zero-based index in the collection.
          *
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          *
          * @param index Index value of the row to be retrieved, as a zero-based index.
          * @returns The row object.
@@ -173893,526 +173843,451 @@ declare namespace PowerPoint {
      * Represents the available built-in table styles.
      *
      * @remarks
-     * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-     * @beta
+     * [Api set: PowerPointApi 1.9]
      */
     enum TableStyle {
         /**
          * Specifies the style "No style, No grid" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         noStyleNoGrid = "NoStyleNoGrid",
         /**
          * Specifies the style "Themed style 1 - Accent 1" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         themedStyle1Accent1 = "ThemedStyle1Accent1",
         /**
          * Specifies the style "Themed style 1 - Accent 2" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         themedStyle1Accent2 = "ThemedStyle1Accent2",
         /**
          * Specifies the style "Themed style 1 - Accent 3" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         themedStyle1Accent3 = "ThemedStyle1Accent3",
         /**
          * Specifies the style "Themed style 1 - Accent 4" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         themedStyle1Accent4 = "ThemedStyle1Accent4",
         /**
          * Specifies the style "Themed style 1 - Accent 5" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         themedStyle1Accent5 = "ThemedStyle1Accent5",
         /**
          * Specifies the style "Themed style 1 - Accent 6" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         themedStyle1Accent6 = "ThemedStyle1Accent6",
         /**
          * Specifies the style "No style, Table grid" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         noStyleTableGrid = "NoStyleTableGrid",
         /**
          * Specifies the style "Themed style 2 - Accent 1" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         themedStyle2Accent1 = "ThemedStyle2Accent1",
         /**
          * Specifies the style "Themed style 2 - Accent 2" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         themedStyle2Accent2 = "ThemedStyle2Accent2",
         /**
          * Specifies the style "Themed style 2 - Accent 3" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         themedStyle2Accent3 = "ThemedStyle2Accent3",
         /**
          * Specifies the style "Themed style 2 - Accent 4" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         themedStyle2Accent4 = "ThemedStyle2Accent4",
         /**
          * Specifies the style "Themed style 2 - Accent 5" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         themedStyle2Accent5 = "ThemedStyle2Accent5",
         /**
          * Specifies the style "Themed style 2 - Accent 6" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         themedStyle2Accent6 = "ThemedStyle2Accent6",
         /**
          * Specifies the style "Light Style 1" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         lightStyle1 = "LightStyle1",
         /**
          * Specifies the style "Light style 1 - Accent 1" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         lightStyle1Accent1 = "LightStyle1Accent1",
         /**
          * Specifies the style "Light style 1 - Accent 2" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         lightStyle1Accent2 = "LightStyle1Accent2",
         /**
          * Specifies the style "Light style 1 - Accent 3" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         lightStyle1Accent3 = "LightStyle1Accent3",
         /**
          * Specifies the style "Light style 1 - Accent 4" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         lightStyle1Accent4 = "LightStyle1Accent4",
         /**
          * Specifies the style "Light style 1 - Accent 5" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         lightStyle1Accent5 = "LightStyle1Accent5",
         /**
          * Specifies the style "Light style 1 - Accent 6" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         lightStyle1Accent6 = "LightStyle1Accent6",
         /**
          * Specifies the style "Light Style 2" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         lightStyle2 = "LightStyle2",
         /**
          * Specifies the style "Light style 2 - Accent 1" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         lightStyle2Accent1 = "LightStyle2Accent1",
         /**
          * Specifies the style "Light style 2 - Accent 2" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         lightStyle2Accent2 = "LightStyle2Accent2",
         /**
          * Specifies the style "Light style 2 - Accent 3" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         lightStyle2Accent3 = "LightStyle2Accent3",
         /**
          * Specifies the style "Light style 2 - Accent 4" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         lightStyle2Accent4 = "LightStyle2Accent4",
         /**
          * Specifies the style "Light style 2 - Accent 5" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         lightStyle2Accent5 = "LightStyle2Accent5",
         /**
          * Specifies the style "Light style 2 - Accent 6" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         lightStyle2Accent6 = "LightStyle2Accent6",
         /**
          * Specifies the style "Light Style 3" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         lightStyle3 = "LightStyle3",
         /**
          * Specifies the style "Light style 3 - Accent 1" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         lightStyle3Accent1 = "LightStyle3Accent1",
         /**
          * Specifies the style "Light style 3 - Accent 2" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         lightStyle3Accent2 = "LightStyle3Accent2",
         /**
          * Specifies the style "Light style 3 - Accent 3" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         lightStyle3Accent3 = "LightStyle3Accent3",
         /**
          * Specifies the style "Light style 3 - Accent 4" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         lightStyle3Accent4 = "LightStyle3Accent4",
         /**
          * Specifies the style "Light style 3 - Accent 5" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         lightStyle3Accent5 = "LightStyle3Accent5",
         /**
          * Specifies the style "Light style 3 - Accent 6" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         lightStyle3Accent6 = "LightStyle3Accent6",
         /**
          * Specifies the style "Medium Style 1" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         mediumStyle1 = "MediumStyle1",
         /**
          * Specifies the style "Medium style 1 - Accent 1" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         mediumStyle1Accent1 = "MediumStyle1Accent1",
         /**
          * Specifies the style "Medium style 1 - Accent 2" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         mediumStyle1Accent2 = "MediumStyle1Accent2",
         /**
          * Specifies the style "Medium style 1 - Accent 3" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         mediumStyle1Accent3 = "MediumStyle1Accent3",
         /**
          * Specifies the style "Medium style 1 - Accent 4" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         mediumStyle1Accent4 = "MediumStyle1Accent4",
         /**
          * Specifies the style "Medium style 1 - Accent 5" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         mediumStyle1Accent5 = "MediumStyle1Accent5",
         /**
          * Specifies the style "Medium style 1 - Accent 6" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         mediumStyle1Accent6 = "MediumStyle1Accent6",
         /**
          * Specifies the style "Medium Style 2" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         mediumStyle2 = "MediumStyle2",
         /**
          * Specifies the style "Medium style 2 - Accent 1" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         mediumStyle2Accent1 = "MediumStyle2Accent1",
         /**
          * Specifies the style "Medium style 2 - Accent 2" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         mediumStyle2Accent2 = "MediumStyle2Accent2",
         /**
          * Specifies the style "Medium style 2 - Accent 3" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         mediumStyle2Accent3 = "MediumStyle2Accent3",
         /**
          * Specifies the style "Medium style 2 - Accent 4" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         mediumStyle2Accent4 = "MediumStyle2Accent4",
         /**
          * Specifies the style "Medium style 2 - Accent 5" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         mediumStyle2Accent5 = "MediumStyle2Accent5",
         /**
          * Specifies the style "Medium style 2 - Accent 6" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         mediumStyle2Accent6 = "MediumStyle2Accent6",
         /**
          * Specifies the style "Medium Style 3" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         mediumStyle3 = "MediumStyle3",
         /**
          * Specifies the style "Medium style 3 - Accent 1" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         mediumStyle3Accent1 = "MediumStyle3Accent1",
         /**
          * Specifies the style "Medium style 3 - Accent 2" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         mediumStyle3Accent2 = "MediumStyle3Accent2",
         /**
          * Specifies the style "Medium style 3 - Accent 3" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         mediumStyle3Accent3 = "MediumStyle3Accent3",
         /**
          * Specifies the style "Medium style 3 - Accent 4" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         mediumStyle3Accent4 = "MediumStyle3Accent4",
         /**
          * Specifies the style "Medium style 3 - Accent 5" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         mediumStyle3Accent5 = "MediumStyle3Accent5",
         /**
          * Specifies the style "Medium style 3 - Accent 6" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         mediumStyle3Accent6 = "MediumStyle3Accent6",
         /**
          * Specifies the style "Medium Style 4" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         mediumStyle4 = "MediumStyle4",
         /**
          * Specifies the style "Medium style 4 - Accent 1" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         mediumStyle4Accent1 = "MediumStyle4Accent1",
         /**
          * Specifies the style "Medium style 4 - Accent 2" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         mediumStyle4Accent2 = "MediumStyle4Accent2",
         /**
          * Specifies the style "Medium style 4 - Accent 3" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         mediumStyle4Accent3 = "MediumStyle4Accent3",
         /**
          * Specifies the style "Medium style 4 - Accent 4" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         mediumStyle4Accent4 = "MediumStyle4Accent4",
         /**
          * Specifies the style "Medium style 4 - Accent 5" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         mediumStyle4Accent5 = "MediumStyle4Accent5",
         /**
          * Specifies the style "Medium style 4 - Accent 6" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         mediumStyle4Accent6 = "MediumStyle4Accent6",
         /**
          * Specifies the style "Dark Style 1" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         darkStyle1 = "DarkStyle1",
         /**
          * Specifies the style "Dark style 1 - Accent 1" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         darkStyle1Accent1 = "DarkStyle1Accent1",
         /**
          * Specifies the style "Dark style 1 - Accent 2" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         darkStyle1Accent2 = "DarkStyle1Accent2",
         /**
          * Specifies the style "Dark style 1 - Accent 3" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         darkStyle1Accent3 = "DarkStyle1Accent3",
         /**
          * Specifies the style "Dark style 1 - Accent 4" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         darkStyle1Accent4 = "DarkStyle1Accent4",
         /**
          * Specifies the style "Dark style 1 - Accent 5" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         darkStyle1Accent5 = "DarkStyle1Accent5",
         /**
          * Specifies the style "Dark style 1 - Accent 6" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         darkStyle1Accent6 = "DarkStyle1Accent6",
         /**
          * Specifies the style "Dark Style 2" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         darkStyle2 = "DarkStyle2",
         /**
          * Specifies the style "Dark style 2 - Accent 1/Accent 2" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         darkStyle2Accent1 = "DarkStyle2Accent1",
         /**
          * Specifies the style "Dark style 2 - Accent 3/Accent 4" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         darkStyle2Accent2 = "DarkStyle2Accent2",
         /**
          * Specifies the style "Dark style 2 - Accent 5/Accent 6" in UI.
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         darkStyle2Accent3 = "DarkStyle2Accent3",
     }
@@ -174522,16 +174397,14 @@ declare namespace PowerPoint {
          * Gets the collection of columns in the table.
          *
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         readonly columns: PowerPoint.TableColumnCollection;
         /**
          * Gets the collection of rows in the table.
          *
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         readonly rows: PowerPoint.TableRowCollection;
         /**
@@ -174567,8 +174440,7 @@ declare namespace PowerPoint {
          * Clears table values and formatting.
          *
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          *
          * @param options Provides options for clearing the table.
          */
@@ -174603,8 +174475,7 @@ declare namespace PowerPoint {
          * Creates a merged area starting at the cell specified by rowIndex and columnIndex. The merged area spans across a specified number of rows and columns.
          *
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          *
          * @param rowIndex The zero-based row index of the cell to start the merged area.
          * @param columnIndex The zero-based column index of the cell to start the merged area.
@@ -174782,8 +174653,7 @@ declare namespace PowerPoint {
          * Specifies value that represents the table style.
          *
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         style?: PowerPoint.TableStyle | "NoStyleNoGrid" | "ThemedStyle1Accent1" | "ThemedStyle1Accent2" | "ThemedStyle1Accent3" | "ThemedStyle1Accent4" | "ThemedStyle1Accent5" | "ThemedStyle1Accent6" | "NoStyleTableGrid" | "ThemedStyle2Accent1" | "ThemedStyle2Accent2" | "ThemedStyle2Accent3" | "ThemedStyle2Accent4" | "ThemedStyle2Accent5" | "ThemedStyle2Accent6" | "LightStyle1" | "LightStyle1Accent1" | "LightStyle1Accent2" | "LightStyle1Accent3" | "LightStyle1Accent4" | "LightStyle1Accent5" | "LightStyle1Accent6" | "LightStyle2" | "LightStyle2Accent1" | "LightStyle2Accent2" | "LightStyle2Accent3" | "LightStyle2Accent4" | "LightStyle2Accent5" | "LightStyle2Accent6" | "LightStyle3" | "LightStyle3Accent1" | "LightStyle3Accent2" | "LightStyle3Accent3" | "LightStyle3Accent4" | "LightStyle3Accent5" | "LightStyle3Accent6" | "MediumStyle1" | "MediumStyle1Accent1" | "MediumStyle1Accent2" | "MediumStyle1Accent3" | "MediumStyle1Accent4" | "MediumStyle1Accent5" | "MediumStyle1Accent6" | "MediumStyle2" | "MediumStyle2Accent1" | "MediumStyle2Accent2" | "MediumStyle2Accent3" | "MediumStyle2Accent4" | "MediumStyle2Accent5" | "MediumStyle2Accent6" | "MediumStyle3" | "MediumStyle3Accent1" | "MediumStyle3Accent2" | "MediumStyle3Accent3" | "MediumStyle3Accent4" | "MediumStyle3Accent5" | "MediumStyle3Accent6" | "MediumStyle4" | "MediumStyle4Accent1" | "MediumStyle4Accent2" | "MediumStyle4Accent3" | "MediumStyle4Accent4" | "MediumStyle4Accent5" | "MediumStyle4Accent6" | "DarkStyle1" | "DarkStyle1Accent1" | "DarkStyle1Accent2" | "DarkStyle1Accent3" | "DarkStyle1Accent4" | "DarkStyle1Accent5" | "DarkStyle1Accent6" | "DarkStyle2" | "DarkStyle2Accent1" | "DarkStyle2Accent2" | "DarkStyle2Accent3";
         /**
@@ -179281,32 +179151,28 @@ declare namespace PowerPoint {
              * Represents the line color in the hexadecimal format #RRGGBB (e.g., "FFA500") or as a named HTML color value (e.g., "orange").
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             color?: string | undefined;
             /**
              * Represents the dash style of the line.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             dashStyle?: PowerPoint.ShapeLineDashStyle | "Dash" | "DashDot" | "DashDotDot" | "LongDash" | "LongDashDot" | "RoundDot" | "Solid" | "SquareDot" | "LongDashDotDot" | "SystemDash" | "SystemDot" | "SystemDashDot" | undefined;
             /**
              * Specifies the transparency percentage of the line as a value from 0.0 (opaque) through 1.0 (clear).
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             transparency?: number | undefined;
             /**
              * Represents the weight of the line, in points.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             weight?: number | undefined;
         }
@@ -179316,32 +179182,28 @@ declare namespace PowerPoint {
              * Specifies the bottom margin in points.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             bottom?: number | undefined;
             /**
              * Specifies the left margin in points.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             left?: number | undefined;
             /**
              * Specifies the right margin in points.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             right?: number | undefined;
             /**
              * Specifies the top margin in points.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             top?: number | undefined;
         }
@@ -179503,16 +179365,14 @@ declare namespace PowerPoint {
              * Specifies the horizontal alignment of the text in the table cell. Returns `null` if the cell text contains different alignments.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             horizontalAlignment?: PowerPoint.ParagraphHorizontalAlignment | "Left" | "Center" | "Right" | "Justify" | "JustifyLow" | "Distributed" | "ThaiDistributed" | null;
             /**
              * Specifies the indent level of the text in the table cell. Returns `null` if the cell text contains different indent levels.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             indentLevel?: number | null;
             /**
@@ -179527,16 +179387,14 @@ declare namespace PowerPoint {
                         Each `TextRun` object represents a sequence of one or more characters that share the same font attributes.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             textRuns?: PowerPoint.TextRun[];
             /**
              * Specifies the vertical alignment of the text in the table cell.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             verticalAlignment?: PowerPoint.TextVerticalAlignment | "Top" | "Middle" | "Bottom" | "TopCentered" | "MiddleCentered" | "BottomCentered";
         }
@@ -179550,8 +179408,7 @@ declare namespace PowerPoint {
              * Retrieves the width of the column in points. If the set column width is less than the minimum width, the column width will be increased to the minimum width.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             width?: number;
         }
@@ -179565,8 +179422,7 @@ declare namespace PowerPoint {
              * Specifies the height of the row in points. If the set row height is less than the minimum height, the row height will be increased to the minimum height.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             height?: number;
         }
@@ -180186,32 +180042,28 @@ declare namespace PowerPoint {
              * Represents the line color in the hexadecimal format #RRGGBB (e.g., "FFA500") or as a named HTML color value (e.g., "orange").
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             color?: string | undefined;
             /**
              * Represents the dash style of the line.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             dashStyle?: PowerPoint.ShapeLineDashStyle | "Dash" | "DashDot" | "DashDotDot" | "LongDash" | "LongDashDot" | "RoundDot" | "Solid" | "SquareDot" | "LongDashDotDot" | "SystemDash" | "SystemDot" | "SystemDashDot" | undefined;
             /**
              * Specifies the transparency percentage of the line as a value from 0.0 (opaque) through 1.0 (clear).
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             transparency?: number | undefined;
             /**
              * Represents the weight of the line, in points.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             weight?: number | undefined;
         }
@@ -180224,32 +180076,28 @@ declare namespace PowerPoint {
              * Specifies the bottom margin in points.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             bottom?: number | undefined;
             /**
              * Specifies the left margin in points.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             left?: number | undefined;
             /**
              * Specifies the right margin in points.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             right?: number | undefined;
             /**
              * Specifies the top margin in points.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             top?: number | undefined;
         }
@@ -180433,16 +180281,14 @@ declare namespace PowerPoint {
              * Specifies the horizontal alignment of the text in the table cell. Returns `null` if the cell text contains different alignments.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             horizontalAlignment?: PowerPoint.ParagraphHorizontalAlignment | "Left" | "Center" | "Right" | "Justify" | "JustifyLow" | "Distributed" | "ThaiDistributed" | null;
             /**
              * Specifies the indent level of the text in the table cell. Returns `null` if the cell text contains different indent levels.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             indentLevel?: number | null;
             /**
@@ -180472,16 +180318,14 @@ declare namespace PowerPoint {
                         Each `TextRun` object represents a sequence of one or more characters that share the same font attributes.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             textRuns?: PowerPoint.TextRun[];
             /**
              * Specifies the vertical alignment of the text in the table cell.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             verticalAlignment?: PowerPoint.TextVerticalAlignment | "Top" | "Middle" | "Bottom" | "TopCentered" | "MiddleCentered" | "BottomCentered";
         }
@@ -180495,16 +180339,14 @@ declare namespace PowerPoint {
              * Returns the index number of the column within the column collection of the table. Zero-indexed.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             columnIndex?: number;
             /**
              * Retrieves the width of the column in points. If the set column width is less than the minimum width, the column width will be increased to the minimum width.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             width?: number;
         }
@@ -180518,24 +180360,21 @@ declare namespace PowerPoint {
              * Retrieves the current height of the row in points.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             currentHeight?: number;
             /**
              * Specifies the height of the row in points. If the set row height is less than the minimum height, the row height will be increased to the minimum height.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             height?: number;
             /**
              * Returns the index number of the row within the rows collection of the table. Zero-indexed.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             rowIndex?: number;
         }
@@ -181470,8 +181309,7 @@ declare namespace PowerPoint {
          * Represents the properties for a table cell border.
          *
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         interface BorderLoadOptions {
             /**
@@ -181482,32 +181320,28 @@ declare namespace PowerPoint {
              * Represents the line color in the hexadecimal format #RRGGBB (e.g., "FFA500") or as a named HTML color value (e.g., "orange").
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             color?: boolean;
             /**
              * Represents the dash style of the line.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             dashStyle?: boolean;
             /**
              * Specifies the transparency percentage of the line as a value from 0.0 (opaque) through 1.0 (clear).
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             transparency?: boolean;
             /**
              * Represents the weight of the line, in points.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             weight?: boolean;
         }
@@ -181515,8 +181349,7 @@ declare namespace PowerPoint {
          * Represents the borders for a table cell.
          *
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         interface BordersLoadOptions {
             /**
@@ -181527,48 +181360,42 @@ declare namespace PowerPoint {
              * Gets the bottom border.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             bottom?: PowerPoint.Interfaces.BorderLoadOptions;
             /**
              * Gets the diagonal border (top-left to bottom-right).
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             diagonalDown?: PowerPoint.Interfaces.BorderLoadOptions;
             /**
              * Gets the diagonal border (bottom-left to top-right).
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             diagonalUp?: PowerPoint.Interfaces.BorderLoadOptions;
             /**
              * Gets the left border.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             left?: PowerPoint.Interfaces.BorderLoadOptions;
             /**
              * Gets the right border.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             right?: PowerPoint.Interfaces.BorderLoadOptions;
             /**
              * Gets the top border.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             top?: PowerPoint.Interfaces.BorderLoadOptions;
         }
@@ -181576,8 +181403,7 @@ declare namespace PowerPoint {
          * Represents the margins of a table cell.
          *
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         interface MarginsLoadOptions {
             /**
@@ -181588,32 +181414,28 @@ declare namespace PowerPoint {
              * Specifies the bottom margin in points.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             bottom?: boolean;
             /**
              * Specifies the left margin in points.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             left?: boolean;
             /**
              * Specifies the right margin in points.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             right?: boolean;
             /**
              * Specifies the top margin in points.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             top?: boolean;
         }
@@ -181809,32 +181631,28 @@ declare namespace PowerPoint {
              * Gets the collection of borders for the table cell.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             borders?: PowerPoint.Interfaces.BordersLoadOptions;
             /**
              * Gets the fill color of the table cell.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             fill?: PowerPoint.Interfaces.ShapeFillLoadOptions;
             /**
              * Gets the font of the table cell.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             font?: PowerPoint.Interfaces.ShapeFontLoadOptions;
             /**
              * Gets the set of margins in the table cell.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             margins?: PowerPoint.Interfaces.MarginsLoadOptions;
             /**
@@ -181856,16 +181674,14 @@ declare namespace PowerPoint {
              * Specifies the horizontal alignment of the text in the table cell. Returns `null` if the cell text contains different alignments.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             horizontalAlignment?: boolean;
             /**
              * Specifies the indent level of the text in the table cell. Returns `null` if the cell text contains different indent levels.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             indentLevel?: boolean;
             /**
@@ -181895,16 +181711,14 @@ declare namespace PowerPoint {
                         Each `TextRun` object represents a sequence of one or more characters that share the same font attributes.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             textRuns?: boolean;
             /**
              * Specifies the vertical alignment of the text in the table cell.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             verticalAlignment?: boolean;
         }
@@ -181923,32 +181737,28 @@ declare namespace PowerPoint {
              * For EACH ITEM in the collection: Gets the collection of borders for the table cell.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             borders?: PowerPoint.Interfaces.BordersLoadOptions;
             /**
              * For EACH ITEM in the collection: Gets the fill color of the table cell.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             fill?: PowerPoint.Interfaces.ShapeFillLoadOptions;
             /**
              * For EACH ITEM in the collection: Gets the font of the table cell.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             font?: PowerPoint.Interfaces.ShapeFontLoadOptions;
             /**
              * For EACH ITEM in the collection: Gets the set of margins in the table cell.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             margins?: PowerPoint.Interfaces.MarginsLoadOptions;
             /**
@@ -181970,16 +181780,14 @@ declare namespace PowerPoint {
              * For EACH ITEM in the collection: Specifies the horizontal alignment of the text in the table cell. Returns `null` if the cell text contains different alignments.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             horizontalAlignment?: boolean;
             /**
              * For EACH ITEM in the collection: Specifies the indent level of the text in the table cell. Returns `null` if the cell text contains different indent levels.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             indentLevel?: boolean;
             /**
@@ -182009,16 +181817,14 @@ declare namespace PowerPoint {
                         Each `TextRun` object represents a sequence of one or more characters that share the same font attributes.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             textRuns?: boolean;
             /**
              * For EACH ITEM in the collection: Specifies the vertical alignment of the text in the table cell.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             verticalAlignment?: boolean;
         }
@@ -182026,8 +181832,7 @@ declare namespace PowerPoint {
          * Represents a column in a table.
          *
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         interface TableColumnLoadOptions {
             /**
@@ -182038,16 +181843,14 @@ declare namespace PowerPoint {
              * Returns the index number of the column within the column collection of the table. Zero-indexed.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             columnIndex?: boolean;
             /**
              * Retrieves the width of the column in points. If the set column width is less than the minimum width, the column width will be increased to the minimum width.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             width?: boolean;
         }
@@ -182055,8 +181858,7 @@ declare namespace PowerPoint {
          * Represents a collection of table columns.
          *
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         interface TableColumnCollectionLoadOptions {
             /**
@@ -182067,16 +181869,14 @@ declare namespace PowerPoint {
              * For EACH ITEM in the collection: Returns the index number of the column within the column collection of the table. Zero-indexed.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             columnIndex?: boolean;
             /**
              * For EACH ITEM in the collection: Retrieves the width of the column in points. If the set column width is less than the minimum width, the column width will be increased to the minimum width.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             width?: boolean;
         }
@@ -182084,8 +181884,7 @@ declare namespace PowerPoint {
          * Represents a row in a table.
          *
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         interface TableRowLoadOptions {
             /**
@@ -182096,24 +181895,21 @@ declare namespace PowerPoint {
              * Retrieves the current height of the row in points.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             currentHeight?: boolean;
             /**
              * Specifies the height of the row in points. If the set row height is less than the minimum height, the row height will be increased to the minimum height.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             height?: boolean;
             /**
              * Returns the index number of the row within the rows collection of the table. Zero-indexed.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             rowIndex?: boolean;
         }
@@ -182121,8 +181917,7 @@ declare namespace PowerPoint {
          * Represents a collection of table rows.
          *
          * @remarks
-         * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-         * @beta
+         * [Api set: PowerPointApi 1.9]
          */
         interface TableRowCollectionLoadOptions {
             /**
@@ -182133,24 +181928,21 @@ declare namespace PowerPoint {
              * For EACH ITEM in the collection: Retrieves the current height of the row in points.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             currentHeight?: boolean;
             /**
              * For EACH ITEM in the collection: Specifies the height of the row in points. If the set row height is less than the minimum height, the row height will be increased to the minimum height.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             height?: boolean;
             /**
              * For EACH ITEM in the collection: Returns the index number of the row within the rows collection of the table. Zero-indexed.
              *
              * @remarks
-             * [Api set: PowerPointApi BETA (PREVIEW ONLY)]
-             * @beta
+             * [Api set: PowerPointApi 1.9]
              */
             rowIndex?: boolean;
         }

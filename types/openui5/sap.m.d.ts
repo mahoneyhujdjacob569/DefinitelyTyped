@@ -1,4 +1,4 @@
-// For Library Version: 1.138.0
+// For Library Version: 1.139.0
 
 declare module "sap/f/library" {
   export interface IShellBar {
@@ -2183,6 +2183,30 @@ declare module "sap/m/library" {
      * Forces `OverflowToolbar` items to remain always in the toolbar.
      */
     NeverOverflow = "NeverOverflow",
+  }
+  /**
+   * Types of `sap.m.OverflowToolbarTokenizerRenderMode` responsive modes
+   *
+   * This enum is part of the 'sap/m/library' module export and must be accessed by the property 'OverflowToolbarTokenizerRenderMode'.
+   *
+   * @since 1.139
+   */
+  export enum OverflowToolbarTokenizerRenderMode {
+    /**
+     * In `Loose` mode, `sap.m.OverflowToolbarTokenizer` shows all its tokens, even if it requires scrolling.
+     */
+    Loose = "Loose",
+    /**
+     * In `Narrow` mode, `sap.m.OverflowToolbarTokenizer` shows as many tokens as its width allows and an n-More
+     * indicator with the count of the hidden tokens. The rest of the tokens remain hidden.
+     */
+    Narrow = "Narrow",
+    /**
+     * In `Overflow` mode, `sap.m.OverflowToolbarTokenizer` shows only a `sap.m.Button` as an n-More indicator
+     * without visible tokens. This mode is used when `sap.m.OverflowToolbarTokenizer` is within the `sap.m.OverflowToolbar`
+     * overflow area.
+     */
+    Overflow = "Overflow",
   }
   /**
    * undefined
@@ -28871,7 +28895,10 @@ declare module "sap/m/FeedInput" {
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
-  import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
+  import {
+    PropertyBindingInfo,
+    AggregationBindingInfo,
+  } from "sap/ui/base/ManagedObject";
 
   import Event from "sap/ui/base/Event";
 
@@ -28944,6 +28971,19 @@ declare module "sap/m/FeedInput" {
      */
     static getMetadata(): ElementMetadata;
     /**
+     * Adds some action to the aggregation {@link #getActions actions}.
+     *
+     * @since 1.139
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    addAction(
+      /**
+       * The action to add; if empty, nothing is inserted
+       */
+      oAction: Control
+    ): this;
+    /**
      * Attaches event handler `fnFunction` to the {@link #event:post post} event of this `sap.m.FeedInput`.
      *
      * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
@@ -28993,6 +29033,14 @@ declare module "sap/m/FeedInput" {
       oListener?: object
     ): this;
     /**
+     * Destroys all the actions in the aggregation {@link #getActions actions}.
+     *
+     * @since 1.139
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    destroyActions(): this;
+    /**
      * Detaches event handler `fnFunction` from the {@link #event:post post} event of this `sap.m.FeedInput`.
      *
      * The passed function and listener object must match the ones used for event registration.
@@ -29023,6 +29071,17 @@ declare module "sap/m/FeedInput" {
        */
       mParameters?: FeedInput$PostEventParameters
     ): this;
+    /**
+     * Gets content of aggregation {@link #getActions actions}.
+     *
+     * Defines the actions that are displayed next to the text area. These buttons can be used to trigger actions,
+     * such as attaching a file. This is a {@link sap.m.Button} If the actions are not set, the post button
+     * is displayed as the last control in the feed input. **Note:** Only `sap.m.Button` is supported for this
+     * aggregation. If another control is provided, an error is logged and actions are ignored.
+     *
+     * @since 1.139
+     */
+    getActions(): Control[];
     /**
      * Gets current value of property {@link #getAriaLabelForPicture ariaLabelForPicture}.
      *
@@ -29221,6 +29280,62 @@ declare module "sap/m/FeedInput" {
      * @returns Value of property `value`
      */
     getValue(): string;
+    /**
+     * Checks for the provided `sap.ui.core.Control` in the aggregation {@link #getActions actions}. and returns
+     * its index if found or -1 otherwise.
+     *
+     * @since 1.139
+     *
+     * @returns The index of the provided control in the aggregation if found, or -1 otherwise
+     */
+    indexOfAction(
+      /**
+       * The action whose index is looked for
+       */
+      oAction: Control
+    ): int;
+    /**
+     * Inserts a action into the aggregation {@link #getActions actions}.
+     *
+     * @since 1.139
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    insertAction(
+      /**
+       * The action to insert; if empty, nothing is inserted
+       */
+      oAction: Control,
+      /**
+       * The `0`-based index the action should be inserted at; for a negative value of `iIndex`, the action is
+       * inserted at position 0; for a value greater than the current size of the aggregation, the action is inserted
+       * at the last position
+       */
+      iIndex: int
+    ): this;
+    /**
+     * Removes a action from the aggregation {@link #getActions actions}.
+     *
+     * @since 1.139
+     *
+     * @returns The removed action or `null`
+     */
+    removeAction(
+      /**
+       * The action to remove or its index or id
+       */
+      vAction: int | string | Control
+    ): Control | null;
+    /**
+     * Removes all the controls from the aggregation {@link #getActions actions}.
+     *
+     * Additionally, it unregisters them from the hosting UIArea.
+     *
+     * @since 1.139
+     *
+     * @returns An array of the removed elements (might be empty)
+     */
+    removeAllActions(): Control[];
     /**
      * Sets a new value for property {@link #getAriaLabelForPicture ariaLabelForPicture}.
      *
@@ -29655,6 +29770,16 @@ declare module "sap/m/FeedInput" {
      * @deprecated As of version 1.88. This will not have any effect in code now.
      */
     ariaLabelForPicture?: string | PropertyBindingInfo;
+
+    /**
+     * Defines the actions that are displayed next to the text area. These buttons can be used to trigger actions,
+     * such as attaching a file. This is a {@link sap.m.Button} If the actions are not set, the post button
+     * is displayed as the last control in the feed input. **Note:** Only `sap.m.Button` is supported for this
+     * aggregation. If another control is provided, an error is logged and actions are ignored.
+     *
+     * @since 1.139
+     */
+    actions?: Control[] | Control | AggregationBindingInfo | `{${string}}`;
 
     /**
      * The Post event is triggered when the user has entered a value and pressed the post button. After firing
@@ -74731,6 +74856,7 @@ declare module "sap/m/OverflowToolbar" {
    * 	 - {@link sap.m.SegmentedButton}
    * 	 - {@link sap.m.Select}
    * 	 - {@link sap.m.TimePicker}
+   * 	 - {@link sap.m.OverflowToolbarTokenizer}
    * 	 - {@link sap.m.ToggleButton}
    * 	 - {@link sap.m.ToolbarSeparator}
    * 	 - {@link sap.ui.comp.smartfield.SmartField}
@@ -75438,6 +75564,208 @@ declare module "sap/m/OverflowToolbarToggleButton" {
    */
   export interface $OverflowToolbarToggleButtonSettings
     extends $ToggleButtonSettings {}
+}
+
+declare module "sap/m/OverflowToolbarTokenizer" {
+  import { default as Button, $ButtonSettings } from "sap/m/Button";
+
+  import {
+    IOverflowToolbarContent,
+    IToolbarInteractiveControl,
+  } from "sap/m/library";
+
+  import ElementMetadata from "sap/ui/core/ElementMetadata";
+
+  import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
+
+  /**
+   * Represents an {@link sap.m.Button} that shows its text only when in the overflow area of an {@link sap.m.OverflowToolbar}.
+   *
+   * **Note:** This control is intended to be used exclusively in the context of `sap.m.Toolbar` and `sap.m.OverflowToolbar`.
+   * Using more than one tokenizer in the same toolbar is not recomended, as it may lead to unexpected behavior.
+   * Do not use tokenizers within a toolbar if its active property is set to `true`.
+   *
+   * @since 1.139
+   * @experimental As of version 1.139.
+   */
+  export default class OverflowToolbarTokenizer
+    extends Button
+    implements IOverflowToolbarContent, IToolbarInteractiveControl
+  {
+    __implements__sap_m_IOverflowToolbarContent: boolean;
+    __implements__sap_m_IToolbarInteractiveControl: boolean;
+    /**
+     * Constructor for a new `OverflowToolbarTokenizer`.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor(
+      /**
+       * Initial settings for the new control
+       */
+      mSettings?: $OverflowToolbarTokenizerSettings
+    );
+    /**
+     * Constructor for a new `OverflowToolbarTokenizer`.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor(
+      /**
+       * ID for the new control, generated automatically if no ID is given
+       */
+      sId?: string,
+      /**
+       * Initial settings for the new control
+       */
+      mSettings?: $OverflowToolbarTokenizerSettings
+    );
+
+    /**
+     * Creates a new subclass of class sap.m.OverflowToolbarTokenizer with name `sClassName` and enriches it
+     * with the information contained in `oClassInfo`.
+     *
+     * `oClassInfo` might contain the same kind of information as described in {@link sap.m.Button.extend}.
+     *
+     *
+     * @returns Created class / constructor function
+     */
+    static extend<T extends Record<string, unknown>>(
+      /**
+       * Name of the class being created
+       */
+      sClassName: string,
+      /**
+       * Object literal with information about the class
+       */
+      oClassInfo?: sap.ClassInfo<T, OverflowToolbarTokenizer>,
+      /**
+       * Constructor function for the metadata object; if not given, it defaults to the metadata implementation
+       * used by this class
+       */
+      FNMetaImpl?: Function
+    ): Function;
+    /**
+     * Returns a metadata object for class sap.m.OverflowToolbarTokenizer.
+     *
+     *
+     * @returns Metadata object describing this class
+     */
+    static getMetadata(): ElementMetadata;
+    /**
+     * Gets current value of property {@link #getLabelText labelText}.
+     *
+     * Property for the text of a sap.m.Label displayed with sap.m.OverflowToolbarTokenizer. It is also displayed
+     * as an n-More button text when used inside a `sap.m.OverflowToolbar`.
+     *
+     *
+     * @returns Value of property `labelText`
+     */
+    getLabelText(): string;
+    /**
+     * Gets current value of property {@link #getRenderMode renderMode}.
+     *
+     * Defines the mode that the OverflowToolbarTokenizer will use:
+     * 	 - `sap.m.OverflowToolbarTokenizerRenderMode.Loose` mode shows all tokens, no matter the width of the
+     *     Tokenizer
+     * 	 - `sap.m.OverflowToolbarTokenizerRenderMode.Narrow` mode restricts the tokenizer to display only the
+     *     maximum number of tokens that fit within its width, adding an n-More indicator for the remaining tokens
+     *
+     * 	 - `sap.m.OverflowToolbarTokenizerRenderMode.Overflow` mode forces the tokenizer to show only `sap.m.Button`
+     *     as an n-More indicator without visible tokens. It is used when `sap.m.OverflowToolbarTokenizer` is within
+     *     the `sap.m.OverflowToolbar` overflow area
+     *
+     * **Note**: Have in mind that the `renderMode` property is used internally by the OverflowToolbarTokenizer
+     * and controls that use the OverflowToolbarTokenizer. Therefore, modifying this property may alter the
+     * expected behavior of the control.
+     *
+     * Default value is `RenderMode.Narrow`.
+     *
+     *
+     * @returns Value of property `renderMode`
+     */
+    getRenderMode(): string;
+    /**
+     * Sets a new value for property {@link #getLabelText labelText}.
+     *
+     * Property for the text of a sap.m.Label displayed with sap.m.OverflowToolbarTokenizer. It is also displayed
+     * as an n-More button text when used inside a `sap.m.OverflowToolbar`.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setLabelText(
+      /**
+       * New value for property `labelText`
+       */
+      sLabelText?: string
+    ): this;
+    /**
+     * Sets a new value for property {@link #getRenderMode renderMode}.
+     *
+     * Defines the mode that the OverflowToolbarTokenizer will use:
+     * 	 - `sap.m.OverflowToolbarTokenizerRenderMode.Loose` mode shows all tokens, no matter the width of the
+     *     Tokenizer
+     * 	 - `sap.m.OverflowToolbarTokenizerRenderMode.Narrow` mode restricts the tokenizer to display only the
+     *     maximum number of tokens that fit within its width, adding an n-More indicator for the remaining tokens
+     *
+     * 	 - `sap.m.OverflowToolbarTokenizerRenderMode.Overflow` mode forces the tokenizer to show only `sap.m.Button`
+     *     as an n-More indicator without visible tokens. It is used when `sap.m.OverflowToolbarTokenizer` is within
+     *     the `sap.m.OverflowToolbar` overflow area
+     *
+     * **Note**: Have in mind that the `renderMode` property is used internally by the OverflowToolbarTokenizer
+     * and controls that use the OverflowToolbarTokenizer. Therefore, modifying this property may alter the
+     * expected behavior of the control.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `RenderMode.Narrow`.
+     *
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setRenderMode(
+      /**
+       * New value for property `renderMode`
+       */
+      sRenderMode?: string
+    ): this;
+  }
+  /**
+   * Describes the settings that can be provided to the OverflowToolbarTokenizer constructor.
+   *
+   * @experimental As of version 1.139.
+   */
+  export interface $OverflowToolbarTokenizerSettings extends $ButtonSettings {
+    /**
+     * Property for the text of a sap.m.Label displayed with sap.m.OverflowToolbarTokenizer. It is also displayed
+     * as an n-More button text when used inside a `sap.m.OverflowToolbar`.
+     */
+    labelText?: string | PropertyBindingInfo;
+
+    /**
+     * Defines the mode that the OverflowToolbarTokenizer will use:
+     * 	 - `sap.m.OverflowToolbarTokenizerRenderMode.Loose` mode shows all tokens, no matter the width of the
+     *     Tokenizer
+     * 	 - `sap.m.OverflowToolbarTokenizerRenderMode.Narrow` mode restricts the tokenizer to display only the
+     *     maximum number of tokens that fit within its width, adding an n-More indicator for the remaining tokens
+     *
+     * 	 - `sap.m.OverflowToolbarTokenizerRenderMode.Overflow` mode forces the tokenizer to show only `sap.m.Button`
+     *     as an n-More indicator without visible tokens. It is used when `sap.m.OverflowToolbarTokenizer` is within
+     *     the `sap.m.OverflowToolbar` overflow area
+     *
+     * **Note**: Have in mind that the `renderMode` property is used internally by the OverflowToolbarTokenizer
+     * and controls that use the OverflowToolbarTokenizer. Therefore, modifying this property may alter the
+     * expected behavior of the control.
+     */
+    renderMode?: string | PropertyBindingInfo;
+  }
 }
 
 declare module "sap/m/p13n/BasePanel" {
@@ -90314,17 +90642,27 @@ declare module "sap/m/PlanningCalendar" {
         | keyof typeof CalendarAppointmentRoundWidth
     ): this;
     /**
-     * Set the appointment reduced height property to the appointments in the calendar
+     * Sets a new value for property {@link #getAppointmentsReducedHeight appointmentsReducedHeight}.
      *
+     * Determines whether the appointments that have only title without text are rendered with smaller height.
+     *
+     * **Note:** On phone devices this property is ignored, appointments are always rendered in full height
+     * to facilitate touching.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `false`.
+     *
+     * @since 1.38.0
      * @deprecated As of version 1.119. Please use the `appointmentHeight` with value "Automatic" property instead.
      *
-     * @returns Reference to `this` for method chaining
+     * @returns Reference to `this` in order to allow method chaining
      */
     setAppointmentsReducedHeight(
       /**
-       * if set to true, the appointments will have a reduced height
+       * New value for property `appointmentsReducedHeight`
        */
-      bAppointmentsReducedHeight: boolean
+      bAppointmentsReducedHeight?: boolean
     ): this;
     /**
      * Sets a new value for property {@link #getAppointmentsVisualization appointmentsVisualization}.
@@ -90580,26 +90918,39 @@ declare module "sap/m/PlanningCalendar" {
       sNoDataText?: string
     ): this;
     /**
-     * Sets the primaryCalendarType. If not set, the calendar type of the global configuration is used.
+     * Sets a new value for property {@link #getPrimaryCalendarType primaryCalendarType}.
      *
+     * If set, the calendar type is used for display. If not set, the calendar type of the global configuration
+     * is used.
      *
-     * @returns `this` to allow method chaining
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * @since 1.108.0
+     *
+     * @returns Reference to `this` in order to allow method chaining
      */
     setPrimaryCalendarType(
       /**
-       * the `CalendarType` to set as `sap.m.PlanningCalendar` `primaryCalendarType`.
+       * New value for property `primaryCalendarType`
        */
       sPrimaryCalendarType: CalendarType | keyof typeof CalendarType
     ): this;
     /**
-     * Sets the secondaryCalendarType.
+     * Sets a new value for property {@link #getSecondaryCalendarType secondaryCalendarType}.
      *
+     * If set, the days are also represented in this calendar type. If not set, the dates are only represented
+     * in the primary calendar type. Note: The second calendar type won't be represented in the DOM when this
+     * property is not set explicitly.
      *
-     * @returns `this` to allow method chaining
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * @since 1.109.0
+     *
+     * @returns Reference to `this` in order to allow method chaining
      */
     setSecondaryCalendarType(
       /**
-       * the `CalendarType` to set as `sap.m.PlanningCalendar` `secondaryCalendarType`.
+       * New value for property `secondaryCalendarType`
        */
       sSecondaryCalendarType: CalendarType | keyof typeof CalendarType
     ): this;
@@ -90740,16 +91091,42 @@ declare module "sap/m/PlanningCalendar" {
       oDate: Date
     ): this;
     /**
-     * Sets the stickyHeader property.
+     * Sets a new value for property {@link #getStickyHeader stickyHeader}.
      *
+     * Determines whether the header area will remain visible (fixed on top) when the rest of the content is
+     * scrolled out of view.
      *
-     * @returns this pointer for chaining
+     * The sticky header behavior is automatically disabled on phones in landscape mode for better visibility
+     * of the content.
+     *
+     * **Note:** There is limited browser support, hence the API is in experimental state. Browsers that currently
+     * support this feature are Chrome (desktop and mobile), Safari (desktop and mobile) and Edge 41.
+     *
+     * There are also some known issues with respect to the scrolling behavior and focus handling. A few are
+     * given below:
+     *
+     * When the PlanningCalendar is placed in certain layout containers, for example the `GridLayout` control,
+     * the column headers do not fix at the top of the viewport. Similar behavior is also observed with the
+     * `ObjectPage` control.
+     *
+     * This API should not be used in production environment.
+     *
+     * **Note:** The `stickyHeader` of the `PlanningCalendar` uses the `sticky` property of `sap.m.Table`. Therefore,
+     * all features and restrictions of the property in `sap.m.Table` apply to the `PlanningCalendar` as well.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `false`.
+     *
+     * @since 1.54
+     *
+     * @returns Reference to `this` in order to allow method chaining
      */
     setStickyHeader(
       /**
-       * Whether the header area will remain visible (fixed on top)
+       * New value for property `stickyHeader`
        */
-      bStick: boolean
+      bStickyHeader?: boolean
     ): this;
     /**
      * Sets a new value for property {@link #getViewKey viewKey}.
@@ -90773,16 +91150,20 @@ declare module "sap/m/PlanningCalendar" {
       sViewKey?: string
     ): this;
     /**
-     * Sets the width property and ensures that the start date is in sync with each row timeline.
+     * Sets a new value for property {@link #getWidth width}.
+     *
+     * Specifies the width of the `PlanningCalendar`.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
      *
-     * @returns this for method chaining
+     * @returns Reference to `this` in order to allow method chaining
      */
     setWidth(
       /**
-       * the width to be set to the PlanningCalendar
+       * New value for property `width`
        */
-      sWidth: CSSSize
+      sWidth?: CSSSize
     ): this;
   }
   /**
@@ -96439,6 +96820,7 @@ declare module "sap/m/plugins/UploadSetwithTable" {
    * 	 - {@link sap.ui.mdc.Table MDC Table}
    * 	 - {@link sap.m.Table Responsive Table}
    * 	 - {@link sap.m.GridTable Grid Table}
+   * 	 - {@link sap.ui.table.TreeTable Tree Table}
    *
    * Consider the following before using the plugin:
    * 	 - It gets activated when it is added as a dependent to the table control. It gets deactivated when
@@ -96447,6 +96829,9 @@ declare module "sap/m/plugins/UploadSetwithTable" {
    *
    * 	 - Configuring the rowConfiguration aggregation (type {@link sap.m.upload.UploadItemConfiguration UploadItemConfiguration})
    *     of this plugin is mandatory to use the features such as file preview, download etc.
+   * 	 - For the plugin to work with the tree table control, the isDirectoryPath property of the rowConfiguration
+   *     aggregation must be set. This indicates if the context of the row is a directory or a file. It helps
+   *     the plugin with the file preview feature.
    * 	 - It works only with the table control when the table is bound to the model to perform the operations
    *     such as rename, download etc.
    *
@@ -158259,6 +158644,18 @@ declare module "sap/m/upload/UploadItem" {
      */
     getHeaderFields(): Item[];
     /**
+     * Gets current value of property {@link #getIsDirectory isDirectory}.
+     *
+     * Specifies whether the item is a file or a directory. Used mainly for plugin with the tree table structure.
+     *
+     * Default value is `false`.
+     *
+     * @since 1.139
+     *
+     * @returns Value of property `isDirectory`
+     */
+    getIsDirectory(): boolean;
+    /**
      * Gets current value of property {@link #getIsTrustedSource isTrustedSource}.
      *
      * This property is used in the {@link sap.m.upload.FilePreviewDialog FilePreviewDialog} to determine if
@@ -158412,6 +158809,25 @@ declare module "sap/m/upload/UploadItem" {
        * New value for property `fileSize`
        */
       fFileSize?: float
+    ): this;
+    /**
+     * Sets a new value for property {@link #getIsDirectory isDirectory}.
+     *
+     * Specifies whether the item is a file or a directory. Used mainly for plugin with the tree table structure.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * Default value is `false`.
+     *
+     * @since 1.139
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setIsDirectory(
+      /**
+       * New value for property `isDirectory`
+       */
+      bIsDirectory?: boolean
     ): this;
     /**
      * Sets a new value for property {@link #getIsTrustedSource isTrustedSource}.
@@ -158577,6 +158993,13 @@ declare module "sap/m/upload/UploadItem" {
     isTrustedSource?: boolean | PropertyBindingInfo | `{${string}}`;
 
     /**
+     * Specifies whether the item is a file or a directory. Used mainly for plugin with the tree table structure.
+     *
+     * @since 1.139
+     */
+    isDirectory?: boolean | PropertyBindingInfo | `{${string}}`;
+
+    /**
      * Header fields to be included in the header section of an XMLHttpRequest (XHR) request
      */
     headerFields?: Item[] | Item | AggregationBindingInfo | `{${string}}`;
@@ -158738,6 +159161,19 @@ declare module "sap/m/upload/UploadItemConfiguration" {
      */
     getFileSizePath(): string;
     /**
+     * Gets current value of property {@link #getIsDirectoryPath isDirectoryPath}.
+     *
+     * Specifies the path in the model to confirm if it is a file or a directory. This is used to determine
+     * if the context is file or a directory. If it is a directory, it cannot be previewed. Set this property
+     * to the path in the model to determine if it is a file or a directory. The value of this path evaluated
+     * should be boolean.
+     *
+     * @since 1.139
+     *
+     * @returns Value of property `isDirectoryPath`
+     */
+    getIsDirectoryPath(): string;
+    /**
      * Gets current value of property {@link #getIsTrustedSourcePath isTrustedSourcePath}.
      *
      * Specifies the path in the model to confirm if the file is from a trusted source. This is used to determine
@@ -158817,6 +159253,26 @@ declare module "sap/m/upload/UploadItemConfiguration" {
        * New value for property `fileSizePath`
        */
       sFileSizePath?: string
+    ): this;
+    /**
+     * Sets a new value for property {@link #getIsDirectoryPath isDirectoryPath}.
+     *
+     * Specifies the path in the model to confirm if it is a file or a directory. This is used to determine
+     * if the context is file or a directory. If it is a directory, it cannot be previewed. Set this property
+     * to the path in the model to determine if it is a file or a directory. The value of this path evaluated
+     * should be boolean.
+     *
+     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
+     *
+     * @since 1.139
+     *
+     * @returns Reference to `this` in order to allow method chaining
+     */
+    setIsDirectoryPath(
+      /**
+       * New value for property `isDirectoryPath`
+       */
+      sIsDirectoryPath?: string
     ): this;
     /**
      * Sets a new value for property {@link #getIsTrustedSourcePath isTrustedSourcePath}.
@@ -158946,6 +159402,16 @@ declare module "sap/m/upload/UploadItemConfiguration" {
      * @since 1.125
      */
     isTrustedSourcePath?: string | PropertyBindingInfo;
+
+    /**
+     * Specifies the path in the model to confirm if it is a file or a directory. This is used to determine
+     * if the context is file or a directory. If it is a directory, it cannot be previewed. Set this property
+     * to the path in the model to determine if it is a file or a directory. The value of this path evaluated
+     * should be boolean.
+     *
+     * @since 1.139
+     */
+    isDirectoryPath?: string | PropertyBindingInfo;
   }
 }
 
@@ -172989,6 +173455,8 @@ declare namespace sap {
     "sap/m/OverflowToolbarMenuButton": undefined;
 
     "sap/m/OverflowToolbarToggleButton": undefined;
+
+    "sap/m/OverflowToolbarTokenizer": undefined;
 
     "sap/m/p13n/AbstractContainer": undefined;
 

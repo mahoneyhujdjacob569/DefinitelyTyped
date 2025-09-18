@@ -55823,9 +55823,6 @@ declare namespace Excel {
          * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
          *
          * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
-         *
-         * @remarks
-         * [Api set: ExcelApi 1.20]
          */
         load(propertyNamesAndPaths?: {
             select?: string;
@@ -55935,9 +55932,6 @@ declare namespace Excel {
          * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
          *
          * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
-         *
-         * @remarks
-         * [Api set: ExcelApi 1.20]
          */
         load(propertyNamesAndPaths?: {
             select?: string;
@@ -56024,9 +56018,6 @@ declare namespace Excel {
          * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
          *
          * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
-         *
-         * @remarks
-         * [Api set: ExcelApi 1.20]
          */
         load(propertyNamesAndPaths?: {
             select?: string;
@@ -56085,9 +56076,6 @@ declare namespace Excel {
          * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
          *
          * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
-         *
-         * @remarks
-         * [Api set: ExcelApi 1.20]
          */
         load(propertyNamesAndPaths?: {
             select?: string;
@@ -56153,9 +56141,6 @@ declare namespace Excel {
          * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
          *
          * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
-         *
-         * @remarks
-         * [Api set: ExcelApi 1.20]
          */
         load(propertyNamesAndPaths?: {
             select?: string;
@@ -56292,9 +56277,6 @@ declare namespace Excel {
          * Queues up a command to load the specified properties of the object. You must call `context.sync()` before reading the properties.
          *
          * @param propertyNamesAndPaths `propertyNamesAndPaths.select` is a comma-delimited string that specifies the properties to load, and `propertyNamesAndPaths.expand` is a comma-delimited string that specifies the navigation properties to load.
-         *
-         * @remarks
-         * [Api set: ExcelApi 1.20]
          */
         load(propertyNamesAndPaths?: {
             select?: string;

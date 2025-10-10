@@ -1,4 +1,4 @@
-// For Library Version: 1.140.0
+// For Library Version: 1.141.0
 
 declare module "sap/f/library" {
   export interface IShellBar {
@@ -53603,18 +53603,36 @@ declare module "sap/m/ListBase" {
 }
 
 declare module "sap/m/ListItemAction" {
-  import Metadata from "sap/ui/base/Metadata";
+  import {
+    default as ListItemActionBase,
+    $ListItemActionBaseSettings,
+  } from "sap/m/ListItemActionBase";
+
+  import ElementMetadata from "sap/ui/core/ElementMetadata";
 
   import { ListItemActionType } from "sap/m/library";
+
+  import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
 
   /**
    * The `sap.m.ListItemAction` control provides the option to define actions directly related to list items.
    *
    * @since 1.137
    */
-  export default class ListItemAction
-    extends /* was: sap.ui.core.ListItemActionBase */ Object
-  {
+  export default class ListItemAction extends ListItemActionBase {
+    /**
+     * Constructor for a new action for list items.
+     *
+     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
+     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
+     * of the syntax of the settings object.
+     */
+    constructor(
+      /**
+       * Initial settings for the new control
+       */
+      mSettings?: $ListItemActionSettings
+    );
     /**
      * Constructor for a new action for list items.
      *
@@ -53630,14 +53648,14 @@ declare module "sap/m/ListItemAction" {
       /**
        * Initial settings for the new control
        */
-      mSettings?: object
+      mSettings?: $ListItemActionSettings
     );
 
     /**
      * Creates a new subclass of class sap.m.ListItemAction with name `sClassName` and enriches it with the
      * information contained in `oClassInfo`.
      *
-     * `oClassInfo` might contain the same kind of information as described in {@link sap.ui.core.ListItemActionBase.extend}.
+     * `oClassInfo` might contain the same kind of information as described in {@link sap.m.ListItemActionBase.extend}.
      *
      *
      * @returns Created class / constructor function
@@ -53663,7 +53681,7 @@ declare module "sap/m/ListItemAction" {
      *
      * @returns Metadata object describing this class
      */
-    static getMetadata(): Metadata;
+    static getMetadata(): ElementMetadata;
     /**
      * Gets current value of property {@link #getType type}.
      *
@@ -53693,6 +53711,18 @@ declare module "sap/m/ListItemAction" {
        */
       sType?: ListItemActionType | keyof typeof ListItemActionType
     ): this;
+  }
+  /**
+   * Describes the settings that can be provided to the ListItemAction constructor.
+   */
+  export interface $ListItemActionSettings extends $ListItemActionBaseSettings {
+    /**
+     * Defines the type of the action.
+     */
+    type?:
+      | (ListItemActionType | keyof typeof ListItemActionType)
+      | PropertyBindingInfo
+      | `{${string}}`;
   }
 }
 
@@ -88644,6 +88674,11 @@ declare module "sap/m/PDFViewer" {
      * happen when the source PDF file is stored in a different domain. If you want no error message to be displayed
      * when this event is fired, call the preventDefault() method inside the event handler.
      *
+     * Modern browsers implement strict policies for validating external resources loaded within an iframe.
+     * PDFViewer cannot determine whether the resource inside the iframe is a valid PDF by itself. As the validation
+     * cannot be performed the sourceValidationFailed event cannot be triggered.
+     *
+     * @deprecated As of version 1.141.0. with no replacement.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -88674,6 +88709,11 @@ declare module "sap/m/PDFViewer" {
      * happen when the source PDF file is stored in a different domain. If you want no error message to be displayed
      * when this event is fired, call the preventDefault() method inside the event handler.
      *
+     * Modern browsers implement strict policies for validating external resources loaded within an iframe.
+     * PDFViewer cannot determine whether the resource inside the iframe is a valid PDF by itself. As the validation
+     * cannot be performed the sourceValidationFailed event cannot be triggered.
+     *
+     * @deprecated As of version 1.141.0. with no replacement.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -88743,6 +88783,7 @@ declare module "sap/m/PDFViewer" {
      *
      * The passed function and listener object must match the ones used for event registration.
      *
+     * @deprecated As of version 1.141.0. with no replacement.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -88789,6 +88830,7 @@ declare module "sap/m/PDFViewer" {
     /**
      * Fires event {@link #event:sourceValidationFailed sourceValidationFailed} to attached listeners.
      *
+     * @deprecated As of version 1.141.0. with no replacement.
      * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * @returns Reference to `this` in order to allow method chaining
@@ -89320,6 +89362,12 @@ declare module "sap/m/PDFViewer" {
      * configuration of the Mozilla Firefox browser may not allow checking the loaded content. This may also
      * happen when the source PDF file is stored in a different domain. If you want no error message to be displayed
      * when this event is fired, call the preventDefault() method inside the event handler.
+     *
+     * Modern browsers implement strict policies for validating external resources loaded within an iframe.
+     * PDFViewer cannot determine whether the resource inside the iframe is a valid PDF by itself. As the validation
+     * cannot be performed the sourceValidationFailed event cannot be triggered.
+     *
+     * @deprecated As of version 1.141.0. with no replacement.
      */
     sourceValidationFailed?: (oEvent: Event) => void;
   }
@@ -89357,11 +89405,15 @@ declare module "sap/m/PDFViewer" {
 
   /**
    * Parameters of the PDFViewer#sourceValidationFailed event.
+   *
+   * @deprecated As of version 1.141.0. with no replacement.
    */
   export interface PDFViewer$SourceValidationFailedEventParameters {}
 
   /**
    * Event object of the PDFViewer#sourceValidationFailed event.
+   *
+   * @deprecated As of version 1.141.0. with no replacement.
    */
   export type PDFViewer$SourceValidationFailedEvent = Event<
     PDFViewer$SourceValidationFailedEventParameters,
@@ -100015,6 +100067,7 @@ declare module "sap/m/Popover" {
      *
      * Any control that needed to be displayed in the header area. When this is set, the showHeader property
      * is ignored, and only this customHeader is shown on the top of popover.
+     * **Note:** To improve accessibility, titles with heading level `H1` should be used inside the custom header.
      */
     getCustomHeader(): Control;
     /**
@@ -100925,6 +100978,7 @@ declare module "sap/m/Popover" {
     /**
      * Any control that needed to be displayed in the header area. When this is set, the showHeader property
      * is ignored, and only this customHeader is shown on the top of popover.
+     * **Note:** To improve accessibility, titles with heading level `H1` should be used inside the custom header.
      */
     customHeader?: Control;
 
@@ -138940,6 +138994,8 @@ declare module "sap/m/TabContainerItem" {
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
+  import TooltipBase from "sap/ui/core/TooltipBase";
+
   import {
     PropertyBindingInfo,
     AggregationBindingInfo,
@@ -139277,6 +139333,18 @@ declare module "sap/m/TabContainerItem" {
        * Whether invalidation to be suppressed
        */
       bSuppressInvalidation: boolean
+    ): this;
+    /**
+     * Property setter for the icon
+     *
+     *
+     * @returns `this` to allow method chaining
+     */
+    setTooltip(
+      /**
+       * new value of the tooltip aggregation
+       */
+      sTooltip: string | TooltipBase
     ): this;
   }
   /**
@@ -151358,7 +151426,8 @@ declare module "sap/m/TimePickerClocks" {
   import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
 
   /**
-   * A picker clocks container control used inside the {@link sap.m.TimePicker}.
+   * A picker clocks container control used inside the {@link sap.m.TimePicker}. If you use the control standalone,
+   * please call the {@link #prepareForOpen} method before opening or displaying it.
    *
    * @since 1.90
    */
